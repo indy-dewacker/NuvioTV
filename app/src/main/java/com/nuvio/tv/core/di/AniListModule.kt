@@ -6,6 +6,7 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.profile.ProfileScopedCredentialStore
 import com.nuvio.tv.core.server.AniListConnectServerHost
 import com.nuvio.tv.core.server.LocalAniListConnectServerHost
+import com.nuvio.tv.core.tracking.TrackingHistoryWriter
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProvider
 import com.nuvio.tv.data.anilist.AndroidAniListCollectionStorage
@@ -18,11 +19,13 @@ import com.nuvio.tv.data.anilist.AniListSettingsStore
 import com.nuvio.tv.data.anilist.AniListTrackingProgressProvider
 import com.nuvio.tv.data.anilist.AniListTrackingProvider
 import com.nuvio.tv.data.anilist.AniListWriteQueue
+import com.nuvio.tv.data.anilist.AniListTrackingHistoryWriter
 import com.nuvio.tv.data.anilist.DataStoreAniListSettingsStore
+import com.nuvio.tv.data.anilist.DataStoreAniListWriteQueueStorage
 import com.nuvio.tv.data.anilist.DefaultAniListAuthRepository
 import com.nuvio.tv.data.anilist.DefaultAniListOwnership
-import com.nuvio.tv.data.anilist.EmptyAniListWriteQueue
-import com.nuvio.tv.data.anilist.NoOpAniListScrobbler
+import com.nuvio.tv.data.anilist.DefaultAniListScrobbler
+import com.nuvio.tv.data.anilist.DefaultAniListWriteQueue
 import com.nuvio.tv.data.anilist.OkHttpAniListApi
 import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
@@ -94,11 +97,32 @@ object AniListModule {
 
     @Provides
     @Singleton
-    fun scrobbler(): AniListScrobbler = NoOpAniListScrobbler()
+    fun scrobbler(queue: DefaultAniListWriteQueue, profiles: ProfileManager): AniListScrobbler =
+        DefaultAniListScrobbler(queue, profiles.activeProfileId)
 
     @Provides
     @Singleton
-    fun writeQueue(): AniListWriteQueue = EmptyAniListWriteQueue()
+    fun defaultWriteQueue(
+        api: AniListApi,
+        auth: AniListAuthRepository,
+        factory: ProfileDataStoreFactory,
+        profiles: ProfileManager
+    ): DefaultAniListWriteQueue = DefaultAniListWriteQueue(
+        api = api,
+        auth = auth,
+        storage = DataStoreAniListWriteQueueStorage { profileId ->
+            factory.get(profileId, DataStoreAniListWriteQueueStorage.FEATURE_NAME)
+        },
+        activeProfileId = profiles.activeProfileId,
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    )
+
+    @Provides
+    fun writeQueue(queue: DefaultAniListWriteQueue): AniListWriteQueue = queue
+
+    @Provides
+    @IntoSet
+    fun historyWriter(queue: DefaultAniListWriteQueue): TrackingHistoryWriter = AniListTrackingHistoryWriter(queue)
 
     @Provides
     @Singleton
