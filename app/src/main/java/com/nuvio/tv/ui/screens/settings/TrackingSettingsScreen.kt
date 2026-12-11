@@ -125,6 +125,8 @@ fun TrackingSettingsContent(
             TrackingProviderId.TRAKT -> traktState.mode == TraktConnectionMode.CONNECTED
             TrackingProviderId.SIMKL -> simklState.mode == SimklConnectionMode.CONNECTED
             TrackingProviderId.MDBLIST -> mdbListState.isConnected
+            // AniList has no account dialog on this screen yet, so it is never the active provider.
+            TrackingProviderId.ANILIST -> false
             null -> false
         }
         if (activeProvider == dismissOnConnected && connected) {
@@ -152,11 +154,13 @@ fun TrackingSettingsContent(
         restoreFocusTarget = null
     }
 
-    val openProvider: (TrackingProviderId) -> Unit = { provider ->
+    val openProvider: (TrackingProviderId) -> Unit = openProvider@{ provider ->
         restoreFocusTarget = when (provider) {
             TrackingProviderId.TRAKT -> TrackingFocusTarget.TRAKT
             TrackingProviderId.SIMKL -> TrackingFocusTarget.SIMKL
             TrackingProviderId.MDBLIST -> TrackingFocusTarget.MDBLIST
+            // AniList has no account dialog on this screen yet.
+            TrackingProviderId.ANILIST -> return@openProvider
         }
         activeProvider = provider
         disconnectProvider = null
@@ -190,6 +194,7 @@ fun TrackingSettingsContent(
                     mdbListViewModel.onConnect()
                 }
             }
+            TrackingProviderId.ANILIST -> Unit
         }
     }
 
@@ -303,7 +308,7 @@ fun TrackingSettingsContent(
                 }
             )
         }
-        null -> Unit
+        TrackingProviderId.ANILIST, null -> Unit
     }
 
     disconnectProvider?.let { provider ->
@@ -317,6 +322,7 @@ fun TrackingSettingsContent(
                     TrackingProviderId.TRAKT -> R.string.trakt_disconnect_title
                     TrackingProviderId.SIMKL -> R.string.simkl_disconnect_title
                     TrackingProviderId.MDBLIST -> R.string.mdblist_disconnect_title
+                    TrackingProviderId.ANILIST -> R.string.anilist_disconnect_title
                 }
             ),
             subtitle = stringResource(
@@ -324,6 +330,7 @@ fun TrackingSettingsContent(
                     TrackingProviderId.TRAKT -> R.string.trakt_disconnect_subtitle
                     TrackingProviderId.SIMKL -> R.string.simkl_disconnect_subtitle
                     TrackingProviderId.MDBLIST -> R.string.mdblist_disconnect_subtitle
+                    TrackingProviderId.ANILIST -> R.string.anilist_disconnect_subtitle
                 }
             ),
             width = 520.dp,
@@ -345,6 +352,7 @@ fun TrackingSettingsContent(
                             TrackingProviderId.TRAKT -> traktViewModel.onDisconnectClick()
                             TrackingProviderId.SIMKL -> simklViewModel.onDisconnect()
                             TrackingProviderId.MDBLIST -> mdbListViewModel.onDisconnect()
+                            TrackingProviderId.ANILIST -> Unit
                         }
                     },
                     primary = true
@@ -897,6 +905,7 @@ private fun ratingSourceLabel(source: TrackingProviderId?): String = when (sourc
     TrackingProviderId.TRAKT -> stringResource(R.string.trakt_name)
     TrackingProviderId.SIMKL -> stringResource(R.string.simkl_name)
     TrackingProviderId.MDBLIST -> stringResource(R.string.mdblist_name)
+    TrackingProviderId.ANILIST -> stringResource(R.string.anilist_name)
     null -> stringResource(R.string.trakt_setting_off)
 }
 
@@ -905,6 +914,8 @@ private fun ratingSourceDescription(source: TrackingProviderId): String? = when 
     TrackingProviderId.SIMKL -> stringResource(R.string.tracking_ratings_simkl_description)
     TrackingProviderId.MDBLIST -> stringResource(R.string.tracking_ratings_mdblist_description)
     TrackingProviderId.TRAKT -> stringResource(R.string.tracking_ratings_trakt_description)
+    // AniList offers no ratings source.
+    TrackingProviderId.ANILIST -> null
 }
 
 @Composable

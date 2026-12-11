@@ -3656,4 +3656,7 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clips</item>
     </plurals>
+    <string name="anilist_name">AniList</string>
+    <string name="anilist_disconnect_title">Disconnect AniList?</string>
+    <string name="anilist_disconnect_subtitle">Stop sending anime watch updates from this profile. Your AniList list is kept.</string>
 </resources>

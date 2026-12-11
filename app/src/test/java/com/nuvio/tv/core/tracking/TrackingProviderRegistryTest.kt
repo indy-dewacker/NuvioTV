@@ -20,6 +20,39 @@ class TrackingProviderRegistryTest {
         assertTrue(registry.isAuthenticated(TrackingProviderId.SIMKL))
     }
 
+    @Test
+    fun `anilist is a provider id read from storage in either case`() {
+        assertEquals(TrackingProviderId.ANILIST, TrackingProviderId.fromStorage("anilist"))
+        assertEquals(TrackingProviderId.ANILIST, TrackingProviderId.fromStorage("ANILIST"))
+    }
+
+    @Test
+    fun `registry lists the AniList provider last`() = kotlinx.coroutines.test.runTest {
+        val aniList = com.nuvio.tv.data.anilist.AniListTrackingProvider(
+            authRepository = object : com.nuvio.tv.data.anilist.AniListAuthRepository {
+                override val state = MutableStateFlow<com.nuvio.tv.data.anilist.AniListAuthState>(
+                    com.nuvio.tv.data.anilist.AniListAuthState.Disconnected
+                )
+                override fun state(profileId: Int) = state
+                override suspend fun saveToken(profileId: Int, rawToken: String) = error("unused")
+                override suspend fun disconnect(profileId: Int) = Unit
+                override suspend fun markNeedsReconnection(profileId: Int) = Unit
+                override suspend fun authScope(profileId: Int) = null
+                override suspend fun isCurrent(scope: com.nuvio.tv.data.anilist.AniListAuthScope) = false
+            },
+            scrobbler = com.nuvio.tv.data.anilist.NoOpAniListScrobbler(),
+            scope = backgroundScope
+        )
+        val registry = TrackingProviderRegistry(
+            listOf(aniList, FakeProvider(TrackingProviderId.TRAKT, authenticated = true))
+        )
+
+        val providers = registry.providers()
+
+        assertEquals(listOf(TrackingProviderId.TRAKT, TrackingProviderId.ANILIST), providers.map { it.descriptor.id })
+        assertEquals("AniList", providers.last().descriptor.displayName)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun `registry rejects duplicate provider ids`() {
         TrackingProviderRegistry(
