@@ -1,0 +1,6 @@
+{
+  "autoCompactWindow": 250000,
+  "worktree": {
+    "baseRef": "head"
+  }
+}
