@@ -86,7 +86,8 @@ class WatchProgressMetadataRetryTest {
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
             mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
-            addonEventDispatcher = mockk(relaxed = true)
+            addonEventDispatcher = mockk(relaxed = true),
+            aniListOwnership = mockk(relaxed = true)
         )
         repository.metadataRetryWindowMs = 0L
 
@@ -169,7 +170,8 @@ class WatchProgressMetadataRetryTest {
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
             mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
-            addonEventDispatcher = mockk(relaxed = true)
+            addonEventDispatcher = mockk(relaxed = true),
+            aniListOwnership = mockk(relaxed = true)
         )
         repository.metadataRetryWindowMs = 0L
 

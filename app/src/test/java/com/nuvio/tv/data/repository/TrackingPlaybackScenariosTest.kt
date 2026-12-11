@@ -271,7 +271,8 @@ class TrackingPlaybackScenariosTest {
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
             mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
-            addonEventDispatcher = mockk(relaxed = true)
+            addonEventDispatcher = mockk(relaxed = true),
+            aniListOwnership = mockk(relaxed = true)
         )
 
         // Profile 1 saves its progress
