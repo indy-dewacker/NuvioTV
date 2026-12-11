@@ -25,6 +25,7 @@ import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
+import com.nuvio.tv.core.tracking.RoutedTrackingProgressProvider
 import com.nuvio.tv.core.tracking.mergeProgressProjectionWithRetainedLocal
 import com.nuvio.tv.core.tracking.mergeWatchedEpisodeProjection
 import com.nuvio.tv.core.tracking.TrackingProviderId
@@ -395,17 +396,32 @@ class WatchProgressRepositoryImpl @Inject constructor(
     ) { states -> states.toMap() }
     @Volatile private var activeProgressProviderId: TrackingProviderId? = null
 
+    /**
+     * The profile's source, merged with AniList's anime reads while AniList read routing is on and
+     * the source is a tracker (ADR-0001). Nuvio Sync stays the local path.
+     */
     @OptIn(FlowPreview::class)
     private val activeProgressProviderState: StateFlow<TrackingProgressProvider?> = combine(
         traktSettingsDataStore.watchProgressSource,
-        progressProviderConnections
-    ) { requested, connections ->
-        effectiveWatchProgressSource(requested) { providerId -> connections[providerId] == true }
+        progressProviderConnections,
+        aniListOwnership.readRoutingActive
+    ) { requested, connections, aniListReadRouting ->
+        val base = effectiveWatchProgressSource(requested) { providerId -> connections[providerId] == true }
             .providerId
             ?.let(trackingProgressProviders::provider)
-    }.debounce { provider ->
-        if (provider == null) 100L else 0L
+        val aniList = trackingProgressProviders.provider(TrackingProviderId.ANILIST)
+            ?.takeIf { aniListReadRouting && base != null && base.providerId != TrackingProviderId.ANILIST }
+        base to aniList
+    }.debounce { (base, _) ->
+        if (base == null) 100L else 0L
     }.distinctUntilChanged()
+        .map { (base, aniList) ->
+            if (base != null && aniList != null) {
+                RoutedTrackingProgressProvider(base, aniList, aniListOwnership::isAniListContentId)
+            } else {
+                base
+            }
+        }
         .stateIn(syncScope, SharingStarted.Eagerly, null)
 
     init {
@@ -789,8 +805,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
     }
 
     override fun isWatchedByVideoId(videoId: String, episode: Int): Boolean? {
-        val providerId = activeProgressProviderId ?: return null
-        return trackingProgressProviders.provider(providerId)?.isWatchedByVideoId(videoId, episode)
+        return activeProgressProviderState.value?.isWatchedByVideoId(videoId, episode)
     }
 
     override fun isWatched(contentId: String, videoId: String?, season: Int?, episode: Int?): Flow<Boolean> {
@@ -1365,8 +1380,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
     }
 
     override fun isDroppedShow(contentId: String): Boolean {
-        return activeProgressProviderId
-            ?.let(trackingProgressProviders::provider)
+        return activeProgressProviderState.value
             ?.isHiddenFromProgress(contentId) == true
     }
 
@@ -1404,8 +1418,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
         ?.continueWatchingCutoffEpochMs(daysCap, nowEpochMs)
 
     override fun shouldUseAsNextUpSeed(progress: WatchProgress, nowEpochMs: Long): Boolean =
-        activeProgressProviderId
-            ?.let(trackingProgressProviders::provider)
+        activeProgressProviderState.value
             ?.shouldUseAsNextUpSeed(progress, nowEpochMs)
             ?: progress.isCompleted()
 

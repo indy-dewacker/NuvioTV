@@ -162,7 +162,7 @@ class WatchProgressRepositoryProfileIsolationTest {
             mutationStore = mutationStore,
             serverWatched = mockk(relaxed = true),
             addonEventDispatcher = mockk(relaxed = true),
-            aniListOwnership = mockk(relaxed = true)
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()
         )
         return Harness(
             repository = repository,

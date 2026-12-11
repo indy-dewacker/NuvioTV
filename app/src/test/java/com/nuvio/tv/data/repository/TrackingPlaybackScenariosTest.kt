@@ -272,7 +272,7 @@ class TrackingPlaybackScenariosTest {
             mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
             addonEventDispatcher = mockk(relaxed = true),
-            aniListOwnership = mockk(relaxed = true)
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()
         )
 
         // Profile 1 saves its progress
