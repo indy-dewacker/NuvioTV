@@ -201,7 +201,8 @@ class WatchProgressRepositoryProviderMarksTest {
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
                 mutationStore = mockk(relaxed = true),
                 serverWatched = mockk(relaxed = true),
-                addonEventDispatcher = mockk(relaxed = true)
+                addonEventDispatcher = mockk(relaxed = true),
+                aniListOwnership = mockk(relaxed = true)
             )
         }
     }

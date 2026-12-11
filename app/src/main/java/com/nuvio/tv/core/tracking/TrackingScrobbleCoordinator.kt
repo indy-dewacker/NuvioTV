@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.tracking
 
 import android.util.Log
+import com.nuvio.tv.data.anilist.AniListOwnership
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -15,13 +16,26 @@ data class TrackingScrobbleFailure(
 
 @Singleton
 class TrackingScrobbleCoordinator @Inject constructor(
-    private val providerRegistry: TrackingProviderRegistry
+    private val providerRegistry: TrackingProviderRegistry,
+    private val aniListOwnership: AniListOwnership
 ) {
+    /**
+     * Routes per item (ADR-0001): an AniList-owned item goes to the AniList scrobbler only, even
+     * while it needs reconnection (it queues there). Every other item goes to the other connected
+     * trackers and never to AniList.
+     */
+    private fun scrobblersFor(media: TrackingMediaReference): List<TrackingScrobbler> =
+        if (aniListOwnership.ownsWrite(media)) {
+            listOfNotNull(providerRegistry.provider(TrackingProviderId.ANILIST)?.scrobbler)
+        } else {
+            providerRegistry.connectedScrobblers().filter { it.providerId != TrackingProviderId.ANILIST }
+        }
+
     suspend fun scrobble(
         action: TrackingScrobbleAction,
         event: TrackingScrobbleEvent
     ): List<TrackingScrobbleFailure> {
-        val scrobblers = providerRegistry.connectedScrobblers()
+        val scrobblers = scrobblersFor(event.media)
         Log.d(
             TRACKING_SCROBBLE_DIAGNOSTIC_TAG,
             "coordinator dispatch action=${action.wireValue} providers=" +
@@ -46,7 +60,7 @@ class TrackingScrobbleCoordinator @Inject constructor(
         action: TrackingScrobbleAction,
         event: TrackingScrobbleEvent
     ): List<TrackingScrobbleFailure> = dispatchSeek(
-        scrobblers = providerRegistry.connectedScrobblers(),
+        scrobblers = scrobblersFor(event.media),
         action = action,
         event = event
     )
@@ -56,7 +70,7 @@ class TrackingScrobbleCoordinator @Inject constructor(
      * that fails here must not stop the playback, so each one is isolated.
      */
     suspend fun preparePlayback(media: TrackingMediaReference, progressPercent: Double = 0.0) {
-        for (scrobbler in providerRegistry.connectedScrobblers()) {
+        for (scrobbler in scrobblersFor(media)) {
             try {
                 scrobbler.preparePlayback(media, progressPercent)
             } catch (error: CancellationException) {

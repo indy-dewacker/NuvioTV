@@ -161,7 +161,8 @@ class WatchProgressRepositoryProfileIsolationTest {
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
             mutationStore = mutationStore,
             serverWatched = mockk(relaxed = true),
-            addonEventDispatcher = mockk(relaxed = true)
+            addonEventDispatcher = mockk(relaxed = true),
+            aniListOwnership = mockk(relaxed = true)
         )
         return Harness(
             repository = repository,
