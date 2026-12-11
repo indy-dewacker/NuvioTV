@@ -5,6 +5,9 @@ import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.ui.screens.home.CwMetaSummary
+import com.nuvio.tv.ui.screens.home.CwVideoSummary
+import com.nuvio.tv.ui.screens.home.resolveNextUpVideoFromMeta
 import io.mockk.every
 import io.mockk.mockk
 import java.io.IOException
@@ -110,7 +113,6 @@ class AniListTrackingProgressProviderTest {
         val seeds = fixture.provider.nextUpSeeds.first()
 
         assertEquals(setOf("mal:101" to 13, "mal:103" to 1), seeds.map { it.contentId to it.nextEpisode() }.toSet())
-        assertEquals(setOf("mal:101:12", "mal:103:0"), seeds.map(WatchProgress::videoId).toSet())
         assertTrue(seeds.all { it.season == 1 && it.isCompleted() })
     }
 
@@ -346,7 +348,16 @@ class AniListTrackingProgressProviderTest {
         assertNull(AniListCollectionCodec.decode("{\"userId\":1,\"entries\":[{\"mediaId\":1,\"status\":\"NOPE\",\"progress\":0}]}"))
     }
 
-    private fun WatchProgress.nextEpisode(): Int = episode!! + 1
+    /** The episode the home screen's Next Up offers for this seed, read from addon meta shaped like AIOMetadata's. */
+    private fun WatchProgress.nextEpisode(): Int? =
+        resolveNextUpVideoFromMeta(this, addonMeta(contentId), showUnairedNextUp = false)?.episode
+
+    private fun addonMeta(contentId: String) = CwMetaSummary(
+        contentId, contentId, null, null, null, null, emptyList(), null, null, null, null,
+        (1..64).map { episode ->
+            CwVideoSummary("kitsu:1:$episode", "Episode $episode", "2020-01-01T00:00:00Z", null, 1, episode, null)
+        }
+    )
 
     private fun episodeRow(contentId: String, episode: Int) = WatchProgress(
         contentId = contentId,

@@ -78,8 +78,6 @@ internal class AniListProgressProjection(
     }
 
     companion object {
-        val Empty = AniListProgressProjection(emptyList())
-
         /** The key [contentId] is stored under in AniList, or null when it carries no `mal:` or `anilist:` id. */
         fun keyOf(contentId: String): String? = aliasesOf(contentId).firstOrNull()
 

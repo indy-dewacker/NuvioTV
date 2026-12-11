@@ -207,7 +207,7 @@ class AniListTrackingProgressProvider(
         cache.value = null
         optimistic.value = emptyMap()
         if (userId == null) {
-            if (storage.load(profileId) != null) storage.remove(profileId)
+            storage.remove(profileId)
             return@withLock
         }
         val restored = storage.load(profileId)?.takeIf { it.userId == userId } ?: return@withLock
@@ -218,8 +218,7 @@ class AniListTrackingProgressProvider(
         projectionOf(cache.value?.takeIf { it.profileId == activeProfileId.value }, optimistic.value)
 
     private fun projectionOf(cached: Cache?, overrides: Map<String, AniListWatchEntry>): AniListProgressProjection =
-        if (cached == null && overrides.isEmpty()) AniListProgressProjection.Empty
-        else AniListProgressProjection(cached?.entries.orEmpty(), overrides)
+        AniListProgressProjection(cached?.entries.orEmpty(), overrides)
 
     private fun keyOf(contentId: String): String? =
         currentProjection().entry(contentId)?.key ?: AniListProgressProjection.keyOf(contentId)
