@@ -7,6 +7,7 @@ import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.core.tracking.TrackingProviderId
+import com.nuvio.tv.data.anilist.FakeAniListOwnership
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -139,10 +141,72 @@ class WatchProgressRepositoryProviderMarksTest {
         assertNull(harness.repository.sourceCompletionThreshold(contentEndPercent = null))
     }
 
+    @Test
+    fun `with AniList reads routed, a pending mark for an anime item ends once AniList reports it`() = runBlocking {
+        val harness = harness(aniListReadRouting = true)
+        harness.awaitProvider(harness.repository)
+        harness.repository.markAsCompleted(progress(ANIME_MOVIE, "movie"))
+
+        // The base source's own entry for an AniList-owned item does not count.
+        harness.providerReported.value = setOf(SENTINEL, ANIME_MOVIE)
+        delay(500)
+        assertEquals(setOf(ANIME_MOVIE), harness.watchedPreferences.observePendingProviderMarks(1).first())
+
+        harness.aniListReported.value = setOf(ANIME_MOVIE)
+        val acknowledged = withTimeoutOrNull(TIMEOUT_MS) {
+            harness.watchedPreferences.observePendingProviderMarks(1).first { it.isEmpty() }
+        }
+        assertTrue(acknowledged != null)
+    }
+
+    @Test
+    fun `with AniList reads routed, an anime item answers from AniList and stops when routing ends`() = runBlocking {
+        val harness = harness(aniListReadRouting = true)
+        harness.awaitProvider(harness.repository)
+        // The base source says watched, AniList says not.
+        harness.providerWatched.value = setOf(SENTINEL, ANIME_MOVIE)
+
+        assertTrue(harness.repository.watchedSoon(ANIME_MOVIE, expected = false))
+
+        // AniList needs reconnection or the toggle goes off: read routing ends.
+        harness.ownership.readRoutingActive.value = false
+        assertTrue(harness.repository.watchedSoon(ANIME_MOVIE, expected = true))
+    }
+
+    @Test
+    fun `without an AniList provider registered the base alone answers`() = runBlocking {
+        val harness = harness(aniListReadRouting = true, registerAniList = false)
+        harness.awaitProvider(harness.repository)
+        harness.providerWatched.value = setOf(SENTINEL, ANIME_MOVIE)
+
+        assertTrue(harness.repository.watchedSoon(ANIME_MOVIE, expected = true))
+    }
+
+    @Test
+    fun `with Nuvio Sync as the source there is no active provider whatever AniList's state`() = runBlocking {
+        val harness = harness(source = WatchProgressSource.NUVIO_SYNC, aniListReadRouting = true)
+        delay(500)
+
+        assertFalse(harness.repository.hasActiveTrackingProgressProvider())
+    }
+
+    @Test
+    fun `an anime episode video id goes to AniList once its parent was seen, else null`() = runBlocking {
+        val harness = harness(aniListReadRouting = true)
+        harness.awaitProvider(harness.repository)
+
+        assertNull(harness.repository.isWatchedByVideoId("kitsu:7442:3", 3))
+
+        harness.repository.isWatched(ANIME_MOVIE, "kitsu:7442:3", 1, 3).first()
+        assertEquals(true, harness.repository.isWatchedByVideoId("kitsu:7442:3", 3))
+    }
+
     private class Harness(
         val watchedPreferences: WatchedItemsPreferences,
         val providerWatched: MutableStateFlow<Set<String>>,
         val providerReported: MutableStateFlow<Set<String>>,
+        val aniListReported: MutableStateFlow<Set<String>>,
+        val ownership: FakeAniListOwnership,
         val newRepository: () -> WatchProgressRepositoryImpl
     ) {
         val repository = newRepository()
@@ -155,7 +219,9 @@ class WatchProgressRepositoryProviderMarksTest {
 
     private fun harness(
         source: WatchProgressSource = WatchProgressSource.TRAKT,
-        sourceBar: suspend () -> Double? = { null }
+        sourceBar: suspend () -> Double? = { null },
+        aniListReadRouting: Boolean = false,
+        registerAniList: Boolean = true
     ): Harness {
         val profileManager = mockk<ProfileManager>()
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
@@ -177,6 +243,24 @@ class WatchProgressRepositoryProviderMarksTest {
             providerWatched.map { contentId in it }
         }
 
+        val aniListReported = MutableStateFlow(emptySet<String>())
+        val aniList = mockk<TrackingProgressProvider>(relaxed = true)
+        every { aniList.providerId } returns TrackingProviderId.ANILIST
+        every { aniList.isAuthenticated } returns MutableStateFlow(true)
+        every { aniList.watchedMovieIds } returns aniListReported
+        every { aniList.reportedWatchedMovieIds } returns aniListReported
+        every { aniList.remoteProgressLoaded } returns MutableStateFlow(true)
+        every { aniList.allProgress } returns MutableStateFlow(emptyList())
+        every { aniList.nextUpSeeds } returns MutableStateFlow(emptyList())
+        every { aniList.watchedItems } returns MutableStateFlow(emptyList())
+        every { aniList.isWatched(any(), any(), any(), any()) } answers {
+            val contentId = firstArg<String>()
+            aniListReported.map { contentId in it }
+        }
+        every { aniList.isWatchedByVideoId(any(), any()) } returns true
+        every { provider.isWatchedByVideoId(any(), any()) } returns false
+        val ownership = FakeAniListOwnership(aniListReadRouting)
+
         val progressPreferences = mockk<WatchProgressPreferences>(relaxed = true)
         coEvery { progressPreferences.getAllRawEntries(any()) } returns emptyMap()
         every { progressPreferences.allProgress } returns flowOf(emptyList())
@@ -185,7 +269,7 @@ class WatchProgressRepositoryProviderMarksTest {
         val authManager = mockk<AuthManager>(relaxed = true)
         every { authManager.isAuthenticated } returns false
 
-        return Harness(watchedPreferences, providerWatched, providerReported) {
+        return Harness(watchedPreferences, providerWatched, providerReported, aniListReported, ownership) {
             WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
                 traktSettingsDataStore = traktSettings,
@@ -197,11 +281,14 @@ class WatchProgressRepositoryProviderMarksTest {
                 metaRepository = mockk(relaxed = true),
                 tmdbService = mockk(relaxed = true),
                 profileManager = profileManager,
-                trackingProgressProviders = TrackingProgressProviderRegistry(setOf(provider)),
+                trackingProgressProviders = TrackingProgressProviderRegistry(
+                    if (registerAniList) setOf(provider, aniList) else setOf(provider)
+                ),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
                 mutationStore = mockk(relaxed = true),
                 serverWatched = mockk(relaxed = true),
-                addonEventDispatcher = mockk(relaxed = true)
+                addonEventDispatcher = mockk(relaxed = true),
+                aniListOwnership = ownership
             )
         }
     }
@@ -226,9 +313,13 @@ class WatchProgressRepositoryProviderMarksTest {
         suspend fun WatchProgressRepositoryImpl.watchedIdsSoon(predicate: (Set<String>) -> Boolean): Boolean =
             withTimeoutOrNull(TIMEOUT_MS) { observeWatchedMovieIds().first(predicate) } != null
 
+        suspend fun WatchProgressRepositoryImpl.watchedSoon(contentId: String, expected: Boolean): Boolean =
+            withTimeoutOrNull(TIMEOUT_MS) { isWatched(contentId).first { it == expected } } != null
+
         const val VIDEO = "yt_id:abc123"
         const val MOVIE = "tt0000001"
         const val SENTINEL = "tt9999999"
+        const val ANIME_MOVIE = "mal:5114"
         const val TIMEOUT_MS = 5_000L
     }
 }
