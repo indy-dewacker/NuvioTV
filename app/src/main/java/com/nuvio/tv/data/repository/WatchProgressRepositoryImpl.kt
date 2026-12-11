@@ -1388,13 +1388,15 @@ class WatchProgressRepositoryImpl @Inject constructor(
     }
 
     override fun activeProviderOwnsCompletedHistoryProjection(): Boolean =
-        activeProgressProviderState.value
+        activeProgressProviderId
+            ?.let(trackingProgressProviders::provider)
             ?.ownsCompletedHistoryProjection == true
 
     override fun activeProviderContinueWatchingCutoffEpochMs(
         daysCap: Int,
         nowEpochMs: Long
-    ): Long? = activeProgressProviderState.value
+    ): Long? = activeProgressProviderId
+        ?.let(trackingProgressProviders::provider)
         ?.continueWatchingCutoffEpochMs(daysCap, nowEpochMs)
 
     override fun shouldUseAsNextUpSeed(progress: WatchProgress, nowEpochMs: Long): Boolean =
