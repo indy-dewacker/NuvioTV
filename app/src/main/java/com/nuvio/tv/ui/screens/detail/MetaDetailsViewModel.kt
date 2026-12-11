@@ -2740,6 +2740,12 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
+    /** Test seam: shows a loaded item without the network load the screen normally runs. */
+    @androidx.annotation.VisibleForTesting
+    internal fun showMetaForTest(meta: Meta) {
+        _uiState.update { it.copy(meta = meta) }
+    }
+
     private fun isEpisodeWatched(season: Int, episode: Int): Boolean =
         _uiState.value.episodeProgressMap[season to episode]?.isCompleted() == true
             || _uiState.value.watchedEpisodes.contains(season to episode)
