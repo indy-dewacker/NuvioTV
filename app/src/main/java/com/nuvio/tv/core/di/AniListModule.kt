@@ -4,6 +4,8 @@ import com.nuvio.tv.core.network.IPv4FirstDns
 import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.profile.ProfileScopedCredentialStore
+import com.nuvio.tv.core.server.AniListConnectServerHost
+import com.nuvio.tv.core.server.LocalAniListConnectServerHost
 import com.nuvio.tv.core.tracking.TrackingProvider
 import com.nuvio.tv.data.anilist.AndroidAniListAuthStorage
 import com.nuvio.tv.data.anilist.AniListApi
@@ -103,4 +105,7 @@ object AniListModule {
     @Provides
     @IntoSet
     fun bindTrackingProvider(provider: AniListTrackingProvider): TrackingProvider = provider
+
+    @Provides
+    fun connectServerHost(host: LocalAniListConnectServerHost): AniListConnectServerHost = host
 }

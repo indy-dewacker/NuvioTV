@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -70,6 +71,7 @@ fun TrackingSettingsContent(
     traktViewModel: TraktViewModel = hiltViewModel(),
     simklViewModel: SimklSettingsViewModel = hiltViewModel(),
     mdbListViewModel: MdbListTrackerViewModel = hiltViewModel(),
+    aniListViewModel: AniListSettingsViewModel = hiltViewModel(),
     trackingViewModel: TrackingSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null
 ) {
@@ -78,11 +80,13 @@ fun TrackingSettingsContent(
     val mdbListState by mdbListViewModel.uiState.collectAsStateWithLifecycle()
     val mdbListLibraryLists by mdbListViewModel.libraryLists.collectAsStateWithLifecycle()
     val trackingState by trackingViewModel.uiState.collectAsStateWithLifecycle()
+    val aniListState by aniListViewModel.uiState.collectAsStateWithLifecycle()
     val rewatchUpgradeRequested by trackingViewModel.rewatchUpgradeRequested.collectAsStateWithLifecycle()
     val ownTraktFocusRequester = remember { FocusRequester() }
     val traktFocusRequester = initialFocusRequester ?: ownTraktFocusRequester
     val simklFocusRequester = remember { FocusRequester() }
     val mdbListFocusRequester = remember { FocusRequester() }
+    val aniListFocusRequester = remember { FocusRequester() }
     val libraryFocusRequester = remember { FocusRequester() }
     val watchProgressFocusRequester = remember { FocusRequester() }
     val continueWatchingFocusRequester = remember { FocusRequester() }
@@ -102,8 +106,12 @@ fun TrackingSettingsContent(
     var showRewatchModeDialog by remember { mutableStateOf(false) }
     var showMdbListLibraryListsDialog by remember { mutableStateOf(false) }
 
+    // The connect page listens only while its QR dialog is open, so leaving the screen stops it.
+    StopAniListConnectOnLeave(onLeave = aniListViewModel::closeConnect)
+
     val hasOverlay = activeProvider != null ||
         disconnectProvider != null ||
+        aniListState.connect != null ||
         showLibrarySourceDialog ||
         showWatchProgressDialog ||
         showDaysCapDialog ||
@@ -144,6 +152,7 @@ fun TrackingSettingsContent(
                 TrackingFocusTarget.TRAKT -> traktFocusRequester.requestFocus()
                 TrackingFocusTarget.SIMKL -> simklFocusRequester.requestFocus()
                 TrackingFocusTarget.MDBLIST -> mdbListFocusRequester.requestFocus()
+                TrackingFocusTarget.ANILIST -> aniListFocusRequester.requestFocus()
                 TrackingFocusTarget.LIBRARY -> libraryFocusRequester.requestFocus()
                 TrackingFocusTarget.WATCH_PROGRESS -> watchProgressFocusRequester.requestFocus()
                 TrackingFocusTarget.CONTINUE_WATCHING -> continueWatchingFocusRequester.requestFocus()
@@ -159,8 +168,18 @@ fun TrackingSettingsContent(
             TrackingProviderId.TRAKT -> TrackingFocusTarget.TRAKT
             TrackingProviderId.SIMKL -> TrackingFocusTarget.SIMKL
             TrackingProviderId.MDBLIST -> TrackingFocusTarget.MDBLIST
-            // AniList has no account dialog on this screen yet.
-            TrackingProviderId.ANILIST -> return@openProvider
+            TrackingProviderId.ANILIST -> {
+                restoreFocusTarget = TrackingFocusTarget.ANILIST
+                activeProvider = null
+                when (aniListEntryAction(aniListState.authState)) {
+                    AniListEntryAction.CONFIRM_DISCONNECT -> disconnectProvider = provider
+                    AniListEntryAction.START_CONNECT -> {
+                        disconnectProvider = null
+                        aniListViewModel.startConnect()
+                    }
+                }
+                return@openProvider
+            }
         }
         activeProvider = provider
         disconnectProvider = null
@@ -213,6 +232,10 @@ fun TrackingSettingsContent(
         onTraktClick = { openProvider(TrackingProviderId.TRAKT) },
         onSimklClick = { openProvider(TrackingProviderId.SIMKL) },
         onMdbListClick = { openProvider(TrackingProviderId.MDBLIST) },
+        aniListState = aniListState,
+        aniListFocusRequester = aniListFocusRequester,
+        onAniListClick = { openProvider(TrackingProviderId.ANILIST) },
+        onAniListUseForAnimeChanged = aniListViewModel::setUseForAnime,
         onLibrarySourceClick = {
             restoreFocusTarget = TrackingFocusTarget.LIBRARY
             showLibrarySourceDialog = true
@@ -315,7 +338,7 @@ fun TrackingSettingsContent(
         NuvioDialog(
             onDismiss = {
                 disconnectProvider = null
-                activeProvider = provider
+                activeProvider = provider.takeIf { it != TrackingProviderId.ANILIST }
             },
             title = stringResource(
                 when (provider) {
@@ -341,7 +364,7 @@ fun TrackingSettingsContent(
                     text = stringResource(R.string.action_cancel),
                     onClick = {
                         disconnectProvider = null
-                        activeProvider = provider
+                        activeProvider = provider.takeIf { it != TrackingProviderId.ANILIST }
                     }
                 )
                 SettingsDialogActionButton(
@@ -352,13 +375,20 @@ fun TrackingSettingsContent(
                             TrackingProviderId.TRAKT -> traktViewModel.onDisconnectClick()
                             TrackingProviderId.SIMKL -> simklViewModel.onDisconnect()
                             TrackingProviderId.MDBLIST -> mdbListViewModel.onDisconnect()
-                            TrackingProviderId.ANILIST -> Unit
+                            TrackingProviderId.ANILIST -> aniListViewModel.disconnect()
                         }
                     },
                     primary = true
                 )
             }
         }
+    }
+
+    aniListState.connect?.let { connect ->
+        AniListConnectDialog(
+            state = connect,
+            onDismiss = aniListViewModel::closeConnect
+        )
     }
 
     if (showLibrarySourceDialog) {
@@ -572,12 +602,17 @@ internal fun TrackingSettingsOverview(
     mdbListLibraryLists: MdbListLibraryListsUiState = MdbListLibraryListsUiState(),
     onMdbListLibraryListsClick: () -> Unit = {},
     ratingsFocusRequester: FocusRequester? = null,
-    onRatingsClick: () -> Unit = {}
+    onRatingsClick: () -> Unit = {},
+    aniListState: AniListSettingsUiState = AniListSettingsUiState(),
+    aniListFocusRequester: FocusRequester? = null,
+    onAniListClick: () -> Unit = {},
+    onAniListUseForAnimeChanged: (Boolean) -> Unit = {}
 ) {
     val listState = rememberLazyListState()
     val traktPresentation = traktConnectionPresentation(traktState)
     val simklPresentation = simklConnectionPresentation(simklState)
     val mdbListPresentation = mdbListConnectionPresentation(mdbListState)
+    val aniListPresentation = aniListConnectionPresentation(aniListState)
     val traktConnected = traktState.mode == TraktConnectionMode.CONNECTED
     val traktProgressActive = trackingState.watchProgressSource == WatchProgressSource.TRAKT
 
@@ -638,6 +673,16 @@ internal fun TrackingSettingsOverview(
                             modifier = Modifier
                                 .focusRequester(mdbListFocusRequester)
                                 .testTag(TrackingSettingsTestTags.MDBLIST_PROVIDER)
+                        )
+                        SettingsActionRow(
+                            title = stringResource(R.string.anilist_name),
+                            subtitle = aniListPresentation.subtitle,
+                            value = aniListPresentation.value,
+                            valueColor = aniListPresentation.color,
+                            onClick = onAniListClick,
+                            modifier = Modifier
+                                .then(aniListFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
+                                .testTag(TrackingSettingsTestTags.ANILIST_PROVIDER)
                         )
                     }
                 }
@@ -769,6 +814,22 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
+                if (showsAniListToggle(aniListState)) {
+                    item(key = "tracking_anilist_features") {
+                        SettingsGroupCard(
+                            title = stringResource(R.string.anilist_features_title),
+                            subtitle = stringResource(R.string.anilist_features_subtitle)
+                        ) {
+                            SettingsToggleRow(
+                                title = stringResource(R.string.anilist_use_for_anime_title),
+                                subtitle = stringResource(R.string.anilist_use_for_anime_subtitle),
+                                checked = aniListState.useForAnime,
+                                onToggle = { onAniListUseForAnimeChanged(!aniListState.useForAnime) },
+                                modifier = Modifier.testTag(TrackingSettingsTestTags.ANILIST_USE_FOR_ANIME)
+                            )
+                        }
+                    }
+                }
                 if (mdbListState.isConnected) {
                     item(key = "tracking_mdblist_features") {
                         SettingsGroupCard(
@@ -878,6 +939,38 @@ private fun mdbListConnectionPresentation(state: MdbListTrackerUiState): Trackin
 }
 
 @Composable
+private fun aniListConnectionPresentation(state: AniListSettingsUiState): TrackingConnectionPresentation {
+    val resources = LocalContext.current.resources
+    val presentation = aniListEntryPresentation(
+        state = state,
+        texts = AniListEntryTexts(
+            description = stringResource(R.string.anilist_description),
+            connectedAs = { userName -> resources.getString(R.string.anilist_connected_as, userName) },
+            expires = { date -> resources.getString(R.string.anilist_expires, date) },
+            pendingChanges = { count -> resources.getQuantityString(R.plurals.anilist_pending_changes, count, count) }
+        )
+    )
+    val subtitle = presentation.subtitleLines.joinToString("\n")
+    return when (presentation.status) {
+        AniListEntryStatus.CONNECT -> TrackingConnectionPresentation(
+            subtitle = subtitle,
+            value = stringResource(R.string.anilist_connect_action),
+            color = NuvioTheme.colors.TextSecondary
+        )
+        AniListEntryStatus.CONNECTED -> TrackingConnectionPresentation(
+            subtitle = subtitle,
+            value = stringResource(R.string.tracking_status_connected),
+            color = NuvioTheme.colors.Success
+        )
+        AniListEntryStatus.RECONNECT -> TrackingConnectionPresentation(
+            subtitle = subtitle,
+            value = stringResource(R.string.anilist_reconnect),
+            color = NuvioTheme.colors.Warning
+        )
+    }
+}
+
+@Composable
 private fun watchProgressSourceLabel(source: WatchProgressSource): String = when (source) {
     WatchProgressSource.TRAKT -> stringResource(R.string.trakt_name)
     WatchProgressSource.SIMKL -> stringResource(R.string.simkl_name)
@@ -965,6 +1058,7 @@ private enum class TrackingFocusTarget {
     TRAKT,
     SIMKL,
     MDBLIST,
+    ANILIST,
     LIBRARY,
     WATCH_PROGRESS,
     CONTINUE_WATCHING,
@@ -977,6 +1071,8 @@ internal object TrackingSettingsTestTags {
     const val TRAKT_PROVIDER = "tracking_provider_trakt"
     const val SIMKL_PROVIDER = "tracking_provider_simkl"
     const val MDBLIST_PROVIDER = "tracking_provider_mdblist"
+    const val ANILIST_PROVIDER = "tracking_provider_anilist"
+    const val ANILIST_USE_FOR_ANIME = "tracking_anilist_use_for_anime"
     const val MDBLIST_LIBRARY_LISTS = "tracking_mdblist_library_lists"
     const val LIBRARY_SOURCE = "tracking_source_library"
     const val WATCH_PROGRESS_SOURCE = "tracking_source_watch_progress"
