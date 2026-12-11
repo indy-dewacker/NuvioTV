@@ -13,7 +13,7 @@ import com.nuvio.tv.data.anilist.AniListWriteQueue
 import com.nuvio.tv.data.anilist.DataStoreAniListSettingsStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Instant
-import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
@@ -121,11 +121,15 @@ class AniListSettingsViewModel @Inject constructor(
     }
 }
 
-/** The token expiry as a long date in [locale], e.g. "1 January 2027" for the UK. */
+/**
+ * The token expiry as a long date in [locale], e.g. "1 January 2027" for the UK.
+ *
+ * The date is taken in UTC, where AniList sets the expiry, so only the locale varies: a device west
+ * of UTC would otherwise show the day before.
+ */
 internal fun formatAniListExpiryDate(
     expiresAtEpochMs: Long,
-    locale: Locale = Locale.getDefault(),
-    zone: ZoneId = ZoneId.systemDefault()
+    locale: Locale = Locale.getDefault()
 ): String = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
     .withLocale(locale)
-    .format(Instant.ofEpochMilli(expiresAtEpochMs).atZone(zone))
+    .format(Instant.ofEpochMilli(expiresAtEpochMs).atZone(ZoneOffset.UTC))

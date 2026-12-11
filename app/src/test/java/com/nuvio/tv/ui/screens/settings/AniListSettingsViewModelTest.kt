@@ -13,7 +13,7 @@ import com.nuvio.tv.data.anilist.AniListSettingsStore
 import com.nuvio.tv.data.anilist.AniListWriteQueue
 import io.mockk.every
 import io.mockk.mockk
-import java.time.ZoneId
+import java.util.TimeZone
 import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -208,14 +208,19 @@ class AniListSettingsViewModelTest {
 
     @Test
     fun `the expiry is a long date in the device locale`() {
-        assertEquals(
-            "1 January 2027",
-            formatAniListExpiryDate(1_798_761_600_000L, Locale.UK, ZoneId.of("Europe/Brussels"))
-        )
-        assertEquals(
-            "January 1, 2027",
-            formatAniListExpiryDate(1_798_761_600_000L, Locale.US, ZoneId.of("UTC"))
-        )
+        assertEquals("1 January 2027", formatAniListExpiryDate(1_798_761_600_000L, Locale.UK))
+        assertEquals("January 1, 2027", formatAniListExpiryDate(1_798_761_600_000L, Locale.US))
+    }
+
+    @Test
+    fun `the expiry date does not move back a day west of UTC`() {
+        val previous = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        try {
+            assertEquals("1 January 2027", formatAniListExpiryDate(1_798_761_600_000L, Locale.UK))
+        } finally {
+            TimeZone.setDefault(previous)
+        }
     }
 
     private class FakeServerHost : AniListConnectServerHost {

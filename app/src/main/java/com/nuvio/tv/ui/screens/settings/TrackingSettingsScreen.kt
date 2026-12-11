@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,8 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -32,7 +31,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingProviderId
-import com.nuvio.tv.data.anilist.AniListAuthState
 import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressSource
@@ -109,9 +107,7 @@ fun TrackingSettingsContent(
     var showMdbListLibraryListsDialog by remember { mutableStateOf(false) }
 
     // The connect page listens only while its QR dialog is open, so leaving the screen stops it.
-    DisposableEffect(aniListViewModel) {
-        onDispose { aniListViewModel.closeConnect() }
-    }
+    StopAniListConnectOnLeave(onLeave = aniListViewModel::closeConnect)
 
     val hasOverlay = activeProvider != null ||
         disconnectProvider != null ||
@@ -173,15 +169,14 @@ fun TrackingSettingsContent(
             TrackingProviderId.SIMKL -> TrackingFocusTarget.SIMKL
             TrackingProviderId.MDBLIST -> TrackingFocusTarget.MDBLIST
             TrackingProviderId.ANILIST -> {
-                // AniList has no account dialog: a linked account goes straight to the disconnect
-                // confirmation, any other state (disconnected or needing reconnection) to the QR page.
                 restoreFocusTarget = TrackingFocusTarget.ANILIST
                 activeProvider = null
-                if (aniListState.authState is AniListAuthState.Connected) {
-                    disconnectProvider = provider
-                } else {
-                    disconnectProvider = null
-                    aniListViewModel.startConnect()
+                when (aniListEntryAction(aniListState.authState)) {
+                    AniListEntryAction.CONFIRM_DISCONNECT -> disconnectProvider = provider
+                    AniListEntryAction.START_CONNECT -> {
+                        disconnectProvider = null
+                        aniListViewModel.startConnect()
+                    }
                 }
                 return@openProvider
             }
@@ -819,7 +814,7 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
-                if (aniListState.hasAccount) {
+                if (showsAniListToggle(aniListState)) {
                     item(key = "tracking_anilist_features") {
                         SettingsGroupCard(
                             title = stringResource(R.string.anilist_features_title),
@@ -945,32 +940,30 @@ private fun mdbListConnectionPresentation(state: MdbListTrackerUiState): Trackin
 
 @Composable
 private fun aniListConnectionPresentation(state: AniListSettingsUiState): TrackingConnectionPresentation {
-    val pendingLine = state.pendingCount.takeIf { it > 0 }?.let { count ->
-        pluralStringResource(R.plurals.anilist_pending_changes, count, count)
-    }
-    return when (val auth = state.authState) {
-        AniListAuthState.Disconnected -> TrackingConnectionPresentation(
-            subtitle = stringResource(R.string.anilist_description),
+    val resources = LocalContext.current.resources
+    val presentation = aniListEntryPresentation(
+        state = state,
+        texts = AniListEntryTexts(
+            description = stringResource(R.string.anilist_description),
+            connectedAs = { userName -> resources.getString(R.string.anilist_connected_as, userName) },
+            expires = { date -> resources.getString(R.string.anilist_expires, date) },
+            pendingChanges = { count -> resources.getQuantityString(R.plurals.anilist_pending_changes, count, count) }
+        )
+    )
+    val subtitle = presentation.subtitleLines.joinToString("\n")
+    return when (presentation.status) {
+        AniListEntryStatus.CONNECT -> TrackingConnectionPresentation(
+            subtitle = subtitle,
             value = stringResource(R.string.anilist_connect_action),
             color = NuvioTheme.colors.TextSecondary
         )
-        is AniListAuthState.Connected -> TrackingConnectionPresentation(
-            subtitle = listOfNotNull(
-                stringResource(R.string.anilist_connected_as, auth.userName),
-                stringResource(R.string.anilist_expires, formatAniListExpiryDate(auth.expiresAtEpochMs)),
-                pendingLine
-            ).joinToString("\n"),
+        AniListEntryStatus.CONNECTED -> TrackingConnectionPresentation(
+            subtitle = subtitle,
             value = stringResource(R.string.tracking_status_connected),
             color = NuvioTheme.colors.Success
         )
-        is AniListAuthState.NeedsReconnection -> TrackingConnectionPresentation(
-            subtitle = listOfNotNull(
-                stringResource(R.string.anilist_connected_as, auth.userName),
-                auth.expiresAtEpochMs?.let { expiresAt ->
-                    stringResource(R.string.anilist_expires, formatAniListExpiryDate(expiresAt))
-                },
-                pendingLine
-            ).joinToString("\n"),
+        AniListEntryStatus.RECONNECT -> TrackingConnectionPresentation(
+            subtitle = subtitle,
             value = stringResource(R.string.anilist_reconnect),
             color = NuvioTheme.colors.Warning
         )
