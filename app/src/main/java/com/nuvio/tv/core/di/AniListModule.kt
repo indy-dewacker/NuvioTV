@@ -6,13 +6,16 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.profile.ProfileScopedCredentialStore
 import com.nuvio.tv.core.server.AniListConnectServerHost
 import com.nuvio.tv.core.server.LocalAniListConnectServerHost
+import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProvider
+import com.nuvio.tv.data.anilist.AndroidAniListCollectionStorage
 import com.nuvio.tv.data.anilist.AndroidAniListAuthStorage
 import com.nuvio.tv.data.anilist.AniListApi
 import com.nuvio.tv.data.anilist.AniListAuthRepository
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.AniListScrobbler
 import com.nuvio.tv.data.anilist.AniListSettingsStore
+import com.nuvio.tv.data.anilist.AniListTrackingProgressProvider
 import com.nuvio.tv.data.anilist.AniListTrackingProvider
 import com.nuvio.tv.data.anilist.AniListWriteQueue
 import com.nuvio.tv.data.anilist.DataStoreAniListSettingsStore
@@ -108,4 +111,25 @@ object AniListModule {
 
     @Provides
     fun connectServerHost(host: LocalAniListConnectServerHost): AniListConnectServerHost = host
+
+    @Provides
+    @Singleton
+    fun progressProvider(
+        api: AniListApi,
+        auth: AniListAuthRepository,
+        writeQueue: AniListWriteQueue,
+        factory: ProfileDataStoreFactory,
+        profiles: ProfileManager
+    ): AniListTrackingProgressProvider = AniListTrackingProgressProvider(
+        api = api,
+        auth = auth,
+        writeQueue = writeQueue,
+        storage = AndroidAniListCollectionStorage(factory),
+        activeProfileId = profiles.activeProfileId,
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    )
+
+    @Provides
+    @IntoSet
+    fun bindProgressProvider(provider: AniListTrackingProgressProvider): TrackingProgressProvider = provider
 }

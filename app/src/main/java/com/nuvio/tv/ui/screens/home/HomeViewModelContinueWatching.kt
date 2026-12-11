@@ -2501,7 +2501,13 @@ internal fun resolveNextUpVideoFromMeta(
         }
     }
 
-    if (watchedIndex < 0) {
+    // A tracker that counts episodes from 1 (AniList) seeds an untouched entry at episode 0: its next
+    // episode is the first one of that season.
+    val firstOfSeedSeason = if (watchedIndex < 0 && seedEpisode == 0) {
+        episodes.indexOfFirst { it.season == seedSeason }
+    } else -1
+
+    if (watchedIndex < 0 && firstOfSeedSeason < 0) {
         logNextUpDecision(
             "drop contentId=${progress.contentId} name=${progress.name} reason=seed-not-found-in-meta seed=${seedSeason}x${seedEpisode}"
         )
@@ -2509,8 +2515,9 @@ internal fun resolveNextUpVideoFromMeta(
     }
 
     val todayLocal = LocalDate.now(ZoneId.systemDefault())
-    val watchedEpisodeSeason = episodes[watchedIndex].season
-    val nextVideo = episodes.drop(watchedIndex + 1).firstOrNull { video ->
+    val watchedEpisodeSeason = if (watchedIndex >= 0) episodes[watchedIndex].season else seedSeason
+    val nextFrom = if (watchedIndex >= 0) watchedIndex + 1 else firstOfSeedSeason
+    val nextVideo = episodes.drop(nextFrom).firstOrNull { video ->
         if (video.season in progress.excludedNextUpSeasons) return@firstOrNull false
         val releaseDate = parseEpisodeReleaseDate(video.released)
         val isSeasonRollover = video.season != watchedEpisodeSeason
