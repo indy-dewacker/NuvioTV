@@ -24,48 +24,34 @@ data class AniListQueuedWrite(
 )
 
 /** Per-profile, persistent, ordered queue holding at most one write per entry key. */
-interface AniListWriteQueueStorage {
-    suspend fun read(profileId: Int): List<AniListQueuedWrite>
-
-    /** Replaces any write already queued for the same entry, and appends [write] at the end. */
-    suspend fun put(profileId: Int, write: AniListQueuedWrite)
-
-    /** Removes [write] only while it is still the one queued for its entry. */
-    suspend fun remove(profileId: Int, write: AniListQueuedWrite)
-
-    suspend fun removeEntry(profileId: Int, entryKey: String)
-
-    suspend fun clear(profileId: Int)
-
-    fun count(profileId: Int): Flow<Int>
-}
-
 class DataStoreAniListWriteQueueStorage(
     private val storeFor: (profileId: Int) -> DataStore<Preferences>
-) : AniListWriteQueueStorage {
+) {
     private val json = Json { ignoreUnknownKeys = true }
     private val serializer = ListSerializer(AniListQueuedWrite.serializer())
 
-    override suspend fun read(profileId: Int): List<AniListQueuedWrite> =
+    suspend fun read(profileId: Int): List<AniListQueuedWrite> =
         decode(storeFor(profileId).data.first())
 
-    override suspend fun put(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
+    /** Replaces any write already queued for the same entry, and appends [write] at the end. */
+    suspend fun put(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
         queue.filterNot { it.entryKey == write.entryKey } + write
     }
 
-    override suspend fun remove(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
+    /** Removes [write] only while it is still the one queued for its entry. */
+    suspend fun remove(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
         queue.filterNot { it == write }
     }
 
-    override suspend fun removeEntry(profileId: Int, entryKey: String) = update(profileId) { queue ->
+    suspend fun removeEntry(profileId: Int, entryKey: String) = update(profileId) { queue ->
         queue.filterNot { it.entryKey == entryKey }
     }
 
-    override suspend fun clear(profileId: Int) {
+    suspend fun clear(profileId: Int) {
         storeFor(profileId).edit { preferences -> preferences.remove(QUEUE_KEY) }
     }
 
-    override fun count(profileId: Int): Flow<Int> =
+    fun count(profileId: Int): Flow<Int> =
         storeFor(profileId).data.map { decode(it).size }.distinctUntilChanged()
 
     private suspend fun update(profileId: Int, transform: (List<AniListQueuedWrite>) -> List<AniListQueuedWrite>) {

@@ -114,6 +114,6 @@ class FakeAniListApi : AniListApi {
 class InMemoryQueueStores {
     val stores = mutableMapOf<Int, TestPreferencesStore>()
 
-    fun storage(): AniListWriteQueueStorage =
+    fun storage(): DataStoreAniListWriteQueueStorage =
         DataStoreAniListWriteQueueStorage { profileId -> stores.getOrPut(profileId) { TestPreferencesStore() } }
 }

@@ -24,7 +24,7 @@ import kotlinx.coroutines.sync.withLock
 class DefaultAniListWriteQueue(
     private val api: AniListApi,
     private val auth: AniListAuthRepository,
-    private val storage: AniListWriteQueueStorage,
+    private val storage: DataStoreAniListWriteQueueStorage,
     activeProfileId: StateFlow<Int>,
     scope: CoroutineScope,
     private val warn: (String) -> Unit = { message -> Log.w(TAG, message) }
@@ -107,19 +107,21 @@ class DefaultAniListWriteQueue(
             Outcome.DONE
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (error: AniListApiException.Unauthorized) {
-            auth.markNeedsReconnection(scope.profileId)
-            Outcome.RETRY
-        } catch (error: AniListApiException.Network) {
-            Outcome.RETRY
-        } catch (error: AniListApiException.RateLimited) {
-            Outcome.RETRY
-        } catch (error: AniListApiException.Server) {
-            Outcome.RETRY
-        } catch (error: AniListApiException.Invalid) {
-            // A request AniList refuses as such will be refused again; keeping it would block the queue.
-            warn("AniList refused the write for ${write.entryKey}: ${error.message}")
-            Outcome.DONE
+        } catch (error: AniListApiException) {
+            when (error) {
+                is AniListApiException.Unauthorized -> {
+                    auth.markNeedsReconnection(scope.profileId)
+                    Outcome.RETRY
+                }
+                is AniListApiException.Invalid -> {
+                    // A request AniList refuses as such will be refused again; keeping it would block the queue.
+                    warn("AniList refused the write for ${write.entryKey}: ${error.message}")
+                    Outcome.DONE
+                }
+                is AniListApiException.Network,
+                is AniListApiException.RateLimited,
+                is AniListApiException.Server -> Outcome.RETRY
+            }
         }
     }
 
