@@ -64,6 +64,48 @@ class AniListWriteQueueTest {
     }
 
     @Test
+    fun `a lower watch that AniList already covers keeps a queued higher watch`() = runTest(UnconfinedTestDispatcher()) {
+        // AniList progress is 5; watching episode 6 fails and is queued.
+        api.anime(5114L, status = AniListStatus.CURRENT, progress = 5)
+        val queue = queue()
+        api.saveFailures += network()
+        queue.watch("mal:5114", 6)
+
+        // A rewatch of episode 3 needs no write, so it is DONE at once.
+        queue.watch("mal:5114", 3)
+
+        assertEquals(listOf("mal:5114" to AniListWriteEvent.Watched(6)), queue.queued())
+        queue.drain(1)
+        assertEquals(listOf(saved(6)), api.saves)
+    }
+
+    @Test
+    fun `a lower watch queued offline keeps a queued higher watch`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        api.saveFailures += network()
+        queue.watch("mal:5114", 6)
+        api.saveFailures += network()
+        queue.watch("mal:5114", 3)
+
+        assertEquals(listOf("mal:5114" to AniListWriteEvent.Watched(6)), queue.queued())
+
+        auth.markNeedsReconnection(1)
+        queue.watch("mal:5114", 4)
+        assertEquals(listOf("mal:5114" to AniListWriteEvent.Watched(6)), queue.queued())
+    }
+
+    @Test
+    fun `an unmark supersedes a queued higher watch`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        api.saveFailures += network()
+        queue.watch("mal:5114", 6)
+        api.saveFailures += network()
+        queue.submit(1, "mal:5114", AniListWriteEvent.Unmarked(2))
+
+        assertEquals(listOf("mal:5114" to AniListWriteEvent.Unmarked(2)), queue.queued())
+    }
+
+    @Test
     fun `a drain at app start writes the queued item and empties the queue`() = runTest(UnconfinedTestDispatcher()) {
         api.saveFailures += network()
         queue().watch("mal:5114", 3)

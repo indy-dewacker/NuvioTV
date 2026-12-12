@@ -68,4 +68,15 @@ fun planAniListWrite(event: AniListWriteEvent, media: AniListMedia): AniListPlan
     }
 }
 
+/**
+ * Whether [newer] replaces [queued] for the same entry. Watches never move progress backwards, so a
+ * queued episode watch gives way only to an unmark or to a watch of the same or a later episode.
+ */
+fun aniListEventSupersedes(newer: AniListWriteEvent, queued: AniListWriteEvent): Boolean {
+    if (newer !is AniListWriteEvent.Watched || queued !is AniListWriteEvent.Watched) return true
+    val newerEpisode = newer.episode ?: return true
+    val queuedEpisode = queued.episode ?: return true
+    return newerEpisode >= queuedEpisode
+}
+
 private const val MOVIE_FORMAT = "MOVIE"

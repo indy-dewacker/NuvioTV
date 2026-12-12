@@ -33,9 +33,17 @@ class DataStoreAniListWriteQueueStorage(
     suspend fun read(profileId: Int): List<AniListQueuedWrite> =
         decode(storeFor(profileId).data.first())
 
-    /** Replaces any write already queued for the same entry, and appends [write] at the end. */
+    /**
+     * Replaces the write already queued for the same entry and appends [write] at the end, unless the
+     * queued one is a later watch ([aniListEventSupersedes]): then the queue stays as it is.
+     */
     suspend fun put(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
-        queue.filterNot { it.entryKey == write.entryKey } + write
+        val queued = queue.firstOrNull { it.entryKey == write.entryKey }
+        if (queued != null && !aniListEventSupersedes(write.event, queued.event)) {
+            queue
+        } else {
+            queue.filterNot { it.entryKey == write.entryKey } + write
+        }
     }
 
     /** Removes [write] only while it is still the one queued for its entry. */
@@ -43,8 +51,9 @@ class DataStoreAniListWriteQueueStorage(
         queue.filterNot { it == write }
     }
 
-    suspend fun removeEntry(profileId: Int, entryKey: String) = update(profileId) { queue ->
-        queue.filterNot { it.entryKey == entryKey }
+    /** Removes the write queued for [write]'s entry when [write], now confirmed, supersedes it. */
+    suspend fun removeSupersededBy(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
+        queue.filterNot { it.entryKey == write.entryKey && aniListEventSupersedes(write.event, it.event) }
     }
 
     suspend fun clear(profileId: Int) {

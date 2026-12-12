@@ -62,8 +62,8 @@ class DefaultAniListWriteQueue(
             return@withLock
         }
         when (send(scope, write)) {
-            // An older event for the same entry is superseded by this one.
-            Outcome.DONE -> storage.removeEntry(profileId, entryKey)
+            // An older event for the same entry is superseded by this one, unless it is a later watch.
+            Outcome.DONE -> storage.removeSupersededBy(profileId, write)
             Outcome.RETRY -> storage.put(profileId, write)
         }
     }

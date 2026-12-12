@@ -46,7 +46,9 @@ class StartupSyncServiceAniListDrainTest {
             aniListWriteQueue = queue
         )
 
-        coVerify(timeout = 500, exactly = 0) { queue.drain(any()) }
+        // The service starts its work on Dispatchers.IO: give it time to drain too early, if it would.
+        Thread.sleep(500)
+        coVerify(exactly = 0) { queue.drain(any()) }
 
         ready.value = true
 
