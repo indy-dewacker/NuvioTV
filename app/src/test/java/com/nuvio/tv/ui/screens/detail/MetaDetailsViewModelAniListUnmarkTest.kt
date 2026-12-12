@@ -7,13 +7,24 @@ import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.data.anilist.AniListAuthState
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.isAniListOwned
+import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.TraktSettingsDataStore
+import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.local.WatchedItemsPreferences
+import com.nuvio.tv.data.local.WatchedSeriesStateHolder
+import com.nuvio.tv.data.simkl.SimklAuthRepository
+import com.nuvio.tv.data.simkl.SimklAuthState
+import com.nuvio.tv.data.simkl.SimklSyncRepository
+import com.nuvio.tv.data.simkl.SimklSyncState
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.MDBListSettings
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coVerify
 import io.mockk.every
@@ -22,6 +33,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -156,16 +168,34 @@ class MetaDetailsViewModelAniListUnmarkTest {
         every { backgroundTrailer.pendingTransfer(any()) } returns null
         val trailerPool = mockk<com.nuvio.tv.core.player.TrailerPlayerPool>(relaxed = true)
         every { trailerPool.peekHandoff(any()) } returns null
+        // A relaxed mock's generic StateFlow.value is an erased Object, so every StateFlow the
+        // ViewModel reads by value gets a real one; otherwise init throws on Dispatchers.Main and the
+        // next coroutine test in the JVM fails with UncaughtExceptionsBeforeTest.
+        val simklSyncRepository = mockk<SimklSyncRepository>(relaxed = true)
+        every { simklSyncRepository.state } returns MutableStateFlow(SimklSyncState())
+        val simklAuthRepository = mockk<SimklAuthRepository>(relaxed = true)
+        every { simklAuthRepository.state } returns MutableStateFlow(SimklAuthState())
+        val traktSettingsDataStore = mockk<TraktSettingsDataStore>(relaxed = true)
+        every { traktSettingsDataStore.watchProgressSource } returns MutableStateFlow(WatchProgressSource.TRAKT)
+        // A real holder: its updateWithValidation default argument reads a field a mock leaves null.
+        val watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager)
+        // loadMeta reads these with first(), which throws on a relaxed mock's empty flow.
+        val mdbListSettingsDataStore = mockk<MDBListSettingsDataStore>(relaxed = true)
+        every { mdbListSettingsDataStore.settings } returns flowOf(MDBListSettings())
+        val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true)
+        every { layoutPreferenceDataStore.preferExternalMetaAddonDetail } returns MutableStateFlow(false)
+        val metaRepository = mockk<MetaRepository>(relaxed = true)
+        every { metaRepository.getMetaFromAllAddons(any(), any(), any()) } returns emptyFlow()
 
         val viewModel = MetaDetailsViewModel(
             context = mockk(relaxed = true),
-            metaRepository = mockk(relaxed = true),
+            metaRepository = metaRepository,
             tmdbSettingsDataStore = mockk(relaxed = true),
             tmdbService = mockk(relaxed = true),
             tmdbMetadataService = mockk(relaxed = true),
             imdbEpisodeRatingsRepository = mockk(relaxed = true),
             mdbListRepository = mockk(relaxed = true),
-            mdbListSettingsDataStore = mockk(relaxed = true),
+            mdbListSettingsDataStore = mdbListSettingsDataStore,
             libraryRepository = mockk(relaxed = true),
             watchProgressRepository = repository,
             watchedItemsPreferences = WatchedItemsPreferences(factory, profileManager),
@@ -176,18 +206,18 @@ class MetaDetailsViewModelAniListUnmarkTest {
             traktAuthDataStore = mockk(relaxed = true),
             traktCommentsService = mockk(relaxed = true),
             traktRelatedService = mockk(relaxed = true),
-            traktSettingsDataStore = mockk(relaxed = true),
+            traktSettingsDataStore = traktSettingsDataStore,
             simklRelatedService = mockk(relaxed = true),
-            simklAuthRepository = mockk(relaxed = true),
-            layoutPreferenceDataStore = mockk(relaxed = true),
+            simklAuthRepository = simklAuthRepository,
+            layoutPreferenceDataStore = layoutPreferenceDataStore,
             episodeShuffleStore = mockk(relaxed = true),
             episodeShuffle = mockk(relaxed = true),
             playerSettingsDataStore = mockk(relaxed = true),
             profileManager = profileManager,
             metaDetailsSessionState = mockk(relaxed = true),
-            watchedSeriesStateHolder = mockk(relaxed = true),
+            watchedSeriesStateHolder = watchedSeriesStateHolder,
             posterOptions = mockk(relaxed = true),
-            simklSyncRepository = mockk(relaxed = true),
+            simklSyncRepository = simklSyncRepository,
             simklTrackingHistoryWriter = mockk(relaxed = true),
             aniListOwnership = RuleOwnership(useAniListForAnime),
             savedStateHandle = SavedStateHandle(mapOf("itemId" to PARENT, "itemType" to "series"))
