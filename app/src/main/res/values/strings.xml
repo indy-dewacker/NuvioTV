@@ -3656,4 +3656,37 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clips</item>
     </plurals>
+    <string name="anilist_name">AniList</string>
+    <string name="anilist_disconnect_title">Disconnect AniList?</string>
+    <string name="anilist_disconnect_subtitle">Stop sending anime watch updates from this profile. Your AniList list is kept.</string>
+    <string name="anilist_unmark_episode_title">Mark unwatched on AniList?</string>
+    <string name="anilist_unmark_episode_message">%1$s will be marked unwatched. AniList keeps a single progress count, so every later episode will also be marked unwatched on AniList.</string>
+    <string name="anilist_unmark_season_title">Mark season unwatched on AniList?</string>
+    <string name="anilist_unmark_season_message">Season %1$d will be marked unwatched. Its progress on AniList will be lowered.</string>
+    <string name="anilist_unmark_confirm">Mark unwatched</string>
+    <string name="anilist_description">Connect AniList to track the anime you watch.</string>
+    <string name="anilist_connected_as">Connected as %1$s</string>
+    <string name="anilist_expires">Expires %1$s</string>
+    <string name="anilist_reconnect">Reconnect AniList</string>
+    <string name="anilist_connect_action">Connect</string>
+    <plurals name="anilist_pending_changes">
+        <item quantity="one">%1$d change waiting to sync to AniList</item>
+        <item quantity="other">%1$d changes waiting to sync to AniList</item>
+    </plurals>
+    <string name="anilist_features_title">AniList</string>
+    <string name="anilist_features_subtitle">Choose how this profile uses AniList.</string>
+    <string name="anilist_use_for_anime_title">Use AniList for anime</string>
+    <string name="anilist_use_for_anime_subtitle">Track anime on AniList instead of the other trackers.</string>
+    <string name="anilist_connect_title">Connect AniList</string>
+    <string name="anilist_connect_instruction">Scan the QR code with your phone, or open this address on a device on the same network. Then follow the steps on the page.</string>
+    <string name="cd_anilist_qr">QR code to connect AniList</string>
+    <string name="anilist_connect_web_step_open">1. Open AniList, sign in and approve NuvioTV.</string>
+    <string name="anilist_connect_web_step_paste">2. Copy the token AniList shows and paste it below.</string>
+    <string name="anilist_connect_web_open">Open AniList</string>
+    <string name="anilist_connect_web_token_label">AniList token</string>
+    <string name="anilist_connect_web_submit">Connect</string>
+    <string name="anilist_connect_web_error_connection">Could not reach the TV. Check that it is still showing the QR code.</string>
+    <string name="anilist_connect_error_empty">Paste the token from AniList first.</string>
+    <string name="anilist_connect_error_failed">Could not connect AniList: %1$s</string>
+    <string name="anilist_connect_success">Connected as %1$s. You can close this page.</string>
 </resources>

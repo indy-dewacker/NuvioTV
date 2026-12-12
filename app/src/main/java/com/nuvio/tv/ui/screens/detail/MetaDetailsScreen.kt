@@ -1206,6 +1206,15 @@ fun MetaDetailsScreen(
             )
         }
 
+        val aniListUnmark by viewModel.aniListUnmarkConfirmation.collectAsStateWithLifecycle()
+        aniListUnmark?.let { request ->
+            AniListUnmarkConfirmationDialog(
+                request = request,
+                onConfirm = { viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed) },
+                onDismiss = { viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkCancelled) }
+            )
+        }
+
         if (uiState.removalConfirmations.isNotEmpty()) {
             TrackingRemovalConfirmationDialog(
                 itemTitle = uiState.meta?.name.orEmpty(),

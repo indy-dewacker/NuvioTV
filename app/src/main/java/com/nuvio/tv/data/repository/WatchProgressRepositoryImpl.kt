@@ -7,6 +7,7 @@ import com.nuvio.tv.core.sync.WatchStateMutationStore
 import com.nuvio.tv.core.sync.WatchedItemsSyncService
 import android.os.SystemClock
 import android.util.Log
+import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.local.WatchProgressPreferences
@@ -19,10 +20,12 @@ import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.domain.model.WatchedMutationKey
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
+import com.nuvio.tv.core.tracking.TrackingHistoryWriter
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
+import com.nuvio.tv.core.tracking.RoutedTrackingProgressProvider
 import com.nuvio.tv.core.tracking.mergeProgressProjectionWithRetainedLocal
 import com.nuvio.tv.core.tracking.mergeWatchedEpisodeProjection
 import com.nuvio.tv.core.tracking.TrackingProviderId
@@ -146,6 +149,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
     private val mutationStore: WatchStateMutationStore,
     private val serverWatched: ServerWatched,
     private val addonEventDispatcher: AddonEventDispatcher,
+    private val aniListOwnership: AniListOwnership,
 ) : WatchProgressRepository {
     companion object {
         private const val TAG = "WatchProgressRepo"
@@ -392,17 +396,32 @@ class WatchProgressRepositoryImpl @Inject constructor(
     ) { states -> states.toMap() }
     @Volatile private var activeProgressProviderId: TrackingProviderId? = null
 
+    /**
+     * The profile's source, merged with AniList's anime reads while AniList read routing is on and
+     * the source is a tracker (ADR-0001). Nuvio Sync stays the local path.
+     */
     @OptIn(FlowPreview::class)
     private val activeProgressProviderState: StateFlow<TrackingProgressProvider?> = combine(
         traktSettingsDataStore.watchProgressSource,
-        progressProviderConnections
-    ) { requested, connections ->
-        effectiveWatchProgressSource(requested) { providerId -> connections[providerId] == true }
+        progressProviderConnections,
+        aniListOwnership.readRoutingActive
+    ) { requested, connections, aniListReadRouting ->
+        val base = effectiveWatchProgressSource(requested) { providerId -> connections[providerId] == true }
             .providerId
             ?.let(trackingProgressProviders::provider)
-    }.debounce { provider ->
-        if (provider == null) 100L else 0L
+        val aniList = trackingProgressProviders.provider(TrackingProviderId.ANILIST)
+            ?.takeIf { aniListReadRouting && base != null && base.providerId != TrackingProviderId.ANILIST }
+        base to aniList
+    }.debounce { (base, _) ->
+        if (base == null) 100L else 0L
     }.distinctUntilChanged()
+        .map { (base, aniList) ->
+            if (base != null && aniList != null) {
+                RoutedTrackingProgressProvider(base, aniList, aniListOwnership::isAniListContentId)
+            } else {
+                base
+            }
+        }
         .stateIn(syncScope, SharingStarted.Eagerly, null)
 
     init {
@@ -786,8 +805,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
     }
 
     override fun isWatchedByVideoId(videoId: String, episode: Int): Boolean? {
-        val providerId = activeProgressProviderId ?: return null
-        return trackingProgressProviders.provider(providerId)?.isWatchedByVideoId(videoId, episode)
+        return activeProgressProviderState.value?.isWatchedByVideoId(videoId, episode)
     }
 
     override fun isWatched(contentId: String, videoId: String?, season: Int?, episode: Int?): Flow<Boolean> {
@@ -1292,19 +1310,8 @@ class WatchProgressRepositoryImpl @Inject constructor(
     ) {
         val items = items.filterNot { ServerItemRef.isServerId(it.media.catalog?.contentId) }
         if (items.isEmpty()) return
-        val connectedIds = connectedProgressProviders().mapTo(mutableSetOf()) { it.providerId }
-        supervisorScope {
-            trackingHistoryWriters.writers()
-                .filter { writer -> writer.providerId in connectedIds }
-                .map { writer ->
-                    async {
-                        runCatching { writer.addToHistory(profileId, items) }
-                            .onFailure { error ->
-                                Log.w(TAG, "Failed ${writer.providerId.storageId} history add", error)
-                            }
-                    }
-                }
-                .forEach { operation -> operation.await() }
+        routeHistoryWrites(items, TrackingHistoryItem::media, "history add") { writer, part ->
+            writer.addToHistory(profileId, part)
         }
     }
 
@@ -1314,15 +1321,43 @@ class WatchProgressRepositoryImpl @Inject constructor(
     ) {
         val items = items.filterNot { ServerItemRef.isServerId(it.catalog?.contentId) }
         if (items.isEmpty()) return
-        val connectedIds = connectedProgressProviders().mapTo(mutableSetOf()) { it.providerId }
+        routeHistoryWrites(items, { it }, "history removal") { writer, part ->
+            writer.removeFromHistory(profileId, part)
+        }
+    }
+
+    /**
+     * Splits a history write per item (ADR-0001). AniList-owned items go to the AniList writer only,
+     * and are dropped when none is registered. The rest go to the other connected trackers' writers.
+     * Each writer runs isolated, so one failing never stops the others.
+     */
+    private suspend fun <T> routeHistoryWrites(
+        items: List<T>,
+        mediaOf: (T) -> TrackingMediaReference,
+        label: String,
+        write: suspend (TrackingHistoryWriter, List<T>) -> Unit
+    ) {
+        val (owned, others) = items.partition { aniListOwnership.ownsWrite(mediaOf(it)) }
+        val targets = buildList {
+            if (owned.isNotEmpty()) {
+                trackingHistoryWriters.writer(TrackingProviderId.ANILIST)?.let { add(it to owned) }
+            }
+            if (others.isNotEmpty()) {
+                val connectedIds = connectedProgressProviders().mapTo(mutableSetOf()) { it.providerId }
+                trackingHistoryWriters.writers()
+                    .filter { writer ->
+                        writer.providerId != TrackingProviderId.ANILIST && writer.providerId in connectedIds
+                    }
+                    .forEach { add(it to others) }
+            }
+        }
         supervisorScope {
-            trackingHistoryWriters.writers()
-                .filter { writer -> writer.providerId in connectedIds }
-                .map { writer ->
+            targets
+                .map { (writer, part) ->
                     async {
-                        runCatching { writer.removeFromHistory(profileId, items) }
+                        runCatching { write(writer, part) }
                             .onFailure { error ->
-                                Log.w(TAG, "Failed ${writer.providerId.storageId} history removal", error)
+                                Log.w(TAG, "Failed ${writer.providerId.storageId} $label", error)
                             }
                     }
                 }
@@ -1345,8 +1380,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
     }
 
     override fun isDroppedShow(contentId: String): Boolean {
-        return activeProgressProviderId
-            ?.let(trackingProgressProviders::provider)
+        return activeProgressProviderState.value
             ?.isHiddenFromProgress(contentId) == true
     }
 
@@ -1384,8 +1418,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
         ?.continueWatchingCutoffEpochMs(daysCap, nowEpochMs)
 
     override fun shouldUseAsNextUpSeed(progress: WatchProgress, nowEpochMs: Long): Boolean =
-        activeProgressProviderId
-            ?.let(trackingProgressProviders::provider)
+        activeProgressProviderState.value
             ?.shouldUseAsNextUpSeed(progress, nowEpochMs)
             ?: progress.isCompleted()
 
