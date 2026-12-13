@@ -880,6 +880,15 @@ class WatchProgressRepositoryImpl @Inject constructor(
         return activeProgressProvider()?.showIdSiblings().orEmpty()
     }
 
+    override suspend fun aniListCompletedSeries(contentIds: Collection<String>): Set<String> {
+        if (!aniListOwnership.readRoutingActive.value) return emptySet()
+        val aniList = trackingProgressProviders.provider(TrackingProviderId.ANILIST) ?: return emptySet()
+        // AniList answers a title-level isWatched only for a COMPLETED entry.
+        return contentIds.filterTo(linkedSetOf()) { contentId ->
+            isAniListContent(contentId) && aniList.isWatched(contentId, null, null, null).first()
+        }
+    }
+
     override fun isWatchedByVideoId(videoId: String, episode: Int): Boolean? {
         return activeProgressProviderState.value?.isWatchedByVideoId(videoId, episode)
     }

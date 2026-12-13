@@ -106,6 +106,23 @@ class WatchProgressRepositoryLocalAniListReadsTest {
         assertFalse(ANIME_MOVIE in harness.repository.observeWatchedMovieIds().first())
     }
 
+    @Test
+    fun `only anime series AniList completed are reported completed`() = runBlocking {
+        val harness = harness()
+
+        assertEquals(
+            setOf(ANIME_COMPLETED_SERIES),
+            harness.repository.aniListCompletedSeries(listOf(ANIME_COMPLETED_SERIES, ANIME_SERIES, LOCAL_SERIES))
+        )
+    }
+
+    @Test
+    fun `with AniList read routing off no series is reported completed`() = runBlocking {
+        val harness = harness(aniListReadRouting = false)
+
+        assertEquals(emptySet<String>(), harness.repository.aniListCompletedSeries(listOf(ANIME_COMPLETED_SERIES)))
+    }
+
     private class Harness(val repository: WatchProgressRepositoryImpl)
 
     private fun harness(
@@ -138,7 +155,11 @@ class WatchProgressRepositoryLocalAniListReadsTest {
         every { aniList.isWatched(any(), any(), any(), any()) } answers {
             val contentId = firstArg<String>()
             val episode = arg<Int?>(3)
-            flowOf(contentId == ANIME_SERIES && episode != null && episode <= 3)
+            // Title level: every series but the CURRENT one is a COMPLETED entry here, even a tt id the
+            // repository must not ask about.
+            flowOf(
+                if (episode == null) contentId != ANIME_SERIES else contentId == ANIME_SERIES && episode <= 3
+            )
         }
         coEvery { aniList.watchedShowEpisodes() } returns mapOf(ANIME_SERIES to setOf(1 to 1, 1 to 2, 1 to 3))
         val ownership = FakeAniListOwnership(aniListReadRouting)
@@ -210,6 +231,7 @@ class WatchProgressRepositoryLocalAniListReadsTest {
 
         const val ANIME_SERIES = "mal:40001"
         const val ANIME_MOVIE = "mal:40002"
+        const val ANIME_COMPLETED_SERIES = "mal:11061"
         const val LOCAL_SERIES = "tt0000002"
         const val TIMEOUT_MS = 5_000L
     }

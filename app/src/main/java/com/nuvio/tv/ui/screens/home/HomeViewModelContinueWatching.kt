@@ -7,6 +7,8 @@ import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.tracking.RewatchRunPosition
 import com.nuvio.tv.core.player.PlayerSessionTracker
 import com.nuvio.tv.core.util.isEpisodeReleaseAired
+import com.nuvio.tv.data.local.WatchedSeriesStateHolder
+import com.nuvio.tv.domain.repository.WatchProgressRepository
 import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
 import com.nuvio.tv.core.util.selectEpisodeReleaseValue
 import com.nuvio.tv.data.repository.AddonEpisodeAirDate
@@ -810,6 +812,11 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                         return@launch
                     }
                     cwLastBadgeEpisodeKeys = currentKeys.toSet()
+                    expireVerdictsOfAniListCompletedSeries(
+                        fullyWatchedSeriesIds,
+                        watchProgressRepository,
+                        currentKeys
+                    )
 
                     val showIdSiblings = watchProgressRepository.getShowIdSiblings()
                     cwLastShowIdSiblings = showIdSiblings
@@ -3081,6 +3088,27 @@ private fun HomeViewModel.clearStaleFullyWatchedForAiredNextUp(
             }
         }
     }
+}
+
+/**
+ * Expires the badge verdict of the series in [watchedSeriesIds] that AniList reports completed but
+ * that hold no fully-watched badge, so the badge pipeline resolves them again. A "not fully watched"
+ * verdict is kept until a new release, and a series completed on AniList since then is no Next Up
+ * seed that would revisit it. Returns the expired ids.
+ */
+internal suspend fun expireVerdictsOfAniListCompletedSeries(
+    holder: WatchedSeriesStateHolder,
+    watchProgressRepository: WatchProgressRepository,
+    watchedSeriesIds: Collection<String>
+): Set<String> {
+    val fullyWatched = holder.fullyWatchedSeriesIds.value
+    val completed = watchProgressRepository.aniListCompletedSeries(
+        watchedSeriesIds.filter { contentId ->
+            contentId !in fullyWatched && holder.isSeriesValidationFresh(contentId)
+        }
+    )
+    holder.clearValidationStateFor(completed)
+    return completed
 }
 
 private fun HomeViewModel.publishBadgeUpdate(
