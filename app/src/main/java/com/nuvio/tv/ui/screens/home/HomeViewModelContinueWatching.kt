@@ -800,93 +800,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                 // Resolve meta for all series with watched episodes and evaluate badges.
                 // Uses getWatchedShowEpisodes() as the single source of truth.
                 launch(Dispatchers.IO) {
-                    val allWatchedEpisodes = watchProgressRepository.getWatchedShowEpisodes()
-
-                    // Skip badge evaluation if watched episodes haven't changed since
-                    // last cycle (e.g. position save triggered pipeline restart).
-                    val currentKeys = allWatchedEpisodes.keys
-                    if (currentKeys == cwLastBadgeEpisodeKeys) {
-                        // Keys unchanged — just re-run publishBadgeUpdate with cached data
-                        // in case in-memory badge episode cache was populated by a prior cycle.
-                        publishBadgeUpdate(allWatchedEpisodes)
-                        return@launch
-                    }
-                    cwLastBadgeEpisodeKeys = currentKeys.toSet()
-                    expireVerdictsOfAniListCompletedSeries(
-                        fullyWatchedSeriesIds,
-                        watchProgressRepository,
-                        currentKeys
-                    )
-
-                    val showIdSiblings = watchProgressRepository.getShowIdSiblings()
-                    cwLastShowIdSiblings = showIdSiblings
-
-                    // Deduplicate IDs using Trakt's sibling mapping (IMDB ↔ TMDB from
-                    // the same show). Resolve meta once per show, then cross-cache the
-                    // result under all sibling IDs. When multiple TMDB shows share the
-                    // same IMDB (e.g. Trakt season splits), they have separate Trakt
-                    // entries with distinct sibling sets, so they won't collide.
-                    val resolvableIds = allWatchedEpisodes.keys.filter { contentId ->
-                        if (contentId.startsWith("trakt:")) return@filter false
-                        val cacheKey = "series:$contentId"
-                        synchronized(cwBadgeEpisodeCache) {
-                            !cwBadgeEpisodeCache.containsKey(cacheKey) &&
-                                !cwBadgeEpisodeCache.containsKey("tv:$contentId")
-                        }
-                    }
-                    // Build groups from sibling map: cluster IDs that belong to the same show.
-                    val visited = mutableSetOf<String>()
-                    // IDs with ambiguous siblings (shared IMDB across multiple shows)
-                    // must not be pulled into other groups via cross-caching.
-                    val ambiguousIds = showIdSiblings.entries
-                        .filter { "__ambiguous__" in it.value }
-                        .map { it.key }
-                        .toSet()
-                    val idGroups = mutableListOf<List<String>>()
-                    for (id in resolvableIds) {
-                        if (id in visited) continue
-                        val siblings = showIdSiblings[id]
-                        val group = if (siblings != null && "__ambiguous__" !in siblings) {
-                            val cluster = (siblings + id)
-                                .filter { it in resolvableIds && !it.startsWith("trakt:") && it !in ambiguousIds }
-                            if (cluster.isEmpty()) listOf(id)
-                            else cluster.sortedBy { if (it.startsWith("tt")) 0 else 1 }
-                        } else {
-                            listOf(id)
-                        }
-                        visited.addAll(group)
-                        idGroups.add(group)
-                    }
-                    val staleGroups = idGroups.filter { group ->
-                        fullyWatchedSeriesIds.filterStaleIds(setOf(group.first())).isNotEmpty()
-                    }
-                    // Split into first-time (never validated) vs revalidation (expired deadline).
-                    val (firstTimeGroups, revalidationGroups) = staleGroups.partition { group ->
-                        !fullyWatchedSeriesIds.hasBeenValidated(group.first())
-                    }
-
-                    // First-time: resolve as fast as possible so badges appear quickly.
-                    if (firstTimeGroups.isNotEmpty()) {
-                        val metaSemaphore = Semaphore(2)
-                        firstTimeGroups.map { group ->
-                            async {
-                                metaSemaphore.withPermit {
-                                    resolveBadgeGroup(group)
-                                }
-                            }
-                        }.awaitAll()
-                    }
-
-                    // Revalidation: process gently to avoid CPU/memory spikes.
-                    if (revalidationGroups.isNotEmpty()) {
-                        for (group in revalidationGroups) {
-                            resolveBadgeGroup(group)
-                            kotlinx.coroutines.yield()
-                        }
-                    }
-
-                    // Single badge evaluation after all meta is resolved.
-                    publishBadgeUpdate(allWatchedEpisodes)
+                    evaluateContinueWatchingBadges()
                 }
 
                 // --- CW next-up injection ---
@@ -3090,25 +3004,132 @@ private fun HomeViewModel.clearStaleFullyWatchedForAiredNextUp(
     }
 }
 
+/** How long the badge of a series AniList reports completed holds before it needs AniList again. */
+internal const val ANILIST_COMPLETED_BADGE_TTL_MS = 24L * 60 * 60 * 1000
+
 /**
- * Expires the badge verdict of the series in [watchedSeriesIds] that AniList reports completed but
- * that hold no fully-watched badge, so the badge pipeline resolves them again. A "not fully watched"
- * verdict is kept until a new release, and a series completed on AniList since then is no Next Up
- * seed that would revisit it. Returns the expired ids.
+ * Badges the series in [watchedSeriesIds] that AniList reports completed: COMPLETED means every
+ * episode is watched, so no episode count is needed. Each badge holds for
+ * [ANILIST_COMPLETED_BADGE_TTL_MS] and is renewed while AniList still reports it; a series AniList
+ * no longer reports completed goes stale and the meta pipeline resolves it again. This also replaces
+ * an older "not fully watched" verdict. Returns the badged ids.
  */
-internal suspend fun expireVerdictsOfAniListCompletedSeries(
+internal suspend fun badgeAniListCompletedSeries(
     holder: WatchedSeriesStateHolder,
     watchProgressRepository: WatchProgressRepository,
-    watchedSeriesIds: Collection<String>
+    watchedSeriesIds: Collection<String>,
+    now: Long = System.currentTimeMillis()
 ): Set<String> {
-    val fullyWatched = holder.fullyWatchedSeriesIds.value
-    val completed = watchProgressRepository.aniListCompletedSeries(
-        watchedSeriesIds.filter { contentId ->
-            contentId !in fullyWatched && holder.isSeriesValidationFresh(contentId)
-        }
+    val completed = watchProgressRepository.aniListCompletedSeries(watchedSeriesIds)
+    if (completed.isEmpty()) return completed
+    val deadline = now + ANILIST_COMPLETED_BADGE_TTL_MS
+    // Badges first, then deadlines with the badge set unchanged: a changed set would prune the
+    // deadlines, and so the verdicts, of every other series not validated in this call.
+    val badges = holder.fullyWatchedSeriesIds.value
+    if (!badges.containsAll(completed)) holder.update(badges + completed)
+    holder.updateWithValidation(
+        ids = holder.fullyWatchedSeriesIds.value,
+        validatedIds = completed,
+        revalidateAt = completed.associateWith { deadline }
     )
-    holder.clearValidationStateFor(completed)
     return completed
+}
+
+/**
+ * Resolves meta for every series with watched episodes and publishes the poster badges.
+ * Uses getWatchedShowEpisodes() as the single source of truth, except for the series AniList
+ * reports completed, which are badged from the AniList list without meta.
+ */
+internal suspend fun HomeViewModel.evaluateContinueWatchingBadges(): Unit = coroutineScope {
+    val allWatchedEpisodes = watchProgressRepository.getWatchedShowEpisodes()
+    val aniListCompleted = badgeAniListCompletedSeries(
+        fullyWatchedSeriesIds,
+        watchProgressRepository,
+        allWatchedEpisodes.keys
+    )
+    // AniList's episode count can differ from the addon's meta, so meta never judges these.
+    val metaBadgedEpisodes = allWatchedEpisodes.filterKeys { it !in aniListCompleted }
+
+    // Skip badge evaluation if watched episodes haven't changed since
+    // last cycle (e.g. position save triggered pipeline restart).
+    val currentKeys = allWatchedEpisodes.keys
+    if (currentKeys == cwLastBadgeEpisodeKeys) {
+        // Keys unchanged — just re-run publishBadgeUpdate with cached data
+        // in case in-memory badge episode cache was populated by a prior cycle.
+        publishBadgeUpdate(metaBadgedEpisodes)
+        return@coroutineScope
+    }
+    cwLastBadgeEpisodeKeys = currentKeys.toSet()
+
+    val showIdSiblings = watchProgressRepository.getShowIdSiblings()
+    cwLastShowIdSiblings = showIdSiblings
+
+    // Deduplicate IDs using Trakt's sibling mapping (IMDB ↔ TMDB from
+    // the same show). Resolve meta once per show, then cross-cache the
+    // result under all sibling IDs. When multiple TMDB shows share the
+    // same IMDB (e.g. Trakt season splits), they have separate Trakt
+    // entries with distinct sibling sets, so they won't collide.
+    val resolvableIds = metaBadgedEpisodes.keys.filter { contentId ->
+        if (contentId.startsWith("trakt:")) return@filter false
+        val cacheKey = "series:$contentId"
+        synchronized(cwBadgeEpisodeCache) {
+            !cwBadgeEpisodeCache.containsKey(cacheKey) &&
+                !cwBadgeEpisodeCache.containsKey("tv:$contentId")
+        }
+    }
+    // Build groups from sibling map: cluster IDs that belong to the same show.
+    val visited = mutableSetOf<String>()
+    // IDs with ambiguous siblings (shared IMDB across multiple shows)
+    // must not be pulled into other groups via cross-caching.
+    val ambiguousIds = showIdSiblings.entries
+        .filter { "__ambiguous__" in it.value }
+        .map { it.key }
+        .toSet()
+    val idGroups = mutableListOf<List<String>>()
+    for (id in resolvableIds) {
+        if (id in visited) continue
+        val siblings = showIdSiblings[id]
+        val group = if (siblings != null && "__ambiguous__" !in siblings) {
+            val cluster = (siblings + id)
+                .filter { it in resolvableIds && !it.startsWith("trakt:") && it !in ambiguousIds }
+            if (cluster.isEmpty()) listOf(id)
+            else cluster.sortedBy { if (it.startsWith("tt")) 0 else 1 }
+        } else {
+            listOf(id)
+        }
+        visited.addAll(group)
+        idGroups.add(group)
+    }
+    val staleGroups = idGroups.filter { group ->
+        fullyWatchedSeriesIds.filterStaleIds(setOf(group.first())).isNotEmpty()
+    }
+    // Split into first-time (never validated) vs revalidation (expired deadline).
+    val (firstTimeGroups, revalidationGroups) = staleGroups.partition { group ->
+        !fullyWatchedSeriesIds.hasBeenValidated(group.first())
+    }
+
+    // First-time: resolve as fast as possible so badges appear quickly.
+    if (firstTimeGroups.isNotEmpty()) {
+        val metaSemaphore = Semaphore(2)
+        firstTimeGroups.map { group ->
+            async {
+                metaSemaphore.withPermit {
+                    resolveBadgeGroup(group)
+                }
+            }
+        }.awaitAll()
+    }
+
+    // Revalidation: process gently to avoid CPU/memory spikes.
+    if (revalidationGroups.isNotEmpty()) {
+        for (group in revalidationGroups) {
+            resolveBadgeGroup(group)
+            kotlinx.coroutines.yield()
+        }
+    }
+
+    // Single badge evaluation after all meta is resolved.
+    publishBadgeUpdate(metaBadgedEpisodes)
 }
 
 private fun HomeViewModel.publishBadgeUpdate(

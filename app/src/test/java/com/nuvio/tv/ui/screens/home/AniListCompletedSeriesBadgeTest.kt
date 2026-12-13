@@ -21,8 +21,8 @@ import org.junit.Test
 
 /**
  * A series once judged "not fully watched" keeps that verdict until a new release. When it is
- * completed on AniList afterwards (spec #2), the verdict must expire so Home's badge pipeline
- * resolves it again and the title shows as watched.
+ * completed on AniList afterwards (spec #2), the title must show as watched; and a badge earned
+ * from AniList must go stale when AniList stops renewing it.
  */
 class AniListCompletedSeriesBadgeTest {
 
@@ -46,33 +46,46 @@ class AniListCompletedSeriesBadgeTest {
     }
 
     @Test
-    fun `a series completed on AniList after a not fully watched verdict is resolved again`() = runTest {
+    fun `a series completed on AniList after a not fully watched verdict is badged`() = runTest {
         // Earlier verdicts: COMPLETED and STILL_WATCHING not fully watched, FULLY_WATCHED badged.
         holder.updateWithValidation(
             ids = setOf(FULLY_WATCHED),
             validatedIds = setOf(COMPLETED, STILL_WATCHING, FULLY_WATCHED),
             revalidateAt = mapOf(COMPLETED to Long.MAX_VALUE, STILL_WATCHING to Long.MAX_VALUE)
         )
-        val askedAbout = mutableListOf<String>()
         val repository = mockk<WatchProgressRepository> {
             coEvery { aniListCompletedSeries(any()) } answers {
-                val ids = firstArg<Collection<String>>()
-                askedAbout += ids
-                ids.filterTo(linkedSetOf()) { it == COMPLETED || it == FULLY_WATCHED }
+                firstArg<Collection<String>>().filterTo(linkedSetOf()) { it == COMPLETED || it == FULLY_WATCHED }
             }
         }
 
-        val expired = expireVerdictsOfAniListCompletedSeries(
+        val badged = badgeAniListCompletedSeries(
             holder,
             repository,
             listOf(COMPLETED, STILL_WATCHING, FULLY_WATCHED)
         )
 
-        assertEquals(setOf(COMPLETED), expired)
-        assertFalse(holder.hasBeenValidated(COMPLETED))
+        assertEquals(setOf(COMPLETED, FULLY_WATCHED), badged)
+        assertEquals(setOf(COMPLETED, FULLY_WATCHED), holder.fullyWatchedSeriesIds.value)
+        assertTrue(holder.isSeriesValidationFresh(COMPLETED))
+        // STILL_WATCHING keeps its verdict.
         assertTrue(holder.isSeriesValidationFresh(STILL_WATCHING))
-        assertTrue(holder.isSeriesValidationFresh(FULLY_WATCHED))
-        assertEquals(listOf(COMPLETED, STILL_WATCHING), askedAbout)
+        assertFalse(STILL_WATCHING in holder.fullyWatchedSeriesIds.value)
+    }
+
+    @Test
+    fun `the badge of a series completed on AniList goes stale after a day without AniList`() = runTest {
+        val repository = mockk<WatchProgressRepository> {
+            coEvery { aniListCompletedSeries(any()) } answers {
+                firstArg<Collection<String>>().filterTo(linkedSetOf()) { it == COMPLETED }
+            }
+        }
+        val dayAndAMinuteAgo = System.currentTimeMillis() - 24L * 60 * 60 * 1000 - 60_000L
+
+        badgeAniListCompletedSeries(holder, repository, listOf(COMPLETED), now = dayAndAMinuteAgo)
+
+        assertEquals(setOf(COMPLETED), holder.fullyWatchedSeriesIds.value)
+        assertEquals(setOf(COMPLETED), holder.filterStaleIds(setOf(COMPLETED)))
     }
 
     private companion object {
