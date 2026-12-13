@@ -16,6 +16,7 @@ NuvioTV: an Android TV media app (Kotlin, Jetpack Compose, TV Material 3, Media3
 ./gradlew :app:testFullDebugUnitTest --tests '*StreamAutoPlaySelector*'   # one test class / pattern
 ```
 
+- Local build setup (JDK 17 via `JAVA_HOME`, `sdk.dir`, a release keystore even for debug builds, the in-process Kotlin flag for parallel runs): see `docs/project-notes.md`.
 - Copy `local.example.properties` to `local.properties` and fill in what you need (Supabase, Simkl, MDBList, etc.). Placeholders let it build, but backend features will not work.
 - Two flavors on the `distribution` dimension: `full` (plugins, in-app updater, in-app trailers, custom server connections) and `playstore` (those switched off, `applicationId` `com.nuvio.app`). The gates are `FEATURE_*` `BuildConfig` flags set per flavor in `app/build.gradle.kts`. Flavor-specific sources and tests live in `app/src/full`, `app/src/playstore` and `app/src/testFull`. Always check that a change holds for both flavors.
 - Debug builds use applicationId `com.nuviodebug.com` (`com.nuvio.appdebug` for playstore), and are signed with the release signing config.

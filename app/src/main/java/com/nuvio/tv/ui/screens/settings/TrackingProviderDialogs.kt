@@ -982,6 +982,67 @@ internal fun SimklRewatchUpgradeDialog(onDismiss: () -> Unit) {
     }
 }
 
+/** The QR code for the AniList connect page, open while the page is served. */
+@Composable
+internal fun AniListConnectDialog(
+    state: AniListConnectUiState,
+    onDismiss: () -> Unit
+) {
+    NuvioDialog(
+        onDismiss = onDismiss,
+        title = stringResource(R.string.anilist_connect_title),
+        width = 620.dp,
+        titleTextAlign = TextAlign.Center,
+        suppressFirstKeyUp = false
+    ) {
+        val url = state.serverUrl
+        if (url != null) {
+            val qrBitmap = remember(url) {
+                runCatching { QrCodeGenerator.generate(url, 420, margin = 1) }.getOrNull()
+            }
+            Text(
+                text = stringResource(R.string.anilist_connect_instruction),
+                style = MaterialTheme.typography.bodyMedium,
+                color = NuvioTheme.colors.TextSecondary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            if (qrBitmap != null) {
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Image(
+                        bitmap = qrBitmap.asImageBitmap(),
+                        contentDescription = stringResource(R.string.cd_anilist_qr),
+                        modifier = Modifier.size(180.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                }
+            }
+            Text(
+                text = url,
+                style = MaterialTheme.typography.titleMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        state.errorRes?.let { errorRes ->
+            Text(
+                text = stringResource(errorRes),
+                style = MaterialTheme.typography.bodyMedium,
+                color = NuvioTheme.colors.Error,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            SettingsDialogActionButton(
+                text = stringResource(R.string.action_cancel),
+                onClick = onDismiss
+            )
+        }
+    }
+}
+
 private const val SIMKL_VIP_URL = "https://simkl.com/vip/"
 private const val TRAKT_ACTIVATION_URL = "https://trakt.tv/activate"
 private const val SIMKL_WEBSITE_URL = "https://simkl.com"

@@ -1,5 +1,15 @@
 package com.nuvio.tv.data.simkl
 
+import com.nuvio.tv.core.tracking.RoutedTrackingProgressProvider
+import com.nuvio.tv.core.tracking.TrackingProgressProvider
+import com.nuvio.tv.core.tracking.TrackingProviderId
+import com.nuvio.tv.data.anilist.FakeAniListOwnership
+import io.mockk.coEvery
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
@@ -499,6 +509,44 @@ class SimklAnimeWatchedResolutionTest {
 
         // Unwatched: "kitsu:42422:10" → ep 10 doesn't exist
         assertFalse(entry2.seasons.any { s -> s.episodes.any { ep -> ep.number == 10 && ep.watchedAt != null } })
+    }
+
+    // ──────────────────────────────────────────────────────────────────────────
+    // Scenario 8: AniList read routing (ADR-0001). Simkl's own entries for `mal:` items
+    // no longer decide anime watched state; nothing is removed from Simkl.
+    // ──────────────────────────────────────────────────────────────────────────
+
+    @Test
+    fun `under AniList read routing Simkl's entries for mal items are ignored`() = runBlocking {
+        val anime = animeEntry(simklId = 1, mal = 5114, seasons = listOf(
+            SimklSeason(1, listOf(SimklEpisode(1, "2023-01-01T00:00:00Z", SimklEpisodeMapping(1, 1))))
+        ))
+        val show = animeEntry(simklId = 2, imdb = "tt0903747", seasons = listOf(
+            SimklSeason(1, listOf(
+                SimklEpisode(1, "2023-01-01T00:00:00Z", SimklEpisodeMapping(1, 1)),
+                SimklEpisode(2, "2023-01-02T00:00:00Z", SimklEpisodeMapping(1, 2))
+            ))
+        ))
+        val simklItems = SimklSyncSnapshot(entries = listOf(anime, show)).toSimklWatchedProjection().items
+        // Without routing, Simkl reports the anime under its MAL id.
+        assertTrue(simklItems.any { it.contentId == "mal:5114" })
+
+        val simkl = mockk<TrackingProgressProvider>(relaxed = true)
+        every { simkl.providerId } returns TrackingProviderId.SIMKL
+        every { simkl.watchedItems } returns flowOf(simklItems)
+        coEvery { simkl.watchedShowEpisodes() } returns simklItems
+            .groupBy { it.contentId }
+            .mapValues { (_, items) -> items.map { requireNotNull(it.season) to requireNotNull(it.episode) }.toSet() }
+        val aniList = mockk<TrackingProgressProvider>(relaxed = true)
+        every { aniList.providerId } returns TrackingProviderId.ANILIST
+        every { aniList.watchedItems } returns flowOf(emptyList())
+        coEvery { aniList.watchedShowEpisodes() } returns emptyMap()
+        val routed = RoutedTrackingProgressProvider(simkl, aniList, FakeAniListOwnership()::isAniListContentId)
+
+        val items = routed.watchedItems.first()
+        assertFalse(items.any { it.contentId == "mal:5114" })
+        assertEquals(2, items.count { it.contentId == "tt0903747" })
+        assertEquals(mapOf("tt0903747" to setOf(1 to 1, 1 to 2)), routed.watchedShowEpisodes())
     }
 
     // ──────────────────────────────────────────────────────────────────────────

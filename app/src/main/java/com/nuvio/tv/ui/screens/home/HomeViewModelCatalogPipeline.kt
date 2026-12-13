@@ -1043,10 +1043,14 @@ internal fun HomeViewModel.reconcilePosterStatusObserversPipeline(rows: List<Cat
                 ) {
                     fullyWatched
                 } else {
+                    val seriesContentIds = allSeriesItemsByKey.values
+                    // AniList, not the local watched items, is the source of the series it owns
+                    // (ADR-0001), and it adds no watched items for them.
+                    val aniListCompleted = watchProgressRepository.aniListCompletedSeries(seriesContentIds)
                     reconcileFullyWatchedFromLocalItems(
                         fullyWatched = fullyWatched,
                         watchedItems = watchedItems,
-                        seriesContentIds = allSeriesItemsByKey.values
+                        seriesContentIds = seriesContentIds - aniListCompleted
                     )
                 }
                 val seriesStatus = buildMap {

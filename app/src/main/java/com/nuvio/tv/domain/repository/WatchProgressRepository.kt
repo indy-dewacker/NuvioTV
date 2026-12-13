@@ -110,6 +110,12 @@ interface WatchProgressRepository {
      */
     suspend fun getShowIdSiblings(): Map<String, Set<String>>
 
+    /**
+     * The series among [contentIds] that AniList reports completed as a whole (a COMPLETED entry)
+     * while it owns anime reads (ADR-0001). Empty for every other item and source.
+     */
+    suspend fun aniListCompletedSeries(contentIds: Collection<String>): Set<String> = emptySet()
+
     fun isWatchedByVideoId(videoId: String, episode: Int): Boolean? = null
 
     /**

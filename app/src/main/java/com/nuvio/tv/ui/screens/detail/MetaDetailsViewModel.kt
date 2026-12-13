@@ -131,6 +131,7 @@ class MetaDetailsViewModel @Inject constructor(
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     private val simklSyncRepository: com.nuvio.tv.data.simkl.SimklSyncRepository,
     private val simklTrackingHistoryWriter: com.nuvio.tv.data.simkl.SimklTrackingHistoryWriter,
+    aniListOwnership: com.nuvio.tv.data.anilist.AniListOwnership,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
     private val itemId: String = savedStateHandle["itemId"] ?: ""
@@ -192,6 +193,10 @@ class MetaDetailsViewModel @Inject constructor(
     private val _effectiveContentId = MutableStateFlow(itemId)
     private val _optimisticMarks = mutableSetOf<Pair<Int, Int>>()
     private val _optimisticUnmarks = mutableSetOf<Pair<Int, Int>>()
+    private val aniListUnmarkGate = AniListUnmarkGate(aniListOwnership::ownsWrite)
+
+    /** An unmark of an AniList-owned episode or season waiting for the user's confirmation. */
+    val aniListUnmarkConfirmation: StateFlow<AniListUnmarkRequest?> = aniListUnmarkGate.pending
 
     init {
         applyTrailerHandoff()
@@ -440,6 +445,8 @@ class MetaDetailsViewModel @Inject constructor(
             MetaDetailsEvent.OnRetrySharedTrailer -> retrySharedTrailer()
             MetaDetailsEvent.OnToggleMovieWatched -> toggleMovieWatched()
             is MetaDetailsEvent.OnToggleEpisodeWatched -> toggleEpisodeWatched(event.video)
+            MetaDetailsEvent.OnAniListUnmarkConfirmed -> confirmAniListUnmark()
+            MetaDetailsEvent.OnAniListUnmarkCancelled -> aniListUnmarkGate.cancel()
             is MetaDetailsEvent.OnMarkEpisodeRewatched -> markEpisodeRewatched(event.video)
             is MetaDetailsEvent.OnUnmarkEpisodeRewatched -> unmarkEpisodeRewatched(event.video)
             is MetaDetailsEvent.OnMarkSeasonWatched -> markSeasonWatched(event.season)
@@ -2722,20 +2729,51 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
-    private fun toggleEpisodeWatched(video: Video) {
+    /**
+     * Runs the unmark the user confirmed. It only ever unmarks: an item that is no longer watched by
+     * then is left alone.
+     */
+    private fun confirmAniListUnmark() {
+        when (val request = aniListUnmarkGate.confirm() ?: return) {
+            is AniListUnmarkRequest.Episode -> toggleEpisodeWatched(request.video, confirmedUnmark = true)
+            is AniListUnmarkRequest.Season -> markSeasonUnwatched(request.season, confirmed = true)
+        }
+    }
+
+    /** Test seam: shows a loaded item without the network load the screen normally runs. */
+    @androidx.annotation.VisibleForTesting
+    internal fun showMetaForTest(meta: Meta) {
+        _uiState.update { it.copy(meta = meta) }
+    }
+
+    private fun isEpisodeWatched(season: Int, episode: Int): Boolean =
+        _uiState.value.episodeProgressMap[season to episode]?.isCompleted() == true
+            || _uiState.value.watchedEpisodes.contains(season to episode)
+
+    private fun toggleEpisodeWatched(video: Video, confirmedUnmark: Boolean = false) {
         val meta = _uiState.value.meta ?: return
         val season = video.season ?: return
         val episode = video.episode ?: return
         val pendingKey = episodePendingKey(video)
         if (_uiState.value.episodeWatchedPendingKeys.contains(pendingKey)) return
+        if (!confirmedUnmark && isEpisodeWatched(season, episode)) {
+            val media = buildTrackingMediaReference(
+                contentType = "series",
+                parentMetaId = _effectiveContentId.value,
+                videoId = video.id,
+                seasonNumber = season,
+                episodeNumber = episode
+            )
+            if (aniListUnmarkGate.holds(media, AniListUnmarkRequest.Episode(video, season, episode))) return
+        }
 
         viewModelScope.launch {
+            val isWatched = isEpisodeWatched(season, episode)
+            if (confirmedUnmark && !isWatched) return@launch
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
             }
 
-            val isWatched = _uiState.value.episodeProgressMap[season to episode]?.isCompleted() == true
-                || _uiState.value.watchedEpisodes.contains(season to episode)
             runCatching {
                 if (isWatched) {
                     _optimisticMarks -= season to episode
@@ -2957,21 +2995,20 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
-    private fun markSeasonUnwatched(season: Int) {
+    private fun markSeasonUnwatched(season: Int, confirmed: Boolean = false) {
         val meta = _uiState.value.meta ?: return
+        val hasWatched = watchedEpisodesOfSeason(meta, season).isNotEmpty()
+        if (!confirmed && hasWatched) {
+            val media = buildTrackingMediaReference(
+                contentType = "series",
+                parentMetaId = _effectiveContentId.value,
+                seasonNumber = season
+            )
+            if (aniListUnmarkGate.holds(media, AniListUnmarkRequest.Season(season))) return
+        }
         suppressSeasonAutoSwitch = true
         viewModelScope.launch {
-            val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
-                _uiState.value.episodesForSeason.filter { it.season == season && it.episode != null }
-            } else {
-                meta.videos.filter { it.season == season && it.episode != null }
-            }
-            val watched = episodes.filter { video ->
-                val s = video.season!!
-                val e = video.episode!!
-                _uiState.value.episodeProgressMap[s to e]?.isCompleted() == true
-                    || _uiState.value.watchedEpisodes.contains(s to e)
-            }
+            val watched = watchedEpisodesOfSeason(meta, season)
             if (watched.isEmpty()) {
                 showMessage(localizedContext.getString(R.string.detail_no_watched_episodes))
                 return@launch
@@ -3003,6 +3040,15 @@ class MetaDetailsViewModel @Inject constructor(
             reevaluateSeriesWatchedBadge()
             showMessage(localizedContext.getString(R.string.detail_marked_episodes_unwatched, watched.size))
         }
+    }
+
+    private fun watchedEpisodesOfSeason(meta: Meta, season: Int): List<Video> {
+        val episodes = if (meta.apiType.equals("other", ignoreCase = true)) {
+            _uiState.value.episodesForSeason.filter { it.season == season && it.episode != null }
+        } else {
+            meta.videos.filter { it.season == season && it.episode != null }
+        }
+        return episodes.filter { video -> isEpisodeWatched(video.season!!, video.episode!!) }
     }
 
     private fun markPreviousEpisodesWatched(video: Video) {

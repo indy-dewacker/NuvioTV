@@ -1,0 +1,46 @@
+package com.nuvio.tv.data.anilist
+
+enum class AniListStatus {
+    CURRENT,
+    PLANNING,
+    COMPLETED,
+    DROPPED,
+    PAUSED,
+    REPEATING
+}
+
+sealed interface AniListMediaKey {
+    data class Mal(val idMal: Long) : AniListMediaKey
+    data class AniList(val id: Long) : AniListMediaKey
+}
+
+data class AniListViewer(
+    val id: Long,
+    val name: String
+)
+
+data class AniListEntry(
+    val mediaId: Long,
+    val idMal: Long?,
+    val status: AniListStatus,
+    val progress: Int,
+    val episodes: Int?,
+    val format: String?,
+    val updatedAtEpochSec: Long?
+)
+
+data class AniListMedia(
+    val id: Long,
+    val idMal: Long?,
+    val episodes: Int?,
+    val format: String?,
+    val listEntry: AniListEntry?
+)
+
+sealed class AniListApiException(message: String, cause: Throwable? = null) : Exception(message, cause) {
+    class Unauthorized : AniListApiException("AniList rejected the access token")
+    class RateLimited(val retryAfterSeconds: Long?) : AniListApiException("AniList rate limit reached")
+    class Server(val httpCode: Int) : AniListApiException("AniList server error HTTP $httpCode")
+    class Network(cause: Throwable) : AniListApiException("AniList request failed", cause)
+    class Invalid(message: String) : AniListApiException(message)
+}

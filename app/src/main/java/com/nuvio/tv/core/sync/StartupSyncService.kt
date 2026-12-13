@@ -71,7 +71,8 @@ class StartupSyncService @Inject constructor(
     private val watchProgressPreferences: WatchProgressPreferences,
     private val profileManager: ProfileManager,
     private val startupSyncPreferences: StartupSyncPreferences,
-    private val cwEnrichmentCache: com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
+    private val cwEnrichmentCache: com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache,
+    private val aniListWriteQueue: com.nuvio.tv.data.anilist.AniListWriteQueue
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var startupPullJob: Job? = null
@@ -107,6 +108,11 @@ class StartupSyncService @Inject constructor(
     private var pendingResyncIncludesProfileSettings: Boolean = false
 
     init {
+        scope.launch {
+            // AniList writes that failed in an earlier run; a profile that needs reconnection keeps them.
+            profileManager.activeProfileReady.first { ready -> ready }
+            aniListWriteQueue.drain(profileManager.activeProfileId.value)
+        }
         scope.launch {
             profileManager.activeProfileReady.first { ready -> ready }
             if (authManager.authState.first { it !is AuthState.Loading } !is AuthState.FullAccount) {

@@ -137,6 +137,28 @@ class WatchedSeriesStateHolder @Inject constructor(
     }
 
     /**
+     * Badges the series in [revalidateAt] with their deadlines, in one write. Unlike
+     * [updateWithValidation], every other series keeps its badge and its deadline.
+     */
+    @Synchronized
+    fun addValidated(
+        revalidateAt: Map<String, Long>,
+        profileId: Int = profileManager.activeProfileId.value
+    ) {
+        if (revalidateAt.isEmpty()) return
+        val ids = _fullyWatchedSeriesIds.value + revalidateAt.keys
+        val updated = revalidateAfterMap + revalidateAt
+        _fullyWatchedSeriesIds.value = ids
+        revalidateAfterMap = updated
+        scope.launch {
+            store(profileId).edit { prefs ->
+                prefs[KEY] = ids
+                prefs[REVALIDATE_KEY] = gson.toJson(updated)
+            }
+        }
+    }
+
+    /**
      * Returns true if the given series does not yet need re-validation.
      */
     fun isSeriesValidationFresh(contentId: String): Boolean {

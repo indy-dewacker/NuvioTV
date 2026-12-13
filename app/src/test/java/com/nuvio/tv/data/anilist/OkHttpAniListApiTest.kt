@@ -1,0 +1,216 @@
+package com.nuvio.tv.data.anilist
+
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import okhttp3.OkHttpClient
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.SocketPolicy
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Test
+
+class OkHttpAniListApiTest {
+    private val server = MockWebServer()
+    private val api = OkHttpAniListApi(OkHttpClient(), server.url("/").toString())
+
+    @After
+    fun tearDown() = server.shutdown()
+
+    @Test
+    fun `animeListCollection posts one bearer request and maps entries`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"MediaListCollection":{"lists":[
+                  {"entries":[{"media":{"id":5114,"idMal":5114,"episodes":64,"format":"TV"},"status":"CURRENT","progress":12,"updatedAt":1700000000}]},
+                  {"entries":[{"media":{"id":5114,"idMal":5114,"episodes":64,"format":"TV"},"status":"CURRENT","progress":12,"updatedAt":1700000000}]}
+                ]}}}"""
+            )
+        )
+
+        val entries = api.animeListCollection("tok", userId = 42L)
+
+        assertEquals(
+            listOf(
+                AniListEntry(
+                    mediaId = 5114,
+                    idMal = 5114,
+                    status = AniListStatus.CURRENT,
+                    progress = 12,
+                    episodes = 64,
+                    format = "TV",
+                    updatedAtEpochSec = 1700000000L
+                )
+            ),
+            entries
+        )
+        assertEquals(1, server.requestCount)
+        val request = server.takeRequest()
+        assertEquals("POST", request.method)
+        assertEquals("Bearer tok", request.getHeader("Authorization"))
+        val body = request.jsonBody()
+        assertTrue(body.query().contains("MediaListCollection(userId: \$userId, type: ANIME)"))
+        assertEquals(42L, body.variable("userId").content.toLong())
+    }
+
+    @Test
+    fun `mediaWithListEntry by MAL id queries idMal and returns a null entry when none exists`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"Media":{"id":5114,"idMal":5114,"episodes":64,"format":"TV","mediaListEntry":null}}}"""
+            )
+        )
+
+        val media = api.mediaWithListEntry("tok", AniListMediaKey.Mal(5114))
+
+        assertEquals(AniListMedia(id = 5114, idMal = 5114, episodes = 64, format = "TV", listEntry = null), media)
+        val body = server.takeRequest().jsonBody()
+        assertTrue(body.query().contains("Media(idMal: \$idMal"))
+        assertEquals("5114", body.variable("idMal").content)
+    }
+
+    @Test
+    fun `mediaWithListEntry maps the viewer's entry`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"Media":{"id":21,"idMal":21,"episodes":null,"format":"TV",
+                   "mediaListEntry":{"status":"PAUSED","progress":1000,"updatedAt":5}}}}"""
+            )
+        )
+
+        val media = api.mediaWithListEntry("tok", AniListMediaKey.AniList(21))
+
+        assertEquals(
+            AniListEntry(21, 21, AniListStatus.PAUSED, 1000, null, "TV", 5L),
+            media?.listEntry
+        )
+        val body = server.takeRequest().jsonBody()
+        assertTrue(body.query().contains("Media(id: \$id"))
+        assertEquals("21", body.variable("id").content)
+    }
+
+    @Test
+    fun `mediaWithListEntry returns null when AniList answers Not Found`() = runBlocking {
+        server.enqueue(
+            MockResponse().setResponseCode(404).setBody(
+                """{"errors":[{"message":"Not Found.","status":404}],"data":{"Media":null}}"""
+            )
+        )
+
+        assertNull(api.mediaWithListEntry("tok", AniListMediaKey.Mal(999999)))
+    }
+
+    @Test
+    fun `saveEntry sends SaveMediaListEntry and returns the saved entry`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"SaveMediaListEntry":{"status":"CURRENT","progress":13,"updatedAt":1700000100,
+                   "media":{"id":5114,"idMal":5114,"episodes":64,"format":"TV"}}}}"""
+            )
+        )
+
+        val saved = api.saveEntry("tok", mediaId = 5114, progress = 13, status = AniListStatus.CURRENT)
+
+        assertEquals(AniListEntry(5114, 5114, AniListStatus.CURRENT, 13, 64, "TV", 1700000100L), saved)
+        val body = server.takeRequest().jsonBody()
+        assertTrue(body.query().contains("SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status)"))
+        assertEquals("5114", body.variable("mediaId").content)
+        assertEquals("13", body.variable("progress").content)
+        assertEquals("CURRENT", body.variable("status").content)
+    }
+
+    @Test
+    fun `viewer maps id and name`() = runBlocking {
+        server.enqueue(MockResponse().setBody("""{"data":{"Viewer":{"id":42,"name":"neo"}}}"""))
+
+        assertEquals(AniListViewer(42, "neo"), api.viewer("tok"))
+    }
+
+    @Test
+    fun `HTTP 401 throws Unauthorized`() = runBlocking {
+        server.enqueue(MockResponse().setResponseCode(401).setBody("""{"errors":[{"message":"Unauthorized."}]}"""))
+
+        val error = captureFailure { api.viewer("tok") }
+
+        assertTrue(error is AniListApiException.Unauthorized)
+    }
+
+    @Test
+    fun `HTTP 400 with Invalid token throws Unauthorized`() = runBlocking {
+        server.enqueue(
+            MockResponse().setResponseCode(400).setBody(
+                """{"errors":[{"message":"Invalid token","status":400}],"data":null}"""
+            )
+        )
+
+        val error = captureFailure { api.animeListCollection("tok", 1L) }
+
+        assertTrue(error is AniListApiException.Unauthorized)
+    }
+
+    @Test
+    fun `HTTP 429 throws RateLimited with Retry-After seconds`() = runBlocking {
+        server.enqueue(MockResponse().setResponseCode(429).setHeader("Retry-After", "30").setBody("{}"))
+
+        val error = captureFailure { api.viewer("tok") }
+
+        assertEquals(30L, (error as AniListApiException.RateLimited).retryAfterSeconds)
+    }
+
+    @Test
+    fun `HTTP 5xx throws Server with the code`() = runBlocking {
+        server.enqueue(MockResponse().setResponseCode(500))
+        server.enqueue(MockResponse().setResponseCode(599))
+
+        assertEquals(500, (captureFailure { api.viewer("tok") } as AniListApiException.Server).httpCode)
+        assertEquals(599, (captureFailure { api.viewer("tok") } as AniListApiException.Server).httpCode)
+    }
+
+    @Test
+    fun `IOException throws Network`() = runBlocking {
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START))
+
+        val error = captureFailure { api.viewer("tok") }
+
+        assertTrue(error is AniListApiException.Network)
+        assertNotNull(error.cause)
+    }
+
+    @Test
+    fun `other GraphQL errors throw Invalid`() = runBlocking {
+        server.enqueue(
+            MockResponse().setResponseCode(400).setBody("""{"errors":[{"message":"Validation error"}],"data":null}""")
+        )
+
+        val error = captureFailure { api.saveEntry("tok", 1, 1, AniListStatus.CURRENT) }
+
+        assertTrue(error is AniListApiException.Invalid)
+        assertEquals("Validation error", error.message)
+    }
+
+    private suspend fun captureFailure(block: suspend () -> Any?): Throwable {
+        try {
+            block()
+        } catch (error: Throwable) {
+            return error
+        }
+        fail("expected a failure")
+        throw AssertionError()
+    }
+
+    private fun okhttp3.mockwebserver.RecordedRequest.jsonBody(): JsonObject =
+        Json.parseToJsonElement(body.readUtf8()).jsonObject
+
+    private fun JsonObject.query(): String = getValue("query").jsonPrimitive.content
+
+    private fun JsonObject.variable(name: String): JsonPrimitive =
+        getValue("variables").jsonObject.getValue(name).jsonPrimitive
+}
