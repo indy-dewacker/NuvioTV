@@ -6,7 +6,7 @@
 - Unit tests: `./gradlew :app:testDebugUnitTest --tests '<pattern>'`; CI subset is in `.github/workflows/pr-full-debug-build.yml`.
 - Needs the Android SDK: `sdk.dir` in `local.properties` (gitignored, copy from `local.example.properties`) or `ANDROID_HOME`.
 - Needs JDK 17: set `JAVA_HOME` to it.
-- Needs a release keystore even for debug builds (they use the release signing config): set `NUVIO_RELEASE_STORE_FILE` in `local.properties` to a local keystore made with the default alias and passwords in `app/build.gradle.kts`. See `docs/solutions/debug-build-keystore-not-found.md`.
+- Needs the fork's release keystore even for debug builds (they use the release signing config): set the four `NUVIO_RELEASE_*` keys in `local.properties`. See Signing key below and `docs/solutions/debug-build-keystore-not-found.md`.
 - Parallel Gradle runs (one per worktree): add `-Pkotlin.compiler.execution.strategy=in-process`, or the Kotlin daemon runs out.
 - Build cache: Gradle user home (~/.gradle) is shared across worktrees; each worktree has its own `build/` and needs its own `local.properties`.
 
@@ -19,6 +19,40 @@
 - Client ids: `buildConfigField` via `resolveProperty(...)` in `app/build.gradle.kts`, placeholder in `local.example.properties`.
 - Strings: `app/src/main/res/values/strings.xml`, append new keys with a feature prefix.
 - Single build flavor; `FEATURE_*` flags are all `true` in `defaultConfig`.
+
+## Signing key
+
+Every build is signed with one dedicated key (ADR-0005). It is created and handled by the owner only; never commit it and never create it in CI.
+
+Generate it once with JDK 17 `keytool`, outside the repo (for example in `~/keys/`):
+
+```bash
+keytool -genkeypair -v -keystore ~/keys/nuvioanime-release.jks -alias nuvioanime -keyalg RSA -keysize 2048 -validity 36500
+```
+
+Pick your own strong store and key passwords. Do not use upstream's default alias or passwords.
+
+Local builds read these four keys from env vars, then `local.properties`:
+
+```properties
+NUVIO_RELEASE_STORE_FILE=C:/Users/you/keys/nuvioanime-release.jks
+NUVIO_RELEASE_KEY_ALIAS=nuvioanime
+NUVIO_RELEASE_KEY_PASSWORD=<key password>
+NUVIO_RELEASE_STORE_PASSWORD=<store password>
+```
+
+CI (`pr-full-debug-build.yml`) reads four GitHub Actions secrets, decodes the keystore into `$RUNNER_TEMP`, and fails before Gradle if any is empty. Upload them:
+
+```bash
+base64 -w0 ~/keys/nuvioanime-release.jks | gh secret set NUVIO_RELEASE_KEYSTORE_BASE64
+gh secret set NUVIO_RELEASE_KEY_ALIAS --body nuvioanime
+gh secret set NUVIO_RELEASE_KEY_PASSWORD
+gh secret set NUVIO_RELEASE_STORE_PASSWORD
+```
+
+Backup: copy the `.jks` file and the alias and both passwords to at least two places outside the repo and outside GitHub (a password manager plus an offline drive). Restore: copy the `.jks` back, point `NUVIO_RELEASE_STORE_FILE` at it, and re-run the `gh secret set` commands above (to rebuild the base64 secret from the file).
+
+If the key is lost, the app cannot be updated in place: Android rejects an APK signed with a different key. Uninstall the app from the TV (losing its local data) and install the newly signed APK.
 
 ## Runtime
 
