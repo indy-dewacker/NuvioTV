@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.content.Context
+import androidx.datastore.preferences.core.edit
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
@@ -11,6 +12,7 @@ import io.mockk.mockk
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -27,6 +29,7 @@ import org.junit.Test
 class AniListCompletedSeriesBadgeTest {
 
     private lateinit var tempDir: File
+    private lateinit var factory: ProfileDataStoreFactory
     private lateinit var holder: WatchedSeriesStateHolder
 
     @Before
@@ -37,11 +40,15 @@ class AniListCompletedSeriesBadgeTest {
             every { filesDir } returns tempDir
         }
         val profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
-        holder = WatchedSeriesStateHolder(ProfileDataStoreFactory(context), profileManager)
+        factory = ProfileDataStoreFactory(context)
+        holder = WatchedSeriesStateHolder(factory, profileManager)
     }
 
     @After
     fun tearDown() {
+        // The holder persists in the background: an edit queued on its store runs after its writes,
+        // so the directory is not deleted under one.
+        runBlocking { factory.get(1, "watched_series_cache").edit { } }
         tempDir.deleteRecursively()
     }
 

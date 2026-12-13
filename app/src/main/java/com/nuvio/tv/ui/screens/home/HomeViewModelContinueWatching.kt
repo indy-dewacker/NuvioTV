@@ -3023,15 +3023,9 @@ internal suspend fun badgeAniListCompletedSeries(
     val completed = watchProgressRepository.aniListCompletedSeries(watchedSeriesIds)
     if (completed.isEmpty()) return completed
     val deadline = now + ANILIST_COMPLETED_BADGE_TTL_MS
-    // Badges first, then deadlines with the badge set unchanged: a changed set would prune the
-    // deadlines, and so the verdicts, of every other series not validated in this call.
-    val badges = holder.fullyWatchedSeriesIds.value
-    if (!badges.containsAll(completed)) holder.update(badges + completed)
-    holder.updateWithValidation(
-        ids = holder.fullyWatchedSeriesIds.value,
-        validatedIds = completed,
-        revalidateAt = completed.associateWith { deadline }
-    )
+    // Not updateWithValidation: a changed badge set there prunes the deadlines, and so the
+    // verdicts, of every other series not validated in this call.
+    holder.addValidated(completed.associateWith { deadline })
     return completed
 }
 

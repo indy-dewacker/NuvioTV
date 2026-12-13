@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.content.Context
+import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
@@ -39,6 +40,7 @@ class AniListCompletedBadgeWithoutMetaTest {
 
     private val created = mutableListOf<HomeViewModel>()
     private lateinit var tempDir: File
+    private lateinit var factory: ProfileDataStoreFactory
     private lateinit var holder: WatchedSeriesStateHolder
     private val completedOnAniList = mutableSetOf(COMPLETED)
     private val metaRepository = mockk<MetaRepository> {
@@ -55,7 +57,8 @@ class AniListCompletedBadgeWithoutMetaTest {
             every { filesDir } returns tempDir
         }
         val profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
-        holder = WatchedSeriesStateHolder(ProfileDataStoreFactory(context), profileManager)
+        factory = ProfileDataStoreFactory(context)
+        holder = WatchedSeriesStateHolder(factory, profileManager)
     }
 
     @After
@@ -63,6 +66,9 @@ class AniListCompletedBadgeWithoutMetaTest {
         created.forEach { it.viewModelScope.cancel() }
         created.clear()
         Dispatchers.resetMain()
+        // The holder persists in the background: an edit queued on its store runs after its writes,
+        // so the directory is not deleted under one.
+        runBlocking { factory.get(1, "watched_series_cache").edit { } }
         tempDir.deleteRecursively()
     }
 
