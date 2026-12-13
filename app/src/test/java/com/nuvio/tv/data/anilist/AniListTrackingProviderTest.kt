@@ -74,7 +74,10 @@ class AniListTrackingProviderTest {
         override suspend fun viewer(token: String) = error("unused")
         override suspend fun animeListCollection(token: String, userId: Long) = error("unused")
         override suspend fun mediaWithListEntry(token: String, key: AniListMediaKey) = error("unused")
-        override suspend fun saveEntry(token: String, mediaId: Long, progress: Int, status: AniListStatus) =
+        override suspend fun deleteEntry(token: String, listEntryId: Long) = error("unused")
+        override suspend fun saveEntry(
+            token: String, mediaId: Long, progress: Int, status: AniListStatus, startedAt: AniListDate?
+        ) =
             error("unused")
     }
 }

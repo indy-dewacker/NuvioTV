@@ -24,8 +24,20 @@ interface AniListApi {
     suspend fun viewer(token: String): AniListViewer
     suspend fun animeListCollection(token: String, userId: Long): List<AniListEntry>
     suspend fun mediaWithListEntry(token: String, key: AniListMediaKey): AniListMedia?
-    suspend fun saveEntry(token: String, mediaId: Long, progress: Int, status: AniListStatus): AniListEntry
+    suspend fun saveEntry(
+        token: String,
+        mediaId: Long,
+        progress: Int,
+        status: AniListStatus,
+        startedAt: AniListDate? = null
+    ): AniListEntry
+
+    /** Removes the list entry [listEntryId] from the user's list. */
+    suspend fun deleteEntry(token: String, listEntryId: Long)
 }
+
+/** A calendar day, as AniList's `FuzzyDateInput` takes it. */
+data class AniListDate(val year: Int, val month: Int, val day: Int)
 
 class OkHttpAniListApi(
     private val client: OkHttpClient,
@@ -78,16 +90,32 @@ class OkHttpAniListApi(
         token: String,
         mediaId: Long,
         progress: Int,
-        status: AniListStatus
+        status: AniListStatus,
+        startedAt: AniListDate?
     ): AniListEntry {
         val variables = buildJsonObject {
             put("mediaId", mediaId)
             put("progress", progress)
             put("status", status.name)
+            if (startedAt != null) {
+                put("startedAt", buildJsonObject {
+                    put("year", startedAt.year)
+                    put("month", startedAt.month)
+                    put("day", startedAt.day)
+                })
+            }
         }
         val saved = execute(token, SAVE_ENTRY_MUTATION, variables).data.objectOrNull("SaveMediaListEntry")
             ?: throw AniListApiException.Invalid("AniList returned no saved entry")
         return parseEntryWithMedia(saved) ?: throw AniListApiException.Invalid("AniList returned an unreadable entry")
+    }
+
+    override suspend fun deleteEntry(token: String, listEntryId: Long) {
+        val deleted = execute(token, DELETE_ENTRY_MUTATION, buildJsonObject { put("id", listEntryId) })
+            .data.objectOrNull("DeleteMediaListEntry")
+        if (deleted?.get("deleted")?.let { (it as? JsonPrimitive)?.contentOrNull } == "false") {
+            throw AniListApiException.Invalid("AniList did not delete the entry")
+        }
     }
 
     private suspend fun execute(
@@ -165,7 +193,9 @@ class OkHttpAniListApi(
             progress = entry.int("progress") ?: 0,
             episodes = episodes,
             format = format,
-            updatedAtEpochSec = entry.long("updatedAt")?.takeIf { it > 0L }
+            updatedAtEpochSec = entry.long("updatedAt")?.takeIf { it > 0L },
+            listEntryId = entry.long("id"),
+            hasStartDate = entry.objectOrNull("startedAt")?.int("year") != null
         )
     }
 
@@ -176,7 +206,7 @@ class OkHttpAniListApi(
         const val INVALID_TOKEN_MESSAGE = "Invalid token"
         const val NOT_FOUND_MESSAGE = "Not Found."
         const val MEDIA_FIELDS = "id idMal episodes format"
-        const val ENTRY_FIELDS = "status progress updatedAt"
+        const val ENTRY_FIELDS = "id status progress updatedAt startedAt { year }"
         const val VIEWER_QUERY = "query { Viewer { id name } }"
         const val LIST_COLLECTION_QUERY =
             "query (\$userId: Int) { MediaListCollection(userId: \$userId, type: ANIME) " +
@@ -188,9 +218,11 @@ class OkHttpAniListApi(
             "query (\$id: Int) { Media(id: \$id, type: ANIME) " +
                 "{ $MEDIA_FIELDS mediaListEntry { $ENTRY_FIELDS } } }"
         const val SAVE_ENTRY_MUTATION =
-            "mutation (\$mediaId: Int, \$progress: Int, \$status: MediaListStatus) " +
-                "{ SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status) " +
-                "{ $ENTRY_FIELDS media { $MEDIA_FIELDS } } }"
+            "mutation (\$mediaId: Int, \$progress: Int, \$status: MediaListStatus, \$startedAt: FuzzyDateInput) " +
+                "{ SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, " +
+                "startedAt: \$startedAt) { $ENTRY_FIELDS media { $MEDIA_FIELDS } } }"
+        const val DELETE_ENTRY_MUTATION =
+            "mutation (\$id: Int) { DeleteMediaListEntry(id: \$id) { deleted } }"
     }
 }
 

@@ -63,6 +63,9 @@ class FakeAniListApi : AniListApi {
     val media = mutableMapOf<AniListMediaKey, AniListMedia>()
     val lookups = mutableListOf<AniListMediaKey>()
     val saves = mutableListOf<SavedEntry>()
+    /** The start date each save asked for, in step with [saves]. */
+    val startDates = mutableListOf<AniListDate?>()
+    val deletes = mutableListOf<Long>()
     val saveFailures = ArrayDeque<Exception>()
     val lookupFailures = ArrayDeque<Exception>()
 
@@ -77,14 +80,15 @@ class FakeAniListApi : AniListApi {
         episodes: Int? = 64,
         format: String? = "TV",
         status: AniListStatus? = null,
-        progress: Int = 0
+        progress: Int = 0,
+        hasStartDate: Boolean = true
     ) {
         media[AniListMediaKey.Mal(idMal)] = AniListMedia(
             id = mediaId,
             idMal = idMal,
             episodes = episodes,
             format = format,
-            listEntry = status?.let { AniListEntry(mediaId, idMal, it, progress, episodes, format, null) }
+            listEntry = status?.let { AniListEntry(mediaId, idMal, it, progress, episodes, format, null, listEntryId = mediaId + 1, hasStartDate = hasStartDate) }
         )
     }
 
@@ -98,12 +102,26 @@ class FakeAniListApi : AniListApi {
         return media[key].also { afterLookup() }
     }
 
-    override suspend fun saveEntry(token: String, mediaId: Long, progress: Int, status: AniListStatus): AniListEntry {
+    override suspend fun deleteEntry(token: String, listEntryId: Long) {
+        deletes += listEntryId
+        media.entries.firstOrNull { it.value.listEntry?.listEntryId == listEntryId }?.let { (key, current) ->
+            media[key] = current.copy(listEntry = null)
+        }
+    }
+
+    override suspend fun saveEntry(
+        token: String,
+        mediaId: Long,
+        progress: Int,
+        status: AniListStatus,
+        startedAt: AniListDate?
+    ): AniListEntry {
         saveFailures.removeFirstOrNull()?.let { throw it }
         saves += SavedEntry(token, mediaId, progress, status)
+        startDates += startedAt
         // Keep the list in step, as AniList would.
         media.entries.firstOrNull { it.value.id == mediaId }?.let { (key, current) ->
-            val entry = AniListEntry(mediaId, current.idMal, status, progress, current.episodes, current.format, null)
+            val entry = AniListEntry(mediaId, current.idMal, status, progress, current.episodes, current.format, null, mediaId + 1, hasStartDate = true)
             media[key] = current.copy(listEntry = entry)
             return entry
         }

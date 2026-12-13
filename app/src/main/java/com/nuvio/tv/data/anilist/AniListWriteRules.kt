@@ -18,8 +18,16 @@ sealed interface AniListWriteEvent {
     data class Unmarked(val episode: Int?) : AniListWriteEvent
 }
 
-/** One absolute `saveEntry` write. */
-data class AniListPlannedWrite(val progress: Int, val status: AniListStatus)
+/** One absolute `saveEntry` write; [setStartDate] asks for a start date because the entry has none. */
+data class AniListPlannedWrite(val progress: Int, val status: AniListStatus, val setStartDate: Boolean = false)
+
+/** What a write does: save an entry, or remove it from the list. */
+sealed interface AniListPlan {
+    data class Save(val write: AniListPlannedWrite) : AniListPlan
+
+    /** Removes the whole entry, [listEntryId] being its id on the list. */
+    data class Delete(val listEntryId: Long) : AniListPlan
+}
 
 /** The AniList entry an item maps to: its MAL id first (ADR-0002), else its AniList id. */
 fun aniListEntryKey(ids: TrackingExternalIds): String? =
@@ -40,24 +48,35 @@ fun aniListMediaKey(entryKey: String): AniListMediaKey? {
  * Watches never move progress backwards and never touch a COMPLETED or REPEATING entry; an explicit
  * unmark is the one write allowed on a COMPLETED entry.
  */
-fun planAniListWrite(event: AniListWriteEvent, media: AniListMedia): AniListPlannedWrite? {
+fun planAniListWrite(event: AniListWriteEvent, media: AniListMedia): AniListPlan? {
     val entry = media.listEntry
+    if (event is AniListWriteEvent.Unmarked) {
+        if (entry == null) return null
+        // Unmarking from the first episode on leaves nothing watched: the entry goes off the list.
+        if ((event.episode ?: 1) <= 1 && entry.listEntryId != null) return AniListPlan.Delete(entry.listEntryId)
+    }
+    return planSave(event, media)?.let(AniListPlan::Save)
+}
+
+private fun planSave(event: AniListWriteEvent, media: AniListMedia): AniListPlannedWrite? {
+    val entry = media.listEntry
+    val needsStart = entry == null || !entry.hasStartDate
     return when (event) {
         is AniListWriteEvent.Watched -> {
             if (entry != null && (entry.status == AniListStatus.COMPLETED || entry.status == AniListStatus.REPEATING)) {
                 return null
             }
             if (event.isMovie || media.format == MOVIE_FORMAT) {
-                return AniListPlannedWrite(media.episodes ?: 1, AniListStatus.COMPLETED)
+                return AniListPlannedWrite(media.episodes ?: 1, AniListStatus.COMPLETED, needsStart)
             }
             val episode = event.episode ?: return null
             if (entry != null && entry.status == AniListStatus.CURRENT && entry.progress >= episode) return null
             val progress = maxOf(entry?.progress ?: 0, episode)
             val total = media.episodes
             if (total != null && progress >= total) {
-                AniListPlannedWrite(total, AniListStatus.COMPLETED)
+                AniListPlannedWrite(total, AniListStatus.COMPLETED, needsStart)
             } else {
-                AniListPlannedWrite(progress, AniListStatus.CURRENT)
+                AniListPlannedWrite(progress, AniListStatus.CURRENT, needsStart)
             }
         }
         is AniListWriteEvent.Unmarked -> {

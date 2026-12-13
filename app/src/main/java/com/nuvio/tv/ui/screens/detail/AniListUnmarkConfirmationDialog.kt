@@ -19,11 +19,19 @@ fun AniListUnmarkConfirmationDialog(
             val code = stringResource(R.string.season_episode_format, request.season, request.episode)
             val name = request.video.title.trim().takeIf(String::isNotBlank)?.let { "$code $it" } ?: code
             title = stringResource(R.string.anilist_unmark_episode_title)
-            message = stringResource(R.string.anilist_unmark_episode_message, name)
+            message = if (request.episode <= 1) {
+                stringResource(R.string.anilist_unmark_removes_message, name)
+            } else {
+                stringResource(R.string.anilist_unmark_episode_message, name)
+            }
         }
         is AniListUnmarkRequest.Season -> {
             title = stringResource(R.string.anilist_unmark_season_title)
-            message = stringResource(R.string.anilist_unmark_season_message, request.season)
+            message = if (request.removesEntry) {
+                stringResource(R.string.anilist_unmark_removes_message, stringResource(R.string.episodes_season, request.season))
+            } else {
+                stringResource(R.string.anilist_unmark_season_message, request.season)
+            }
         }
     }
     ConfirmDialog(
