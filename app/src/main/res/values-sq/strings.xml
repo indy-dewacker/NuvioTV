@@ -501,23 +501,8 @@
     <string name="network_connection_offline">Jashtë linje</string>
     <string name="advanced_section_performance">Performanca dhe navigimi</string>
     <string name="advanced_section_diagnostics">Diagnostikimi</string>
-    <string name="advanced_sentry_reports">Raportet e dështimeve Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Dërgo raporte për dështime dhe ANR me kontekst të sigurt. Aktivizuar si parazgjedhje.</string>
     <string name="advanced_playback_issue_reports">Raportet e problemeve të riprodhimit</string>
     <string name="advanced_playback_issue_reports_subtitle">Shfaq butonat e raportimit gjatë riprodhimit, ngarkimeve të gjata dhe gabimeve të riprodhimit</string>
-    <string name="sentry_enable_dialog_title">Të aktivizohen raportet e dështimeve?</string>
-    <string name="sentry_enable_dialog_subtitle">Raportet e dështimeve ndihmojnë në identifikimin e problemeve specifike të pajisjes pa ju kërkuar ta riprodhoni problemin me regjistrat ADB.</string>
-    <string name="sentry_disable_dialog_title">Të çaktivizohen raportet e dështimeve?</string>
-    <string name="sentry_disable_dialog_subtitle">Dështimet e ardhshme dhe ANR-të aktuale nga kjo pajisje nuk do të raportohen. Kjo mund t’i bëjë problemet specifike të pajisjes shumë më të vështira për t’u rregulluar.</string>
-    <string name="sentry_help_title">Si ndihmon</string>
-    <string name="sentry_help_body">Raportet grupohen sipas versionit të aplikacionit, modelit të pajisjes, versionit Android dhe stack trace-it, në mënyrë që dështimet reale më të zakonshme të rregullohen të parat.</string>
-    <string name="sentry_sent_title">Dërguar</string>
-    <string name="sentry_sent_body">Dështimet, ANR-të aktuale, stack trace-et, versioni i aplikacionit, lloji i build-it, varianti, metadata e pajisjes dhe sistemit operativ, plus gjurmë të sigurta të rrjetit me metodë, host, shteg, status, kohëzgjatje dhe lloj përjashtimi.</string>
-    <string name="sentry_not_sent_title">Nuk u dërgua</string>
-    <string name="sentry_not_sent_body">Fjalëkalimet, tokenët e qasjes, tokenët e rifreskimit, trupat e kërkesave, trupat e përgjigjeve, header-at, cookie-t, pamjet e ekranit, hierarkia e pamjes, riprodhimi i sesionit, diagnostikimi i papërpunuar dhe vlerat query ose fragment të URL-së së transmetimit.</string>
-    <string name="sentry_keep_enabled">Mbaje aktiv</string>
-    <string name="sentry_turn_off">Çaktivizo</string>
-    <string name="sentry_turn_on">Aktivizo</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Navigim i shpejtë horizontal</string>

@@ -90,8 +90,8 @@ class NewznabClient internal constructor(
     @Inject constructor(storage: NewznabStateStorage, settings: UsenetSettings, stats: UsenetSourceStats) :
         this(storage, stats, { settings.settings.value.searchAgent })
 
-    // API keys are in query strings: use a dedicated client without URL logging,
-    // Sentry breadcrumbs or a disk response cache.
+    // API keys are in query strings: use a dedicated client without URL logging
+    // or a disk response cache.
     private val client = OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS).callTimeout(UsenetIndexer.DEFAULT_TIMEOUT_SECONDS.toLong(), TimeUnit.SECONDS).build()
     /** By timeout in seconds; they share [client]'s connections. */

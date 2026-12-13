@@ -566,25 +566,10 @@
     <string name="network_connection_offline">離線</string>
     <string name="advanced_section_performance">效能與導航</string>
     <string name="advanced_section_diagnostics">診斷</string>
-    <string name="advanced_sentry_reports">Sentry 崩潰報告</string>
-    <string name="advanced_sentry_reports_subtitle">傳送包含安全內容的崩潰和 ANR 報告。預設開啟。</string>
     <string name="advanced_playback_issue_reports">播放問題報告</string>
     <string name="advanced_playback_issue_reports_subtitle">在播放期間、長時間載入和播放錯誤時顯示報告按鈕</string>
     <string name="advanced_player_stats_hud">播放統計覆蓋層</string>
     <string name="advanced_player_stats_hud_subtitle">在串流資訊中顯示一個按鈕，用於在播放期間切換即時 CPU、記憶體、緩衝、位元率和溫度讀數</string>
-    <string name="sentry_enable_dialog_title">開啟崩潰報告？</string>
-    <string name="sentry_enable_dialog_subtitle">崩潰報告有助於識別特定於裝置的故障，無需您透過 ADB 日誌重現問題。</string>
-    <string name="sentry_disable_dialog_title">關閉崩潰報告？</string>
-    <string name="sentry_disable_dialog_subtitle">此裝置未來的崩潰和目前的 ANR 將不再報告。這可能會使特定於裝置的錯誤更難修復。</string>
-    <string name="sentry_help_title">它如何提供幫助</string>
-    <string name="sentry_help_body">報告按應用程式版本、裝置型號、Android 版本和堆疊追蹤分組，以便優先修復最常見的實際崩潰。</string>
-    <string name="sentry_sent_title">已傳送</string>
-    <string name="sentry_sent_body">崩潰、目前 ANR、堆疊追蹤、應用程式版本、建置類型、變體、裝置和作業系統中繼資料，以及包含方法、主機、路徑、狀態、持續時間和異常類型的安全網路麵包屑。</string>
-    <string name="sentry_not_sent_title">不傳送</string>
-    <string name="sentry_not_sent_body">密碼、存取權杖、重新整理權杖、請求主體、回應主體、標頭、Cookie、螢幕截圖、檢視階層、工作階段重播、原始診斷資料以及串流 URL 查詢或片段值。</string>
-    <string name="sentry_keep_enabled">保持開啟</string>
-    <string name="sentry_turn_off">關閉</string>
-    <string name="sentry_turn_on">開啟</string>
     <string name="advanced_section_cache">快取</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">快速水平導航</string>
