@@ -860,7 +860,6 @@ fun AdvancedSettingsContent(
             onDismiss = { showExperienceModeConfirmation = false }
         )
     }
-
 }
 
 @Composable
