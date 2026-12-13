@@ -59,10 +59,10 @@ internal object Labels {
 }
 
 /** Application id of the release build of the app, the app under test of the profile collection. */
-internal const val DEFAULT_TARGET_PACKAGE = "com.nuvio.tv"
+internal const val DEFAULT_TARGET_PACKAGE = "be.ondie.nuvioanime"
 
-/** Application id of the benchmark build of the app, it carries the `.debug` suffix. */
-internal const val BENCHMARK_TARGET_PACKAGE = "com.nuvio.tv.debug"
+/** Application id of the benchmark build of the app, it carries the `.benchmark` suffix. */
+internal const val BENCHMARK_TARGET_PACKAGE = "be.ondie.nuvioanime.benchmark"
 
 /** Application id of this test module, never a valid app-under-test package. */
 internal const val TEST_MODULE_PACKAGE = "com.nuvio.tv.baselineprofile"
@@ -143,7 +143,7 @@ internal fun resolveTargetPackage(device: UiDevice, expected: String): String {
 
     val resolved = installedPackages.firstOrNull { it == expected }
         ?: installedPackages.firstOrNull { it == BENCHMARK_TARGET_PACKAGE }
-        ?: installedPackages.firstOrNull { it.endsWith(".debug") }
+        ?: installedPackages.firstOrNull { it.endsWith(".benchmark") }
         ?: installedPackages.firstOrNull()
         ?: DEFAULT_TARGET_PACKAGE
     Log.i(LOG_TAG, "Resolved target package: $resolved (expected: $expected, installed: $installedPackages)")
