@@ -79,7 +79,6 @@ object SentryInitializer {
 
         Sentry.configureScope { scope ->
             scope.setTag("app.application_id", BuildConfig.APPLICATION_ID)
-            scope.setTag("app.flavor", BuildConfig.FLAVOR)
             scope.setTag("app.build_type", BuildConfig.BUILD_TYPE)
             scope.setTag("app.version_name", BuildConfig.VERSION_NAME)
             scope.setTag("app.version_code", BuildConfig.VERSION_CODE.toString())

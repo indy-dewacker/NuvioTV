@@ -60,7 +60,8 @@ local-assets/supporter-profile-backgrounds/
 logs
 AGENTS.md
 /PR.md
-docs/
+docs/*
+!docs/apk-baseline.md
 status-page/
 # twocommit workflow
 .claude/worktrees/

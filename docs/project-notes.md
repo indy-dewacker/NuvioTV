@@ -2,8 +2,8 @@
 
 ## Build and test
 
-- Build: `./gradlew :app:assembleFullDebug` (Gradle 8.13 wrapper; CI uses JDK 17).
-- Unit tests: `./gradlew :app:testFullDebugUnitTest --tests '<pattern>'`; CI subset is in `.github/workflows/pr-full-debug-build.yml`.
+- Build: `./gradlew :app:assembleDebug` (Gradle 8.13 wrapper; CI uses JDK 17).
+- Unit tests: `./gradlew :app:testDebugUnitTest --tests '<pattern>'`; CI subset is in `.github/workflows/pr-full-debug-build.yml`.
 - Needs the Android SDK: `sdk.dir` in `local.properties` (gitignored, copy from `local.example.properties`) or `ANDROID_HOME`.
 - Needs JDK 17: set `JAVA_HOME` to it.
 - Needs a release keystore even for debug builds (they use the release signing config): set `NUVIO_RELEASE_STORE_FILE` in `local.properties` to a local keystore made with the default alias and passwords in `app/build.gradle.kts`. See `docs/solutions/debug-build-keystore-not-found.md`.
@@ -12,13 +12,13 @@
 
 ## Conventions
 
-- JVM tests in `app/src/test/java/com/nuvio/tv/<package>`; `app/src/testFull` only for full-flavor features (plugins, updater).
+- JVM tests in `app/src/test/java/com/nuvio/tv/<package>`.
 - Test libs: JUnit4, kotlin("test"), kotlinx-coroutines-test, MockK, OkHttp mockwebserver. No property-test library.
 - Hilt: one module per area in `core/di/`; tracking ports are `@Binds @IntoSet`, registries key them by provider id.
 - Per-profile state: `ProfileDataStoreFactory.get(profileId, feature)`; credentials implement `ProfileScopedCredentialStore`.
 - Client ids: `buildConfigField` via `resolveProperty(...)` in `app/build.gradle.kts`, placeholder in `local.example.properties`.
 - Strings: `app/src/main/res/values/strings.xml`, append new keys with a feature prefix.
-- Tracking code is not flavor-gated; must build in `full` and `playstore`.
+- Single build flavor; `FEATURE_*` flags are all `true` in `defaultConfig`.
 
 ## Runtime
 
