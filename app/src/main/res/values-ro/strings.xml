@@ -441,9 +441,6 @@
     <string name="update_channel_beta_description">Actualizări timpurii care pot conține erori, pot strica funcții sau se pot comporta neașteptat.</string>
     <string name="about_privacy_policy">Politica de confidențialitate</string>
     <string name="about_privacy_policy_subtitle">Vezi politica noastră de confidențialitate</string>
-    <string name="support_nuvio_name">Susține Nuvio</string>
-    <string name="about_supporters_contributors">Susține Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Susține proiectul și vezi contribuitorii comunității</string>
     <string name="about_licenses_attributions">Licențe &amp; Atribuiri</string>
     <string name="about_licenses_attributions_subtitle">Surse de date, mulțumiri și licențe Android</string>
     <string name="licenses_attributions_title">Licențe &amp; Atribuiri</string>
@@ -700,18 +697,6 @@
     <string name="action_back">Înapoi</string>
     <string name="action_close">Închide</string>
 
-    <string name="supporters_contributors_title">Susține Nuvio</string>
-    <string name="supporters_contributors_subtitle">Oamenii care susțin Nuvio și contribuitorii care îl dezvoltă pentru TV și mobil.</string>
-    <string name="supporters_contributors_supporters_copy">Susținătorii și donatorii ajută proiectul să meargă mai departe, acoperă infrastructura și fac loc funcțiilor ambițioase.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio va rămâne gratuit și open source. Dacă vrei să susții proiectul, poți ajuta la acoperirea timpului și infrastructurii din spatele lui.</string>
-    <string name="supporters_contributors_donation_progress_title">Servere și mentenanță luna aceasta</string>
-    <string name="supporters_contributors_donation_progress_complete">Acoperit. Susținerea suplimentară merge acum către dezvoltare.</string>
-    <string name="supporters_contributors_donation_progress_remaining">După 100%, susținerea suplimentară merge către dezvoltare.</string>
-    <string name="supporters_contributors_loading_donation_progress">Se încarcă progresul finanțării...</string>
-    <string name="supporters_contributors_donate_button">Susține Nuvio</string>
-    <string name="supporters_contributors_qr_title">Scanează pentru a susține</string>
-    <string name="supporters_contributors_qr_subtitle">Deschide linkul pe telefon pentru a susține Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Îndreaptă camera spre codul QR sau folosește butonul de mai jos.</string>
     <string name="supporters_contributors_back_button">Înapoi la detalii</string>
     <string name="supporter_membership_title">Abonament de susținător Nuvio</string>
     <string name="supporter_membership_description">Susținerea Nuvio ajută la acoperirea infrastructurii și dezvoltării continue, păstrând experiența de bază gratuită pentru toată lumea.</string>
@@ -733,32 +718,6 @@
     <string name="supporter_membership_scan_manage">Scanează pentru a administra abonamentul</string>
     <string name="supporter_membership_scan_manage_description">Deschide setările abonamentului Patreon pe telefon.</string>
     <string name="cd_membership_qr">Cod QR pentru pagina de abonament</string>
-    <string name="supporters_tab">Susținători</string>
-    <string name="sponsors_tab">Sponsori</string>
-    <string name="contributors_tab">Contribuitori</string>
-    <string name="supporters_loading">Se încarcă susținătorii…</string>
-    <string name="supporters_empty">Nu s-au găsit susținători încă.</string>
-    <string name="supporters_error_title">Nu s-au putut încărca susținătorii</string>
-    <string name="supporters_no_message">Niciun mesaj lăsat.</string>
-    <string name="supporters_level_supporter">Susținător</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Susține Nuvio din %1$s</string>
-    <string name="supporters_since_unknown">Susține cu mândrie Nuvio</string>
-    <string name="supporters_open_donations">Deschide pagina de susținere</string>
-    <string name="sponsors_loading">Se încarcă sponsorii…</string>
-    <string name="sponsors_empty">Nu s-au găsit sponsori încă.</string>
-    <string name="sponsors_error_title">Nu s-au putut încărca sponsorii</string>
-    <string name="sponsors_detail_copy">Sponsorii ajută Nuvio să evolueze prin susținerea diferitelor zone ale dezvoltării.</string>
-    <string name="sponsors_channel_unavailable">Canalul sponsorului nu este disponibil.</string>
-    <string name="sponsors_open_channel">Deschide canalul sponsorului</string>
-    <string name="contributors_loading">Se încarcă contribuitorii GitHub…</string>
-    <string name="contributors_empty">Nu s-au găsit contribuitori încă.</string>
-    <string name="contributors_error_title">Nu s-au putut încărca contribuitorii</string>
-    <string name="contributors_total_contributions">%1$d contribuții în total</string>
-    <string name="contributors_open_github">Deschide profilul GitHub</string>
-    <string name="contributors_show_kofi_qr">Arată codul QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Ascunde codul QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Linkul profilului GitHub nu este disponibil.</string>
 
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Player implicit, motor intern și comutare la eroare.</string>
@@ -2702,7 +2661,6 @@
     <string name="cd_clear_search">Șterge căutarea</string>
     <string name="cd_voice_search">Căutare vocală</string>
     <string name="cd_donation_qr">Cod QR donație</string>
-    <string name="cd_contributor_qr">Cod QR sprijin contribuitori</string>
     <string name="cd_expand">Extinde %1$s</string>
     <string name="cd_collapse">Restrânge %1$s</string>
     <string name="cd_qr_login">Cod QR de conectare</string>
@@ -3203,17 +3161,8 @@
     <string name="language_english">Engleză</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Nu s-au putut încărca susținătorii.</string>
-    <string name="contributors_error_load">Nu s-au putut încărca contribuitorii.</string>
-    <string name="sponsors_error_load">Nu s-au putut încărca sponsorii.</string>
-    <string name="contributors_error_api_not_configured">API-ul pentru contribuitori nu este configurat.</string>
-    <string name="contributors_error_api_http">Eroare API contribuitori: %1$d</string>
-    <string name="supporters_error_api_http">Eroare API donații: %1$d</string>
-    <string name="sponsors_error_api_http">Eroare API sponsori: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Traducător</string>
-    <string name="contributor_role_maintainer">Responsabil proiect</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Răspuns gol de la server</string>

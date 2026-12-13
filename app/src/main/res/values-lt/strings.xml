@@ -176,8 +176,6 @@
     <string name="about_check_updates_subtitle">Atsisiųsti naujausią versiją</string>
     <string name="about_privacy_policy">Privatumo politika</string>
     <string name="about_privacy_policy_subtitle">Peržiūrėti mūsų privatumo politiką</string>
-    <string name="about_supporters_contributors">Paremti „Nuvio“</string>
-    <string name="about_supporters_contributors_subtitle">Paremkite projektą ir peržiūrėkite bendruomenės narius</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Paskyra</string>
@@ -212,30 +210,7 @@
     <string name="action_close">Uždaryti</string>
 
     <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Paremkite „Nuvio“</string>
-    <string name="supporters_contributors_subtitle">Žmonės, palaikantys „Nuvio“, ir pagalbininkai, kuriantys ją televizijai ir mobiliesiems įrenginiams.</string>
-    <string name="supporters_contributors_supporters_copy">Rėmėjai ir aukotojai padeda projektui judėti į priekį, finansuoja infrastruktūrą ir suteikia vietos ambicingoms funkcijoms.</string>
-    <string name="supporters_contributors_donate_copy">„Nuvio“ išliks nemokama ir atviro kodo sistema. Jei norite paremti projektą, galite padėti padengti kūrimo ir infrastruktūros išlaidas.</string>
-    <string name="supporters_contributors_donate_button">Paremti „Nuvio“</string>
-    <string name="supporters_contributors_qr_title">Nuskaitykite, kad paremtumėte</string>
-    <string name="supporters_contributors_qr_subtitle">Atidarykite nuorodą telefone ir paremkite „Nuvio“.</string>
-    <string name="supporters_contributors_qr_hint">Nukreipkite kamerą į QR kodą arba naudokite žemiau esantį mygtuką.</string>
     <string name="supporters_contributors_back_button">Grįžti į informaciją</string>
-    <string name="supporters_tab">Rėmėjai</string>
-    <string name="contributors_tab">Pagalbininkai</string>
-    <string name="supporters_loading">Įkeliami rėmėjai…</string>
-    <string name="supporters_empty">Rėmėjų dar nerasta.</string>
-    <string name="supporters_error_title">Nepavyko įkelti rėmėjų</string>
-    <string name="supporters_no_message">Žinutė nepalikta.</string>
-    <string name="supporters_open_donations">Atidaryti paramos puslapį</string>
-    <string name="contributors_loading">Įkeliami „GitHub“ pagalbininkai…</string>
-    <string name="contributors_empty">Pagalbininkų dar nerasta.</string>
-    <string name="contributors_error_title">Nepavyko įkelti pagalbininkų</string>
-    <string name="contributors_total_contributions">Iš viso prisidėta: %1$d</string>
-    <string name="contributors_open_github">Atidaryti „GitHub“ profilį</string>
-    <string name="contributors_show_kofi_qr">Rodyti „Ko-fi“ QR</string>
-    <string name="contributors_hide_kofi_qr">Slėpti „Ko-fi“ QR</string>
-    <string name="contributors_profile_unavailable">„GitHub“ profilio nuoroda nepasiekiama.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Įkėlimo perdanga</string>
@@ -1245,7 +1220,6 @@
     <string name="update_channel_dialog_subtitle">Pasirinkite gaunamų atnaujinimų tipą</string>
     <string name="update_channel_stable_description">Skirtas kasdieniam naudojimui.</string>
     <string name="update_channel_beta_description">Ankstyvi atnaujinimai, kuriuose gali būti klaidų, neveikti funkcijos arba pasitaikyti netikėto veikimo.</string>
-    <string name="support_nuvio_name">Paremti „Nuvio“</string>
     <string name="about_licenses_attributions">Licencijos ir šaltiniai</string>
     <string name="about_licenses_attributions_subtitle">Duomenų šaltiniai, padėkos ir „Android“ licencijos</string>
     <string name="licenses_attributions_title">Licencijos ir šaltiniai</string>
@@ -1455,10 +1429,6 @@
     <string name="action_apply">Taikyti</string>
     <string name="sub_opacity">Nepermatomumas</string>
     <string name="action_back">Grįžti</string>
-    <string name="supporters_contributors_donation_progress_title">Šio mėnesio serverio ir priežiūros išlaidos</string>
-    <string name="supporters_contributors_donation_progress_complete">Padengta. Papildoma parama skiriama kūrimui.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Pasiekus 100%, papildoma parama skiriama kūrimui.</string>
-    <string name="supporters_contributors_loading_donation_progress">Įkeliama finansavimo eiga...</string>
     <string name="supporter_membership_title">„Nuvio“ rėmėjo narystė</string>
     <string name="supporter_membership_description">Parama „Nuvio“ padeda padengti infrastruktūros ir tolesnio kūrimo išlaidas, o pagrindinės funkcijos visiems lieka nemokamos.</string>
     <string name="supporter_membership_view">Peržiūrėti narystę</string>
@@ -1479,17 +1449,6 @@
     <string name="supporter_membership_scan_manage">Nuskaitykite norėdami tvarkyti narystę</string>
     <string name="supporter_membership_scan_manage_description">Atidarykite „Patreon“ narystės nustatymus telefone.</string>
     <string name="cd_membership_qr">Narystės puslapio QR kodas</string>
-    <string name="sponsors_tab">Paramos teikėjai</string>
-    <string name="supporters_level_supporter">Rėmėjas</string>
-    <string name="supporters_level_supporter_plus">Rėmėjas+</string>
-    <string name="supporters_since">Remia „Nuvio“ nuo %1$s</string>
-    <string name="supporters_since_unknown">Remia „Nuvio“</string>
-    <string name="sponsors_loading">Įkeliami paramos teikėjai…</string>
-    <string name="sponsors_empty">Paramos teikėjų dar nerasta.</string>
-    <string name="sponsors_error_title">Nepavyko įkelti paramos teikėjų</string>
-    <string name="sponsors_detail_copy">Paramos teikėjai padeda „Nuvio“ projektui remdami įvairias jo kūrimo sritis.</string>
-    <string name="sponsors_channel_unavailable">Paramos teikėjo kanalas nepasiekiamas.</string>
-    <string name="sponsors_open_channel">Atidaryti paramos teikėjo kanalą</string>
     <string name="playback_section_player_title">Grotuvas</string>
     <string name="playback_section_player_title_desc">Numatytasis grotuvas, vidinis variklis ir atsarginis pasirinkimas įvykus klaidai.</string>
     <string name="playback_section_stream_selection">Srauto pasirinkimas</string>
@@ -2579,7 +2538,6 @@
     <string name="cd_clear_search">Išvalyti paiešką</string>
     <string name="cd_voice_search">Paieška balsu</string>
     <string name="cd_donation_qr">Paramos QR kodas</string>
-    <string name="cd_contributor_qr">Pagalbininko paramos QR kodas</string>
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
     <string name="cd_qr_login">Prisijungimo QR kodas</string>
@@ -3034,15 +2992,6 @@
     <string name="web_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
     <string name="web_error_invalid_request_body">Netinkamas užklausos turinys</string>
     <string name="language_english">Anglų</string>
-    <string name="supporters_error_load">Nepavyko įkelti rėmėjų.</string>
-    <string name="contributors_error_load">Nepavyko įkelti prisidėjusiųjų.</string>
-    <string name="sponsors_error_load">Nepavyko įkelti paramos teikėjų.</string>
-    <string name="contributors_error_api_not_configured">Prisidėjusiųjų API nesukonfigūruota.</string>
-    <string name="contributors_error_api_http">Prisidėjusiųjų API klaida: %1$d</string>
-    <string name="supporters_error_api_http">Aukų API klaida: %1$d</string>
-    <string name="sponsors_error_api_http">Paramos teikėjų API klaida: %1$d</string>
-    <string name="contributor_role_translator">Vertėjas</string>
-    <string name="contributor_role_maintainer">Prižiūrėtojas</string>
     <string name="network_error_empty_response_body">Tuščias atsakymo turinys</string>
     <string name="network_error_unknown">Įvyko nežinoma klaida</string>
     <string name="network_fast_error_script_path_missing">fast.com: scenarijaus kelias nerastas</string>

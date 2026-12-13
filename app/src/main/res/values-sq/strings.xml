@@ -349,9 +349,6 @@
     <string name="about_check_updates_subtitle">Shkarko versionin më të fundit</string>
     <string name="about_privacy_policy">Politika e privatësisë</string>
     <string name="about_privacy_policy_subtitle">Shiko politikën tonë të privatësisë</string>
-    <string name="support_nuvio_name">Mbështet Nuvio</string>
-    <string name="about_supporters_contributors">Mbështet Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Mbështet projektin dhe shiko kontributet e komunitetit</string>
     <string name="about_licenses_attributions">Licencat dhe atributet</string>
     <string name="about_licenses_attributions_subtitle">Burimet e të dhënave, falënderimet dhe licencat Android</string>
     <string name="licenses_attributions_title">Licencat dhe atributet</string>
@@ -569,45 +566,7 @@
     <string name="action_none">Asnjë</string>
     <string name="action_back">Kthehu</string>
     <string name="action_close">Mbyll</string>
-    <string name="supporters_contributors_title">Mbështet Nuvio</string>
-    <string name="supporters_contributors_subtitle">Njerëzit që mbështesin Nuvio dhe kontribuesit që e ndërtojnë në TV dhe celular.</string>
-    <string name="supporters_contributors_supporters_copy">Mbështetësit dhe donatorët ndihmojnë që projekti të ecë përpara, financojnë infrastrukturën dhe krijojnë hapësirë për veçori ambicioze.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio do të mbetet falas dhe me burim të hapur. Nëse dëshironi ta mbështesni projektin, mund të ndihmoni në mbulimin e kohës dhe infrastrukturës pas tij.</string>
-    <string name="supporters_contributors_donation_progress_title">Serveri dhe mirëmbajtja e këtij muaji</string>
-    <string name="supporters_contributors_donation_progress_complete">U mbulua. Mbështetja shtesë tani shkon për zhvillim.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Pas 100%, mbështetja shtesë shkon për zhvillim.</string>
-    <string name="supporters_contributors_loading_donation_progress">Duke ngarkuar progresin e financimit...</string>
-    <string name="supporters_contributors_donate_button">Mbështet Nuvio</string>
-    <string name="supporters_contributors_qr_title">Skano për të mbështetur</string>
-    <string name="supporters_contributors_qr_subtitle">Hap lidhjen në telefonin tënd për të mbështetur Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Drejto kamerën nga kodi QR ose përdor butonin më poshtë.</string>
     <string name="supporters_contributors_back_button">Kthehu te detajet</string>
-    <string name="supporters_tab">Mbështetësit</string>
-    <string name="sponsors_tab">Sponsorët</string>
-    <string name="contributors_tab">Kontribuesit</string>
-    <string name="supporters_loading">Duke ngarkuar mbështetësit…</string>
-    <string name="supporters_empty">Ende nuk u gjetën mbështetës.</string>
-    <string name="supporters_error_title">Nuk mund të ngarkohen mbështetësit</string>
-    <string name="supporters_no_message">Nuk u nda asnjë mesazh.</string>
-    <string name="supporters_level_supporter">Mbështetës</string>
-    <string name="supporters_level_supporter_plus">Mbështetës+</string>
-    <string name="supporters_since">Mbështet Nuvio që nga %1$s</string>
-    <string name="supporters_since_unknown">Duke mbështetur me krenari Nuvio</string>
-    <string name="supporters_open_donations">Hap faqen e mbështetjes</string>
-    <string name="sponsors_loading">Duke ngarkuar sponsorët…</string>
-    <string name="sponsors_empty">Ende nuk u gjetën sponsorë.</string>
-    <string name="sponsors_error_title">Nuk mund të ngarkohen sponsorët</string>
-    <string name="sponsors_detail_copy">Sponsorët ndihmojnë Nuvio të ecë përpara duke mbështetur pjesë të ndryshme të zhvillimit.</string>
-    <string name="sponsors_channel_unavailable">Kanali i sponsorit nuk është i disponueshëm.</string>
-    <string name="sponsors_open_channel">Hap kanalin e sponsorit</string>
-    <string name="contributors_loading">Duke ngarkuar kontribuesit e GitHub…</string>
-    <string name="contributors_empty">Ende nuk u gjetën kontribues.</string>
-    <string name="contributors_error_title">Nuk mund të ngarkohen kontribuesit</string>
-    <string name="contributors_total_contributions">%1$d kontribute gjithsej</string>
-    <string name="contributors_open_github">Hap profilin në GitHub</string>
-    <string name="contributors_show_kofi_qr">Shfaq QR-në e Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Fshih QR-në e Ko-fi</string>
-    <string name="contributors_profile_unavailable">Lidhja e profilit GitHub nuk është e disponueshme.</string>
     <string name="playback_loading_overlay">Mbivendosja e ngarkimit</string>
     <string name="playback_loading_overlay_sub">Shfaq ekranin e ngarkimit derisa të shfaqet kuadri i parë i videos.</string>
     <string name="playback_pause_overlay">Mbivendosja e pauzës</string>
@@ -2138,7 +2097,6 @@
     <string name="cd_clear_search">Pastro kërkimin</string>
     <string name="cd_voice_search">Kërkimi me zë</string>
     <string name="cd_donation_qr">Kodi QR i donacionit</string>
-    <string name="cd_contributor_qr">Kodi QR për mbështetjen e kontribuesit</string>
     <string name="cd_expand">Zgjero %1$s</string>
     <string name="cd_collapse">Palos %1$s</string>
     <string name="cd_qr_login">Kodi i hyrjes QR</string>
@@ -2607,16 +2565,7 @@
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">Anglisht</string>
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Nuk mund të ngarkohen mbështetësit.</string>
-    <string name="contributors_error_load">Nuk mund të ngarkohen kontribuesit.</string>
-    <string name="sponsors_error_load">Nuk mund të ngarkohen sponsorët.</string>
-    <string name="contributors_error_api_not_configured">API-ja e kontribuesve nuk është konfiguruar.</string>
-    <string name="contributors_error_api_http">Gabim i API-së së kontribuesve: %1$d</string>
-    <string name="supporters_error_api_http">Gabim i API-së së donacioneve: %1$d</string>
-    <string name="sponsors_error_api_http">Gabim i API-së së sponsorëve: %1$d</string>
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Përkthyes</string>
-    <string name="contributor_role_maintainer">Mirëmbajtës</string>
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Trup përgjigjeje bosh</string>
     <string name="network_error_unknown">Ndodhi një gabim i panjohur</string>

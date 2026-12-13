@@ -445,9 +445,6 @@
     <string name="update_channel_beta_description">Korai frissítések, amelyek hibásak lehetnek, elronthatnak egyes funkciókat, vagy váratlanul viselkedhetnek.</string>
     <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="about_privacy_policy_subtitle">Adatvédelmi irányelvek megtekintése</string>
-    <string name="support_nuvio_name">Nuvio támogatása</string>
-    <string name="about_supporters_contributors">Nuvio támogatása</string>
-    <string name="about_supporters_contributors_subtitle">Támogasd a projektet, és nézd meg a közösségi közreműködőket</string>
     <string name="about_licenses_attributions">Licencek és köszönetnyilvánítások</string>
     <string name="about_licenses_attributions_subtitle">Adatforrások, köszönetnyilvánítások és Android licencek</string>
     <string name="licenses_attributions_title">Licencek és köszönetnyilvánítások</string>
@@ -705,18 +702,6 @@
     <string name="action_back">Vissza</string>
     <string name="action_close">Bezárás</string>
 
-    <string name="supporters_contributors_title">Nuvio támogatása</string>
-    <string name="supporters_contributors_subtitle">A Nuvio támogatói, valamint a TV-s és mobil platformokon dolgozó közreműködők.</string>
-    <string name="supporters_contributors_supporters_copy">A támogatók és az adományozók segítenek a projekt fenntartásában, az infrastruktúra finanszírozásában és az ambiciózus funkciók megvalósításában.</string>
-    <string name="supporters_contributors_donate_copy">A Nuvio ingyenes és nyílt forráskódú marad. Ha szeretnéd támogatni a projektet, segíthetsz a ráfordított idő és az infrastruktúra költségeinek fedezésében.</string>
-    <string name="supporters_contributors_donation_progress_title">E hónap szerver- és üzemeltetési költsége</string>
-    <string name="supporters_contributors_donation_progress_complete">Fedezve. A további támogatás mostantól a fejlesztésre jut.</string>
-    <string name="supporters_contributors_donation_progress_remaining">A 100% elérése után a további támogatás a fejlesztésre jut.</string>
-    <string name="supporters_contributors_loading_donation_progress">A gyűjtés állásának betöltése...</string>
-    <string name="supporters_contributors_donate_button">Nuvio támogatása</string>
-    <string name="supporters_contributors_qr_title">Beolvasás a támogatáshoz</string>
-    <string name="supporters_contributors_qr_subtitle">Nyisd meg a linket a telefonodon, és támogasd a Nuviót.</string>
-    <string name="supporters_contributors_qr_hint">Irányítsd a kamerád a QR-kódra, vagy használd az alábbi gombot.</string>
     <string name="supporters_contributors_back_button">Vissza a részletekhez</string>
     <string name="supporter_membership_title">Nuvio-támogatói tagság</string>
     <string name="supporter_membership_description">A Nuvio támogatása segít fedezni az infrastruktúra és a folyamatos fejlesztés költségeit, miközben az alapfunkciók mindenki számára ingyenesek maradnak.</string>
@@ -738,32 +723,6 @@
     <string name="supporter_membership_scan_manage">Tagság kezelése QR-kóddal</string>
     <string name="supporter_membership_scan_manage_description">Nyisd meg a Patreon-tagsági beállításokat a telefonodon.</string>
     <string name="cd_membership_qr">A tagsági oldal QR-kódja</string>
-    <string name="supporters_tab">Támogatók</string>
-    <string name="sponsors_tab">Szponzorok</string>
-    <string name="contributors_tab">Közreműködők</string>
-    <string name="supporters_loading">Támogatók betöltése...</string>
-    <string name="supporters_empty">Még nincsenek támogatók.</string>
-    <string name="supporters_error_title">A támogatók betöltése sikertelen</string>
-    <string name="supporters_no_message">Nem érkezett üzenet.</string>
-    <string name="supporters_level_supporter">Támogató</string>
-    <string name="supporters_level_supporter_plus">Támogató+</string>
-    <string name="supporters_since">A Nuvio támogatója %1$s óta</string>
-    <string name="supporters_since_unknown">A Nuvio büszke támogatója</string>
-    <string name="supporters_open_donations">Támogatási oldal megnyitása</string>
-    <string name="sponsors_loading">Szponzorok betöltése...</string>
-    <string name="sponsors_empty">Még nincsenek szponzorok.</string>
-    <string name="sponsors_error_title">A szponzorok betöltése sikertelen</string>
-    <string name="sponsors_detail_copy">A szponzorok a fejlesztés különböző területeinek támogatásával segítenek előrevinni a Nuviót.</string>
-    <string name="sponsors_channel_unavailable">A szponzorációs csatorna nem érhető el.</string>
-    <string name="sponsors_open_channel">Szponzorációs csatorna megnyitása</string>
-    <string name="contributors_loading">GitHub közreműködők betöltése...</string>
-    <string name="contributors_empty">Még nincsenek közreműködők.</string>
-    <string name="contributors_error_title">A közreműködők betöltése sikertelen</string>
-    <string name="contributors_total_contributions">Összesen %1$d hozzájárulás</string>
-    <string name="contributors_open_github">GitHub profil megnyitása</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QR-kód megjelenítése</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QR-kód elrejtése</string>
-    <string name="contributors_profile_unavailable">A GitHub profil linkje nem érhető el.</string>
     <string name="playback_section_player_title">Lejátszó</string>
     <string name="playback_section_player_title_desc">Alapértelmezett lejátszó, belső lejátszómotor és váltás hiba esetén.</string>
     <string name="playback_section_stream_selection">Stream-választás</string>
@@ -2759,7 +2718,6 @@
     <string name="cd_clear_search">Keresés törlése</string>
     <string name="cd_voice_search">Hangalapú keresés</string>
     <string name="cd_donation_qr">Támogatási QR-kód</string>
-    <string name="cd_contributor_qr">Közreműködői támogatási QR-kód</string>
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
     <string name="cd_qr_login">QR-kódos bejelentkezés</string>
@@ -3260,17 +3218,8 @@
     <string name="language_english">Angol</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">A támogatók betöltése sikertelen.</string>
-    <string name="contributors_error_load">A közreműködők betöltése sikertelen.</string>
-    <string name="sponsors_error_load">A szponzorok betöltése sikertelen.</string>
-    <string name="contributors_error_api_not_configured">A közreműködők API nincs konfigurálva.</string>
-    <string name="contributors_error_api_http">Közreműködők API hiba: %1$d</string>
-    <string name="supporters_error_api_http">Adományok API hiba: %1$d</string>
-    <string name="sponsors_error_api_http">Szponzorok API hiba: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Fordító</string>
-    <string name="contributor_role_maintainer">Karbantartó</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Üres választörzs (body)</string>

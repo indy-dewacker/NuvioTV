@@ -185,8 +185,6 @@
     <string name="about_check_updates_subtitle">नवीनतम रिलीज़ डाउनलोड करें</string>
     <string name="about_privacy_policy">प्राइवेसी पॉलिसी</string>
     <string name="about_privacy_policy_subtitle">हमारी प्राइवेसी पॉलिसी देखें</string>
-    <string name="about_supporters_contributors">समर्थक और योगदानकर्ता</string>
-    <string name="about_supporters_contributors_subtitle">ओपन मान्यता और प्रोजेक्ट क्रेडिट</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">अकाउंट</string>
@@ -221,30 +219,7 @@
     <string name="action_close">बंद करें</string>
 
     <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">समर्थक और योगदानकर्ता</string>
-    <string name="supporters_contributors_subtitle">वे लोग जो Nuvio को समर्थन देते हैं और TV व मोबाइल पर इसे बनाने में योगदान करते हैं।</string>
-    <string name="supporters_contributors_supporters_copy">समर्थक और दानकर्ता प्रोजेक्ट को आगे बढ़ाने, इंफ्रास्ट्रक्चर फंड करने और नए फीचर्स के लिए मदद करते हैं।</string>
-    <string name="supporters_contributors_donate_copy">Nuvio हमेशा मुफ्त और ओपन सोर्स रहेगा। यदि आप प्रोजेक्ट का समर्थन करना चाहते हैं, तो आप इसके विकास और इंफ्रास्ट्रक्चर में मदद कर सकते हैं।</string>
-    <string name="supporters_contributors_donate_button">Nuvio को डोनेट करें</string>
-    <string name="supporters_contributors_qr_title">डोनेट करने के लिए स्कैन करें</string>
-    <string name="supporters_contributors_qr_subtitle">Nuvio को सपोर्ट करने के लिए अपने फोन पर लिंक खोलें।</string>
-    <string name="supporters_contributors_qr_hint">QR कोड स्कैन करने के लिए कैमरा इस्तेमाल करें या नीचे दिए बटन का उपयोग करें।</string>
     <string name="supporters_contributors_back_button">डिटेल्स पर वापस जाएँ</string>
-    <string name="supporters_tab">समर्थक</string>
-    <string name="contributors_tab">योगदानकर्ता</string>
-    <string name="supporters_loading">समर्थक लोड हो रहे हैं…</string>
-    <string name="supporters_empty">अभी तक कोई समर्थक नहीं मिला।</string>
-    <string name="supporters_error_title">समर्थकों को लोड नहीं किया जा सका</string>
-    <string name="supporters_no_message">कोई संदेश साझा नहीं किया गया।</string>
-    <string name="supporters_open_donations">डोनेशन पेज खोलें</string>
-    <string name="contributors_loading">GitHub योगदानकर्ता लोड हो रहे हैं…</string>
-    <string name="contributors_empty">अभी तक कोई योगदानकर्ता नहीं मिला।</string>
-    <string name="contributors_error_title">योगदानकर्ताओं को लोड नहीं किया जा सका</string>
-    <string name="contributors_total_contributions">%1$d कुल योगदान</string>
-    <string name="contributors_open_github">GitHub प्रोफाइल खोलें</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QR दिखाएँ</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QR छिपाएँ</string>
-    <string name="contributors_profile_unavailable">GitHub प्रोफाइल लिंक उपलब्ध नहीं है।</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">लोडिंग ओवरले</string>

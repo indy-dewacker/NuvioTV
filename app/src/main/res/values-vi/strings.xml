@@ -446,9 +446,6 @@
     <string name="update_channel_beta_description">Cập nhật sớm, có thể còn lỗi, làm hỏng tính năng hoặc hoạt động không như mong đợi.</string>
     <string name="about_privacy_policy">Chính sách quyền riêng tư</string>
     <string name="about_privacy_policy_subtitle">Xem chính sách quyền riêng tư của chúng tôi</string>
-    <string name="support_nuvio_name">Tài trợ Nuvio</string>
-    <string name="about_supporters_contributors">Tài trợ Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Tài trợ dự án và xem danh sách ghi nhận những người đóng góp</string>
     <string name="about_licenses_attributions">Giấy phép &amp; Ghi công</string>
     <string name="about_licenses_attributions_subtitle">Nguồn dữ liệu, lời cảm ơn và giấy phép Android</string>
     <string name="licenses_attributions_title">Giấy phép &amp; Ghi công</string>
@@ -706,18 +703,6 @@
     <string name="action_back">Quay lại</string>
     <string name="action_close">Đóng</string>
 
-    <string name="supporters_contributors_title">Người tài trợ &amp; Người đóng góp</string>
-    <string name="supporters_contributors_subtitle">Những người tài trợ Nuvio và những người đóng góp xây dựng ứng dụng trên TV và thiết bị di động.</string>
-    <string name="supporters_contributors_supporters_copy">Những người tài trợ và quyên góp giúp dự án tiếp tục phát triển, tài trợ cho cơ sở hạ tầng và tạo điều kiện để triển khai những tính năng đầy tham vọng.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio sẽ luôn miễn phí và là mã nguồn mở. Nếu bạn muốn tài trợ dự án, bạn có thể góp phần trang trải thời gian và cơ sở hạ tầng cần thiết để duy trì dự án.</string>
-    <string name="supporters_contributors_donation_progress_title">Máy chủ và bảo trì trong tháng này</string>
-    <string name="supporters_contributors_donation_progress_complete">Đã đủ. Khoản tài trợ bổ sung hiện được dành cho việc phát triển.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Sau khi đạt 100%, khoản tài trợ bổ sung sẽ được dành cho việc phát triển.</string>
-    <string name="supporters_contributors_loading_donation_progress">Đang tải tiến độ tài trợ…</string>
-    <string name="supporters_contributors_donate_button">Quyên góp cho Nuvio</string>
-    <string name="supporters_contributors_qr_title">Quét để quyên góp</string>
-    <string name="supporters_contributors_qr_subtitle">Mở liên kết trên điện thoại của bạn để tài trợ Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Hướng camera vào mã QR hoặc sử dụng nút bên dưới.</string>
     <string name="supporters_contributors_back_button">Quay lại chi tiết</string>
     <string name="supporter_membership_title">Gói thành viên của người tài trợ Nuvio</string>
     <string name="supporter_membership_description">Việc tài trợ Nuvio giúp chi trả cho cơ sở hạ tầng và hoạt động phát triển liên tục, đồng thời duy trì trải nghiệm cốt lõi miễn phí cho mọi người.</string>
@@ -739,32 +724,6 @@
     <string name="supporter_membership_scan_manage">Quét để quản lý gói thành viên</string>
     <string name="supporter_membership_scan_manage_description">Mở phần cài đặt gói thành viên Patreon trên điện thoại của bạn.</string>
     <string name="cd_membership_qr">Mã QR của trang gói thành viên</string>
-    <string name="supporters_tab">Người tài trợ</string>
-    <string name="sponsors_tab">Nhà tài trợ</string>
-    <string name="contributors_tab">Người đóng góp</string>
-    <string name="supporters_loading">Đang tải danh sách người tài trợ…</string>
-    <string name="supporters_empty">Không tìm thấy người tài trợ nào.</string>
-    <string name="supporters_error_title">Không thể tải danh sách người tài trợ</string>
-    <string name="supporters_no_message">Không có tin nhắn đã chia sẻ.</string>
-    <string name="supporters_level_supporter">Người tài trợ</string>
-    <string name="supporters_level_supporter_plus">Người tài trợ cao cấp</string>
-    <string name="supporters_since">Đã tài trợ Nuvio từ %1$s</string>
-    <string name="supporters_since_unknown">Tự hào tài trợ Nuvio</string>
-    <string name="supporters_open_donations">Mở trang quyên góp</string>
-    <string name="sponsors_loading">Đang tải danh sách nhà tài trợ…</string>
-    <string name="sponsors_empty">Không tìm thấy nhà tài trợ nào.</string>
-    <string name="sponsors_error_title">Không thể tải danh sách nhà tài trợ</string>
-    <string name="sponsors_detail_copy">Nhà tài trợ giúp Nuvio phát triển thông qua sự hỗ trợ nhiều khía cạnh khác nhau trong quá trình phát triển.</string>
-    <string name="sponsors_channel_unavailable">Kênh nhà tài trợ không có sẵn.</string>
-    <string name="sponsors_open_channel">Mở kênh nhà tài trợ</string>
-    <string name="contributors_loading">Đang tải danh sách người đóng góp trên GitHub…</string>
-    <string name="contributors_empty">Không tìm thấy người đóng góp nào.</string>
-    <string name="contributors_error_title">Không thể tải danh sách người đóng góp</string>
-    <string name="contributors_total_contributions">Tổng cộng %1$d lượt đóng góp</string>
-    <string name="contributors_open_github">Mở hồ sơ GitHub</string>
-    <string name="contributors_show_kofi_qr">Hiển thị mã QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Ẩn mã QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Liên kết hồ sơ GitHub không có sẵn.</string>
 
     <string name="playback_section_player_title">Trình phát</string>
     <string name="playback_section_player_title_desc">Trình phát mặc định, lõi bên trong và xử lý khi có lỗi.</string>
@@ -2767,7 +2726,6 @@
     <string name="cd_clear_search">Xóa tìm kiếm</string>
     <string name="cd_voice_search">Tìm kiếm bằng giọng nói</string>
     <string name="cd_donation_qr">Mã QR quyên góp</string>
-    <string name="cd_contributor_qr">Mã QR ủng hộ người đóng góp</string>
     <string name="cd_expand">Mở rộng %1$s</string>
     <string name="cd_collapse">Thu gọn %1$s</string>
     <string name="cd_qr_login">Mã QR đăng nhập</string>
@@ -3268,17 +3226,8 @@
     <string name="language_english">Tiếng Anh</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Không thể tải danh sách người tài trợ</string>
-    <string name="contributors_error_load">Không thể tải danh sách người đóng góp</string>
-    <string name="sponsors_error_load">Không thể tải danh sách nhà tài trợ.</string>
-    <string name="contributors_error_api_not_configured">API người đóng góp chưa được cấu hình.</string>
-    <string name="contributors_error_api_http">Lỗi API người đóng góp: %1$d</string>
-    <string name="supporters_error_api_http">Lỗi API quyên góp: %1$d</string>
-    <string name="sponsors_error_api_http">Lỗi API nhà tài trợ: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Người dịch</string>
-    <string name="contributor_role_maintainer">Người bảo trì</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Nội dung phản hồi trống</string>
