@@ -207,23 +207,6 @@
     <string name="about_subtitle">Appinformation, uppdateringar och länkar till juridisk information</string>
     <string name="about_made_with_love">Tillverkad med ❤️ av Tapframe och vänner</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_update_banner_title">Automatiska uppdateringsmeddelanden</string>
-    <string name="about_update_banner_subtitle">Visa en banner när en ny version är tillgänglig</string>
-    <string name="about_update_auto_install_title">Installera uppdateringar automatiskt</string>
-    <string name="about_update_auto_install_subtitle">Hämta nya versioner i bakgrunden och installera dem när enheten inte används</string>
-    <string name="about_update_auto_install_notice_title">Meddela efter automatiska uppdateringar</string>
-    <string name="about_update_auto_install_notice_subtitle">Visa en banner vid nästa start när appen har uppdaterats automatiskt</string>
-    <string name="about_update_optimize_install_title">Optimera vid installation av uppdateringar</string>
-    <string name="about_update_optimize_install_subtitle">Appen startar snabbare första gången efter en uppdatering, men stängs i ungefär en minut medan uppdateringen installeras. Stäng av för att använda Androids installationsskärm i stället.</string>
-    <string name="about_update_channel_title">Uppdateringskanal</string>
-    <string name="about_update_channel_subtitle">Välj vilken typ av uppdateringar du vill få</string>
-    <string name="about_check_updates">Sök efter uppdateringar</string>
-    <string name="about_check_updates_subtitle">Ladda ner senaste versionen</string>
-    <string name="update_channel_stable">Stabil</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Välj vilken typ av uppdateringar du vill få</string>
-    <string name="update_channel_stable_description">Avsedd för daglig användning.</string>
-    <string name="update_channel_beta_description">Tidiga versioner som kan innehålla fel, göra att funktioner slutar fungera eller bete sig oväntat.</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
     <string name="about_privacy_policy_subtitle">Visa vår integritetspolicy</string>
     <string name="about_licenses_attributions">Licenser och erkännanden</string>
@@ -1804,17 +1787,6 @@
     <string name="layout_selection_continue">Fortsätt</string>
 
     <!-- UpdatePromptDialog -->
-    <string name="update_title">Appuppdatering</string>
-    <string name="update_available">En uppdatering finns tillgänglig</string>
-    <string name="update_downloading">Laddar ner uppdatering</string>
-    <string name="update_download">Ladda ner</string>
-    <string name="update_downloading_ellipsis">Laddar ner…</string>
-    <string name="update_downloading_progress">Hämtar %1$d%%</string>
-    <string name="update_preparing_download">Förbereder hämtningen</string>
-    <string name="update_release_notes">Versionsinformation</string>
-    <string name="update_no_release_notes">Ingen versionsinformation finns tillgänglig.</string>
-    <string name="update_latest_version">Du använder den senaste versionen.</string>
-    <string name="update_unknown_sources">Tillåt installation från okända källor för att fortsätta.</string>
     <!-- AccountScreen -->
     <string name="account_title">Konto</string>
     <string name="account_sign_in_description">Logga in för att synkronisera bibliotek, uppspelningspositioner, tillägg och insticksmoduler mellan enheter. När Trakt inte är anslutet synkroniseras biblioteket med Nuvio Sync. Uppspelningspositionerna kan synkroniseras med antingen Trakt eller Nuvio Sync.</string>
@@ -1878,18 +1850,7 @@
     <string name="settings_rounded_ui">Rundat gränssnitt</string>
     <string name="cd_expand_sidebar">Expandera sidofält</string>
 
-    <string name="update_close">Stäng</string>
-    <string name="update_open_settings">Öppna inställningar</string>
-    <string name="update_install">Installera</string>
-    <string name="update_optimized_install_title">Appen stängs under uppdateringen</string>
-    <string name="update_optimized_install_message">När optimerad installation är aktiverad stängs appen medan Android installerar och optimerar uppdateringen. Under tiden går det inte att öppna appen. Det är normalt och kan ta ungefär en minut. Vänta tills installationen är klar och öppna sedan appen igen.</string>
-    <string name="update_optimized_install_message_reopens">När optimerad installation är aktiverad stängs appen medan Android installerar och optimerar uppdateringen. Under tiden går det inte att öppna appen. Det är normalt och kan ta ungefär en minut. Appen öppnas automatiskt igen när allt är klart.</string>
-    <string name="update_use_system_installer">Använd Androids installationsprogram utan optimering</string>
-    <string name="update_ignore">Ignorera</string>
     <!-- Update flow errors -->
-    <string name="update_error_check_failed">Det gick inte att söka efter uppdateringar</string>
-    <string name="update_error_download_failed">Hämtningen misslyckades</string>
-    <string name="update_error_apk_missing">Den hämtade filen saknas</string>
     <string name="watchlist_added">Tillagd i bevakningslistan</string>
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <string name="debrid_picker_preferred_resolutions_title">Föredragna upplösningar</string>
@@ -2496,13 +2457,6 @@
     <string name="cast_detail_age">%1$d år</string>
 
     <!-- Missing: Update -->
-    <string name="update_checking">Söker efter uppdateringar…</string>
-    <string name="update_waiting_for_stable">Du får nästa stabila version när den släpps</string>
-    <string name="update_download_complete">Nedladdning klar. Redo att installera.</string>
-    <string name="update_ready_closes">Hämtningen är klar. Appen stängs medan uppdateringen installeras. Det kan ta en minut. Öppna appen igen efteråt.</string>
-    <string name="update_ready_closes_and_reopens">Hämtningen är klar. Appen stängs medan uppdateringen installeras och öppnas automatiskt igen. Det kan ta en minut.</string>
-    <string name="update_installed_automatically">Appen uppdaterades automatiskt medan enheten var inaktiv</string>
-    <string name="update_up_to_date">Systemet är uppdaterat. Senaste ändringarna:</string>
     <string name="playback_player_auto">Automatiskt (Bäst för innehåll)</string>
     <string name="playback_player_auto_desc">ExoPlayer för filmer och serier · MPV för anime</string>
 

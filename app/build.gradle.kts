@@ -8,7 +8,6 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-import com.android.build.gradle.internal.tasks.CompileArtProfileTask
 import com.android.build.gradle.internal.tasks.L8DexDesugarLibTask
 import java.io.File
 import java.util.Properties
@@ -16,34 +15,6 @@ import java.net.URI
 import java.security.MessageDigest
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
-
-// Copies the per-API dex metadata (.dm) files AGP builds next to the binary ART profile into the APK's assets, so the
-// in-app updater can install the next version together with its profile and have it compiled at install time.
-abstract class EmbedUpdateDexMetadataTask : DefaultTask() {
-    @get:InputFiles
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val dexMetadataDirectory: ConfigurableFileCollection
-
-    @get:OutputDirectory
-    abstract val outputDirectory: DirectoryProperty
-
-    @TaskAction
-    fun embed() {
-        val target = outputDirectory.get().asFile.resolve("updater_dm")
-        target.deleteRecursively()
-        target.mkdirs()
-        val source = dexMetadataDirectory.files.firstOrNull { it.resolve("dex-metadata-map.properties").exists() } ?: return
-        val apiToFile = Properties().apply { source.resolve("dex-metadata-map.properties").inputStream().use(::load) }
-        // Written by hand instead of Properties.store, which adds a timestamp and would make the APK non-reproducible.
-        val indexLines = apiToFile.stringPropertyNames().sortedBy { it.toInt() }.map { api ->
-            val relativePath = apiToFile.getProperty(api)
-            val fileName = relativePath.substringBefore('/') + ".dm"
-            source.resolve(relativePath).copyTo(target.resolve(fileName), overwrite = true)
-            "$api=$fileName"
-        }
-        target.resolve("index.properties").writeText(indexLines.joinToString("\n", postfix = "\n"))
-    }
-}
 
 fun parseBooleanProperty(value: String?): Boolean {
     val normalized = value?.trim()?.lowercase() ?: return false
@@ -132,7 +103,6 @@ android {
         versionCode = 1085
         versionName = "1.2.0-beta.6"
         buildConfigField("boolean", "FEATURE_PLUGINS_ENABLED", "true")
-        buildConfigField("boolean", "FEATURE_IN_APP_UPDATES_ENABLED", "true")
         buildConfigField("boolean", "FEATURE_IN_APP_TRAILERS_ENABLED", "true")
         buildConfigField("boolean", "FEATURE_EXTERNAL_TRAILERS_ENABLED", "true")
         buildConfigField("boolean", "FEATURE_EXTERNAL_PLAYBACK_KEEP_ALIVE_ENABLED", "true")
@@ -174,10 +144,6 @@ android {
         buildConfigField("String", "PLAYBACK_REPORTS_BASE_URL", buildConfigString(localProperties.getProperty("PLAYBACK_REPORTS_BASE_URL", "")))
         buildConfigField("String", "PREMIUMIZE_CLIENT_ID", "\"${localProperties.getProperty("PREMIUMIZE_CLIENT_ID", "")}\"")
         buildConfigField("String", "SPONSOR_NAMES", buildConfigString(sponsorNames))
-
-        // In-app updater (GitHub Releases)
-        buildConfigField("String", "GITHUB_OWNER", "\"NuvioMedia\"")
-        buildConfigField("String", "GITHUB_REPO", "\"NuvioTV\"")
     }
 
     if (enableDoviNative) {
@@ -341,19 +307,6 @@ android {
 androidComponents {
     onVariants(selector().withBuildType("debug")) { variant ->
         variant.applicationId.set("be.ondie.nuvioanime.debug")
-    }
-    onVariants { variant ->
-        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway.
-        if (variant.debuggable) return@onVariants
-        val variantName = variant.name.replaceFirstChar { it.uppercase() }
-        val embedTask = tasks.register<EmbedUpdateDexMetadataTask>("embed${variantName}UpdateDexMetadata") {
-            dexMetadataDirectory.from(provider {
-                tasks.withType<CompileArtProfileTask>()
-                    .matching { it.name == "compile${variantName}ArtProfile" }
-                    .map { it.dexMetadataDirectory }
-            })
-        }
-        variant.sources.assets?.addGeneratedSourceDirectory(embedTask, EmbedUpdateDexMetadataTask::outputDirectory)
     }
 }
 
