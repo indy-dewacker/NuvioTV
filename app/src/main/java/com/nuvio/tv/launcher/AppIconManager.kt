@@ -13,7 +13,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 data class AppIconSettingsState(
-    val selected: AppIconOption = AppIconOption.ORIGINAL,
+    val selected: AppIconOption = AppIconOption.VIOLET,
     val pending: AppIconOption? = null,
     val changeFailed: Boolean = false
 )
@@ -28,7 +28,8 @@ class AppIconManager @Inject constructor(
         AppIconOption.EMERALD to "com.nuvio.tv.launcher.AppIconEmerald",
         AppIconOption.ROSE_GOLD to "com.nuvio.tv.launcher.AppIconRoseGold",
         AppIconOption.COPPER to "com.nuvio.tv.launcher.AppIconCopper",
-        AppIconOption.GRAPHITE to "com.nuvio.tv.launcher.AppIconGraphite"
+        AppIconOption.GRAPHITE to "com.nuvio.tv.launcher.AppIconGraphite",
+        AppIconOption.VIOLET to "com.nuvio.tv.launcher.AppIconViolet"
     )
 
     private val _state = MutableStateFlow(AppIconSettingsState())
@@ -66,7 +67,7 @@ class AppIconManager @Inject constructor(
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED
         }
         if (explicitlyEnabled != null) return explicitlyEnabled.key
-        return AppIconOption.ORIGINAL
+        return AppIconOption.VIOLET
     }
 
     private fun restoreDefaultIfNeeded() {
@@ -77,7 +78,7 @@ class AppIconManager @Inject constructor(
         }
         if (hasEnabledComponent) return
 
-        val defaultClass = launcherClasses.getValue(AppIconOption.ORIGINAL)
+        val defaultClass = launcherClasses.getValue(AppIconOption.VIOLET)
         if (
             packageManager.getComponentEnabledSetting(component(defaultClass)) !=
             PackageManager.COMPONENT_ENABLED_STATE_DISABLED

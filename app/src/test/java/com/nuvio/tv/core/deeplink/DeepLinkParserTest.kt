@@ -10,22 +10,23 @@ class DeepLinkParserTest {
     fun parsesMetaQueryDeepLink() {
         assertEquals(
             AppDeepLink.Meta(type = "series", id = "tt0944947"),
-            DeepLinkParser.parse("nuvio://meta?type=series&id=tt0944947")
+            DeepLinkParser.parse("nuvioanime://meta?type=series&id=tt0944947")
         )
     }
 
     @Test
     fun parsesPartyInviteDeepLink() {
-        assertEquals(AppDeepLink.Party("ABC234"), DeepLinkParser.parse("nuvio://party/abc234"))
-        assertEquals(AppDeepLink.Party("ABC234"), DeepLinkParser.parse("nuvio://party?code=ABC-234"))
-        assertNull(DeepLinkParser.parse("nuvio://party/ABC10"))
+        assertEquals(AppDeepLink.Party("ABC234"), DeepLinkParser.parse("nuvioanime://party/abc234"))
+        assertEquals(AppDeepLink.Party("ABC234"), DeepLinkParser.parse("nuvioanime://party?code=ABC-234"))
+        assertNull(DeepLinkParser.parse("nuvioanime://party/ABC10"))
+        assertNull(DeepLinkParser.parse("nuvio://party/abc234"))
     }
 
     @Test
     fun parsesAddonInstallDeepLink() {
         assertEquals(
             AppDeepLink.AddonInstall("https://free.nebulapro.xyz/sports/i/free/manifest.json"),
-            DeepLinkParser.parse("nuvio://free.nebulapro.xyz/sports/i/free/manifest.json")
+            DeepLinkParser.parse("nuvioanime://free.nebulapro.xyz/sports/i/free/manifest.json")
         )
     }
 
@@ -41,7 +42,7 @@ class DeepLinkParserTest {
     fun parsesDirectImdbDetailDeepLink() {
         assertEquals(
             AppDeepLink.Meta(type = "series", id = "tt0944947"),
-            DeepLinkParser.parse("nuvio://series/tt0944947")
+            DeepLinkParser.parse("nuvioanime://series/tt0944947")
         )
     }
 
@@ -49,7 +50,7 @@ class DeepLinkParserTest {
     fun parsesProviderImdbDetailDeepLink() {
         assertEquals(
             AppDeepLink.Meta(type = "series", id = "tt0944947"),
-            DeepLinkParser.parse("nuvio://imdb/series/tt0944947")
+            DeepLinkParser.parse("nuvioanime://imdb/series/tt0944947")
         )
     }
 
@@ -57,13 +58,13 @@ class DeepLinkParserTest {
     fun parsesProviderTmdbDetailDeepLink() {
         assertEquals(
             AppDeepLink.Meta(type = "series", id = "tmdb:1399"),
-            DeepLinkParser.parse("nuvio://tmdb/tv/1399")
+            DeepLinkParser.parse("nuvioanime://tmdb/tv/1399")
         )
     }
 
     @Test
     fun doesNotTreatAuthLinkAsAddonInstall() {
-        assertNull(DeepLinkParser.parse("nuvio://auth/trakt?code=abc"))
+        assertNull(DeepLinkParser.parse("nuvioanime://auth/trakt?code=abc"))
     }
 
     @Test

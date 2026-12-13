@@ -6,5 +6,6 @@ enum class AppIconOption(val key: String) {
     EMERALD("emerald"),
     ROSE_GOLD("rose_gold"),
     COPPER("copper"),
-    GRAPHITE("graphite")
+    GRAPHITE("graphite"),
+    VIOLET("violet")
 }
