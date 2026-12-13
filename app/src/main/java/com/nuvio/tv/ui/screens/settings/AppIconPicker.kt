@@ -250,6 +250,7 @@ internal val AppIconOption.iconResource: Int
         AppIconOption.ROSE_GOLD -> R.mipmap.ic_launcher_rose_gold
         AppIconOption.COPPER -> R.mipmap.ic_launcher_copper
         AppIconOption.GRAPHITE -> R.mipmap.ic_launcher_graphite
+        AppIconOption.VIOLET -> R.mipmap.ic_launcher_violet
     }
 
 internal val AppIconOption.bannerResource: Int
@@ -260,6 +261,7 @@ internal val AppIconOption.bannerResource: Int
         AppIconOption.ROSE_GOLD -> R.mipmap.banner_rose_gold
         AppIconOption.COPPER -> R.mipmap.banner_copper
         AppIconOption.GRAPHITE -> R.mipmap.banner_graphite
+        AppIconOption.VIOLET -> R.mipmap.banner_violet
     }
 
 @Composable
@@ -270,4 +272,5 @@ internal fun AppIconOption.localizedName(): String = when (this) {
     AppIconOption.ROSE_GOLD -> stringResource(R.string.appearance_app_icon_rose_gold)
     AppIconOption.COPPER -> stringResource(R.string.appearance_app_icon_copper)
     AppIconOption.GRAPHITE -> stringResource(R.string.appearance_app_icon_graphite)
+    AppIconOption.VIOLET -> stringResource(R.string.appearance_app_icon_violet)
 }

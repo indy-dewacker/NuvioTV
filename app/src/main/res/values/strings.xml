@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Nuvio Anime</string>
     <string name="tv_channel_continue_watching">Continue Watching</string>
     <string name="type_movie">Movie</string>
     <string name="type_movies">Movies</string>
@@ -3690,4 +3690,5 @@
     <string name="anilist_connect_error_empty">Paste the token from AniList first.</string>
     <string name="anilist_connect_error_failed">Could not connect AniList: %1$s</string>
     <string name="anilist_connect_success">Connected as %1$s. You can close this page.</string>
+    <string name="appearance_app_icon_violet">Violet</string>
 </resources>
