@@ -367,7 +367,6 @@
     <string name="action_back">Назад</string>
     <string name="action_close">Закрыть</string>
 
-    <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Назад к деталям</string>
     <string name="supporter_membership_title">Членство спонсора Nuvio</string>
     <string name="supporter_membership_description">Поддержка Nuvio помогает покрывать расходы на инфраструктуру и дальнейшую разработку, оставляя основной функционал бесплатным для всех.</string>

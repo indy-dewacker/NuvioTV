@@ -481,7 +481,6 @@
 	<string name="sub_opacity">Prosojnost</string>
     <string name="action_none">Brez</string>
 	<string name="action_close">Zapri</string>										  
-	<!-- SupportersContributorsScreen -->										 
     <string name="supporters_contributors_back_button">Nazaj na podrobnosti</string>
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Prekrivanje ob nalaganju</string>

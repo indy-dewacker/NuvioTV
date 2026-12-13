@@ -669,7 +669,6 @@
     <string name="action_back">Geri</string>
     <string name="action_close">Kapat</string>
 
-    <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Ayrıntılara Dön</string>
     <string name="supporter_membership_title">Nuvio Destekçi Üyeliği</string>
     <string name="supporter_membership_description">Nuvio\'yu desteklemek, temel deneyimi herkes için ücretsiz tutarken altyapı ve geliştirme masraflarını karşılamaya yardımcı olur.</string>

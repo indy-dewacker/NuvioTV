@@ -261,7 +261,6 @@
     <string name="action_none">Ingen</string>
     <string name="action_close">Lukk</string>
 
-    <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Tilbake til detaljer</string>
 
     <!-- PlaybackSettingsSections -->

@@ -583,7 +583,6 @@
   <string name="action_none">Κανένα</string>
   <string name="action_back">Πίσω</string>
   <string name="action_close">Κλείσιμο</string>
-  <!-- SupportersContributorsScreen -->
   <string name="supporters_contributors_back_button">Επιστροφή σε λεπτομέρειες</string>
   <!-- SupporterMembershipPanel -->
   <string name="supporter_membership_title">Συνδρομή υποστηρικτή Nuvio</string>

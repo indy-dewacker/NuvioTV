@@ -312,7 +312,6 @@
     <string name="action_none">Ništa</string>
     <string name="action_close">Zatvori</string>
 
-    <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Nazad na detalje</string>
 
     <!-- PlaybackSettingsSections -->

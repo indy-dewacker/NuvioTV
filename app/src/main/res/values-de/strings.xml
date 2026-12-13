@@ -511,7 +511,6 @@
     <string name="action_none">Keine</string>
     <string name="action_close">Schließen</string>
 
-    <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Zurück zu den Details</string>
 
     <!-- PlaybackSettingsSections -->
