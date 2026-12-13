@@ -545,25 +545,10 @@
 <string name="network_connection_offline">Offline</string>
 <string name="advanced_section_performance">Prestazioni e navigazione</string>
 <string name="advanced_section_diagnostics">Diagnostica</string>
-<string name="advanced_sentry_reports">Segnalazioni di crash Sentry</string>
-<string name="advanced_sentry_reports_subtitle">Invia segnalazioni di crash e ANR con contesto sicuro. Attivo per impostazione predefinita.</string>
 <string name="advanced_playback_issue_reports">Resoconti dei problemi di riproduzione</string>
 <string name="advanced_playback_issue_reports_subtitle">Mostra i pulsanti di segnalazione durante la riproduzione, nei caricamenti lunghi e negli errori di riproduzione</string>
 <string name="advanced_player_stats_hud">Overlay statistiche di riproduzione</string>
 <string name="advanced_player_stats_hud_subtitle">Mostra un pulsante nelle info dello stream per attivare/disattivare le letture in tempo reale di CPU, memoria, buffer, bitrate e temperatura durante la riproduzione</string>
-<string name="sentry_enable_dialog_title">Attivare le segnalazioni di crash?</string>
-<string name="sentry_enable_dialog_subtitle">Le segnalazioni di crash aiutano a identificare i problemi specifici del dispositivo senza doverti chiedere di riprodurre il problema con i log ADB.</string>
-<string name="sentry_disable_dialog_title">Disattivare le segnalazioni di crash?</string>
-<string name="sentry_disable_dialog_subtitle">I crash futuri e gli ANR attuali di questo dispositivo non verranno segnalati. Questo può rendere molto più difficile risolvere i bug specifici del dispositivo.</string>
-<string name="sentry_help_title">Come aiuta</string>
-<string name="sentry_help_body">Le segnalazioni sono raggruppate per versione dell\'app, modello del dispositivo, versione Android e stack trace, così i crash reali più comuni possono essere risolti per primi.</string>
-<string name="sentry_sent_title">Inviati</string>
-<string name="sentry_sent_body">Crash, ANR attuali, stack trace, versione dell\'app, tipo di build, flavor, metadati del dispositivo e del sistema operativo, oltre a informazioni di rete sicure con metodo, host, percorso, stato, durata e tipo di eccezione.</string>
-<string name="sentry_not_sent_title">Non inviati</string>
-<string name="sentry_not_sent_body">Password, token di accesso, token di aggiornamento, corpi delle richieste, corpi delle risposte, header, cookie, screenshot, gerarchia delle viste, replay di sessione, diagnostiche grezze e valori di query o frammento degli URL degli stream.</string>
-<string name="sentry_keep_enabled">Mantieni attivo</string>
-<string name="sentry_turn_off">Disattiva</string>
-<string name="sentry_turn_on">Attiva</string>
 <string name="advanced_section_cache">Cache</string>
 <string name="advanced_section_dv_diagnostics" translatable="false">Diagnostica DV</string>
 <string name="advanced_fast_horizontal_navigation">Navigazione Orizzontale Rapida</string>

@@ -481,23 +481,8 @@
     <string name="network_connection_offline">Offline</string>
     <string name="advanced_section_performance">Výkon a navigace</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
-    <string name="advanced_sentry_reports">Hlášení pádů Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Odesílat hlášení o pádech a ANR s bezpečným kontextem. Ve výchozím stavu zapnuto.</string>
     <string name="advanced_playback_issue_reports">Hlášení problémů s přehráváním</string>
     <string name="advanced_playback_issue_reports_subtitle">Zobrazit tlačítka hlášení během přehrávání, dlouhého načítání a chyb přehrávání</string>
-    <string name="sentry_enable_dialog_title">Zapnout hlášení pádů?</string>
-    <string name="sentry_enable_dialog_subtitle">Hlášení pádů pomáhají identifikovat chyby specifické pro zařízení, aniž byste museli problém reprodukovat pomocí ADB logů.</string>
-    <string name="sentry_disable_dialog_title">Vypnout hlášení pádů?</string>
-    <string name="sentry_disable_dialog_subtitle">Budoucí pády a aktuální ANR z tohoto zařízení nebudou hlášeny. To může výrazně ztížit opravu chyb specifických pro zařízení.</string>
-    <string name="sentry_help_title">Jak to pomáhá</string>
-    <string name="sentry_help_body">Hlášení jsou seskupena podle verze aplikace, modelu zařízení, verze Androidu a stack trace, aby bylo možné nejdřív opravit nejčastější skutečné pády.</string>
-    <string name="sentry_sent_title">Odesíláno</string>
-    <string name="sentry_sent_body">Pády, aktuální ANR, stack trace, verze aplikace, typ a varianta buildu, metadata zařízení a OS, plus bezpečné síťové záznamy s metodou, hostitelem, cestou, stavovým kódem, dobou trvání a typem výjimky.</string>
-    <string name="sentry_not_sent_title">Neodesíláno</string>
-    <string name="sentry_not_sent_body">Hesla, přístupové a obnovovací tokeny, těla požadavků a odpovědí, hlavičky, cookies, snímky obrazovky, hierarchie zobrazení, záznam relace, syrová diagnostika a hodnoty query nebo fragmentu v URL streamu.</string>
-    <string name="sentry_keep_enabled">Ponechat zapnuté</string>
-    <string name="sentry_turn_off">Vypnout</string>
-    <string name="sentry_turn_on">Zapnout</string>
     <string name="advanced_section_cache">Mezipaměť</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Rychlá horizontální navigace</string>
