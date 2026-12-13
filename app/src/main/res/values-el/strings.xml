@@ -414,8 +414,6 @@
   <string name="update_channel_beta_description">Πρώιμες ενημερώσεις που μπορεί να περιέχουν σφάλματα, να χαλάνε λειτουργίες ή να συμπεριφέρονται απροσδόκητα.</string>
   <string name="about_privacy_policy">Πολιτική απορρήτου</string>
   <string name="about_privacy_policy_subtitle">Δείτε την πολιτική απορρήτου μας</string>
-  <string name="about_supporters_contributors">Υποστηρικτές &amp; Συνεισφέροντες</string>
-  <string name="about_supporters_contributors_subtitle">Αναγνώριση και συντελεστές έργου</string>
   <string name="about_licenses_attributions">Άδειες &amp; αναγνώριση</string>
   <string name="about_licenses_attributions_subtitle">Πηγές δεδομένων, ευχαριστίες και άδειες Android</string>
   <string name="licenses_attributions_title">Άδειες &amp; αναγνώριση</string>
@@ -584,40 +582,8 @@
   <string name="action_none">Κανένα</string>
   <string name="action_back">Πίσω</string>
   <string name="action_close">Κλείσιμο</string>
-  <!-- SupportersContributorsScreen -->
-  <string name="supporters_contributors_title">Υποστηρικτές &amp; Συνεισφέροντες</string>
-  <string name="supporters_contributors_subtitle">Οι άνθρωποι που υποστηρίζουν το Nuvio και οι συνεισφέροντες που το χτίζουν σε TV και κινητά.</string>
-  <string name="supporters_contributors_supporters_copy">Οι υποστηρικτές και δωρητές βοηθούν να συνεχίζεται το έργο, χρηματοδοτούν την υποδομή και ανοίγουν χώρο για φιλόδοξα χαρακτηριστικά.</string>
-  <string name="supporters_contributors_donate_copy">Το Nuvio θα παραμείνει δωρεάν και ανοιχτού κώδικα. Αν θέλετε να υποστηρίξετε το έργο, μπορείτε να βοηθήσετε στην κάλυψη του χρόνου και της υποδομής πίσω από αυτό.</string>
-  <string name="supporters_contributors_donate_button">Δωρεά στο Nuvio</string>
-  <string name="supporters_contributors_qr_title">Σάρωση για δωρεά</string>
-  <string name="supporters_contributors_qr_subtitle">Ανοίξτε τον σύνδεσμο στο κινητό σας για να υποστηρίξετε το Nuvio.</string>
-  <string name="supporters_contributors_qr_hint">Στρέψτε την κάμερα στο QR code ή χρησιμοποιήστε το κουμπί παρακάτω.</string>
   <string name="supporters_contributors_back_button">Επιστροφή σε λεπτομέρειες</string>
-  <string name="supporters_tab">Υποστηρικτές</string>
-  <string name="sponsors_tab">Χορηγοί</string>
-  <string name="contributors_tab">Συνεισφέροντες</string>
-  <string name="supporters_loading">Φόρτωση υποστηρικτών…</string>
-  <string name="supporters_empty">Δεν βρέθηκαν ακόμα υποστηρικτές.</string>
-  <string name="supporters_error_title">Δεν ήταν δυνατή η φόρτωση υποστηρικτών</string>
-  <string name="supporters_no_message">Δεν έχει κοινοποιηθεί μήνυμα.</string>
-  <string name="supporters_open_donations">Άνοιγμα σελίδας δωρεών</string>
-  <string name="sponsors_loading">Φόρτωση χορηγών…</string>
-  <string name="sponsors_empty">Δεν βρέθηκαν ακόμα χορηγοί.</string>
-  <string name="sponsors_error_title">Δεν ήταν δυνατή η φόρτωση χορηγών</string>
-  <string name="sponsors_detail_copy">Οι χορηγοί βοηθούν την πρόοδο του Nuvio με υποστήριξη σε διαφορετικά μέρη της ανάπτυξης.</string>
-  <string name="sponsors_channel_unavailable">Το κανάλι χορηγών δεν είναι διαθέσιμο.</string>
-  <string name="sponsors_open_channel">Άνοιγμα καναλιού χορηγών</string>
-  <string name="contributors_loading">Φόρτωση συνεισφερόντων από GitHub…</string>
-  <string name="contributors_empty">Δεν βρέθηκαν ακόμα συνεισφέροντες.</string>
-  <string name="contributors_error_title">Δεν ήταν δυνατή η φόρτωση συνεισφερόντων</string>
-  <string name="contributors_total_contributions">%1$d συνολικές συνεισφορές</string>
-  <string name="contributors_open_github">Άνοιγμα προφίλ GitHub</string>
-  <string name="contributors_show_kofi_qr">Εμφάνιση QR Ko-fi</string>
-  <string name="contributors_hide_kofi_qr">Απόκρυψη QR Ko-fi</string>
-  <string name="contributors_profile_unavailable">Ο σύνδεσμος προφίλ GitHub δεν είναι διαθέσιμος.</string>
   <!-- SupporterMembershipPanel -->
-  <string name="support_nuvio_name">Υποστήριξη Nuvio</string>
   <string name="supporter_membership_title">Συνδρομή υποστηρικτή Nuvio</string>
   <string name="supporter_membership_description">Η υποστήριξη του Nuvio βοηθά στην κάλυψη της υποδομής και της συνεχούς ανάπτυξης, διατηρώντας παράλληλα τη βασική εμπειρία δωρεάν για όλους.</string>
   <string name="supporter_membership_view">Προβολή συνδρομής</string>
@@ -638,10 +604,6 @@
   <string name="supporter_membership_scan_manage">Σάρωση για διαχείριση συνδρομής</string>
   <string name="supporter_membership_scan_manage_description">Ανοίξτε τις ρυθμίσεις συνδρομής Patreon στο κινητό σας.</string>
   <string name="cd_membership_qr">QR code σελίδας συνδρομής</string>
-  <string name="supporters_level_supporter">Υποστηρικτής</string>
-  <string name="supporters_level_supporter_plus">Υποστηρικτής+</string>
-  <string name="supporters_since">Υποστηρίζει το Nuvio από %1$s</string>
-  <string name="supporters_since_unknown">Υποστηρίζει με υπερηφάνεια το Nuvio</string>
   <!-- PlaybackSettingsSections -->
   <string name="playback_section_player_title">Πρόγραμμα αναπαραγωγής</string>
   <string name="playback_section_player_title_desc">Προεπιλεγμένο πρόγραμμα αναπαραγωγής, εσωτερική μηχανή και εφεδρική εναλλαγή σε περίπτωση σφάλματος.</string>
@@ -2535,7 +2497,6 @@
   <string name="cd_open_discover">Άνοιγμα Ανακάλυψης</string>
   <string name="cd_voice_search">Φωνητική αναζήτηση</string>
   <string name="cd_donation_qr">Κωδικός QR δωρεάς</string>
-  <string name="cd_contributor_qr">Κωδικός QR υποστήριξης συνεισφερόντων</string>
   <string name="cd_expand">Ανάπτυξη %1$s</string>
   <string name="cd_collapse">Σύμπτυξη %1$s</string>
   <string name="cd_qr_login">Κωδικός σύνδεσης QR</string>
@@ -2972,16 +2933,7 @@
   <!-- Subtitle preferred language fallback -->
   <string name="language_english">Αγγλικά</string>
   <!-- Supporters / contributors / sponsors errors -->
-  <string name="supporters_error_load">Δεν ήταν δυνατή η φόρτωση των υποστηρικτών.</string>
-  <string name="contributors_error_load">Δεν ήταν δυνατή η φόρτωση των συντελεστών.</string>
-  <string name="sponsors_error_load">Δεν ήταν δυνατή η φόρτωση των χορηγών.</string>
-  <string name="contributors_error_api_not_configured">Το API συντελεστών δεν είναι ρυθμισμένο.</string>
-  <string name="contributors_error_api_http">Σφάλμα API συντελεστών: %1$d</string>
-  <string name="supporters_error_api_http">Σφάλμα API δωρητών: %1$d</string>
-  <string name="sponsors_error_api_http">Σφάλμα API χορηγών: %1$d</string>
   <!-- Contributor role badges -->
-  <string name="contributor_role_translator">Μεταφραστής</string>
-  <string name="contributor_role_maintainer">Συντηρητής</string>
   <!-- Network / safe API errors -->
   <string name="network_error_empty_response_body">Κενό σώμα απάντησης</string>
   <string name="network_error_unknown">Προέκυψε άγνωστο σφάλμα</string>
@@ -3271,7 +3223,6 @@
   <string name="diag_label_conversions">Μετατροπές</string>
   <string name="stream_test_label_parallel16">Παράλληλη σύνδεση (16 συνδέσεις)</string>
   <string name="licenses_attributions_premiumize_title">Premiumize</string>
-  <string name="supporters_contributors_loading_donation_progress">Φόρτωση προόδου χρηματοδότησης...</string>
   <string name="stream_test_btn_measuring_parallel16">Μέτρηση παράλληλης (16 συνδέσεις)...</string>
   <string name="dv7_libdovi_mode_1_sub">Μετατρέπει το RPU ώστε να είναι συμβατό με MEL (Minimum Enhancement Layer).</string>
   <string name="stream_test_btn_measuring_parallel4">Μέτρηση παράλληλης (4 συνδέσεις)...</string>
@@ -3306,7 +3257,6 @@
   <string name="settings_content_discovery">Περιεχόμενο &amp; Ανακάλυψη</string>
   <string name="web_debrid_max_size_gb">Μέγιστο μέγεθος (GB)</string>
   <string name="stream_test_error_prefix">Σφάλμα: %1$s</string>
-  <string name="supporters_contributors_donation_progress_complete">Καλύφθηκε. Η επιπλέον υποστήριξη διατίθεται πλέον στην ανάπτυξη.</string>
   <string name="web_debrid_status_load_error">Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων Debrid</string>
   <string name="diag_value_conversions_fmt">%1$d από %2$d επιτυχείς</string>
   <string name="web_debrid_tab_rules">Φίλτρα &amp; Ταξινόμηση</string>
@@ -3335,7 +3285,6 @@
   <string name="settings_content_discovery_plugins_subtitle">Διαχείριση αποθετηρίων και παρόχων ροών</string>
   <string name="diag_section_source_hardware">Πηγή &amp; Υλικό</string>
   <string name="stream_test_label_baseline">Τυπική μονή σύνδεση (βάση αναφοράς)</string>
-  <string name="supporters_contributors_donation_progress_title">Διακομιστής &amp; συντήρηση αυτού του μήνα</string>
   <string name="stream_test_label_parallel1">Παράλληλη σύνδεση (1 σύνδεση)</string>
   <string name="unit_size_b">%1$d B</string>
   <string name="diag_label_bridge_reason">Αιτία γέφυρας</string>
@@ -3352,7 +3301,6 @@
   <string name="diag_label_rebuffers">Επαναφορτίσεις buffer</string>
   <string name="player_report_issue">Αναφορά προβλήματος</string>
   <string name="unit_size_gb">%1$s GB</string>
-  <string name="supporters_contributors_donation_progress_remaining">Μετά το 100%, η επιπλέον υποστήριξη διατίθεται στην ανάπτυξη.</string>
   <string name="stream_test_btn_measuring_parallel1">Μέτρηση παράλληλης (1 σύνδεση)...</string>
   <string name="stream_test_btn_running">Εκτελείται...</string>
   <string name="diag_value_none">Καμία</string>

@@ -338,8 +338,6 @@
     <string name="about_check_updates_subtitle">சமீபத்திய வெளியீட்டை பதிவிறக்கு</string>
     <string name="about_privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="about_privacy_policy_subtitle">எங்கள் தனியுரிமைக் கொள்கையை காண்க</string>
-    <string name="about_supporters_contributors">ஆதரவாளர்கள் &amp; பங்களிப்பாளர்கள்</string>
-    <string name="about_supporters_contributors_subtitle">திறந்த அங்கீகாரம் மற்றும் திட்ட நன்றிகள்</string>
     <string name="about_licenses_attributions">உரிமங்கள் &amp; நன்றிக்குறிப்புகள்</string>
     <string name="about_licenses_attributions_subtitle">தரவு மூலங்கள், நன்றிகள் மற்றும் ஆண்ட்ராய்டு உரிமங்கள்</string>
     <string name="licenses_attributions_title">உரிமங்கள் &amp; நன்றிக்குறிப்புகள்</string>
@@ -496,38 +494,7 @@
     <string name="action_none">எதுவுமில்லை</string>
     <string name="action_close">மூடு</string>
 
-        <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">ஆதரவாளர்கள் &amp; பங்களிப்பாளர்கள்</string>
-    <string name="supporters_contributors_subtitle">Nuvio-க்கு ஆதரவளிக்கும் மற்றும் டிவி, மொபைல் முழுவதும் இதை உருவாக்கும் நபர்கள்.</string>
-    <string name="supporters_contributors_supporters_copy">ஆதரவாளர்கள் மற்றும் நன்கொடையாளர்கள் இந்த திட்டம் தொடர்ந்து முன்னேற, கட்டமைப்பு செலவுகளை ஏற்க, மற்றும் பெரிய அம்சங்களுக்கு இடமளிக்க உதவுகின்றனர்.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio எப்போதும் இலவசமாகவும் திறந்த மூலமாகவும் இருக்கும். திட்டத்தை ஆதரிக்க விரும்பினால், இதற்கான நேரம் மற்றும் கட்டமைப்பு செலவுகளுக்கு உதவலாம்.</string>
-    <string name="supporters_contributors_donate_button">Nuvio-க்கு நன்கொடை அளிக்கவும்</string>
-    <string name="supporters_contributors_qr_title">நன்கொடை அளிக்க ஸ்கேன் செய்யவும்</string>
-    <string name="supporters_contributors_qr_subtitle">Nuvio-வை ஆதரிக்க உங்கள் தொலைபேசியில் இணைப்பைத் திறக்கவும்.</string>
-    <string name="supporters_contributors_qr_hint">QR குறியீட்டை கேமராவால் ஸ்கேன் செய்யவும் அல்லது கீழே உள்ள பொத்தானைப் பயன்படுத்தவும்.</string>
     <string name="supporters_contributors_back_button">விவரங்களுக்கு திரும்பு</string>
-    <string name="supporters_tab">ஆதரவாளர்கள்</string>
-    <string name="sponsors_tab">ஆதரிப்பாளர்கள்</string>
-    <string name="contributors_tab">பங்களிப்பாளர்கள்</string>
-    <string name="supporters_loading">ஆதரவாளர்கள் ஏற்றப்படுகிறது…</string>
-    <string name="supporters_empty">இன்னும் ஆதரவாளர்கள் இல்லை.</string>
-    <string name="supporters_error_title">ஆதரவாளர்களை ஏற்ற முடியவில்லை</string>
-    <string name="supporters_no_message">எந்த செய்தியும் பகிரப்படவில்லை.</string>
-    <string name="supporters_open_donations">நன்கொடை பக்கத்தை திற</string>
-    <string name="sponsors_loading">ஆதரிப்பாளர்கள் ஏற்றப்படுகிறது…</string>
-    <string name="sponsors_empty">இன்னும் ஆதரிப்பாளர்கள் இல்லை.</string>
-    <string name="sponsors_error_title">ஆதரிப்பாளர்களை ஏற்ற முடியவில்லை</string>
-    <string name="sponsors_detail_copy">வளர்ச்சியின் பல பகுதிகளில் ஆதரவு வழங்கி Nuvio முன்னேற உதவுகின்றனர்.</string>
-    <string name="sponsors_channel_unavailable">ஆதரிப்பாளர் சேனல் கிடைக்கவில்லை.</string>
-    <string name="sponsors_open_channel">ஆதரிப்பாளர் சேனலை திற</string>
-    <string name="contributors_loading">GitHub பங்களிப்பாளர்கள் ஏற்றப்படுகிறது…</string>
-    <string name="contributors_empty">இன்னும் பங்களிப்பாளர்கள் இல்லை.</string>
-    <string name="contributors_error_title">பங்களிப்பாளர்களை ஏற்ற முடியவில்லை</string>
-    <string name="contributors_total_contributions">மொத்த பங்களிப்புகள் %1$d</string>
-    <string name="contributors_open_github">GitHub சுயவிவரத்தை திற</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QR-ஐ காட்டு</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QR-ஐ மறை</string>
-    <string name="contributors_profile_unavailable">GitHub சுயவிவர இணைப்பு கிடைக்கவில்லை.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">ஏற்றும் மேலடுக்கு</string>
@@ -1747,7 +1714,6 @@
     <string name="cd_open_discover">டிஸ்கவரை திற</string>
     <string name="cd_voice_search">குரல் தேடல்</string>
     <string name="cd_donation_qr">நன்கொடை க்யூஆர் குறியீடு</string>
-    <string name="cd_contributor_qr">பங்களிப்பாளர் ஆதரவு க்யூஆர் குறியீடு</string>
     <string name="cd_expand">விரிவு செய் %1$s</string>
     <string name="cd_collapse">சுருக்கு %1$s</string>
     <string name="cd_qr_login">க்யூஆர் உள்நுழைவு குறியீடு</string>
@@ -2184,17 +2150,8 @@
     <string name="language_english">ஆங்கிலம்</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">ஆதரவாளர்களை ஏற்ற முடியவில்லை.</string>
-    <string name="contributors_error_load">பங்களிப்பாளர்களை ஏற்ற முடியவில்லை.</string>
-    <string name="sponsors_error_load">ஆதரவுநிதியாளர்களை ஏற்ற முடியவில்லை.</string>
-    <string name="contributors_error_api_not_configured">பங்களிப்பாளர்கள் ஏபிஐ அமைக்கப்படவில்லை.</string>
-    <string name="contributors_error_api_http">பங்களிப்பாளர்கள் ஏபிஐ பிழை: %1$d</string>
-    <string name="supporters_error_api_http">நன்கொடை ஏபிஐ பிழை: %1$d</string>
-    <string name="sponsors_error_api_http">ஆதரவுநிதியாளர்கள் ஏபிஐ பிழை: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">மொழிபெயர்ப்பாளர்</string>
-    <string name="contributor_role_maintainer">பராமரிப்பாளர்</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">காலியான பதில் உட்பொருள்</string>

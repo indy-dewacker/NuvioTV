@@ -226,9 +226,6 @@
     <string name="update_channel_beta_description">Tidiga versioner som kan innehålla fel, göra att funktioner slutar fungera eller bete sig oväntat.</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
     <string name="about_privacy_policy_subtitle">Visa vår integritetspolicy</string>
-    <string name="support_nuvio_name">Stöd Nuvio</string>
-    <string name="about_supporters_contributors">Stöd Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Stöd projektet och se vilka som har bidragit</string>
     <string name="about_licenses_attributions">Licenser och erkännanden</string>
     <string name="about_licenses_attributions_subtitle">Datakällor, tack och Android-licenser</string>
     <string name="licenses_attributions_title">Licenser och erkännanden</string>
@@ -355,19 +352,6 @@
     <string name="action_back">Tillbaka</string>
     <string name="action_close">Stäng</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Stöd Nuvio</string>
-    <string name="supporters_contributors_subtitle">Människorna bakom Nuvio och bidragsgivarna som bygger det för TV och mobil.</string>
-    <string name="supporters_contributors_supporters_copy">Supportrar och donatorer hjälper projektet framåt, finansierar infrastruktur och skapar utrymme för ambitiösa funktioner.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio kommer att fortsätta vara gratis och ha öppen källkod. Genom att stödja projektet kan du bidra till arbetstiden och infrastrukturen bakom det.</string>
-    <string name="supporters_contributors_donation_progress_title">Månadens server- och underhållskostnader</string>
-    <string name="supporters_contributors_donation_progress_complete">Kostnaderna är täckta. Ytterligare bidrag går nu till utvecklingen.</string>
-    <string name="supporters_contributors_donation_progress_remaining">När målet är uppnått går ytterligare bidrag till utvecklingen.</string>
-    <string name="supporters_contributors_loading_donation_progress">Hämtar insamlingsstatus…</string>
-    <string name="supporters_contributors_donate_button">Donera till Nuvio</string>
-    <string name="supporters_contributors_qr_title">Skanna för att donera</string>
-    <string name="supporters_contributors_qr_subtitle">Öppna länken på din telefon för att stödja Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Rikta kameran mot QR-koden eller använd knappen nedan.</string>
     <string name="supporters_contributors_back_button">Tillbaka till detaljer</string>
     <string name="supporter_membership_title">Stödmedlemskap i Nuvio</string>
     <string name="supporter_membership_description">Ditt stöd hjälper till att betala för infrastrukturen och den fortsatta utvecklingen, så att Nuvios grundfunktioner kan förbli gratis för alla.</string>
@@ -389,32 +373,6 @@
     <string name="supporter_membership_scan_manage">Skanna för att hantera medlemskapet</string>
     <string name="supporter_membership_scan_manage_description">Öppna Patreons medlemsinställningar på din telefon.</string>
     <string name="cd_membership_qr">QR-kod till medlemssidan</string>
-    <string name="supporters_tab">Supportrar</string>
-    <string name="sponsors_tab">Sponsorer</string>
-    <string name="contributors_tab">Bidragsgivare</string>
-    <string name="supporters_loading">Laddar supportrar…</string>
-    <string name="supporters_empty">Inga supportrar hittade ännu.</string>
-    <string name="supporters_error_title">Kunde inte ladda supportrar</string>
-    <string name="supporters_no_message">Inget meddelande delat.</string>
-    <string name="supporters_level_supporter">Supporter</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Stöder Nuvio sedan %1$s</string>
-    <string name="supporters_since_unknown">Stolt stödmedlem i Nuvio</string>
-    <string name="supporters_open_donations">Öppna donationssidan</string>
-    <string name="sponsors_loading">Läser in sponsorer…</string>
-    <string name="sponsors_empty">Inga sponsorer har hittats än.</string>
-    <string name="sponsors_error_title">Det gick inte att läsa in sponsorerna</string>
-    <string name="sponsors_detail_copy">Sponsorerna hjälper Nuvio att utvecklas genom att stödja olika delar av arbetet.</string>
-    <string name="sponsors_channel_unavailable">Sponsorns kanal är inte tillgänglig.</string>
-    <string name="sponsors_open_channel">Öppna sponsorns kanal</string>
-    <string name="contributors_loading">Laddar GitHub-bidragsgivare…</string>
-    <string name="contributors_empty">Inga bidragsgivare hittade ännu.</string>
-    <string name="contributors_error_title">Kunde inte ladda bidragsgivare</string>
-    <string name="contributors_total_contributions">Totalt antal bidrag: %1$d</string>
-    <string name="contributors_open_github">Öppna GitHub-profil</string>
-    <string name="contributors_show_kofi_qr">Visa QR-koden för Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Dölj QR-koden för Ko-fi</string>
-    <string name="contributors_profile_unavailable">GitHub-profillänk ej tillgänglig.</string>
     <string name="playback_section_player_title">Spelare</string>
     <string name="playback_section_player_title_desc">Standardspelare, intern uppspelningsmotor och reservlösning vid fel.</string>
     <string name="playback_section_stream_selection">Val av ström</string>
@@ -3130,7 +3088,6 @@
     <string name="cd_clear_search">Rensa sökningen</string>
     <string name="cd_voice_search">Röstsökning</string>
     <string name="cd_donation_qr">Donations-QR-kod</string>
-    <string name="cd_contributor_qr">QR-kod för bidragsgivarstöd</string>
     <string name="cd_expand">Expandera %1$s</string>
     <string name="cd_collapse">Fäll ihop %1$s</string>
     <string name="cd_qr_login">QR-kod för inloggning</string>
@@ -3619,16 +3576,7 @@
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">Engelska</string>
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Det gick inte att läsa in listan över dem som stöder projektet.</string>
-    <string name="contributors_error_load">Det gick inte att läsa in listan över medverkande.</string>
-    <string name="sponsors_error_load">Det gick inte att läsa in listan över sponsorer.</string>
-    <string name="contributors_error_api_not_configured">API:et för medverkande är inte konfigurerat.</string>
-    <string name="contributors_error_api_http">API-fel vid hämtning av medverkande: %1$d</string>
-    <string name="supporters_error_api_http">API-fel vid hämtning av donationer: %1$d</string>
-    <string name="sponsors_error_api_http">API-fel vid hämtning av sponsorer: %1$d</string>
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Översättare</string>
-    <string name="contributor_role_maintainer">Projektansvarig</string>
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Svaret saknade innehåll</string>
     <string name="network_error_unknown">Ett okänt fel uppstod</string>

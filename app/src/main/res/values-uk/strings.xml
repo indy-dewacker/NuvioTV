@@ -346,8 +346,6 @@
     <string name="about_check_updates_subtitle">Завантажити останній реліз</string>
     <string name="about_privacy_policy">Політика конфіденційності</string>
     <string name="about_privacy_policy_subtitle">Переглянути політику конфіденційності</string>
-    <string name="about_supporters_contributors">Спонсори та учасники</string>
-    <string name="about_supporters_contributors_subtitle">Подяки та титри проєкту</string>
     <string name="about_licenses_attributions">Ліцензії та зазначення авторства</string>
     <string name="about_licenses_attributions_subtitle">Джерела даних, подяки та ліцензії Android</string>
     <string name="licenses_attributions_title">Ліцензії та зазначення авторства</string>
@@ -510,37 +508,7 @@
     <string name="action_none">Нічого</string>
     <string name="action_close">Закрити</string>
 
-    <string name="supporters_contributors_title">Спонсори та учасники</string>
-    <string name="supporters_contributors_subtitle">Люди, які підтримують Nuvio, та контриб\'ютори, які створюють його для ТВ і мобільних пристроїв.</string>
-    <string name="supporters_contributors_supporters_copy">Спонсори та донатери допомагають проєкту рухатися вперед, фінансувати інфраструктуру та реалізовувати амбітні функції.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio завжди буде безкоштовним і відкритим. Якщо ви хочете підтримати проєкт, ви можете допомогти покрити витрати на час та інфраструктуру.</string>
-    <string name="supporters_contributors_donate_button">Підтримати Nuvio</string>
-    <string name="supporters_contributors_qr_title">Відскануйте для пожертви</string>
-    <string name="supporters_contributors_qr_subtitle">Відкрийте посилання на телефоні, щоб підтримати Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Наведіть камеру на QR-код або використайте кнопку нижче.</string>
     <string name="supporters_contributors_back_button">Назад до деталей</string>
-    <string name="supporters_tab">Спонсори</string>
-    <string name="sponsors_tab">Спонсори</string>
-    <string name="contributors_tab">Учасники</string>
-    <string name="supporters_loading">Завантаження спонсорів…</string>
-    <string name="supporters_empty">Поки що немає спонсорів.</string>
-    <string name="supporters_error_title">Не вдалося завантажити спонсорів</string>
-    <string name="supporters_no_message">Повідомлення не залишено.</string>
-    <string name="supporters_open_donations">Відкрити сторінку пожертв</string>
-    <string name="sponsors_loading">Завантаження спонсорів…</string>
-    <string name="sponsors_empty">Поки що немає спонсорів.</string>
-    <string name="sponsors_error_title">Не вдалося завантажити спонсорів</string>
-    <string name="sponsors_detail_copy">Спонсори допомагають розвивати Nuvio через підтримку різних аспектів розробки.</string>
-    <string name="sponsors_channel_unavailable">Канал спонсора недоступний.</string>
-    <string name="sponsors_open_channel">Відкрити канал спонсора</string>
-    <string name="contributors_loading">Завантаження учасників GitHub…</string>
-    <string name="contributors_empty">Поки що немає учасників.</string>
-    <string name="contributors_error_title">Не вдалося завантажити учасників</string>
-    <string name="contributors_total_contributions">Всього внесків: %1$d</string>
-    <string name="contributors_open_github">Відкрити профіль GitHub</string>
-    <string name="contributors_show_kofi_qr">Показати Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Приховати Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Посилання на профіль GitHub недоступне.</string>
 
     <string name="playback_loading_overlay">Екран завантаження</string>
     <string name="playback_loading_overlay_sub">Показувати екран завантаження до появи першого кадру відео.</string>
@@ -1975,7 +1943,6 @@
     <string name="cd_open_discover">Відкрити Навігатор</string>
     <string name="cd_voice_search">Голосовий пошук</string>
     <string name="cd_donation_qr">QR-код для донату</string>
-    <string name="cd_contributor_qr">QR-код підтримки учасника</string>
     <string name="cd_expand">Розгорнути %1$s</string>
     <string name="cd_collapse">Згорнути %1$s</string>
     <string name="cd_qr_login">QR-код входу</string>
@@ -2411,17 +2378,8 @@
     <string name="language_english">Англійська</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Не вдалося завантажити спонсорів.</string>
-    <string name="contributors_error_load">Не вдалося завантажити учасників.</string>
-    <string name="sponsors_error_load">Не вдалося завантажити спонсорів.</string>
-    <string name="contributors_error_api_not_configured">API учасників не налаштовано.</string>
-    <string name="contributors_error_api_http">Помилка API учасників: %1$d</string>
-    <string name="supporters_error_api_http">Помилка API пожертв: %1$d</string>
-    <string name="sponsors_error_api_http">Помилка API спонсорів: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Перекладач</string>
-    <string name="contributor_role_maintainer">Мейнтейнер</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Порожнє тіло відповіді</string>
@@ -2638,10 +2596,6 @@
     <string name="buffer_unsafe_warning">Попередження: перевищено рекомендований безпечний ліміт (%1$d МБ) для вашого пристрою %2$s. Це може спричинити збої застосунку.</string>
     <string name="buffer_auto_limit_active">Автоматично масштабований безпечний ліміт: %d МБ</string>
     <string name="action_switch">Перемкнути</string>
-    <string name="supporters_contributors_donation_progress_title">Сервер і обслуговування цього місяця</string>
-    <string name="supporters_contributors_donation_progress_complete">Покрито. Додаткова підтримка тепер спрямовується на розробку.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Після 100% додаткова підтримка спрямовується на розробку.</string>
-    <string name="supporters_contributors_loading_donation_progress">Завантаження прогресу фінансування...</string>
     <string name="audio_force_optical_passthrough">Примусове транскодування AC-3 (Optical/SPDIF)</string>
     <string name="audio_force_optical_passthrough_sub">Транскодує багатоканальні формати (TrueHD, DTS, AAC тощо) у Dolby Digital 5.1 в реальному часі для підключень Optical/SPDIF.</string>
     <string name="audio_strip_hdr10plus_title">Видаляти метадані HDR10+</string>

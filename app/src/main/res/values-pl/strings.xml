@@ -143,8 +143,6 @@
     <string name="about_check_updates_subtitle">Pobierz najnowsze wydanie</string>
     <string name="about_privacy_policy">Polityka prywatności</string>
     <string name="about_privacy_policy_subtitle">Wyświetl politykę prywatności</string>
-    <string name="about_supporters_contributors">Wspierający i współtwórcy</string>
-    <string name="about_supporters_contributors_subtitle">Podziękowania i autorzy projektu</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Konto</string>
@@ -1232,30 +1230,7 @@
     <string name="cd_expand_sidebar">Rozwiń pasek boczny</string>
 
     <string name="action_close">Zamknij</string>
-    <string name="supporters_contributors_title">Wspierający i współtwórcy</string>
-    <string name="supporters_contributors_subtitle">Osoby wspierające Nuvio i współtwórcy budujący je na TV i urządzeniach mobilnych.</string>
-    <string name="supporters_contributors_supporters_copy">Wspierający i donatorzy pomagają utrzymać projekt, finansują infrastrukturę i umożliwiają realizację ambitnych funkcji.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio pozostanie darmowe i open source. Jeśli chcesz wesprzeć projekt, możesz pomóc pokryć czas i infrastrukturę za nim stojącą.</string>
-    <string name="supporters_contributors_donate_button">Wesprzyj Nuvio</string>
-    <string name="supporters_contributors_qr_title">Zeskanuj, aby wesprzeć</string>
-    <string name="supporters_contributors_qr_subtitle">Otwórz link na telefonie, aby wesprzeć Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Skieruj aparat na kod QR lub użyj przycisku poniżej.</string>
     <string name="supporters_contributors_back_button">Wróć do szczegółów</string>
-    <string name="supporters_tab">Wspierający</string>
-    <string name="contributors_tab">Współtwórcy</string>
-    <string name="supporters_loading">Ładowanie wspierających…</string>
-    <string name="supporters_empty">Nie znaleziono jeszcze wspierających.</string>
-    <string name="supporters_error_title">Nie można załadować wspierających</string>
-    <string name="supporters_no_message">Brak udostępnionej wiadomości.</string>
-    <string name="supporters_open_donations">Otwórz stronę dotacji</string>
-    <string name="contributors_loading">Ładowanie współtwórców GitHub…</string>
-    <string name="contributors_empty">Nie znaleziono jeszcze współtwórców.</string>
-    <string name="contributors_error_title">Nie można załadować współtwórców</string>
-    <string name="contributors_total_contributions">%1$d łącznych wkładów</string>
-    <string name="contributors_open_github">Otwórz GitHub</string>
-    <string name="contributors_show_kofi_qr">Pokaż QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Ukryj QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Link do profilu GitHub niedostępny.</string>
     <string name="update_close">Zamknij</string>
     <string name="update_open_settings">Otwórz ustawienia</string>
     <string name="update_install">Zainstaluj</string>
@@ -1550,7 +1525,6 @@
     <string name="cd_open_discover">Otwórz odkrywaj</string>
     <string name="cd_voice_search">Wyszukiwanie głosowe</string>
     <string name="cd_donation_qr">Kod QR darowizny</string>
-    <string name="cd_contributor_qr">Kod QR wsparcia współtwórcy</string>
     <string name="cd_expand">Rozwiń %1$s</string>
     <string name="cd_collapse">Zwiń %1$s</string>
     <string name="cd_qr_login">Kod QR logowania</string>
@@ -2198,13 +2172,6 @@
     <string name="qr_login_device_auth_failed">Nie udało się uwierzytelnić urządzenia</string>
     <string name="qr_login_preparing">Przygotowywanie logowania QR...</string>
     <string name="settings_experience">Doświadczenie</string>
-    <string name="sponsors_channel_unavailable">Kanał sponsora niedostępny.</string>
-    <string name="sponsors_detail_copy">Sponsorzy pomagają rozwijać Nuvio wspierając różne obszary rozwoju.</string>
-    <string name="sponsors_empty">Nie znaleziono jeszcze sponsorów.</string>
-    <string name="sponsors_error_title">Nie udało się załadować sponsorów</string>
-    <string name="sponsors_loading">Ładowanie sponsorów…</string>
-    <string name="sponsors_open_channel">Otwórz kanał sponsora</string>
-    <string name="sponsors_tab">Sponsorzy</string>
     <string name="stream_filter_all">Wszystkie</string>
     <string name="subtitle_auto_sync_applied">Synchronizacja zastosowana: %1$s</string>
     <string name="subtitle_auto_sync_select_addon_track">Wybierz ścieżkę napisów z dodatku, aby użyć Auto Sync.</string>
@@ -2384,11 +2351,6 @@
     <string name="collections_import_error_source_invalid">Kolekcja \"%1$s\", folder \"%2$s\", źródło %3$d: nieprawidłowy format</string>
     <string name="collections_import_error_source_required_fields">Kolekcja \"%1$s\", folder \"%2$s\", źródło %3$d: brak wymaganych pól</string>
     <string name="collections_import_error_sources_array">Kolekcja \"%1$s\", folder \"%2$s\": \"sources\" musi być tablicą</string>
-    <string name="contributor_role_maintainer">Opiekun</string>
-    <string name="contributor_role_translator">Tłumacz</string>
-    <string name="contributors_error_api_http">Błąd API współtwórców: %1$d</string>
-    <string name="contributors_error_api_not_configured">API współtwórców nie jest skonfigurowane.</string>
-    <string name="contributors_error_load">Nie można załadować współtwórców.</string>
     <string name="detail_all_previous_seasons_watched">Wszystkie poprzednie sezony już obejrzane</string>
     <string name="detail_error_load_lists_failed">Nie udało się załadować list</string>
     <string name="detail_error_update_episode_watched_failed">Nie udało się zaktualizować statusu obejrzenia odcinka</string>
@@ -2511,8 +2473,6 @@
     <string name="poster_options_error_update_lists_failed">Nie udało się zaktualizować list</string>
     <string name="search_error_failed">Wyszukiwanie nie powiodło się</string>
     <string name="search_error_load_addons_failed">Nie udało się załadować dodatków</string>
-    <string name="sponsors_error_api_http">Błąd API sponsorów: %1$d</string>
-    <string name="sponsors_error_load">Nie można załadować sponsorów.</string>
     <string name="still_watching_continue">Odtwarzaj</string>
     <string name="still_watching_countdown">Zatrzymanie za %1$d</string>
     <string name="still_watching_exit">Wyjdź</string>
@@ -2533,8 +2493,6 @@
     <string name="subtitle_download_failed_http">Pobieranie napisów nie powiodło się (HTTP %1$d)</string>
     <string name="subtitle_timing_file_no_lines">Nie znaleziono linii napisów w tym pliku.</string>
     <string name="subtitle_timing_load_lines_failed">Nie udało się załadować linii napisów.</string>
-    <string name="supporters_error_api_http">Błąd API darowizn: %1$d</string>
-    <string name="supporters_error_load">Nie można załadować wspierających.</string>
     <string name="tmdb_unknown_entity">Nieznany</string>
     <string name="trakt_error_auth_required">Wymagane uwierzytelnienie Trakt</string>
     <string name="trakt_error_insufficient_ids_mark_watched">Niewystarczające ID Trakt do oznaczenia jako obejrzane</string>
@@ -3273,10 +3231,6 @@
     <string name="stream_test_video_bitrate">Średni bitrate wideo: %1$s</string>
 
     <!-- Supporters / donation progress -->
-    <string name="supporters_contributors_donation_progress_title">Serwer i utrzymanie w tym miesiącu</string>
-    <string name="supporters_contributors_donation_progress_complete">Pokryto. Dodatkowe wsparcie idzie teraz na rozwój.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Po 100%, dodatkowe wsparcie idzie na rozwój.</string>
-    <string name="supporters_contributors_loading_donation_progress">Ładowanie postępu finansowania...</string>
 
     <!-- Missing translations added -->
     <string name="about_update_banner_title">Automatyczny baner aktualizacji</string>
@@ -3395,7 +3349,6 @@
     <string name="profile_background_custom">Niestandardowe</string>
     <string name="profile_avatar_category_supporter">Supporter</string>
 
-    <string name="support_nuvio_name">Wesprzyj Nuvio</string>
     <string name="supporter_membership_title">Członkostwo Nuvio Supporter</string>
     <string name="supporter_membership_description">Wsparcie Nuvio pokrywa koszty infrastruktury i rozwoju, jednocześnie zachowując podstawowe funkcje bezpłatnie dla wszystkich.</string>
     <string name="supporter_membership_view">Zobacz członkostwo</string>
@@ -3416,10 +3369,6 @@
     <string name="supporter_membership_scan_manage">Zeskanuj, aby zarządzać członkostwem</string>
     <string name="supporter_membership_scan_manage_description">Otwórz ustawienia członkostwa Patreon na telefonie.</string>
     <string name="cd_membership_qr">Kod QR strony członkostwa</string>
-    <string name="supporters_level_supporter">Supporter</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Wspiera Nuvio od %1$s</string>
-    <string name="supporters_since_unknown">Z dumą wspiera Nuvio</string>
 
     <string name="debug_member_tier_title">Symuluj poziom Supportera</string>
     <string name="debug_member_tier_subtitle">Wybierz zweryfikowany poziom supportera zwracany w tym buildzie debug</string>

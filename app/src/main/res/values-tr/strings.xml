@@ -432,9 +432,6 @@
     <string name="update_channel_beta_description">Hata içerebilen, özellikleri bozabilen veya beklenmedik şekilde davranabilen erken güncellemeler.</string>
     <string name="about_privacy_policy">Gizlilik Politikası</string>
     <string name="about_privacy_policy_subtitle">Gizlilik politikamızı görüntüleyin</string>
-    <string name="support_nuvio_name">Nuvio\'yu Destekle</string>
-    <string name="about_supporters_contributors">Destekleyenler ve Katkıda Bulunanlar</string>
-    <string name="about_supporters_contributors_subtitle">Projede emeği geçenler ve açık kaynak destekçileri</string>
     <string name="about_licenses_attributions">Lisanslar ve Atıflar</string>
     <string name="about_licenses_attributions_subtitle">Veri kaynakları, teşekkürler ve Android lisansları</string>
     <string name="licenses_attributions_title">Lisanslar ve Atıflar</string>
@@ -671,19 +668,6 @@
     <string name="action_back">Geri</string>
     <string name="action_close">Kapat</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Destekleyenler ve Katkıda Bulunanlar</string>
-    <string name="supporters_contributors_subtitle">Nuvio\'nun arkasındaki güç: Projeyi destekleyenler ile TV ve mobil uygulamaları geliştiren ekip.</string>
-    <string name="supporters_contributors_supporters_copy">Bağışçı ve destekçilerimiz, projenin sürekliliğini sağlıyor, altyapı maliyetlerini karşılıyor ve yepyeni özellikler için bize alan yaratıyor.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio tamamen ücretsiz ve açık kaynak kalmaya devam edecektir. Ancak projeye destek olmak isterseniz, geliştirme süremi ve altyapı giderlerini karşılamama yardımcı olabilirsiniz.</string>
-    <string name="supporters_contributors_donation_progress_title">Bu ayki sunucu ve bakım masrafları</string>
-    <string name="supporters_contributors_donation_progress_complete">Karşılandı. Ek destekler artık geliştirmelere aktarılıyor.</string>
-    <string name="supporters_contributors_donation_progress_remaining">%100\'e ulaştıktan sonra, gelen ek destekler geliştirmelere aktarılır.</string>
-    <string name="supporters_contributors_loading_donation_progress">Destek ilerlemesi yükleniyor...</string>
-    <string name="supporters_contributors_donate_button">Nuvio\'ya Destek Ol</string>
-    <string name="supporters_contributors_qr_title">Bağış yapmak için kodu taratın</string>
-    <string name="supporters_contributors_qr_subtitle">Nuvio\'ya destek olmak için bağlantıyı telefonunuzda açın.</string>
-    <string name="supporters_contributors_qr_hint">Kameranızı ekrandaki QR koda doğru tutun veya aşağıdaki butona tıklayın.</string>
     <string name="supporters_contributors_back_button">Ayrıntılara Dön</string>
     <string name="supporter_membership_title">Nuvio Destekçi Üyeliği</string>
     <string name="supporter_membership_description">Nuvio\'yu desteklemek, temel deneyimi herkes için ücretsiz tutarken altyapı ve geliştirme masraflarını karşılamaya yardımcı olur.</string>
@@ -705,32 +689,6 @@
     <string name="supporter_membership_scan_manage">Üyeliği yönetmek için taratın</string>
     <string name="supporter_membership_scan_manage_description">Telefonunuzda Patreon üyelik ayarlarını açın.</string>
     <string name="cd_membership_qr">Üyelik sayfası QR kodu</string>
-    <string name="supporters_tab">Destekleyenler</string>
-    <string name="sponsors_tab">Sponsorlar</string>
-    <string name="contributors_tab">Katkıda Bulunanlar</string>
-    <string name="supporters_loading">Destekleyenler yükleniyor…</string>
-    <string name="supporters_empty">Henüz bir bağışçımız görünmüyor.</string>
-    <string name="supporters_error_title">Destekleyenler paneli yüklenemedi</string>
-    <string name="supporters_no_message">Herhangi bir mesaj bırakılmamış.</string>
-    <string name="supporters_level_supporter">Destekçi</string>
-    <string name="supporters_level_supporter_plus">Destekçi+</string>
-    <string name="supporters_since">%1$s tarihinden beri Nuvio\'yu destekliyor</string>
-    <string name="supporters_since_unknown">Nuvio\'yu gururla destekliyor</string>
-    <string name="supporters_open_donations">Bağış Sayfasına Git</string>
-    <string name="sponsors_loading">Sponsorlar yükleniyor...</string>
-    <string name="sponsors_empty">Sponsor bulunamadı</string>
-    <string name="sponsors_error_title">Sponsorlar Yüklenemedi</string>
-    <string name="sponsors_detail_copy">ID Kopyala</string>
-    <string name="sponsors_channel_unavailable">Kanal kullanılamıyor</string>
-    <string name="sponsors_open_channel">Kanalı Aç</string>
-    <string name="contributors_loading">GitHub katkıda bulunanları yükleniyor…</string>
-    <string name="contributors_empty">Şu an için katkıda bulunan kimse yok.</string>
-    <string name="contributors_error_title">Katkıda bulunanlar listesi yüklenemedi</string>
-    <string name="contributors_total_contributions">Toplam %1$d katkı</string>
-    <string name="contributors_open_github">GitHub Profiline Git</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QR Kodunu Göster</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QR Kodunu Gizle</string>
-    <string name="contributors_profile_unavailable">Bu kişinin GitHub profiline ulaşılamıyor.</string>
     <string name="playback_section_player_title">Oynatıcı</string>
     <string name="playback_section_player_title_desc">Varsayılan oynatıcı, dahili motor ve hata durumunda alternatif oynatıcı.</string>
     <string name="playback_section_stream_selection">Yayın Seçimi</string>
@@ -2927,7 +2885,6 @@
     <string name="cd_clear_search">Aramayı temizle</string>
     <string name="cd_voice_search">Sesli arama</string>
     <string name="cd_donation_qr">Bağış QR kodu</string>
-    <string name="cd_contributor_qr">Katkıda bulunanlar için destek QR kodu</string>
     <string name="cd_expand">%1$s öğesini genişlet</string>
     <string name="cd_collapse">%1$s öğesini daralt</string>
     <string name="cd_qr_login">QR giriş kodu</string>
@@ -3464,15 +3421,6 @@
     <string name="language_english">İngilizce</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="contributor_role_translator">Çevirmen</string>
-    <string name="contributor_role_maintainer">Geliştirici</string>
-    <string name="supporters_error_load">Destekleyenler yüklenemedi.</string>
-    <string name="contributors_error_load">Katkıda bulunanlar yüklenemedi.</string>
-    <string name="sponsors_error_load">Sponsorlar yüklenemedi.</string>
-    <string name="contributors_error_api_not_configured">Katkıda bulunanlar API\'si yapılandırılmamış.</string>
-    <string name="contributors_error_api_http">Katkıda bulunanlar API hatası: %1$d</string>
-    <string name="supporters_error_api_http">Bağış API hatası: %1$d</string>
-    <string name="sponsors_error_api_http">Sponsor API hatası: %1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Akış Performans Testi (Throughput)</string>

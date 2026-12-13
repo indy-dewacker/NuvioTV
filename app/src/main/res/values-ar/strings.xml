@@ -410,8 +410,6 @@
     <string name="update_channel_beta_description">تحديثات مبكرة قد تحتوي على أخطاء أو تعطّل بعض الميزات أو تعمل بشكل غير متوقع.</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="about_privacy_policy_subtitle">عرض سياسة الخصوصية</string>
-    <string name="about_supporters_contributors">الداعمون والمساهمون</string>
-    <string name="about_supporters_contributors_subtitle">ادعم المشروع واطّلع على إسناد المجتمع</string>
     <string name="about_licenses_attributions">التراخيص والإسناد</string>
     <string name="about_licenses_attributions_subtitle">مصادر البيانات وشكر المساهمين وتراخيص Android</string>
     <string name="licenses_attributions_title">التراخيص والإسناد</string>
@@ -582,14 +580,6 @@
     <string name="action_none">بدون</string>
     <string name="action_close">إغلاق</string>
 
-    <string name="supporters_contributors_title">الداعمون والمساهمون</string>
-    <string name="supporters_contributors_subtitle">داعمو Nuvio والمساهمون في تطويره للتلفاز والهاتف.</string>
-    <string name="supporters_contributors_supporters_copy">يساعد الداعمون والمتبرعون على استمرار المشروع وتمويل بنيته التحتية وإتاحة تطوير ميزات طموحة.</string>
-    <string name="supporters_contributors_donate_copy">سيبقى Nuvio مجانيًا ومفتوح المصدر، وإذا أردت دعم المشروع يمكنك المساهمة في تغطية تكاليف التطوير والبنية التحتية.</string>
-    <string name="supporters_contributors_donate_button">ادعم Nuvio</string>
-    <string name="supporters_contributors_qr_title">امسح لدعم Nuvio</string>
-    <string name="supporters_contributors_qr_subtitle">افتح الرابط على هاتفك لدعم Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">وجه كاميرتك نحو رمز QR أو استخدم الزر أدناه.</string>
     <string name="supporters_contributors_back_button">العودة إلى التفاصيل</string>
     <string name="supporter_membership_title">عضوية داعم Nuvio</string>
     <string name="supporter_membership_description">دعم Nuvio يساعد في تغطية البنية التحتية والتطوير المستمر مع بقاء التجربة الأساسية مجانية للجميع.</string>
@@ -611,28 +601,6 @@
     <string name="supporter_membership_scan_manage">امسح لإدارة العضوية</string>
     <string name="supporter_membership_scan_manage_description">افتح إعدادات عضوية Patreon على هاتفك.</string>
     <string name="cd_membership_qr">رمز QR لصفحة العضوية</string>
-    <string name="supporters_tab">الداعمون</string>
-    <string name="sponsors_tab">الرعاة</string>
-    <string name="contributors_tab">المساهمون</string>
-    <string name="supporters_loading">جارٍ تحميل الداعمين…</string>
-    <string name="supporters_empty">لا يوجد داعمون بعد.</string>
-    <string name="supporters_error_title">تعذّر تحميل قائمة الداعمين</string>
-    <string name="supporters_no_message">لا توجد رسالة.</string>
-    <string name="supporters_open_donations">فتح صفحة الدعم</string>
-    <string name="sponsors_loading">جارٍ تحميل الرعاة…</string>
-    <string name="sponsors_empty">لا يوجد رعاة بعد.</string>
-    <string name="sponsors_error_title">تعذّر تحميل قائمة الرعاة</string>
-    <string name="sponsors_detail_copy">يساعد الرعاة على تقدّم Nuvio بدعمهم لمختلف جوانب التطوير.</string>
-    <string name="sponsors_channel_unavailable">قناة الرعاة غير متاحة.</string>
-    <string name="sponsors_open_channel">فتح قناة الرعاة</string>
-    <string name="contributors_loading">جارٍ تحميل مساهمي GitHub…</string>
-    <string name="contributors_empty">لا يوجد مساهمون بعد.</string>
-    <string name="contributors_error_title">تعذّر تحميل قائمة المساهمين</string>
-    <string name="contributors_total_contributions">إجمالي المساهمات %1$d</string>
-    <string name="contributors_open_github">فتح الملف الشخصي على GitHub</string>
-    <string name="contributors_show_kofi_qr">إظهار رمز QR لـ Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">إخفاء رمز QR لـ Ko-fi</string>
-    <string name="contributors_profile_unavailable">رابط الملف الشخصي على GitHub غير متاح.</string>
     <string name="playback_section_player_title">المشغّل</string>
     <string name="playback_section_player_title_desc">المشغّل الافتراضي والمحرك الداخلي والبديل عند الخطأ.</string>
     <string name="playback_section_stream_selection">اختيار المصدر</string>
@@ -2466,7 +2434,6 @@
     <string name="cd_open_discover">فتح الاستكشاف</string>
     <string name="cd_voice_search">بحث صوتي</string>
     <string name="cd_donation_qr">رمز QR للتبرع</string>
-    <string name="cd_contributor_qr">رمز QR لدعم المساهمين</string>
     <string name="cd_expand">توسيع %1$s</string>
     <string name="cd_collapse">طي %1$s</string>
     <string name="cd_qr_login">رمز QR لتسجيل الدخول</string>
@@ -2919,17 +2886,8 @@
     <string name="language_english">الإنجليزية</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">تعذر تحميل قائمة الداعمين.</string>
-    <string name="contributors_error_load">تعذر تحميل قائمة المساهمين.</string>
-    <string name="sponsors_error_load">تعذر تحميل قائمة الرعاة.</string>
-    <string name="contributors_error_api_not_configured">واجهة المساهمين البرمجية غير معدّة.</string>
-    <string name="contributors_error_api_http">خطأ في واجهة المساهمين البرمجية: %1$d</string>
-    <string name="supporters_error_api_http">خطأ في واجهة التبرعات البرمجية: %1$d</string>
-    <string name="sponsors_error_api_http">خطأ في واجهة الرعاة البرمجية: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">مترجم</string>
-    <string name="contributor_role_maintainer">مشرف المشروع</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">جسم الاستجابة فارغ</string>
@@ -3558,15 +3516,6 @@
     <string name="sub_strip_sdh">إزالة ترجمات SDH</string>
     <string name="sub_strip_sdh_desc">إخفاء أوصاف الأصوات وأسماء المتحدثين من الترجمات النصية</string>
     <string name="subtitle_delay_reset">تصفير</string>
-    <string name="support_nuvio_name">ادعم Nuvio</string>
-    <string name="supporters_contributors_donation_progress_complete">تمت التغطية، ويُوجَّه أي دعم إضافي إلى التطوير.</string>
-    <string name="supporters_contributors_donation_progress_remaining">بعد بلوغ 100%، يُوجَّه أي دعم إضافي إلى التطوير.</string>
-    <string name="supporters_contributors_donation_progress_title">خوادم وصيانة هذا الشهر</string>
-    <string name="supporters_contributors_loading_donation_progress">جارٍ تحميل تقدم التمويل...</string>
-    <string name="supporters_level_supporter">داعم</string>
-    <string name="supporters_level_supporter_plus">داعم+</string>
-    <string name="supporters_since">يدعم Nuvio منذ %1$s</string>
-    <string name="supporters_since_unknown">يدعم Nuvio بكل فخر</string>
     <string name="theme_color_arctic_blue">أزرق قطبي</string>
     <string name="theme_color_gold">ذهبي</string>
     <string name="theme_color_graphite">جرافيت</string>

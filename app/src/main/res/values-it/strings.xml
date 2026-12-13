@@ -391,9 +391,6 @@
 <string name="update_channel_beta_description">Aggiornamenti anticipati che potrebbero contenere bug, funzionalità non funzionanti o comportamenti inattesi.</string>
 <string name="about_privacy_policy">Informativa sulla privacy</string>
 <string name="about_privacy_policy_subtitle">Visualizza la nostra informativa sulla privacy</string>
-<string name="support_nuvio_name">Sostieni Nuvio</string>
-<string name="about_supporters_contributors">Sostenitori &amp; Collaboratori</string>
-<string name="about_supporters_contributors_subtitle">Apri riconoscimenti e contributi al progetto</string>
 <string name="about_licenses_attributions">Licenze e attribuzioni</string>
 <string name="about_licenses_attributions_subtitle">Sorgenti dati, ringraziamenti e licenze Android</string>
 <string name="licenses_attributions_title">Licenze e attribuzioni</string>
@@ -621,18 +618,6 @@
 <string name="action_back">Indietro</string>
 <string name="action_close">Chiudi</string>
 
-<string name="supporters_contributors_title">Sostenitori &amp; Collaboratori</string>
-<string name="supporters_contributors_subtitle">Le persone che sostengono Nuvio e i collaboratori che lo sviluppano su TV e mobile.</string>
-<string name="supporters_contributors_supporters_copy">Sostenitori e donatori aiutano a mantenere il progetto vivo, a pagare le infrastrutture e a fare spazio per feature ambiziose.</string>
-<string name="supporters_contributors_donate_copy">Nuvio è gratuito e open source. Se vuoi supportare il progetto, puoi aiutare a coprire il tempo e l\'infrastruttura dietro allo stesso.</string>
-<string name="supporters_contributors_donation_progress_title">Server e manutenzione di questo mese</string>
-<string name="supporters_contributors_donation_progress_complete">Coperto. Il supporto aggiuntivo ora va allo sviluppo.</string>
-<string name="supporters_contributors_donation_progress_remaining">Dopo il 100%, il supporto aggiuntivo va allo sviluppo.</string>
-<string name="supporters_contributors_loading_donation_progress">Caricamento dell\'avanzamento del finanziamento...</string>
-<string name="supporters_contributors_donate_button">Dona a Nuvio</string>
-<string name="supporters_contributors_qr_title">Scansiona per donare</string>
-<string name="supporters_contributors_qr_subtitle">Apri il link sul tuo telefono per supportare Nuvio.</string>
-<string name="supporters_contributors_qr_hint">Punta la fotocamera verso il QR code o usa il bottone in basso.</string>
 <string name="supporters_contributors_back_button">Torna ai dettagli</string>
 <string name="supporter_membership_title">Iscrizione Supporter di Nuvio</string>
 <string name="supporter_membership_description">Sostenere Nuvio aiuta a coprire l\'infrastruttura e lo sviluppo continuo, mantenendo l\'esperienza principale gratuita per tutti.</string>
@@ -654,32 +639,6 @@
 <string name="supporter_membership_scan_manage">Scansiona per gestire l\'iscrizione</string>
 <string name="supporter_membership_scan_manage_description">Apri le impostazioni dell\'iscrizione Patreon sul tuo telefono.</string>
 <string name="cd_membership_qr">Codice QR della pagina iscrizione</string>
-<string name="supporters_tab">Sostenitori</string>
-<string name="sponsors_tab">Sponsor</string>
-<string name="contributors_tab">Collaboratori</string>
-<string name="supporters_loading">Caricamento sostenitori…</string>
-<string name="supporters_empty">Nessun sostenitore trovato per ora.</string>
-<string name="supporters_error_title">Impossibile caricare i sostenitori</string>
-<string name="supporters_no_message">Nessun messaggio condiviso.</string>
-<string name="supporters_level_supporter">Supporter</string>
-<string name="supporters_level_supporter_plus">Supporter+</string>
-<string name="supporters_since">Sostenitore di Nuvio dal %1$s</string>
-<string name="supporters_since_unknown">Orgogliosamente sostenitore di Nuvio</string>
-<string name="supporters_open_donations">Apri pagina donatori</string>
-<string name="sponsors_loading">Caricamento sponsor…</string>
-<string name="sponsors_empty">Nessuno sponsor trovato.</string>
-<string name="sponsors_error_title">Impossibile caricare gli sponsor</string>
-<string name="sponsors_detail_copy">Gli sponsor aiutano Nuvio a progredire supportando le diverse fasi dello sviluppo.</string>
-<string name="sponsors_channel_unavailable">Canale sponsor non disponibile.</string>
-<string name="sponsors_open_channel">Apri canale sponsor</string>
-<string name="contributors_loading">Caricamento collaboratori GitHub…</string>
-<string name="contributors_empty">Nessun collaboratore trovato per ora.</string>
-<string name="contributors_error_title">Impossibile caricare i collaboratori</string>
-<string name="contributors_total_contributions">%1$d contributi totali</string>
-<string name="contributors_open_github">Apri Profilo GitHub</string>
-<string name="contributors_show_kofi_qr">Mostra QR Code di Ko-fi</string>
-<string name="contributors_hide_kofi_qr">Nascondi QR Code di Ko-fi</string>
-<string name="contributors_profile_unavailable">Link profilo GitHub non disponibile.</string>
 
 <string name="playback_loading_overlay">Overlay di caricamento</string>
 <string name="playback_loading_overlay_sub">Mostra la schermata di caricamento fino alla comparsa del primo fotogramma video.</string>
@@ -2372,7 +2331,6 @@
 <string name="cd_clear_search">Cancella ricerca</string>
 <string name="cd_voice_search">Ricerca vocale</string>
 <string name="cd_donation_qr">Codice QR donazione</string>
-<string name="cd_contributor_qr">Codice QR supporto contributore</string>
 <string name="cd_expand">Espandi %1$s</string>
 <string name="cd_collapse">Riduci %1$s</string>
 <string name="cd_qr_login">Codice QR login</string>
@@ -2857,17 +2815,8 @@
 <string name="language_english">Inglese</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-<string name="supporters_error_load">Impossibile caricare i sostenitori.</string>
-<string name="contributors_error_load">Impossibile caricare i collaboratori.</string>
-<string name="sponsors_error_load">Impossibile caricare gli sponsor.</string>
-<string name="contributors_error_api_not_configured">L\'API dei collaboratori non è configurata.</string>
-<string name="contributors_error_api_http">Errore API collaboratori: %1$d</string>
-<string name="supporters_error_api_http">Errore API donazioni: %1$d</string>
-<string name="sponsors_error_api_http">Errore API sponsor: %1$d</string>
 
     <!-- Contributor role badges -->
-<string name="contributor_role_translator">Traduttore</string>
-<string name="contributor_role_maintainer">Manutentore</string>
 
     <!-- Network / safe API errors -->
 <string name="network_error_empty_response_body">Corpo della risposta vuoto</string>

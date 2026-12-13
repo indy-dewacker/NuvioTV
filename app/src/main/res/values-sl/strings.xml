@@ -327,8 +327,6 @@
     <string name="about_check_updates_subtitle">Prenesi najnovejšo različico</string>
     <string name="about_privacy_policy">Politika zasebnosti</string>
     <string name="about_privacy_policy_subtitle">Oglejte si našo politiko zasebnosti</string>
-	<string name="about_supporters_contributors">Podporniki &amp; soustvarjalci</string>
-    <string name="about_supporters_contributors_subtitle">Javne zahvale in zasluge pri projektu</string>
 	<string name="about_licenses_attributions">Licence in avtorstvo</string>
     <string name="about_licenses_attributions_subtitle">Viri podatkov, zahvale in licence za Android</string>
     <string name="licenses_attributions_title">Licence in avtorstvo</string>
@@ -482,38 +480,7 @@
 	<string name="sub_opacity">Prosojnost</string>
     <string name="action_none">Brez</string>
 	<string name="action_close">Zapri</string>										  
-	<!-- SupportersContributorsScreen -->										 
-	<string name="supporters_contributors_title">Podporniki &amp; soustvarjalci</string>
-    <string name="supporters_contributors_subtitle">Ljudje, ki podpirajo Nuvio, in soustvarjalci, ki ga gradijo za TV in mobilne naprave.</string>
-    <string name="supporters_contributors_supporters_copy">Podporniki in donatorji pomagajo ohranjati projekt pri življenju, financirajo infrastrukturo in omogočajo ambiciozne funkcije.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio bo ostal brezplačen in odprtokoden. Če želite podpreti projekt, lahko pomagate pokriti porabljen čas in infrastrukturo, ki stoji za njim.</string>
-    <string name="supporters_contributors_donate_button">Donirajte za Nuvio</string>
-    <string name="supporters_contributors_qr_title">Skenirajte za donacijo</string>
-    <string name="supporters_contributors_qr_subtitle">Odprite povezavo v telefonu in podprite Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Usmerite kamero v QR kodo ali uporabite spodnji gumb.</string>
     <string name="supporters_contributors_back_button">Nazaj na podrobnosti</string>
-    <string name="supporters_tab">Podporniki</string>
-	<string name="sponsors_tab">Sponzorji</string>											 
-    <string name="contributors_tab">Soustvarjalci</string>
-    <string name="supporters_loading">Nalaganje podpornikov…</string>
-    <string name="supporters_empty">Ni še najdenih podpornikov.</string>
-    <string name="supporters_error_title">Ni bilo mogoče naložiti podpornikov</string>
-    <string name="supporters_no_message">Sporočilo ni bilo deljeno.</string>
-    <string name="supporters_open_donations">Odpri stran za donacije</string>
-	<string name="sponsors_loading">Nalaganje sponzorjev…</string>
-    <string name="sponsors_empty">Ni še najdenih sponzorjev.</string>
-    <string name="sponsors_error_title">Sponzorjev ni bilo mogoče naložiti</string>
-    <string name="sponsors_detail_copy">Sponzorji pomagajo pri napredku Nuvia s podporo pri različnih delih razvoja.</string>
-    <string name="sponsors_channel_unavailable">Sponzorski kanal ni na voljo.</string>
-    <string name="sponsors_open_channel">Odpri sponzorski kanal</string>
-	<string name="contributors_loading">Nalaganje GitHub soustvarjalcev…</string>
-    <string name="contributors_empty">Ni še najdenih soustvarjalcev.</string>
-    <string name="contributors_error_title">Ni bilo mogoče naložiti soustvarjalcev</string>
-    <string name="contributors_total_contributions">Skupno %1$d prispevkov</string>
-    <string name="contributors_open_github">Odpri GitHub profil</string>
-    <string name="contributors_show_kofi_qr">Prikaži Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Skrij Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Povezava do GitHub profila ni na voljo.</string>
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Prekrivanje ob nalaganju</string>
     <string name="playback_loading_overlay_sub">Prikaži zaslon za nalaganje, dokler se ne prikaže prvi video okvir.</string>
@@ -1660,7 +1627,6 @@
     <string name="cd_open_discover">Odpri odkrivanje</string>
     <string name="cd_voice_search">Glasovno iskanje</string>
     <string name="cd_donation_qr">QR koda za donacijo</string>
-    <string name="cd_contributor_qr">QR koda za podporo sodelavcem</string>
     <string name="cd_expand">Razširi %1$s</string>
     <string name="cd_collapse">Strni %1$s</string>
     <string name="cd_qr_login">QR koda za prijavo</string>
@@ -2099,17 +2065,8 @@
     <string name="language_english">Angleščina</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Podpornikov ni bilo mogoče naložiti.</string>
-    <string name="contributors_error_load">Sodelavcev ni bilo mogoče naložiti.</string>
-    <string name="sponsors_error_load">Sponzorjev ni bilo mogoče naložiti.</string>
-    <string name="contributors_error_api_not_configured">API za sodelavce ni konfiguriran.</string>
-    <string name="contributors_error_api_http">Napaka API-ja za sodelavce: %1$d</string>
-    <string name="supporters_error_api_http">Napaka API-ja za donacije: %1$d</string>
-    <string name="sponsors_error_api_http">Napaka API-ja za sponzorje: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Prevajalec</string>
-    <string name="contributor_role_maintainer">Vzdrževalec</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Prazno telo odgovora</string>

@@ -355,8 +355,6 @@
     <string name="about_check_updates_subtitle">Stáhnout nejnovější verzi</string>
     <string name="about_privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="about_privacy_policy_subtitle">Zobrazit naše zásady ochrany osobních údajů</string>
-    <string name="about_supporters_contributors">Podporovatelé a přispěvatelé</string>
-    <string name="about_supporters_contributors_subtitle">Otevřít uznání a kredity projektu</string>
     <string name="about_licenses_attributions">Licence a atribuce</string>
     <string name="about_licenses_attributions_subtitle">Zdroje dat, poděkování a licence Android</string>
     <string name="licenses_attributions_title">Licence a atribuce</string>
@@ -548,41 +546,7 @@
     <string name="action_none">Žádné</string>
     <string name="action_close">Zavřít</string>
 
-    <string name="supporters_contributors_title">Podporovatelé a přispěvatelé</string>
-    <string name="supporters_contributors_subtitle">Lidé podporující Nuvio a přispěvatelé, kteří jej budují napříč TV a mobilem.</string>
-    <string name="supporters_contributors_supporters_copy">Podporovatelé a dárci pomáhají udržet projekt v pohybu, financují infrastrukturu a vytvářejí prostor pro ambiciózní funkce.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio zůstane zdarma a open source. Pokud chcete projekt podpořit, můžete pomoci pokrýt čas a infrastrukturu za ním.</string>
-    <string name="supporters_contributors_donation_progress_title">Server a údržba tento měsíc</string>
-    <string name="supporters_contributors_donation_progress_complete">Pokryto. Další podpora nyní jde na vývoj.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Po dosažení 100% jde další podpora na vývoj.</string>
-    <string name="supporters_contributors_loading_donation_progress">Načítání stavu financování...</string>
-    <string name="supporters_contributors_donate_button">Přispět Nuvio</string>
-    <string name="supporters_contributors_qr_title">Naskenujte pro darování</string>
-    <string name="supporters_contributors_qr_subtitle">Otevřete odkaz na telefonu a podpořte Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Namiřte fotoaparát na QR kód nebo použijte tlačítko níže.</string>
     <string name="supporters_contributors_back_button">Zpět na podrobnosti</string>
-    <string name="supporters_tab">Podporovatelé</string>
-    <string name="sponsors_tab">Sponzoři</string>
-    <string name="contributors_tab">Přispěvatelé</string>
-    <string name="supporters_loading">Načítání podporovatelů…</string>
-    <string name="supporters_empty">Zatím žádní podporovatelé nenalezeni.</string>
-    <string name="supporters_error_title">Nepodařilo se načíst podporovatele</string>
-    <string name="supporters_no_message">Žádná sdílená zpráva.</string>
-    <string name="supporters_open_donations">Otevřít stránku darů</string>
-    <string name="sponsors_loading">Načítání sponzorů…</string>
-    <string name="sponsors_empty">Zatím žádní sponzoři nenalezeni.</string>
-    <string name="sponsors_error_title">Nepodařilo se načíst sponzory</string>
-    <string name="sponsors_detail_copy">Sponzoři pomáhají posunout Nuvio vpřed podporou napříč různými částmi vývoje.</string>
-    <string name="sponsors_channel_unavailable">Kanál sponzora nedostupný.</string>
-    <string name="sponsors_open_channel">Otevřít kanál sponzora</string>
-    <string name="contributors_loading">Načítání GitHub přispěvatelů…</string>
-    <string name="contributors_empty">Zatím žádní přispěvatelé nenalezeni.</string>
-    <string name="contributors_error_title">Nepodařilo se načíst přispěvatele</string>
-    <string name="contributors_total_contributions">%1$d celkových příspěvků</string>
-    <string name="contributors_open_github">Otevřít GitHub profil</string>
-    <string name="contributors_show_kofi_qr">Zobrazit Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Skrýt Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Odkaz na GitHub profil nedostupný.</string>
 
     <string name="playback_loading_overlay">Překryv načítání</string>
     <string name="playback_loading_overlay_sub">Zobrazit obrazovku načítání, dokud se neobjeví první snímek videa.</string>
@@ -2086,7 +2050,6 @@
     <string name="cd_open_discover">Otevřít objevování</string>
     <string name="cd_voice_search">Hlasové vyhledávání</string>
     <string name="cd_donation_qr">QR kód pro darování</string>
-    <string name="cd_contributor_qr">QR kód pro podporu přispěvatele</string>
     <string name="cd_expand">Rozbalit %1$s</string>
     <string name="cd_collapse">Sbalit %1$s</string>
     <string name="cd_qr_login">QR přihlašovací kód</string>
@@ -2522,17 +2485,8 @@
     <string name="language_english">Angličtina</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Podporovatele se nepodařilo načíst.</string>
-    <string name="contributors_error_load">Přispěvatele se nepodařilo načíst.</string>
-    <string name="sponsors_error_load">Sponzory se nepodařilo načíst.</string>
-    <string name="contributors_error_api_not_configured">API přispěvatelů není nastaveno.</string>
-    <string name="contributors_error_api_http">Chyba API přispěvatelů: %1$d</string>
-    <string name="supporters_error_api_http">Chyba API darů: %1$d</string>
-    <string name="sponsors_error_api_http">Chyba API sponzorů: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Překladatel</string>
-    <string name="contributor_role_maintainer">Správce</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Prázdné tělo odpovědi</string>

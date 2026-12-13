@@ -354,8 +354,6 @@
     <string name="about_check_updates_subtitle">Unduh rilis terbaru</string>
     <string name="about_privacy_policy">Kebijakan Privasi</string>
     <string name="about_privacy_policy_subtitle">Lihat kebijakan privasi kami</string>
-    <string name="about_supporters_contributors">Kontributor &amp; Donatur</string>
-    <string name="about_supporters_contributors_subtitle">Apresiasi terbuka dan kredit proyek</string>
     <string name="about_licenses_attributions">Lisensi &amp; Atribusi</string>
     <string name="about_licenses_attributions_subtitle">Sumber data, pengakuan, dan lisensi Android</string>
     <string name="licenses_attributions_title">Lisensi &amp; Atribusi</string>
@@ -513,38 +511,7 @@
     <string name="action_none">Tidak Ada</string>
     <string name="action_close">Tutup</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Kontributor &amp; Donatur</string>
-    <string name="supporters_contributors_subtitle">Orang-orang yang mendukung Nuvio dan kontributor yang membangunnya di TV dan mobile.</string>
-    <string name="supporters_contributors_supporters_copy">Pendukung dan donatur membantu proyek terus berjalan, mendanai infrastruktur, dan membuka ruang untuk fitur-fitur ambisius.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio akan tetap gratis dan open source. Jika Anda ingin mendukung proyek ini, Anda bisa membantu menutup waktu dan infrastruktur di baliknya.</string>
-    <string name="supporters_contributors_donate_button">Donasi ke Nuvio</string>
-    <string name="supporters_contributors_qr_title">Pindai untuk donasi</string>
-    <string name="supporters_contributors_qr_subtitle">Buka tautannya di ponsel Anda untuk mendukung Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Arahkan kamera ke kode QR atau gunakan tombol di bawah.</string>
     <string name="supporters_contributors_back_button">Kembali ke detail</string>
-    <string name="supporters_tab">Donatur</string>
-    <string name="sponsors_tab">Sponsor</string>
-    <string name="contributors_tab">Kontributor</string>
-    <string name="supporters_loading">Memuat donatur…</string>
-    <string name="supporters_empty">Belum ada donatur ditemukan.</string>
-    <string name="supporters_error_title">Tidak dapat memuat donatur</string>
-    <string name="supporters_no_message">Tidak ada pesan yang dibagikan.</string>
-    <string name="supporters_open_donations">Buka halaman donasi</string>
-    <string name="sponsors_loading">Memuat sponsor…</string>
-    <string name="sponsors_empty">Belum ada sponsor ditemukan.</string>
-    <string name="sponsors_error_title">Tidak dapat memuat sponsor</string>
-    <string name="sponsors_detail_copy">Sponsor membantu memajukan Nuvio melalui dukungan di berbagai bagian pengembangan.</string>
-    <string name="sponsors_channel_unavailable">Saluran sponsor tidak tersedia.</string>
-    <string name="sponsors_open_channel">Buka saluran sponsor</string>
-    <string name="contributors_loading">Memuat kontributor GitHub…</string>
-    <string name="contributors_empty">Belum ada kontributor ditemukan.</string>
-    <string name="contributors_error_title">Tidak dapat memuat kontributor</string>
-    <string name="contributors_total_contributions">%1$d total kontribusi</string>
-    <string name="contributors_open_github">Buka Profil GitHub</string>
-    <string name="contributors_show_kofi_qr">Tampilkan QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Sembunyikan QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Tautan profil GitHub tidak tersedia.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Overlay Pemuatan</string>
@@ -1935,7 +1902,6 @@
     <string name="cd_open_discover">Buka penemuan</string>
     <string name="cd_voice_search">Pencarian suara</string>
     <string name="cd_donation_qr">Kode QR donasi</string>
-    <string name="cd_contributor_qr">Kode QR dukungan kontributor</string>
     <string name="cd_expand">Luaskan %1$s</string>
     <string name="cd_collapse">Ciutkan %1$s</string>
     <string name="cd_qr_login">Kode login QR</string>
@@ -2372,17 +2338,8 @@
     <string name="language_english">Inggris</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Tidak dapat memuat donatur.</string>
-    <string name="contributors_error_load">Tidak dapat memuat kontributor.</string>
-    <string name="sponsors_error_load">Tidak dapat memuat sponsor.</string>
-    <string name="contributors_error_api_not_configured">API Kontributor belum dikonfigurasi.</string>
-    <string name="contributors_error_api_http">Error API Kontributor: %1$d</string>
-    <string name="supporters_error_api_http">Error API Donasi: %1$d</string>
-    <string name="sponsors_error_api_http">Error API Sponsor: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Penerjemah</string>
-    <string name="contributor_role_maintainer">Pemelihara</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Isi respons kosong</string>
@@ -2517,7 +2474,6 @@
     <string name="update_channel_dialog_subtitle">Pilih jenis pembaruan yang ingin Anda terima</string>
     <string name="update_channel_stable_description">Ditujukan untuk penggunaan sehari-hari.</string>
     <string name="update_channel_beta_description">Pembaruan awal yang mungkin berisi bug, merusak fitur, atau berperilaku tak terduga.</string>
-    <string name="support_nuvio_name">Dukung Nuvio</string>
     <string name="licenses_attributions_section_ui">PUSTAKA UI</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Digunakan untuk efek buram latar belakang. Dibuat oleh Chris Banes. Dilindungi Apache License, Version 2.0.</string>
@@ -2595,10 +2551,6 @@
     <string name="confirm_exit_toast">Tekan kembali lagi untuk keluar</string>
     <string name="action_switch">Ganti</string>
     <string name="action_back">Kembali</string>
-    <string name="supporters_contributors_donation_progress_title">Server &amp; pemeliharaan bulan ini</string>
-    <string name="supporters_contributors_donation_progress_complete">Tertutupi. Dukungan tambahan kini dialihkan ke pengembangan.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Setelah 100%, dukungan tambahan dialihkan ke pengembangan.</string>
-    <string name="supporters_contributors_loading_donation_progress">Memuat progres pendanaan...</string>
     <string name="supporter_membership_title">Keanggotaan Pendukung Nuvio</string>
     <string name="supporter_membership_description">Mendukung Nuvio membantu menutupi biaya infrastruktur dan pengembangan berkelanjutan sambil menjaga pengalaman inti tetap gratis untuk semua.</string>
     <string name="supporter_membership_view">Lihat Keanggotaan</string>
@@ -2619,10 +2571,6 @@
     <string name="supporter_membership_scan_manage">Pindai untuk mengelola keanggotaan</string>
     <string name="supporter_membership_scan_manage_description">Buka pengaturan keanggotaan Patreon di ponsel Anda.</string>
     <string name="cd_membership_qr">Kode QR halaman keanggotaan</string>
-    <string name="supporters_level_supporter">Pendukung</string>
-    <string name="supporters_level_supporter_plus">Pendukung+</string>
-    <string name="supporters_since">Mendukung Nuvio sejak %1$s</string>
-    <string name="supporters_since_unknown">Dengan bangga mendukung Nuvio</string>
     <string name="playback_section_player_title">Pemutar</string>
     <string name="playback_section_player_title_desc">Pemutar default, mesin internal, dan fallback error.</string>
     <string name="playback_section_stream_selection">Pemilihan Stream</string>

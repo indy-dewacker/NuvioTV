@@ -449,9 +449,6 @@
     <string name="update_channel_beta_description">Rana ažuriranja koja mogu sadržavati greške, pokvariti značajke ili se ponašati neočekivano.</string>
     <string name="about_privacy_policy">Pravila o privatnosti</string>
     <string name="about_privacy_policy_subtitle">Pogledaj naša pravila o privatnosti</string>
-    <string name="support_nuvio_name">Podrži Nuvio</string>
-    <string name="about_supporters_contributors">Podrži Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Podrži projekt i pogledaj zasluge zajednice</string>
     <string name="about_licenses_attributions">Licence i atribucije</string>
     <string name="about_licenses_attributions_subtitle">Izvori podataka, zahvale i Android licence</string>
     <string name="licenses_attributions_title">Licence i atribucije</string>
@@ -708,18 +705,6 @@
     <string name="action_back">Natrag</string>
     <string name="action_close">Zatvori</string>
 
-    <string name="supporters_contributors_title">Podrži Nuvio</string>
-    <string name="supporters_contributors_subtitle">Ljudi koji podržavaju Nuvio i suradnici koji ga razvijaju na TV-u i mobitelima.</string>
-    <string name="supporters_contributors_supporters_copy">Podupiratelji i donatori pomažu da projekt napreduje, financiraju infrastrukturu i omogućuju ambiciozne značajke.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio će ostati besplatan i otvorenog koda. Ako želiš podržati projekt, možeš pomoći pokriti vrijeme i infrastrukturu iza njega.</string>
-    <string name="supporters_contributors_donation_progress_title">Poslužitelji i održavanje ovog mjeseca</string>
-    <string name="supporters_contributors_donation_progress_complete">Pokriveno. Dodatna podrška sada ide u razvoj.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Nakon 100%, dodatna podrška ide u razvoj.</string>
-    <string name="supporters_contributors_loading_donation_progress">Učitavanje napretka financiranja...</string>
-    <string name="supporters_contributors_donate_button">Podrži Nuvio</string>
-    <string name="supporters_contributors_qr_title">Skeniraj za podršku</string>
-    <string name="supporters_contributors_qr_subtitle">Otvori poveznicu na mobitelu i podrži Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Usmjeri kameru prema QR kodu ili koristi gumb ispod.</string>
     <string name="supporters_contributors_back_button">Natrag na detalje</string>
     <string name="supporter_membership_title">Nuvio članstvo za podupiratelje</string>
     <string name="supporter_membership_description">Podrška Nuviju pomaže pokriti infrastrukturu i kontinuirani razvoj, a osnovno iskustvo ostaje besplatno za sve.</string>
@@ -741,32 +726,6 @@
     <string name="supporter_membership_scan_manage">Skeniraj za upravljanje članstvom</string>
     <string name="supporter_membership_scan_manage_description">Otvori postavke Patreon članstva na mobitelu.</string>
     <string name="cd_membership_qr">QR kôd stranice članstva</string>
-    <string name="supporters_tab">Podupiratelji</string>
-    <string name="sponsors_tab">Sponzori</string>
-    <string name="contributors_tab">Suradnici</string>
-    <string name="supporters_loading">Učitavanje podupiratelja…</string>
-    <string name="supporters_empty">Još nisu pronađeni podupiratelji.</string>
-    <string name="supporters_error_title">Nije moguće učitati podupiratelje</string>
-    <string name="supporters_no_message">Poruka nije podijeljena.</string>
-    <string name="supporters_level_supporter">Podupiratelj</string>
-    <string name="supporters_level_supporter_plus">Podupiratelj+</string>
-    <string name="supporters_since">Podržava Nuvio od %1$s</string>
-    <string name="supporters_since_unknown">Ponosno podržava Nuvio</string>
-    <string name="supporters_open_donations">Otvori stranicu za podršku</string>
-    <string name="sponsors_loading">Učitavanje sponzora…</string>
-    <string name="sponsors_empty">Još nisu pronađeni sponzori.</string>
-    <string name="sponsors_error_title">Nije moguće učitati sponzore</string>
-    <string name="sponsors_detail_copy">Sponzori pomažu Nuviju da napreduje podrškom u različitim dijelovima razvoja.</string>
-    <string name="sponsors_channel_unavailable">Kanal sponzora nije dostupan.</string>
-    <string name="sponsors_open_channel">Otvori kanal sponzora</string>
-    <string name="contributors_loading">Učitavanje GitHub suradnika…</string>
-    <string name="contributors_empty">Još nisu pronađeni suradnici.</string>
-    <string name="contributors_error_title">Nije moguće učitati suradnike</string>
-    <string name="contributors_total_contributions">Ukupno doprinosa: %1$d</string>
-    <string name="contributors_open_github">Otvori GitHub profil</string>
-    <string name="contributors_show_kofi_qr">Prikaži Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Sakrij Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Poveznica na GitHub profil nije dostupna.</string>
 
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Zadani player, interni pogon i rezervna opcija pri pogrešci.</string>
@@ -2729,7 +2688,6 @@
     <string name="cd_clear_search">Očisti pretraživanje</string>
     <string name="cd_voice_search">Glasovno pretraživanje</string>
     <string name="cd_donation_qr">QR kôd za donaciju</string>
-    <string name="cd_contributor_qr">QR kôd za podršku suradniku</string>
     <string name="cd_expand">Proširi %1$s</string>
     <string name="cd_collapse">Sažmi %1$s</string>
     <string name="cd_qr_login">QR kôd za prijavu</string>
@@ -3230,17 +3188,8 @@
     <string name="language_english">Engleski</string>
 
     <!-- Pogreške podupiratelja / suradnika / sponzora -->
-    <string name="supporters_error_load">Nije moguće učitati podupiratelje.</string>
-    <string name="contributors_error_load">Nije moguće učitati suradnike.</string>
-    <string name="sponsors_error_load">Nije moguće učitati sponzore.</string>
-    <string name="contributors_error_api_not_configured">API suradnika nije konfiguriran.</string>
-    <string name="contributors_error_api_http">Pogreška API-ja suradnika: %1$d</string>
-    <string name="supporters_error_api_http">Pogreška API-ja donacija: %1$d</string>
-    <string name="sponsors_error_api_http">Pogreška API-ja sponzora: %1$d</string>
 
     <!-- Oznake uloga suradnika -->
-    <string name="contributor_role_translator">Prevoditelj</string>
-    <string name="contributor_role_maintainer">Održavatelj</string>
 
     <!-- Mrežne / API pogreške -->
     <string name="network_error_empty_response_body">Prazno tijelo odgovora</string>

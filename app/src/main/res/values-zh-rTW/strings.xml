@@ -408,9 +408,6 @@
     <string name="update_channel_beta_description">早期更新，可能包含錯誤、破壞功能或出現異常行為。</string>
     <string name="about_privacy_policy">隱私權政策</string>
     <string name="about_privacy_policy_subtitle">檢視我們的隱私權政策</string>
-    <string name="support_nuvio_name">支持 Nuvio</string>
-    <string name="about_supporters_contributors">支持 Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">支持專案並查看社群致謝</string>
     <string name="about_licenses_attributions">授權與出處</string>
     <string name="about_licenses_attributions_subtitle">資料來源、致謝與 Android 授權</string>
     <string name="licenses_attributions_title">授權與出處</string>
@@ -642,18 +639,6 @@
     <string name="action_back">返回</string>
     <string name="action_close">關閉</string>
 
-    <string name="supporters_contributors_title">支持 Nuvio</string>
-    <string name="supporters_contributors_subtitle">支持 Nuvio 的人們，以及在電視和行動裝置上共同建構的貢獻者。</string>
-    <string name="supporters_contributors_supporters_copy">支持者和捐贈者幫助專案持續推進，資助基礎設施，並為雄心勃勃的功能創造空間。</string>
-    <string name="supporters_contributors_donate_copy">Nuvio 將保持免費和開源。如果您想支持專案，可以幫助支付其背後的時間和基礎設施費用。</string>
-    <string name="supporters_contributors_donation_progress_title">本月的伺服器與維護</string>
-    <string name="supporters_contributors_donation_progress_complete">已覆蓋。額外的支持現在用於開發。</string>
-    <string name="supporters_contributors_donation_progress_remaining">達到 100% 後，額外的支持將用於開發。</string>
-    <string name="supporters_contributors_loading_donation_progress">正在載入資金進度...</string>
-    <string name="supporters_contributors_donate_button">支持 Nuvio</string>
-    <string name="supporters_contributors_qr_title">掃描以支持</string>
-    <string name="supporters_contributors_qr_subtitle">在手機上開啟連結以支持 Nuvio。</string>
-    <string name="supporters_contributors_qr_hint">將相機對準 QR 碼或使用下方的按鈕。</string>
     <string name="supporters_contributors_back_button">返回詳情</string>
     <string name="supporter_membership_title">Nuvio 支持者會員</string>
     <string name="supporter_membership_description">支持 Nuvio 有助於支付基礎設施和持續開發的費用，同時讓核心體驗對所有人保持免費。</string>
@@ -675,32 +660,6 @@
     <string name="supporter_membership_scan_manage">掃描以管理會員</string>
     <string name="supporter_membership_scan_manage_description">在手機上開啟 Patreon 會員設定。</string>
     <string name="cd_membership_qr">會員頁面 QR 碼</string>
-    <string name="supporters_tab">支持者</string>
-    <string name="sponsors_tab">贊助商</string>
-    <string name="contributors_tab">貢獻者</string>
-    <string name="supporters_loading">正在載入支持者…</string>
-    <string name="supporters_empty">尚未找到支持者。</string>
-    <string name="supporters_error_title">無法載入支持者</string>
-    <string name="supporters_no_message">未分享訊息。</string>
-    <string name="supporters_level_supporter">支持者</string>
-    <string name="supporters_level_supporter_plus">支持者+</string>
-    <string name="supporters_since">自 %1$s 起支持 Nuvio</string>
-    <string name="supporters_since_unknown">自豪地支持 Nuvio</string>
-    <string name="supporters_open_donations">開啟支持頁面</string>
-    <string name="sponsors_loading">正在載入贊助商…</string>
-    <string name="sponsors_empty">尚未找到贊助商。</string>
-    <string name="sponsors_error_title">無法載入贊助商</string>
-    <string name="sponsors_detail_copy">贊助商透過支持開發的各個方面來幫助 Nuvio 前進。</string>
-    <string name="sponsors_channel_unavailable">贊助商頻道無法使用。</string>
-    <string name="sponsors_open_channel">開啟贊助商頻道</string>
-    <string name="contributors_loading">正在載入 GitHub 貢獻者…</string>
-    <string name="contributors_empty">尚未找到貢獻者。</string>
-    <string name="contributors_error_title">無法載入貢獻者</string>
-    <string name="contributors_total_contributions">共 %1$d 次貢獻</string>
-    <string name="contributors_open_github">開啟 GitHub 個人檔案</string>
-    <string name="contributors_show_kofi_qr">顯示 Ko-fi QR 碼</string>
-    <string name="contributors_hide_kofi_qr">隱藏 Ko-fi QR 碼</string>
-    <string name="contributors_profile_unavailable">GitHub 個人檔案連結無法使用。</string>
 
     <string name="playback_loading_overlay">載入覆蓋層</string>
     <string name="playback_loading_overlay_sub">在出現第一個影片畫面之前顯示載入畫面。</string>
@@ -2425,7 +2384,6 @@
     <string name="cd_clear_search">清除搜尋</string>
     <string name="cd_voice_search">語音搜尋</string>
     <string name="cd_donation_qr">贊助 QR 碼</string>
-    <string name="cd_contributor_qr">貢獻者支持 QR 碼</string>
     <string name="cd_expand">展開 %1$s</string>
     <string name="cd_collapse">摺疊 %1$s</string>
     <string name="cd_qr_login">QR 碼登入</string>
@@ -2910,17 +2868,8 @@
     <string name="language_english">英語</string>
 
     <!-- 支持者 / 貢獻者 / 贊助商錯誤 -->
-    <string name="supporters_error_load">無法載入支持者。</string>
-    <string name="contributors_error_load">無法載入貢獻者。</string>
-    <string name="sponsors_error_load">無法載入贊助商。</string>
-    <string name="contributors_error_api_not_configured">貢獻者 API 未配置。</string>
-    <string name="contributors_error_api_http">貢獻者 API 錯誤：%1$d</string>
-    <string name="supporters_error_api_http">捐贈 API 錯誤：%1$d</string>
-    <string name="sponsors_error_api_http">贊助商 API 錯誤：%1$d</string>
 
     <!-- 貢獻者角色標章 -->
-    <string name="contributor_role_translator">翻譯者</string>
-    <string name="contributor_role_maintainer">維護者</string>
 
     <!-- 網路 / 安全 API 錯誤 -->
     <string name="network_error_empty_response_body">空回應主體</string>

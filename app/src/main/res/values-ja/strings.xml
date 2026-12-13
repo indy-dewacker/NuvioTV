@@ -427,9 +427,6 @@
     <string name="update_channel_beta_description">早期アップデート。バグ、機能の破損、予期しない動作が含まれる可能性があります。</string>
     <string name="about_privacy_policy">プライバシーポリシー</string>
     <string name="about_privacy_policy_subtitle">プライバシーポリシーを表示</string>
-    <string name="support_nuvio_name">Nuvioを支援</string>
-    <string name="about_supporters_contributors">サポーター &amp; 貢献者</string>
-    <string name="about_supporters_contributors_subtitle">感謝の認定とプロジェクトクレジット</string>
     <string name="about_licenses_attributions">ライセンス &amp; 帰属</string>
     <string name="about_licenses_attributions_subtitle">データソース、謝辞、Androidライセンス</string>
     <string name="licenses_attributions_title">ライセンス &amp; 帰属</string>
@@ -663,18 +660,6 @@
     <string name="action_back">戻る</string>
     <string name="action_close">閉じる</string>
 
-    <string name="supporters_contributors_title">サポーター &amp; 貢献者</string>
-    <string name="supporters_contributors_subtitle">Nuvioを支援するサポーターとTV・モバイルで開発する貢献者</string>
-    <string name="supporters_contributors_supporters_copy">サポーターと寄付者はプロジェクトの継続を支え、インフラを維持し、新機能の実現を後押しします</string>
-    <string name="supporters_contributors_donate_copy">Nuvioは無料のオープンソースプロジェクトです。サポートしたい方は、開発・インフラの維持にご協力いただけます</string>
-    <string name="supporters_contributors_donation_progress_title">今月のサーバー &amp; メンテナンス</string>
-    <string name="supporters_contributors_donation_progress_complete">達成済み。追加のサポートは開発に充てられます。</string>
-    <string name="supporters_contributors_donation_progress_remaining">100% を超えると、追加のサポートは開発に充てられます。</string>
-    <string name="supporters_contributors_loading_donation_progress">資金調達の進捗を読み込み中…</string>
-    <string name="supporters_contributors_donate_button">Nuvioに寄付</string>
-    <string name="supporters_contributors_qr_title">QRをスキャンして寄付</string>
-    <string name="supporters_contributors_qr_subtitle">スマートフォンでリンクを開いてNuvioをサポート</string>
-    <string name="supporters_contributors_qr_hint">カメラをQRコードに向けるか、下のボタンを使用してください</string>
     <string name="supporters_contributors_back_button">詳細に戻る</string>
     <string name="supporter_membership_title">Nuvioサポーターメンバーシップ</string>
     <string name="supporter_membership_description">Nuvioを支援することで、コア体験を誰でも無料で利用できるまま、インフラと継続的な開発を支えることができます。</string>
@@ -696,32 +681,6 @@
     <string name="supporter_membership_scan_manage">スキャンしてメンバーシップを管理</string>
     <string name="supporter_membership_scan_manage_description">スマートフォンでPatreonメンバーシップ設定を開きます。</string>
     <string name="cd_membership_qr">メンバーシップページのQRコード</string>
-    <string name="supporters_tab">サポーター</string>
-    <string name="sponsors_tab">スポンサー</string>
-    <string name="contributors_tab">貢献者</string>
-    <string name="supporters_loading">サポーターを読み込み中…</string>
-    <string name="supporters_empty">まだサポーターが見つかりません</string>
-    <string name="supporters_error_title">サポーターを読み込めませんでした</string>
-    <string name="supporters_no_message">メッセージなし</string>
-    <string name="supporters_level_supporter">サポーター</string>
-    <string name="supporters_level_supporter_plus">サポーター+</string>
-    <string name="supporters_since">%1$sからNuvioを支援</string>
-    <string name="supporters_since_unknown">Nuvioを支援中</string>
-    <string name="supporters_open_donations">寄付ページを開く</string>
-    <string name="sponsors_loading">スポンサーを読み込み中…</string>
-    <string name="sponsors_empty">まだスポンサーが見つかりません</string>
-    <string name="sponsors_error_title">スポンサーを読み込めませんでした</string>
-    <string name="sponsors_detail_copy">スポンサーは開発のさまざまな部分を支援することでNuvioを前進させます。</string>
-    <string name="sponsors_channel_unavailable">スポンサーチャンネルは利用できません。</string>
-    <string name="sponsors_open_channel">スポンサーチャンネルを開く</string>
-    <string name="contributors_loading">GitHub貢献者を読み込み中…</string>
-    <string name="contributors_empty">まだ貢献者が見つかりません</string>
-    <string name="contributors_error_title">貢献者を読み込めませんでした</string>
-    <string name="contributors_total_contributions">合計%1$d件の貢献</string>
-    <string name="contributors_open_github">GitHubプロフィールを開く</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QRを表示</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QRを非表示</string>
-    <string name="contributors_profile_unavailable">GitHubプロフィールリンクは利用できません</string>
 
     <string name="playback_section_player_title">プレーヤー</string>
     <string name="playback_section_player_title_desc">デフォルトプレーヤー、内部エンジン、エラーフォールバック。</string>
@@ -2588,7 +2547,6 @@
     <string name="cd_clear_search">検索をクリア</string>
     <string name="cd_voice_search">音声検索</string>
     <string name="cd_donation_qr">寄付QRコード</string>
-    <string name="cd_contributor_qr">貢献者サポートQRコード</string>
     <string name="cd_expand">%1$sを展開</string>
     <string name="cd_collapse">%1$sを折りたたむ</string>
     <string name="cd_qr_login">QRログインコード</string>
@@ -3078,17 +3036,8 @@
     <string name="language_english">英語</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">サポーターを読み込めませんでした。</string>
-    <string name="contributors_error_load">貢献者を読み込めませんでした。</string>
-    <string name="sponsors_error_load">スポンサーを読み込めませんでした。</string>
-    <string name="contributors_error_api_not_configured">貢献者APIが設定されていません。</string>
-    <string name="contributors_error_api_http">貢献者APIエラー: %1$d</string>
-    <string name="supporters_error_api_http">寄付APIエラー: %1$d</string>
-    <string name="sponsors_error_api_http">スポンサーAPIエラー: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">翻訳者</string>
-    <string name="contributor_role_maintainer">メンテナー</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">空の応答本文</string>
