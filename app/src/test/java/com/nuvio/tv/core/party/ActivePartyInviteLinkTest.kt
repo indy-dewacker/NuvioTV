@@ -20,4 +20,14 @@ class ActivePartyInviteLinkTest {
 
         assertEquals("nuvioanime://party/ABC234", party.inviteLink)
     }
+
+    @Test
+    fun `custom server invite link uses the nuvioanime scheme`() {
+        assertEquals("nuvioanime://party/ABC234", partyInviteLink("ABC234", customServer = true))
+    }
+
+    @Test
+    fun `default server invite link stays the https link`() {
+        assertEquals("https://nuvio.tv/party/ABC234", partyInviteLink("ABC234", customServer = false))
+    }
 }

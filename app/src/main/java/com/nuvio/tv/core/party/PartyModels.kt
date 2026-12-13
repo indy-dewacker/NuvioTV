@@ -238,3 +238,6 @@ data class PartyProfile(
     val imageUrl: String?,
     val color: String?,
 )
+
+internal fun partyInviteLink(code: String, customServer: Boolean): String =
+    if (customServer) "nuvioanime://party/$code" else "https://nuvio.tv/party/$code"
