@@ -147,6 +147,44 @@ class AniListTrackingWritersTest {
     }
 
     @Test
+    fun `marking a whole series in one batch completes the entry with one write`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(11061L, episodes = 148, status = AniListStatus.PLANNING, progress = 0)
+
+        writer().addToHistory(1, (1..148).map { TrackingHistoryItem(episode(11061L, it)) })
+
+        assertEquals(listOf(AniListMediaKey.Mal(11061L)), api.lookups)
+        assertEquals(listOf(saved(148, AniListStatus.COMPLETED, mediaId = 110610L)), api.saves)
+    }
+
+    @Test
+    fun `marking part of a series in one batch moves the entry to its highest episode with one write`() =
+        runTest(UnconfinedTestDispatcher()) {
+            api.anime(5114L, status = AniListStatus.CURRENT, progress = 2)
+
+            writer().addToHistory(1, listOf(13, 3, 7).map { TrackingHistoryItem(episode(5114L, it)) })
+
+            assertEquals(listOf(AniListMediaKey.Mal(5114L)), api.lookups)
+            assertEquals(listOf(saved(13, AniListStatus.CURRENT)), api.saves)
+        }
+
+    @Test
+    fun `a batch over two entries writes once per entry`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, status = AniListStatus.CURRENT, progress = 0)
+        api.anime(11061L, episodes = 148, status = AniListStatus.CURRENT, progress = 0)
+
+        writer().addToHistory(
+            1,
+            listOf(episode(5114L, 1), episode(11061L, 1), episode(5114L, 2), episode(11061L, 2))
+                .map { TrackingHistoryItem(it) }
+        )
+
+        assertEquals(
+            listOf(saved(2, AniListStatus.CURRENT), saved(2, AniListStatus.CURRENT, mediaId = 110610L)),
+            api.saves
+        )
+    }
+
+    @Test
     fun `an unmark without an episode resets the entry to planning`() = runTest(UnconfinedTestDispatcher()) {
         api.anime(5114L, status = AniListStatus.COMPLETED, progress = 64)
 

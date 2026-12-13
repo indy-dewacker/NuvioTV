@@ -38,13 +38,20 @@ class AniListTrackingHistoryWriter(
 ) : TrackingHistoryWriter {
     override val providerId = TrackingProviderId.ANILIST
 
+    /**
+     * One write per entry, up to its highest marked episode: marking a season or a whole series is
+     * one AniList write, not one per episode. The write completes the entry when it reaches the last
+     * episode ([planAniListWrite]).
+     */
     override suspend fun addToHistory(
         profileId: Int,
         items: Collection<TrackingHistoryItem>
     ): TrackingMutationResult {
-        val keyed = items.mapNotNull { item -> aniListEntryKey(item.media.ids)?.let { it to item.media } }
-        keyed.forEach { (entryKey, media) -> queue.submit(profileId, entryKey, media.watchedEvent()) }
-        return TrackingMutationResult(attemptedCount = keyed.size)
+        val byEntry = items
+            .mapNotNull { item -> aniListEntryKey(item.media.ids)?.let { key -> key to item.media } }
+            .groupBy(keySelector = { it.first }, valueTransform = { it.second })
+        byEntry.forEach { (entryKey, media) -> queue.submit(profileId, entryKey, media.watchedEvent()) }
+        return TrackingMutationResult(attemptedCount = byEntry.values.sumOf { it.size })
     }
 
     /** One write per entry: back to before the lowest unmarked episode, or to PLANNING for a whole item. */
@@ -65,3 +72,10 @@ class AniListTrackingHistoryWriter(
 
 private fun TrackingMediaReference.watchedEvent(): AniListWriteEvent.Watched =
     AniListWriteEvent.Watched(episode = episode?.number, isMovie = kind == TrackingMediaKind.MOVIE)
+
+/** The marks of one entry as one watch of its highest episode. */
+private fun List<TrackingMediaReference>.watchedEvent(): AniListWriteEvent.Watched =
+    AniListWriteEvent.Watched(
+        episode = mapNotNull { it.episode?.number }.maxOrNull(),
+        isMovie = any { it.kind == TrackingMediaKind.MOVIE }
+    )
