@@ -185,12 +185,34 @@ class AniListTrackingWritersTest {
     }
 
     @Test
-    fun `an unmark without an episode resets the entry to planning`() = runTest(UnconfinedTestDispatcher()) {
+    fun `an unmark without an episode deletes the entry in one write`() = runTest(UnconfinedTestDispatcher()) {
         api.anime(5114L, status = AniListStatus.COMPLETED, progress = 64)
 
         writer().removeFromHistory(1, listOf(whole(5114L)))
 
-        assertEquals(listOf(saved(0, AniListStatus.PLANNING)), api.saves)
+        assertEquals(listOf(51141L), api.deletes)
+        assertEquals(emptyList<SavedEntry>(), api.saves)
+    }
+
+    @Test
+    fun `unmarking every episode deletes the entry`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, status = AniListStatus.COMPLETED, progress = 64)
+
+        writer().removeFromHistory(1, (1..64).map { episode(5114L, it) })
+
+        assertEquals(listOf(51141L), api.deletes)
+        assertEquals(1, api.lookups.size)
+    }
+
+    @Test
+    fun `a whole-series mark on an entry without a start date sends one`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, status = AniListStatus.CURRENT, progress = 2, hasStartDate = false)
+
+        writer().addToHistory(1, (1..64).map { TrackingHistoryItem(episode(5114L, it)) })
+
+        assertEquals(listOf(saved(64, AniListStatus.COMPLETED)), api.saves)
+        assertEquals(1, api.startDates.size)
+        assertEquals(true, api.startDates.single() != null)
     }
 
     @Test

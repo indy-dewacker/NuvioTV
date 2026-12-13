@@ -121,10 +121,32 @@ class OkHttpAniListApiTest {
 
         assertEquals(AniListEntry(5114, 5114, AniListStatus.CURRENT, 13, 64, "TV", 1700000100L), saved)
         val body = server.takeRequest().jsonBody()
-        assertTrue(body.query().contains("SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status)"))
+        assertTrue(body.query().contains("SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, startedAt: \$startedAt)"))
         assertEquals("5114", body.variable("mediaId").content)
         assertEquals("13", body.variable("progress").content)
         assertEquals("CURRENT", body.variable("status").content)
+    }
+
+    @Test
+    fun `saveEntry sends the start date and deleteEntry the entry id`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"SaveMediaListEntry":{"id":9,"status":"COMPLETED","progress":64,"updatedAt":1,
+                   "startedAt":{"year":2026},"media":{"id":5114,"idMal":5114,"episodes":64,"format":"TV"}}}}"""
+            )
+        )
+        val saved = api.saveEntry("tok", 5114, 64, AniListStatus.COMPLETED, AniListDate(2026, 12, 13))
+        assertEquals(9L, saved.listEntryId)
+        assertTrue(saved.hasStartDate)
+        val save = server.takeRequest().jsonBody()
+        val start = save.getValue("variables").jsonObject.getValue("startedAt").jsonObject
+        assertEquals(listOf("2026", "12", "13"), listOf("year", "month", "day").map { start.getValue(it).jsonPrimitive.content })
+
+        server.enqueue(MockResponse().setBody("""{"data":{"DeleteMediaListEntry":{"deleted":true}}}"""))
+        api.deleteEntry("tok", 9)
+        val delete = server.takeRequest().jsonBody()
+        assertTrue(delete.query().contains("DeleteMediaListEntry(id: \$id)"))
+        assertEquals("9", delete.variable("id").content)
     }
 
     @Test

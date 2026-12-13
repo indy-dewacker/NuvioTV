@@ -12,11 +12,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.LocalDate
 
 /**
  * Sends AniList list writes, and keeps the ones AniList has not confirmed in a per-profile queue.
  *
- * Every write is one `mediaWithListEntry` lookup and at most one absolute `saveEntry`, planned by
+ * Every write is one `mediaWithListEntry` lookup and at most one absolute `saveEntry` or `deleteEntry`, planned by
  * [planAniListWrite] against the entry as it is now, so re-running a queued write is harmless. All
  * writes and drains run one at a time, so an older queued event never lands after a newer one.
  */
@@ -101,9 +102,15 @@ class DefaultAniListWriteQueue(
                 warn("AniList has no anime for ${write.entryKey}; the write is dropped")
                 return Outcome.DONE
             }
-            val planned = planAniListWrite(write.event, media) ?: return Outcome.DONE
+            val plan = planAniListWrite(write.event, media) ?: return Outcome.DONE
             if (!auth.isCurrent(scope)) return Outcome.RETRY
-            api.saveEntry(scope.accessToken, media.id, planned.progress, planned.status)
+            when (plan) {
+                is AniListPlan.Save -> api.saveEntry(
+                    scope.accessToken, media.id, plan.write.progress, plan.write.status,
+                    startedAt = if (plan.write.setStartDate) today() else null
+                )
+                is AniListPlan.Delete -> api.deleteEntry(scope.accessToken, plan.listEntryId)
+            }
             Outcome.DONE
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -124,6 +131,8 @@ class DefaultAniListWriteQueue(
             }
         }
     }
+
+    private fun today(): AniListDate = LocalDate.now().let { AniListDate(it.year, it.monthValue, it.dayOfMonth) }
 
     private enum class Outcome { DONE, RETRY }
 

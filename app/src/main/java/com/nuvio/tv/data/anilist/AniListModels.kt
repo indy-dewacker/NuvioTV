@@ -26,7 +26,10 @@ data class AniListEntry(
     val progress: Int,
     val episodes: Int?,
     val format: String?,
-    val updatedAtEpochSec: Long?
+    val updatedAtEpochSec: Long?,
+    /** The list entry's own id, which a delete needs; null when AniList did not send it. */
+    val listEntryId: Long? = null,
+    val hasStartDate: Boolean = false
 )
 
 data class AniListMedia(

@@ -3004,7 +3004,13 @@ class MetaDetailsViewModel @Inject constructor(
                 parentMetaId = _effectiveContentId.value,
                 seasonNumber = season
             )
-            if (aniListUnmarkGate.holds(media, AniListUnmarkRequest.Season(season))) return
+            if (aniListUnmarkGate.holds(
+                    media,
+                    AniListUnmarkRequest.Season(
+                        season,
+                        removesEntry = watchedEpisodesOfSeason(meta, season).any { (it.episode ?: 0) <= 1 }
+                    )
+                )) return
         }
         suppressSeasonAutoSwitch = true
         viewModelScope.launch {

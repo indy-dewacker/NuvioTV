@@ -10,14 +10,18 @@ class AniListWriteRulesTest {
         status: AniListStatus? = null,
         progress: Int = 0,
         episodes: Int? = 64,
-        format: String? = "TV"
+        format: String? = "TV",
+        hasStartDate: Boolean = true
     ) = AniListMedia(
         id = 7L,
         idMal = 5114L,
         episodes = episodes,
         format = format,
-        listEntry = status?.let { AniListEntry(7L, 5114L, it, progress, episodes, format, null) }
+        listEntry = status?.let { AniListEntry(7L, 5114L, it, progress, episodes, format, null, listEntryId = 70L, hasStartDate = hasStartDate) }
     )
+
+    private fun plan(event: AniListWriteEvent, media: AniListMedia) =
+        (planAniListWrite(event, media) as? AniListPlan.Save)?.write
 
     private fun watched(episode: Int?, isMovie: Boolean = false) = AniListWriteEvent.Watched(episode, isMovie)
 
@@ -25,31 +29,31 @@ class AniListWriteRulesTest {
     fun `a watch past the current progress moves it forward`() {
         assertEquals(
             AniListPlannedWrite(13, AniListStatus.CURRENT),
-            planAniListWrite(watched(13), media(AniListStatus.CURRENT, progress = 12))
+            plan(watched(13), media(AniListStatus.CURRENT, progress = 12))
         )
     }
 
     @Test
     fun `a watch at or below the current progress writes nothing`() {
-        assertNull(planAniListWrite(watched(5), media(AniListStatus.CURRENT, progress = 12)))
-        assertNull(planAniListWrite(watched(12), media(AniListStatus.CURRENT, progress = 12)))
+        assertNull(plan(watched(5), media(AniListStatus.CURRENT, progress = 12)))
+        assertNull(plan(watched(12), media(AniListStatus.CURRENT, progress = 12)))
     }
 
     @Test
     fun `a watch with no entry creates one`() {
-        assertEquals(AniListPlannedWrite(3, AniListStatus.CURRENT), planAniListWrite(watched(3), media()))
+        assertEquals(AniListPlannedWrite(3, AniListStatus.CURRENT, setStartDate = true), plan(watched(3), media()))
     }
 
     @Test
     fun `a watch with no entry of the last episode creates it completed`() {
-        assertEquals(AniListPlannedWrite(12, AniListStatus.COMPLETED), planAniListWrite(watched(12), media(episodes = 12)))
+        assertEquals(AniListPlannedWrite(12, AniListStatus.COMPLETED, setStartDate = true), plan(watched(12), media(episodes = 12)))
     }
 
     @Test
     fun `the last episode completes the entry`() {
         assertEquals(
             AniListPlannedWrite(64, AniListStatus.COMPLETED),
-            planAniListWrite(watched(64), media(AniListStatus.CURRENT, progress = 63))
+            plan(watched(64), media(AniListStatus.CURRENT, progress = 63))
         )
     }
 
@@ -59,7 +63,7 @@ class AniListWriteRulesTest {
             assertEquals(
                 status.name,
                 AniListPlannedWrite(4, AniListStatus.CURRENT),
-                planAniListWrite(watched(4), media(status, progress = 0))
+                plan(watched(4), media(status, progress = 0))
             )
         }
     }
@@ -68,20 +72,20 @@ class AniListWriteRulesTest {
     fun `a watch below the progress of a paused entry keeps the progress and resumes it`() {
         assertEquals(
             AniListPlannedWrite(10, AniListStatus.CURRENT),
-            planAniListWrite(watched(5), media(AniListStatus.PAUSED, progress = 10))
+            plan(watched(5), media(AniListStatus.PAUSED, progress = 10))
         )
     }
 
     @Test
     fun `an unknown episode count never completes`() {
-        assertEquals(AniListPlannedWrite(500, AniListStatus.CURRENT), planAniListWrite(watched(500), media(episodes = null)))
+        assertEquals(AniListPlannedWrite(500, AniListStatus.CURRENT, setStartDate = true), plan(watched(500), media(episodes = null)))
     }
 
     @Test
     fun `a movie format watch completes the entry`() {
         assertEquals(
-            AniListPlannedWrite(1, AniListStatus.COMPLETED),
-            planAniListWrite(watched(null), media(episodes = 1, format = "MOVIE"))
+            AniListPlannedWrite(1, AniListStatus.COMPLETED, setStartDate = true),
+            plan(watched(null), media(episodes = 1, format = "MOVIE"))
         )
     }
 
@@ -89,21 +93,21 @@ class AniListWriteRulesTest {
     fun `a movie kind watch without an episode count completes at one`() {
         assertEquals(
             AniListPlannedWrite(1, AniListStatus.COMPLETED),
-            planAniListWrite(watched(null, isMovie = true), media(AniListStatus.PLANNING, episodes = null, format = null))
+            plan(watched(null, isMovie = true), media(AniListStatus.PLANNING, episodes = null, format = null))
         )
     }
 
     @Test
     fun `a whole-series watch of a series writes nothing`() {
-        assertNull(planAniListWrite(watched(null), media()))
+        assertNull(plan(watched(null), media()))
     }
 
     @Test
     fun `no watch touches a completed or repeating entry`() {
         for (status in listOf(AniListStatus.COMPLETED, AniListStatus.REPEATING)) {
-            assertNull(status.name, planAniListWrite(watched(65), media(status, progress = 3)))
-            assertNull(status.name, planAniListWrite(watched(null, isMovie = true), media(status, progress = 1)))
-            assertNull(status.name, planAniListWrite(watched(1), media(status, progress = 1, format = "MOVIE")))
+            assertNull(status.name, plan(watched(65), media(status, progress = 3)))
+            assertNull(status.name, plan(watched(null, isMovie = true), media(status, progress = 1)))
+            assertNull(status.name, plan(watched(1), media(status, progress = 1, format = "MOVIE")))
         }
     }
 
@@ -111,7 +115,7 @@ class AniListWriteRulesTest {
     fun `an unmark rolls back to the episode before`() {
         assertEquals(
             AniListPlannedWrite(7, AniListStatus.CURRENT),
-            planAniListWrite(AniListWriteEvent.Unmarked(8), media(AniListStatus.CURRENT, progress = 12))
+            plan(AniListWriteEvent.Unmarked(8), media(AniListStatus.CURRENT, progress = 12))
         )
     }
 
@@ -119,27 +123,48 @@ class AniListWriteRulesTest {
     fun `an unmark reopens a completed entry`() {
         assertEquals(
             AniListPlannedWrite(7, AniListStatus.CURRENT),
-            planAniListWrite(AniListWriteEvent.Unmarked(8), media(AniListStatus.COMPLETED, progress = 64))
+            plan(AniListWriteEvent.Unmarked(8), media(AniListStatus.COMPLETED, progress = 64))
         )
     }
 
     @Test
     fun `an unmark past the progress writes nothing`() {
-        assertNull(planAniListWrite(AniListWriteEvent.Unmarked(20), media(AniListStatus.CURRENT, progress = 12)))
+        assertNull(plan(AniListWriteEvent.Unmarked(20), media(AniListStatus.CURRENT, progress = 12)))
     }
 
     @Test
-    fun `an unmark of the whole item resets it to planning`() {
+    fun `an unmark of the whole item deletes the entry`() {
         assertEquals(
-            AniListPlannedWrite(0, AniListStatus.PLANNING),
+            AniListPlan.Delete(70L),
             planAniListWrite(AniListWriteEvent.Unmarked(null), media(AniListStatus.COMPLETED, progress = 64))
+        )
+        assertEquals(
+            AniListPlan.Delete(70L),
+            planAniListWrite(AniListWriteEvent.Unmarked(1), media(AniListStatus.CURRENT, progress = 3))
         )
     }
 
     @Test
+    fun `an unmark from episode 2 on keeps the entry`() {
+        assertEquals(
+            AniListPlannedWrite(1, AniListStatus.CURRENT),
+            plan(AniListWriteEvent.Unmarked(2), media(AniListStatus.CURRENT, progress = 3))
+        )
+    }
+
+    @Test
+    fun `a watch of an entry without a start date asks for one`() {
+        assertEquals(
+            AniListPlannedWrite(64, AniListStatus.COMPLETED, setStartDate = true),
+            plan(watched(64), media(AniListStatus.CURRENT, progress = 10, hasStartDate = false))
+        )
+        assertEquals(true, plan(watched(3), media(hasStartDate = false))?.setStartDate)
+    }
+
+    @Test
     fun `an unmark with no entry writes nothing`() {
-        assertNull(planAniListWrite(AniListWriteEvent.Unmarked(null), media()))
-        assertNull(planAniListWrite(AniListWriteEvent.Unmarked(3), media()))
+        assertNull(plan(AniListWriteEvent.Unmarked(null), media()))
+        assertNull(plan(AniListWriteEvent.Unmarked(3), media()))
     }
 
     @Test

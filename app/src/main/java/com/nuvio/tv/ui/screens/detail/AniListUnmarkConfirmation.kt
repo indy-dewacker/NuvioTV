@@ -12,8 +12,11 @@ sealed interface AniListUnmarkRequest {
     /** Unmarking episode N sets the AniList progress to N-1, so later episodes go too. */
     data class Episode(val video: Video, val season: Int, val episode: Int) : AniListUnmarkRequest
 
-    /** Unmarking a season lowers the AniList progress to its lowest unmarked episode minus one. */
-    data class Season(val season: Int) : AniListUnmarkRequest
+    /**
+     * Unmarking a season lowers the AniList progress to its lowest unmarked episode minus one;
+     * [removesEntry] when that is episode 1, which removes the entry from the AniList list.
+     */
+    data class Season(val season: Int, val removesEntry: Boolean = false) : AniListUnmarkRequest
 }
 
 /**
