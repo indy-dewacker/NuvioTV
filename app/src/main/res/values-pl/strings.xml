@@ -139,12 +139,8 @@
     <string name="about_subtitle">Informacje, aktualizacje i linki prawne</string>
     <string name="about_made_with_love">Stworzone z ❤️ przez Tapframe i przyjaciół</string>
     <string name="about_version">Wersja %1$s</string>
-    <string name="about_check_updates">Sprawdź aktualizacje</string>
-    <string name="about_check_updates_subtitle">Pobierz najnowsze wydanie</string>
     <string name="about_privacy_policy">Polityka prywatności</string>
     <string name="about_privacy_policy_subtitle">Wyświetl politykę prywatności</string>
-    <string name="about_supporters_contributors">Wspierający i współtwórcy</string>
-    <string name="about_supporters_contributors_subtitle">Podziękowania i autorzy projektu</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Konto</string>
@@ -1168,11 +1164,6 @@
     <string name="layout_selection_continue">Kontynuuj</string>
 
     <!-- UpdatePromptDialog -->
-    <string name="update_title">Aktualizacja aplikacji</string>
-    <string name="update_downloading">Pobieranie aktualizacji</string>
-    <string name="update_download">Pobierz</string>
-    <string name="update_downloading_ellipsis">Pobieranie…</string>
-    <string name="update_unknown_sources">Zezwól na instalację z nieznanych źródeł, aby kontynuować.</string>
     <!-- AccountScreen -->
     <string name="account_title">Konto</string>
     <string name="account_sign_in_description">Zaloguj sie, aby synchronizowac biblioteke, postep ogladania, dodatki i wtyczki miedzy urzadzeniami. Synchronizacja biblioteki i postepu dziala tylko gdy Trakt nie jest podlaczony.</string>
@@ -1232,34 +1223,7 @@
     <string name="cd_expand_sidebar">Rozwiń pasek boczny</string>
 
     <string name="action_close">Zamknij</string>
-    <string name="supporters_contributors_title">Wspierający i współtwórcy</string>
-    <string name="supporters_contributors_subtitle">Osoby wspierające Nuvio i współtwórcy budujący je na TV i urządzeniach mobilnych.</string>
-    <string name="supporters_contributors_supporters_copy">Wspierający i donatorzy pomagają utrzymać projekt, finansują infrastrukturę i umożliwiają realizację ambitnych funkcji.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio pozostanie darmowe i open source. Jeśli chcesz wesprzeć projekt, możesz pomóc pokryć czas i infrastrukturę za nim stojącą.</string>
-    <string name="supporters_contributors_donate_button">Wesprzyj Nuvio</string>
-    <string name="supporters_contributors_qr_title">Zeskanuj, aby wesprzeć</string>
-    <string name="supporters_contributors_qr_subtitle">Otwórz link na telefonie, aby wesprzeć Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Skieruj aparat na kod QR lub użyj przycisku poniżej.</string>
     <string name="supporters_contributors_back_button">Wróć do szczegółów</string>
-    <string name="supporters_tab">Wspierający</string>
-    <string name="contributors_tab">Współtwórcy</string>
-    <string name="supporters_loading">Ładowanie wspierających…</string>
-    <string name="supporters_empty">Nie znaleziono jeszcze wspierających.</string>
-    <string name="supporters_error_title">Nie można załadować wspierających</string>
-    <string name="supporters_no_message">Brak udostępnionej wiadomości.</string>
-    <string name="supporters_open_donations">Otwórz stronę dotacji</string>
-    <string name="contributors_loading">Ładowanie współtwórców GitHub…</string>
-    <string name="contributors_empty">Nie znaleziono jeszcze współtwórców.</string>
-    <string name="contributors_error_title">Nie można załadować współtwórców</string>
-    <string name="contributors_total_contributions">%1$d łącznych wkładów</string>
-    <string name="contributors_open_github">Otwórz GitHub</string>
-    <string name="contributors_show_kofi_qr">Pokaż QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Ukryj QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Link do profilu GitHub niedostępny.</string>
-    <string name="update_close">Zamknij</string>
-    <string name="update_open_settings">Otwórz ustawienia</string>
-    <string name="update_install">Zainstaluj</string>
-    <string name="update_ignore">Ignoruj</string>
     <string name="episodes_unavailable">Niedostępny</string>
     <string name="series_status_ended">Zakończony</string>
     <string name="series_status_continuing">W trakcie</string>
@@ -1463,11 +1427,6 @@
     <string name="debug_generate_library_button">Generuj</string>
     <string name="debug_generating_library">Generowanie\u2026</string>
 
-    <string name="update_checking">Sprawdzanie aktualizacji…</string>
-    <string name="update_download_complete">Pobieranie zakończone. Gotowe do instalacji.</string>
-    <string name="update_ready_closes">Pobieranie zakończone. Aplikacja zamknie się na czas instalacji aktualizacji, co może potrwać minutę. Następnie otwórz ją ponownie.</string>
-    <string name="update_ready_closes_and_reopens">Pobieranie zakończone. Aplikacja zamknie się na czas instalacji aktualizacji i sama uruchomi się ponownie, co może potrwać minutę.</string>
-    <string name="update_up_to_date">System jest aktualny. Ostatnie zmiany:</string>
 
     <string name="detail_more_like_this_powered_by_tmdb">Na podstawie danych TMDB</string>
     <string name="detail_more_like_this_powered_by_trakt">Na podstawie danych Trakt</string>
@@ -1510,7 +1469,6 @@
     <string name="genre_war_politics">Wojna i polityka</string>
     <string name="genre_western">Western</string>
 
-    <string name="app_name">Nuvio</string>
     <string name="type_unknown">Nieznany</string>
 
     <string name="cd_play">Odtwórz</string>
@@ -1551,7 +1509,6 @@
     <string name="cd_open_discover">Otwórz odkrywaj</string>
     <string name="cd_voice_search">Wyszukiwanie głosowe</string>
     <string name="cd_donation_qr">Kod QR darowizny</string>
-    <string name="cd_contributor_qr">Kod QR wsparcia współtwórcy</string>
     <string name="cd_expand">Rozwiń %1$s</string>
     <string name="cd_collapse">Zwiń %1$s</string>
     <string name="cd_qr_login">Kod QR logowania</string>
@@ -2199,13 +2156,6 @@
     <string name="qr_login_device_auth_failed">Nie udało się uwierzytelnić urządzenia</string>
     <string name="qr_login_preparing">Przygotowywanie logowania QR...</string>
     <string name="settings_experience">Doświadczenie</string>
-    <string name="sponsors_channel_unavailable">Kanał sponsora niedostępny.</string>
-    <string name="sponsors_detail_copy">Sponsorzy pomagają rozwijać Nuvio wspierając różne obszary rozwoju.</string>
-    <string name="sponsors_empty">Nie znaleziono jeszcze sponsorów.</string>
-    <string name="sponsors_error_title">Nie udało się załadować sponsorów</string>
-    <string name="sponsors_loading">Ładowanie sponsorów…</string>
-    <string name="sponsors_open_channel">Otwórz kanał sponsora</string>
-    <string name="sponsors_tab">Sponsorzy</string>
     <string name="stream_filter_all">Wszystkie</string>
     <string name="subtitle_auto_sync_applied">Synchronizacja zastosowana: %1$s</string>
     <string name="subtitle_auto_sync_select_addon_track">Wybierz ścieżkę napisów z dodatku, aby użyć Auto Sync.</string>
@@ -2385,11 +2335,6 @@
     <string name="collections_import_error_source_invalid">Kolekcja \"%1$s\", folder \"%2$s\", źródło %3$d: nieprawidłowy format</string>
     <string name="collections_import_error_source_required_fields">Kolekcja \"%1$s\", folder \"%2$s\", źródło %3$d: brak wymaganych pól</string>
     <string name="collections_import_error_sources_array">Kolekcja \"%1$s\", folder \"%2$s\": \"sources\" musi być tablicą</string>
-    <string name="contributor_role_maintainer">Opiekun</string>
-    <string name="contributor_role_translator">Tłumacz</string>
-    <string name="contributors_error_api_http">Błąd API współtwórców: %1$d</string>
-    <string name="contributors_error_api_not_configured">API współtwórców nie jest skonfigurowane.</string>
-    <string name="contributors_error_load">Nie można załadować współtwórców.</string>
     <string name="detail_all_previous_seasons_watched">Wszystkie poprzednie sezony już obejrzane</string>
     <string name="detail_error_load_lists_failed">Nie udało się załadować list</string>
     <string name="detail_error_update_episode_watched_failed">Nie udało się zaktualizować statusu obejrzenia odcinka</string>
@@ -2512,8 +2457,6 @@
     <string name="poster_options_error_update_lists_failed">Nie udało się zaktualizować list</string>
     <string name="search_error_failed">Wyszukiwanie nie powiodło się</string>
     <string name="search_error_load_addons_failed">Nie udało się załadować dodatków</string>
-    <string name="sponsors_error_api_http">Błąd API sponsorów: %1$d</string>
-    <string name="sponsors_error_load">Nie można załadować sponsorów.</string>
     <string name="still_watching_continue">Odtwarzaj</string>
     <string name="still_watching_countdown">Zatrzymanie za %1$d</string>
     <string name="still_watching_exit">Wyjdź</string>
@@ -2534,8 +2477,6 @@
     <string name="subtitle_download_failed_http">Pobieranie napisów nie powiodło się (HTTP %1$d)</string>
     <string name="subtitle_timing_file_no_lines">Nie znaleziono linii napisów w tym pliku.</string>
     <string name="subtitle_timing_load_lines_failed">Nie udało się załadować linii napisów.</string>
-    <string name="supporters_error_api_http">Błąd API darowizn: %1$d</string>
-    <string name="supporters_error_load">Nie można załadować wspierających.</string>
     <string name="tmdb_unknown_entity">Nieznany</string>
     <string name="trakt_error_auth_required">Wymagane uwierzytelnienie Trakt</string>
     <string name="trakt_error_insufficient_ids_mark_watched">Niewystarczające ID Trakt do oznaczenia jako obejrzane</string>
@@ -2849,9 +2790,6 @@
     <string name="dv7_mode_off">Wyłączone (natywne)</string>
     <string name="dv7_mode_off_desc">Przekaż DV7 bez modyfikacji. Może powodować artefakty na sprzęcie bez obsługi DV Profile 7.</string>
 
-    <string name="update_error_apk_missing">Pobrany plik nie istnieje</string>
-    <string name="update_error_check_failed">Sprawdzanie aktualizacji nie powiodło się</string>
-    <string name="update_error_download_failed">Pobieranie nie powiodło się</string>
 
     <!-- Streams / Layout -->
     <string name="layout_section_streams">Źródła</string>
@@ -3162,8 +3100,6 @@
     <string name="advanced_playback_issue_reports">Raporty problemów z odtwarzaniem</string>
     <string name="advanced_playback_issue_reports_subtitle">Pokaż przyciski zgłaszania problemów podczas odtwarzania, długiego ładowania i błędów odtwarzania</string>
     <string name="advanced_player_stats_hud">Nakładka statystyk odtwarzania</string>
-    <string name="advanced_sentry_reports">Raporty awarii Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Wysyłaj raporty awarii i ANR z bezpiecznym kontekstem. Domyślnie włączone.</string>
 
     <!-- Buffer -->
     <string name="buffer_auto_limit_active">Automatycznie skalowany bezpieczny limit: %d MB</string>
@@ -3207,20 +3143,6 @@
         <item quantity="other">Wciąż ładuje po %1$d sekundach</item>
     </plurals>
 
-    <!-- Sentry -->
-    <string name="sentry_disable_dialog_title">Wyłączyć raporty awarii?</string>
-    <string name="sentry_disable_dialog_subtitle">Przyszłe awarie i bieżące ANR z tego urządzenia nie będą zgłaszane. Może to znacznie utrudnić naprawę błędów specyficznych dla urządzenia.</string>
-    <string name="sentry_enable_dialog_title">Włączyć raporty awarii?</string>
-    <string name="sentry_enable_dialog_subtitle">Raporty awarii pomagają identyfikować problemy specyficzne dla urządzenia bez konieczności reprodukcji błędu z logami ADB.</string>
-    <string name="sentry_help_title">Jak to pomaga</string>
-    <string name="sentry_help_body">Raporty są grupowane według wersji aplikacji, modelu urządzenia, wersji Androida i śladu stosu, aby najczęstsze rzeczywiste awarie mogły być naprawione w pierwszej kolejności.</string>
-    <string name="sentry_keep_enabled">Zostaw włączone</string>
-    <string name="sentry_not_sent_title">Nie wysyłane</string>
-    <string name="sentry_not_sent_body">Hasła, tokeny dostępu, tokeny odświeżania, treści żądań, treści odpowiedzi, nagłówki, ciasteczka, zrzuty ekranu, hierarchia widoków, powtórka sesji, surowa diagnostyka oraz wartości zapytań i fragmentów URL strumieni.</string>
-    <string name="sentry_sent_title">Wysyłane</string>
-    <string name="sentry_sent_body">Awarie, bieżące ANR, ślady stosu, wersja aplikacji, typ kompilacji, wariant, metadane urządzenia i systemu, oraz bezpieczne śladowe informacje sieciowe z metodą, hostem, ścieżką, statusem, czasem trwania i typem wyjątku.</string>
-    <string name="sentry_turn_off">Wyłącz</string>
-    <string name="sentry_turn_on">Włącz</string>
 
     <!-- Card depth settings -->
     <string name="settings_card_depth_title">Efekt głębi kart</string>
@@ -3274,14 +3196,8 @@
     <string name="stream_test_video_bitrate">Średni bitrate wideo: %1$s</string>
 
     <!-- Supporters / donation progress -->
-    <string name="supporters_contributors_donation_progress_title">Serwer i utrzymanie w tym miesiącu</string>
-    <string name="supporters_contributors_donation_progress_complete">Pokryto. Dodatkowe wsparcie idzie teraz na rozwój.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Po 100%, dodatkowe wsparcie idzie na rozwój.</string>
-    <string name="supporters_contributors_loading_donation_progress">Ładowanie postępu finansowania...</string>
 
     <!-- Missing translations added -->
-    <string name="about_update_banner_title">Automatyczny baner aktualizacji</string>
-    <string name="about_update_banner_subtitle">Pokaż baner gdy dostępna jest nowa wersja</string>
     <string name="action_back">Wstecz</string>
     <string name="action_remove_anyway">Usuń mimo to</string>
     <string name="cd_clear_search">Wyczyść wyszukiwanie</string>
@@ -3360,12 +3276,6 @@
     <string name="tracking_trakt_progress_required">Dostępne gdy Trakt jest źródłem postępu oglądania</string>
     <string name="tracking_watch_progress_dialog_subtitle">Wybierz usługę, z której Nuvio czyta wznawianie i Kontynuuj oglądanie. Scrobblowanie pozostaje aktywne dla każdej połączonej usługi.</string>
     <string name="trakt_name">Trakt</string>
-    <string name="update_available">Dostępna aktualizacja</string>
-    <string name="update_downloading_progress">Pobieranie %1$d%%</string>
-    <string name="update_latest_version">Używasz najnowszej wersji.</string>
-    <string name="update_no_release_notes">Nie podano informacji o wydaniu.</string>
-    <string name="update_preparing_download">Przygotowywanie pobierania</string>
-    <string name="update_release_notes">Informacje o wydaniu</string>
 
     <string name="theme_color_gold">Złoty</string>
     <string name="theme_color_jade">Jadeit</string>
@@ -3396,7 +3306,6 @@
     <string name="profile_background_custom">Niestandardowe</string>
     <string name="profile_avatar_category_supporter">Supporter</string>
 
-    <string name="support_nuvio_name">Wesprzyj Nuvio</string>
     <string name="supporter_membership_title">Członkostwo Nuvio Supporter</string>
     <string name="supporter_membership_description">Wsparcie Nuvio pokrywa koszty infrastruktury i rozwoju, jednocześnie zachowując podstawowe funkcje bezpłatnie dla wszystkich.</string>
     <string name="supporter_membership_view">Zobacz członkostwo</string>
@@ -3417,10 +3326,6 @@
     <string name="supporter_membership_scan_manage">Zeskanuj, aby zarządzać członkostwem</string>
     <string name="supporter_membership_scan_manage_description">Otwórz ustawienia członkostwa Patreon na telefonie.</string>
     <string name="cd_membership_qr">Kod QR strony członkostwa</string>
-    <string name="supporters_level_supporter">Supporter</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Wspiera Nuvio od %1$s</string>
-    <string name="supporters_since_unknown">Z dumą wspiera Nuvio</string>
 
     <string name="debug_member_tier_title">Symuluj poziom Supportera</string>
     <string name="debug_member_tier_subtitle">Wybierz zweryfikowany poziom supportera zwracany w tym buildzie debug</string>
@@ -3472,14 +3377,6 @@
     <string name="player_live_watched">NA ŻYWO  %1$s</string>
 
     <!-- Update channel -->
-    <string name="about_update_channel_title">Kanał aktualizacji</string>
-    <string name="about_update_channel_subtitle">Wybierz rodzaj aktualizacji aplikacji</string>
-    <string name="update_channel_stable">Stabilny</string>
-    <string name="update_channel_stable_description">Przeznaczony do codziennego użytku.</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_beta_description">Wczesne aktualizacje, które mogą zawierać błędy, uszkadzać funkcje lub działać niestabilnie.</string>
-    <string name="update_channel_dialog_subtitle">Wybierz rodzaj aktualizacji, które chcesz otrzymywać</string>
-    <string name="update_waiting_for_stable">Otrzymasz następną stabilną wersję, gdy będzie dostępna</string>
 
     <!-- Advanced settings -->
     <string name="advanced_player_stats_hud_subtitle">Pokaż przycisk w informacjach o strumieniu, umożliwiający podgląd na żywo użycia CPU, pamięci, bufora, bitrate i temperatury podczas odtwarzania</string>
@@ -3622,13 +3519,6 @@
     <string name="tracking_mdblist_features_subtitle">Ustawienia specyficzne dla MDBList</string>
     <string name="tracking_mdblist_features_title">Funkcje MDBList</string>
 
-    <string name="about_update_auto_install_title">Instaluj aktualizacje automatycznie</string>
-    <string name="about_update_auto_install_subtitle">Pobieraj nowe wersje w tle i instaluj je, gdy urządzenie jest bezczynne</string>
-    <string name="about_update_auto_install_notice_title">Powiadom po automatycznej aktualizacji</string>
-    <string name="about_update_auto_install_notice_subtitle">Pokaż baner przy następnym uruchomieniu po automatycznej aktualizacji</string>
-    <string name="about_update_optimize_install_title">Optymalizuj aktualizacje podczas instalacji</string>
-    <string name="about_update_optimize_install_subtitle">Szybsze pierwsze uruchomienie po aktualizacji, ale aplikacja zamyka się na około minutę podczas instalacji. Wyłącz, aby zamiast tego użyć ekranu instalatora Androida</string>
-    <string name="update_installed_automatically">Zaktualizowano automatycznie, gdy urządzenie było bezczynne</string>
 
     <string name="layout_custom_poster_screen_tv_recommendations">Rekomendacje TV</string>
 

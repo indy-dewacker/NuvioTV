@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Pokračovat ve sledování</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmy</string>
@@ -352,12 +351,8 @@
     <string name="about_subtitle">Informace o aplikaci, aktualizace a právní odkazy</string>
     <string name="about_made_with_love">Vytvořeno s ❤️ týmem Tapframe a přáteli</string>
     <string name="about_version">Verze %1$s</string>
-    <string name="about_check_updates">Zkontrolovat aktualizace</string>
-    <string name="about_check_updates_subtitle">Stáhnout nejnovější verzi</string>
     <string name="about_privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="about_privacy_policy_subtitle">Zobrazit naše zásady ochrany osobních údajů</string>
-    <string name="about_supporters_contributors">Podporovatelé a přispěvatelé</string>
-    <string name="about_supporters_contributors_subtitle">Otevřít uznání a kredity projektu</string>
     <string name="about_licenses_attributions">Licence a atribuce</string>
     <string name="about_licenses_attributions_subtitle">Zdroje dat, poděkování a licence Android</string>
     <string name="licenses_attributions_title">Licence a atribuce</string>
@@ -484,23 +479,8 @@
     <string name="network_connection_offline">Offline</string>
     <string name="advanced_section_performance">Výkon a navigace</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
-    <string name="advanced_sentry_reports">Hlášení pádů Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Odesílat hlášení o pádech a ANR s bezpečným kontextem. Ve výchozím stavu zapnuto.</string>
     <string name="advanced_playback_issue_reports">Hlášení problémů s přehráváním</string>
     <string name="advanced_playback_issue_reports_subtitle">Zobrazit tlačítka hlášení během přehrávání, dlouhého načítání a chyb přehrávání</string>
-    <string name="sentry_enable_dialog_title">Zapnout hlášení pádů?</string>
-    <string name="sentry_enable_dialog_subtitle">Hlášení pádů pomáhají identifikovat chyby specifické pro zařízení, aniž byste museli problém reprodukovat pomocí ADB logů.</string>
-    <string name="sentry_disable_dialog_title">Vypnout hlášení pádů?</string>
-    <string name="sentry_disable_dialog_subtitle">Budoucí pády a aktuální ANR z tohoto zařízení nebudou hlášeny. To může výrazně ztížit opravu chyb specifických pro zařízení.</string>
-    <string name="sentry_help_title">Jak to pomáhá</string>
-    <string name="sentry_help_body">Hlášení jsou seskupena podle verze aplikace, modelu zařízení, verze Androidu a stack trace, aby bylo možné nejdřív opravit nejčastější skutečné pády.</string>
-    <string name="sentry_sent_title">Odesíláno</string>
-    <string name="sentry_sent_body">Pády, aktuální ANR, stack trace, verze aplikace, typ a varianta buildu, metadata zařízení a OS, plus bezpečné síťové záznamy s metodou, hostitelem, cestou, stavovým kódem, dobou trvání a typem výjimky.</string>
-    <string name="sentry_not_sent_title">Neodesíláno</string>
-    <string name="sentry_not_sent_body">Hesla, přístupové a obnovovací tokeny, těla požadavků a odpovědí, hlavičky, cookies, snímky obrazovky, hierarchie zobrazení, záznam relace, syrová diagnostika a hodnoty query nebo fragmentu v URL streamu.</string>
-    <string name="sentry_keep_enabled">Ponechat zapnuté</string>
-    <string name="sentry_turn_off">Vypnout</string>
-    <string name="sentry_turn_on">Zapnout</string>
     <string name="advanced_section_cache">Mezipaměť</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Rychlá horizontální navigace</string>
@@ -549,41 +529,7 @@
     <string name="action_none">Žádné</string>
     <string name="action_close">Zavřít</string>
 
-    <string name="supporters_contributors_title">Podporovatelé a přispěvatelé</string>
-    <string name="supporters_contributors_subtitle">Lidé podporující Nuvio a přispěvatelé, kteří jej budují napříč TV a mobilem.</string>
-    <string name="supporters_contributors_supporters_copy">Podporovatelé a dárci pomáhají udržet projekt v pohybu, financují infrastrukturu a vytvářejí prostor pro ambiciózní funkce.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio zůstane zdarma a open source. Pokud chcete projekt podpořit, můžete pomoci pokrýt čas a infrastrukturu za ním.</string>
-    <string name="supporters_contributors_donation_progress_title">Server a údržba tento měsíc</string>
-    <string name="supporters_contributors_donation_progress_complete">Pokryto. Další podpora nyní jde na vývoj.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Po dosažení 100% jde další podpora na vývoj.</string>
-    <string name="supporters_contributors_loading_donation_progress">Načítání stavu financování...</string>
-    <string name="supporters_contributors_donate_button">Přispět Nuvio</string>
-    <string name="supporters_contributors_qr_title">Naskenujte pro darování</string>
-    <string name="supporters_contributors_qr_subtitle">Otevřete odkaz na telefonu a podpořte Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Namiřte fotoaparát na QR kód nebo použijte tlačítko níže.</string>
     <string name="supporters_contributors_back_button">Zpět na podrobnosti</string>
-    <string name="supporters_tab">Podporovatelé</string>
-    <string name="sponsors_tab">Sponzoři</string>
-    <string name="contributors_tab">Přispěvatelé</string>
-    <string name="supporters_loading">Načítání podporovatelů…</string>
-    <string name="supporters_empty">Zatím žádní podporovatelé nenalezeni.</string>
-    <string name="supporters_error_title">Nepodařilo se načíst podporovatele</string>
-    <string name="supporters_no_message">Žádná sdílená zpráva.</string>
-    <string name="supporters_open_donations">Otevřít stránku darů</string>
-    <string name="sponsors_loading">Načítání sponzorů…</string>
-    <string name="sponsors_empty">Zatím žádní sponzoři nenalezeni.</string>
-    <string name="sponsors_error_title">Nepodařilo se načíst sponzory</string>
-    <string name="sponsors_detail_copy">Sponzoři pomáhají posunout Nuvio vpřed podporou napříč různými částmi vývoje.</string>
-    <string name="sponsors_channel_unavailable">Kanál sponzora nedostupný.</string>
-    <string name="sponsors_open_channel">Otevřít kanál sponzora</string>
-    <string name="contributors_loading">Načítání GitHub přispěvatelů…</string>
-    <string name="contributors_empty">Zatím žádní přispěvatelé nenalezeni.</string>
-    <string name="contributors_error_title">Nepodařilo se načíst přispěvatele</string>
-    <string name="contributors_total_contributions">%1$d celkových příspěvků</string>
-    <string name="contributors_open_github">Otevřít GitHub profil</string>
-    <string name="contributors_show_kofi_qr">Zobrazit Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Skrýt Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Odkaz na GitHub profil nedostupný.</string>
 
     <string name="playback_loading_overlay">Překryv načítání</string>
     <string name="playback_loading_overlay_sub">Zobrazit obrazovku načítání, dokud se neobjeví první snímek videa.</string>
@@ -1907,11 +1853,6 @@
     <string name="layout_selection_subtitle">Vyberte rozvržení domovské obrazovky</string>
     <string name="layout_selection_continue">Pokračovat</string>
 
-    <string name="update_title">Aktualizace aplikace</string>
-    <string name="update_downloading">Stahování aktualizace</string>
-    <string name="update_download">Stáhnout</string>
-    <string name="update_downloading_ellipsis">Stahování…</string>
-    <string name="update_unknown_sources">Pro pokračování povolte instalace z neznámých zdrojů.</string>
     <!-- AccountScreen -->
     <string name="account_title">Účet</string>
     <string name="account_sign_in_description">Přihlaste se k synchronizaci knihovny, postupu sledování, doplňků a pluginů napříč zařízeními. Synchronizace knihovny používá Nuvio Sync, když Trakt není připojen, a postup sledování může používat buď Trakt, nebo Nuvio Sync.</string>
@@ -1966,18 +1907,7 @@
     <string name="settings_rounded_ui">Zakulacené UI</string>
     <string name="cd_expand_sidebar">Rozbalit postranní panel</string>
 
-    <string name="update_checking">Kontrola aktualizací…</string>
-    <string name="update_download_complete">Stahování dokončeno. Připraveno k instalaci.</string>
-    <string name="update_up_to_date">Systém je aktuální. Nejnovější změny:</string>
-    <string name="update_close">Zavřít</string>
-    <string name="update_open_settings">Otevřít nastavení</string>
-    <string name="update_install">Instalovat</string>
-    <string name="update_ignore">Ignorovat</string>
 
-    <!-- Update flow errors -->
-    <string name="update_error_check_failed">Kontrola aktualizací selhala</string>
-    <string name="update_error_download_failed">Stahování selhalo</string>
-    <string name="update_error_apk_missing">Stažený soubor chybí</string>
 
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">PIN nemohl být uložen. Zkuste to znovu.</string>
@@ -2087,7 +2017,6 @@
     <string name="cd_open_discover">Otevřít objevování</string>
     <string name="cd_voice_search">Hlasové vyhledávání</string>
     <string name="cd_donation_qr">QR kód pro darování</string>
-    <string name="cd_contributor_qr">QR kód pro podporu přispěvatele</string>
     <string name="cd_expand">Rozbalit %1$s</string>
     <string name="cd_collapse">Sbalit %1$s</string>
     <string name="cd_qr_login">QR přihlašovací kód</string>
@@ -2523,17 +2452,8 @@
     <string name="language_english">Angličtina</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Podporovatele se nepodařilo načíst.</string>
-    <string name="contributors_error_load">Přispěvatele se nepodařilo načíst.</string>
-    <string name="sponsors_error_load">Sponzory se nepodařilo načíst.</string>
-    <string name="contributors_error_api_not_configured">API přispěvatelů není nastaveno.</string>
-    <string name="contributors_error_api_http">Chyba API přispěvatelů: %1$d</string>
-    <string name="supporters_error_api_http">Chyba API darů: %1$d</string>
-    <string name="sponsors_error_api_http">Chyba API sponzorů: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Překladatel</string>
-    <string name="contributor_role_maintainer">Správce</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Prázdné tělo odpovědi</string>

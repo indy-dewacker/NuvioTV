@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Continuă vizionarea</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filme</string>
@@ -422,28 +421,8 @@
     <string name="about_subtitle">Informații despre aplicație, actualizări și linkuri legale</string>
     <string name="about_made_with_love">Făcut cu ❤️ de Tapframe și prietenii</string>
     <string name="about_version">Versiunea %1$s</string>
-    <string name="about_update_banner_title">Banner de actualizare automată</string>
-    <string name="about_update_banner_subtitle">Afișează un banner când este disponibilă o versiune nouă</string>
-    <string name="about_update_auto_install_title">Instalează actualizările automat</string>
-    <string name="about_update_auto_install_subtitle">Descarcă versiunile noi în fundal și instalează-le când dispozitivul este inactiv</string>
-    <string name="about_update_auto_install_notice_title">Notifică după actualizările automate</string>
-    <string name="about_update_auto_install_notice_subtitle">Afișează un banner la următoarea pornire după ce aplicația se actualizează automat</string>
-    <string name="about_update_optimize_install_title">Optimizează actualizările la instalare</string>
-    <string name="about_update_optimize_install_subtitle">Prima pornire după actualizare este mai rapidă, dar aplicația se închide aproximativ un minut în timpul instalării. Dezactivează pentru a folosi ecranul de instalare Android</string>
-    <string name="about_update_channel_title">Canal de actualizări</string>
-    <string name="about_update_channel_subtitle">Alege tipul de actualizări pe care vrei să le primești</string>
-    <string name="about_check_updates">Caută actualizări</string>
-    <string name="about_check_updates_subtitle">Descarcă cea mai recentă versiune</string>
-    <string name="update_channel_stable">Stabil</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Alege tipul de actualizări pe care vrei să le primești</string>
-    <string name="update_channel_stable_description">Destinat utilizării zilnice.</string>
-    <string name="update_channel_beta_description">Actualizări timpurii care pot conține erori, pot strica funcții sau se pot comporta neașteptat.</string>
     <string name="about_privacy_policy">Politica de confidențialitate</string>
     <string name="about_privacy_policy_subtitle">Vezi politica noastră de confidențialitate</string>
-    <string name="support_nuvio_name">Susține Nuvio</string>
-    <string name="about_supporters_contributors">Susține Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Susține proiectul și vezi contribuitorii comunității</string>
     <string name="about_licenses_attributions">Licențe &amp; Atribuiri</string>
     <string name="about_licenses_attributions_subtitle">Surse de date, mulțumiri și licențe Android</string>
     <string name="licenses_attributions_title">Licențe &amp; Atribuiri</string>
@@ -623,25 +602,10 @@
     <string name="network_connection_offline">Offline</string>
     <string name="advanced_section_performance">Performanță și navigare</string>
     <string name="advanced_section_diagnostics">Diagnosticare</string>
-    <string name="advanced_sentry_reports">Rapoarte de eroare Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Trimite rapoarte de blocare și ANR cu date sigure. Activat implicit.</string>
     <string name="advanced_playback_issue_reports">Raportare probleme de redare</string>
     <string name="advanced_playback_issue_reports_subtitle">Afișează butoane de raportare în timpul redării, la încărcare lentă și la erori de redare</string>
     <string name="advanced_player_stats_hud">Statistici de redare pe ecran</string>
     <string name="advanced_player_stats_hud_subtitle">Afișează un buton în informațiile stream-ului pentru a vedea live CPU, memorie, buffer, bitrate și temperatură în timpul redării</string>
-    <string name="sentry_enable_dialog_title">Activezi rapoartele de eroare?</string>
-    <string name="sentry_enable_dialog_subtitle">Rapoartele de eroare ajută la identificarea problemelor specifice dispozitivului fără să fie nevoie să reproduci eroarea cu jurnale ADB.</string>
-    <string name="sentry_disable_dialog_title">Dezactivezi rapoartele de eroare?</string>
-    <string name="sentry_disable_dialog_subtitle">Blocările viitoare și erorile ANR de pe acest dispozitiv nu vor mai fi raportate. Asta face mult mai grea rezolvarea problemelor specifice dispozitivului.</string>
-    <string name="sentry_help_title">Cum ajută</string>
-    <string name="sentry_help_body">Rapoartele sunt grupate după versiunea aplicației, modelul dispozitivului, versiunea Android și stack trace, astfel încât cele mai frecvente blocări să fie reparate primele.</string>
-    <string name="sentry_sent_title">Ce se trimite</string>
-    <string name="sentry_sent_body">Blocări, erori ANR curente, stack trace-uri, versiunea aplicației, tipul build-ului, varianta, metadate ale dispozitivului și sistemului de operare, plus date sigure de rețea cu metodă, host, cale, status, durată și tipul excepției.</string>
-    <string name="sentry_not_sent_title">Ce NU se trimite</string>
-    <string name="sentry_not_sent_body">Parole, token-uri de acces, refresh token-uri, conținutul cererilor și răspunsurilor, antete, cookie-uri, capturi de ecran, ierarhia interfeței, înregistrări de sesiune, diagnostice brute și parametrii sau fragmentele din URL-urile stream-urilor.</string>
-    <string name="sentry_keep_enabled">Păstrează pornit</string>
-    <string name="sentry_turn_off">Oprește</string>
-    <string name="sentry_turn_on">Pornește</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_startup">Pornire și ieșire</string>
     <string name="advanced_section_network_tests">Teste de rețea</string>
@@ -700,18 +664,6 @@
     <string name="action_back">Înapoi</string>
     <string name="action_close">Închide</string>
 
-    <string name="supporters_contributors_title">Susține Nuvio</string>
-    <string name="supporters_contributors_subtitle">Oamenii care susțin Nuvio și contribuitorii care îl dezvoltă pentru TV și mobil.</string>
-    <string name="supporters_contributors_supporters_copy">Susținătorii și donatorii ajută proiectul să meargă mai departe, acoperă infrastructura și fac loc funcțiilor ambițioase.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio va rămâne gratuit și open source. Dacă vrei să susții proiectul, poți ajuta la acoperirea timpului și infrastructurii din spatele lui.</string>
-    <string name="supporters_contributors_donation_progress_title">Servere și mentenanță luna aceasta</string>
-    <string name="supporters_contributors_donation_progress_complete">Acoperit. Susținerea suplimentară merge acum către dezvoltare.</string>
-    <string name="supporters_contributors_donation_progress_remaining">După 100%, susținerea suplimentară merge către dezvoltare.</string>
-    <string name="supporters_contributors_loading_donation_progress">Se încarcă progresul finanțării...</string>
-    <string name="supporters_contributors_donate_button">Susține Nuvio</string>
-    <string name="supporters_contributors_qr_title">Scanează pentru a susține</string>
-    <string name="supporters_contributors_qr_subtitle">Deschide linkul pe telefon pentru a susține Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Îndreaptă camera spre codul QR sau folosește butonul de mai jos.</string>
     <string name="supporters_contributors_back_button">Înapoi la detalii</string>
     <string name="supporter_membership_title">Abonament de susținător Nuvio</string>
     <string name="supporter_membership_description">Susținerea Nuvio ajută la acoperirea infrastructurii și dezvoltării continue, păstrând experiența de bază gratuită pentru toată lumea.</string>
@@ -733,32 +685,6 @@
     <string name="supporter_membership_scan_manage">Scanează pentru a administra abonamentul</string>
     <string name="supporter_membership_scan_manage_description">Deschide setările abonamentului Patreon pe telefon.</string>
     <string name="cd_membership_qr">Cod QR pentru pagina de abonament</string>
-    <string name="supporters_tab">Susținători</string>
-    <string name="sponsors_tab">Sponsori</string>
-    <string name="contributors_tab">Contribuitori</string>
-    <string name="supporters_loading">Se încarcă susținătorii…</string>
-    <string name="supporters_empty">Nu s-au găsit susținători încă.</string>
-    <string name="supporters_error_title">Nu s-au putut încărca susținătorii</string>
-    <string name="supporters_no_message">Niciun mesaj lăsat.</string>
-    <string name="supporters_level_supporter">Susținător</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Susține Nuvio din %1$s</string>
-    <string name="supporters_since_unknown">Susține cu mândrie Nuvio</string>
-    <string name="supporters_open_donations">Deschide pagina de susținere</string>
-    <string name="sponsors_loading">Se încarcă sponsorii…</string>
-    <string name="sponsors_empty">Nu s-au găsit sponsori încă.</string>
-    <string name="sponsors_error_title">Nu s-au putut încărca sponsorii</string>
-    <string name="sponsors_detail_copy">Sponsorii ajută Nuvio să evolueze prin susținerea diferitelor zone ale dezvoltării.</string>
-    <string name="sponsors_channel_unavailable">Canalul sponsorului nu este disponibil.</string>
-    <string name="sponsors_open_channel">Deschide canalul sponsorului</string>
-    <string name="contributors_loading">Se încarcă contribuitorii GitHub…</string>
-    <string name="contributors_empty">Nu s-au găsit contribuitori încă.</string>
-    <string name="contributors_error_title">Nu s-au putut încărca contribuitorii</string>
-    <string name="contributors_total_contributions">%1$d contribuții în total</string>
-    <string name="contributors_open_github">Deschide profilul GitHub</string>
-    <string name="contributors_show_kofi_qr">Arată codul QR Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Ascunde codul QR Ko-fi</string>
-    <string name="contributors_profile_unavailable">Linkul profilului GitHub nu este disponibil.</string>
 
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Player implicit, motor intern și comutare la eroare.</string>
@@ -2496,17 +2422,6 @@
     <string name="layout_selection_subtitle">Alege aranjamentul ecranului Acasă</string>
     <string name="layout_selection_continue">Continuă</string>
 
-    <string name="update_title">Actualizare aplicație</string>
-    <string name="update_available">Actualizare disponibilă</string>
-    <string name="update_downloading">Se descarcă actualizarea</string>
-    <string name="update_download">Descarcă</string>
-    <string name="update_downloading_ellipsis">Se descarcă…</string>
-    <string name="update_downloading_progress">Se descarcă %1$d%%</string>
-    <string name="update_preparing_download">Se pregătește descărcarea</string>
-    <string name="update_release_notes">Note de lansare</string>
-    <string name="update_no_release_notes">Nu au fost furnizate note de lansare.</string>
-    <string name="update_latest_version">Folosești cea mai recentă versiune.</string>
-    <string name="update_unknown_sources">Permite instalările din surse necunoscute pentru a continua.</string>
     <!-- AccountScreen -->
     <string name="account_title">Cont</string>
     <string name="account_sign_in_description">Conectează-te pentru a sincroniza biblioteca, progresul de vizionare, addon-urile și plugin-urile între dispozitive. Sincronizarea bibliotecii folosește Nuvio Sync când Trakt nu este conectat, iar progresul de vizionare poate folosi fie Trakt, fie Nuvio Sync.</string>
@@ -2561,22 +2476,7 @@
     <string name="settings_rounded_ui">Interfață rotunjită</string>
     <string name="cd_expand_sidebar">Extinde bara laterală</string>
 
-    <string name="update_checking">Se verifică actualizările…</string>
-    <string name="update_waiting_for_stable">Vei primi următoarea versiune stabilă când va fi disponibilă</string>
-    <string name="update_download_complete">Descărcare completă. Gata de instalare.</string>
-    <string name="update_ready_closes">Descărcare completă. Aplicația se închide în timp ce se instalează actualizarea, ceea ce poate dura un minut. Deschide-o din nou după aceea.</string>
-    <string name="update_ready_closes_and_reopens">Descărcare completă. Aplicația se închide în timp ce se instalează actualizarea și se redeschide singură, ceea ce poate dura un minut.</string>
-    <string name="update_installed_automatically">Actualizat automat în timp ce dispozitivul era inactiv</string>
-    <string name="update_up_to_date">Aplicația este la zi. Ultimele modificări:</string>
-    <string name="update_close">Închide</string>
-    <string name="update_open_settings">Deschide Setările</string>
-    <string name="update_install">Instalează</string>
-    <string name="update_ignore">Ignoră</string>
 
-    <!-- Update flow errors -->
-    <string name="update_error_check_failed">Verificarea actualizărilor a eșuat</string>
-    <string name="update_error_download_failed">Descărcarea a eșuat</string>
-    <string name="update_error_apk_missing">Fișierul descărcat lipsește</string>
 
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Nu s-a putut salva PIN-ul. Încearcă din nou.</string>
@@ -2702,7 +2602,6 @@
     <string name="cd_clear_search">Șterge căutarea</string>
     <string name="cd_voice_search">Căutare vocală</string>
     <string name="cd_donation_qr">Cod QR donație</string>
-    <string name="cd_contributor_qr">Cod QR sprijin contribuitori</string>
     <string name="cd_expand">Extinde %1$s</string>
     <string name="cd_collapse">Restrânge %1$s</string>
     <string name="cd_qr_login">Cod QR de conectare</string>
@@ -3203,17 +3102,8 @@
     <string name="language_english">Engleză</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Nu s-au putut încărca susținătorii.</string>
-    <string name="contributors_error_load">Nu s-au putut încărca contribuitorii.</string>
-    <string name="sponsors_error_load">Nu s-au putut încărca sponsorii.</string>
-    <string name="contributors_error_api_not_configured">API-ul pentru contribuitori nu este configurat.</string>
-    <string name="contributors_error_api_http">Eroare API contribuitori: %1$d</string>
-    <string name="supporters_error_api_http">Eroare API donații: %1$d</string>
-    <string name="sponsors_error_api_http">Eroare API sponsori: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Traducător</string>
-    <string name="contributor_role_maintainer">Responsabil proiect</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Răspuns gol de la server</string>

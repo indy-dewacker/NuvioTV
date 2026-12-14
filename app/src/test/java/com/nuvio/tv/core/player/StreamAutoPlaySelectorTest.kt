@@ -432,7 +432,7 @@ class StreamAutoPlaySelectorTest {
 
     @Test
     fun `first stream selects a nuvio app link`() {
-        val link = stream(addonName = "AddonA", name = "Open details", externalUrl = "nuvio://tmdb/movie/603")
+        val link = stream(addonName = "AddonA", name = "Open details", externalUrl = "nuvioanime://tmdb/movie/603")
 
         val selected = StreamAutoPlaySelector.selectAutoPlayStream(
             streams = listOf(link),
@@ -445,6 +445,40 @@ class StreamAutoPlaySelectorTest {
         )
 
         assertEquals(link, selected)
+    }
+
+    @Test
+    fun `first stream selects an uppercase nuvioanime app link`() {
+        val link = stream(addonName = "AddonA", name = "Open details", externalUrl = "NUVIOANIME://tmdb/movie/603")
+
+        val selected = StreamAutoPlaySelector.selectAutoPlayStream(
+            streams = listOf(link),
+            mode = StreamAutoPlayMode.FIRST_STREAM,
+            regexPattern = "",
+            source = StreamAutoPlaySource.ALL_SOURCES,
+            installedAddonNames = setOf("AddonA"),
+            selectedAddons = emptySet(),
+            selectedPlugins = emptySet()
+        )
+
+        assertEquals(link, selected)
+    }
+
+    @Test
+    fun `first stream treats a nuvio scheme link as a plain external url`() {
+        val link = stream(addonName = "AddonA", name = "Open details", externalUrl = "nuvio://tmdb/movie/603")
+
+        val selected = StreamAutoPlaySelector.selectAutoPlayStream(
+            streams = listOf(link),
+            mode = StreamAutoPlayMode.FIRST_STREAM,
+            regexPattern = "",
+            source = StreamAutoPlaySource.ALL_SOURCES,
+            installedAddonNames = setOf("AddonA"),
+            selectedAddons = emptySet(),
+            selectedPlugins = emptySet()
+        )
+
+        assertNull(selected)
     }
 
     @Test

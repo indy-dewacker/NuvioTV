@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">繼續觀看</string>
     <string name="type_movie">電影</string>
     <string name="type_movies">電影</string>
@@ -396,22 +395,8 @@
     <string name="about_subtitle">應用程式資訊、更新和法律連結</string>
     <string name="about_made_with_love">由 Tapframe 和朋友們 ❤️ 製作</string>
     <string name="about_version">版本 %1$s</string>
-    <string name="about_update_banner_title">自動更新橫幅</string>
-    <string name="about_update_banner_subtitle">有新版本時顯示橫幅</string>
-    <string name="about_update_channel_title">更新通道</string>
-    <string name="about_update_channel_subtitle">選擇要接收的應用程式更新類型</string>
-    <string name="about_check_updates">檢查更新</string>
-    <string name="about_check_updates_subtitle">下載最新版本</string>
-    <string name="update_channel_stable">穩定版</string>
-    <string name="update_channel_beta">測試版</string>
-    <string name="update_channel_dialog_subtitle">選擇您要接收的更新類型</string>
-    <string name="update_channel_stable_description">適合日常使用。</string>
-    <string name="update_channel_beta_description">早期更新，可能包含錯誤、破壞功能或出現異常行為。</string>
     <string name="about_privacy_policy">隱私權政策</string>
     <string name="about_privacy_policy_subtitle">檢視我們的隱私權政策</string>
-    <string name="support_nuvio_name">支持 Nuvio</string>
-    <string name="about_supporters_contributors">支持 Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">支持專案並查看社群致謝</string>
     <string name="about_licenses_attributions">授權與出處</string>
     <string name="about_licenses_attributions_subtitle">資料來源、致謝與 Android 授權</string>
     <string name="licenses_attributions_title">授權與出處</string>
@@ -570,25 +555,10 @@
     <string name="network_connection_offline">離線</string>
     <string name="advanced_section_performance">效能與導航</string>
     <string name="advanced_section_diagnostics">診斷</string>
-    <string name="advanced_sentry_reports">Sentry 崩潰報告</string>
-    <string name="advanced_sentry_reports_subtitle">傳送包含安全內容的崩潰和 ANR 報告。預設開啟。</string>
     <string name="advanced_playback_issue_reports">播放問題報告</string>
     <string name="advanced_playback_issue_reports_subtitle">在播放期間、長時間載入和播放錯誤時顯示報告按鈕</string>
     <string name="advanced_player_stats_hud">播放統計覆蓋層</string>
     <string name="advanced_player_stats_hud_subtitle">在串流資訊中顯示一個按鈕，用於在播放期間切換即時 CPU、記憶體、緩衝、位元率和溫度讀數</string>
-    <string name="sentry_enable_dialog_title">開啟崩潰報告？</string>
-    <string name="sentry_enable_dialog_subtitle">崩潰報告有助於識別特定於裝置的故障，無需您透過 ADB 日誌重現問題。</string>
-    <string name="sentry_disable_dialog_title">關閉崩潰報告？</string>
-    <string name="sentry_disable_dialog_subtitle">此裝置未來的崩潰和目前的 ANR 將不再報告。這可能會使特定於裝置的錯誤更難修復。</string>
-    <string name="sentry_help_title">它如何提供幫助</string>
-    <string name="sentry_help_body">報告按應用程式版本、裝置型號、Android 版本和堆疊追蹤分組，以便優先修復最常見的實際崩潰。</string>
-    <string name="sentry_sent_title">已傳送</string>
-    <string name="sentry_sent_body">崩潰、目前 ANR、堆疊追蹤、應用程式版本、建置類型、變體、裝置和作業系統中繼資料，以及包含方法、主機、路徑、狀態、持續時間和異常類型的安全網路麵包屑。</string>
-    <string name="sentry_not_sent_title">不傳送</string>
-    <string name="sentry_not_sent_body">密碼、存取權杖、重新整理權杖、請求主體、回應主體、標頭、Cookie、螢幕截圖、檢視階層、工作階段重播、原始診斷資料以及串流 URL 查詢或片段值。</string>
-    <string name="sentry_keep_enabled">保持開啟</string>
-    <string name="sentry_turn_off">關閉</string>
-    <string name="sentry_turn_on">開啟</string>
     <string name="advanced_section_cache">快取</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">快速水平導航</string>
@@ -643,18 +613,6 @@
     <string name="action_back">返回</string>
     <string name="action_close">關閉</string>
 
-    <string name="supporters_contributors_title">支持 Nuvio</string>
-    <string name="supporters_contributors_subtitle">支持 Nuvio 的人們，以及在電視和行動裝置上共同建構的貢獻者。</string>
-    <string name="supporters_contributors_supporters_copy">支持者和捐贈者幫助專案持續推進，資助基礎設施，並為雄心勃勃的功能創造空間。</string>
-    <string name="supporters_contributors_donate_copy">Nuvio 將保持免費和開源。如果您想支持專案，可以幫助支付其背後的時間和基礎設施費用。</string>
-    <string name="supporters_contributors_donation_progress_title">本月的伺服器與維護</string>
-    <string name="supporters_contributors_donation_progress_complete">已覆蓋。額外的支持現在用於開發。</string>
-    <string name="supporters_contributors_donation_progress_remaining">達到 100% 後，額外的支持將用於開發。</string>
-    <string name="supporters_contributors_loading_donation_progress">正在載入資金進度...</string>
-    <string name="supporters_contributors_donate_button">支持 Nuvio</string>
-    <string name="supporters_contributors_qr_title">掃描以支持</string>
-    <string name="supporters_contributors_qr_subtitle">在手機上開啟連結以支持 Nuvio。</string>
-    <string name="supporters_contributors_qr_hint">將相機對準 QR 碼或使用下方的按鈕。</string>
     <string name="supporters_contributors_back_button">返回詳情</string>
     <string name="supporter_membership_title">Nuvio 支持者會員</string>
     <string name="supporter_membership_description">支持 Nuvio 有助於支付基礎設施和持續開發的費用，同時讓核心體驗對所有人保持免費。</string>
@@ -676,32 +634,6 @@
     <string name="supporter_membership_scan_manage">掃描以管理會員</string>
     <string name="supporter_membership_scan_manage_description">在手機上開啟 Patreon 會員設定。</string>
     <string name="cd_membership_qr">會員頁面 QR 碼</string>
-    <string name="supporters_tab">支持者</string>
-    <string name="sponsors_tab">贊助商</string>
-    <string name="contributors_tab">貢獻者</string>
-    <string name="supporters_loading">正在載入支持者…</string>
-    <string name="supporters_empty">尚未找到支持者。</string>
-    <string name="supporters_error_title">無法載入支持者</string>
-    <string name="supporters_no_message">未分享訊息。</string>
-    <string name="supporters_level_supporter">支持者</string>
-    <string name="supporters_level_supporter_plus">支持者+</string>
-    <string name="supporters_since">自 %1$s 起支持 Nuvio</string>
-    <string name="supporters_since_unknown">自豪地支持 Nuvio</string>
-    <string name="supporters_open_donations">開啟支持頁面</string>
-    <string name="sponsors_loading">正在載入贊助商…</string>
-    <string name="sponsors_empty">尚未找到贊助商。</string>
-    <string name="sponsors_error_title">無法載入贊助商</string>
-    <string name="sponsors_detail_copy">贊助商透過支持開發的各個方面來幫助 Nuvio 前進。</string>
-    <string name="sponsors_channel_unavailable">贊助商頻道無法使用。</string>
-    <string name="sponsors_open_channel">開啟贊助商頻道</string>
-    <string name="contributors_loading">正在載入 GitHub 貢獻者…</string>
-    <string name="contributors_empty">尚未找到貢獻者。</string>
-    <string name="contributors_error_title">無法載入貢獻者</string>
-    <string name="contributors_total_contributions">共 %1$d 次貢獻</string>
-    <string name="contributors_open_github">開啟 GitHub 個人檔案</string>
-    <string name="contributors_show_kofi_qr">顯示 Ko-fi QR 碼</string>
-    <string name="contributors_hide_kofi_qr">隱藏 Ko-fi QR 碼</string>
-    <string name="contributors_profile_unavailable">GitHub 個人檔案連結無法使用。</string>
 
     <string name="playback_loading_overlay">載入覆蓋層</string>
     <string name="playback_loading_overlay_sub">在出現第一個影片畫面之前顯示載入畫面。</string>
@@ -2238,17 +2170,6 @@
     <string name="layout_selection_subtitle">選擇您的首頁畫面佈局</string>
     <string name="layout_selection_continue">繼續</string>
 
-    <string name="update_title">應用程式更新</string>
-    <string name="update_available">有可用更新</string>
-    <string name="update_downloading">正在下載更新</string>
-    <string name="update_download">下載</string>
-    <string name="update_downloading_ellipsis">下載中…</string>
-    <string name="update_downloading_progress">正在下載 %1$d%%</string>
-    <string name="update_preparing_download">正在準備下載</string>
-    <string name="update_release_notes">發行說明</string>
-    <string name="update_no_release_notes">未提供發行說明。</string>
-    <string name="update_latest_version">您正在使用最新版本。</string>
-    <string name="update_unknown_sources">允許從未知來源安裝以繼續。</string>
     <!-- AccountScreen -->
     <string name="account_title">帳戶</string>
     <string name="account_sign_in_description">登入以在裝置間同步您的媒體庫、觀看進度、擴充套件和外掛。當 Trakt 未連線時，媒體庫同步使用 Nuvio Sync，觀看進度可使用 Trakt 或 Nuvio Sync。</string>
@@ -2303,19 +2224,8 @@
     <string name="settings_rounded_ui">圓角 UI</string>
     <string name="cd_expand_sidebar">展開側邊欄</string>
 
-    <string name="update_checking">正在檢查更新…</string>
-    <string name="update_waiting_for_stable">下一個穩定版本發布時您將收到通知</string>
-    <string name="update_download_complete">下載完成。準備安裝。</string>
-    <string name="update_up_to_date">系統已是最新。最新變更：</string>
-    <string name="update_close">關閉</string>
-    <string name="update_open_settings">開啟設定</string>
-    <string name="update_install">安裝</string>
-    <string name="update_ignore">忽略</string>
 
     <!-- 更新流程錯誤 -->
-    <string name="update_error_check_failed">更新檢查失敗</string>
-    <string name="update_error_download_failed">下載失敗</string>
-    <string name="update_error_apk_missing">下載的檔案遺失</string>
 
     <!-- 個人資料 PIN 錯誤 -->
     <string name="profile_pin_save_error">無法儲存 PIN。請重試。</string>
@@ -2426,7 +2336,6 @@
     <string name="cd_clear_search">清除搜尋</string>
     <string name="cd_voice_search">語音搜尋</string>
     <string name="cd_donation_qr">贊助 QR 碼</string>
-    <string name="cd_contributor_qr">貢獻者支持 QR 碼</string>
     <string name="cd_expand">展開 %1$s</string>
     <string name="cd_collapse">摺疊 %1$s</string>
     <string name="cd_qr_login">QR 碼登入</string>
@@ -2911,17 +2820,8 @@
     <string name="language_english">英語</string>
 
     <!-- 支持者 / 貢獻者 / 贊助商錯誤 -->
-    <string name="supporters_error_load">無法載入支持者。</string>
-    <string name="contributors_error_load">無法載入貢獻者。</string>
-    <string name="sponsors_error_load">無法載入贊助商。</string>
-    <string name="contributors_error_api_not_configured">貢獻者 API 未配置。</string>
-    <string name="contributors_error_api_http">貢獻者 API 錯誤：%1$d</string>
-    <string name="supporters_error_api_http">捐贈 API 錯誤：%1$d</string>
-    <string name="sponsors_error_api_http">贊助商 API 錯誤：%1$d</string>
 
     <!-- 貢獻者角色標章 -->
-    <string name="contributor_role_translator">翻譯者</string>
-    <string name="contributor_role_maintainer">維護者</string>
 
     <!-- 網路 / 安全 API 錯誤 -->
     <string name="network_error_empty_response_body">空回應主體</string>

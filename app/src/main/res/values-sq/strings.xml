@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Vazhdo shikimin</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filma</string>
@@ -343,15 +342,8 @@
     <string name="about_subtitle">Informacione për aplikacionin, përditësime dhe lidhje ligjore</string>
     <string name="about_made_with_love">Krijuar me ❤️ nga Tapframe dhe miqtë</string>
     <string name="about_version">Versioni %1$s</string>
-    <string name="about_update_banner_title">Baneri automatik i përditësimit</string>
-    <string name="about_update_banner_subtitle">Shfaq një baner kur është i disponueshëm një version i ri</string>
-    <string name="about_check_updates">Kontrollo për përditësime</string>
-    <string name="about_check_updates_subtitle">Shkarko versionin më të fundit</string>
     <string name="about_privacy_policy">Politika e privatësisë</string>
     <string name="about_privacy_policy_subtitle">Shiko politikën tonë të privatësisë</string>
-    <string name="support_nuvio_name">Mbështet Nuvio</string>
-    <string name="about_supporters_contributors">Mbështet Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Mbështet projektin dhe shiko kontributet e komunitetit</string>
     <string name="about_licenses_attributions">Licencat dhe atributet</string>
     <string name="about_licenses_attributions_subtitle">Burimet e të dhënave, falënderimet dhe licencat Android</string>
     <string name="licenses_attributions_title">Licencat dhe atributet</string>
@@ -505,23 +497,8 @@
     <string name="network_connection_offline">Jashtë linje</string>
     <string name="advanced_section_performance">Performanca dhe navigimi</string>
     <string name="advanced_section_diagnostics">Diagnostikimi</string>
-    <string name="advanced_sentry_reports">Raportet e dështimeve Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Dërgo raporte për dështime dhe ANR me kontekst të sigurt. Aktivizuar si parazgjedhje.</string>
     <string name="advanced_playback_issue_reports">Raportet e problemeve të riprodhimit</string>
     <string name="advanced_playback_issue_reports_subtitle">Shfaq butonat e raportimit gjatë riprodhimit, ngarkimeve të gjata dhe gabimeve të riprodhimit</string>
-    <string name="sentry_enable_dialog_title">Të aktivizohen raportet e dështimeve?</string>
-    <string name="sentry_enable_dialog_subtitle">Raportet e dështimeve ndihmojnë në identifikimin e problemeve specifike të pajisjes pa ju kërkuar ta riprodhoni problemin me regjistrat ADB.</string>
-    <string name="sentry_disable_dialog_title">Të çaktivizohen raportet e dështimeve?</string>
-    <string name="sentry_disable_dialog_subtitle">Dështimet e ardhshme dhe ANR-të aktuale nga kjo pajisje nuk do të raportohen. Kjo mund t’i bëjë problemet specifike të pajisjes shumë më të vështira për t’u rregulluar.</string>
-    <string name="sentry_help_title">Si ndihmon</string>
-    <string name="sentry_help_body">Raportet grupohen sipas versionit të aplikacionit, modelit të pajisjes, versionit Android dhe stack trace-it, në mënyrë që dështimet reale më të zakonshme të rregullohen të parat.</string>
-    <string name="sentry_sent_title">Dërguar</string>
-    <string name="sentry_sent_body">Dështimet, ANR-të aktuale, stack trace-et, versioni i aplikacionit, lloji i build-it, varianti, metadata e pajisjes dhe sistemit operativ, plus gjurmë të sigurta të rrjetit me metodë, host, shteg, status, kohëzgjatje dhe lloj përjashtimi.</string>
-    <string name="sentry_not_sent_title">Nuk u dërgua</string>
-    <string name="sentry_not_sent_body">Fjalëkalimet, tokenët e qasjes, tokenët e rifreskimit, trupat e kërkesave, trupat e përgjigjeve, header-at, cookie-t, pamjet e ekranit, hierarkia e pamjes, riprodhimi i sesionit, diagnostikimi i papërpunuar dhe vlerat query ose fragment të URL-së së transmetimit.</string>
-    <string name="sentry_keep_enabled">Mbaje aktiv</string>
-    <string name="sentry_turn_off">Çaktivizo</string>
-    <string name="sentry_turn_on">Aktivizo</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Navigim i shpejtë horizontal</string>
@@ -569,45 +546,7 @@
     <string name="action_none">Asnjë</string>
     <string name="action_back">Kthehu</string>
     <string name="action_close">Mbyll</string>
-    <string name="supporters_contributors_title">Mbështet Nuvio</string>
-    <string name="supporters_contributors_subtitle">Njerëzit që mbështesin Nuvio dhe kontribuesit që e ndërtojnë në TV dhe celular.</string>
-    <string name="supporters_contributors_supporters_copy">Mbështetësit dhe donatorët ndihmojnë që projekti të ecë përpara, financojnë infrastrukturën dhe krijojnë hapësirë për veçori ambicioze.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio do të mbetet falas dhe me burim të hapur. Nëse dëshironi ta mbështesni projektin, mund të ndihmoni në mbulimin e kohës dhe infrastrukturës pas tij.</string>
-    <string name="supporters_contributors_donation_progress_title">Serveri dhe mirëmbajtja e këtij muaji</string>
-    <string name="supporters_contributors_donation_progress_complete">U mbulua. Mbështetja shtesë tani shkon për zhvillim.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Pas 100%, mbështetja shtesë shkon për zhvillim.</string>
-    <string name="supporters_contributors_loading_donation_progress">Duke ngarkuar progresin e financimit...</string>
-    <string name="supporters_contributors_donate_button">Mbështet Nuvio</string>
-    <string name="supporters_contributors_qr_title">Skano për të mbështetur</string>
-    <string name="supporters_contributors_qr_subtitle">Hap lidhjen në telefonin tënd për të mbështetur Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Drejto kamerën nga kodi QR ose përdor butonin më poshtë.</string>
     <string name="supporters_contributors_back_button">Kthehu te detajet</string>
-    <string name="supporters_tab">Mbështetësit</string>
-    <string name="sponsors_tab">Sponsorët</string>
-    <string name="contributors_tab">Kontribuesit</string>
-    <string name="supporters_loading">Duke ngarkuar mbështetësit…</string>
-    <string name="supporters_empty">Ende nuk u gjetën mbështetës.</string>
-    <string name="supporters_error_title">Nuk mund të ngarkohen mbështetësit</string>
-    <string name="supporters_no_message">Nuk u nda asnjë mesazh.</string>
-    <string name="supporters_level_supporter">Mbështetës</string>
-    <string name="supporters_level_supporter_plus">Mbështetës+</string>
-    <string name="supporters_since">Mbështet Nuvio që nga %1$s</string>
-    <string name="supporters_since_unknown">Duke mbështetur me krenari Nuvio</string>
-    <string name="supporters_open_donations">Hap faqen e mbështetjes</string>
-    <string name="sponsors_loading">Duke ngarkuar sponsorët…</string>
-    <string name="sponsors_empty">Ende nuk u gjetën sponsorë.</string>
-    <string name="sponsors_error_title">Nuk mund të ngarkohen sponsorët</string>
-    <string name="sponsors_detail_copy">Sponsorët ndihmojnë Nuvio të ecë përpara duke mbështetur pjesë të ndryshme të zhvillimit.</string>
-    <string name="sponsors_channel_unavailable">Kanali i sponsorit nuk është i disponueshëm.</string>
-    <string name="sponsors_open_channel">Hap kanalin e sponsorit</string>
-    <string name="contributors_loading">Duke ngarkuar kontribuesit e GitHub…</string>
-    <string name="contributors_empty">Ende nuk u gjetën kontribues.</string>
-    <string name="contributors_error_title">Nuk mund të ngarkohen kontribuesit</string>
-    <string name="contributors_total_contributions">%1$d kontribute gjithsej</string>
-    <string name="contributors_open_github">Hap profilin në GitHub</string>
-    <string name="contributors_show_kofi_qr">Shfaq QR-në e Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Fshih QR-në e Ko-fi</string>
-    <string name="contributors_profile_unavailable">Lidhja e profilit GitHub nuk është e disponueshme.</string>
     <string name="playback_loading_overlay">Mbivendosja e ngarkimit</string>
     <string name="playback_loading_overlay_sub">Shfaq ekranin e ngarkimit derisa të shfaqet kuadri i parë i videos.</string>
     <string name="playback_pause_overlay">Mbivendosja e pauzës</string>
@@ -1977,17 +1916,6 @@
     <string name="layout_selection_welcome">Mirë se vini në Nuvio</string>
     <string name="layout_selection_subtitle">Zgjidh paraqitjen e ekranit kryesor</string>
     <string name="layout_selection_continue">Vazhdo</string>
-    <string name="update_title">Përditësimi i aplikacionit</string>
-    <string name="update_available">Përditësim i disponueshëm</string>
-    <string name="update_downloading">Duke shkarkuar përditësimin</string>
-    <string name="update_download">Shkarkimi</string>
-    <string name="update_downloading_ellipsis">Duke shkarkuar…</string>
-    <string name="update_downloading_progress">Duke shkarkuar %1$d%%</string>
-    <string name="update_preparing_download">Duke përgatitur shkarkimin</string>
-    <string name="update_release_notes">Shënimet e versionit</string>
-    <string name="update_no_release_notes">Nuk u dhanë shënime të versionit.</string>
-    <string name="update_latest_version">Po përdor versionin më të fundit.</string>
-    <string name="update_unknown_sources">Lejo instalimet nga burime të panjohura për të vazhduar.</string>
     <!-- AccountScreen -->
     <string name="account_title">Llogaria</string>
     <string name="account_sign_in_description">Hyr për të sinkronizuar bibliotekën, progresin e shikimit, shtesat dhe shtojcat në të gjitha pajisjet. Sinkronizimi i bibliotekës përdor Nuvio Sync kur Trakt nuk është i lidhur, ndërsa progresi i shikimit mund të përdorë Trakt ose Nuvio Sync.</string>
@@ -2034,17 +1962,6 @@
     <string name="action_select">Zgjidh</string>
     <string name="settings_rounded_ui">Ndërfaqe e rrumbullakosur</string>
     <string name="cd_expand_sidebar">Zgjero shiritin anësor</string>
-    <string name="update_checking">Duke kontrolluar për përditësime…</string>
-    <string name="update_download_complete">Shkarkimi përfundoi. Gati për instalim.</string>
-    <string name="update_up_to_date">Sistemi është i përditësuar. Ndryshimet më të fundit:</string>
-    <string name="update_close">Mbyll</string>
-    <string name="update_open_settings">Hap Cilësimet</string>
-    <string name="update_install">Instalo</string>
-    <string name="update_ignore">Shpërfill</string>
-    <!-- Update flow errors -->
-    <string name="update_error_check_failed">Kontrolli për përditësime dështoi</string>
-    <string name="update_error_download_failed">Shkarkimi dështoi</string>
-    <string name="update_error_apk_missing">Skedari i shkarkuar mungon</string>
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Nuk mund të ruhej PIN-i. Provo përsëri.</string>
     <string name="profile_pin_locked">Profili është i bllokuar. Provo përsëri pas %1$ds.</string>
@@ -2138,7 +2055,6 @@
     <string name="cd_clear_search">Pastro kërkimin</string>
     <string name="cd_voice_search">Kërkimi me zë</string>
     <string name="cd_donation_qr">Kodi QR i donacionit</string>
-    <string name="cd_contributor_qr">Kodi QR për mbështetjen e kontribuesit</string>
     <string name="cd_expand">Zgjero %1$s</string>
     <string name="cd_collapse">Palos %1$s</string>
     <string name="cd_qr_login">Kodi i hyrjes QR</string>
@@ -2607,16 +2523,7 @@
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">Anglisht</string>
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Nuk mund të ngarkohen mbështetësit.</string>
-    <string name="contributors_error_load">Nuk mund të ngarkohen kontribuesit.</string>
-    <string name="sponsors_error_load">Nuk mund të ngarkohen sponsorët.</string>
-    <string name="contributors_error_api_not_configured">API-ja e kontribuesve nuk është konfiguruar.</string>
-    <string name="contributors_error_api_http">Gabim i API-së së kontribuesve: %1$d</string>
-    <string name="supporters_error_api_http">Gabim i API-së së donacioneve: %1$d</string>
-    <string name="sponsors_error_api_http">Gabim i API-së së sponsorëve: %1$d</string>
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Përkthyes</string>
-    <string name="contributor_role_maintainer">Mirëmbajtës</string>
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Trup përgjigjeje bosh</string>
     <string name="network_error_unknown">Ndodhi një gabim i panjohur</string>

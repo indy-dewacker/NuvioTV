@@ -207,28 +207,8 @@
     <string name="about_subtitle">Appinformation, uppdateringar och länkar till juridisk information</string>
     <string name="about_made_with_love">Tillverkad med ❤️ av Tapframe och vänner</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_update_banner_title">Automatiska uppdateringsmeddelanden</string>
-    <string name="about_update_banner_subtitle">Visa en banner när en ny version är tillgänglig</string>
-    <string name="about_update_auto_install_title">Installera uppdateringar automatiskt</string>
-    <string name="about_update_auto_install_subtitle">Hämta nya versioner i bakgrunden och installera dem när enheten inte används</string>
-    <string name="about_update_auto_install_notice_title">Meddela efter automatiska uppdateringar</string>
-    <string name="about_update_auto_install_notice_subtitle">Visa en banner vid nästa start när appen har uppdaterats automatiskt</string>
-    <string name="about_update_optimize_install_title">Optimera vid installation av uppdateringar</string>
-    <string name="about_update_optimize_install_subtitle">Appen startar snabbare första gången efter en uppdatering, men stängs i ungefär en minut medan uppdateringen installeras. Stäng av för att använda Androids installationsskärm i stället.</string>
-    <string name="about_update_channel_title">Uppdateringskanal</string>
-    <string name="about_update_channel_subtitle">Välj vilken typ av uppdateringar du vill få</string>
-    <string name="about_check_updates">Sök efter uppdateringar</string>
-    <string name="about_check_updates_subtitle">Ladda ner senaste versionen</string>
-    <string name="update_channel_stable">Stabil</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Välj vilken typ av uppdateringar du vill få</string>
-    <string name="update_channel_stable_description">Avsedd för daglig användning.</string>
-    <string name="update_channel_beta_description">Tidiga versioner som kan innehålla fel, göra att funktioner slutar fungera eller bete sig oväntat.</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
     <string name="about_privacy_policy_subtitle">Visa vår integritetspolicy</string>
-    <string name="support_nuvio_name">Stöd Nuvio</string>
-    <string name="about_supporters_contributors">Stöd Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Stöd projektet och se vilka som har bidragit</string>
     <string name="about_licenses_attributions">Licenser och erkännanden</string>
     <string name="about_licenses_attributions_subtitle">Datakällor, tack och Android-licenser</string>
     <string name="licenses_attributions_title">Licenser och erkännanden</string>
@@ -355,19 +335,6 @@
     <string name="action_back">Tillbaka</string>
     <string name="action_close">Stäng</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Stöd Nuvio</string>
-    <string name="supporters_contributors_subtitle">Människorna bakom Nuvio och bidragsgivarna som bygger det för TV och mobil.</string>
-    <string name="supporters_contributors_supporters_copy">Supportrar och donatorer hjälper projektet framåt, finansierar infrastruktur och skapar utrymme för ambitiösa funktioner.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio kommer att fortsätta vara gratis och ha öppen källkod. Genom att stödja projektet kan du bidra till arbetstiden och infrastrukturen bakom det.</string>
-    <string name="supporters_contributors_donation_progress_title">Månadens server- och underhållskostnader</string>
-    <string name="supporters_contributors_donation_progress_complete">Kostnaderna är täckta. Ytterligare bidrag går nu till utvecklingen.</string>
-    <string name="supporters_contributors_donation_progress_remaining">När målet är uppnått går ytterligare bidrag till utvecklingen.</string>
-    <string name="supporters_contributors_loading_donation_progress">Hämtar insamlingsstatus…</string>
-    <string name="supporters_contributors_donate_button">Donera till Nuvio</string>
-    <string name="supporters_contributors_qr_title">Skanna för att donera</string>
-    <string name="supporters_contributors_qr_subtitle">Öppna länken på din telefon för att stödja Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Rikta kameran mot QR-koden eller använd knappen nedan.</string>
     <string name="supporters_contributors_back_button">Tillbaka till detaljer</string>
     <string name="supporter_membership_title">Stödmedlemskap i Nuvio</string>
     <string name="supporter_membership_description">Ditt stöd hjälper till att betala för infrastrukturen och den fortsatta utvecklingen, så att Nuvios grundfunktioner kan förbli gratis för alla.</string>
@@ -389,32 +356,6 @@
     <string name="supporter_membership_scan_manage">Skanna för att hantera medlemskapet</string>
     <string name="supporter_membership_scan_manage_description">Öppna Patreons medlemsinställningar på din telefon.</string>
     <string name="cd_membership_qr">QR-kod till medlemssidan</string>
-    <string name="supporters_tab">Supportrar</string>
-    <string name="sponsors_tab">Sponsorer</string>
-    <string name="contributors_tab">Bidragsgivare</string>
-    <string name="supporters_loading">Laddar supportrar…</string>
-    <string name="supporters_empty">Inga supportrar hittade ännu.</string>
-    <string name="supporters_error_title">Kunde inte ladda supportrar</string>
-    <string name="supporters_no_message">Inget meddelande delat.</string>
-    <string name="supporters_level_supporter">Supporter</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Stöder Nuvio sedan %1$s</string>
-    <string name="supporters_since_unknown">Stolt stödmedlem i Nuvio</string>
-    <string name="supporters_open_donations">Öppna donationssidan</string>
-    <string name="sponsors_loading">Läser in sponsorer…</string>
-    <string name="sponsors_empty">Inga sponsorer har hittats än.</string>
-    <string name="sponsors_error_title">Det gick inte att läsa in sponsorerna</string>
-    <string name="sponsors_detail_copy">Sponsorerna hjälper Nuvio att utvecklas genom att stödja olika delar av arbetet.</string>
-    <string name="sponsors_channel_unavailable">Sponsorns kanal är inte tillgänglig.</string>
-    <string name="sponsors_open_channel">Öppna sponsorns kanal</string>
-    <string name="contributors_loading">Laddar GitHub-bidragsgivare…</string>
-    <string name="contributors_empty">Inga bidragsgivare hittade ännu.</string>
-    <string name="contributors_error_title">Kunde inte ladda bidragsgivare</string>
-    <string name="contributors_total_contributions">Totalt antal bidrag: %1$d</string>
-    <string name="contributors_open_github">Öppna GitHub-profil</string>
-    <string name="contributors_show_kofi_qr">Visa QR-koden för Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Dölj QR-koden för Ko-fi</string>
-    <string name="contributors_profile_unavailable">GitHub-profillänk ej tillgänglig.</string>
     <string name="playback_section_player_title">Spelare</string>
     <string name="playback_section_player_title_desc">Standardspelare, intern uppspelningsmotor och reservlösning vid fel.</string>
     <string name="playback_section_stream_selection">Val av ström</string>
@@ -1846,17 +1787,6 @@
     <string name="layout_selection_continue">Fortsätt</string>
 
     <!-- UpdatePromptDialog -->
-    <string name="update_title">Appuppdatering</string>
-    <string name="update_available">En uppdatering finns tillgänglig</string>
-    <string name="update_downloading">Laddar ner uppdatering</string>
-    <string name="update_download">Ladda ner</string>
-    <string name="update_downloading_ellipsis">Laddar ner…</string>
-    <string name="update_downloading_progress">Hämtar %1$d%%</string>
-    <string name="update_preparing_download">Förbereder hämtningen</string>
-    <string name="update_release_notes">Versionsinformation</string>
-    <string name="update_no_release_notes">Ingen versionsinformation finns tillgänglig.</string>
-    <string name="update_latest_version">Du använder den senaste versionen.</string>
-    <string name="update_unknown_sources">Tillåt installation från okända källor för att fortsätta.</string>
     <!-- AccountScreen -->
     <string name="account_title">Konto</string>
     <string name="account_sign_in_description">Logga in för att synkronisera bibliotek, uppspelningspositioner, tillägg och insticksmoduler mellan enheter. När Trakt inte är anslutet synkroniseras biblioteket med Nuvio Sync. Uppspelningspositionerna kan synkroniseras med antingen Trakt eller Nuvio Sync.</string>
@@ -1920,18 +1850,7 @@
     <string name="settings_rounded_ui">Rundat gränssnitt</string>
     <string name="cd_expand_sidebar">Expandera sidofält</string>
 
-    <string name="update_close">Stäng</string>
-    <string name="update_open_settings">Öppna inställningar</string>
-    <string name="update_install">Installera</string>
-    <string name="update_optimized_install_title">Appen stängs under uppdateringen</string>
-    <string name="update_optimized_install_message">När optimerad installation är aktiverad stängs appen medan Android installerar och optimerar uppdateringen. Under tiden går det inte att öppna appen. Det är normalt och kan ta ungefär en minut. Vänta tills installationen är klar och öppna sedan appen igen.</string>
-    <string name="update_optimized_install_message_reopens">När optimerad installation är aktiverad stängs appen medan Android installerar och optimerar uppdateringen. Under tiden går det inte att öppna appen. Det är normalt och kan ta ungefär en minut. Appen öppnas automatiskt igen när allt är klart.</string>
-    <string name="update_use_system_installer">Använd Androids installationsprogram utan optimering</string>
-    <string name="update_ignore">Ignorera</string>
     <!-- Update flow errors -->
-    <string name="update_error_check_failed">Det gick inte att söka efter uppdateringar</string>
-    <string name="update_error_download_failed">Hämtningen misslyckades</string>
-    <string name="update_error_apk_missing">Den hämtade filen saknas</string>
     <string name="watchlist_added">Tillagd i bevakningslistan</string>
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <string name="debrid_picker_preferred_resolutions_title">Föredragna upplösningar</string>
@@ -2456,25 +2375,10 @@
     <string name="network_connection_offline">Offline</string>
     <string name="advanced_section_performance">Prestanda och navigering</string>
     <string name="advanced_section_diagnostics">Diagnostik</string>
-    <string name="advanced_sentry_reports">Kraschrapporter till Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Skicka rapporter om krascher och appar som inte svarar, med begränsade diagnostikuppgifter. Aktiverat som standard.</string>
     <string name="advanced_playback_issue_reports">Rapporter om uppspelningsproblem</string>
     <string name="advanced_playback_issue_reports_subtitle">Visa rapportknappar vid uppspelning, långa laddningstider och uppspelningsfel</string>
     <string name="advanced_player_stats_hud">Visa uppspelningsstatistik över videon</string>
     <string name="advanced_player_stats_hud_subtitle">Visa en knapp i ströminformationen för att visa eller dölja aktuella värden för processor, minne, buffert, bithastighet och temperatur under uppspelning</string>
-    <string name="sentry_enable_dialog_title">Aktivera kraschrapporter?</string>
-    <string name="sentry_enable_dialog_subtitle">Kraschrapporter hjälper oss att hitta enhetsspecifika fel utan att du behöver återskapa dem med ADB-loggning.</string>
-    <string name="sentry_disable_dialog_title">Stänga av kraschrapporter?</string>
-    <string name="sentry_disable_dialog_subtitle">Framtida krascher och pågående fall där appen inte svarar på den här enheten rapporteras då inte. Det kan göra enhetsspecifika fel mycket svårare att åtgärda.</string>
-    <string name="sentry_help_title">Så hjälper rapporterna</string>
-    <string name="sentry_help_body">Rapporterna grupperas efter appversion, enhetsmodell, Android-version och stackspårning så att de vanligaste faktiska krascherna kan åtgärdas först.</string>
-    <string name="sentry_sent_title">Detta skickas</string>
-    <string name="sentry_sent_body">Krascher, pågående fall där appen inte svarar, stackspårningar, appversion, byggtyp, distributionsvariant och metadata om enhet och operativsystem. Dessutom skickas begränsad nätverkshistorik med metod, värd, sökväg, status, varaktighet och undantagstyp.</string>
-    <string name="sentry_not_sent_title">Detta skickas inte</string>
-    <string name="sentry_not_sent_body">Lösenord, åtkomsttoken, förnyelsetoken, innehåll i begäranden eller svar, HTTP-huvuden, kakor, skärmbilder, vyhierarki, inspelningar av sessioner, råa diagnostikdata eller värden från frågedelen eller fragmentet i strömmarnas webbadresser.</string>
-    <string name="sentry_keep_enabled">Behåll aktiverat</string>
-    <string name="sentry_turn_off">Stäng av</string>
-    <string name="sentry_turn_on">Aktivera</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_startup">Start och avslut</string>
     <string name="advanced_section_network_tests">Nätverkstester</string>
@@ -2553,18 +2457,10 @@
     <string name="cast_detail_age">%1$d år</string>
 
     <!-- Missing: Update -->
-    <string name="update_checking">Söker efter uppdateringar…</string>
-    <string name="update_waiting_for_stable">Du får nästa stabila version när den släpps</string>
-    <string name="update_download_complete">Nedladdning klar. Redo att installera.</string>
-    <string name="update_ready_closes">Hämtningen är klar. Appen stängs medan uppdateringen installeras. Det kan ta en minut. Öppna appen igen efteråt.</string>
-    <string name="update_ready_closes_and_reopens">Hämtningen är klar. Appen stängs medan uppdateringen installeras och öppnas automatiskt igen. Det kan ta en minut.</string>
-    <string name="update_installed_automatically">Appen uppdaterades automatiskt medan enheten var inaktiv</string>
-    <string name="update_up_to_date">Systemet är uppdaterat. Senaste ändringarna:</string>
     <string name="playback_player_auto">Automatiskt (Bäst för innehåll)</string>
     <string name="playback_player_auto_desc">ExoPlayer för filmer och serier · MPV för anime</string>
 
     <!-- App name -->
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Fortsätt titta</string>
 
     <!-- WebConfigServers -->
@@ -3131,7 +3027,6 @@
     <string name="cd_clear_search">Rensa sökningen</string>
     <string name="cd_voice_search">Röstsökning</string>
     <string name="cd_donation_qr">Donations-QR-kod</string>
-    <string name="cd_contributor_qr">QR-kod för bidragsgivarstöd</string>
     <string name="cd_expand">Expandera %1$s</string>
     <string name="cd_collapse">Fäll ihop %1$s</string>
     <string name="cd_qr_login">QR-kod för inloggning</string>
@@ -3620,16 +3515,7 @@
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">Engelska</string>
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Det gick inte att läsa in listan över dem som stöder projektet.</string>
-    <string name="contributors_error_load">Det gick inte att läsa in listan över medverkande.</string>
-    <string name="sponsors_error_load">Det gick inte att läsa in listan över sponsorer.</string>
-    <string name="contributors_error_api_not_configured">API:et för medverkande är inte konfigurerat.</string>
-    <string name="contributors_error_api_http">API-fel vid hämtning av medverkande: %1$d</string>
-    <string name="supporters_error_api_http">API-fel vid hämtning av donationer: %1$d</string>
-    <string name="sponsors_error_api_http">API-fel vid hämtning av sponsorer: %1$d</string>
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Översättare</string>
-    <string name="contributor_role_maintainer">Projektansvarig</string>
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Svaret saknade innehåll</string>
     <string name="network_error_unknown">Ett okänt fel uppstod</string>

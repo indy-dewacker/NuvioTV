@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="type_movie">Filmas</string>
     <string name="type_series">Serialas</string>
     <string name="type_unknown">Nežinoma</string>
@@ -172,12 +171,8 @@
     <string name="about_subtitle">Programos informacija, atnaujinimai ir teisinės nuorodos</string>
     <string name="about_made_with_love">Sukurta su ❤️ „Tapframe“ ir draugų</string>
     <string name="about_version">Versija %1$s</string>
-    <string name="about_check_updates">Tikrinti atnaujinimus</string>
-    <string name="about_check_updates_subtitle">Atsisiųsti naujausią versiją</string>
     <string name="about_privacy_policy">Privatumo politika</string>
     <string name="about_privacy_policy_subtitle">Peržiūrėti mūsų privatumo politiką</string>
-    <string name="about_supporters_contributors">Paremti „Nuvio“</string>
-    <string name="about_supporters_contributors_subtitle">Paremkite projektą ir peržiūrėkite bendruomenės narius</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Paskyra</string>
@@ -211,31 +206,7 @@
     <string name="action_none">Nėra</string>
     <string name="action_close">Uždaryti</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Paremkite „Nuvio“</string>
-    <string name="supporters_contributors_subtitle">Žmonės, palaikantys „Nuvio“, ir pagalbininkai, kuriantys ją televizijai ir mobiliesiems įrenginiams.</string>
-    <string name="supporters_contributors_supporters_copy">Rėmėjai ir aukotojai padeda projektui judėti į priekį, finansuoja infrastruktūrą ir suteikia vietos ambicingoms funkcijoms.</string>
-    <string name="supporters_contributors_donate_copy">„Nuvio“ išliks nemokama ir atviro kodo sistema. Jei norite paremti projektą, galite padėti padengti kūrimo ir infrastruktūros išlaidas.</string>
-    <string name="supporters_contributors_donate_button">Paremti „Nuvio“</string>
-    <string name="supporters_contributors_qr_title">Nuskaitykite, kad paremtumėte</string>
-    <string name="supporters_contributors_qr_subtitle">Atidarykite nuorodą telefone ir paremkite „Nuvio“.</string>
-    <string name="supporters_contributors_qr_hint">Nukreipkite kamerą į QR kodą arba naudokite žemiau esantį mygtuką.</string>
     <string name="supporters_contributors_back_button">Grįžti į informaciją</string>
-    <string name="supporters_tab">Rėmėjai</string>
-    <string name="contributors_tab">Pagalbininkai</string>
-    <string name="supporters_loading">Įkeliami rėmėjai…</string>
-    <string name="supporters_empty">Rėmėjų dar nerasta.</string>
-    <string name="supporters_error_title">Nepavyko įkelti rėmėjų</string>
-    <string name="supporters_no_message">Žinutė nepalikta.</string>
-    <string name="supporters_open_donations">Atidaryti paramos puslapį</string>
-    <string name="contributors_loading">Įkeliami „GitHub“ pagalbininkai…</string>
-    <string name="contributors_empty">Pagalbininkų dar nerasta.</string>
-    <string name="contributors_error_title">Nepavyko įkelti pagalbininkų</string>
-    <string name="contributors_total_contributions">Iš viso prisidėta: %1$d</string>
-    <string name="contributors_open_github">Atidaryti „GitHub“ profilį</string>
-    <string name="contributors_show_kofi_qr">Rodyti „Ko-fi“ QR</string>
-    <string name="contributors_hide_kofi_qr">Slėpti „Ko-fi“ QR</string>
-    <string name="contributors_profile_unavailable">„GitHub“ profilio nuoroda nepasiekiama.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Įkėlimo perdanga</string>
@@ -919,11 +890,6 @@
     <string name="layout_selection_continue">Tęsti</string>
 
     <!-- UpdatePromptDialog -->
-    <string name="update_title">Programos atnaujinimas</string>
-    <string name="update_downloading">Atsiunčiama…</string>
-    <string name="update_download">Atsisiųsti</string>
-    <string name="update_downloading_ellipsis">Atsiunčiama…</string>
-    <string name="update_unknown_sources">Leisti diegti iš nežinomų šaltinių</string>
     <!-- AccountScreen -->
     <string name="account_title">Paskyra</string>
     <string name="account_sign_in_description">Prisijunkite, kad sinchronizuotumėte biblioteką, žiūrėjimo pažangą, priedus ir įskiepius tarp įrenginių. Kai „Trakt“ neprijungta, biblioteka sinchronizuojama per „Nuvio Sync“. Žiūrėjimo pažangą galima sinchronizuoti per „Trakt“ arba „Nuvio Sync“.</string>
@@ -981,10 +947,6 @@
     <string name="settings_rounded_ui">Suapvalinta sąsaja</string>
     <string name="cd_expand_sidebar">Išskleisti šoninę juostą</string>
 
-    <string name="update_close">Uždaryti</string>
-    <string name="update_open_settings">Atidaryti nustatymus</string>
-    <string name="update_install">Įdiegti</string>
-    <string name="update_ignore">Ignoruoti</string>
     <string name="watchlist_added">Pridėta į žiūrėjimo sąrašą</string>
     <string name="watchlist_removed">Pašalinta iš žiūrėjimo sąrašo</string>
     <string name="playback_player_auto">Automatiškai (Geriausia turiniui)</string>
@@ -1232,20 +1194,6 @@
     <string name="settings_style_horizon_desc">Naršymo skirtukai viršuje</string>
     <string name="appearance_font_and_language">Šriftas ir kalba</string>
     <string name="appearance_font_and_language_subtitle">Pasirinkite visoje programoje naudojamą šriftą ir kalbą</string>
-    <string name="about_update_banner_title">Automatinis atnaujinimo pranešimas</string>
-    <string name="about_update_banner_subtitle">Rodyti pranešimą, kai yra nauja versija</string>
-    <string name="about_update_auto_install_title">Automatiškai įdiegti atnaujinimus</string>
-    <string name="about_update_auto_install_subtitle">Atsisiųsti naujas versijas fone ir įdiegti, kai įrenginys nenaudojamas</string>
-    <string name="about_update_auto_install_notice_title">Pranešti po automatinių atnaujinimų</string>
-    <string name="about_update_auto_install_notice_subtitle">Programai atsinaujinus, kitą kartą paleidus rodyti pranešimą</string>
-    <string name="about_update_channel_title">Atnaujinimų kanalas</string>
-    <string name="about_update_channel_subtitle">Pasirinkite gaunamų programos atnaujinimų tipą</string>
-    <string name="update_channel_stable">Stabilus</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Pasirinkite gaunamų atnaujinimų tipą</string>
-    <string name="update_channel_stable_description">Skirtas kasdieniam naudojimui.</string>
-    <string name="update_channel_beta_description">Ankstyvi atnaujinimai, kuriuose gali būti klaidų, neveikti funkcijos arba pasitaikyti netikėto veikimo.</string>
-    <string name="support_nuvio_name">Paremti „Nuvio“</string>
     <string name="about_licenses_attributions">Licencijos ir šaltiniai</string>
     <string name="about_licenses_attributions_subtitle">Duomenų šaltiniai, padėkos ir „Android“ licencijos</string>
     <string name="licenses_attributions_title">Licencijos ir šaltiniai</string>
@@ -1393,25 +1341,10 @@
     <string name="network_connection_offline">Neprisijungta</string>
     <string name="advanced_section_performance">Našumas ir naršymas</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
-    <string name="advanced_sentry_reports">„Sentry“ strigčių ataskaitos</string>
-    <string name="advanced_sentry_reports_subtitle">Siųsti strigčių ir ANR ataskaitas su saugiu kontekstu. Pagal numatytuosius nustatymus įjungta.</string>
     <string name="advanced_playback_issue_reports">Atkūrimo problemų ataskaitos</string>
     <string name="advanced_playback_issue_reports_subtitle">Rodyti pranešimo mygtukus atkuriant, ilgai įkeliant ir įvykus atkūrimo klaidai</string>
     <string name="advanced_player_stats_hud">Atkūrimo statistikos sluoksnis</string>
     <string name="advanced_player_stats_hud_subtitle">Srauto informacijoje rodyti mygtuką, kuriuo atkuriant įjungiami arba išjungiami CPU, atminties, buferio, bitų spartos ir temperatūros rodmenys</string>
-    <string name="sentry_enable_dialog_title">Įjungti strigčių ataskaitas?</string>
-    <string name="sentry_enable_dialog_subtitle">Strigčių ataskaitos padeda nustatyti konkretaus įrenginio klaidas neprašant jūsų atkartoti problemos su ADB žurnalais.</string>
-    <string name="sentry_disable_dialog_title">Išjungti strigčių ataskaitas?</string>
-    <string name="sentry_disable_dialog_subtitle">Apie būsimas šio įrenginio strigtis ir dabartinius ANR nebus pranešama. Dėl to konkretaus įrenginio klaidas gali būti daug sunkiau ištaisyti.</string>
-    <string name="sentry_help_title">Kaip tai padeda</string>
-    <string name="sentry_help_body">Ataskaitos grupuojamos pagal programos versiją, įrenginio modelį, „Android“ versiją ir steko pėdsaką, kad dažniausias strigtis būtų galima ištaisyti pirmiausia.</string>
-    <string name="sentry_sent_title">Siunčiama</string>
-    <string name="sentry_sent_body">Strigtys, dabartiniai ANR, steko pėdsakai, programos versija, komponavimo tipas ir variantas, įrenginio bei OS metaduomenys ir saugūs tinklo įvykių duomenys: metodas, serveris, kelias, būsena, trukmė ir išimties tipas.</string>
-    <string name="sentry_not_sent_title">Nesiunčiama</string>
-    <string name="sentry_not_sent_body">Slaptažodžiai, prieigos ir atnaujinimo prieigos raktai, užklausų ir atsakymų turinys, antraštės, slapukai, ekrano kopijos, rodinių hierarchija, seanso įrašas, neapdorota diagnostika ir srauto URL užklausos arba fragmento reikšmės.</string>
-    <string name="sentry_keep_enabled">Palikti įjungtą</string>
-    <string name="sentry_turn_off">Išjungti</string>
-    <string name="sentry_turn_on">Įjungti</string>
     <string name="advanced_section_cache">Podėlis</string>
     <string name="advanced_section_startup">Paleidimas ir išėjimas</string>
     <string name="advanced_section_network_tests">Tinklo testai</string>
@@ -1455,10 +1388,6 @@
     <string name="action_apply">Taikyti</string>
     <string name="sub_opacity">Nepermatomumas</string>
     <string name="action_back">Grįžti</string>
-    <string name="supporters_contributors_donation_progress_title">Šio mėnesio serverio ir priežiūros išlaidos</string>
-    <string name="supporters_contributors_donation_progress_complete">Padengta. Papildoma parama skiriama kūrimui.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Pasiekus 100%, papildoma parama skiriama kūrimui.</string>
-    <string name="supporters_contributors_loading_donation_progress">Įkeliama finansavimo eiga...</string>
     <string name="supporter_membership_title">„Nuvio“ rėmėjo narystė</string>
     <string name="supporter_membership_description">Parama „Nuvio“ padeda padengti infrastruktūros ir tolesnio kūrimo išlaidas, o pagrindinės funkcijos visiems lieka nemokamos.</string>
     <string name="supporter_membership_view">Peržiūrėti narystę</string>
@@ -1479,17 +1408,6 @@
     <string name="supporter_membership_scan_manage">Nuskaitykite norėdami tvarkyti narystę</string>
     <string name="supporter_membership_scan_manage_description">Atidarykite „Patreon“ narystės nustatymus telefone.</string>
     <string name="cd_membership_qr">Narystės puslapio QR kodas</string>
-    <string name="sponsors_tab">Paramos teikėjai</string>
-    <string name="supporters_level_supporter">Rėmėjas</string>
-    <string name="supporters_level_supporter_plus">Rėmėjas+</string>
-    <string name="supporters_since">Remia „Nuvio“ nuo %1$s</string>
-    <string name="supporters_since_unknown">Remia „Nuvio“</string>
-    <string name="sponsors_loading">Įkeliami paramos teikėjai…</string>
-    <string name="sponsors_empty">Paramos teikėjų dar nerasta.</string>
-    <string name="sponsors_error_title">Nepavyko įkelti paramos teikėjų</string>
-    <string name="sponsors_detail_copy">Paramos teikėjai padeda „Nuvio“ projektui remdami įvairias jo kūrimo sritis.</string>
-    <string name="sponsors_channel_unavailable">Paramos teikėjo kanalas nepasiekiamas.</string>
-    <string name="sponsors_open_channel">Atidaryti paramos teikėjo kanalą</string>
     <string name="playback_section_player_title">Grotuvas</string>
     <string name="playback_section_player_title_desc">Numatytasis grotuvas, vidinis variklis ir atsarginis pasirinkimas įvykus klaidai.</string>
     <string name="playback_section_stream_selection">Srauto pasirinkimas</string>
@@ -2471,25 +2389,11 @@
     <string name="cast_detail_born">Gimė: %1$s</string>
     <string name="cast_detail_born_died">Gimė: %1$s — †%2$s</string>
     <string name="cast_detail_age">amžius: %1$d</string>
-    <string name="update_available">Yra atnaujinimas</string>
-    <string name="update_downloading_progress">Atsisiunčiama %1$d%%</string>
-    <string name="update_preparing_download">Ruošiamasi atsisiųsti</string>
-    <string name="update_release_notes">Atnaujinimo aprašas</string>
-    <string name="update_no_release_notes">Atnaujinimo aprašas nepateiktas.</string>
-    <string name="update_latest_version">Naudojate naujausią versiją.</string>
     <string name="audio_dv_title">DV7 – HEVC pakaitalas</string>
     <string name="audio_dv_sub">Įrenginiuose, kurių aparatinė įranga nepalaiko DV, pakeisti „Dolby Vision Profile 7“ į standartinį HEVC</string>
     <string name="nav_movies">Filmai</string>
     <string name="nav_series">Serialai</string>
     <string name="action_select">Pasirinkti</string>
-    <string name="update_checking">Ieškoma atnaujinimų…</string>
-    <string name="update_waiting_for_stable">Gausite kitą stabilią versiją, kai ji pasirodys</string>
-    <string name="update_download_complete">Atsisiuntimas baigtas. Galima įdiegti.</string>
-    <string name="update_installed_automatically">Atnaujinta automatiškai, kai įrenginys buvo nenaudojamas</string>
-    <string name="update_up_to_date">Sistema atnaujinta. Naujausi pakeitimai:</string>
-    <string name="update_error_check_failed">Nepavyko patikrinti atnaujinimų</string>
-    <string name="update_error_download_failed">Nepavyko atsisiųsti</string>
-    <string name="update_error_apk_missing">Atsisiųsto failo nėra</string>
     <string name="profile_pin_save_error">Nepavyko išsaugoti PIN kodo. Bandykite dar kartą.</string>
     <string name="profile_pin_locked">Profilis užrakintas. Bandykite dar kartą po %1$d s.</string>
     <string name="profile_pin_invalid">Neteisingas PIN kodas. Bandykite dar kartą.</string>
@@ -2579,7 +2483,6 @@
     <string name="cd_clear_search">Išvalyti paiešką</string>
     <string name="cd_voice_search">Paieška balsu</string>
     <string name="cd_donation_qr">Paramos QR kodas</string>
-    <string name="cd_contributor_qr">Pagalbininko paramos QR kodas</string>
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
     <string name="cd_qr_login">Prisijungimo QR kodas</string>
@@ -3034,15 +2937,6 @@
     <string name="web_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
     <string name="web_error_invalid_request_body">Netinkamas užklausos turinys</string>
     <string name="language_english">Anglų</string>
-    <string name="supporters_error_load">Nepavyko įkelti rėmėjų.</string>
-    <string name="contributors_error_load">Nepavyko įkelti prisidėjusiųjų.</string>
-    <string name="sponsors_error_load">Nepavyko įkelti paramos teikėjų.</string>
-    <string name="contributors_error_api_not_configured">Prisidėjusiųjų API nesukonfigūruota.</string>
-    <string name="contributors_error_api_http">Prisidėjusiųjų API klaida: %1$d</string>
-    <string name="supporters_error_api_http">Aukų API klaida: %1$d</string>
-    <string name="sponsors_error_api_http">Paramos teikėjų API klaida: %1$d</string>
-    <string name="contributor_role_translator">Vertėjas</string>
-    <string name="contributor_role_maintainer">Prižiūrėtojas</string>
     <string name="network_error_empty_response_body">Tuščias atsakymo turinys</string>
     <string name="network_error_unknown">Įvyko nežinoma klaida</string>
     <string name="network_fast_error_script_path_missing">fast.com: scenarijaus kelias nerastas</string>

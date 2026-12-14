@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Continue Watching</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Movies</string>
@@ -351,12 +350,8 @@
     <string name="about_subtitle">Informationen zur App, Updates und rechtliche Hinweise</string>
     <string name="about_made_with_love">Mit ❤️ von Tapframe und Freunden erstellt</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_check_updates">Nach Updates suchen</string>
-    <string name="about_check_updates_subtitle">Neueste Version herunterladen</string>
     <string name="about_privacy_policy">Datenschutzerklärung</string>
     <string name="about_privacy_policy_subtitle">Unsere Datenschutzerklärung anzeigen</string>
-    <string name="about_supporters_contributors">Unterstützer und Mitwirkende</string>
-    <string name="about_supporters_contributors_subtitle">Offene Anerkennung und Projekt-Credits</string>
     <string name="about_licenses_attributions">Lizenzen &amp; Quellen</string>
     <string name="about_licenses_attributions_subtitle">Data sources, acknowledgements, and Android licenses</string>
     <string name="licenses_attributions_title">Lizenzen &amp; Quellen</string>
@@ -513,38 +508,7 @@
     <string name="action_none">Keine</string>
     <string name="action_close">Schließen</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Unterstützer und Mitwirkende</string>
-    <string name="supporters_contributors_subtitle">Die Menschen, die Nuvio unterstützen, und die Mitwirkenden, die es für TV und Smartphones entwickeln.</string>
-    <string name="supporters_contributors_supporters_copy">Unterstützer und Spender tragen dazu bei, das Projekt am Laufen zu halten, die Infrastruktur zu finanzieren und Raum für ambitionierte Funktionen zu schaffen.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio bleibt kostenlos und Open Source. Wenn Sie das Projekt unterstützen möchten, können Sie dazu beitragen, die damit verbundenen Zeit- und Infrastrukturkosten zu decken.</string>
-    <string name="supporters_contributors_donate_button">Spenden Sie an Nuvio</string>
-    <string name="supporters_contributors_qr_title">Zum Spenden scannen</string>
-    <string name="supporters_contributors_qr_subtitle">Öffnen Sie den Link auf Ihrem Smartphone, um Nuvio zu unterstützen.</string>
-    <string name="supporters_contributors_qr_hint">Richten Sie Ihre Kamera auf den QR-Code oder verwenden Sie die Schaltfläche unten.</string>
     <string name="supporters_contributors_back_button">Zurück zu den Details</string>
-    <string name="supporters_tab">Unterstützer</string>
-    <string name="sponsors_tab">Sponsoren</string>
-    <string name="contributors_tab">Mitwirkende</string>
-    <string name="supporters_loading">Unterstützer werden geladen…</string>
-    <string name="supporters_empty">Es wurden noch keine Unterstützer gefunden.</string>
-    <string name="supporters_error_title">Unterstützer konnten nicht geladen werden</string>
-    <string name="supporters_no_message">Keine Nachricht geteilt.</string>
-    <string name="supporters_open_donations">Spendenseite öffnen</string>
-    <string name="sponsors_loading">Lade Sponsoren…</string>
-    <string name="sponsors_empty">Keine Sponsoren gefunden.</string>
-    <string name="sponsors_error_title">Sponsoren konnten nicht geladen werden</string>
-    <string name="sponsors_detail_copy">Sponsoren helfen dabei, dass Nuvio stetig weiterentwickelt werden kann.</string>
-    <string name="sponsors_channel_unavailable">Sponsoren-Kanal nicht verfügbar.</string>
-    <string name="sponsors_open_channel">Sponsoren-Kanal öffnen</string>
-    <string name="contributors_loading">GitHub-Mitwirkende werden geladen…</string>
-    <string name="contributors_empty">Es wurden noch keine Mitwirkenden gefunden.</string>
-    <string name="contributors_error_title">Beitragende konnten nicht geladen werden</string>
-    <string name="contributors_total_contributions">%1$d Beiträge insgesamt</string>
-    <string name="contributors_open_github">GitHub-Profil öffnen</string>
-    <string name="contributors_show_kofi_qr">Ko-fi-QR-Code anzeigen</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi-QR-Code ausblenden</string>
-    <string name="contributors_profile_unavailable">GitHub-Profil-Link nicht verfügbar.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Lade-Overlay</string>
@@ -1547,11 +1511,6 @@
     <string name="layout_selection_continue">Weiter</string>
 
     <!-- UpdatePromptDialog -->
-    <string name="update_title">App-Aktualisierung</string>
-    <string name="update_downloading">Update wird heruntergeladen</string>
-    <string name="update_download">Herunterladen</string>
-    <string name="update_downloading_ellipsis">Herunterladen…</string>
-    <string name="update_unknown_sources">Installationen aus unbekannten Quellen zulassen, um fortzufahren.</string>
     <!-- AccountScreen -->
     <string name="account_title">Konto</string>
     <string name="account_sign_in_description">Melden Sie sich an, um Ihre Bibliothek, Ihren Fortschritt, Add-ons und Plugins auf allen Geräten zu synchronisieren. Die Bibliothekssynchronisierung verwendet Nuvio Sync, wenn Trakt nicht verbunden ist, und der Fortschritt kann entweder mit Trakt oder Nuvio Sync angezeigt werden.</string>
@@ -1612,13 +1571,6 @@
     <string name="settings_rounded_ui">Abgerundete Benutzeroberfläche</string>
     <string name="cd_expand_sidebar">Seitenleiste erweitern</string>
 
-    <string name="update_checking">Auf Updates prüfen…</string>
-    <string name="update_download_complete">Update heruntergeladen. Bereit zum Installieren.</string>
-    <string name="update_up_to_date">System ist aktuell. Letzte Änderungen:</string>
-    <string name="update_close">Schließen</string>
-    <string name="update_open_settings">Einstellungen öffnen</string>
-    <string name="update_install">Installieren</string>
-    <string name="update_ignore">Ignorieren</string>
     <string name="watchlist_added">Zur Beobachtungsliste hinzugefügt</string>
     <string name="watchlist_removed">Aus Beobachtungsliste entfernt</string>
 
@@ -1763,7 +1715,6 @@
     <string name="cd_open_discover">Open discover</string>
     <string name="cd_voice_search">Sprachsuche</string>
     <string name="cd_donation_qr">Donation QR code</string>
-    <string name="cd_contributor_qr">Contributor support QR code</string>
     <string name="cd_expand">Expand %1$s</string>
     <string name="cd_collapse">Collapse %1$s</string>
     <string name="cd_qr_login">QR login code</string>
@@ -2198,17 +2149,8 @@
     <string name="language_english">English</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Unable to load supporters.</string>
-    <string name="contributors_error_load">Unable to load contributors.</string>
-    <string name="sponsors_error_load">Unable to load sponsors.</string>
-    <string name="contributors_error_api_not_configured">Contributors API is not configured.</string>
-    <string name="contributors_error_api_http">Contributors API error: %1$d</string>
-    <string name="supporters_error_api_http">Donations API error: %1$d</string>
-    <string name="sponsors_error_api_http">Sponsors API error: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Translator</string>
-    <string name="contributor_role_maintainer">Maintainer</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Empty response body</string>

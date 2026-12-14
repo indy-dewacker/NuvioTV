@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="type_movie">Film</string>
     <string name="type_series">Serie</string>
     <string name="type_unknown">Ukjent</string>
@@ -207,12 +206,8 @@
     <string name="about_subtitle">Appinformasjon, oppdateringer og juridiske lenker</string>
     <string name="about_made_with_love">Laget med ❤️ av Tapframe og venner</string>
     <string name="about_version">Versjon %1$s</string>
-    <string name="about_check_updates">Se etter oppdateringer</string>
-    <string name="about_check_updates_subtitle">Last ned siste versjon</string>
     <string name="about_privacy_policy">Personvernerklæring</string>
     <string name="about_privacy_policy_subtitle">Se vår personvernerklæring</string>
-    <string name="about_supporters_contributors">Støttespillere &amp; bidragsytere</string>
-    <string name="about_supporters_contributors_subtitle">Åpen anerkjennelse og prosjektkreditter</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Konto</string>
@@ -263,31 +258,7 @@
     <string name="action_none">Ingen</string>
     <string name="action_close">Lukk</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Støttespillere &amp; bidragsytere</string>
-    <string name="supporters_contributors_subtitle">Menneskene som støtter Nuvio og bidragsytere som bygger det på TV og mobil.</string>
-    <string name="supporters_contributors_supporters_copy">Støttespillere og donorer hjelper til med å holde prosjektet i gang, finansiere infrastruktur og gjøre plass for ambisiøse funksjoner.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio vil forbli gratis og åpen kildekode. Hvis du vil støtte prosjektet, kan du donere for å dekke kostnadene for infrastrukturen bak det.</string>
-    <string name="supporters_contributors_donate_button">Doner til Nuvio</string>
-    <string name="supporters_contributors_qr_title">Skann for å donere</string>
-    <string name="supporters_contributors_qr_subtitle">Åpne lenken på telefonen din for å støtte Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Pek kameraet på QR-koden eller bruk knappen nedenfor.</string>
     <string name="supporters_contributors_back_button">Tilbake til detaljer</string>
-    <string name="supporters_tab">Støttespillere</string>
-    <string name="contributors_tab">Bidragsytere</string>
-    <string name="supporters_loading">Laster støttespillere…</string>
-    <string name="supporters_empty">Ingen støttespillere funnet ennå.</string>
-    <string name="supporters_error_title">Kunne ikke laste støttespillere</string>
-    <string name="supporters_no_message">Ingen melding delt.</string>
-    <string name="supporters_open_donations">Åpne doneringssiden</string>
-    <string name="contributors_loading">Laster GitHub-bidragsytere…</string>
-    <string name="contributors_empty">Ingen bidragsytere funnet ennå.</string>
-    <string name="contributors_error_title">Kunne ikke laste bidragsytere</string>
-    <string name="contributors_total_contributions">%1$d totale bidrag</string>
-    <string name="contributors_open_github">Åpne GitHub-profil</string>
-    <string name="contributors_show_kofi_qr">Vis Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Skjul Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">GitHub-profillenke utilgjengelig.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Lastingoverlegg</string>
@@ -1039,11 +1010,6 @@
     <string name="layout_selection_continue">Fortsett</string>
 
     <!-- UpdatePromptDialog -->
-    <string name="update_title">Appoppdatering</string>
-    <string name="update_downloading">Laster ned oppdatering</string>
-    <string name="update_download">Last ned</string>
-    <string name="update_downloading_ellipsis">Laster ned…</string>
-    <string name="update_unknown_sources">Tillat installasjon fra ukjente kilder for å fortsette.</string>
     <!-- AccountScreen -->
     <string name="account_title">Konto</string>
     <string name="account_sign_in_description">Logg inn for å synkronisere biblioteket, seeframgang, tillegg og programtillegg på tvers av enheter. Biblioteksynk bruker Nuvio Sync når Trakt ikke er tilkoblet, og seeframgang kan bruke enten Trakt eller Nuvio Sync.</string>
@@ -1101,13 +1067,6 @@
     <string name="settings_rounded_ui">Avrundet brukergrensesnitt</string>
     <string name="cd_expand_sidebar">Utvid sidestolpe</string>
 
-    <string name="update_checking">Søker etter oppdateringer…</string>
-    <string name="update_download_complete">Nedlasting ferdig. Klar til å installere.</string>
-    <string name="update_up_to_date">Systemet er oppdatert. Siste endringer:</string>
-    <string name="update_close">Lukk</string>
-    <string name="update_open_settings">Åpne innstillinger</string>
-    <string name="update_install">Installer</string>
-    <string name="update_ignore">Ignorer</string>
     <string name="watchlist_added">Lagt til ønskelisten</string>
     <string name="watchlist_removed">Fjernet fra ønskelisten</string>
     <string name="playback_player_auto">Automatisk (Best for innhold)</string>

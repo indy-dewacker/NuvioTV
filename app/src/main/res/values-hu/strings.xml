@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Nézés folytatása</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmek</string>
@@ -426,28 +425,8 @@
     <string name="about_subtitle">Információk, frissítések és jogi nyilatkozatok</string>
     <string name="about_made_with_love">❤️-vel készítette Tapframe és barátai</string>
     <string name="about_version">Verzió: %1$s</string>
-    <string name="about_update_banner_title">Automatikus frissítési sáv</string>
-    <string name="about_update_banner_subtitle">Sáv megjelenítése, ha új verzió elérhető</string>
-    <string name="about_update_auto_install_title">Frissítések automatikus telepítése</string>
-    <string name="about_update_auto_install_subtitle">Az új verziók letöltése a háttérben, majd telepítésük, amikor az eszköz tétlen</string>
-    <string name="about_update_auto_install_notice_title">Értesítés az automatikus frissítés után</string>
-    <string name="about_update_auto_install_notice_subtitle">Értesítési sáv megjelenítése a következő indításkor, miután az alkalmazás automatikusan frissült</string>
-    <string name="about_update_optimize_install_title">Frissítések optimalizálása telepítéskor</string>
-    <string name="about_update_optimize_install_subtitle">Gyorsabb első indítás frissítés után, de az alkalmazás telepítés közben körülbelül egy percre bezárul. Kapcsold ki, ha inkább az Android telepítőképernyőjét használnád</string>
-    <string name="about_update_channel_title">Frissítési csatorna</string>
-    <string name="about_update_channel_subtitle">Válaszd ki, milyen alkalmazásfrissítéseket szeretnél kapni</string>
-    <string name="about_check_updates">Frissítések keresése</string>
-    <string name="about_check_updates_subtitle">A legújabb verzió letöltése</string>
-    <string name="update_channel_stable">Stabil</string>
-    <string name="update_channel_beta">Béta</string>
-    <string name="update_channel_dialog_subtitle">Válaszd ki, milyen frissítéseket szeretnél kapni</string>
-    <string name="update_channel_stable_description">Mindennapi használatra javasolt.</string>
-    <string name="update_channel_beta_description">Korai frissítések, amelyek hibásak lehetnek, elronthatnak egyes funkciókat, vagy váratlanul viselkedhetnek.</string>
     <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="about_privacy_policy_subtitle">Adatvédelmi irányelvek megtekintése</string>
-    <string name="support_nuvio_name">Nuvio támogatása</string>
-    <string name="about_supporters_contributors">Nuvio támogatása</string>
-    <string name="about_supporters_contributors_subtitle">Támogasd a projektet, és nézd meg a közösségi közreműködőket</string>
     <string name="about_licenses_attributions">Licencek és köszönetnyilvánítások</string>
     <string name="about_licenses_attributions_subtitle">Adatforrások, köszönetnyilvánítások és Android licencek</string>
     <string name="licenses_attributions_title">Licencek és köszönetnyilvánítások</string>
@@ -627,25 +606,10 @@
     <string name="network_connection_offline">Nem elérhető</string>
     <string name="advanced_section_performance">Teljesítmény és navigáció</string>
     <string name="advanced_section_diagnostics">Diagnosztika</string>
-    <string name="advanced_sentry_reports">Sentry-összeomlási jelentések</string>
-    <string name="advanced_sentry_reports_subtitle">Összeomlás- és lefagyásjelentések (ANR) küldése, csak biztonságos környezeti adatokkal. Alapértelmezés szerint be van kapcsolva.</string>
     <string name="advanced_playback_issue_reports">Lejátszási hibajelentések</string>
     <string name="advanced_playback_issue_reports_subtitle">Hibajelentő gombok megjelenítése lejátszás közben, hosszú betöltésnél és lejátszási hibáknál</string>
     <string name="advanced_player_stats_hud">Lejátszási adatok a képernyőn</string>
     <string name="advanced_player_stats_hud_subtitle">A streamadatoknál lévő gombbal lejátszás közben megjelenítheted vagy elrejtheted a CPU-, memória-, puffer-, bitráta- és hőmérsékletadatokat.</string>
-    <string name="sentry_enable_dialog_title">Bekapcsolod az összeomlási jelentéseket?</string>
-    <string name="sentry_enable_dialog_subtitle">Az összeomlási jelentések segítenek azonosítani az eszközspecifikus hibákat anélkül, hogy ADB-naplókkal kellene reprodukálnod a hibát.</string>
-    <string name="sentry_disable_dialog_title">Kikapcsolod az összeomlási jelentéseket?</string>
-    <string name="sentry_disable_dialog_subtitle">Az eszköz többé nem küld jelentést az összeomlásokról és a lefagyásokról (ANR). Ez jelentősen megnehezítheti az eszközspecifikus hibák javítását.</string>
-    <string name="sentry_help_title">Miben segít?</string>
-    <string name="sentry_help_body">A jelentéseket alkalmazásverzió, eszközmodell, Android-verzió és veremkivonat (stack trace) alapján csoportosítjuk, így először a leggyakoribb valós összeomlásokat javíthatjuk ki.</string>
-    <string name="sentry_sent_title">Elküldött adatok</string>
-    <string name="sentry_sent_body">Összeomlások, jelenlegi ANR-ek, veremkivonatok, alkalmazásverzió, build típusa, flavor, eszköz- és OS-metaadatok, valamint biztonságos hálózati nyomkövetési adatok (breadcrumbs): metódus, hoszt, útvonal, státusz, időtartam és kivétel típusa.</string>
-    <string name="sentry_not_sent_title">Nem küldött adatok</string>
-    <string name="sentry_not_sent_body">Jelszavak, hozzáférési tokenek, frissítési tokenek, kérések és válaszok törzsei, fejlécek, sütik, képernyőképek, nézethierarchia, munkamenet-visszajátszás, nyers diagnosztika, valamint a stream-URL-ek lekérdezési (query) és töredék (fragment) értékei.</string>
-    <string name="sentry_keep_enabled">Maradjon bekapcsolva</string>
-    <string name="sentry_turn_off">Kikapcsolás</string>
-    <string name="sentry_turn_on">Bekapcsolás</string>
     <string name="advanced_section_cache">Gyorsítótár</string>
     <string name="advanced_section_startup">Indítás és kilépés</string>
     <string name="advanced_section_network_tests">Hálózati tesztek</string>
@@ -705,18 +669,6 @@
     <string name="action_back">Vissza</string>
     <string name="action_close">Bezárás</string>
 
-    <string name="supporters_contributors_title">Nuvio támogatása</string>
-    <string name="supporters_contributors_subtitle">A Nuvio támogatói, valamint a TV-s és mobil platformokon dolgozó közreműködők.</string>
-    <string name="supporters_contributors_supporters_copy">A támogatók és az adományozók segítenek a projekt fenntartásában, az infrastruktúra finanszírozásában és az ambiciózus funkciók megvalósításában.</string>
-    <string name="supporters_contributors_donate_copy">A Nuvio ingyenes és nyílt forráskódú marad. Ha szeretnéd támogatni a projektet, segíthetsz a ráfordított idő és az infrastruktúra költségeinek fedezésében.</string>
-    <string name="supporters_contributors_donation_progress_title">E hónap szerver- és üzemeltetési költsége</string>
-    <string name="supporters_contributors_donation_progress_complete">Fedezve. A további támogatás mostantól a fejlesztésre jut.</string>
-    <string name="supporters_contributors_donation_progress_remaining">A 100% elérése után a további támogatás a fejlesztésre jut.</string>
-    <string name="supporters_contributors_loading_donation_progress">A gyűjtés állásának betöltése...</string>
-    <string name="supporters_contributors_donate_button">Nuvio támogatása</string>
-    <string name="supporters_contributors_qr_title">Beolvasás a támogatáshoz</string>
-    <string name="supporters_contributors_qr_subtitle">Nyisd meg a linket a telefonodon, és támogasd a Nuviót.</string>
-    <string name="supporters_contributors_qr_hint">Irányítsd a kamerád a QR-kódra, vagy használd az alábbi gombot.</string>
     <string name="supporters_contributors_back_button">Vissza a részletekhez</string>
     <string name="supporter_membership_title">Nuvio-támogatói tagság</string>
     <string name="supporter_membership_description">A Nuvio támogatása segít fedezni az infrastruktúra és a folyamatos fejlesztés költségeit, miközben az alapfunkciók mindenki számára ingyenesek maradnak.</string>
@@ -738,32 +690,6 @@
     <string name="supporter_membership_scan_manage">Tagság kezelése QR-kóddal</string>
     <string name="supporter_membership_scan_manage_description">Nyisd meg a Patreon-tagsági beállításokat a telefonodon.</string>
     <string name="cd_membership_qr">A tagsági oldal QR-kódja</string>
-    <string name="supporters_tab">Támogatók</string>
-    <string name="sponsors_tab">Szponzorok</string>
-    <string name="contributors_tab">Közreműködők</string>
-    <string name="supporters_loading">Támogatók betöltése...</string>
-    <string name="supporters_empty">Még nincsenek támogatók.</string>
-    <string name="supporters_error_title">A támogatók betöltése sikertelen</string>
-    <string name="supporters_no_message">Nem érkezett üzenet.</string>
-    <string name="supporters_level_supporter">Támogató</string>
-    <string name="supporters_level_supporter_plus">Támogató+</string>
-    <string name="supporters_since">A Nuvio támogatója %1$s óta</string>
-    <string name="supporters_since_unknown">A Nuvio büszke támogatója</string>
-    <string name="supporters_open_donations">Támogatási oldal megnyitása</string>
-    <string name="sponsors_loading">Szponzorok betöltése...</string>
-    <string name="sponsors_empty">Még nincsenek szponzorok.</string>
-    <string name="sponsors_error_title">A szponzorok betöltése sikertelen</string>
-    <string name="sponsors_detail_copy">A szponzorok a fejlesztés különböző területeinek támogatásával segítenek előrevinni a Nuviót.</string>
-    <string name="sponsors_channel_unavailable">A szponzorációs csatorna nem érhető el.</string>
-    <string name="sponsors_open_channel">Szponzorációs csatorna megnyitása</string>
-    <string name="contributors_loading">GitHub közreműködők betöltése...</string>
-    <string name="contributors_empty">Még nincsenek közreműködők.</string>
-    <string name="contributors_error_title">A közreműködők betöltése sikertelen</string>
-    <string name="contributors_total_contributions">Összesen %1$d hozzájárulás</string>
-    <string name="contributors_open_github">GitHub profil megnyitása</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QR-kód megjelenítése</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QR-kód elrejtése</string>
-    <string name="contributors_profile_unavailable">A GitHub profil linkje nem érhető el.</string>
     <string name="playback_section_player_title">Lejátszó</string>
     <string name="playback_section_player_title_desc">Alapértelmezett lejátszó, belső lejátszómotor és váltás hiba esetén.</string>
     <string name="playback_section_stream_selection">Stream-választás</string>
@@ -2548,17 +2474,6 @@
     <string name="layout_selection_subtitle">Válaszd ki a kezdőképernyő elrendezését</string>
     <string name="layout_selection_continue">Folytatás</string>
 
-    <string name="update_title">Alkalmazásfrissítés</string>
-    <string name="update_available">Frissítés elérhető</string>
-    <string name="update_downloading">Frissítés letöltése</string>
-    <string name="update_download">Letöltés</string>
-    <string name="update_downloading_ellipsis">Letöltés...</string>
-    <string name="update_downloading_progress">Letöltés %1$d%%</string>
-    <string name="update_preparing_download">Letöltés előkészítése</string>
-    <string name="update_release_notes">Kiadási megjegyzések</string>
-    <string name="update_no_release_notes">Ehhez a verzióhoz nincsenek kiadási megjegyzések.</string>
-    <string name="update_latest_version">A legfrissebb verziót használod.</string>
-    <string name="update_unknown_sources">A folytatáshoz engedélyezd a telepítést ismeretlen forrásokból.</string>
     <!-- AccountScreen -->
     <string name="account_title">Fiók</string>
     <string name="account_sign_in_description">Jelentkezz be a könyvtár, a megtekintési előrehaladás, a kiegészítők és a bővítmények eszközök közötti szinkronizálásához. Ha a Trakt nincs csatlakoztatva, a könyvtár a Nuvio Synccel szinkronizálódik, a megtekintési előrehaladáshoz pedig a Trakt és a Nuvio Sync is használható.</string>
@@ -2614,26 +2529,7 @@
     <string name="settings_rounded_ui">Lekerekített felület</string>
     <string name="cd_expand_sidebar">Oldalsáv kibontása</string>
 
-    <string name="update_checking">Frissítések keresése...</string>
-    <string name="update_waiting_for_stable">Amint megjelenik a következő stabil kiadás, megkapod</string>
-    <string name="update_download_complete">A letöltés befejeződött. Telepítésre kész.</string>
-    <string name="update_ready_closes">A letöltés befejeződött. Az alkalmazás bezárul, amíg a frissítés települ, ez egy percig is tarthat. Utána nyisd meg újra.</string>
-    <string name="update_ready_closes_and_reopens">A letöltés befejeződött. Az alkalmazás bezárul, amíg a frissítés települ, majd magától újra megnyílik. Ez egy percig is tarthat.</string>
-    <string name="update_installed_automatically">Automatikusan frissítve, amíg az eszköz tétlen volt</string>
-    <string name="update_up_to_date">A rendszer naprakész. Legújabb változások:</string>
-    <string name="update_close">Bezárás</string>
-    <string name="update_open_settings">Beállítások megnyitása</string>
-    <string name="update_install">Telepítés</string>
-    <string name="update_optimized_install_title">Az alkalmazás bezárul a frissítés közben</string>
-    <string name="update_optimized_install_message">Bekapcsolt optimalizált telepítésnél az alkalmazás bezárul, amíg az Android telepíti és optimalizálja a frissítést, és ennek befejezéséig nem nyitható meg. Ez körülbelül egy percig tarthat. Ez normális: várj, majd nyisd meg újra az alkalmazást.</string>
-    <string name="update_optimized_install_message_reopens">Bekapcsolt optimalizált telepítésnél az alkalmazás bezárul, amíg az Android telepíti és optimalizálja a frissítést, és ennek befejezéséig nem nyitható meg. Ez körülbelül egy percig tarthat. Ez normális: az alkalmazás magától újra megnyílik, amint végzett.</string>
-    <string name="update_use_system_installer">Android-telepítő használata optimalizálás nélkül</string>
-    <string name="update_ignore">Kihagyás</string>
 
-    <!-- Update flow errors -->
-    <string name="update_error_check_failed">Frissítés ellenőrzése sikertelen</string>
-    <string name="update_error_download_failed">Letöltés sikertelen</string>
-    <string name="update_error_apk_missing">A letöltött fájl hiányzik</string>
 
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Nem sikerült menteni a PIN-kódot. Próbáld újra.</string>
@@ -2759,7 +2655,6 @@
     <string name="cd_clear_search">Keresés törlése</string>
     <string name="cd_voice_search">Hangalapú keresés</string>
     <string name="cd_donation_qr">Támogatási QR-kód</string>
-    <string name="cd_contributor_qr">Közreműködői támogatási QR-kód</string>
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
     <string name="cd_qr_login">QR-kódos bejelentkezés</string>
@@ -3260,17 +3155,8 @@
     <string name="language_english">Angol</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">A támogatók betöltése sikertelen.</string>
-    <string name="contributors_error_load">A közreműködők betöltése sikertelen.</string>
-    <string name="sponsors_error_load">A szponzorok betöltése sikertelen.</string>
-    <string name="contributors_error_api_not_configured">A közreműködők API nincs konfigurálva.</string>
-    <string name="contributors_error_api_http">Közreműködők API hiba: %1$d</string>
-    <string name="supporters_error_api_http">Adományok API hiba: %1$d</string>
-    <string name="sponsors_error_api_http">Szponzorok API hiba: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Fordító</string>
-    <string name="contributor_role_maintainer">Karbantartó</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Üres választörzs (body)</string>

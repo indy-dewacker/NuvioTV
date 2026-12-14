@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">המשך צפייה</string>
     <string name="type_movie">סרט</string>
     <string name="type_movies">סרטים</string>
@@ -430,28 +429,8 @@
     <string name="about_subtitle">מידע על האפליקציה, עדכונים וקישורים משפטיים</string>
     <string name="about_made_with_love">נוצר באהבה ❤️ על ידי Tapframe וחברים</string>
     <string name="about_version">גרסה &#x200E;%1$s</string>
-    <string name="about_update_banner_title">באנר עדכון אוטומטי</string>
-    <string name="about_update_banner_subtitle">הצגת באנר כאשר גרסה חדשה זמינה</string>
-    <string name="about_update_auto_install_title">התקנת עדכונים אוטומטית</string>
-    <string name="about_update_auto_install_subtitle">הורדת גרסאות חדשות ברקע והתקנתן כשהמכשיר במצב סרק</string>
-    <string name="about_update_auto_install_notice_title">הודעה לאחר עדכונים אוטומטיים</string>
-    <string name="about_update_auto_install_notice_subtitle">הצגת באנר בהפעלה הבאה לאחר שהאפליקציה מתעדכנת בעצמה</string>
-    <string name="about_update_optimize_install_title">אופטימיזציית עדכונים בזמן ההתקנה</string>
-    <string name="about_update_optimize_install_subtitle">הפעלה ראשונה מהירה יותר לאחר עדכון, אך האפליקציה נסגרת למשך כדקה בזמן ההתקנה. יש לכבות כדי להשתמש במקום זאת במסך ההתקנה של Android.</string>
-    <string name="about_update_channel_title">ערוץ עדכון</string>
-    <string name="about_update_channel_subtitle">בחירת ערוץ העדכונים המועדף</string>
-    <string name="about_check_updates">בדיקת עדכונים</string>
-    <string name="about_check_updates_subtitle">הורדת הגרסה האחרונה</string>
-    <string name="update_channel_stable">יציב</string>
-    <string name="update_channel_beta">בטא</string>
-    <string name="update_channel_dialog_subtitle">בחירת סוג העדכונים הרצוי לקבלה</string>
-    <string name="update_channel_stable_description">מיועד לשימוש יומיומי.</string>
-    <string name="update_channel_beta_description">עדכונים מוקדמים שעלולים לכלול תקלות, לפגוע בתכונות או להתנהג בצורה לא צפויה.</string>
     <string name="about_privacy_policy">מדיניות פרטיות</string>
     <string name="about_privacy_policy_subtitle">צפייה במדיניות הפרטיות שלנו</string>
-    <string name="support_nuvio_name">תמיכה ב-Nuvio</string>
-    <string name="about_supporters_contributors">תומכים ותורמים</string>
-    <string name="about_supporters_contributors_subtitle">הכרה ציבורית וקרדיטים לפרויקט</string>
     <string name="about_licenses_attributions">רישיונות וקרדיטים</string>
     <string name="about_licenses_attributions_subtitle">מקורות מידע, תודות ורישיונות Android</string>
     <string name="licenses_attributions_title">רישיונות וקרדיטים</string>
@@ -631,25 +610,10 @@
     <string name="network_connection_offline">אין חיבור</string>
     <string name="advanced_section_performance">ביצועים וניווט</string>
     <string name="advanced_section_diagnostics">אבחון</string>
-    <string name="advanced_sentry_reports">דוחות קריסה של Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">שליחת דוחות קריסה ו-ANR עם הקשר בטוח. מופעל כברירת מחדל.</string>
     <string name="advanced_playback_issue_reports">דיווחי תקלות הפעלה</string>
     <string name="advanced_playback_issue_reports_subtitle">הצגת כפתורי דיווח במהלך הפעלה, טעינה ממושכת ושגיאות הפעלה</string>
     <string name="advanced_player_stats_hud">שכבת נתוני הפעלה</string>
     <string name="advanced_player_stats_hud_subtitle">הצגת כפתור במידע על המקור, להצגת נתוני מעבד, זיכרון, מאגר, קצב סיביות וטמפרטורה בזמן אמת במהלך ההפעלה</string>
-    <string name="sentry_enable_dialog_title">להפעיל דוחות קריסה?</string>
-    <string name="sentry_enable_dialog_subtitle">דוחות קריסה מסייעים לזהות תקלות ספציפיות למכשיר בלי לבקש ממך לשחזר את הבעיה עם לוגים של ADB.</string>
-    <string name="sentry_disable_dialog_title">לכבות דוחות קריסה?</string>
-    <string name="sentry_disable_dialog_subtitle">קריסות עתידיות ו-ANR נוכחיים ממכשיר זה לא ידווחו. הדבר עלול להקשות מאוד על תיקון באגים ספציפיים למכשיר.</string>
-    <string name="sentry_help_title">איך זה עוזר</string>
-    <string name="sentry_help_body">הדוחות מקובצים לפי גרסת האפליקציה, דגם המכשיר, גרסת Android ומעקב הקריאות (stack trace), כדי שניתן יהיה לתקן קודם את הקריסות הנפוצות ביותר.</string>
-    <string name="sentry_sent_title">נשלח</string>
-    <string name="sentry_sent_body">Crashes, current ANRs, stack traces, app version, build type, flavor, device and OS metadata, plus safe network breadcrumbs with method, host, path, status, duration, and exception type.</string>
-    <string name="sentry_not_sent_title">לא נשלח</string>
-    <string name="sentry_not_sent_body">Passwords, access tokens, refresh tokens, request bodies, response bodies, headers, cookies, screenshots, view hierarchy, session replay, raw diagnostics, and stream URL query or fragment values.</string>
-    <string name="sentry_keep_enabled">להשאיר מופעל</string>
-    <string name="sentry_turn_off">כיבוי</string>
-    <string name="sentry_turn_on">הפעלה</string>
     <string name="advanced_section_cache">מטמון</string>
     <string name="advanced_section_startup">הפעלה ויציאה</string>
     <string name="advanced_section_network_tests">בדיקות רשת</string>
@@ -709,18 +673,6 @@
     <string name="action_back">חזרה</string>
     <string name="action_close">סגירה</string>
 
-    <string name="supporters_contributors_title">תומכים ותורמים</string>
-    <string name="supporters_contributors_subtitle">האנשים שתומכים ב-Nuvio והתורמים הבונים אותו בטלוויזיה ובנייד.</string>
-    <string name="supporters_contributors_supporters_copy">תומכים ותורמים עוזרים לשמור את הפרויקט בתנועה, מממנים תשתיות ומאפשרים פיצ׳רים שאפתניים.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio יישאר חינמי וקוד פתוח. תמיכה בפרויקט מסייעת לכסות את הזמן והתשתית שמאחוריו.</string>
-    <string name="supporters_contributors_donation_progress_title">שרת ותחזוקה לחודש זה</string>
-    <string name="supporters_contributors_donation_progress_complete">מכוסה. תמיכה נוספת תלך כעת לפיתוח.</string>
-    <string name="supporters_contributors_donation_progress_remaining">לאחר 100%, תמיכה נוספת הולכת לפיתוח.</string>
-    <string name="supporters_contributors_loading_donation_progress">טוען התקדמות מימון…</string>
-    <string name="supporters_contributors_donate_button">תרומה ל-Nuvio</string>
-    <string name="supporters_contributors_qr_title">סריקה לתרומה</string>
-    <string name="supporters_contributors_qr_subtitle">יש לפתוח את הקישור בטלפון כדי לתמוך ב-Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">יש לכוון את המצלמה לקוד ה-QR או להשתמש בכפתור למטה.</string>
     <string name="supporters_contributors_back_button">חזרה לפרטים</string>
     <string name="supporter_membership_title">מנויים תומכי Nuvio</string>
     <string name="supporter_membership_description">תמיכה ב-Nuvio מסייעת לכסות תשתית ופיתוח מתמשך, תוך שמירה על החוויה המרכזית חינמית לכולם.</string>
@@ -742,32 +694,6 @@
     <string name="supporter_membership_scan_manage">סריקה כדי לנהל את המנוי</string>
     <string name="supporter_membership_scan_manage_description">יש לפתוח את הגדרות מנוי ה-Patreon בטלפון.</string>
     <string name="cd_membership_qr">קוד QR לעמוד המנוי</string>
-    <string name="supporters_tab">תומכים</string>
-    <string name="sponsors_tab">נותני חסות</string>
-    <string name="contributors_tab">תורמים</string>
-    <string name="supporters_loading">טוען תומכים…</string>
-    <string name="supporters_empty">עדיין לא נמצאו תומכים.</string>
-    <string name="supporters_error_title">לא ניתן לטעון תומכים</string>
-    <string name="supporters_no_message">לא שותפה הודעה.</string>
-    <string name="supporters_level_supporter">תומך</string>
-    <string name="supporters_level_supporter_plus">תומך+</string>
-    <string name="supporters_since">תומך ב-Nuvio מאז %1$s</string>
-    <string name="supporters_since_unknown">תומך ב-Nuvio בגאווה</string>
-    <string name="supporters_open_donations">פתיחת דף תרומות</string>
-    <string name="sponsors_loading">טוען נותני חסות…</string>
-    <string name="sponsors_empty">עדיין לא נמצאו נותני חסות.</string>
-    <string name="sponsors_error_title">לא ניתן לטעון נותני חסות</string>
-    <string name="sponsors_detail_copy">נותני החסות עוזרים לקדם את Nuvio קדימה דרך תמיכה בחלקים השונים של הפיתוח.</string>
-    <string name="sponsors_channel_unavailable">ערוץ נותני החסות אינו זמין.</string>
-    <string name="sponsors_open_channel">פתיחת ערוץ נותני החסות</string>
-    <string name="contributors_loading">טוען תורמי GitHub…</string>
-    <string name="contributors_empty">עדיין לא נמצאו תורמים.</string>
-    <string name="contributors_error_title">לא ניתן לטעון תורמים</string>
-    <string name="contributors_total_contributions">%1$d תרומות סה״כ</string>
-    <string name="contributors_open_github">פתיחת פרופיל GitHub</string>
-    <string name="contributors_show_kofi_qr">הצגת קוד QR של Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">הסתרת קוד QR של Ko-fi</string>
-    <string name="contributors_profile_unavailable">קישור לפרופיל GitHub אינו זמין.</string>
 
     <string name="playback_section_player_title">נגן</string>
     <string name="playback_section_player_title_desc">נגן ברירת מחדל, מנוע פנימי וחלופה במקרה שגיאה.</string>
@@ -2544,17 +2470,6 @@
     <string name="layout_selection_subtitle">בחירת פריסת מסך הבית</string>
     <string name="layout_selection_continue">המשך</string>
 
-    <string name="update_title">עדכון אפליקציה</string>
-    <string name="update_available">עדכון זמין</string>
-    <string name="update_downloading">מוריד עדכון</string>
-    <string name="update_download">הורדה</string>
-    <string name="update_downloading_ellipsis">מוריד…</string>
-    <string name="update_downloading_progress">מוריד %1$d%%</string>
-    <string name="update_preparing_download">מכין הורדה</string>
-    <string name="update_release_notes">הערות גרסה</string>
-    <string name="update_no_release_notes">לא סופקו הערות גרסה.</string>
-    <string name="update_latest_version">הגרסה המותקנת אצלך היא העדכנית ביותר.</string>
-    <string name="update_unknown_sources">יש לאפשר התקנות ממקורות לא ידועים כדי להמשיך.</string>
     <!-- AccountScreen -->
     <string name="account_title">חשבון</string>
     <string name="account_sign_in_description">התחברות לסנכרון הספרייה, התקדמות הצפייה, התוספים והפלאגינים בין מכשירים. סנכרון הספרייה משתמש ב-Nuvio Sync כאשר Trakt לא מחובר, והתקדמות הצפייה יכולה להשתמש ב-Trakt או ב-Nuvio Sync.</string>
@@ -2610,26 +2525,7 @@
     <string name="settings_rounded_ui">ממשק מעוגל</string>
     <string name="cd_expand_sidebar">הרחבת סרגל צד</string>
 
-    <string name="update_checking">בודק עדכונים…</string>
-    <string name="update_waiting_for_stable">הגרסה היציבה הבאה תתקבל כשתהיה זמינה</string>
-    <string name="update_download_complete">ההורדה הושלמה. מוכן להתקנה.</string>
-    <string name="update_ready_closes">ההורדה הושלמה. האפליקציה נסגרת בזמן התקנת העדכון, ויכול לקחת כדקה. יש לפתוח אותה שוב לאחר מכן.</string>
-    <string name="update_ready_closes_and_reopens">ההורדה הושלמה. האפליקציה נסגרת בזמן התקנת העדכון ונפתחת מחדש מעצמה, ויכול לקחת כדקה.</string>
-    <string name="update_installed_automatically">עודכן אוטומטית כשהמכשיר היה במצב סרק</string>
-    <string name="update_up_to_date">ברשותך הגרסה העדכנית ביותר. שינויים אחרונים:</string>
-    <string name="update_close">סגירה</string>
-    <string name="update_open_settings">פתיחת הגדרות</string>
-    <string name="update_install">התקנה</string>
-    <string name="update_optimized_install_title">האפליקציה נסגרת במהלך העדכון הזה</string>
-    <string name="update_optimized_install_message">כשההתקנה המותאמת מופעלת, האפליקציה נסגרת בזמן ש-Android מתקין ומבצע אופטימיזציה לעדכון, ואי אפשר לפתוח אותה עד שהתהליך מסתיים. זה יכול לקחת כדקה. זה תקין: יש להמתין ואז לפתוח את האפליקציה שוב.</string>
-    <string name="update_optimized_install_message_reopens">כשההתקנה המותאמת מופעלת, האפליקציה נסגרת בזמן ש-Android מתקין ומבצע אופטימיזציה לעדכון, ואי אפשר לפתוח אותה עד שהתהליך מסתיים. זה יכול לקחת כדקה. זה תקין: האפליקציה נפתחת שוב מעצמה בסיום.</string>
-    <string name="update_use_system_installer">שימוש במתקין של Android ללא אופטימיזציה</string>
-    <string name="update_ignore">התעלמות</string>
 
-    <!-- Update flow errors -->
-    <string name="update_error_check_failed">בדיקת העדכון נכשלה</string>
-    <string name="update_error_download_failed">ההורדה נכשלה</string>
-    <string name="update_error_apk_missing">הקובץ שהורד חסר</string>
 
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">לא ניתן היה לשמור את הסיסמה. כדאי לנסות שוב.</string>
@@ -2755,7 +2651,6 @@
     <string name="cd_clear_search">ניקוי חיפוש</string>
     <string name="cd_voice_search">חיפוש קולי</string>
     <string name="cd_donation_qr">קוד QR לתרומה</string>
-    <string name="cd_contributor_qr">קוד QR לתמיכה בתורם</string>
     <string name="cd_expand">הרחבת %1$s</string>
     <string name="cd_collapse">כיווץ %1$s</string>
     <string name="cd_qr_login">קוד התחברות QR</string>
@@ -3256,17 +3151,8 @@
     <string name="language_english">אנגלית</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">לא ניתן לטעון תומכים.</string>
-    <string name="contributors_error_load">לא ניתן לטעון תורמים.</string>
-    <string name="sponsors_error_load">לא ניתן לטעון נותני חסות.</string>
-    <string name="contributors_error_api_not_configured">ה-API של התורמים אינו מוגדר.</string>
-    <string name="contributors_error_api_http">שגיאת API של תורמים: %1$d</string>
-    <string name="supporters_error_api_http">שגיאת API של תרומות: %1$d</string>
-    <string name="sponsors_error_api_http">שגיאת API של נותני חסות: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">תרגום</string>
-    <string name="contributor_role_maintainer">תחזוקה</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">גוף תגובה ריק</string>

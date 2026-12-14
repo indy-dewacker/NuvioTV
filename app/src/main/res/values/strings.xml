@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Nuvio Anime</string>
     <string name="tv_channel_continue_watching">Continue Watching</string>
     <string name="type_movie">Movie</string>
     <string name="type_movies">Movies</string>
@@ -427,28 +427,8 @@
     <string name="about_subtitle">App information, updates, and legal links</string>
     <string name="about_made_with_love">Made with ❤️ by Tapframe and friends</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_update_banner_title">Automatic update banner</string>
-    <string name="about_update_banner_subtitle">Show a banner when a new version is available</string>
-    <string name="about_update_auto_install_title">Install updates automatically</string>
-    <string name="about_update_auto_install_subtitle">Download new versions in the background and install them while the device is idle</string>
-    <string name="about_update_auto_install_notice_title">Notify after automatic updates</string>
-    <string name="about_update_auto_install_notice_subtitle">Show a banner on the next launch after the app updates itself</string>
-    <string name="about_update_optimize_install_title">Optimize updates during install</string>
-    <string name="about_update_optimize_install_subtitle">Faster first launch after an update, but the app closes for about a minute while it installs. Turn off to use Android\'s installer screen instead</string>
-    <string name="about_update_channel_title">Update channel</string>
-    <string name="about_update_channel_subtitle">Choose the type of app updates to receive</string>
-    <string name="about_check_updates">Check for updates</string>
-    <string name="about_check_updates_subtitle">Download latest release</string>
-    <string name="update_channel_stable">Stable</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Choose the type of updates you want to receive</string>
-    <string name="update_channel_stable_description">Intended for everyday use.</string>
-    <string name="update_channel_beta_description">Early updates that may contain bugs, break features, or behave unexpectedly.</string>
     <string name="about_privacy_policy">Privacy Policy</string>
     <string name="about_privacy_policy_subtitle">View our privacy policy</string>
-    <string name="support_nuvio_name">Support Nuvio</string>
-    <string name="about_supporters_contributors">Support Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Support the project and view community credits</string>
     <string name="about_licenses_attributions">Licenses &amp; Attribution</string>
     <string name="about_licenses_attributions_subtitle">Data sources, acknowledgements, and Android licenses</string>
     <string name="licenses_attributions_title">Licenses &amp; Attribution</string>
@@ -628,25 +608,10 @@
     <string name="network_connection_offline">Offline</string>
     <string name="advanced_section_performance">Performance &amp; navigation</string>
     <string name="advanced_section_diagnostics">Diagnostics</string>
-    <string name="advanced_sentry_reports">Sentry crash reports</string>
-    <string name="advanced_sentry_reports_subtitle">Send crash and ANR reports with safe context. On by default.</string>
     <string name="advanced_playback_issue_reports">Playback issue reports</string>
     <string name="advanced_playback_issue_reports_subtitle">Show report buttons during playback, long loading, and playback errors</string>
     <string name="advanced_player_stats_hud">Playback stats overlay</string>
     <string name="advanced_player_stats_hud_subtitle">Show a button in stream info to toggle live cpu, memory, buffer, bitrate and thermal readings during playback</string>
-    <string name="sentry_enable_dialog_title">Turn on crash reports?</string>
-    <string name="sentry_enable_dialog_subtitle">Crash reports help identify device-specific failures without asking you to reproduce the issue with ADB logs.</string>
-    <string name="sentry_disable_dialog_title">Turn off crash reports?</string>
-    <string name="sentry_disable_dialog_subtitle">Future crashes and current ANRs from this device will not be reported. This can make device-specific bugs much harder to fix.</string>
-    <string name="sentry_help_title">How it helps</string>
-    <string name="sentry_help_body">Reports are grouped by app version, device model, Android version, and stack trace so the most common real crashes can be fixed first.</string>
-    <string name="sentry_sent_title">Sent</string>
-    <string name="sentry_sent_body">Crashes, current ANRs, stack traces, app version, build type, flavor, device and OS metadata, plus safe network breadcrumbs with method, host, path, status, duration, and exception type.</string>
-    <string name="sentry_not_sent_title">Not sent</string>
-    <string name="sentry_not_sent_body">Passwords, access tokens, refresh tokens, request bodies, response bodies, headers, cookies, screenshots, view hierarchy, session replay, raw diagnostics, and stream URL query or fragment values.</string>
-    <string name="sentry_keep_enabled">Keep on</string>
-    <string name="sentry_turn_off">Turn off</string>
-    <string name="sentry_turn_on">Turn on</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_startup">Startup &amp; exit</string>
     <string name="advanced_section_network_tests">Network tests</string>
@@ -706,18 +671,6 @@
     <string name="action_back">Back</string>
     <string name="action_close">Close</string>
 
-    <string name="supporters_contributors_title">Support Nuvio</string>
-    <string name="supporters_contributors_subtitle">The people backing Nuvio and the contributors building it across TV and mobile.</string>
-    <string name="supporters_contributors_supporters_copy">Supporters and donators help keep the project moving, fund infrastructure, and make room for ambitious features.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio will stay free and open source. If you want to support the project, you can help cover the time and infrastructure behind it.</string>
-    <string name="supporters_contributors_donation_progress_title">This month’s server &amp; maintenance</string>
-    <string name="supporters_contributors_donation_progress_complete">Covered. Additional support now goes to development.</string>
-    <string name="supporters_contributors_donation_progress_remaining">After 100%, additional support goes to development.</string>
-    <string name="supporters_contributors_loading_donation_progress">Loading funding progress...</string>
-    <string name="supporters_contributors_donate_button">Support Nuvio</string>
-    <string name="supporters_contributors_qr_title">Scan to support</string>
-    <string name="supporters_contributors_qr_subtitle">Open the link on your phone to support Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Point your camera at the QR code or use the button below.</string>
     <string name="supporters_contributors_back_button">Back to details</string>
     <string name="supporter_membership_title">Nuvio Supporter Membership</string>
     <string name="supporter_membership_description">Supporting Nuvio helps cover infrastructure and ongoing development while keeping the core experience free for everyone.</string>
@@ -739,32 +692,6 @@
     <string name="supporter_membership_scan_manage">Scan to manage membership</string>
     <string name="supporter_membership_scan_manage_description">Open Patreon membership settings on your phone.</string>
     <string name="cd_membership_qr">Membership page QR code</string>
-    <string name="supporters_tab">Supporters</string>
-    <string name="sponsors_tab">Sponsors</string>
-    <string name="contributors_tab">Contributors</string>
-    <string name="supporters_loading">Loading supporters…</string>
-    <string name="supporters_empty">No supporters found yet.</string>
-    <string name="supporters_error_title">Couldn’t load supporters</string>
-    <string name="supporters_no_message">No message shared.</string>
-    <string name="supporters_level_supporter">Supporter</string>
-    <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Supporting Nuvio since %1$s</string>
-    <string name="supporters_since_unknown">Proudly supporting Nuvio</string>
-    <string name="supporters_open_donations">Open support page</string>
-    <string name="sponsors_loading">Loading sponsors…</string>
-    <string name="sponsors_empty">No sponsors found yet.</string>
-    <string name="sponsors_error_title">Couldn’t load sponsors</string>
-    <string name="sponsors_detail_copy">Sponsors help move Nuvio forward through support across the different parts of development.</string>
-    <string name="sponsors_channel_unavailable">Sponsor channel unavailable.</string>
-    <string name="sponsors_open_channel">Open sponsor channel</string>
-    <string name="contributors_loading">Loading GitHub contributors…</string>
-    <string name="contributors_empty">No contributors found yet.</string>
-    <string name="contributors_error_title">Couldn’t load contributors</string>
-    <string name="contributors_total_contributions">%1$d total contributions</string>
-    <string name="contributors_open_github">Open GitHub Profile</string>
-    <string name="contributors_show_kofi_qr">Show Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Hide Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">GitHub profile link unavailable.</string>
 
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Default player, internal engine and error fallback.</string>
@@ -2556,17 +2483,6 @@
     <string name="layout_selection_subtitle">Choose your home screen layout</string>
     <string name="layout_selection_continue">Continue</string>
 
-    <string name="update_title">App Update</string>
-    <string name="update_available">Update available</string>
-    <string name="update_downloading">Downloading update</string>
-    <string name="update_download">Download</string>
-    <string name="update_downloading_ellipsis">Downloading…</string>
-    <string name="update_downloading_progress">Downloading %1$d%%</string>
-    <string name="update_preparing_download">Preparing download</string>
-    <string name="update_release_notes">Release notes</string>
-    <string name="update_no_release_notes">No release notes were provided.</string>
-    <string name="update_latest_version">You’re using the latest version.</string>
-    <string name="update_unknown_sources">Allow installs from unknown sources to continue.</string>
     <!-- AccountScreen -->
     <string name="account_title">Account</string>
     <string name="account_sign_in_description">Sign in to sync your library, watch progress, addons, and plugins across devices. Library sync uses Nuvio Sync when Trakt is not connected, and watch progress can use either Trakt or Nuvio Sync.</string>
@@ -2622,26 +2538,7 @@
     <string name="settings_rounded_ui">Rounded UI</string>
     <string name="cd_expand_sidebar">Expand sidebar</string>
 
-    <string name="update_checking">Checking for updates…</string>
-    <string name="update_waiting_for_stable">You’ll receive the next stable release when it becomes available</string>
-    <string name="update_download_complete">Download complete. Ready to install.</string>
-    <string name="update_ready_closes">Download complete. The app closes while the update installs, which can take a minute. Open it again afterwards.</string>
-    <string name="update_ready_closes_and_reopens">Download complete. The app closes while the update installs and opens again by itself, which can take a minute.</string>
-    <string name="update_installed_automatically">Updated automatically while the device was idle</string>
-    <string name="update_up_to_date">System is up to date. Latest changes:</string>
-    <string name="update_close">Close</string>
-    <string name="update_open_settings">Open Settings</string>
-    <string name="update_install">Install</string>
-    <string name="update_optimized_install_title">The app closes during this update</string>
-    <string name="update_optimized_install_message">With optimized installs on, the app closes while Android installs and optimizes the update, and it can\'t be opened until that finishes. This can take about a minute. This is normal: wait, then open the app again.</string>
-    <string name="update_optimized_install_message_reopens">With optimized installs on, the app closes while Android installs and optimizes the update, and it can\'t be opened until that finishes. This can take about a minute. This is normal: the app opens again by itself when it is done.</string>
-    <string name="update_use_system_installer">Use Android installer without optimization</string>
-    <string name="update_ignore">Ignore</string>
 
-    <!-- Update flow errors -->
-    <string name="update_error_check_failed">Update check failed</string>
-    <string name="update_error_download_failed">Download failed</string>
-    <string name="update_error_apk_missing">Downloaded file is missing</string>
 
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Could not save PIN. Try again.</string>
@@ -2767,7 +2664,6 @@
     <string name="cd_clear_search">Clear search</string>
     <string name="cd_voice_search">Voice search</string>
     <string name="cd_donation_qr">Donation QR code</string>
-    <string name="cd_contributor_qr">Contributor support QR code</string>
     <string name="cd_expand">Expand %1$s</string>
     <string name="cd_collapse">Collapse %1$s</string>
     <string name="cd_qr_login">QR login code</string>
@@ -3268,17 +3164,8 @@
     <string name="language_english">English</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Unable to load supporters.</string>
-    <string name="contributors_error_load">Unable to load contributors.</string>
-    <string name="sponsors_error_load">Unable to load sponsors.</string>
-    <string name="contributors_error_api_not_configured">Contributors API is not configured.</string>
-    <string name="contributors_error_api_http">Contributors API error: %1$d</string>
-    <string name="supporters_error_api_http">Donations API error: %1$d</string>
-    <string name="sponsors_error_api_http">Sponsors API error: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Translator</string>
-    <string name="contributor_role_maintainer">Maintainer</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Empty response body</string>
@@ -3690,4 +3577,5 @@
     <string name="anilist_connect_error_empty">Paste the token from AniList first.</string>
     <string name="anilist_connect_error_failed">Could not connect AniList: %1$s</string>
     <string name="anilist_connect_success">Connected as %1$s. You can close this page.</string>
+    <string name="appearance_app_icon_violet">Violet</string>
 </resources>

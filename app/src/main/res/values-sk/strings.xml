@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Pokračovať v sledovaní</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmy</string>
@@ -363,12 +362,8 @@
     <string name="about_subtitle">Informácie o aplikácii, aktualizácie a právne odkazy</string>
     <string name="about_made_with_love">Vytvorené s ❤️ tímom Tapframe a priateľmi</string>
     <string name="about_version">Verzia %1$s</string>
-    <string name="about_check_updates">Skontrolovať aktualizácie</string>
-    <string name="about_check_updates_subtitle">Stiahnuť najnovšiu verziu</string>
     <string name="about_privacy_policy">Zásady ochrany osobných údajov</string>
     <string name="about_privacy_policy_subtitle">Zobraziť zásady ochrany osobných údajov</string>
-    <string name="about_supporters_contributors">Podporovatelia a Prispievatelia</string>
-    <string name="about_supporters_contributors_subtitle">Verejné uznanie a kredity projektu</string>
     <string name="about_licenses_attributions">Licencie a atribúcie</string>
     <string name="about_licenses_attributions_subtitle">Zdroje dát, poďakovania a Android licencie</string>
     <string name="licenses_attributions_title">Licencie a atribúcie</string>
@@ -527,37 +522,7 @@
     <string name="action_close">Zavrieť</string>
 
     
-    <string name="supporters_contributors_title">Podporovatelia a Prispievatelia</string>
-    <string name="supporters_contributors_subtitle">Ľudia podporujúci Nuvio a prispievatelia budujúci ho pre TV a mobil.</string>
-    <string name="supporters_contributors_supporters_copy">Podporovatelia a darcovia pomáhajú posúvať projekt vpred, financujú infraštruktúru a vytvárajú priestor pre vývoj náročnejších funkcií.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio zostane bezplatné a Open Source. Ak chcete podporiť projekt, môžete prispieť.</string>
-    <string name="supporters_contributors_donate_button">Prispieť Nuvio</string>
-    <string name="supporters_contributors_qr_title">Naskenujte pre príspevok</string>
-    <string name="supporters_contributors_qr_subtitle">Otvorte odkaz v telefóne a podporte Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Namierte kameru na QR kód alebo použite tlačidlo nižšie.</string>
     <string name="supporters_contributors_back_button">Späť na detaily</string>
-    <string name="supporters_tab">Podporovatelia</string>
-    <string name="sponsors_tab">Sponzori</string>
-    <string name="contributors_tab">Prispievatelia</string>
-    <string name="supporters_loading">Načítavajú sa podporovatelia…</string>
-    <string name="supporters_empty">Zatiaľ neboli nájdení žiadni podporovatelia.</string>
-    <string name="supporters_error_title">Nepodarilo sa načítať podporovateľov</string>
-    <string name="supporters_no_message">Žiadna správa nebola zdieľaná.</string>
-    <string name="supporters_open_donations">Otvoriť stránku darov</string>
-    <string name="sponsors_loading">Načítavajú sa sponzori…</string>
-    <string name="sponsors_empty">Zatiaľ neboli nájdení žiadni sponzori.</string>
-    <string name="sponsors_error_title">Nepodarilo sa načítať sponzorov</string>
-    <string name="sponsors_detail_copy">Sponzori pomáhajú posúvať Nuvio vpred prostredníctvom podpory v rôznych častiach vývoja.</string>
-    <string name="sponsors_channel_unavailable">Kanál sponzora nie je dostupný.</string>
-    <string name="sponsors_open_channel">Otvoriť kanál sponzora</string>
-    <string name="contributors_loading">Načítavajú sa GitHub prispievatelia…</string>
-    <string name="contributors_empty">Zatiaľ neboli nájdení žiadni prispievatelia.</string>
-    <string name="contributors_error_title">Nepodarilo sa načítať prispievateľov</string>
-    <string name="contributors_total_contributions">%1$d celkových príspevkov</string>
-    <string name="contributors_open_github">Otvoriť GitHub profil</string>
-    <string name="contributors_show_kofi_qr">Zobraziť Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Skryť Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Odkaz na GitHub profil nie je dostupný.</string>
    
     
     <string name="playback_loading_overlay">Načítavacia obrazovka</string>
@@ -1732,11 +1697,6 @@
     <string name="layout_selection_continue">Pokračovať</string>
 
     
-    <string name="update_title">Aktualizácia aplikácie</string>
-    <string name="update_downloading">Sťahuje sa aktualizácia</string>
-    <string name="update_download">Stiahnuť</string>
-    <string name="update_downloading_ellipsis">Sťahuje sa…</string>
-    <string name="update_unknown_sources">Povoľte inštalácie z neznámych zdrojov, aby ste mohli pokračovať.</string>
     
     <string name="account_title">Účet</string>
     <string name="account_sign_in_description">Prihláste sa, aby sa synchronizovala vaša knižnica, postup sledovania, doplnky a pluginy medzi zariadeniami. Synchronizácia knižnice používa Nuvio Sync, keď Trakt nie je pripojený, a postup sledovania môže používať Trakt alebo Nuvio Sync.</string>
@@ -1798,13 +1758,6 @@
     <string name="settings_rounded_ui">Zaoblené UI</string>
     <string name="cd_expand_sidebar">Rozbaliť bočný panel</string>
 
-    <string name="update_checking">Kontroluje sa dostupnosť aktualizácií…</string>
-    <string name="update_download_complete">Sťahovanie dokončené. Pripravené na inštaláciu.</string>
-    <string name="update_up_to_date">Systém je aktuálny. Najnovšie zmeny:</string>
-    <string name="update_close">Zavrieť</string>
-    <string name="update_open_settings">Otvoriť Nastavenia</string>
-    <string name="update_install">Inštalovať</string>
-    <string name="update_ignore">Ignorovať</string>
     <string name="watchlist_added">Pridané do watchlistu</string>
     <string name="watchlist_removed">Odstránené z watchlistu</string>
 
@@ -1949,7 +1902,6 @@
     <string name="cd_open_discover">Otvoriť Objavovanie</string>
     <string name="cd_voice_search">Hlasové vyhľadávanie</string>
     <string name="cd_donation_qr">QR kód darovania</string>
-    <string name="cd_contributor_qr">QR kód podpory prispievateľa</string>
     <string name="cd_expand">Rozbaliť %1$s</string>
     <string name="cd_collapse">Zbaliť %1$s</string>
     <string name="cd_qr_login">QR prihlasovací kód</string>
@@ -2386,17 +2338,8 @@
     <string name="language_english">Angličtina</string>
 
     
-    <string name="supporters_error_load">Nepodarilo sa načítať podporovateľov.</string>
-    <string name="contributors_error_load">Nepodarilo sa načítať prispievateľov.</string>
-    <string name="sponsors_error_load">Nepodarilo sa načítať sponzorov.</string>
-    <string name="contributors_error_api_not_configured">API prispievateľov nie je nakonfigurované.</string>
-    <string name="contributors_error_api_http">Chyba API prispievateľov: %1$d</string>
-    <string name="supporters_error_api_http">Chyba API darov: %1$d</string>
-    <string name="sponsors_error_api_http">Chyba API sponzorov: %1$d</string>
 
     
-    <string name="contributor_role_translator">Prekladateľ</string>
-    <string name="contributor_role_maintainer">Správca</string>
 
     
     <string name="network_error_empty_response_body">Prázdne telo odpovede</string>
@@ -2468,23 +2411,8 @@
 <string name="settings_content_discovery_addons_subtitle">Spravovať doplnky, poradie katalógu a kolekcie</string>
 <string name="settings_content_discovery_plugins_subtitle">Spravovať repozitáre a poskytovateľov streamov</string>
 <string name="external_auto_next_loading">Načítavanie ďalšej epizódy…</string>
-<string name="advanced_sentry_reports">Hlásenia o pádoch (Sentry)</string>
-<string name="advanced_sentry_reports_subtitle">Odosielať hlásenia o pádoch a zamrznutiach (ANR) s bezpečným kontextom; predvolene zapnuté.</string>
 <string name="advanced_playback_issue_reports">Hlásenia o problémoch s prehrávaním</string>
 <string name="advanced_playback_issue_reports_subtitle">Zobrazovať tlačidlá hlásení počas prehrávania, dlhého načítavania a chýb prehrávania</string>
-<string name="sentry_enable_dialog_title">Zapnúť hlásenia o pádoch?</string>
-<string name="sentry_enable_dialog_subtitle">Hlásenia o pádoch pomáhajú identifikovať chyby špecifické pre konkrétne zariadenie bez potreby reprodukovať problém pomocou záznamov ADB.</string>
-<string name="sentry_disable_dialog_title">Vypnúť hlásenia o pádoch?</string>
-<string name="sentry_disable_dialog_subtitle">Budúce pády a zamrznutia (ANR) z tohto zariadenia nebudú nahlásené. To môže výrazne skomplikovať opravu chýb špecifických pre toto zariadenie.</string>
-<string name="sentry_help_title">Ako to pomáha</string>
-<string name="sentry_help_body">Hlásenia sa zoskupujú podľa verzie aplikácie, modelu zariadenia, verzie systému Android a výpisu zásobníka (stack trace), aby sa najskôr opravili najčastejšie reálne pády.</string>
-<string name="sentry_sent_title">Odosiela sa</string>
-<string name="sentry_sent_body">Pády, aktuálne zamrznutia (ANR), výpisy zásobníka, verzia aplikácie, typ zostavy, variant, metadáta zariadenia a OS plus bezpečné sieťové stopy (metóda, hostiteľ, cesta, stav, trvanie a typ výnimky).</string>
-<string name="sentry_not_sent_title">Neodosiela sa</string>
-<string name="sentry_not_sent_body">Heslá, prístupové tokeny, obnovovacie tokeny, telá požiadaviek a odpovedí, hlavičky, cookies, snímky obrazovky, štruktúra zobrazenia (view hierarchy), záznam relácie, neupravená diagnostika a hodnoty parametrov alebo fragmentov v URL adrese streamu.</string>
-<string name="sentry_keep_enabled">Ponechať zapnuté</string>
-<string name="sentry_turn_off">Vypnúť</string>
-<string name="sentry_turn_on">Zapnúť</string>
 <string name="advanced_section_dv_diagnostics">Diagnostika DV</string>
 <string name="advanced_nuvio_performance_mode">Natívna pamäť ExoPlayer</string>
 <string name="advanced_nuvio_performance_mode_subtitle">Povoľuje vysokovýkonný natívny alokátor, pamäť mimo haldy a optimalizácie siete pre plynulejšie prehrávanie</string>
@@ -2494,10 +2422,6 @@
 <string name="buffer_unsafe_warning">Upozornenie: Prekračuje odporúčaný bezpečný limit (%1$d MB) pre zariadenie %2$s. Môže spôsobiť pád aplikácie.</string>
 <string name="buffer_auto_limit_active">Automaticky upravený bezpečný limit: %d MB</string>
 <string name="action_switch">Prepnúť</string>
-<string name="supporters_contributors_donation_progress_title">Tento mesiac server a údržba</string>
-<string name="supporters_contributors_donation_progress_complete">Pokryté. Ďalšia podpora ide na vývoj.</string>
-<string name="supporters_contributors_donation_progress_remaining">Po 100%, ďalšia podpora ide na vývoj.</string>
-<string name="supporters_contributors_loading_donation_progress">Načítavanie pokroku financovania...</string>
 <string name="playback_external_forward_subtitles">Posielaj titulky do externého prehrávača</string>
 <string name="playback_external_forward_subtitles_sub">Načítaj titulky v tvojom preferovanom jazyku z doplnkov a posielaj ich do externého prehrávača.</string>
 <string name="playback_external_send_skip_segments">Posielaj časové značky úvodu a záveru</string>
@@ -2642,9 +2566,6 @@
 <string name="auth_qr_tagline">Sledujte svoju knižnicu kdekoľvek</string>
 <string name="auth_qr_terms_prefix">Registráciou / prihlásením súhlasím s</string>
 <string name="auth_qr_terms_link">podmienkami</string>
-<string name="update_error_check_failed">Kontrola aktualizácie zlyhala</string>
-<string name="update_error_download_failed">Sťahovanie zlyhalo</string>
-<string name="update_error_apk_missing">Stiahnutý súbor chýba</string>
 <string name="cd_clear_search">Vymazať vyhľadávanie</string>
 <string name="debrid_picker_preferred_resolutions_title">Preferované rozlíšenia</string>
 <string name="debrid_picker_preferred_resolutions_subtitle">Zoradiť vybrané rozlíšenia na prvé miesta v predvolenom poradí.</string>
@@ -2952,9 +2873,6 @@
     <string name="theme_color_rose_gold">Ružové zlato</string>
     <string name="theme_color_arctic_blue">Arktická</string>
     <string name="theme_color_graphite">Grafitová</string>
-    <string name="about_update_banner_title">Banner automatickej aktualizácie</string>
-    <string name="about_update_banner_subtitle">Zobraziť banner, keď je k dispozícii nová verzia</string>
-    <string name="support_nuvio_name">Podporiť Nuvio</string>
     <string name="supporter_membership_title">Členstvo podporovateľa Nuvio</string>
     <string name="supporter_membership_description">Podpora aplikácie Nuvio pomáha pokrývať náklady na infraštruktúru a nepretržitý vývoj, pričom základné funkcie ostávajú pre všetkých zadarmo.</string>
     <string name="supporter_membership_view">Zobraziť členstvo</string>
@@ -2975,10 +2893,6 @@
     <string name="supporter_membership_scan_manage">Naskenujte pre správu členstva</string>
     <string name="supporter_membership_scan_manage_description">Otvorte nastavenia členstva Patreon na svojom telefóne.</string>
     <string name="cd_membership_qr">QR kód stránky členstva</string>
-    <string name="supporters_level_supporter">Podporovateľ</string>
-    <string name="supporters_level_supporter_plus">Podporovateľ+</string>
-    <string name="supporters_since">Podporuje Nuvio od %1$s</string>
-    <string name="supporters_since_unknown">Hrdý podporovateľ Nuvio</string>
     <string name="audio_enable_downmix_subtitle">Používa trasu downmixu cez FFmpeg. Vyžaduje Uprednostniť dekodéry aplikácie (FFmpeg). Keď je funkcia vypnutá, zvuk sa riadi pôvodnou trasou zariadenia/Androidu.</string>
     <string name="sub_strip_sdh">Odstrániť SDH titulky</string>
     <string name="sub_strip_sdh_desc">Skryť opisy zvukov a označenia rečníkov z textových titulkov</string>
@@ -3086,12 +3000,6 @@
     <string name="custom_server_save_failed">Nepodarilo sa uložiť konfiguráciu servera.</string>
     <string name="custom_server_session_clear_failed">Nepodarilo sa bezpečne vymazať aktuálnu reláciu. Server nebol zmenený.</string>
     <string name="custom_server_restart_failed">Server bol uložený, ale aplikáciu sa nepodarilo automaticky reštartovať. Reštartujte ju manuálne.</string>
-    <string name="update_available">K dispozícii je aktualizácia</string>
-    <string name="update_downloading_progress">Sťahuje sa %1$d%%</string>
-    <string name="update_preparing_download">Pripravuje sa sťahovanie</string>
-    <string name="update_release_notes">Poznámky k vydaniu</string>
-    <string name="update_no_release_notes">Neboli poskytnuté žiadne poznámky k vydaniu.</string>
-    <string name="update_latest_version">Používate najnovšiu verziu.</string>
     <string name="collections_editor_tmdb_without_genres">Vylúčené ID žánrov</string>
     <string name="collections_editor_tmdb_without_genres_helper">Vylúčiť tituly zodpovedajúce týmto číslam žánrov TMDB.</string>
     <string name="collections_editor_tmdb_without_keywords">Vylúčené ID kľúčových slov</string>
@@ -3139,13 +3047,6 @@
     <string name="appearance_app_icon_rose_gold">Ružové zlato</string>
     <string name="appearance_app_icon_copper">Medená</string>
     <string name="appearance_app_icon_graphite">Grafitová</string>
-    <string name="about_update_channel_title">Kanál aktualizácií</string>
-    <string name="about_update_channel_subtitle">Vyberte typ aktualizácií aplikácie, ktoré chcete prijímať</string>
-    <string name="update_channel_stable">Stabilný</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Vyberte typ aktualizácií, ktoré chcete prijímať</string>
-    <string name="update_channel_stable_description">Určené na každodenné používanie.</string>
-    <string name="update_channel_beta_description">Skoršie aktualizácie, ktoré môžu obsahovať chyby, nefunkčné funkcie alebo sa správať neočakávane.</string>
     <string name="advanced_player_stats_hud_subtitle">Zobraziť tlačidlo v informáciách o streame na zapnutie/vypnutie živých údajov o CPU, pamäti, vyrovnávacej pamäti, dátovom toku a teplote počas prehrávania</string>
     <string name="profile_copy_settings_label">Kopírovať nastavenia</string>
     <string name="profile_copy_settings_setup_title">Nastavenia profilu</string>
@@ -3169,7 +3070,6 @@
     <string name="profile_copy_settings_created_success">Profil bol vytvorený s nastaveniami z profilu %1$s.</string>
     <string name="profile_copy_settings_created_error">Profil bol vytvorený, ale nastavenia sa nepodarilo skopírovať. Môžete to skúsiť znova v Možnostiach profilu.</string>
     <string name="profile_create_error">Profil sa nepodarilo vytvoriť. Skúste to znova.</string>
-    <string name="update_waiting_for_stable">Ďalšiu stabilnú verziu dostanete hneď, ako bude k dispozícii</string>
 
     <string name="advanced_rgb565">Dekódovanie obrazu v RGB565</string>
     <string name="advanced_rgb565_subtitle">Pre vhodné nepriehľadné obrázky použiť 16-bitovú farbu s nižšou pamäťovou náročnosťou. Zmena tejto možnosti reštartuje aplikáciu.</string>
@@ -3402,10 +3302,6 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Vyberte až 3 katalógy</string>
     <string name="ambient_mode_catalogs_default">Rovnako ako v hlavnom paneli</string>
     <string name="ambient_mode_catalogs_count">%1$d z %2$d</string>
-    <string name="about_update_auto_install_title">Inštalovať aktualizácie automaticky</string>
-    <string name="about_update_auto_install_subtitle">Sťahovať nové verzie na pozadí a inštalovať ich, kým je zariadenie neaktívne</string>
-    <string name="about_update_auto_install_notice_title">Upozorniť po automatickej aktualizácii</string>
-    <string name="about_update_auto_install_notice_subtitle">Zobraziť banner pri ďalšom spustení po automatickej aktualizácii aplikácie</string>
     <string name="playback_exo_chapters_title">Zobrazovať kapitoly</string>
     <string name="playback_exo_chapters_sub">Načítať kapitoly zo súborov MKV, označiť ich na časovej osi a presakovať medzi nimi.</string>
     <string name="sub_hdr_style">Samostatný štýl pre HDR / Dolby Vision</string>
@@ -3422,7 +3318,6 @@
     <string name="subtitle_style_text_color_hdr">Farba textu (HDR)</string>
     <string name="subtitle_style_text_opacity_hdr">Priehľadnosť textu (HDR)</string>
     <string name="subtitle_style_brightness_hdr">Jas (HDR)</string>
-    <string name="update_installed_automatically">Automaticky aktualizované, kým bolo zariadenie neaktívne</string>
     <string name="player_chapter_number">Kapitola %1$d</string>
     <string name="player_chapters">Kapitoly</string>
     <string name="player_chapters_title">Kapitoly (%1$d)</string>
@@ -3523,8 +3418,6 @@
     <string name="web_subtitle_font_error">Nepodarilo sa importovať toto písmo. Vyberte platný súbor .ttf alebo .otf menší ako 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Chyba pripojenia</string>
 
-    <string name="about_update_optimize_install_title">Optimalizovať aktualizácie počas inštalácie</string>
-    <string name="about_update_optimize_install_subtitle">Rýchlejšie prvé spustenie po aktualizácii, ale aplikácia sa počas inštalácie na približne minútu zatvorí. Vypnite, ak chcete radšej použiť inštalačnú obrazovku systému Android</string>
     <string name="sub_outline_width">Šírka obrysu</string>
     <string name="addon_tracking_consent_title">Doplnok na sledovanie</string>
     <string name="addon_tracking_consent_body">%1$s je doplnok na sledovanie. Nuvio mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, čo pridáte do knižnice alebo z nej odstránite, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú Nuvio a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
@@ -3537,8 +3430,6 @@
     <string name="library_empty_local_hint">Zmeňte filtre alebo si začnite ukladať obľúbené položky, aby sa tu zobrazili</string>
     <string name="library_empty_trakt_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do zoznamu sledovaných alebo iných zoznamov</string>
     <string name="library_empty_simkl_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do stavu v službe Simkl</string>
-    <string name="update_ready_closes">Sťahovanie je dokončené. Aplikácia sa počas inštalácie aktualizácie zatvorí, čo môže trvať minútu. Potom ju opäť otvorte.</string>
-    <string name="update_ready_closes_and_reopens">Sťahovanie je dokončené. Aplikácia sa počas inštalácie aktualizácie zatvorí a sama sa opäť otvorská, čo môže trvať minútu.</string>
 
     <string name="advanced_hardware_bitmaps">Hardvérové dekódovanie obrázkov</string>
     <string name="advanced_hardware_bitmaps_subtitle">Ponecháva dekódované obrázky iba v grafickej pamäti. Šetrí pamäť RAM, no načítavanie nových obrázkov môže na slabších grafických čipoch trhať.</string>
@@ -3630,10 +3521,6 @@
     <string name="calendar_premiere">Premiéra</string>
     <string name="calendar_next_airing">Ďalšie: %1$s</string>
     <string name="nav_calendar">Kalendár</string>
-    <string name="update_optimized_install_title">Počas tejto aktualizácie sa aplikácia zatvorí</string>
-    <string name="update_optimized_install_message">Pri zapnutej optimalizovanej inštalácii sa aplikácia zatvorí, kým Android aktualizáciu nainštaluje a optimalizuje, a nedá sa otvoriť, kým sa to nedokončí. Môže to trvať približne minútu. Je to normálne: počkajte a potom aplikáciu znova otvorte.</string>
-    <string name="update_optimized_install_message_reopens">Pri zapnutej optimalizovanej inštalácii sa aplikácia zatvorí, kým Android aktualizáciu nainštaluje a optimalizuje, a nedá sa otvoriť, kým sa to nedokončí. Môže to trvať približne minútu. Je to normálne: po dokončení sa aplikácia sama znova otvorí.</string>
-    <string name="update_use_system_installer">Použiť inštalátor Androidu bez optimalizácie</string>
     <string name="web_debrid_preset_detailed">Podrobná predvoľba</string>
 
     <string name="audio_autoplay_trailers_sub_direct_only">Automaticky prehrávať upútavky na obrazovkách detailov a po prehratí. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>

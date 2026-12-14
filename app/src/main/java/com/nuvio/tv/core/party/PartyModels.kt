@@ -194,7 +194,7 @@ data class ActiveParty(
     val connected: Boolean,
     val hostOnly: Boolean = false,
     val sharing: Boolean = false,
-    val inviteLink: String = "nuvio://party/$code",
+    val inviteLink: String = "nuvioanime://party/$code",
 ) {
     val isHost: Boolean
         get() = memberId == hostMemberId
@@ -238,3 +238,6 @@ data class PartyProfile(
     val imageUrl: String?,
     val color: String?,
 )
+
+internal fun partyInviteLink(code: String, customServer: Boolean): String =
+    if (customServer) "nuvioanime://party/$code" else "https://nuvio.tv/party/$code"

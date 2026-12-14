@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Seguir viendo</string>
     <string name="type_movie">Película</string>
     <string name="type_movies">Películas</string>
@@ -417,28 +416,8 @@
     <string name="about_subtitle">Información de la app, actualizaciones y enlaces legales</string>
     <string name="about_made_with_love">Hecho con ❤️ por Tapframe y amigos</string>
     <string name="about_version">Versión %1$s</string>
-    <string name="about_update_banner_title">Banner de actualización automática</string>
-    <string name="about_update_banner_subtitle">Mostrar un banner cuando haya una nueva versión disponible</string>
-    <string name="about_update_auto_install_title">Instalar actualizaciones automáticamente</string>
-    <string name="about_update_auto_install_subtitle">Descarga nuevas versiones en segundo plano e instálalas cuando el dispositivo esté inactivo</string>
-    <string name="about_update_auto_install_notice_title">Avisar después de las actualizaciones automáticas</string>
-    <string name="about_update_auto_install_notice_subtitle">Muestra un aviso en el próximo inicio después de que la app se actualice automáticamente</string>
-    <string name="about_update_optimize_install_title">Optimizar actualizaciones durante la instalación</string>
-    <string name="about_update_optimize_install_subtitle">La app se inicia más rápido después de actualizarse, pero se cierra durante aproximadamente un minuto mientras se instala la actualización. Desactiva esta opción para usar la pantalla de instalación de Android.</string>
-    <string name="about_update_channel_title">Canal de actualizaciones</string>
-    <string name="about_update_channel_subtitle">Elige el tipo de actualizaciones de la aplicación que quieres recibir</string>
-    <string name="about_check_updates">Buscar actualizaciones</string>
-    <string name="about_check_updates_subtitle">Descargar la última versión</string>
-    <string name="update_channel_stable">Estable</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Elige el tipo de actualizaciones que quieres recibir</string>
-    <string name="update_channel_stable_description">Recomendado para el uso diario.</string>
-    <string name="update_channel_beta_description">Actualizaciones anticipadas que pueden contener errores, afectar algunas funciones o presentar comportamientos inesperados.</string>
     <string name="about_privacy_policy">Política de privacidad</string>
     <string name="about_privacy_policy_subtitle">Ver nuestra política de privacidad</string>
-    <string name="support_nuvio_name">Soporte Nuvio</string>
-    <string name="about_supporters_contributors">Patrocinadores y colaboradores</string>
-    <string name="about_supporters_contributors_subtitle">Reconocimiento abierto y créditos del proyecto</string>
     <string name="about_licenses_attributions">Licencias y atribuciones</string>
     <string name="about_licenses_attributions_subtitle">Fuentes de datos, agradecimientos y licencias de Android</string>
     <string name="licenses_attributions_title">Licencias y atribuciones</string>
@@ -618,25 +597,10 @@
     <string name="network_connection_offline">Sin conexión</string>
     <string name="advanced_section_performance">Rendimiento y navegación</string>
     <string name="advanced_section_diagnostics">Diagnósticos</string>
-    <string name="advanced_sentry_reports">Reportes de fallos de Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Enviar reportes de fallos y ANR con contexto seguro. Activado de forma predeterminada.</string>
     <string name="advanced_playback_issue_reports">Reportes de problemas de reproducción</string>
     <string name="advanced_playback_issue_reports_subtitle">Mostrar botones de reporte durante la reproducción, cargas prolongadas y errores de reproducción</string>
     <string name="advanced_player_stats_hud">Superposición de estadísticas de reproducción</string>
     <string name="advanced_player_stats_hud_subtitle">Muestra un botón en la información del stream para activar o desactivar las lecturas en tiempo real de CPU, memoria, búfer, bitrate y temperatura durante la reproducción</string>
-    <string name="sentry_enable_dialog_title">¿Activar reportes de fallos?</string>
-    <string name="sentry_enable_dialog_subtitle">Los reportes de fallos ayudan a identificar errores específicos del dispositivo sin pedirte que reproduzcas el problema con registros ADB.</string>
-    <string name="sentry_disable_dialog_title">¿Desactivar reportes de fallos?</string>
-    <string name="sentry_disable_dialog_subtitle">Los futuros fallos y los ANR actuales de este dispositivo no se reportarán. Esto puede hacer que los errores específicos del dispositivo sean mucho más difíciles de corregir.</string>
-    <string name="sentry_help_title">Cómo ayuda</string>
-    <string name="sentry_help_body">Los reportes se agrupan por versión de la aplicación, modelo del dispositivo, versión de Android y rastreo de pila para que los fallos reales más comunes puedan corregirse primero.</string>
-    <string name="sentry_sent_title">Enviado</string>
-    <string name="sentry_sent_body">Fallos, ANR actuales, rastreos de pila, versión de la aplicación, tipo de compilación, variante, metadatos del dispositivo y del sistema operativo, además de registros seguros de red con método, host, ruta, estado, duración y tipo de excepción.</string>
-    <string name="sentry_not_sent_title">No enviado</string>
-    <string name="sentry_not_sent_body">Contraseñas, tokens de acceso, tokens de actualización, cuerpos de solicitudes, cuerpos de respuestas, encabezados, cookies, capturas de pantalla, jerarquía de vistas, repetición de sesión, diagnósticos sin procesar y valores de consulta o fragmentos de URL de transmisiones.</string>
-    <string name="sentry_keep_enabled">Mantener activado</string>
-    <string name="sentry_turn_off">Desactivar</string>
-    <string name="sentry_turn_on">Activar</string>
     <string name="advanced_section_cache">Caché</string>
     <string name="advanced_section_startup">Inicio y salida</string>
     <string name="advanced_section_network_tests">Pruebas de red</string>
@@ -696,18 +660,6 @@
     <string name="action_back">Atrás</string>
     <string name="action_close">Cerrar</string>
 
-    <string name="supporters_contributors_title">Patrocinadores y colaboradores</string>
-    <string name="supporters_contributors_subtitle">Las personas que respaldan Nuvio y los colaboradores que lo desarrollan en TV y dispositivos móviles.</string>
-    <string name="supporters_contributors_supporters_copy">Los patrocinadores y donantes ayudan a mantener el proyecto en marcha, financian la infraestructura y permiten desarrollar funciones más ambiciosas.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio seguirá siendo gratuito y de código abierto. Si quieres apoyar el proyecto, puedes ayudar a cubrir el tiempo y la infraestructura necesarios para mantenerlo.</string>
-    <string name="supporters_contributors_donation_progress_title">Servidores y mantenimiento de este mes</string>
-    <string name="supporters_contributors_donation_progress_complete">Cubierto. El apoyo adicional ahora se destina al desarrollo.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Después del 100%, el apoyo adicional se destina al desarrollo.</string>
-    <string name="supporters_contributors_loading_donation_progress">Cargando progreso de financiación...</string>
-    <string name="supporters_contributors_donate_button">Donar a Nuvio</string>
-    <string name="supporters_contributors_qr_title">Escanear para donar</string>
-    <string name="supporters_contributors_qr_subtitle">Abre el enlace en tu teléfono para apoyar a Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Apunta la cámara al código QR o usa el botón de abajo.</string>
     <string name="supporters_contributors_back_button">Volver a los detalles</string>
     <string name="supporter_membership_title">Membresía de Supporter de Nuvio</string>
     <string name="supporter_membership_description">Apoyar a Nuvio ayuda a cubrir la infraestructura y el desarrollo continuo, mientras se mantiene la experiencia principal gratuita para todos.</string>
@@ -729,32 +681,6 @@
     <string name="supporter_membership_scan_manage">Escanea para administrar la membresía</string>
     <string name="supporter_membership_scan_manage_description">Abre la configuración de membresía de Patreon en tu teléfono.</string>
     <string name="cd_membership_qr">Código QR de la página de membresía</string>
-    <string name="supporters_tab">Patrocinadores</string>
-    <string name="sponsors_tab">Patrocinadores</string>
-    <string name="contributors_tab">Colaboradores</string>
-    <string name="supporters_loading">Cargando patrocinadores…</string>
-    <string name="supporters_empty">Aún no se encontraron patrocinadores.</string>
-    <string name="supporters_error_title">No se pudieron cargar los patrocinadores</string>
-    <string name="supporters_no_message">No se compartió ningún mensaje.</string>
-    <string name="supporters_level_supporter">Colaborador</string>
-    <string name="supporters_level_supporter_plus">Colaborador+</string>
-    <string name="supporters_since">Apoyando a Nuvio desde %1$s</string>
-    <string name="supporters_since_unknown">Apoyando con orgullo a Nuvio</string>
-    <string name="supporters_open_donations">Abrir página de donaciones</string>
-    <string name="sponsors_loading">Cargando patrocinadores…</string>
-    <string name="sponsors_empty">Aún no hay patrocinadores.</string>
-    <string name="sponsors_error_title">No se pudieron cargar los patrocinadores</string>
-    <string name="sponsors_detail_copy">Los patrocinadores ayudan a impulsar Nuvio apoyando las distintas áreas de desarrollo.</string>
-    <string name="sponsors_channel_unavailable">Canal de patrocinadores no disponible.</string>
-    <string name="sponsors_open_channel">Abrir canal de patrocinadores</string>
-    <string name="contributors_loading">Cargando colaboradores de GitHub…</string>
-    <string name="contributors_empty">Aún no se encontraron colaboradores.</string>
-    <string name="contributors_error_title">No se pudieron cargar los colaboradores</string>
-    <string name="contributors_total_contributions">%1$d contribuciones totales</string>
-    <string name="contributors_open_github">Abrir perfil de GitHub</string>
-    <string name="contributors_show_kofi_qr">Mostrar QR de Ko-fi</string>
-    <string name="contributors_hide_kofi_qr">Ocultar QR de Ko-fi</string>
-    <string name="contributors_profile_unavailable">Enlace al perfil de GitHub no disponible.</string>
 
     <string name="playback_section_player_title">Reproductor</string>
     <string name="playback_section_player_title_desc">Reproductor predeterminado, motor interno y alternativa en caso de errores.</string>
@@ -2502,17 +2428,6 @@
     <string name="layout_selection_subtitle">Elige el diseño de tu pantalla de inicio</string>
     <string name="layout_selection_continue">Continuar</string>
 
-    <string name="update_title">Actualización de la App</string>
-    <string name="update_available">Actualización disponible</string>
-    <string name="update_downloading">Descargando actualización</string>
-    <string name="update_download">Descargar</string>
-    <string name="update_downloading_ellipsis">Descargando…</string>
-    <string name="update_downloading_progress">Descargando %1$d%%</string>
-    <string name="update_preparing_download">Preparando descarga</string>
-    <string name="update_release_notes">Notas de la versión</string>
-    <string name="update_no_release_notes">No se proporcionaron notas de la versión.</string>
-    <string name="update_latest_version">Estás usando la versión más reciente.</string>
-    <string name="update_unknown_sources">Permite la instalación desde fuentes desconocidas para continuar.</string>
     <!-- AccountScreen -->
     <string name="account_title">Cuenta</string>
     <string name="account_sign_in_description">Inicia sesión para sincronizar tu biblioteca, progreso, addons y plugins en todos tus dispositivos. La biblioteca y el progreso solo se sincronizan cuando Trakt no está conectado.</string>
@@ -2567,22 +2482,7 @@
     <string name="settings_rounded_ui">Interfaz redondeada</string>
     <string name="cd_expand_sidebar">Expandir barra lateral</string>
 
-    <string name="update_checking">Buscando actualizaciones…</string>
-    <string name="update_waiting_for_stable">Recibirás la próxima versión estable cuando esté disponible</string>
-    <string name="update_download_complete">Descarga completa. Listo para instalar.</string>
-    <string name="update_ready_closes">Descarga completa. La app se cerrará mientras se instala la actualización, lo que puede tardar un minuto. Ábrela de nuevo después.</string>
-    <string name="update_ready_closes_and_reopens">Descarga completa. La app se cerrará mientras se instala la actualización y se abrirá de nuevo automáticamente. Puede tardar un minuto.</string>
-    <string name="update_installed_automatically">La actualización se instaló automáticamente mientras el dispositivo estaba inactivo</string>
-    <string name="update_up_to_date">El sistema está actualizado. Últimos cambios:</string>
-    <string name="update_close">Cerrar</string>
-    <string name="update_open_settings">Abrir configuración</string>
-    <string name="update_install">Instalar</string>
-    <string name="update_ignore">Ignorar</string>
 
-        <!-- Update flow errors -->
-    <string name="update_error_check_failed">Error al buscar actualizaciones</string>
-    <string name="update_error_download_failed">Error en la descarga</string>
-    <string name="update_error_apk_missing">No se encontró el archivo descargado</string>
 
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">No se pudo guardar el PIN. Inténtalo de nuevo.</string>
@@ -2708,7 +2608,6 @@
     <string name="cd_clear_search">Borrar búsqueda</string>
     <string name="cd_voice_search">Búsqueda por voz</string>
     <string name="cd_donation_qr">Código QR de donación</string>
-    <string name="cd_contributor_qr">Código QR de apoyo al desarrollador</string>
     <string name="cd_expand">Expandir %1$s</string>
     <string name="cd_collapse">Contraer %1$s</string>
     <string name="cd_qr_login">Código QR de inicio de sesión</string>
@@ -3209,17 +3108,8 @@
     <string name="language_english">Inglés</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">No se pudieron cargar los patrocinadores.</string>
-    <string name="contributors_error_load">No se pudieron cargar los contribuidores.</string>
-    <string name="sponsors_error_load">No se pudieron cargar los sponsors.</string>
-    <string name="contributors_error_api_not_configured">La API de contribuidores no está configurada.</string>
-    <string name="contributors_error_api_http">Error de API de contribuidores: %1$d</string>
-    <string name="supporters_error_api_http">Error de API de donaciones: %1$d</string>
-    <string name="sponsors_error_api_http">Error de API de sponsors: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Traductor</string>
-    <string name="contributor_role_maintainer">Mantenedor</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Cuerpo de respuesta vacío</string>
@@ -3610,9 +3500,5 @@
         <item quantity="other">%d episodios</item>
     </plurals>
     <string name="nav_calendar">Calendario</string>
-    <string name="update_optimized_install_title">La app se cierra durante esta actualización</string>
-    <string name="update_optimized_install_message">Con las instalaciones optimizadas activadas, la app se cierra mientras Android instala y optimiza la actualización. No podrás abrirla hasta que termine; puede tardar aproximadamente un minuto. Es normal: espera y vuelve a abrir la app.</string>
-    <string name="update_optimized_install_message_reopens">Con las instalaciones optimizadas activadas, la app se cierra mientras Android instala y optimiza la actualización. No podrás abrirla hasta que termine; puede tardar aproximadamente un minuto. Es normal: la app se abrirá de nuevo automáticamente cuando termine.</string>
-    <string name="update_use_system_installer">Usar el instalador de Android sin optimización</string>
     <string name="web_debrid_preset_detailed">Preajuste detallado</string>
 </resources>

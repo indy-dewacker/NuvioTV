@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="type_movie">Фильм</string>
     <string name="type_series">Сериал</string>
     <string name="type_unknown">Неизвестно</string>
@@ -272,22 +271,8 @@
     <string name="about_subtitle">Информация о приложении, обновления и ссылки</string>
     <string name="about_made_with_love">Сделано с ❤️ командой Tapframe и друзьями</string>
     <string name="about_version">Версия %1$s</string>
-    <string name="about_update_banner_title">Баннер автообновления</string>
-    <string name="about_update_banner_subtitle">Показывать баннер при появлении новой версии</string>
-    <string name="about_update_channel_title">Канал обновлений</string>
-    <string name="about_update_channel_subtitle">Выберите тип получаемых обновлений приложения</string>
-    <string name="about_check_updates">Проверить обновления</string>
-    <string name="about_check_updates_subtitle">Загрузить последний релиз</string>
-    <string name="update_channel_stable">Стабильный</string>
-    <string name="update_channel_beta">Бета</string>
-    <string name="update_channel_dialog_subtitle">Выберите тип обновлений, которые хотите получать</string>
-    <string name="update_channel_stable_description">Подходит для повседневного использования.</string>
-    <string name="update_channel_beta_description">Ранние обновления, которые могут содержать ошибки, нарушать работу функций или вести себя непредсказуемо.</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="about_privacy_policy_subtitle">Посмотреть политику конфиденциальности</string>
-    <string name="support_nuvio_name">Поддержать Nuvio</string>
-    <string name="about_supporters_contributors">Спонсоры и участники</string>
-    <string name="about_supporters_contributors_subtitle">Признание и титры проекта</string>
 
     <!-- SettingsScreen categories -->
     <string name="settings_account">Аккаунт</string>
@@ -370,19 +355,6 @@
     <string name="action_back">Назад</string>
     <string name="action_close">Закрыть</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Спонсоры и участники</string>
-    <string name="supporters_contributors_subtitle">Люди, поддерживающие Nuvio, и контрибьюторы, создающие его для ТВ и мобильных устройств.</string>
-    <string name="supporters_contributors_supporters_copy">Спонсоры и донатеры помогают проекту двигаться вперед, финансировать инфраструктуру и реализовывать амбициозные функции.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio всегда будет бесплатным и открытым. Если вы хотите поддержать проект, вы можете помочь покрыть затраты на время и инфраструктуру.</string>
-    <string name="supporters_contributors_donation_progress_title">Сервер и поддержка в этом месяце</string>
-    <string name="supporters_contributors_donation_progress_complete">Покрыто. Дополнительная поддержка теперь идёт на развитие.</string>
-    <string name="supporters_contributors_donation_progress_remaining">После 100% дополнительная поддержка идёт на развитие.</string>
-    <string name="supporters_contributors_loading_donation_progress">Загрузка прогресса финансирования…</string>
-    <string name="supporters_contributors_donate_button">Пожертвовать Nuvio</string>
-    <string name="supporters_contributors_qr_title">Отсканируйте для пожертвования</string>
-    <string name="supporters_contributors_qr_subtitle">Откройте ссылку на телефоне, чтобы поддержать Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Наведите камеру на QR-код или используйте кнопку ниже.</string>
     <string name="supporters_contributors_back_button">Назад к деталям</string>
     <string name="supporter_membership_title">Членство спонсора Nuvio</string>
     <string name="supporter_membership_description">Поддержка Nuvio помогает покрывать расходы на инфраструктуру и дальнейшую разработку, оставляя основной функционал бесплатным для всех.</string>
@@ -404,25 +376,6 @@
     <string name="supporter_membership_scan_manage">Отсканируйте, чтобы управлять членством</string>
     <string name="supporter_membership_scan_manage_description">Откройте настройки членства Patreon на телефоне.</string>
     <string name="cd_membership_qr">QR-код страницы членства</string>
-    <string name="supporters_tab">Спонсоры</string>
-    <string name="contributors_tab">Участники</string>
-    <string name="supporters_loading">Загрузка спонсоров…</string>
-    <string name="supporters_empty">Пока нет спонсоров.</string>
-    <string name="supporters_error_title">Не удалось загрузить спонсоров</string>
-    <string name="supporters_no_message">Сообщение не оставлено.</string>
-    <string name="supporters_level_supporter">Спонсор</string>
-    <string name="supporters_level_supporter_plus">Спонсор+</string>
-    <string name="supporters_since">Поддерживает Nuvio с %1$s</string>
-    <string name="supporters_since_unknown">С гордостью поддерживает Nuvio</string>
-    <string name="supporters_open_donations">Открыть страницу пожертвований</string>
-    <string name="contributors_loading">Загрузка участников GitHub…</string>
-    <string name="contributors_empty">Пока нет участников.</string>
-    <string name="contributors_error_title">Не удалось загрузить участников</string>
-    <string name="contributors_total_contributions">Всего вкладов: %1$d</string>
-    <string name="contributors_open_github">Открыть профиль GitHub</string>
-    <string name="contributors_show_kofi_qr">Показать Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Скрыть Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Ссылка на профиль GitHub недоступна.</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Экран загрузки</string>
@@ -1465,17 +1418,6 @@
     <string name="layout_selection_continue">Продолжить</string>
 
     <!-- UpdatePromptDialog -->
-    <string name="update_title">Обновление приложения</string>
-    <string name="update_available">Доступно обновление</string>
-    <string name="update_downloading">Скачивание обновления</string>
-    <string name="update_download">Скачать</string>
-    <string name="update_downloading_ellipsis">Скачивание…</string>
-    <string name="update_downloading_progress">Загрузка %1$d%%</string>
-    <string name="update_preparing_download">Подготовка загрузки</string>
-    <string name="update_release_notes">Список изменений</string>
-    <string name="update_no_release_notes">Список изменений не предоставлен.</string>
-    <string name="update_latest_version">У вас установлена последняя версия.</string>
-    <string name="update_unknown_sources">Разрешите установку из неизвестных источников для продолжения.</string>
     <!-- AccountScreen -->
     <string name="account_title">Аккаунт</string>
     <string name="account_sign_in_description">Войдите, чтобы синхронизировать вашу библиотеку, прогресс, аддоны и плагины между устройствами. Синхронизация библиотеки использует Nuvio Sync, когда Trakt не подключен, а для прогресса просмотра можно использовать Trakt или Nuvio Sync.</string>
@@ -1534,14 +1476,6 @@
     <string name="settings_rounded_ui">Скругленный интерфейс</string>
     <string name="cd_expand_sidebar">Развернуть боковую панель</string>
 
-    <string name="update_checking">Проверка обновлений…</string>
-    <string name="update_waiting_for_stable">Вы получите следующий стабильный релиз, как только он станет доступен</string>
-    <string name="update_download_complete">Скачивание завершено. Готово к установке.</string>
-    <string name="update_up_to_date">Система обновлена. Последние изменения:</string>
-    <string name="update_close">Закрыть</string>
-    <string name="update_open_settings">Открыть настройки</string>
-    <string name="update_install">Установить</string>
-    <string name="update_ignore">Игнорировать</string>
     <string name="watchlist_added">Добавлено в список просмотра</string>
     <string name="watchlist_removed">Удалено из списка просмотра</string>
 
@@ -1659,7 +1593,6 @@
     <string name="cd_clear_search">Очистить поиск</string>
     <string name="cd_voice_search">Голосовой поиск</string>
     <string name="cd_donation_qr">QR-код для доната</string>
-    <string name="cd_contributor_qr">QR-код поддержки участника</string>
     <string name="cd_expand">Развернуть %1$s</string>
     <string name="cd_collapse">Свернуть %1$s</string>
     <string name="cd_qr_login">QR-код входа</string>
@@ -1962,25 +1895,10 @@
     <string name="experience_mode_confirm_advanced_subtitle">Откроет полный набор настроек, включая расширенную конфигурацию, каталоги, коллекции и элементы тонкой настройки.</string>
     <string name="advanced_section_performance">Производительность и навигация</string>
     <string name="advanced_section_diagnostics">Диагностика</string>
-    <string name="advanced_sentry_reports">Отчёты о сбоях Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Отправлять отчёты о сбоях и зависаниях (ANR) с безопасным контекстом. Включено по умолчанию.</string>
     <string name="advanced_playback_issue_reports">Отчёты о проблемах воспроизведения</string>
     <string name="advanced_playback_issue_reports_subtitle">Показывать кнопки отправки отчёта при воспроизведении, долгой загрузке и ошибках воспроизведения</string>
     <string name="advanced_player_stats_hud">Оверлей статистики воспроизведения</string>
     <string name="advanced_player_stats_hud_subtitle">Показать в информации о потоке кнопку для переключения показателей ЦП, памяти, буфера, битрейта и температуры в реальном времени во время воспроизведения</string>
-    <string name="sentry_enable_dialog_title">Включить отчёты о сбоях?</string>
-    <string name="sentry_enable_dialog_subtitle">Отчёты о сбоях помогают выявлять проблемы конкретных устройств без необходимости воспроизводить их через логи ADB.</string>
-    <string name="sentry_disable_dialog_title">Отключить отчёты о сбоях?</string>
-    <string name="sentry_disable_dialog_subtitle">Будущие сбои и текущие зависания (ANR) с этого устройства не будут отправляться. Это может значительно усложнить исправление ошибок, характерных для устройства.</string>
-    <string name="sentry_help_title">Чем это помогает</string>
-    <string name="sentry_help_body">Отчёты группируются по версии приложения, модели устройства, версии Android и трассировке стека, чтобы в первую очередь исправлять самые распространённые реальные сбои.</string>
-    <string name="sentry_sent_title">Отправляется</string>
-    <string name="sentry_sent_body">Сбои, текущие зависания (ANR), трассировки стека, версия приложения, тип и вариант сборки, метаданные устройства и ОС, а также безопасные сетевые данные: метод, хост, путь, статус, длительность и тип исключения.</string>
-    <string name="sentry_not_sent_title">Не отправляется</string>
-    <string name="sentry_not_sent_body">Пароли, токены доступа, refresh-токены, тела запросов и ответов, заголовки, cookies, скриншоты, иерархия представлений, запись сессии, необработанная диагностика, а также параметры запроса и фрагменты URL потоков.</string>
-    <string name="sentry_keep_enabled">Оставить включённым</string>
-    <string name="sentry_turn_off">Отключить</string>
-    <string name="sentry_turn_on">Включить</string>
     <string name="advanced_section_cache">Кэш</string>
     <string name="advanced_fast_horizontal_navigation">Быстрая горизонтальная навигация</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Увеличить скорость повторения D-pad в строках при сохранении дросселирования повторений.</string>
@@ -2010,13 +1928,6 @@
     <string name="settings_debrid_subtitle">Экспериментальные облачные источники аккаунтов</string>
     <string name="action_apply">Применить</string>
     <string name="sub_opacity">Прозрачность</string>
-    <string name="sponsors_tab">Спонсоры</string>
-    <string name="sponsors_loading">Загрузка спонсоров…</string>
-    <string name="sponsors_empty">Пока нет спонсоров.</string>
-    <string name="sponsors_error_title">Не удалось загрузить спонсоров</string>
-    <string name="sponsors_detail_copy">Спонсоры помогают развивать Nuvio через поддержку различных аспектов разработки.</string>
-    <string name="sponsors_channel_unavailable">Канал спонсора недоступен.</string>
-    <string name="sponsors_open_channel">Открыть канал спонсора</string>
     <!-- Batch 4: playback parental/skip/AFR, video/audio DV7, cache duration -->
     <string name="playback_parental_guide">Предупреждения о контенте</string>
     <string name="playback_parental_guide_sub">Показывать наложение с рекомендациями для родителей при начале воспроизведения.</string>
@@ -2433,9 +2344,6 @@
     <string name="nav_movies">Фильмы</string>
     <string name="nav_series">Сериалы</string>
     <string name="action_select">Выбрать</string>
-    <string name="update_error_check_failed">Проверка обновлений не удалась</string>
-    <string name="update_error_download_failed">Загрузка не удалась</string>
-    <string name="update_error_apk_missing">Загруженный файл отсутствует</string>
     <string name="profile_pin_current_required">У этого профиля уже есть PIN. Введите текущий PIN для изменения.</string>
     <string name="plugin_repo_added_with_providers">Добавлен %1$s с %2$d провайдерами</string>
     <string name="plugin_repo_removed">Репозиторий удалён</string>
@@ -2835,15 +2743,6 @@
     <string name="web_tmdb_collection_fallback">Коллекция TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Неверное тело запроса</string>
     <string name="language_english">Английский</string>
-    <string name="supporters_error_load">Не удалось загрузить спонсоров.</string>
-    <string name="contributors_error_load">Не удалось загрузить участников.</string>
-    <string name="sponsors_error_load">Не удалось загрузить спонсоров.</string>
-    <string name="contributors_error_api_not_configured">API участников не настроен.</string>
-    <string name="contributors_error_api_http">Ошибка API участников: %1$d</string>
-    <string name="supporters_error_api_http">Ошибка API пожертвований: %1$d</string>
-    <string name="sponsors_error_api_http">Ошибка API спонсоров: %1$d</string>
-    <string name="contributor_role_translator">Переводчик</string>
-    <string name="contributor_role_maintainer">Мейнтейнер</string>
     <string name="network_error_empty_response_body">Пустое тело ответа</string>
     <string name="network_error_unknown">Неизвестная ошибка сети</string>
     <string name="network_fast_error_script_path_missing">Отсутствует путь скрипта fast.com</string>

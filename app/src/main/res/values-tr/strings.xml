@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">İzlemeye Devam Et</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmler</string>
@@ -414,28 +413,8 @@
     <string name="about_subtitle">Uygulama bilgileri, güncellemeler ve yasal bağlantılar</string>
     <string name="about_made_with_love">Tapframe ve arkadaşları tarafından ❤️ ile yapıldı</string>
     <string name="about_version">Sürüm %1$s</string>
-    <string name="about_update_banner_title">Otomatik güncelleme bildirimi</string>
-    <string name="about_update_banner_subtitle">Yeni sürüm çıktığında bildirim göster</string>
-    <string name="about_update_auto_install_title">Güncellemeleri otomatik yükle</string>
-    <string name="about_update_auto_install_subtitle">Yeni sürümleri arka planda indirip cihaz boştayken yükle</string>
-    <string name="about_update_auto_install_notice_title">Otomatik güncellemeden sonra bildir</string>
-    <string name="about_update_auto_install_notice_subtitle">Uygulama kendini güncelledikten sonra bir sonraki açılışta bildirim göster</string>
-    <string name="about_update_channel_title">Güncelleme kanalı</string>
-    <string name="about_update_optimize_install_title">Kurulum sırasında güncellemeleri optimize et</string>
-    <string name="about_update_optimize_install_subtitle">Güncelleme sonrası ilk açılış daha hızlı olur, ancak uygulama yükleme sırasında yaklaşık bir dakika kapanır. Android\'in yükleyici ekranını kullanmak için bunu kapatın</string>
-    <string name="about_update_channel_subtitle">Almak istediğiniz uygulama güncellemesi türünü seçin</string>
-    <string name="about_check_updates">Güncellemeleri kontrol et</string>
-    <string name="about_check_updates_subtitle">En son sürümü indir</string>
-    <string name="update_channel_stable">Kararlı</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Almak istediğiniz güncelleme türünü seçin</string>
-    <string name="update_channel_stable_description">Günlük kullanım için önerilir.</string>
-    <string name="update_channel_beta_description">Hata içerebilen, özellikleri bozabilen veya beklenmedik şekilde davranabilen erken güncellemeler.</string>
     <string name="about_privacy_policy">Gizlilik Politikası</string>
     <string name="about_privacy_policy_subtitle">Gizlilik politikamızı görüntüleyin</string>
-    <string name="support_nuvio_name">Nuvio\'yu Destekle</string>
-    <string name="about_supporters_contributors">Destekleyenler ve Katkıda Bulunanlar</string>
-    <string name="about_supporters_contributors_subtitle">Projede emeği geçenler ve açık kaynak destekçileri</string>
     <string name="about_licenses_attributions">Lisanslar ve Atıflar</string>
     <string name="about_licenses_attributions_subtitle">Veri kaynakları, teşekkürler ve Android lisansları</string>
     <string name="licenses_attributions_title">Lisanslar ve Atıflar</string>
@@ -596,25 +575,10 @@
     <string name="network_connection_offline">Çevrimdışı</string>
     <string name="advanced_section_performance">Performans</string>
     <string name="advanced_section_diagnostics">Teşhis</string>
-    <string name="advanced_sentry_reports">Sentry çökme raporları</string>
-    <string name="advanced_sentry_reports_subtitle">Güvenli bağlamla çökme ve ANR raporları gönder. Varsayılan olarak açık.</string>
     <string name="advanced_playback_issue_reports">Oynatma sorunu raporları</string>
     <string name="advanced_playback_issue_reports_subtitle">Oynatma sırasında, uzun yüklemelerde ve oynatma hatalarında sorun bildirme butonlarını göster</string>
     <string name="advanced_player_stats_hud">Oynatma istatistikleri katmanı</string>
     <string name="advanced_player_stats_hud_subtitle">Oynatma sırasında canlı CPU, bellek, tampon, bit hızı ve sıcaklık okumalarını açıp kapatmak için yayın bilgisine bir düğme ekler</string>
-    <string name="sentry_enable_dialog_title">Çökme raporları açılsın mı?</string>
-    <string name="sentry_enable_dialog_subtitle">Çökme raporları, ADB günlükleriyle yeniden üretmene gerek kalmadan cihaza özel sorunları bulmaya yardımcı olur.</string>
-    <string name="sentry_disable_dialog_title">Çökme raporları kapatılsın mı?</string>
-    <string name="sentry_disable_dialog_subtitle">Bu cihazdaki gelecekteki çökmeler ve mevcut ANR\'ler raporlanmaz. Bu, cihaza özel hataların düzeltilmesini oldukça zorlaştırabilir.</string>
-    <string name="sentry_help_title">Ne işe yarar</string>
-    <string name="sentry_help_body">Raporlar uygulama sürümü, cihaz modeli, Android sürümü ve yığın izine göre gruplanır; böylece en sık görülen gerçek çökmeler önce düzeltilebilir.</string>
-    <string name="sentry_sent_title">Gönderilir</string>
-    <string name="sentry_sent_body">Çökmeler, mevcut ANR\'ler, yığın izleri, uygulama sürümü, derleme türü, flavor, cihaz ve işletim sistemi bilgileri; ayrıca yöntem, host, yol, durum, süre ve istisna türünü içeren güvenli ağ izleri.</string>
-    <string name="sentry_not_sent_title">Gönderilmez</string>
-    <string name="sentry_not_sent_body">Şifreler, erişim jetonları, yenileme jetonları, istek gövdeleri, yanıt gövdeleri, başlıklar, çerezler, ekran görüntüleri, görünüm hiyerarşisi, oturum tekrarı, ham tanılama verileri ve yayın URL\'lerindeki sorgu ya da fragment değerleri.</string>
-    <string name="sentry_keep_enabled">Açık kalsın</string>
-    <string name="sentry_turn_off">Kapat</string>
-    <string name="sentry_turn_on">Aç</string>
     <string name="advanced_section_cache">Önbellek</string>
     <string name="advanced_section_startup">Başlangıç ve Çıkış</string>
     <string name="advanced_section_network_tests">Ağ Testleri</string>
@@ -672,19 +636,6 @@
     <string name="action_back">Geri</string>
     <string name="action_close">Kapat</string>
 
-    <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Destekleyenler ve Katkıda Bulunanlar</string>
-    <string name="supporters_contributors_subtitle">Nuvio\'nun arkasındaki güç: Projeyi destekleyenler ile TV ve mobil uygulamaları geliştiren ekip.</string>
-    <string name="supporters_contributors_supporters_copy">Bağışçı ve destekçilerimiz, projenin sürekliliğini sağlıyor, altyapı maliyetlerini karşılıyor ve yepyeni özellikler için bize alan yaratıyor.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio tamamen ücretsiz ve açık kaynak kalmaya devam edecektir. Ancak projeye destek olmak isterseniz, geliştirme süremi ve altyapı giderlerini karşılamama yardımcı olabilirsiniz.</string>
-    <string name="supporters_contributors_donation_progress_title">Bu ayki sunucu ve bakım masrafları</string>
-    <string name="supporters_contributors_donation_progress_complete">Karşılandı. Ek destekler artık geliştirmelere aktarılıyor.</string>
-    <string name="supporters_contributors_donation_progress_remaining">%100\'e ulaştıktan sonra, gelen ek destekler geliştirmelere aktarılır.</string>
-    <string name="supporters_contributors_loading_donation_progress">Destek ilerlemesi yükleniyor...</string>
-    <string name="supporters_contributors_donate_button">Nuvio\'ya Destek Ol</string>
-    <string name="supporters_contributors_qr_title">Bağış yapmak için kodu taratın</string>
-    <string name="supporters_contributors_qr_subtitle">Nuvio\'ya destek olmak için bağlantıyı telefonunuzda açın.</string>
-    <string name="supporters_contributors_qr_hint">Kameranızı ekrandaki QR koda doğru tutun veya aşağıdaki butona tıklayın.</string>
     <string name="supporters_contributors_back_button">Ayrıntılara Dön</string>
     <string name="supporter_membership_title">Nuvio Destekçi Üyeliği</string>
     <string name="supporter_membership_description">Nuvio\'yu desteklemek, temel deneyimi herkes için ücretsiz tutarken altyapı ve geliştirme masraflarını karşılamaya yardımcı olur.</string>
@@ -706,32 +657,6 @@
     <string name="supporter_membership_scan_manage">Üyeliği yönetmek için taratın</string>
     <string name="supporter_membership_scan_manage_description">Telefonunuzda Patreon üyelik ayarlarını açın.</string>
     <string name="cd_membership_qr">Üyelik sayfası QR kodu</string>
-    <string name="supporters_tab">Destekleyenler</string>
-    <string name="sponsors_tab">Sponsorlar</string>
-    <string name="contributors_tab">Katkıda Bulunanlar</string>
-    <string name="supporters_loading">Destekleyenler yükleniyor…</string>
-    <string name="supporters_empty">Henüz bir bağışçımız görünmüyor.</string>
-    <string name="supporters_error_title">Destekleyenler paneli yüklenemedi</string>
-    <string name="supporters_no_message">Herhangi bir mesaj bırakılmamış.</string>
-    <string name="supporters_level_supporter">Destekçi</string>
-    <string name="supporters_level_supporter_plus">Destekçi+</string>
-    <string name="supporters_since">%1$s tarihinden beri Nuvio\'yu destekliyor</string>
-    <string name="supporters_since_unknown">Nuvio\'yu gururla destekliyor</string>
-    <string name="supporters_open_donations">Bağış Sayfasına Git</string>
-    <string name="sponsors_loading">Sponsorlar yükleniyor...</string>
-    <string name="sponsors_empty">Sponsor bulunamadı</string>
-    <string name="sponsors_error_title">Sponsorlar Yüklenemedi</string>
-    <string name="sponsors_detail_copy">ID Kopyala</string>
-    <string name="sponsors_channel_unavailable">Kanal kullanılamıyor</string>
-    <string name="sponsors_open_channel">Kanalı Aç</string>
-    <string name="contributors_loading">GitHub katkıda bulunanları yükleniyor…</string>
-    <string name="contributors_empty">Şu an için katkıda bulunan kimse yok.</string>
-    <string name="contributors_error_title">Katkıda bulunanlar listesi yüklenemedi</string>
-    <string name="contributors_total_contributions">Toplam %1$d katkı</string>
-    <string name="contributors_open_github">GitHub Profiline Git</string>
-    <string name="contributors_show_kofi_qr">Ko-fi QR Kodunu Göster</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi QR Kodunu Gizle</string>
-    <string name="contributors_profile_unavailable">Bu kişinin GitHub profiline ulaşılamıyor.</string>
     <string name="playback_section_player_title">Oynatıcı</string>
     <string name="playback_section_player_title_desc">Varsayılan oynatıcı, dahili motor ve hata durumunda alternatif oynatıcı.</string>
     <string name="playback_section_stream_selection">Yayın Seçimi</string>
@@ -2454,17 +2379,6 @@
     <string name="layout_selection_continue">Devam Et</string>
 
     <!-- UpdatePromptDialog -->
-    <string name="update_title">Güncelleme</string>
-    <string name="update_available">Güncelleme var</string>
-    <string name="update_downloading">İndiriliyor</string>
-    <string name="update_download">İndir</string>
-    <string name="update_downloading_ellipsis">İndiriliyor…</string>
-    <string name="update_downloading_progress">İndiriliyor %1$d%%</string>
-    <string name="update_preparing_download">İndirme hazırlanıyor</string>
-    <string name="update_release_notes">Sürüm notları</string>
-    <string name="update_no_release_notes">Sürüm notu paylaşılmamış.</string>
-    <string name="update_latest_version">En güncel sürümü kullanıyorsun.</string>
-    <string name="update_unknown_sources">Nuvio\'nun indirdiği eklentileri yüklayabilmek adına `Bilinmeyen kaynaklar` veya `Dışarıdan yükleme` iznine ihtiyaç var.</string>
     <!-- AccountScreen -->
     <string name="account_title">Hesap</string>
     <string name="account_sign_in_description">Kütüphanenizi, izleme ilerlemenizi, eklenti ve uzantılarınızı cihazlar arasında eşleyin. Trakt bağlı değilken Nuvio Sync kullanılır.</string>
@@ -2527,22 +2441,8 @@
     <string name="settings_rounded_ui">Yuvarlak Arayüz</string>
     <string name="cd_expand_sidebar">Panel Sekmesini Büyüt</string>
 
-    <string name="update_checking">Güncellemeler kontrol ediliyor…</string>
-    <string name="update_waiting_for_stable">Sonraki kararlı sürüm yayınlandığında alacaksınız</string>
-    <string name="update_download_complete">İndirme tamamlandı. Kurulum için hazır.</string>
-    <string name="update_installed_automatically">Cihaz boştayken otomatik güncellendi</string>
-    <string name="update_ready_closes">İndirme tamamlandı. Güncelleme yüklenirken uygulama kapanır; bu yaklaşık bir dakika sürebilir. Sonrasında tekrar açın.</string>
-    <string name="update_ready_closes_and_reopens">İndirme tamamlandı. Güncelleme yüklenirken uygulama kapanır ve kendiliğinden yeniden açılır; bu yaklaşık bir dakika sürebilir.</string>
-    <string name="update_up_to_date">Sistem güncel. En son değişiklikler:</string>
-    <string name="update_close">Kapat</string>
-    <string name="update_open_settings">Ayarları Aç</string>
-    <string name="update_install">Yükle</string>
-    <string name="update_ignore">Atla</string>
 
     <!-- Update flow errors -->
-    <string name="update_error_check_failed">Güncelleme kontrolü başarısız oldu</string>
-    <string name="update_error_download_failed">İndirme başarısız oldu</string>
-    <string name="update_error_apk_missing">İndirilen dosya bulunamadı</string>
     <string name="watchlist_added">İzleme listesine eklendi</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
@@ -2928,7 +2828,6 @@
     <string name="cd_clear_search">Aramayı temizle</string>
     <string name="cd_voice_search">Sesli arama</string>
     <string name="cd_donation_qr">Bağış QR kodu</string>
-    <string name="cd_contributor_qr">Katkıda bulunanlar için destek QR kodu</string>
     <string name="cd_expand">%1$s öğesini genişlet</string>
     <string name="cd_collapse">%1$s öğesini daralt</string>
     <string name="cd_qr_login">QR giriş kodu</string>
@@ -3465,15 +3364,6 @@
     <string name="language_english">İngilizce</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="contributor_role_translator">Çevirmen</string>
-    <string name="contributor_role_maintainer">Geliştirici</string>
-    <string name="supporters_error_load">Destekleyenler yüklenemedi.</string>
-    <string name="contributors_error_load">Katkıda bulunanlar yüklenemedi.</string>
-    <string name="sponsors_error_load">Sponsorlar yüklenemedi.</string>
-    <string name="contributors_error_api_not_configured">Katkıda bulunanlar API\'si yapılandırılmamış.</string>
-    <string name="contributors_error_api_http">Katkıda bulunanlar API hatası: %1$d</string>
-    <string name="supporters_error_api_http">Bağış API hatası: %1$d</string>
-    <string name="sponsors_error_api_http">Sponsor API hatası: %1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Akış Performans Testi (Throughput)</string>

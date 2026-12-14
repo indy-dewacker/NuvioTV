@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Verder kijken</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Films</string>
@@ -418,28 +417,8 @@
     <string name="about_subtitle">App-informatie, updates en juridische links</string>
     <string name="about_made_with_love">Met ❤️ gemaakt door Tapframe en vrienden</string>
     <string name="about_version">Versie %1$s</string>
-    <string name="about_update_banner_title">Banner voor automatische updates</string>
-    <string name="about_update_banner_subtitle">Toon een banner wanneer er een nieuwe versie beschikbaar is</string>
-    <string name="about_update_auto_install_title">Updates automatisch installeren</string>
-    <string name="about_update_auto_install_subtitle">Download nieuwe versies op de achtergrond en installeer ze wanneer het apparaat niet in gebruik is</string>
-    <string name="about_update_auto_install_notice_title">Melding na automatische updates</string>
-    <string name="about_update_auto_install_notice_subtitle">Toon een banner bij de volgende start nadat de app zichzelf heeft bijgewerkt</string>
-    <string name="about_update_optimize_install_title">Updates optimaliseren tijdens installatie</string>
-    <string name="about_update_optimize_install_subtitle">Snellere eerste start na een update, maar de app sluit ongeveer een minuut terwijl de update wordt geïnstalleerd. Schakel dit uit om in plaats daarvan het installatiescherm van Android te gebruiken</string>
-    <string name="about_update_channel_title">Updatekanaal</string>
-    <string name="about_update_channel_subtitle">Kies welk type app-updates je wilt ontvangen</string>
-    <string name="about_check_updates">Controleren op updates</string>
-    <string name="about_check_updates_subtitle">Download de nieuwste versie</string>
-    <string name="update_channel_stable">Stabiel</string>
-    <string name="update_channel_beta">Bèta</string>
-    <string name="update_channel_dialog_subtitle">Kies welk type updates je wilt ontvangen</string>
-    <string name="update_channel_stable_description">Bedoeld voor dagelijks gebruik.</string>
-    <string name="update_channel_beta_description">Vroege updates die fouten kunnen bevatten, functies kunnen breken of zich onverwacht kunnen gedragen.</string>
     <string name="about_privacy_policy">Privacybeleid</string>
     <string name="about_privacy_policy_subtitle">Bekijk ons privacybeleid</string>
-    <string name="support_nuvio_name">Steun Nuvio</string>
-    <string name="about_supporters_contributors">Steun Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Steun het project en bekijk de community-credits</string>
     <string name="about_licenses_attributions">Licenties &amp; naamsvermelding</string>
     <string name="about_licenses_attributions_subtitle">Gegevensbronnen, dankbetuigingen en Android-licenties</string>
     <string name="licenses_attributions_title">Licenties &amp; naamsvermelding</string>
@@ -619,25 +598,10 @@
     <string name="network_connection_offline">Offline</string>
     <string name="advanced_section_performance">Prestaties &amp; navigatie</string>
     <string name="advanced_section_diagnostics">Diagnostiek</string>
-    <string name="advanced_sentry_reports">Sentry-crashrapporten</string>
-    <string name="advanced_sentry_reports_subtitle">Verstuur crash- en ANR-rapporten met veilige context. Standaard ingeschakeld.</string>
     <string name="advanced_playback_issue_reports">Rapporten over afspeelproblemen</string>
     <string name="advanced_playback_issue_reports_subtitle">Toon rapportageknoppen tijdens het afspelen, bij lang laden en bij afspeelfouten</string>
     <string name="advanced_player_stats_hud">Overlay met afspeelstatistieken</string>
     <string name="advanced_player_stats_hud_subtitle">Toon een knop in de streaminfo om live cpu-, geheugen-, buffer-, bitrate- en temperatuurwaarden tijdens het afspelen in of uit te schakelen</string>
-    <string name="sentry_enable_dialog_title">Crashrapporten inschakelen?</string>
-    <string name="sentry_enable_dialog_subtitle">Crashrapporten helpen apparaatspecifieke storingen te vinden zonder dat je het probleem met ADB-logs hoeft te reproduceren.</string>
-    <string name="sentry_disable_dialog_title">Crashrapporten uitschakelen?</string>
-    <string name="sentry_disable_dialog_subtitle">Toekomstige crashes en huidige ANR\'s van dit apparaat worden niet gerapporteerd. Hierdoor kunnen apparaatspecifieke bugs veel moeilijker op te lossen zijn.</string>
-    <string name="sentry_help_title">Hoe het helpt</string>
-    <string name="sentry_help_body">Rapporten worden gegroepeerd op app-versie, apparaatmodel, Android-versie en stacktrace, zodat de meest voorkomende echte crashes als eerste kunnen worden opgelost.</string>
-    <string name="sentry_sent_title">Verzonden</string>
-    <string name="sentry_sent_body">Crashes, huidige ANR\'s, stacktraces, app-versie, buildtype, flavor, apparaat- en OS-metadata, plus veilige netwerkbreadcrumbs met methode, host, pad, status, duur en uitzonderingstype.</string>
-    <string name="sentry_not_sent_title">Niet verzonden</string>
-    <string name="sentry_not_sent_body">Wachtwoorden, toegangstokens, vernieuwingstokens, verzoek- en antwoordinhoud, headers, cookies, schermafbeeldingen, viewhiërarchie, sessieherhalingen, ruwe diagnostiek en query- of fragmentwaarden van stream-URL\'s.</string>
-    <string name="sentry_keep_enabled">Aan laten</string>
-    <string name="sentry_turn_off">Uitschakelen</string>
-    <string name="sentry_turn_on">Inschakelen</string>
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_startup">Opstarten &amp; afsluiten</string>
     <string name="advanced_section_network_tests">Netwerktests</string>
@@ -696,18 +660,6 @@
     <string name="action_back">Terug</string>
     <string name="action_close">Sluiten</string>
 
-    <string name="supporters_contributors_title">Steun Nuvio</string>
-    <string name="supporters_contributors_subtitle">De mensen die Nuvio steunen en de bijdragers die eraan bouwen voor tv en mobiel.</string>
-    <string name="supporters_contributors_supporters_copy">Ondersteuners en donateurs houden het project in beweging, financieren de infrastructuur en maken ruimte voor ambitieuze functies.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio blijft gratis en opensource. Wil je het project steunen, dan kun je helpen de tijd en infrastructuur erachter te dekken.</string>
-    <string name="supporters_contributors_donation_progress_title">Server &amp; onderhoud van deze maand</string>
-    <string name="supporters_contributors_donation_progress_complete">Gedekt. Extra steun gaat nu naar de ontwikkeling.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Na 100% gaat extra steun naar de ontwikkeling.</string>
-    <string name="supporters_contributors_loading_donation_progress">Financieringsvoortgang laden...</string>
-    <string name="supporters_contributors_donate_button">Steun Nuvio</string>
-    <string name="supporters_contributors_qr_title">Scan om te steunen</string>
-    <string name="supporters_contributors_qr_subtitle">Open de link op je telefoon om Nuvio te steunen.</string>
-    <string name="supporters_contributors_qr_hint">Richt je camera op de QR-code of gebruik de knop hieronder.</string>
     <string name="supporters_contributors_back_button">Terug naar details</string>
     <string name="supporter_membership_title">Nuvio-ondersteunerslidmaatschap</string>
     <string name="supporter_membership_description">Nuvio steunen helpt de infrastructuur en doorlopende ontwikkeling te dekken, terwijl de kernervaring gratis blijft voor iedereen.</string>
@@ -729,32 +681,6 @@
     <string name="supporter_membership_scan_manage">Scan om lidmaatschap te beheren</string>
     <string name="supporter_membership_scan_manage_description">Open de Patreon-lidmaatschapsinstellingen op je telefoon.</string>
     <string name="cd_membership_qr">QR-code van de lidmaatschapspagina</string>
-    <string name="supporters_tab">Ondersteuners</string>
-    <string name="sponsors_tab">Sponsors</string>
-    <string name="contributors_tab">Bijdragers</string>
-    <string name="supporters_loading">Ondersteuners laden…</string>
-    <string name="supporters_empty">Nog geen ondersteuners gevonden.</string>
-    <string name="supporters_error_title">Kon ondersteuners niet laden</string>
-    <string name="supporters_no_message">Geen bericht gedeeld.</string>
-    <string name="supporters_level_supporter">Ondersteuner</string>
-    <string name="supporters_level_supporter_plus">Ondersteuner+</string>
-    <string name="supporters_since">Steunt Nuvio sinds %1$s</string>
-    <string name="supporters_since_unknown">Steunt Nuvio met trots</string>
-    <string name="supporters_open_donations">Steunpagina openen</string>
-    <string name="sponsors_loading">Sponsors laden…</string>
-    <string name="sponsors_empty">Nog geen sponsors gevonden.</string>
-    <string name="sponsors_error_title">Kon sponsors niet laden</string>
-    <string name="sponsors_detail_copy">Sponsors helpen Nuvio vooruit door steun aan de verschillende onderdelen van de ontwikkeling.</string>
-    <string name="sponsors_channel_unavailable">Sponsorkanaal niet beschikbaar.</string>
-    <string name="sponsors_open_channel">Sponsorkanaal openen</string>
-    <string name="contributors_loading">GitHub-bijdragers laden…</string>
-    <string name="contributors_empty">Nog geen bijdragers gevonden.</string>
-    <string name="contributors_error_title">Kon bijdragers niet laden</string>
-    <string name="contributors_total_contributions">%1$d bijdragen in totaal</string>
-    <string name="contributors_open_github">GitHub-profiel openen</string>
-    <string name="contributors_show_kofi_qr">Ko-fi-QR tonen</string>
-    <string name="contributors_hide_kofi_qr">Ko-fi-QR verbergen</string>
-    <string name="contributors_profile_unavailable">Link naar GitHub-profiel niet beschikbaar.</string>
     <string name="playback_section_player_title">Speler</string>
     <string name="playback_section_player_title_desc">Standaardspeler, interne engine en terugval bij fouten.</string>
     <string name="playback_section_stream_selection">Streamselectie</string>
@@ -2487,17 +2413,6 @@
     <string name="layout_selection_subtitle">Kies je startschermindeling</string>
     <string name="layout_selection_continue">Doorgaan</string>
 
-    <string name="update_title">App-update</string>
-    <string name="update_available">Update beschikbaar</string>
-    <string name="update_downloading">Update downloaden</string>
-    <string name="update_download">Downloaden</string>
-    <string name="update_downloading_ellipsis">Downloaden…</string>
-    <string name="update_downloading_progress">%1$d%% gedownload</string>
-    <string name="update_preparing_download">Download voorbereiden</string>
-    <string name="update_release_notes">Releaseopmerkingen</string>
-    <string name="update_no_release_notes">Er zijn geen releaseopmerkingen opgegeven.</string>
-    <string name="update_latest_version">Je gebruikt de nieuwste versie.</string>
-    <string name="update_unknown_sources">Sta installaties van onbekende bronnen toe om door te gaan.</string>
     <!-- AccountScreen -->
     <string name="account_title">Account</string>
     <string name="account_sign_in_description">Meld je aan om je bibliotheek, kijkvoortgang, add-ons en plug-ins op al je apparaten te synchroniseren. Bibliotheeksynchronisatie gebruikt Nuvio Sync wanneer Trakt niet is verbonden. Voor kijkvoortgang kan Trakt of Nuvio Sync worden gebruikt.</string>
@@ -2552,26 +2467,7 @@
     <string name="settings_rounded_ui">Afgeronde UI</string>
     <string name="cd_expand_sidebar">Zijbalk uitvouwen</string>
 
-    <string name="update_checking">Controleren op updates…</string>
-    <string name="update_waiting_for_stable">Je ontvangt de volgende stabiele release zodra die beschikbaar is</string>
-    <string name="update_download_complete">Download voltooid. Klaar om te installeren.</string>
-    <string name="update_ready_closes">Download voltooid. De app sluit terwijl de update wordt geïnstalleerd, wat een minuut kan duren. Open de app daarna opnieuw.</string>
-    <string name="update_ready_closes_and_reopens">Download voltooid. De app sluit terwijl de update wordt geïnstalleerd en opent daarna vanzelf weer, wat een minuut kan duren.</string>
-    <string name="update_installed_automatically">Automatisch bijgewerkt terwijl het apparaat niet in gebruik was</string>
-    <string name="update_up_to_date">Het systeem is up-to-date. Laatste wijzigingen:</string>
-    <string name="update_close">Sluiten</string>
-    <string name="update_open_settings">Instellingen openen</string>
-    <string name="update_install">Installeren</string>
-    <string name="update_optimized_install_title">De app sluit tijdens deze update</string>
-    <string name="update_optimized_install_message">Omdat \"Updates optimaliseren tijdens installatie\" aanstaat, sluit de app terwijl Android de update installeert en optimaliseert, en kan de app pas weer worden geopend als dat klaar is. Dit kan ongeveer een minuut duren. Dit is normaal: wacht even en open de app daarna opnieuw.</string>
-    <string name="update_optimized_install_message_reopens">Omdat \"Updates optimaliseren tijdens installatie\" aanstaat, sluit de app terwijl Android de update installeert en optimaliseert, en kan de app pas weer worden geopend als dat klaar is. Dit kan ongeveer een minuut duren. Dit is normaal: de app opent vanzelf weer zodra dit klaar is.</string>
-    <string name="update_use_system_installer">Android-installatieprogramma gebruiken zonder optimalisatie</string>
-    <string name="update_ignore">Negeren</string>
 
-    <!-- Update flow errors -->
-    <string name="update_error_check_failed">Controle op updates mislukt</string>
-    <string name="update_error_download_failed">Downloaden mislukt</string>
-    <string name="update_error_apk_missing">Het gedownloade bestand ontbreekt</string>
 
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Kon de pincode niet opslaan. Probeer het opnieuw.</string>
@@ -2697,7 +2593,6 @@
     <string name="cd_clear_search">Zoekopdracht wissen</string>
     <string name="cd_voice_search">Spraakzoeken</string>
     <string name="cd_donation_qr">QR-code voor donaties</string>
-    <string name="cd_contributor_qr">QR-code om bijdragers te steunen</string>
     <string name="cd_expand">%1$s uitvouwen</string>
     <string name="cd_collapse">%1$s samenvouwen</string>
     <string name="cd_qr_login">QR-aanmeldcode</string>
@@ -3198,17 +3093,8 @@
     <string name="language_english">Engels</string>
 
     <!-- Supporters / contributors / sponsors errors -->
-    <string name="supporters_error_load">Kan de ondersteuners niet laden.</string>
-    <string name="contributors_error_load">Kan de bijdragers niet laden.</string>
-    <string name="sponsors_error_load">Kan de sponsors niet laden.</string>
-    <string name="contributors_error_api_not_configured">De bijdragers-API is niet geconfigureerd.</string>
-    <string name="contributors_error_api_http">Fout in de bijdragers-API: %1$d</string>
-    <string name="supporters_error_api_http">Fout in de donatie-API: %1$d</string>
-    <string name="sponsors_error_api_http">Fout in de sponsors-API: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Vertaler</string>
-    <string name="contributor_role_maintainer">Beheerder</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Lege antwoordinhoud</string>

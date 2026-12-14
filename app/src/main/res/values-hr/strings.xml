@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">Nastavi gledati</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmovi</string>
@@ -431,28 +430,8 @@
     <string name="about_subtitle">Informacije o aplikaciji, ažuriranja i pravne poveznice</string>
     <string name="about_made_with_love">Izrađeno s ❤️ – Tapframe i prijatelji</string>
     <string name="about_version">Verzija %1$s</string>
-    <string name="about_update_banner_title">Automatski baner za ažuriranje</string>
-    <string name="about_update_banner_subtitle">Prikaži baner kada je dostupna nova verzija</string>
-    <string name="about_update_auto_install_title">Automatski instaliraj ažuriranja</string>
-    <string name="about_update_auto_install_subtitle">Preuzimaj nove verzije u pozadini i instaliraj ih dok uređaj miruje</string>
-    <string name="about_update_auto_install_notice_title">Obavijesti nakon automatskih ažuriranja</string>
-    <string name="about_update_auto_install_notice_subtitle">Prikaži baner pri sljedećem pokretanju nakon što se aplikacija sama ažurira</string>
-    <string name="about_update_optimize_install_title">Optimiziraj ažuriranja tijekom instalacije</string>
-    <string name="about_update_optimize_install_subtitle">Brže prvo pokretanje nakon ažuriranja, ali se aplikacija zatvara na otprilike minutu tijekom instalacije. Isključi za korištenje Androidovog zaslona za instalaciju</string>
-    <string name="about_update_channel_title">Kanal ažuriranja</string>
-    <string name="about_update_channel_subtitle">Odaberi vrstu ažuriranja aplikacije koju želiš primati</string>
-    <string name="about_check_updates">Provjeri ažuriranja</string>
-    <string name="about_check_updates_subtitle">Preuzmi najnovije izdanje</string>
-    <string name="update_channel_stable">Stabilno</string>
-    <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Odaberi vrstu ažuriranja koju želiš primati</string>
-    <string name="update_channel_stable_description">Namijenjeno svakodnevnoj upotrebi.</string>
-    <string name="update_channel_beta_description">Rana ažuriranja koja mogu sadržavati greške, pokvariti značajke ili se ponašati neočekivano.</string>
     <string name="about_privacy_policy">Pravila o privatnosti</string>
     <string name="about_privacy_policy_subtitle">Pogledaj naša pravila o privatnosti</string>
-    <string name="support_nuvio_name">Podrži Nuvio</string>
-    <string name="about_supporters_contributors">Podrži Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Podrži projekt i pogledaj zasluge zajednice</string>
     <string name="about_licenses_attributions">Licence i atribucije</string>
     <string name="about_licenses_attributions_subtitle">Izvori podataka, zahvale i Android licence</string>
     <string name="licenses_attributions_title">Licence i atribucije</string>
@@ -632,25 +611,10 @@
     <string name="network_connection_offline">Izvan mreže</string>
     <string name="advanced_section_performance">Performanse i navigacija</string>
     <string name="advanced_section_diagnostics">Dijagnostika</string>
-    <string name="advanced_sentry_reports">Sentry izvješća o rušenju</string>
-    <string name="advanced_sentry_reports_subtitle">Šalji izvješća o rušenjima i ANR-ovima sa sigurnim kontekstom. Uključeno prema zadanim postavkama.</string>
     <string name="advanced_playback_issue_reports">Izvješća o problemima s reprodukcijom</string>
     <string name="advanced_playback_issue_reports_subtitle">Prikaži gumbe za prijavu tijekom reprodukcije, dugog učitavanja i pogrešaka reprodukcije</string>
     <string name="advanced_player_stats_hud">Prikaz statistike reprodukcije</string>
     <string name="advanced_player_stats_hud_subtitle">Prikaži gumb u informacijama o streamu za uključivanje prikaza CPU-a, memorije, međuspremnika, bitratea i temperature uživo tijekom reprodukcije</string>
-    <string name="sentry_enable_dialog_title">Uključiti izvješća o rušenju?</string>
-    <string name="sentry_enable_dialog_subtitle">Izvješća o rušenju pomažu u otkrivanju grešaka specifičnih za uređaj bez potrebe da problem reproduciraš s ADB zapisima.</string>
-    <string name="sentry_disable_dialog_title">Isključiti izvješća o rušenju?</string>
-    <string name="sentry_disable_dialog_subtitle">Buduća rušenja i trenutni ANR-ovi s ovog uređaja neće se prijavljivati. To može znatno otežati ispravljanje grešaka specifičnih za uređaj.</string>
-    <string name="sentry_help_title">Kako to pomaže</string>
-    <string name="sentry_help_body">Izvješća se grupiraju prema verziji aplikacije, modelu uređaja, verziji Androida i stack traceu, tako da se najčešća stvarna rušenja mogu prva ispraviti.</string>
-    <string name="sentry_sent_title">Šalje se</string>
-    <string name="sentry_sent_body">Rušenja, trenutni ANR-ovi, stack traceovi, verzija aplikacije, vrsta builda, flavor, metapodaci uređaja i OS-a te sigurni mrežni tragovi s metodom, hostom, putanjom, statusom, trajanjem i vrstom iznimke.</string>
-    <string name="sentry_not_sent_title">Ne šalje se</string>
-    <string name="sentry_not_sent_body">Lozinke, pristupni tokeni, tokeni za osvježavanje, tijela zahtjeva, tijela odgovora, zaglavlja, kolačići, snimke zaslona, hijerarhija prikaza, snimka sesije, sirova dijagnostika te vrijednosti query ili fragment dijela URL-a streama.</string>
-    <string name="sentry_keep_enabled">Ostavi uključeno</string>
-    <string name="sentry_turn_off">Isključi</string>
-    <string name="sentry_turn_on">Uključi</string>
     <string name="advanced_section_cache">Predmemorija</string>
     <string name="advanced_section_startup">Pokretanje i izlaz</string>
     <string name="advanced_section_network_tests">Mrežni testovi</string>
@@ -709,18 +673,6 @@
     <string name="action_back">Natrag</string>
     <string name="action_close">Zatvori</string>
 
-    <string name="supporters_contributors_title">Podrži Nuvio</string>
-    <string name="supporters_contributors_subtitle">Ljudi koji podržavaju Nuvio i suradnici koji ga razvijaju na TV-u i mobitelima.</string>
-    <string name="supporters_contributors_supporters_copy">Podupiratelji i donatori pomažu da projekt napreduje, financiraju infrastrukturu i omogućuju ambiciozne značajke.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio će ostati besplatan i otvorenog koda. Ako želiš podržati projekt, možeš pomoći pokriti vrijeme i infrastrukturu iza njega.</string>
-    <string name="supporters_contributors_donation_progress_title">Poslužitelji i održavanje ovog mjeseca</string>
-    <string name="supporters_contributors_donation_progress_complete">Pokriveno. Dodatna podrška sada ide u razvoj.</string>
-    <string name="supporters_contributors_donation_progress_remaining">Nakon 100%, dodatna podrška ide u razvoj.</string>
-    <string name="supporters_contributors_loading_donation_progress">Učitavanje napretka financiranja...</string>
-    <string name="supporters_contributors_donate_button">Podrži Nuvio</string>
-    <string name="supporters_contributors_qr_title">Skeniraj za podršku</string>
-    <string name="supporters_contributors_qr_subtitle">Otvori poveznicu na mobitelu i podrži Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Usmjeri kameru prema QR kodu ili koristi gumb ispod.</string>
     <string name="supporters_contributors_back_button">Natrag na detalje</string>
     <string name="supporter_membership_title">Nuvio članstvo za podupiratelje</string>
     <string name="supporter_membership_description">Podrška Nuviju pomaže pokriti infrastrukturu i kontinuirani razvoj, a osnovno iskustvo ostaje besplatno za sve.</string>
@@ -742,32 +694,6 @@
     <string name="supporter_membership_scan_manage">Skeniraj za upravljanje članstvom</string>
     <string name="supporter_membership_scan_manage_description">Otvori postavke Patreon članstva na mobitelu.</string>
     <string name="cd_membership_qr">QR kôd stranice članstva</string>
-    <string name="supporters_tab">Podupiratelji</string>
-    <string name="sponsors_tab">Sponzori</string>
-    <string name="contributors_tab">Suradnici</string>
-    <string name="supporters_loading">Učitavanje podupiratelja…</string>
-    <string name="supporters_empty">Još nisu pronađeni podupiratelji.</string>
-    <string name="supporters_error_title">Nije moguće učitati podupiratelje</string>
-    <string name="supporters_no_message">Poruka nije podijeljena.</string>
-    <string name="supporters_level_supporter">Podupiratelj</string>
-    <string name="supporters_level_supporter_plus">Podupiratelj+</string>
-    <string name="supporters_since">Podržava Nuvio od %1$s</string>
-    <string name="supporters_since_unknown">Ponosno podržava Nuvio</string>
-    <string name="supporters_open_donations">Otvori stranicu za podršku</string>
-    <string name="sponsors_loading">Učitavanje sponzora…</string>
-    <string name="sponsors_empty">Još nisu pronađeni sponzori.</string>
-    <string name="sponsors_error_title">Nije moguće učitati sponzore</string>
-    <string name="sponsors_detail_copy">Sponzori pomažu Nuviju da napreduje podrškom u različitim dijelovima razvoja.</string>
-    <string name="sponsors_channel_unavailable">Kanal sponzora nije dostupan.</string>
-    <string name="sponsors_open_channel">Otvori kanal sponzora</string>
-    <string name="contributors_loading">Učitavanje GitHub suradnika…</string>
-    <string name="contributors_empty">Još nisu pronađeni suradnici.</string>
-    <string name="contributors_error_title">Nije moguće učitati suradnike</string>
-    <string name="contributors_total_contributions">Ukupno doprinosa: %1$d</string>
-    <string name="contributors_open_github">Otvori GitHub profil</string>
-    <string name="contributors_show_kofi_qr">Prikaži Ko-fi QR</string>
-    <string name="contributors_hide_kofi_qr">Sakrij Ko-fi QR</string>
-    <string name="contributors_profile_unavailable">Poveznica na GitHub profil nije dostupna.</string>
 
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Zadani player, interni pogon i rezervna opcija pri pogrešci.</string>
@@ -2534,17 +2460,6 @@
     <string name="layout_selection_subtitle">Odaberi izgled početnog zaslona</string>
     <string name="layout_selection_continue">Nastavi</string>
 
-    <string name="update_title">Ažuriranje aplikacije</string>
-    <string name="update_available">Dostupno ažuriranje</string>
-    <string name="update_downloading">Preuzimanje ažuriranja</string>
-    <string name="update_download">Preuzmi</string>
-    <string name="update_downloading_ellipsis">Preuzimanje…</string>
-    <string name="update_downloading_progress">Preuzimanje %1$d%%</string>
-    <string name="update_preparing_download">Priprema preuzimanja</string>
-    <string name="update_release_notes">Bilješke o izdanju</string>
-    <string name="update_no_release_notes">Nisu navedene bilješke o izdanju.</string>
-    <string name="update_latest_version">Koristiš najnoviju verziju.</string>
-    <string name="update_unknown_sources">Dopusti instalacije iz nepoznatih izvora za nastavak.</string>
     <!-- AccountScreen -->
     <string name="account_title">Račun</string>
     <string name="account_sign_in_description">Prijavi se za sinkronizaciju biblioteke, napretka gledanja, dodataka i pluginova na svim uređajima. Sinkronizacija biblioteke koristi Nuvio Sync kada Trakt nije povezan, a napredak gledanja može koristiti Trakt ili Nuvio Sync.</string>
@@ -2596,26 +2511,8 @@
     <string name="settings_rounded_ui">Zaobljeno sučelje</string>
     <string name="cd_expand_sidebar">Proširi bočnu traku</string>
 
-    <string name="update_checking">Provjera ažuriranja…</string>
-    <string name="update_waiting_for_stable">Dobit ćeš sljedeće stabilno izdanje kada postane dostupno</string>
-    <string name="update_download_complete">Preuzimanje dovršeno. Spremno za instalaciju.</string>
-    <string name="update_ready_closes">Preuzimanje dovršeno. Aplikacija se zatvara dok se ažuriranje instalira, što može potrajati minutu. Nakon toga je ponovno otvori.</string>
-    <string name="update_ready_closes_and_reopens">Preuzimanje dovršeno. Aplikacija se zatvara dok se ažuriranje instalira i sama se ponovno otvara, što može potrajati minutu.</string>
-    <string name="update_installed_automatically">Automatski ažurirano dok je uređaj mirovao</string>
-    <string name="update_up_to_date">Sustav je ažuran. Najnovije promjene:</string>
-    <string name="update_close">Zatvori</string>
-    <string name="update_open_settings">Otvori postavke</string>
-    <string name="update_install">Instaliraj</string>
-    <string name="update_optimized_install_title">Aplikacija se zatvara tijekom ovog ažuriranja</string>
-    <string name="update_optimized_install_message">Uz uključene optimizirane instalacije, aplikacija se zatvara dok Android instalira i optimizira ažuriranje te se ne može otvoriti dok to ne završi. To može potrajati otprilike minutu. To je normalno: pričekaj, a zatim ponovno otvori aplikaciju.</string>
-    <string name="update_optimized_install_message_reopens">Uz uključene optimizirane instalacije, aplikacija se zatvara dok Android instalira i optimizira ažuriranje te se ne može otvoriti dok to ne završi. To može potrajati otprilike minutu. To je normalno: aplikacija se sama ponovno otvara kada završi.</string>
-    <string name="update_use_system_installer">Koristi Android instalacijski program bez optimizacije</string>
-    <string name="update_ignore">Zanemari</string>
 
     <!-- Pogreške ažuriranja -->
-    <string name="update_error_check_failed">Provjera ažuriranja nije uspjela</string>
-    <string name="update_error_download_failed">Preuzimanje nije uspjelo</string>
-    <string name="update_error_apk_missing">Preuzeta datoteka nedostaje</string>
 
     <!-- Pogreške PIN-a profila -->
     <string name="profile_pin_save_error">Nije moguće spremiti PIN. Pokušaj ponovno.</string>
@@ -2730,7 +2627,6 @@
     <string name="cd_clear_search">Očisti pretraživanje</string>
     <string name="cd_voice_search">Glasovno pretraživanje</string>
     <string name="cd_donation_qr">QR kôd za donaciju</string>
-    <string name="cd_contributor_qr">QR kôd za podršku suradniku</string>
     <string name="cd_expand">Proširi %1$s</string>
     <string name="cd_collapse">Sažmi %1$s</string>
     <string name="cd_qr_login">QR kôd za prijavu</string>
@@ -3231,17 +3127,8 @@
     <string name="language_english">Engleski</string>
 
     <!-- Pogreške podupiratelja / suradnika / sponzora -->
-    <string name="supporters_error_load">Nije moguće učitati podupiratelje.</string>
-    <string name="contributors_error_load">Nije moguće učitati suradnike.</string>
-    <string name="sponsors_error_load">Nije moguće učitati sponzore.</string>
-    <string name="contributors_error_api_not_configured">API suradnika nije konfiguriran.</string>
-    <string name="contributors_error_api_http">Pogreška API-ja suradnika: %1$d</string>
-    <string name="supporters_error_api_http">Pogreška API-ja donacija: %1$d</string>
-    <string name="sponsors_error_api_http">Pogreška API-ja sponzora: %1$d</string>
 
     <!-- Oznake uloga suradnika -->
-    <string name="contributor_role_translator">Prevoditelj</string>
-    <string name="contributor_role_maintainer">Održavatelj</string>
 
     <!-- Mrežne / API pogreške -->
     <string name="network_error_empty_response_body">Prazno tijelo odgovora</string>

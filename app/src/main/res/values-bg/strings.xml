@@ -1,5 +1,4 @@
 <resources> 
-    <string name="app_name">Nuvio</string> 
     <string name="tv_channel_continue_watching">Продължи гледането</string> 
     <string name="type_movie">Филм</string>
     <string name="type_movies">Филми</string>
@@ -410,26 +409,8 @@
     <string name="about_subtitle">Информация за приложението, актуализации и правни връзки</string>
     <string name="about_made_with_love">Направено с ❤️ от Tapframe и приятели</string>
     <string name="about_version">Версия %1$s</string>
-    <string name="about_update_banner_title">Банер за автоматична актуализация</string>
-    <string name="about_update_banner_subtitle">Показване на банер, когато е налична нова версия</string>
-    <string name="about_update_auto_install_title">Автоматично инсталиране на актуализации</string>
-    <string name="about_update_auto_install_subtitle">Изтегляне на нови версии във фонов режим и инсталирането им, докато устройството е в режим на готовност</string>
-    <string name="about_update_auto_install_notice_title">Уведомявай след автоматични актуализации</string>
-    <string name="about_update_auto_install_notice_subtitle">Показване на банер при следващото стартиране, след като приложението се актуализира</string>
-    <string name="about_update_channel_title">Актуализиране на канала</string>
-    <string name="about_update_channel_subtitle">Изберете типа актуализации на приложението, които искате да получавате</string>
-    <string name="about_check_updates">Проверка за актуализации</string>
-    <string name="about_check_updates_subtitle">Изтегляне на най-новата версия</string>
-    <string name="update_channel_stable">Стабилен</string>
-    <string name="update_channel_beta">Бета</string>
-    <string name="update_channel_dialog_subtitle">Изберете типа актуализации, които искате да получавате</string>
-    <string name="update_channel_stable_description">Предназначено за ежедневна употреба.</string>
-    <string name="update_channel_beta_description">Ранни актуализации, които може да съдържат грешки, да нарушават функции или да се държат неочаквано.</string>
     <string name="about_privacy_policy">Политика за поверителност</string>
     <string name="about_privacy_policy_subtitle">Вижте нашата политика за поверителност</string>
-    <string name="support_nuvio_name">Поддръжка на Nuvio</string>
-    <string name="about_supporters_contributors">Подкрепете Nuvio</string>
-    <string name="about_supporters_contributors_subtitle">Подкрепете проекта и вижте заслугите на общността</string>
     <string name="about_licenses_attributions">Лицензи и посочване на авторството</string>
     <string name="about_licenses_attributions_subtitle">Източници на данни, благодарности и лицензи за Android</string>
     <string name="licenses_attributions_title">Лицензи и посочване на авторството</string>
@@ -588,25 +569,10 @@
     <string name="network_connection_offline">Офлайн</string>
     <string name="advanced_section_performance">Производителност и навигация</string>
     <string name="advanced_section_diagnostics">Диагностика</string>
-    <string name="advanced_sentry_reports">Отчети за сривове на Sentry</string>
-    <string name="advanced_sentry_reports_subtitle">Изпращане на отчети за сривове и ANR с безопасен контекст. Включено по подразбиране.</string>
     <string name="advanced_playback_issue_reports">Отчети за проблеми с възпроизвеждането</string>
     <string name="advanced_playback_issue_reports_subtitle">Показване на бутони за докладване по време на възпроизвеждане, продължително зареждане и грешки при възпроизвеждане</string>
     <string name="advanced_player_stats_hud">Наслагване на статистика за възпроизвеждане</string>
     <string name="advanced_player_stats_hud_subtitle">Показване на бутон в информацията за източника, за да се превключват показанията на процесора, паметта, буфера, битрейта и температурата в реално време по време на възпроизвеждане</string>
-    <string name="sentry_enable_dialog_title">Да се включат ли отчетите за сривове?</string>
-    <string name="sentry_enable_dialog_subtitle">Отчетите за сривове помагат за идентифициране на специфични за устройството повреди, без да се изисква от вас да възпроизвеждате проблема с ADB регистрационни файлове.</string>
-    <string name="sentry_disable_dialog_title">Да се изключат ли отчетите за сривове?</string>
-    <string name="sentry_disable_dialog_subtitle">Бъдещи сривове и текущи ANR от това устройство няма да бъдат докладвани. Това може да направи значително поправянето на специфични за устройството грешки.</string>
-    <string name="sentry_help_title">Как помага</string>
-    <string name="sentry_help_body">Отчетите са групирани по версия на приложението, модел на устройството, версия на Android и трасиране на стека, така че най-често срещаните реални сривове да могат да бъдат отстранени първо.</string>
-    <string name="sentry_sent_title">Изпратено</string>
-    <string name="sentry_sent_body">Сривове, текущи ANR, стекови трасирания, версия на приложението, тип компилация, разновидност, метаданни за устройството и операционната система, плюс безопасни мрежови навигационни данни с метод, хост, път, състояние, продължителност и тип изключение.</string>
-    <string name="sentry_not_sent_title">Не е изпратено</string>
-    <string name="sentry_not_sent_body">Пароли, токени за достъп, токени за опресняване, тела на заявки, тела на отговори, заглавки, „бисквитки“, снимки на екрана, йерархия на изгледи, преиграване на сесия, сурови диагностични данни и стойности на заявки или фрагменти за URL адреси на източник.</string>
-    <string name="sentry_keep_enabled">Продължи включено</string>
-    <string name="sentry_turn_off">Изключване</string>
-    <string name="sentry_turn_on">Включване</string>
     <string name="advanced_section_cache">Кеш</string>
     <string name="advanced_section_startup">Стартиране и изход</string>
     <string name="advanced_section_network_tests">Мрежови тестове</string>
@@ -663,18 +629,6 @@
     <string name="action_back">Назад</string>
     <string name="action_close">Затвори</string>
     
-    <string name="supporters_contributors_title">Подкрепете Nuvio</string>
-    <string name="supporters_contributors_subtitle">Хората, които подкрепят Nuvio, и сътрудниците, които го изграждат в телевизионни и мобилни устройства.</string>
-    <string name="supporters_contributors_supporters_copy">Поддръжниците и дарителите помагат за развитието на проекта, финансират инфраструктурата и осигуряват място за амбициозни функции.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio ще остане безплатен и с отворен код. Ако искате да подкрепите проекта, можете да помогнете за покриване на времето и инфраструктурата, които стоят зад него.</string>
-    <string name="supporters_contributors_donation_progress_title">Сървър и поддръжка този месец</string>
-    <string name="supporters_contributors_donation_progress_complete">Покрито. Допълнителна подкрепа вече отива за разработка.</string>
-    <string name="supporters_contributors_donation_progress_remaining">След 100%, допълнителната подкрепа отива за разработка.</string>
-    <string name="supporters_contributors_loading_donation_progress">Зареждане на напредъка на финансирането...</string>
-    <string name="supporters_contributors_donate_button">Подкрепете Nuvio</string>
-    <string name="supporters_contributors_qr_title">Сканирайте, за да подкрепите</string>
-    <string name="supporters_contributors_qr_subtitle">Отворете връзката на телефона си, за да подкрепите Nuvio.</string>
-    <string name="supporters_contributors_qr_hint">Насочете камерата си към QR кода или използвайте бутона по-долу.</string>
     <string name="supporters_contributors_back_button">Обратно към подробностите</string>
     <string name="supporter_membership_title">Членство за поддръжници на Nuvio</string>
     <string name="supporter_membership_description">Подкрепата за Nuvio помага за покриване на инфраструктурата и текущото развитие, като същевременно основното изживяване остава безплатно за всички.</string>
@@ -696,32 +650,6 @@
     <string name="supporter_membership_scan_manage">Сканиране за управление на членството</string>
     <string name="supporter_membership_scan_manage_description">Отворете настройките за членство в Patreon на телефона си.</string>
     <string name="cd_membership_qr">QR код на страницата за членство</string>
-    <string name="supporters_tab">Поддръжници</string>
-    <string name="sponsors_tab">Спонсори</string>
-    <string name="contributors_tab">Сътрудници</string>
-    <string name="supporters_loading">Зареждане на поддръжници…</string>
-    <string name="supporters_empty">Все още не са намерени поддръжници.</string>
-    <string name="supporters_error_title">Не можаха да се заредят поддръжниците</string>
-    <string name="supporters_no_message">Няма споделено съобщение.</string>
-    <string name="supporters_level_supporter">Поддръжник</string>
-    <string name="supporters_level_supporter_plus">Поддръжник+</string>
-    <string name="supporters_since">Подкрепяме Nuvio от %1$s</string>
-    <string name="supporters_since_unknown">С гордост подкрепяме Nuvio</string>
-    <string name="supporters_open_donations">Отваряне на страницата за поддръжка</string>
-    <string name="sponsors_loading">Зареждане на спонсори…</string>
-    <string name="sponsors_empty">Все още не са намерени спонсори.</string>
-    <string name="sponsors_error_title">Не можаха да се заредят спонсорите</string>
-    <string name="sponsors_detail_copy">Спонсорите помагат за развитието на Nuvio чрез подкрепа в различните етапи на разработка.</string>
-    <string name="sponsors_channel_unavailable">Каналът на спонсора не е наличен.</string>
-    <string name="sponsors_open_channel">Отвори канала за спонсори</string>
-    <string name="contributors_loading">Зареждане на сътрудници от GitHub…</string>
-    <string name="contributors_empty">Все още не са намерени сътрудници.</string>
-    <string name="contributors_error_title">Не можаха да се заредят сътрудниците</string>
-    <string name="contributors_total_contributions">Общо %1$d приноса</string>
-    <string name="contributors_open_github">Отваряне на профил в GitHub</string>
-    <string name="contributors_show_kofi_qr">Показване на Ko-fi QR код</string>
-    <string name="contributors_hide_kofi_qr">Скриване на Ko-fi QR кода</string>
-    <string name="contributors_profile_unavailable">Връзката към профила в GitHub не е налична.</string>
     
     <string name="playback_section_player_title">Играч</string>
     <string name="playback_section_player_title_desc">Плейър по подразбиране, вътрешен енджин и резервно копие при грешка.</string>
@@ -2361,17 +2289,6 @@
     <string name="layout_selection_subtitle">Изберете оформлението на началния си екран</string>
     <string name="layout_selection_continue">Продължи</string>
     
-    <string name="update_title">Актуализация на приложението</string>
-    <string name="update_available">Налична е актуализация</string>
-    <string name="update_downloading">Изтегляне на актуализация</string>
-    <string name="update_download">Изтегляне</string>
-    <string name="update_downloading_ellipsis">Изтегляне…</string>
-    <string name="update_downloading_progress">Изтегляне на %1$d%%</string>
-    <string name="update_preparing_download">Подготовка за изтегляне</string>
-    <string name="update_release_notes">Бележки по изданието</string>
-    <string name="update_no_release_notes">Не бяха предоставени бележки за изданието.</string>
-    <string name="update_latest_version">Използвате най-новата версия.</string>
-    <string name="update_unknown_sources">Разрешаване на инсталиранията от неизвестни източници.</string>
 <!-- AccountScreen --> 
     <string name="account_title">Акаунт</string>
     <string name="account_sign_in_description">Влезте, за да синхронизирате библиотеката си, напредъка си в гледането, добавките и плъгините на различни устройства. Синхронизирането на библиотеката използва Nuvio Sync, когато Trakt не е свързан, а напредъкът в гледането може да използва Trakt или Nuvio Sync.</string>
@@ -2426,20 +2343,8 @@
     <string name="settings_rounded_ui">Заоблен потребителски интерфейс</string>
     <string name="cd_expand_sidebar">Разгъване на страничната лента</string>
     
-    <string name="update_checking">Проверка за актуализации…</string>
-    <string name="update_waiting_for_stable">Ще получите следващата стабилна версия, когато стане достъпна</string>
-    <string name="update_download_complete">Изтеглянето е завършено. Готово за инсталиране.</string>
-    <string name="update_installed_automatically">Актуализира се автоматично, докато устройството е било неактивно</string>
-    <string name="update_up_to_date">Системата е актуална. Последни промени:</string>
-    <string name="update_close">Затвори</string>
-    <string name="update_open_settings">Отваряне на настройките</string>
-    <string name="update_install">Инсталиране</string>
-    <string name="update_ignore">Игнориране</string>
 
 <!-- Update flow errors --> 
-    <string name="update_error_check_failed">Проверката за актуализации е неуспешна</string>
-    <string name="update_error_download_failed">Изтеглянето не бе успешно</string>
-    <string name="update_error_apk_missing">Липсва изтеглен файл</string>
 
 <!-- Profile PIN errors --> 
     <string name="profile_pin_save_error">ПИН кодът не можа да бъде запазен. Опитайте отново.</string>
@@ -2560,7 +2465,6 @@
     <string name="cd_clear_search">Изчистване на търсенето</string>
     <string name="cd_voice_search">Гласово търсене</string>
     <string name="cd_donation_qr">QR код за дарение</string>
-    <string name="cd_contributor_qr">QR код за поддръжка на сътрудници</string>
     <string name="cd_expand">Разгъване на %1$s</string>
     <string name="cd_collapse">Свиване на %1$s</string>
     <string name="cd_qr_login">QR код за вход</string>
@@ -3050,17 +2954,8 @@
     <string name="language_english">Английски</string>
 
 <!-- Supporters / contributors / sponsors errors --> 
-    <string name="supporters_error_load">Не може да се заредят поддръжниците.</string>
-    <string name="contributors_error_load">Не може да се заредят сътрудниците.</string>
-    <string name="sponsors_error_load">Не може да се заредят спонсорите.</string>
-    <string name="contributors_error_api_not_configured">API на сътрудниците не е конфигуриран.</string>
-    <string name="contributors_error_api_http">Грешка в API на сътрудниците: %1$d</string>
-    <string name="supporters_error_api_http">Грешка в API за дарения: %1$d</string>
-    <string name="sponsors_error_api_http">Грешка в API на спонсорите: %1$d</string>
 
 <!-- Contributor role badges --> 
-    <string name="contributor_role_translator">Преводач</string>
-    <string name="contributor_role_maintainer">Поддържащ</string>
 
 <!-- Network / safe API errors --> 
     <string name="network_error_empty_response_body">Празно тяло на отговора</string>
