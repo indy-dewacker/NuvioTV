@@ -21,7 +21,7 @@ class CatalogReferenceTest {
             addonId = "aio-metadata",
             addonName = "AIOMetadata",
             addonBaseUrl = "https://example.com",
-            catalogId = "mdblist.123",
+            catalogId = "shows.123",
             catalogName = "Netflix Series",
             type = ContentType.SERIES,
             rawType = "Series",
@@ -60,7 +60,7 @@ class CatalogReferenceTest {
             assertNull(listOf(catalog).findCollectionCatalog(rawType.lowercase(), catalog.id))
         }
         assertFalse(catalogTypesMatch("\u200eMovies", "Movies"))
-        assertNull(listOf(descriptor("movie")).findCollectionCatalog("series", "mdblist.123"))
+        assertNull(listOf(descriptor("movie")).findCollectionCatalog("series", "shows.123"))
         assertNull(listOf(descriptor("Series")).findCollectionCatalog("Series", "missing"))
     }
 
@@ -72,22 +72,22 @@ class CatalogReferenceTest {
     @Test
     fun `persisted keys retain compatibility without changing custom types`() {
         assertEquals(
-            "aio-metadata_series_mdblist.123",
-            catalogRowLegacyKey("aio-metadata", "Series", "mdblist.123")
+            "aio-metadata_series_shows.123",
+            catalogRowLegacyKey("aio-metadata", "Series", "shows.123")
         )
         assertEquals(
-            collectionCatalogKey("aio-metadata", "series", "mdblist.123"),
-            collectionCatalogKey("aio-metadata", "Series", "mdblist.123")
+            collectionCatalogKey("aio-metadata", "series", "shows.123"),
+            collectionCatalogKey("aio-metadata", "Series", "shows.123")
         )
         assertEquals(
-            "aio-metadata_\u200eMovies_mdblist.123",
-            catalogRowLegacyKey("aio-metadata", "\u200eMovies", "mdblist.123")
+            "aio-metadata_\u200eMovies_shows.123",
+            catalogRowLegacyKey("aio-metadata", "\u200eMovies", "shows.123")
         )
     }
 
     @Test
     fun `saving legacy references writes manifest types for both sync representations`() {
-        val source = AddonCatalogCollectionSource("aio-metadata", "series", "mdblist.123", "Drama")
+        val source = AddonCatalogCollectionSource("aio-metadata", "series", "shows.123", "Drama")
         val collection = Collection(
             id = "collection-1",
             title = "Favorites",
@@ -117,7 +117,7 @@ class CatalogReferenceTest {
     private fun descriptor(rawType: String) = CatalogDescriptor(
         type = ContentType.fromString(rawType),
         rawType = rawType,
-        id = "mdblist.123",
+        id = "shows.123",
         name = "Netflix Series"
     )
 }

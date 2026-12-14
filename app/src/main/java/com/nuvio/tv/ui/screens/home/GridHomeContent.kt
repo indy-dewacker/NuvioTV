@@ -499,8 +499,6 @@ fun GridHomeContent(
                                 items = gridItem.items.asStable(),
                                 focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
                                 showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
-                                mdbListShowOnHero = uiState.mdbListShowOnHero,
-                                mdbListRatingOrder = uiState.mdbListRatingOrder,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {
@@ -702,8 +700,6 @@ fun GridHomeContent(
                                 items = gridItem.items.asStable(),
                                 focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
                                 showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
-                                mdbListShowOnHero = uiState.mdbListShowOnHero,
-                                mdbListRatingOrder = uiState.mdbListRatingOrder,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {

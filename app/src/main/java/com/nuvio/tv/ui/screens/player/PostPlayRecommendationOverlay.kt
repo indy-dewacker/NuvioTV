@@ -88,7 +88,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
-import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.PlayManualOverrideDialog
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.components.SynopsisOverlay
@@ -118,7 +117,6 @@ fun PostPlayRecommendationOverlay(
     onTrailerEnded: () -> Unit,
     onPreviousRecommendation: () -> Unit,
     onNextRecommendation: () -> Unit,
-    mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
     modifier: Modifier = Modifier
 ) {
     val recommendation = state.recommendation ?: return
@@ -309,8 +307,7 @@ fun PostPlayRecommendationOverlay(
                     playerWindowFocusRequester = playerWindowFocusRequester,
                     playFocusRequester = playFocusRequester,
                     onShowSynopsis = { showSynopsisOverlay = true },
-                    onDescriptionTruncationChanged = { descriptionTruncated = it },
-                    mdbListRatingOrder = mdbListRatingOrder
+                    onDescriptionTruncationChanged = { descriptionTruncated = it }
                 )
 
                 Spacer(modifier = Modifier.height(actionTopSpacing))
@@ -482,8 +479,7 @@ private fun PostPlayRecommendationSummary(
     playerWindowFocusRequester: FocusRequester,
     playFocusRequester: FocusRequester,
     onShowSynopsis: () -> Unit,
-    onDescriptionTruncationChanged: (Boolean) -> Unit,
-    mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER
+    onDescriptionTruncationChanged: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
     val headerVisibility = remember {
@@ -621,13 +617,6 @@ private fun PostPlayRecommendationSummary(
                         }
                     }
 
-                    displayedRecommendation.mdbListRatings
-                        ?.takeUnless { it.isEmpty() }
-                        ?.let { ratings ->
-                            Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-                            MDBListRatingsRow(ratings = ratings, order = mdbListRatingOrder)
-                        }
-
                     if (!displayedRecommendation.description.isNullOrBlank()) {
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                         SynopsisDescription(
@@ -681,7 +670,7 @@ private fun StandardRatingsRow(
         }
         tmdbRating?.let { rating ->
             AsyncImage(
-                model = R.raw.mdblist_tmdb,
+                model = R.raw.tmdb_logo,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(NuvioTheme.spacing.xl)

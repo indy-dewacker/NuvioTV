@@ -46,8 +46,6 @@ import com.nuvio.tv.data.repository.PlaybackIssueErrorInput
 import com.nuvio.tv.data.repository.PlaybackIssueReportRepository
 import com.nuvio.tv.data.repository.SkipIntroRepository
 import com.nuvio.tv.data.repository.SkipInterval
-import com.nuvio.tv.data.repository.EpisodeMappingEntry
-import com.nuvio.tv.data.repository.TraktEpisodeMappingService
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
@@ -82,7 +80,6 @@ class PlayerRuntimeController(
     internal val parentalGuideRepository: ParentalGuideRepository,
     internal val trackingScrobbleCoordinator: TrackingScrobbleCoordinator,
     internal val addonEventDispatcher: AddonEventDispatcher,
-    internal val traktEpisodeMappingService: TraktEpisodeMappingService,
     internal val skipIntroRepository: SkipIntroRepository,
     internal val playerSettingsDataStore: PlayerSettingsDataStore,
     internal val deviceLocalPlayerPreferences: DeviceLocalPlayerPreferences,
@@ -692,7 +689,6 @@ class PlayerRuntimeController(
     internal var mpvErrorRecoveryArmed: Boolean = false
     internal var mpvFallbackUserAgentRetried: Boolean = false
     internal var mpvLastRequestedStartPositionMs: Long = 0L
-    internal var mpvLastRequestedStartPercent: Float? = null
     internal var mpvStableProgressResetJob: Job? = null
     @Volatile internal var mpvLastErrorLogLine: String? = null
     internal val mpvErrorHandlingInProgress = AtomicBoolean(false)
@@ -717,7 +713,6 @@ class PlayerRuntimeController(
             }
         }
     internal var pendingResumeProgress: WatchProgress? = null
-    internal var heldPercentResumeFrameRelease: (() -> Unit)? = null
     internal val autoSyncOverrides = mutableMapOf<String, AutoSyncOverride>()
     internal var subtitleBeforeToggleOff: SubtitleBeforeToggleOff? = null
     internal var hasRetriedCurrentStreamAfter416: Boolean = false
@@ -776,8 +771,6 @@ class PlayerRuntimeController(
     internal var currentScrobbleItem: TrackingMediaReference? = null
     internal var activeAddonPlayerEventTarget: AddonPlayerEventTarget? = null
     internal var lastAddonPlayerAction: AddonPlayerAction? = null
-    internal var currentTraktEpisodeMapping: EpisodeMappingEntry? = null
-    internal var currentTraktEpisodeMappingKey: String? = null
     internal var hasSentScrobbleStartForCurrentItem: Boolean = false
     internal var hasRequestedScrobbleStartForCurrentItem: Boolean = false
 
@@ -785,7 +778,6 @@ class PlayerRuntimeController(
     internal var hasSentStartAboveCompletionBarForCurrentItem: Boolean = false
     internal var scrobbleStartRequestGeneration: Long = 0L
     internal var playbackPreparationJob: Job? = null
-    internal var traktMappingJob: Job? = null
     internal var hasSentCompletionScrobbleForCurrentItem: Boolean = false
 
     /** A start was sent below the bar for this item, so the account owns its playback. */

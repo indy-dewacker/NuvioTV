@@ -347,9 +347,7 @@ fun TrackingExternalIds.catalogIds(): List<String> = listOfNotNull(
     kitsu?.let { "kitsu:$it" },
     mal?.let { "mal:$it" },
     anilist?.let { "anilist:$it" },
-    anidb?.let { "anidb:$it" },
-    trakt?.let { "trakt:$it" },
-    simkl?.let { "simkl:$it" }
+    anidb?.let { "anidb:$it" }
 )
 
 private fun TrackingExternalIds.keys(): List<String> = catalogIds().map { it.lowercase() }

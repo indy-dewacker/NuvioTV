@@ -4,28 +4,22 @@ data class TrackingExternalIds(
     val imdb: String? = null,
     val tmdb: Long? = null,
     val tvdb: String? = null,
-    val trakt: Long? = null,
-    val simkl: Long? = null,
     val mal: Long? = null,
     val anidb: Long? = null,
     val anilist: Long? = null,
-    val kitsu: Long? = null,
-    val mdblist: String? = null
+    val kitsu: Long? = null
 ) {
     val hasAny: Boolean
-        get() = listOf(imdb, tmdb, tvdb, trakt, simkl, mal, anidb, anilist, kitsu, mdblist).any { it != null }
+        get() = listOf(imdb, tmdb, tvdb, mal, anidb, anilist, kitsu).any { it != null }
 
     fun mergeMissing(other: TrackingExternalIds): TrackingExternalIds = TrackingExternalIds(
         imdb = imdb ?: other.imdb,
         tmdb = tmdb ?: other.tmdb,
         tvdb = tvdb ?: other.tvdb,
-        trakt = trakt ?: other.trakt,
-        simkl = simkl ?: other.simkl,
         mal = mal ?: other.mal,
         anidb = anidb ?: other.anidb,
         anilist = anilist ?: other.anilist,
-        kitsu = kitsu ?: other.kitsu,
-        mdblist = mdblist ?: other.mdblist
+        kitsu = kitsu ?: other.kitsu
     )
 }
 
@@ -67,16 +61,13 @@ data class TrackingMediaReference(
             append(kind.name.lowercase())
             append(':')
             append(
-                ids.simkl?.let { "simkl:$it" }
-                    ?: ids.imdb?.takeIf(String::isNotBlank)?.let { "imdb:$it" }
+                ids.imdb?.takeIf(String::isNotBlank)?.let { "imdb:$it" }
                     ?: ids.tmdb?.let { "tmdb:$it" }
                     ?: ids.tvdb?.takeIf(String::isNotBlank)?.let { "tvdb:$it" }
-                    ?: ids.trakt?.let { "trakt:$it" }
                     ?: ids.mal?.let { "mal:$it" }
                     ?: ids.anidb?.let { "anidb:$it" }
                     ?: ids.anilist?.let { "anilist:$it" }
                     ?: ids.kitsu?.let { "kitsu:$it" }
-                    ?: ids.mdblist?.let { "mdblist:$it" }
                     ?: "title:${title.orEmpty().trim().lowercase()}:${year ?: 0}"
             )
         }
@@ -94,14 +85,11 @@ fun parseTrackingExternalIds(rawValue: String?): TrackingExternalIds {
         "imdb" -> TrackingExternalIds(imdb = value.takeIf(String::isNotBlank))
         "tmdb" -> TrackingExternalIds(tmdb = value.toLongOrNull())
         "tvdb" -> TrackingExternalIds(tvdb = value.takeIf(String::isNotBlank))
-        "trakt" -> TrackingExternalIds(trakt = value.toLongOrNull())
-        "simkl" -> TrackingExternalIds(simkl = value.toLongOrNull())
         "mal" -> TrackingExternalIds(mal = value.toLongOrNull())
         "anidb" -> TrackingExternalIds(anidb = value.toLongOrNull())
         "anilist" -> TrackingExternalIds(anilist = value.toLongOrNull())
         "kitsu" -> TrackingExternalIds(kitsu = value.toLongOrNull())
-        "mdblist" -> TrackingExternalIds(mdblist = value.takeIf(String::isNotBlank))
-        else -> TrackingExternalIds(trakt = full.toLongOrNull())
+        else -> TrackingExternalIds()
     }
 }
 

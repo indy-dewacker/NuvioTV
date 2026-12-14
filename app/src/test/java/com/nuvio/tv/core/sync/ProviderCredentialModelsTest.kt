@@ -81,15 +81,39 @@ class ProviderCredentialModelsTest {
     fun `blank remote value is retained as a clear tombstone`() {
         val local = ProviderCredentialSnapshot(
             profileId = 1,
-            values = listOf(ProviderCredentialValue("mdblist", "api_key", "local"))
+            values = listOf(ProviderCredentialValue("animeskip", "client_id", "local"))
         )
         val remote = listOf(
             SupabaseProviderCredential(
-                provider = "mdblist",
-                credentialJson = buildJsonObject { put("api_key", "") }
+                provider = "animeskip",
+                credentialJson = buildJsonObject { put("client_id", "") }
             )
         )
 
         assertEquals("", local.mergeRemote(remote).values.single().value)
+    }
+
+    @Test
+    fun storedPayloadWithAnOldMdblistKeyParsesAndTheKeyIsIgnored() {
+        val local = ProviderCredentialSnapshot(
+            profileId = 1,
+            values = listOf(ProviderCredentialValue("animeskip", "client_id", "local-anime"))
+        )
+        val remote = listOf(
+            SupabaseProviderCredential(
+                provider = "mdblist",
+                credentialJson = buildJsonObject { put("api_key", "old-mdblist-key") }
+            ),
+            SupabaseProviderCredential(
+                provider = "animeskip",
+                credentialJson = buildJsonObject { put("client_id", "remote-anime") }
+            )
+        )
+
+        val merged = local.mergeRemote(remote)
+
+        assertEquals(listOf("animeskip"), merged.values.map { it.provider })
+        assertEquals("remote-anime", merged.values.single().value)
+        assertFalse(shouldSeedProviderCredentials(local, remote))
     }
 }

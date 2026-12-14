@@ -339,35 +339,6 @@ class CollectionFocusAndScrollTest {
     }
 
     @Test
-    fun traktPicker_focusesInputFieldSurfaceOnOpen() {
-        composeRule.setContent {
-            NuvioTheme {
-                TraktSourcePickerContent(
-                    uiState = CollectionEditorUiState(isLoading = false),
-                    isEditing = false,
-                    onInputChange = {},
-                    onTitleChange = {},
-                    onMediaTypeChange = {},
-                    onMediaBothChange = {},
-                    onSortChange = {},
-                    onSortHowChange = {},
-                    onSearch = {},
-                    onAddFromInput = {},
-                    onAddResult = {},
-                    onBack = {}
-                )
-            }
-        }
-
-        composeRule.waitForIdle()
-        val placeholder = context.getString(R.string.collection_editor_trakt_search_placeholder)
-        // Outer NuvioTextField Surface is focused (not opening soft keyboard until OK is pressed)
-        composeRule.onNode(
-            isFocused() and hasAnyDescendant(hasText(placeholder))
-        ).assertExists()
-    }
-
-    @Test
     fun unsavedChangesDialog_focusesSaveWithoutYankingFocusBackAfterUserNavigates() {
         composeRule.setContent {
             NuvioTheme {
@@ -672,71 +643,6 @@ class CollectionFocusAndScrollTest {
     }
 
     @Test
-    fun traktPicker_dpadDownSelectsActiveOptionButtonsNotRightmostButtons() {
-        composeRule.setContent {
-            NuvioTheme {
-                TraktSourcePickerContent(
-                    uiState = CollectionEditorUiState(
-                        isLoading = false,
-                        traktMediaType = TmdbCollectionMediaType.MOVIE,
-                        traktMediaBoth = false,
-                        traktSortBy = "rank",
-                        traktSortHow = "asc"
-                    ),
-                    isEditing = false,
-                    onInputChange = {},
-                    onTitleChange = {},
-                    onMediaTypeChange = {},
-                    onMediaBothChange = {},
-                    onSortChange = {},
-                    onSortHowChange = {},
-                    onSearch = {},
-                    onAddFromInput = {},
-                    onAddResult = {},
-                    onBack = {}
-                )
-            }
-        }
-
-        composeRule.waitForIdle()
-        val inputPlaceholder = context.getString(R.string.collection_editor_trakt_search_placeholder)
-        val titlePlaceholder = context.getString(R.string.collection_editor_trakt_name_placeholder)
-        val movieLabel = context.getString(R.string.type_movie)
-        val sortListOrderLabel = context.getString(R.string.collections_editor_sort_list_order)
-        val ascLabel = context.getString(R.string.collections_editor_trakt_ascending)
-        val searchLabel = context.getString(R.string.collections_editor_tmdb_search)
-
-        val inputSurface = composeRule.onNode(isFocused() and hasAnyDescendant(hasText(inputPlaceholder)))
-        inputSurface.assertExists()
-
-        // Down -> Display Title field (single step, no ghost stop)
-        inputSurface.performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.waitForIdle()
-        val titleSurface = composeRule.onNode(isFocused() and hasAnyDescendant(hasText(titlePlaceholder)))
-        titleSurface.assertExists()
-
-        // Down -> Type row must land on selected "Movie" (not rightmost "Both")
-        titleSurface.performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(movieLabel).assertIsFocused()
-
-        // Down -> Sort row must land on selected "List Order" (not rightmost "Votes")
-        composeRule.onNodeWithText(movieLabel).performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(sortListOrderLabel).assertIsFocused()
-
-        // Down -> Direction row must land on selected "Ascending" (not rightmost "Descending")
-        composeRule.onNodeWithText(sortListOrderLabel).performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(ascLabel).assertIsFocused()
-
-        // Down -> Action row must land on "Search"
-        composeRule.onNodeWithText(ascLabel).performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(searchLabel).assertIsFocused()
-    }
-
-    @Test
     fun tmdbPicker_discoverModeDpadDownLandsOnSelectedTypeAndSortNotRightmostButtons() {
         composeRule.setContent {
             NuvioTheme {
@@ -791,79 +697,6 @@ class CollectionFocusAndScrollTest {
         composeRule.onNodeWithText(movieLabel).performKeyInput { pressKey(Key.DirectionDown) }
         composeRule.waitForIdle()
         composeRule.onNodeWithText(popularLabel).assertIsFocused()
-    }
-
-    @Test
-    fun traktPicker_horizontalDpadDoesNotEscapeOptionRowsOrFields() {
-        composeRule.setContent {
-            NuvioTheme {
-                TraktSourcePickerContent(
-                    uiState = CollectionEditorUiState(
-                        isLoading = false,
-                        traktMediaType = TmdbCollectionMediaType.MOVIE,
-                        traktMediaBoth = false,
-                        traktSortBy = "rank",
-                        traktSortHow = "asc"
-                    ),
-                    isEditing = false,
-                    onInputChange = {},
-                    onTitleChange = {},
-                    onMediaTypeChange = {},
-                    onMediaBothChange = {},
-                    onSortChange = {},
-                    onSortHowChange = {},
-                    onSearch = {},
-                    onAddFromInput = {},
-                    onAddResult = {},
-                    onBack = {}
-                )
-            }
-        }
-
-        composeRule.waitForIdle()
-        val inputPlaceholder = context.getString(R.string.collection_editor_trakt_search_placeholder)
-        val movieLabel = context.getString(R.string.type_movie)
-        val seriesLabel = context.getString(R.string.type_series)
-        val bothLabel = context.getString(R.string.collection_editor_choice_both)
-
-        val inputSurface = composeRule.onNode(isFocused() and hasAnyDescendant(hasText(inputPlaceholder)))
-        inputSurface.assertExists()
-
-        // Left/Right on standalone input field must not escape to Back or elsewhere
-        inputSurface.performKeyInput { pressKey(Key.DirectionLeft) }
-        composeRule.waitForIdle()
-        composeRule.onNode(isFocused() and hasAnyDescendant(hasText(inputPlaceholder))).assertExists()
-
-        inputSurface.performKeyInput { pressKey(Key.DirectionRight) }
-        composeRule.waitForIdle()
-        composeRule.onNode(isFocused() and hasAnyDescendant(hasText(inputPlaceholder))).assertExists()
-
-        // Move down to Type row ("Movie")
-        inputSurface.performKeyInput {
-            pressKey(Key.DirectionDown)
-            pressKey(Key.DirectionDown)
-        }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(movieLabel).assertIsFocused()
-
-        // Left at left edge of Type row stays on "Movie"
-        composeRule.onNodeWithText(movieLabel).performKeyInput { pressKey(Key.DirectionLeft) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(movieLabel).assertIsFocused()
-
-        // Right moves within Type row: Movie -> Series -> Both
-        composeRule.onNodeWithText(movieLabel).performKeyInput { pressKey(Key.DirectionRight) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(seriesLabel).assertIsFocused()
-
-        composeRule.onNodeWithText(seriesLabel).performKeyInput { pressKey(Key.DirectionRight) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(bothLabel).assertIsFocused()
-
-        // Right at right edge of Type row stays on "Both" (never escapes to Back or another row)
-        composeRule.onNodeWithText(bothLabel).performKeyInput { pressKey(Key.DirectionRight) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(bothLabel).assertIsFocused()
     }
 
     @Test

@@ -17,6 +17,7 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.local.ExperienceModeDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
@@ -159,7 +160,6 @@ private val credentialProfileSettingsKeys = mapOf(
         "premiumize_api_key",
         "real_debrid_api_key"
     ),
-    "mdblist_settings" to setOf("mdblist_api_key"),
     "animeskip_settings" to setOf("animeskip_client_id")
 )
 
@@ -209,8 +209,7 @@ class ProfileSettingsSyncService @Inject constructor(
         PluginDataStore.FEATURE,
         "trailer_settings",
         "tmdb_settings",
-        "mdblist_settings",
-        "trakt_settings",
+        WatchProgressSettingsDataStore.FEATURE,
         "debrid_settings",
         "animeskip_settings",
         "track_preference",

@@ -33,9 +33,7 @@ class AniListTrackingProgressProviderTest {
     @Test
     fun `the registry returns the AniList provider`() = runTest(UnconfinedTestDispatcher()) {
         val provider = Fixture(this).provider
-        val other = mockk<TrackingProgressProvider> { every { providerId } returns TrackingProviderId.SIMKL }
-
-        val registry = TrackingProgressProviderRegistry(setOf(other, provider))
+        val registry = TrackingProgressProviderRegistry(setOf(provider))
 
         assertSame(provider, registry.provider(TrackingProviderId.ANILIST))
     }

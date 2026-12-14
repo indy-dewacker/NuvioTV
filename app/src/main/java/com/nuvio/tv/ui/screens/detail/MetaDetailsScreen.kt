@@ -101,7 +101,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.components.posteroptions.PosterListPickerDialog
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -137,16 +136,12 @@ import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
-import com.nuvio.tv.domain.model.LibraryListTab
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaCastMember
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.MetaTrailer
 import com.nuvio.tv.domain.model.resolveContentLanguage
-import com.nuvio.tv.domain.model.MDBListRatings
 import com.nuvio.tv.domain.model.NextToWatch
-import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.ui.components.ErrorState
@@ -154,9 +149,6 @@ import com.nuvio.tv.ui.components.MetaDetailsSkeleton
 import com.nuvio.tv.ui.components.PlayManualOverrideDialog
 import com.nuvio.tv.ui.components.SynopsisOverlay
 import com.nuvio.tv.ui.components.TrailerPlayer
-import com.nuvio.tv.ui.components.posteroptions.TrackingRemovalConfirmationDialog
-import com.nuvio.tv.core.tracking.LOCAL_LIBRARY_LIST_KEY
-import com.nuvio.tv.core.tracking.supportsMembershipFor
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -492,8 +484,6 @@ fun MetaDetailsScreen(
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(
         initialValue = false
     )
-    val selectedComment = uiState.selectedComment
-    var commentOverlayDirection by remember { mutableIntStateOf(0) }
     var restorePlayFocusAfterTrailerBackToken by rememberSaveable { mutableIntStateOf(0) }
     var restoreSharedTrailerFocusToken by rememberSaveable { mutableIntStateOf(0) }
     var isTrailerPaused by remember { mutableStateOf(false) }
@@ -519,10 +509,7 @@ fun MetaDetailsScreen(
 
     val childOverlayVisible = LocalDetailChildOverlayVisible.current
     BackHandler(enabled = !childOverlayVisible) {
-        if (selectedComment != null) {
-            commentOverlayDirection = 0
-            viewModel.onEvent(MetaDetailsEvent.OnDismissCommentOverlay)
-        } else if (uiState.isSharedTrailerOverlayVisible) {
+        if (uiState.isSharedTrailerOverlayVisible) {
             restoreSharedTrailerFocusToken += 1
             viewModel.onEvent(MetaDetailsEvent.OnDismissSharedTrailer)
         } else if (uiState.isTrailerPlaying) {
@@ -947,11 +934,9 @@ fun MetaDetailsScreen(
                     selectedSeason = uiState.selectedSeason,
                     episodesForSeason = uiState.episodesForSeason,
                     isInLibrary = uiState.isInLibrary,
-                    librarySourceMode = uiState.librarySourceMode,
                     nextToWatch = uiState.nextToWatch,
                     episodeProgressMap = uiState.episodeProgressMap,
                     watchedEpisodes = uiState.watchedEpisodes,
-                    rewatchEpisodes = uiState.rewatchEpisodes,
                     episodeWatchedPendingKeys = uiState.episodeWatchedPendingKeys,
                     blurUnwatchedEpisodes = uiState.blurUnwatchedEpisodes,
                     seasonPostersEnabled = uiState.seasonPostersEnabled,
@@ -966,7 +951,6 @@ fun MetaDetailsScreen(
                     isMovieWatched = uiState.isMovieWatched,
                     isMovieWatchedPending = uiState.isMovieWatchedPending,
                     moreLikeThis = uiState.moreLikeThis,
-                    moreLikeThisSource = uiState.moreLikeThisSource,
                     posterCardCornerRadiusDp = posterCardCornerRadiusDp,
                     collection = uiState.collection,
                     collectionName = uiState.collectionName,
@@ -974,20 +958,7 @@ fun MetaDetailsScreen(
                     episodeImdbRatings = uiState.episodeImdbRatings,
                     isEpisodeRatingsLoading = uiState.isEpisodeRatingsLoading,
                     episodeRatingsError = uiState.episodeRatingsError,
-                    mdbListRatings = uiState.mdbListRatings,
-                    mdbListRatingOrder = uiState.mdbListRatingOrder,
-                    isMdbListRatingsActive = uiState.isMdbListRatingsActive,
                     tmdbRating = uiState.tmdbRating,
-                    comments = uiState.comments,
-                    commentsCurrentPage = uiState.commentsCurrentPage,
-                    commentsPageCount = uiState.commentsPageCount,
-                    isCommentsLoading = uiState.isCommentsLoading,
-                    isCommentsLoadingMore = uiState.isCommentsLoadingMore,
-                    commentsError = uiState.commentsError,
-                    shouldShowCommentsSection = uiState.shouldShowCommentsSection,
-                    commentsMode = uiState.commentsMode,
-                    commentsEpisodeTarget = uiState.commentsEpisodeTarget,
-                    selectedComment = uiState.selectedComment,
                     onSeasonSelected = { viewModel.onEvent(MetaDetailsEvent.OnSeasonSelected(it)) },
                     onEpisodeClick = playEpisode,
                     onEpisodeManualPlayClick = playEpisodeManually,
@@ -1040,16 +1011,9 @@ fun MetaDetailsScreen(
                     showManualPlayOption = effectiveAutoplayEnabled,
                     onPlayButtonFocused = { viewModel.onEvent(MetaDetailsEvent.OnPlayButtonFocused) },
                     onToggleLibrary = { viewModel.onEvent(MetaDetailsEvent.OnToggleLibrary) },
-                    onLibraryLongPress = { viewModel.onEvent(MetaDetailsEvent.OnLibraryLongPress) },
                     onToggleMovieWatched = { viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched) },
                     onToggleEpisodeWatched = { video ->
                         viewModel.onEvent(MetaDetailsEvent.OnToggleEpisodeWatched(video))
-                    },
-                    onMarkEpisodeRewatched = { video ->
-                        viewModel.onEvent(MetaDetailsEvent.OnMarkEpisodeRewatched(video))
-                    },
-                    onUnmarkEpisodeRewatched = { video ->
-                        viewModel.onEvent(MetaDetailsEvent.OnUnmarkEpisodeRewatched(video))
                     },
                     onMarkSeasonWatched = { season ->
                         viewModel.onEvent(MetaDetailsEvent.OnMarkSeasonWatched(season))
@@ -1149,27 +1113,6 @@ fun MetaDetailsScreen(
                     onSharedTrailerSelected = { viewModel.onEvent(MetaDetailsEvent.OnSharedTrailerSelected(it)) },
                     onDismissSharedTrailer = { viewModel.onEvent(MetaDetailsEvent.OnDismissSharedTrailer) },
                     onRetrySharedTrailer = { viewModel.onEvent(MetaDetailsEvent.OnRetrySharedTrailer) },
-                    onRetryComments = { viewModel.onEvent(MetaDetailsEvent.OnRetryComments) },
-                    onLoadMoreComments = { viewModel.onEvent(MetaDetailsEvent.OnLoadMoreComments) },
-                    onCommentsModeSelected = { viewModel.onEvent(MetaDetailsEvent.OnCommentsModeSelected(it)) },
-                    onCommentsEpisodeSelected = { viewModel.onEvent(MetaDetailsEvent.OnCommentsEpisodeSelected(it)) },
-                    onCommentClick = {
-                        commentOverlayDirection = 0
-                        viewModel.onEvent(MetaDetailsEvent.OnCommentSelected(it))
-                    },
-                    onShowPreviousComment = {
-                        commentOverlayDirection = -1
-                        viewModel.onEvent(MetaDetailsEvent.OnAdvanceCommentOverlay(direction = -1))
-                    },
-                    onShowNextComment = {
-                        commentOverlayDirection = 1
-                        viewModel.onEvent(MetaDetailsEvent.OnAdvanceCommentOverlay(direction = 1))
-                    },
-                    onDismissCommentOverlay = {
-                        commentOverlayDirection = 0
-                        viewModel.onEvent(MetaDetailsEvent.OnDismissCommentOverlay)
-                    },
-                    commentOverlayDirection = commentOverlayDirection,
                     restorePlayFocusAfterTrailerBackToken = restorePlayFocusAfterTrailerBackToken,
                     restoreSharedTrailerFocusToken = restoreSharedTrailerFocusToken,
                     onSharedTrailerFocusRestored = { restoreSharedTrailerFocusToken = 0 },
@@ -1181,47 +1124,12 @@ fun MetaDetailsScreen(
             }
         }
 
-        if (uiState.showListPicker) {
-            val nuvioListTab = LibraryListTab(
-                key = LOCAL_LIBRARY_LIST_KEY,
-                title = stringResource(R.string.trakt_library_source_nuvio),
-                type = LibraryListTab.Type.WATCHLIST
-            )
-            val contentType = uiState.meta?.apiType?.lowercase().orEmpty()
-            val providerTabs = uiState.libraryListTabs.filter { tab ->
-                tab.supportsMembershipFor(contentType)
-            }
-            val combinedTabs = listOf(nuvioListTab) + providerTabs
-            PosterListPickerDialog(
-                title = uiState.meta?.name ?: stringResource(R.string.detail_lists_fallback),
-                tabs = combinedTabs,
-                membership = uiState.pickerMembership,
-                isPending = uiState.pickerPending,
-                error = uiState.pickerError,
-                onToggle = { key ->
-                    viewModel.onEvent(MetaDetailsEvent.OnPickerMembershipToggled(key))
-                },
-                onSave = { viewModel.onEvent(MetaDetailsEvent.OnPickerSave) },
-                onDismiss = { viewModel.onEvent(MetaDetailsEvent.OnPickerDismiss) }
-            )
-        }
-
         val aniListUnmark by viewModel.aniListUnmarkConfirmation.collectAsStateWithLifecycle()
         aniListUnmark?.let { request ->
             AniListUnmarkConfirmationDialog(
                 request = request,
                 onConfirm = { viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed) },
                 onDismiss = { viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkCancelled) }
-            )
-        }
-
-        if (uiState.removalConfirmations.isNotEmpty()) {
-            TrackingRemovalConfirmationDialog(
-                itemTitle = uiState.meta?.name.orEmpty(),
-                confirmations = uiState.removalConfirmations,
-                isPending = uiState.pickerPending || uiState.defaultLibraryTogglePending,
-                onConfirm = { viewModel.onEvent(MetaDetailsEvent.OnRemovalConfirmed) },
-                onDismiss = { viewModel.onEvent(MetaDetailsEvent.OnRemovalCancelled) }
             )
         }
 
@@ -1308,11 +1216,9 @@ private fun MetaDetailsContent(
     selectedSeason: Int,
     episodesForSeason: List<Video>,
     isInLibrary: Boolean,
-    librarySourceMode: LibrarySourceMode,
     nextToWatch: NextToWatch?,
     episodeProgressMap: Map<Pair<Int, Int>, WatchProgress>,
     watchedEpisodes: Set<Pair<Int, Int>>,
-    rewatchEpisodes: Set<Pair<Int, Int>> = emptySet(),
     episodeWatchedPendingKeys: Set<String>,
     blurUnwatchedEpisodes: Boolean,
     seasonPostersEnabled: Boolean,
@@ -1327,7 +1233,6 @@ private fun MetaDetailsContent(
     isMovieWatched: Boolean,
     isMovieWatchedPending: Boolean,
     moreLikeThis: List<MetaPreview>,
-    moreLikeThisSource: MoreLikeThisSource?,
     posterCardCornerRadiusDp: Int = 12,
     collection: List<MetaPreview>,
     collectionName: String?,
@@ -1335,20 +1240,7 @@ private fun MetaDetailsContent(
     episodeImdbRatings: Map<Pair<Int, Int>, Double>,
     isEpisodeRatingsLoading: Boolean,
     episodeRatingsError: String?,
-    mdbListRatings: MDBListRatings?,
-    mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
-    isMdbListRatingsActive: Boolean,
     tmdbRating: Float?,
-    comments: List<TraktCommentReview>,
-    commentsCurrentPage: Int,
-    commentsPageCount: Int,
-    isCommentsLoading: Boolean,
-    isCommentsLoadingMore: Boolean,
-    commentsError: String?,
-    shouldShowCommentsSection: Boolean,
-    commentsMode: CommentsMode,
-    commentsEpisodeTarget: Video?,
-    selectedComment: TraktCommentReview?,
     onSeasonSelected: (Int) -> Unit,
     onEpisodeClick: (Video) -> Unit,
     onEpisodeManualPlayClick: (Video) -> Unit,
@@ -1359,11 +1251,8 @@ private fun MetaDetailsContent(
     showManualPlayOption: Boolean,
     onPlayButtonFocused: () -> Unit,
     onToggleLibrary: () -> Unit,
-    onLibraryLongPress: () -> Unit,
     onToggleMovieWatched: () -> Unit,
     onToggleEpisodeWatched: (Video) -> Unit,
-    onMarkEpisodeRewatched: (Video) -> Unit = {},
-    onUnmarkEpisodeRewatched: (Video) -> Unit = {},
     onMarkSeasonWatched: (Int) -> Unit,
     onMarkSeasonUnwatched: (Int) -> Unit,
     onMarkPreviousEpisodesWatched: (Video) -> Unit,
@@ -1393,15 +1282,6 @@ private fun MetaDetailsContent(
     onSharedTrailerSelected: (MetaTrailer) -> Unit,
     onDismissSharedTrailer: () -> Unit,
     onRetrySharedTrailer: () -> Unit,
-    onRetryComments: () -> Unit,
-    onLoadMoreComments: () -> Unit,
-    onCommentsModeSelected: (CommentsMode) -> Unit,
-    onCommentsEpisodeSelected: (Video) -> Unit,
-    onCommentClick: (TraktCommentReview) -> Unit,
-    onShowPreviousComment: () -> Unit,
-    onShowNextComment: () -> Unit,
-    onDismissCommentOverlay: () -> Unit,
-    commentOverlayDirection: Int,
     restorePlayFocusAfterTrailerBackToken: Int,
     restoreSharedTrailerFocusToken: Int,
     onSharedTrailerFocusRestored: () -> Unit,
@@ -1411,10 +1291,6 @@ private fun MetaDetailsContent(
     onPosterLongPress: (MetaPreview) -> Unit = {}
 ) {
     val playbackAvailability = LocalPlaybackAvailability.current
-    val canLoadMoreComments = commentsCurrentPage in 1 until commentsPageCount
-    val selectedCommentIndex = remember(comments, selectedComment?.id) {
-        selectedComment?.let { review -> comments.indexOfFirst { it.id == review.id } } ?: -1
-    }
     val isSeries = remember(meta.type, meta.videos) {
         meta.type == ContentType.SERIES || meta.videos.isNotEmpty()
     }
@@ -1441,7 +1317,6 @@ private fun MetaDetailsContent(
     val moreLikeThisListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
     val trailerListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
     val collectionListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
-    val commentsListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
     val networkLogosListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
     val productionLogosListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
     var lastFocusedCastKey by rememberSaveable(meta.id) { mutableStateOf<String?>(null) }
@@ -1480,9 +1355,6 @@ private fun MetaDetailsContent(
     val moreLikeSectionFocusRequester = remember { FocusRequester() }
     val trailerSectionFocusRequester = remember { FocusRequester() }
     val collectionSectionFocusRequester = remember { FocusRequester() }
-    val commentsTitleModeFocusRequester = remember { FocusRequester() }
-    val commentsEpisodeModeFocusRequester = remember { FocusRequester() }
-    val commentsRowEntryFocusRequester = remember { FocusRequester() }
     val networkSectionFocusRequester = remember { FocusRequester() }
     val productionSectionFocusRequester = remember { FocusRequester() }
     var pendingRestoreType by rememberSaveable { mutableStateOf<RestoreTarget?>(null) }
@@ -1496,7 +1368,6 @@ private fun MetaDetailsContent(
     // pressing past the edge of the episode row. Resolved once the new season's episodes load.
     var pendingSeasonEdgeFocus by remember(meta.id) { mutableStateOf<Pair<Int, Int>?>(null) }
     var seasonEdgePageScroll by remember(meta.id) { mutableStateOf<Pair<Int, Int>?>(null) }
-    var commentsEntryFocusToken by rememberSaveable { mutableIntStateOf(0) }
     var companyRestoreToken by rememberSaveable { mutableIntStateOf(0) }
     var restoreOnNextResume by rememberSaveable { mutableStateOf(false) }
     var consumeReturnEpisodeFocusOnClear by rememberSaveable(meta.id) { mutableStateOf(false) }
@@ -1863,11 +1734,6 @@ private fun MetaDetailsContent(
         ) {
             collectionListState.scrollToItem(0)
         }
-        if (commentsListState.firstVisibleItemIndex != 0 ||
-            commentsListState.firstVisibleItemScrollOffset != 0
-        ) {
-            commentsListState.scrollToItem(0)
-        }
     }
 
     LaunchedEffect(pendingSeasonEdgeFocus, selectedSeason, episodesForSeason) {
@@ -2080,21 +1946,13 @@ private fun MetaDetailsContent(
             detailImdbRatingsVisibility.showEpisodeRating(isWatched)
         }
     }
-    val showStandardOverallRatings = overallRatingsVisibility
-        .showStandardDetailRatings(isMdbListRatingsActive)
-    val visibleMdbListRatings = mdbListRatings.takeIf { isMdbListRatingsActive }
+    val showStandardOverallRatings = overallRatingsVisibility.showRatings
     val hasRatingsSection = isTvShow && showEpisodeImdbRatings
     val strTabCast = stringResource(R.string.detail_tab_cast)
     val strTabRatings = stringResource(R.string.detail_tab_ratings)
     val strTabMoreLikeThis = stringResource(R.string.detail_tab_more_like_this)
     val strTabTrailer = stringResource(R.string.detail_tab_trailer)
     val strTabCollection = stringResource(R.string.tmdb_collections_title)
-    val moreLikeThisSourceLabel = when (moreLikeThisSource) {
-        MoreLikeThisSource.TMDB -> stringResource(R.string.detail_more_like_this_powered_by_tmdb)
-        MoreLikeThisSource.TRAKT -> stringResource(R.string.detail_more_like_this_powered_by_trakt)
-        MoreLikeThisSource.SIMKL -> stringResource(R.string.detail_more_like_this_powered_by_simkl)
-        null -> null
-    }
     val peopleTabItems = remember(
         hasCastSection,
         hasMoreLikeThisSection,
@@ -2161,22 +2019,6 @@ private fun MetaDetailsContent(
     val visiblePeopleTabItems = if (shouldSplitCollection) peopleTabItems.filterNot { it.tab == PeopleSectionTab.COLLECTION } else peopleTabItems
     val hasVisiblePeopleSection = visiblePeopleTabItems.isNotEmpty()
     val hasVisiblePeopleTabs = visiblePeopleTabItems.size > 1
-    val commentsItemIndex = remember(
-        isSeries,
-        seasons,
-        hasVisiblePeopleSection,
-        hasVisiblePeopleTabs
-    ) {
-        var index = 1
-        if (isSeries && seasons.isNotEmpty()) {
-            index += 2
-        }
-        if (hasVisiblePeopleSection) {
-            if (hasVisiblePeopleTabs) index += 1
-            index += 1
-        }
-        index
-    }
     val initialPeopleTab = when {
         availablePeopleTabs.contains(PeopleSectionTab.CAST) -> PeopleSectionTab.CAST
         availablePeopleTabs.isNotEmpty() -> availablePeopleTabs.first()
@@ -2236,7 +2078,7 @@ private fun MetaDetailsContent(
         activePeopleTab == PeopleSectionTab.RATINGS -> ratingsContentFocusRequester
         else -> null
     }
-    val commentsUpFocusRequester = when {
+    val companyRowsUpFocusRequester = when {
         shouldSplitCollection && collection.isNotEmpty() -> collectionSectionFocusRequester
         hasVisiblePeopleSection -> when (activePeopleTab) {
             PeopleSectionTab.CAST -> castSectionFocusRequester
@@ -2248,9 +2090,6 @@ private fun MetaDetailsContent(
         isSeries -> seasonDownFocusRequester ?: heroPlayFocusRequester
         else -> heroPlayFocusRequester
     }
-    val canToggleEpisodeComments = isSeries && episodesForSeason.isNotEmpty()
-    val commentsSelectedModeFocusRequester =
-        if (commentsMode == CommentsMode.EPISODE) commentsEpisodeModeFocusRequester else commentsTitleModeFocusRequester
 
     val visiblePeopleTabsList = visiblePeopleTabItems.map { it.tab }
     LaunchedEffect(visiblePeopleTabsList, pendingRestoreType, shouldSplitCollection) {
@@ -2325,24 +2164,6 @@ private fun MetaDetailsContent(
             onEpisodeManualPlayClick(video)
         }
     }
-    val episodeCommentsClick = remember(
-        onCommentsEpisodeSelected,
-        shouldShowCommentsSection
-    ) {
-        { video: Video ->
-            if (shouldShowCommentsSection) {
-                onCommentsEpisodeSelected(video)
-                commentsEntryFocusToken += 1
-            }
-            Unit
-        }
-    }
-
-    LaunchedEffect(commentsEntryFocusToken, shouldShowCommentsSection, commentsItemIndex) {
-        if (commentsEntryFocusToken <= 0 || !shouldShowCommentsSection) return@LaunchedEffect
-        listState.animateScrollToItem(commentsItemIndex)
-    }
-
     LaunchedEffect(
         pendingRestoreType,
         pendingRestoreEpisodeId,
@@ -2645,11 +2466,6 @@ private fun MetaDetailsContent(
                                     PeopleSectionTab.RATINGS -> ratingsContentFocusRequester
                                 }
                                 name == "collection_section" -> collectionSectionFocusRequester
-                                name == "trakt_comments" -> when {
-                                    comments.isNotEmpty() -> commentsRowEntryFocusRequester
-                                    canToggleEpisodeComments -> commentsSelectedModeFocusRequester
-                                    else -> commentsRowEntryFocusRequester
-                                }
                                 name == "networks" -> networkSectionFocusRequester
                                 name == "production" -> productionSectionFocusRequester
                                 else -> null
@@ -2699,14 +2515,11 @@ private fun MetaDetailsContent(
                         },
                         isInLibrary = isInLibrary,
                         onToggleLibrary = onToggleLibrary,
-                        onLibraryLongPress = onLibraryLongPress,
                         isMovieWatched = isMovieWatched,
                         isMovieWatchedPending = isMovieWatchedPending,
                         onToggleMovieWatched = onToggleMovieWatched,
                         ratingState = titleRatingState,
                         onRateClick = { showRatingDialog = true },
-                        mdbListRatings = visibleMdbListRatings,
-                        mdbListRatingOrder = mdbListRatingOrder,
                         hideMetaInfoImdb = !showStandardOverallRatings,
                         tmdbRating = tmdbRating.takeIf { showStandardOverallRatings },
                         showFullReleaseDate = showFullReleaseDate,
@@ -2848,7 +2661,6 @@ private fun MetaDetailsContent(
                                 episodeProgressMap = episodeProgressMap,
                                 episodeRatings = visibleEpisodeImdbRatings,
                                 watchedEpisodes = watchedEpisodes,
-                                rewatchedEpisodes = rewatchEpisodes,
                                 episodeWatchedPendingKeys = episodeWatchedPendingKeys,
                                 blurUnwatchedEpisodes = blurUnwatchedEpisodes,
                                 episodeOptionsOverlayStyle = episodeOptionsOverlayStyle,
@@ -2862,14 +2674,10 @@ private fun MetaDetailsContent(
                                 },
                                 showManualPlayOption = showManualPlayOption,
                                 onToggleEpisodeWatched = onToggleEpisodeWatched,
-                                onMarkEpisodeRewatched = onMarkEpisodeRewatched,
-                                onUnmarkEpisodeRewatched = onUnmarkEpisodeRewatched,
                                 onMarkSeasonWatched = onMarkSeasonWatched,
                                 onMarkSeasonUnwatched = onMarkSeasonUnwatched,
                                 isSeasonFullyWatched = isSeasonFullyWatched(rowSeason),
                                 selectedSeason = rowSeason,
-                                onOpenEpisodeComments = episodeCommentsClick,
-                                showOpenEpisodeComments = shouldShowCommentsSection,
                                 onMarkPreviousEpisodesWatched = onMarkPreviousEpisodesWatched,
                                 upFocusRequester = if (showSeasonTabs) selectedSeasonFocusRequester else heroPlayFocusRequester,
                                 downFocusRequester = episodesDownFocusRequester,
@@ -2996,7 +2804,7 @@ private fun MetaDetailsContent(
                                     title = if (hasVisiblePeopleTabs) "" else strTabCast,
                                     leadingCast = directorWriterMembers,
                                     upFocusRequester = if (hasVisiblePeopleTabs) castTabFocusRequester else seasonDownFocusRequester ?: heroPlayFocusRequester,
-                                    downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
+                                    downFocusRequester = null,
                                     sectionFocusRequester = castSectionFocusRequester,
                                     restorePersonId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.CAST_MEMBER) pendingRestoreCastPersonId else null,
                                     restoreFocusToken = if (pendingRestoreType == RestoreTarget.CAST_MEMBER) restoreFocusToken else 0,
@@ -3027,10 +2835,10 @@ private fun MetaDetailsContent(
                                 MoreLikeThisSection(
                                     items = moreLikeThis,
                                     listState = moreLikeThisListState,
-                                    sourceLabel = moreLikeThisSourceLabel,
+                                    sourceLabel = stringResource(R.string.detail_more_like_this_powered_by_tmdb),
                                     posterCardCornerRadius = posterCardCornerRadiusDp.dp,
                                     upFocusRequester = if (hasVisiblePeopleTabs) moreLikeTabFocusRequester else seasonDownFocusRequester ?: heroPlayFocusRequester,
-                                    downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
+                                    downFocusRequester = null,
                                     sectionFocusRequester = moreLikeSectionFocusRequester,
                                     restoreItemId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) pendingRestoreMoreLikeItemId else null,
                                     restoreFocusToken = if (pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) restoreFocusToken else 0,
@@ -3064,7 +2872,6 @@ private fun MetaDetailsContent(
                                     upFocusRequester = if (hasVisiblePeopleTabs) trailerTabFocusRequester else seasonDownFocusRequester ?: heroPlayFocusRequester,
                                     downFocusRequester = when {
                                         shouldSplitCollection && collection.isNotEmpty() -> collectionSectionFocusRequester
-                                        shouldShowCommentsSection && canToggleEpisodeComments -> commentsSelectedModeFocusRequester
                                         else -> null
                                     },
                                     sectionFocusRequester = trailerSectionFocusRequester,
@@ -3086,7 +2893,7 @@ private fun MetaDetailsContent(
                                     listState = collectionListState,
                                     posterCardCornerRadius = posterCardCornerRadiusDp.dp,
                                     upFocusRequester = if (hasVisiblePeopleTabs) collectionTabFocusRequester else seasonDownFocusRequester ?: heroPlayFocusRequester,
-                                    downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
+                                    downFocusRequester = null,
                                     sectionFocusRequester = collectionSectionFocusRequester,
                                     restoreItemId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.COLLECTION) pendingRestoreCollectionItemId else null,
                                     restoreFocusToken = if (pendingRestoreType == RestoreTarget.COLLECTION) restoreFocusToken else 0,
@@ -3123,7 +2930,7 @@ private fun MetaDetailsContent(
                                     } else {
                                         seasonDownFocusRequester ?: heroPlayFocusRequester
                                     },
-                                    downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
+                                    downFocusRequester = null,
                                     firstItemFocusRequester = ratingsContentFocusRequester,
                                     ratingsGridFocusRequester = ratingsGridFocusRequester,
                                     modifier = Modifier.heightIn(min = if (!hasItemsBelow) castSectionHeight else NuvioTheme.spacing.none)
@@ -3178,40 +2985,6 @@ private fun MetaDetailsContent(
                 }
             }
 
-            if (shouldShowCommentsSection) {
-                item(key = "trakt_comments", contentType = "horizontal_row") {
-                    CommentsSection(
-                        comments = comments,
-                        commentsMode = commentsMode,
-                        canToggleEpisodeComments = canToggleEpisodeComments,
-                        titleModeFocusRequester = commentsTitleModeFocusRequester,
-                        episodeModeFocusRequester = commentsEpisodeModeFocusRequester,
-                        selectedEpisode = commentsEpisodeTarget,
-                        allEpisodes = meta.videos.filter { it.season != null && it.episode != null },
-                        selectedSeason = selectedSeason,
-                        availableSeasons = seasons,
-                        isLoading = isCommentsLoading,
-                        isLoadingMore = isCommentsLoadingMore,
-                        canLoadMore = canLoadMoreComments,
-                        error = commentsError,
-                        upFocusRequester = commentsUpFocusRequester,
-                        entryFocusToken = commentsEntryFocusToken,
-                        onEntryFocusHandled = {
-                            commentsEntryFocusToken = 0
-                        },
-                        onRetry = onRetryComments,
-                        onLoadMore = onLoadMoreComments,
-                        onCommentsModeSelected = onCommentsModeSelected,
-                        onEpisodeSelected = onCommentsEpisodeSelected,
-                        onCommentClick = onCommentClick,
-                        listState = commentsListState,
-                        windowResetKey = meta.id,
-                        rowEntryFocusRequester = commentsRowEntryFocusRequester,
-                        modifier = Modifier
-                    )
-                }
-            }
-
             if (isTvShow) {
                 if (meta.networks.isNotEmpty()) {
                     item(key = "networks", contentType = "horizontal_row") {
@@ -3225,11 +2998,7 @@ private fun MetaDetailsContent(
                             onLastFocusedCompanyIdChange = { lastFocusedNetworkCompanyId = it },
                             onRestoreFocusHandled = { clearPendingRestore() },
                             onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
-                            upFocusRequester = if (shouldShowCommentsSection) {
-                                commentsRowEntryFocusRequester
-                            } else {
-                                commentsUpFocusRequester
-                            },
+                            upFocusRequester = companyRowsUpFocusRequester,
                             sectionFocusRequester = networkSectionFocusRequester,
                             allowPageScroll = ::allowCompanyPageScroll,
                             windowResetKey = meta.id,
@@ -3256,8 +3025,7 @@ private fun MetaDetailsContent(
                             onRestoreFocusHandled = { clearPendingRestore() },
                             onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
                             upFocusRequester = when {
-                                shouldShowCommentsSection && meta.networks.isEmpty() -> commentsRowEntryFocusRequester
-                                meta.networks.isEmpty() -> commentsUpFocusRequester
+                                meta.networks.isEmpty() -> companyRowsUpFocusRequester
                                 else -> null
                             },
                             sectionFocusRequester = productionSectionFocusRequester,
@@ -3285,11 +3053,7 @@ private fun MetaDetailsContent(
                             onLastFocusedCompanyIdChange = { lastFocusedProductionCompanyId = it },
                             onRestoreFocusHandled = { clearPendingRestore() },
                             onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
-                            upFocusRequester = if (shouldShowCommentsSection) {
-                                commentsRowEntryFocusRequester
-                            } else {
-                                commentsUpFocusRequester
-                            },
+                            upFocusRequester = companyRowsUpFocusRequester,
                             sectionFocusRequester = productionSectionFocusRequester,
                             allowPageScroll = ::allowCompanyPageScroll,
                             windowResetKey = meta.id,
@@ -3316,8 +3080,7 @@ private fun MetaDetailsContent(
                             onRestoreFocusHandled = { clearPendingRestore() },
                             onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
                             upFocusRequester = when {
-                                shouldShowCommentsSection && meta.productionCompanies.isEmpty() -> commentsRowEntryFocusRequester
-                                meta.productionCompanies.isEmpty() -> commentsUpFocusRequester
+                                meta.productionCompanies.isEmpty() -> companyRowsUpFocusRequester
                                 else -> null
                             },
                             sectionFocusRequester = networkSectionFocusRequester,
@@ -3425,22 +3188,6 @@ private fun MetaDetailsContent(
                     }
                     onEpisodeStartFromBeginningClick(video)
                 }
-            )
-        }
-
-        selectedComment?.let { review ->
-            CommentOverlay(
-                review = review,
-                episode = if (commentsMode == CommentsMode.EPISODE) commentsEpisodeTarget else null,
-                canNavigatePrevious = selectedCommentIndex > 0,
-                canNavigateNext = selectedCommentIndex >= 0 && (
-                    selectedCommentIndex < comments.lastIndex || canLoadMoreComments || isCommentsLoadingMore
-                ),
-                isLoadingNext = isCommentsLoadingMore,
-                transitionDirection = commentOverlayDirection,
-                onPrevious = onShowPreviousComment,
-                onNext = onShowNextComment,
-                onDismiss = onDismissCommentOverlay
             )
         }
 

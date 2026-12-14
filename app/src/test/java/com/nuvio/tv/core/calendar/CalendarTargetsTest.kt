@@ -64,53 +64,21 @@ class CalendarTargetsTest {
     }
 
     @Test
-    fun `simkl library statuses order the library and leave out paused and dropped series`() {
+    fun `library series are followed newest listed first and after the watch history`() {
         val targets = calendarTargets(
             library = listOf(
-                libraryEntry("tt-completed", listedAt = 60, status = "simkl:status:completed"),
-                libraryEntry("tt-plan", listedAt = 50, status = "simkl:status:plantowatch"),
-                libraryEntry("tt-hold", listedAt = 40, status = "simkl:status:hold"),
-                libraryEntry("tt-dropped", listedAt = 30, status = "simkl:status:dropped"),
-                libraryEntry("tt-watching", listedAt = 10, status = "simkl:status:watching"),
-                libraryEntry("tt-plain", listedAt = 20)
+                libraryEntry("tt-old", listedAt = 10),
+                libraryEntry("tt-new", listedAt = 30),
+                libraryEntry("tt-mid", listedAt = 20),
+                libraryEntry("tt-dropped", listedAt = 40)
             ),
             progress = listOf(progress("tt-dropped", lastWatched = now - day)),
-            nowMs = now
-        )
-
-        assertEquals(listOf("tt-watching", "tt-plain", "tt-plan", "tt-completed"), targets.map { it.contentId })
-    }
-
-    @Test
-    fun `completed simkl series come after the watch history`() {
-        val targets = calendarTargets(
-            library = listOf(
-                libraryEntry("tt-completed", listedAt = 30, status = "simkl:status:completed"),
-                libraryEntry("tt-watching", listedAt = 10, status = "simkl:status:watching")
-            ),
-            progress = emptyList(),
             nowMs = now,
+            isDropped = { it == "tt-dropped" },
             seeds = listOf(progress("tt-history", lastWatched = now - 200 * day))
         )
 
-        assertEquals(listOf("tt-watching", "tt-history", "tt-completed"), targets.map { it.contentId })
-    }
-
-    @Test
-    fun `read only mdblist lists do not make a series followed`() {
-        val targets = calendarTargets(
-            library = listOf(
-                libraryEntry("tt-dynamic", listedAt = 50, status = "mdblist:dynamic:1"),
-                libraryEntry("tt-external", listedAt = 40, status = "mdblist:external:2"),
-                libraryEntry("tt-liked", listedAt = 30, status = "mdblist:liked:3"),
-                libraryEntry("tt-watchlist", listedAt = 20, status = "mdblist:watchlist"),
-                libraryEntry("tt-own-list", listedAt = 10, status = "mdblist:list:4")
-            ),
-            progress = emptyList(),
-            nowMs = now
-        )
-
-        assertEquals(listOf("tt-watchlist", "tt-own-list"), targets.map { it.contentId })
+        assertEquals(listOf("tt-new", "tt-mid", "tt-old", "tt-history"), targets.map { it.contentId })
     }
 
     @Test
@@ -175,8 +143,8 @@ class CalendarTargetsTest {
             nowMs = now,
             siblings = mapOf(
                 "tt-anthology" to setOf("__ambiguous__"),
-                "tmdb:1" to setOf("tt-anthology", "trakt:1"),
-                "tmdb:2" to setOf("tt-anthology", "trakt:2")
+                "tmdb:1" to setOf("tt-anthology", "tvdb:1"),
+                "tmdb:2" to setOf("tt-anthology", "tvdb:2")
             )
         )
 
@@ -187,11 +155,11 @@ class CalendarTargetsTest {
     fun `valid sibling ids skip the ambiguous marker and ambiguous siblings`() {
         val siblings = mapOf(
             "tt-anthology" to setOf("__ambiguous__"),
-            "tmdb:1" to setOf("tt-anthology", "trakt:1")
+            "tmdb:1" to setOf("tt-anthology", "tvdb:1")
         )
 
         assertEquals(setOf("tt-anthology"), siblings.validSiblingIds("tt-anthology"))
-        assertEquals(setOf("tmdb:1", "trakt:1"), siblings.validSiblingIds("tmdb:1"))
+        assertEquals(setOf("tmdb:1", "tvdb:1"), siblings.validSiblingIds("tmdb:1"))
         assertEquals(setOf("tt-other"), siblings.validSiblingIds("tt-other"))
     }
 

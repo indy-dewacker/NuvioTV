@@ -7,7 +7,7 @@ import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.local.EpisodeShuffleProfile
 import com.nuvio.tv.data.local.EpisodeShuffleStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.domain.model.CalendarEpisode
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.CatalogRow
@@ -171,12 +171,12 @@ class HomeLibraryPremieresStartupTest {
             every { allProgress } returns MutableStateFlow(emptyList())
             every { observeNextUpSeeds() } returns MutableStateFlow(emptyList())
         }
-        val traktSettingsDataStore = mockk<TraktSettingsDataStore>(relaxed = true) {
-            every { continueWatchingDaysCap } returns MutableStateFlow(TraktSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL)
+        val watchProgressSettingsDataStore = mockk<WatchProgressSettingsDataStore>(relaxed = true) {
+            every { continueWatchingDaysCap } returns MutableStateFlow(WatchProgressSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL)
             every { dismissedNextUpKeys } returns MutableStateFlow(emptySet())
+            every { showUnairedNextUp } returns MutableStateFlow(true)
         }
         val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true) {
-            every { showUnairedNextUp } returns MutableStateFlow(true)
             every { this@mockk.showPremieresInCw } returns showPremieresInCw
         }
         val calendarRepository = mockk<CalendarRepository>(relaxed = true) {
@@ -198,20 +198,16 @@ class HomeLibraryPremieresStartupTest {
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             playerSettingsDataStore = mockk(relaxed = true),
             tmdbSettingsDataStore = mockk(relaxed = true),
-            mdbListSettingsDataStore = mockk(relaxed = true),
-            traktSettingsDataStore = traktSettingsDataStore,
+            watchProgressSettingsDataStore = watchProgressSettingsDataStore,
             authSessionNoticeDataStore = mockk(relaxed = true),
             tmdbService = mockk(relaxed = true),
             tmdbMetadataService = mockk(relaxed = true),
-            mdbListRepository = mockk(relaxed = true),
             imdbEpisodeRatingsRepository = mockk(relaxed = true),
             trailerService = mockk(relaxed = true),
             watchedSeriesStateHolder = mockk(relaxed = true),
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
             tvRecommendationManager = mockk(relaxed = true),
-            simklSyncRepository = mockk(relaxed = true),
-            simklRewatchWriter = mockk(relaxed = true),
             serverCatalog = mockk(relaxed = true),
             calendarRepository = calendarRepository,
             trailerPlayerPool = mockk(relaxed = true),

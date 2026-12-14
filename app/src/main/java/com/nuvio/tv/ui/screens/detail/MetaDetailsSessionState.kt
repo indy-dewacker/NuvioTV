@@ -9,7 +9,6 @@ import javax.inject.Singleton
 class MetaDetailsSessionState @Inject constructor() {
     private data class CacheKey(
         val profileId: Int,
-        val progressSource: String,
         val contentId: String,
         val contentType: String
     )
@@ -18,39 +17,33 @@ class MetaDetailsSessionState @Inject constructor() {
 
     fun getNextToWatch(
         profileId: Int,
-        progressSource: String,
         contentId: String,
         contentType: String
     ): NextToWatch? = nextToWatchCache[cacheKey(
         profileId = profileId,
-        progressSource = progressSource,
         contentId = contentId,
         contentType = contentType
     )]
 
     fun putNextToWatch(
         profileId: Int,
-        progressSource: String,
         contentId: String,
         contentType: String,
         nextToWatch: NextToWatch
     ) {
         nextToWatchCache[cacheKey(
             profileId = profileId,
-            progressSource = progressSource,
-            contentId = contentId,
+                contentId = contentId,
             contentType = contentType
         )] = nextToWatch
     }
 
     private fun cacheKey(
         profileId: Int,
-        progressSource: String,
         contentId: String,
         contentType: String
     ) = CacheKey(
         profileId = profileId,
-        progressSource = progressSource.trim().uppercase(),
         contentId = contentId.trim().lowercase(),
         contentType = contentType.trim().lowercase()
     )

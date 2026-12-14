@@ -21,13 +21,8 @@ data class WatchProgress(
     val duration: Long,              // Total duration in ms
     val lastWatched: Long,           // Timestamp when last watched
     val addonBaseUrl: String? = null, // Addon that was used to play
-    val progressPercent: Float? = null, // 0..100 from remote sources like Trakt playback
+    val progressPercent: Float? = null, // 0..100 from remote sources
     val source: String = SOURCE_LOCAL,
-    val traktPlaybackId: Long? = null,
-    val traktMovieId: Int? = null,
-    val traktShowId: Int? = null,
-    val traktEpisodeId: Int? = null,
-    val simklPlaybackId: Long? = null,
     override val trackingProviderId: String? = null,
     override val trackingProviderItemId: String? = null,
     override val trackingSourceUrl: String? = null,
@@ -42,8 +37,7 @@ data class WatchProgress(
      * completes on a percentage or a position. A watch the provider really recorded arrives as history
      * instead, and that row supersedes this one.
      *
-     * A Simkl playback row and a Simkl watch recorded into history share [SOURCE_SIMKL_PLAYBACK], so
-     * the flag is carried by the row the playback projection builds rather than derived from the
+     * The flag is carried by the row the playback projection builds rather than derived from the
      * source.
      */
     val isProviderPlaybackPosition: Boolean = false
@@ -53,14 +47,9 @@ data class WatchProgress(
 
     companion object {
         const val SOURCE_LOCAL = "local"
-        const val SOURCE_TRAKT_PLAYBACK = "trakt_playback"
-        const val SOURCE_TRAKT_HISTORY = "trakt_history"
-        const val SOURCE_TRAKT_SHOW_PROGRESS = "trakt_show_progress"
-        const val SOURCE_SIMKL_PLAYBACK = "simkl_playback"
         const val SOURCE_REMOTE_PLAYBACK = "remote_playback"
         const val SOURCE_REMOTE_HISTORY = "remote_history"
         const val COMPLETED_THRESHOLD = 0.90f
-        const val SIMKL_COMPLETED_THRESHOLD = 0.80f
     }
 
     /**
@@ -91,7 +80,7 @@ data class WatchProgress(
 
     private fun completionThreshold(): Float =
         completionThresholdOverride?.takeIf { it.isFinite() && it > 0f && it <= 1f }
-            ?: if (source == SOURCE_SIMKL_PLAYBACK) SIMKL_COMPLETED_THRESHOLD else COMPLETED_THRESHOLD
+            ?: COMPLETED_THRESHOLD
 
     /**
      * Returns the remaining time in milliseconds

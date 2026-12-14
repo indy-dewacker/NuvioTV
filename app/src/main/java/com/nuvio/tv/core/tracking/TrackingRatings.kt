@@ -1,7 +1,7 @@
 package com.nuvio.tv.core.tracking
 
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.local.TraktSettingsDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -41,7 +41,7 @@ data class TrackingRatingState(
 class TrackingRatings @Inject constructor(
     providers: Set<@JvmSuppressWildcards TrackingRatingProvider>,
     private val trackingProviders: TrackingProviderRegistry,
-    private val settings: TraktSettingsDataStore,
+    private val settings: WatchProgressSettingsDataStore,
     private val profiles: ProfileManager
 ) {
     private val providersById = providers.associateBy(TrackingRatingProvider::providerId)

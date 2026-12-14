@@ -525,7 +525,7 @@ fun PlayerScreen(
 
     // Bump UI thread priority to THREAD_PRIORITY_DISPLAY (-4) while the player is active.
     // The Linux scheduler favors the thread under CPU pressure (background addon prefetch,
-    // Trakt sync, image decode), reducing dropped frames at scene cuts and during decoder
+    // remote sync, image decode), reducing dropped frames at scene cuts and during decoder
     // spin-up. Restored on dispose so non-player screens stay at default priority.
     DisposableEffect(Unit) {
         val tid = android.os.Process.myTid()
@@ -1363,7 +1363,6 @@ fun PlayerScreen(
                 onTrailerEnded = viewModel::onPostPlayTrailerEnded,
                 onPreviousRecommendation = viewModel::showPreviousPostPlayRecommendation,
                 onNextRecommendation = viewModel::showNextPostPlayRecommendation,
-                mdbListRatingOrder = postPlayRecommendationState.mdbListRatingOrder,
                 modifier = Modifier
                     .fillMaxSize()
                     .zIndex(1f)

@@ -84,22 +84,29 @@ class TrackingLibraryMembershipTest {
     }
 
     @Test
-    fun `membership dispatch attempts every provider and isolates failures`() = runTest {
-        val trakt = FakeLibraryProvider(TrackingProviderId.TRAKT, failure = IllegalStateException("offline"))
-        val simkl = FakeLibraryProvider(TrackingProviderId.SIMKL)
+    fun `membership dispatch applies the change and reports a failure`() = runTest {
+        val failing = FakeLibraryProvider(TrackingProviderId.ANILIST, failure = IllegalStateException("offline"))
+        val working = FakeLibraryProvider(TrackingProviderId.ANILIST)
         val changes = ListMembershipChanges(mapOf("list" to true))
+        val item = LibraryEntryInput("tt123", "movie", "Movie")
 
         val failures = dispatchTrackingMembershipChanges(
-            item = LibraryEntryInput("tt123", "movie", "Movie"),
-            providerChanges = listOf(trakt to changes, simkl to changes),
-            confirmedRemovalProviders = setOf(TrackingProviderId.SIMKL)
+            item = item,
+            providerChanges = listOf(failing to changes),
+            confirmedRemovalProviders = emptySet()
+        )
+        val noFailures = dispatchTrackingMembershipChanges(
+            item = item,
+            providerChanges = listOf(working to changes),
+            confirmedRemovalProviders = setOf(TrackingProviderId.ANILIST)
         )
 
-        assertEquals(1, trakt.applyCalls)
-        assertEquals(1, simkl.applyCalls)
-        assertEquals(listOf(TrackingProviderId.TRAKT), failures.map { it.providerId })
-        assertFalse(trakt.lastConfirmed)
-        assertTrue(simkl.lastConfirmed)
+        assertEquals(1, failing.applyCalls)
+        assertEquals(listOf(TrackingProviderId.ANILIST), failures.map { it.providerId })
+        assertFalse(failing.lastConfirmed)
+        assertEquals(1, working.applyCalls)
+        assertTrue(noFailures.isEmpty())
+        assertTrue(working.lastConfirmed)
     }
 
     private fun statusTab(
@@ -110,8 +117,8 @@ class TrackingLibraryMembershipTest {
         key = key,
         title = key,
         type = LibraryListTab.Type.STATUS,
-        trackingProviderId = TrackingProviderId.SIMKL.storageId,
-        selectionGroup = "simkl:status",
+        trackingProviderId = TrackingProviderId.ANILIST.storageId,
+        selectionGroup = "anilist:status",
         supportedContentTypes = contentTypes,
         isMembershipDestination = destination
     )

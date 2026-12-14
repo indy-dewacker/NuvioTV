@@ -14,7 +14,4 @@
     <string name="tracking_ratings_subtitle">أين تُحفظ تقييماتك ومن أين تُعرض</string>
     <string name="tracking_ratings_dialog_subtitle">قيّم العناوين من صفحة تفاصيلها. تُحفظ تقييماتك وتُعرض من الخدمة التي تختارها.</string>
     <string name="tracking_ratings_off_description">أخفِ زر التقييم.</string>
-    <string name="tracking_ratings_simkl_description">قيّم الأفلام والمسلسلات. تقييم عنوان غير موجود في قوائم Simkl يضيفه إليها.</string>
-    <string name="tracking_ratings_mdblist_description">قيّم الأفلام والمسلسلات والحلقات.</string>
-    <string name="tracking_ratings_trakt_description">قيّم الأفلام والمسلسلات والحلقات.</string>
 </resources>

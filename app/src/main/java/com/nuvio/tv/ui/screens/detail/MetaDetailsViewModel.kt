@@ -12,35 +12,20 @@ import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbMovieCollection
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.data.local.TraktAuthDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.repository.AddonEpisodeAirDate
 import com.nuvio.tv.data.repository.ImdbEpisodeRatingsRepository
-import com.nuvio.tv.data.repository.MDBListRepository
-import com.nuvio.tv.data.repository.TraktCommentsService
-import com.nuvio.tv.data.repository.TraktRelatedService
 import com.nuvio.tv.data.repository.parseContentIds
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.LibraryEntryInput
-import com.nuvio.tv.domain.model.LibrarySourceMode
-import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
-import com.nuvio.tv.core.tracking.TrackingMembershipRemovalConfirmation
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
-import com.nuvio.tv.data.simkl.rewatchedCatalogueEpisodesOf
-import com.nuvio.tv.data.simkl.simklHistoryRewatchWasRecorded
-import com.nuvio.tv.core.tracking.toggleTrackingMembershipSelection
-import com.nuvio.tv.domain.model.MDBListRatings
-import com.nuvio.tv.domain.model.MDBListSettings
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaTrailer
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.TmdbSettings
-import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.isSeriesLikeType
@@ -106,8 +91,6 @@ class MetaDetailsViewModel @Inject constructor(
     private val tmdbService: TmdbService,
     private val tmdbMetadataService: TmdbMetadataService,
     private val imdbEpisodeRatingsRepository: ImdbEpisodeRatingsRepository,
-    private val mdbListRepository: MDBListRepository,
-    private val mdbListSettingsDataStore: MDBListSettingsDataStore,
     private val libraryRepository: LibraryRepository,
     private val watchProgressRepository: WatchProgressRepository,
     private val watchedItemsPreferences: WatchedItemsPreferences,
@@ -115,12 +98,7 @@ class MetaDetailsViewModel @Inject constructor(
     private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     private val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
-    private val traktAuthDataStore: TraktAuthDataStore,
-    private val traktCommentsService: TraktCommentsService,
-    private val traktRelatedService: TraktRelatedService,
-    private val traktSettingsDataStore: TraktSettingsDataStore,
-    private val simklRelatedService: com.nuvio.tv.data.simkl.SimklRelatedService,
-    private val simklAuthRepository: com.nuvio.tv.data.simkl.SimklAuthRepository,
+    private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val episodeShuffleStore: com.nuvio.tv.data.local.EpisodeShuffleStore,
     private val episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffle,
@@ -129,8 +107,6 @@ class MetaDetailsViewModel @Inject constructor(
     private val metaDetailsSessionState: MetaDetailsSessionState,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
-    private val simklSyncRepository: com.nuvio.tv.data.simkl.SimklSyncRepository,
-    private val simklTrackingHistoryWriter: com.nuvio.tv.data.simkl.SimklTrackingHistoryWriter,
     aniListOwnership: com.nuvio.tv.data.anilist.AniListOwnership,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -166,10 +142,6 @@ class MetaDetailsViewModel @Inject constructor(
     val lastFocusedEpisodeIdBySeason = androidx.compose.runtime.mutableStateMapOf<Int, String>()
     private var episodeRatingsJob: Job? = null
     private var nextToWatchJob: Job? = null
-    private var commentsJob: Job? = null
-    private var commentsLoadMoreJob: Job? = null
-    private var pendingDefaultLibraryToggle: LibraryEntryInput? = null
-    private var mdbListSettingsAtLoad: MDBListSettings? = null
 
     private var trailerDelayMs = 7000L
     private var trailerAutoplayEnabled = false
@@ -182,9 +154,6 @@ class MetaDetailsViewModel @Inject constructor(
 
     private var isPlayButtonFocused = false
     private var hideUnreleasedContent = false
-    private var traktCommentsEnabled = false
-    private var traktAuthenticated = false
-    private var moreLikeThisSourcePreference = com.nuvio.tv.data.local.MoreLikeThisSourcePreference.TRAKT
 
     /** Content ID used for watch-progress and watched-items lookups.
      *  Starts as the navigation [itemId] (which may be "tmdb:123") and is
@@ -203,7 +172,6 @@ class MetaDetailsViewModel @Inject constructor(
         posterOptions.bind(viewModelScope)
         observeMetaViewSettings()
         observeTrailerAutoplaySettings()
-        observeTraktCommentsAvailability()
         observeLibraryState()
         observeWatchProgress()
         observeMovieResumeProgress()
@@ -221,47 +189,8 @@ class MetaDetailsViewModel @Inject constructor(
         }
         observeShowFullReleaseDate()
         observeHideUnreleasedContent()
-        observeRewatchRuns()
         loadMeta()
     }
-
-    /**
-     * Re-derives the play action when the account's rewatch runs change.
-     *
-     * A run is read from the account and can arrive after the screen has already computed the
-     * button, so without this the button would keep offering the old watch position until something
-     * else moved.
-     */
-    private fun observeRewatchRuns() {
-        viewModelScope.launch {
-            simklSyncRepository.state
-                .map { state -> state.snapshot.rewatchRuns }
-                .distinctUntilChanged()
-                .collectLatest { calculateNextToWatch() }
-        }
-    }
-
-    /**
-     * The episodes the running rewatch of the item has covered, for the marker the episode list draws.
-     *
-     * Only a run's own episodes are collected; without a run the set is empty and the list draws its
-     * marker exactly as it did before rewatches existed.
-     */
-    private fun refreshRewatchEpisodes() {
-        val snapshot = simklSyncRepository.state.value.snapshot
-        val run = rewatchRunFor(_uiState.value.meta?.id) ?: rewatchRunFor(_effectiveContentId.value)
-        val episodes = run
-            ?.let { active -> snapshot.rewatchSessions.rewatchedCatalogueEpisodesOf(active.contentId) }
-            .orEmpty()
-        _uiState.update { state ->
-            if (state.rewatchEpisodes == episodes) state else state.copy(rewatchEpisodes = episodes)
-        }
-    }
-
-    /** The rewatch run that matches a content id, if the account is in the middle of one. */
-    private fun rewatchRunFor(contentId: String?): com.nuvio.tv.core.tracking.RewatchRunPosition? =
-        simklSyncRepository.state.value.snapshot.rewatchRuns
-            .firstOrNull { run -> run.matches(contentId) }
 
     private fun observeHideUnreleasedContent() {
         viewModelScope.launch {
@@ -284,62 +213,6 @@ class MetaDetailsViewModel @Inject constructor(
                         } else {
                             state.copy(trailerButtonEnabled = enabled)
                         }
-                    }
-                }
-        }
-    }
-
-    private fun observeTraktCommentsAvailability() {
-        viewModelScope.launch {
-            traktSettingsDataStore.moreLikeThisSource.collectLatest { source ->
-                moreLikeThisSourcePreference = source
-            }
-        }
-        viewModelScope.launch {
-            combine(
-                traktSettingsDataStore.showMetaComments,
-                traktAuthDataStore.isAuthenticated
-            ) { enabled, authenticated ->
-                enabled to authenticated
-            }
-                .distinctUntilChanged()
-                .collectLatest { (enabled, authenticated) ->
-                    traktCommentsEnabled = enabled
-                    traktAuthenticated = authenticated
-
-                    val meta = _uiState.value.meta
-                    val shouldShow = enabled && authenticated && supportsComments(meta)
-                    if (!shouldShow) {
-                        cancelCommentsRequests()
-                    }
-
-                    _uiState.update { state ->
-                        if (shouldShow) {
-                            if (state.shouldShowCommentsSection) state else state.copy(
-                                shouldShowCommentsSection = true
-                            )
-                        } else {
-                            state.copy(
-                                comments = emptyList(),
-                                commentsCurrentPage = 0,
-                                commentsPageCount = 0,
-                                isCommentsLoading = false,
-                                isCommentsLoadingMore = false,
-                                commentsError = null,
-                                shouldShowCommentsSection = false,
-                                commentsMode = CommentsMode.TITLE,
-                                commentsEpisodeTarget = null,
-                                selectedComment = null
-                            )
-                        }
-                    }
-
-                    if (meta != null) {
-                        loadMoreLikeThisAsync(meta)
-                    }
-
-                    if (shouldShow && meta != null) {
-                        loadComments(meta)
                     }
                 }
         }
@@ -373,7 +246,6 @@ class MetaDetailsViewModel @Inject constructor(
         _uiState.value.meta?.let { meta ->
             metaDetailsSessionState.putNextToWatch(
                 profileId = profileManager.activeProfileId.value,
-                progressSource = traktSettingsDataStore.watchProgressSource.value.name,
                 contentId = _effectiveContentId.value,
                 contentType = meta.apiType,
                 nextToWatch = nextToWatch
@@ -424,16 +296,9 @@ class MetaDetailsViewModel @Inject constructor(
         when (event) {
             is MetaDetailsEvent.OnSeasonSelected -> selectSeason(event.season)
             is MetaDetailsEvent.OnEpisodeClick -> { /* Navigate to stream */ }
-            is MetaDetailsEvent.OnCommentsModeSelected -> selectCommentsMode(event.mode)
-            is MetaDetailsEvent.OnCommentsEpisodeSelected -> selectCommentsEpisode(event.video)
             MetaDetailsEvent.OnPlayClick -> { /* Start playback */ }
             MetaDetailsEvent.OnToggleLibrary -> toggleLibrary()
             MetaDetailsEvent.OnRetry -> loadMeta()
-            MetaDetailsEvent.OnRetryComments -> _uiState.value.meta?.let { loadComments(it, forceRefresh = true) }
-            MetaDetailsEvent.OnLoadMoreComments -> loadMoreComments()
-            is MetaDetailsEvent.OnCommentSelected -> openCommentOverlay(event.review)
-            is MetaDetailsEvent.OnAdvanceCommentOverlay -> advanceCommentOverlay(event.direction)
-            MetaDetailsEvent.OnDismissCommentOverlay -> dismissCommentOverlay()
             MetaDetailsEvent.OnBackPress -> { /* Handle in screen */ }
             MetaDetailsEvent.OnUserInteraction -> handleUserInteraction()
             MetaDetailsEvent.OnPlayButtonFocused -> handlePlayButtonFocused()
@@ -447,18 +312,10 @@ class MetaDetailsViewModel @Inject constructor(
             is MetaDetailsEvent.OnToggleEpisodeWatched -> toggleEpisodeWatched(event.video)
             MetaDetailsEvent.OnAniListUnmarkConfirmed -> confirmAniListUnmark()
             MetaDetailsEvent.OnAniListUnmarkCancelled -> aniListUnmarkGate.cancel()
-            is MetaDetailsEvent.OnMarkEpisodeRewatched -> markEpisodeRewatched(event.video)
-            is MetaDetailsEvent.OnUnmarkEpisodeRewatched -> unmarkEpisodeRewatched(event.video)
             is MetaDetailsEvent.OnMarkSeasonWatched -> markSeasonWatched(event.season)
             is MetaDetailsEvent.OnMarkSeasonUnwatched -> markSeasonUnwatched(event.season)
             is MetaDetailsEvent.OnMarkPreviousEpisodesWatched -> markPreviousEpisodesWatched(event.video)
             is MetaDetailsEvent.OnMarkPreviousSeasonsWatched -> markPreviousSeasonsWatched(event.season)
-            MetaDetailsEvent.OnLibraryLongPress -> openListPicker()
-            is MetaDetailsEvent.OnPickerMembershipToggled -> togglePickerMembership(event.listKey)
-            MetaDetailsEvent.OnPickerSave -> savePickerMembership()
-            MetaDetailsEvent.OnPickerDismiss -> dismissListPicker()
-            MetaDetailsEvent.OnRemovalConfirmed -> confirmPickerRemoval()
-            MetaDetailsEvent.OnRemovalCancelled -> cancelPickerRemoval()
             is MetaDetailsEvent.OnShowMessage -> showMessage(event.message, event.isError)
             MetaDetailsEvent.OnClearMessage -> clearMessage()
             MetaDetailsEvent.OnLifecyclePause -> handleLifecyclePause()
@@ -466,45 +323,6 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private fun observeLibraryState() {
-        viewModelScope.launch {
-            libraryRepository.sourceMode
-                .distinctUntilChanged()
-                .collectLatest { sourceMode ->
-                    _uiState.update { state ->
-                        if (state.librarySourceMode == sourceMode) {
-                            state
-                        } else {
-                            state.copy(librarySourceMode = sourceMode)
-                        }
-                    }
-                }
-        }
-
-        viewModelScope.launch {
-            libraryRepository.membershipListTabs
-                .distinctUntilChanged()
-                .collectLatest { tabs ->
-                _uiState.update { state ->
-                    val selectedMembership = state.pickerMembership
-                    val filteredMembership = if (selectedMembership.isEmpty()) {
-                        selectedMembership
-                    } else {
-                        tabs.associate { tab -> tab.key to (selectedMembership[tab.key] == true) }
-                    }
-                    if (state.libraryListTabs == tabs &&
-                        state.pickerMembership == filteredMembership
-                    ) {
-                        state
-                    } else {
-                        state.copy(
-                            libraryListTabs = tabs,
-                            pickerMembership = filteredMembership
-                        )
-                    }
-                }
-            }
-        }
-
         // Observe library/watchlist on the *same* (id, type) pair that
         // `toggleLibrary` writes via `meta.toLibraryEntryInput()`. Falling back
         // to navigation (itemId, itemType) until meta loads keeps the button
@@ -680,7 +498,7 @@ class MetaDetailsViewModel @Inject constructor(
         }
         // Re-calculate next-to-watch when "furthest episode" preference changes
         viewModelScope.launch {
-            layoutPreferenceDataStore.nextUpFromFurthestEpisode
+            watchProgressSettingsDataStore.nextUpFromFurthestEpisode
                 .collectLatest {
                     calculateNextToWatch()
                 }
@@ -835,10 +653,6 @@ class MetaDetailsViewModel @Inject constructor(
 
     private fun loadMeta() {
         viewModelScope.launch {
-            cancelCommentsRequests()
-            val mdbListSettings = mdbListSettingsDataStore.settings.first()
-            mdbListSettingsAtLoad = mdbListSettings
-            val isMdbListActive = mdbListRepository.isAvailable(mdbListSettings)
             _uiState.update {
                 it.copy(
                     isLoading = true,
@@ -846,23 +660,10 @@ class MetaDetailsViewModel @Inject constructor(
                     episodeImdbRatings = emptyMap(),
                     isEpisodeRatingsLoading = false,
                     episodeRatingsError = null,
-                    mdbListRatings = null,
-                    isMdbListRatingsActive = isMdbListActive,
                     tmdbRating = null,
                     moreLikeThis = emptyList(),
-                    moreLikeThisSource = null,
                     collection = emptyList(),
                     collectionName = null,
-                    comments = emptyList(),
-                    commentsCurrentPage = 0,
-                    commentsPageCount = 0,
-                    isCommentsLoading = false,
-                    isCommentsLoadingMore = false,
-                    commentsError = null,
-                    shouldShowCommentsSection = false,
-                    commentsMode = CommentsMode.TITLE,
-                    commentsEpisodeTarget = null,
-                    selectedComment = null,
                     isSharedTrailerOverlayVisible = false,
                     isSharedTrailerLoading = false,
                     sharedTrailerUrl = null,
@@ -1035,13 +836,12 @@ class MetaDetailsViewModel @Inject constructor(
 
     private fun applyMeta(
         meta: Meta,
-        initialNextToWatch: NextToWatch?,
-        cachedMdbListRatings: CachedMdbListRatings?
+        initialNextToWatch: NextToWatch?
     ) {
         // Update the effective content ID so watch-progress observers pick up
         // the canonical ID (e.g. IMDB "tt0396375") instead of the navigation ID
         // (which may be "tmdb:13836").  Don't downgrade from an IMDB ID to a
-        // less canonical one (e.g. tmdb:) — Trakt stores progress under IMDB.
+        // less canonical one (e.g. tmdb:) — remote sources store progress under IMDB.
         syncEffectiveContentId(meta)
 
         val seasons = if (meta.apiType.equals("tv", ignoreCase = true)) {
@@ -1091,10 +891,6 @@ class MetaDetailsViewModel @Inject constructor(
                 episodesForSeason = effectiveEpisodes,
                 nextToWatch = effectiveNextToWatch,
                 error = null,
-                commentsEpisodeTarget = null,
-                shouldShowCommentsSection = traktCommentsEnabled && traktAuthenticated && supportsComments(meta),
-                mdbListRatings = cachedMdbListRatings?.ratings ?: it.mdbListRatings,
-                mdbListRatingOrder = cachedMdbListRatings?.order ?: it.mdbListRatingOrder
             )
         }
 
@@ -1103,10 +899,6 @@ class MetaDetailsViewModel @Inject constructor(
 
         // Start fetching trailer after meta is loaded
         fetchTrailerUrl()
-
-        if (traktCommentsEnabled && traktAuthenticated && supportsComments(meta)) {
-            loadComments(meta)
-        }
     }
 
     private suspend fun applyMetaWithEnrichment(meta: Meta) {
@@ -1116,18 +908,13 @@ class MetaDetailsViewModel @Inject constructor(
         syncEffectiveContentId(enriched)
         val cachedNextToWatch = metaDetailsSessionState.getNextToWatch(
             profileId = profileManager.activeProfileId.value,
-            progressSource = traktSettingsDataStore.watchProgressSource.value.name,
             contentId = _effectiveContentId.value,
             contentType = enriched.apiType
         )?.resolveForMeta(enriched)
 
-        // Home rows usually fetched this title's ratings already. Showing them with the meta avoids a second
-        // layout and draw of the hero when they would land a moment later, which froze a playing trailer.
-        val cachedMdbListRatings = if (isServerItem) null else cachedMdbListRatings(enriched)
         applyMeta(
             meta = withHandoffTrailer(enriched),
-            initialNextToWatch = cachedNextToWatch,
-            cachedMdbListRatings = cachedMdbListRatings
+            initialNextToWatch = cachedNextToWatch
         )
 
         val contentId = _effectiveContentId.value
@@ -1136,10 +923,9 @@ class MetaDetailsViewModel @Inject constructor(
         // progress wait below, which can take long or never finish if the sync keeps failing.
         if (!isServerItem) {
             loadEpisodeRatingsAsync(enriched)
-            if (cachedMdbListRatings == null) viewModelScope.launch { loadMDBListRatings(enriched) }
         }
 
-        // Wait for remote progress provider (Simkl/Trakt) to finish initial load.
+        // Wait for remote progress provider to finish initial load.
         watchProgressRepository.observeRemoteProgressLoaded().first { it }
 
         // After remote is loaded, getAllEpisodeProgress may start with an onStart{emptyMap()}
@@ -1175,273 +961,32 @@ class MetaDetailsViewModel @Inject constructor(
         return copy(nextVideoId = matchingEpisode.id)
     }
 
-    private fun loadComments(meta: Meta, forceRefresh: Boolean = false) {
-        if (!traktCommentsEnabled || !traktAuthenticated || !supportsComments(meta)) {
-            cancelCommentsRequests()
-            _uiState.update { state ->
-                state.copy(
-                    comments = emptyList(),
-                    commentsCurrentPage = 0,
-                    commentsPageCount = 0,
-                    isCommentsLoading = false,
-                    isCommentsLoadingMore = false,
-                    commentsError = null,
-                    shouldShowCommentsSection = false,
-                    commentsMode = CommentsMode.TITLE,
-                    commentsEpisodeTarget = null,
-                    selectedComment = null
-                )
-            }
-            return
-        }
-
-        commentsJob?.cancel()
-        commentsLoadMoreJob?.cancel()
-        commentsJob = viewModelScope.launch {
-            _uiState.update { state ->
-                if (state.meta == null || state.meta.id != meta.id) {
-                    state
-                } else {
-                    state.copy(
-                        comments = emptyList(),
-                        commentsCurrentPage = 0,
-                        commentsPageCount = 0,
-                        isCommentsLoading = true,
-                        isCommentsLoadingMore = false,
-                        commentsError = null,
-                        shouldShowCommentsSection = true,
-                        selectedComment = if (forceRefresh) null else state.selectedComment
-                    )
-                }
-            }
-
-            try {
-                val page = traktCommentsService.getCommentsPage(
-                    meta = meta,
-                    fallbackItemId = itemId,
-                    fallbackItemType = itemType,
-                    targetEpisode = currentCommentsEpisodeTarget(meta),
-                    page = 1,
-                    forceRefresh = forceRefresh
-                )
-
-                _uiState.update { state ->
-                    if (state.meta == null || state.meta.id != meta.id) {
-                        state
-                    } else {
-                        state.copy(
-                            comments = page.items,
-                            commentsCurrentPage = page.currentPage,
-                            commentsPageCount = page.pageCount,
-                            isCommentsLoading = false,
-                            isCommentsLoadingMore = false,
-                            commentsError = null,
-                            shouldShowCommentsSection = true,
-                            selectedComment = state.selectedComment?.let { selected ->
-                                page.items.firstOrNull { it.id == selected.id }
-                            }
-                        )
-                    }
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                Log.w(TAG, "Failed to load Trakt comments for ${meta.id}: ${error.message}")
-                _uiState.update { state ->
-                    if (state.meta == null || state.meta.id != meta.id) {
-                        state
-                    } else {
-                        state.copy(
-                            comments = emptyList(),
-                            commentsCurrentPage = 0,
-                            commentsPageCount = 0,
-                            isCommentsLoading = false,
-                            isCommentsLoadingMore = false,
-                            commentsError = localizedContext.getString(R.string.detail_comments_error),
-                            shouldShowCommentsSection = true
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    private fun supportsComments(meta: Meta?): Boolean {
-        if (meta == null || isServerItem) return false
-        return when (meta.type) {
-            ContentType.MOVIE -> true
-            ContentType.SERIES, ContentType.TV -> true
-            else -> meta.apiType in listOf("movie", "series", "tv", "show")
-        }
-    }
-
-    private fun loadMoreComments(selectNextAfterLoad: Boolean = false) {
-        val state = _uiState.value
-        val meta = state.meta ?: return
-        if (!traktCommentsEnabled || !traktAuthenticated || !supportsComments(meta)) return
-        if (state.isCommentsLoading || state.isCommentsLoadingMore || state.commentsCurrentPage == 0) return
-        if (state.commentsPageCount > 0 && state.commentsCurrentPage >= state.commentsPageCount) return
-
-        val nextPage = state.commentsCurrentPage + 1
-        val currentLastCommentId = state.comments.lastOrNull()?.id
-        val selectedCommentId = state.selectedComment?.id
-
-        commentsLoadMoreJob?.cancel()
-        commentsLoadMoreJob = viewModelScope.launch {
-            _uiState.update { current ->
-                if (current.meta?.id != meta.id) current else current.copy(isCommentsLoadingMore = true)
-            }
-
-            try {
-                val page = traktCommentsService.getCommentsPage(
-                    meta = meta,
-                    fallbackItemId = itemId,
-                    fallbackItemType = itemType,
-                    targetEpisode = currentCommentsEpisodeTarget(meta),
-                    page = nextPage
-                )
-
-                _uiState.update { current ->
-                    if (current.meta?.id != meta.id) {
-                        current
-                    } else {
-                        val appended = page.items.filterNot { fetched ->
-                            current.comments.any { existing -> existing.id == fetched.id }
-                        }
-                        val updatedComments = current.comments + appended
-                        val shouldAdvanceSelection =
-                            selectNextAfterLoad &&
-                                current.selectedComment?.id == selectedCommentId &&
-                                current.selectedComment?.id == currentLastCommentId &&
-                                appended.isNotEmpty()
-
-                        current.copy(
-                            comments = updatedComments,
-                            commentsCurrentPage = maxOf(current.commentsCurrentPage, page.currentPage),
-                            commentsPageCount = maxOf(current.commentsPageCount, page.pageCount),
-                            isCommentsLoadingMore = false,
-                            commentsError = null,
-                            selectedComment = if (shouldAdvanceSelection) appended.first() else current.selectedComment
-                        )
-                    }
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                Log.w(TAG, "Failed to load more Trakt comments for ${meta.id}: ${error.message}")
-                _uiState.update { current ->
-                    if (current.meta?.id != meta.id) current else current.copy(isCommentsLoadingMore = false)
-                }
-            }
-        }
-    }
-
-    private fun openCommentOverlay(review: TraktCommentReview) {
-        _uiState.update { state ->
-            state.copy(selectedComment = review)
-        }
-    }
-
-    private fun advanceCommentOverlay(direction: Int) {
-        if (direction == 0) return
-        val state = _uiState.value
-        val selected = state.selectedComment ?: return
-        val selectedIndex = state.comments.indexOfFirst { it.id == selected.id }
-        if (selectedIndex < 0) return
-
-        val targetIndex = selectedIndex + direction
-        if (targetIndex in state.comments.indices) {
-            _uiState.update { current ->
-                if (current.selectedComment?.id != selected.id) {
-                    current
-                } else {
-                    current.copy(selectedComment = current.comments.getOrNull(targetIndex) ?: current.selectedComment)
-                }
-            }
-            return
-        }
-
-        if (direction > 0) {
-            loadMoreComments(selectNextAfterLoad = true)
-        }
-    }
-
-    private fun dismissCommentOverlay() {
-        _uiState.update { state ->
-            state.copy(selectedComment = null)
-        }
-    }
-
-    private fun cancelCommentsRequests() {
-        commentsJob?.cancel()
-        commentsLoadMoreJob?.cancel()
-    }
-
     private fun loadMoreLikeThisAsync(meta: Meta) {
         moreLikeThisJob?.cancel()
         moreLikeThisJob = viewModelScope.launch {
-            val source = when {
-                shouldLoadSimklMoreLikeThis() -> MoreLikeThisSource.SIMKL
-                shouldLoadTraktMoreLikeThis(meta) -> MoreLikeThisSource.TRAKT
-                else -> {
-                    val settings = tmdbSettingsDataStore.settings.first()
-                    if (!shouldLoadMoreLikeThis(settings)) {
-                        _uiState.update { it.copy(moreLikeThis = emptyList(), moreLikeThisSource = null) }
-                        return@launch
-                    }
-                    MoreLikeThisSource.TMDB
-                }
+            val settings = tmdbSettingsDataStore.settings.first()
+            if (!shouldLoadMoreLikeThis(settings)) {
+                _uiState.update { it.copy(moreLikeThis = emptyList()) }
+                return@launch
+            }
+            val tmdbContentType = resolveTmdbContentType(meta)
+            val tmdbLookupType = tmdbContentType.toApiString()
+            val tmdbId = tmdbService.ensureTmdbId(meta.id, tmdbLookupType, fallbackImdbId = meta.imdbId)
+                ?: tmdbService.ensureTmdbId(itemId, itemType, fallbackImdbId = meta.imdbId)
+            if (tmdbId.isNullOrBlank()) {
+                _uiState.update { it.copy(moreLikeThis = emptyList()) }
+                return@launch
             }
 
-            val rawRecommendations = when (source) {
-                MoreLikeThisSource.TRAKT -> {
-                    runCatching {
-                        traktRelatedService.getRelated(
-                            meta = meta,
-                            fallbackItemId = itemId,
-                            fallbackItemType = itemType
-                        )
-                    }.getOrElse {
-                        Log.w(TAG, "Failed to load Trakt related titles for ${meta.id}: ${it.message}")
-                        emptyList()
-                    }
-                }
-
-                MoreLikeThisSource.SIMKL -> {
-                    runCatching {
-                        simklRelatedService.getRelated(
-                            meta = meta,
-                            fallbackItemId = itemId,
-                            fallbackItemType = itemType
-                        )
-                    }.getOrElse {
-                        Log.w(TAG, "Failed to load Simkl related titles for ${meta.id}: ${it.message}")
-                        emptyList()
-                    }
-                }
-
-                MoreLikeThisSource.TMDB -> {
-                    val settings = tmdbSettingsDataStore.settings.first()
-                    val tmdbContentType = resolveTmdbContentType(meta)
-                    val tmdbLookupType = tmdbContentType.toApiString()
-                    val tmdbId = tmdbService.ensureTmdbId(meta.id, tmdbLookupType, fallbackImdbId = meta.imdbId)
-                        ?: tmdbService.ensureTmdbId(itemId, itemType, fallbackImdbId = meta.imdbId)
-                    if (tmdbId.isNullOrBlank()) {
-                        _uiState.update { it.copy(moreLikeThis = emptyList(), moreLikeThisSource = null) }
-                        return@launch
-                    }
-
-                    runCatching {
-                        tmdbMetadataService.fetchMoreLikeThis(
-                            tmdbId = tmdbId,
-                            contentType = tmdbContentType,
-                            language = settings.language
-                        )
-                    }.getOrElse {
-                        Log.w(TAG, "Failed to load More like this for ${meta.id}: ${it.message}")
-                        emptyList()
-                    }
-                }
+            val rawRecommendations = runCatching {
+                tmdbMetadataService.fetchMoreLikeThis(
+                    tmdbId = tmdbId,
+                    contentType = tmdbContentType,
+                    language = settings.language
+                )
+            }.getOrElse {
+                Log.w(TAG, "Failed to load More like this for ${meta.id}: ${it.message}")
+                emptyList()
             }
 
             val pattern = layoutPreferenceDataStore.customPosterUrlPattern.first()
@@ -1457,10 +1002,7 @@ class MetaDetailsViewModel @Inject constructor(
 
             _uiState.update { state ->
                 if (state.meta == null || state.meta.id == meta.id) {
-                    state.copy(
-                        moreLikeThis = recommendations,
-                        moreLikeThisSource = source.takeIf { recommendations.isNotEmpty() }
-                    )
+                    state.copy(moreLikeThis = recommendations)
                 } else {
                     state
                 }
@@ -1470,21 +1012,6 @@ class MetaDetailsViewModel @Inject constructor(
 
     private fun shouldLoadMoreLikeThis(settings: TmdbSettings): Boolean {
         return settings.enabled && settings.useMoreLikeThis
-    }
-
-    private fun shouldLoadTraktMoreLikeThis(meta: Meta): Boolean {
-        if (!traktAuthenticated) return false
-        if (moreLikeThisSourcePreference != com.nuvio.tv.data.local.MoreLikeThisSourcePreference.TRAKT) return false
-        return when (meta.type) {
-            ContentType.MOVIE -> true
-            ContentType.SERIES, ContentType.TV -> true
-            else -> meta.apiType in listOf("movie", "series", "tv", "show")
-        }
-    }
-
-    private fun shouldLoadSimklMoreLikeThis(): Boolean {
-        if (moreLikeThisSourcePreference != com.nuvio.tv.data.local.MoreLikeThisSourcePreference.SIMKL) return false
-        return simklAuthRepository.state.value.isAuthenticated
     }
 
     private fun loadCollectionAsync(collectionId: Int, collectionName: String?, settings: TmdbSettings) {
@@ -1522,39 +1049,6 @@ class MetaDetailsViewModel @Inject constructor(
                     collectionName = collection.name ?: collectionName
                 )
             }
-        }
-    }
-
-    private fun cachedMdbListRatings(meta: Meta): CachedMdbListRatings? {
-        val settings = mdbListSettingsAtLoad ?: return null
-        val result = mdbListRepository.cachedRatingsForMeta(
-            meta = meta,
-            fallbackItemId = itemId,
-            fallbackItemType = itemType,
-            settings = settings
-        ) ?: return null
-        return CachedMdbListRatings(result.ratings, settings.enabledRatingOrder())
-    }
-
-    private class CachedMdbListRatings(val ratings: MDBListRatings, val order: List<String>)
-
-    private suspend fun loadMDBListRatings(meta: Meta) {
-        val settings = mdbListSettingsDataStore.settings.first()
-        val isMdbListActive = mdbListRepository.isAvailable(settings)
-        val ratingsResult = runCatching {
-            mdbListRepository.getRatingsForMeta(
-                meta = meta,
-                fallbackItemId = itemId,
-                fallbackItemType = itemType
-            )
-        }.getOrNull()
-
-        _uiState.update { state ->
-            state.copy(
-                mdbListRatings = ratingsResult?.ratings,
-                mdbListRatingOrder = settings.enabledRatingOrder(),
-                isMdbListRatingsActive = isMdbListActive
-            )
         }
     }
 
@@ -1868,90 +1362,6 @@ class MetaDetailsViewModel @Inject constructor(
         return emptyList()
     }
 
-    private fun selectCommentsMode(mode: CommentsMode) {
-        val meta = _uiState.value.meta ?: return
-        if (_uiState.value.commentsMode == mode) return
-        val nextTarget = resolveCommentsEpisodeTarget(
-            meta = meta,
-            preferredSeason = _uiState.value.selectedSeason,
-            existingTarget = _uiState.value.commentsEpisodeTarget
-        )
-        _uiState.update {
-            it.copy(
-                commentsMode = mode,
-                commentsEpisodeTarget = nextTarget,
-                selectedComment = null
-            )
-        }
-        if (traktCommentsEnabled && traktAuthenticated && supportsComments(meta)) {
-            loadComments(meta, forceRefresh = true)
-        }
-    }
-
-    private fun selectCommentsEpisode(video: Video) {
-        val meta = _uiState.value.meta ?: return
-        if (_uiState.value.commentsEpisodeTarget?.id == video.id && _uiState.value.commentsMode == CommentsMode.EPISODE) {
-            return
-        }
-        _uiState.update {
-            it.copy(
-                commentsMode = CommentsMode.EPISODE,
-                commentsEpisodeTarget = video,
-                selectedComment = null
-            )
-        }
-        if (traktCommentsEnabled && traktAuthenticated && supportsComments(meta)) {
-            loadComments(meta, forceRefresh = true)
-        }
-    }
-
-    private fun currentCommentsEpisodeTarget(meta: Meta): Video? {
-        val state = _uiState.value
-        if (state.commentsMode != CommentsMode.EPISODE) return null
-        return resolveCommentsEpisodeTarget(
-            meta = meta,
-            preferredSeason = state.selectedSeason,
-            existingTarget = state.commentsEpisodeTarget
-        )
-    }
-
-    private fun resolveCommentsEpisodeTarget(
-        meta: Meta,
-        preferredSeason: Int,
-        existingTarget: Video?
-    ): Video? {
-        val allEpisodes = meta.videos.filter { it.season != null && it.episode != null }
-        if (allEpisodes.isEmpty()) return null
-
-        existingTarget
-            ?.takeIf { target ->
-                allEpisodes.any { episode ->
-                    episode.season == target.season && episode.episode == target.episode
-                }
-            }
-            ?.let { return it }
-
-        val nextToWatch = _uiState.value.nextToWatch
-        nextToWatch?.nextVideoId
-            ?.let { nextVideoId ->
-                allEpisodes.firstOrNull { episode -> episode.id == nextVideoId }
-            }
-            ?.let { return it }
-
-        nextToWatch
-            ?.takeIf { it.nextSeason != null && it.nextEpisode != null }
-            ?.let { target ->
-                allEpisodes.firstOrNull { episode ->
-                    episode.season == target.nextSeason && episode.episode == target.nextEpisode
-                }
-            }
-            ?.let { return it }
-
-        return allEpisodes.firstOrNull { it.season == preferredSeason }
-            ?: allEpisodes.firstOrNull { (it.season ?: 0) > 0 }
-            ?: allEpisodes.first()
-    }
-
     private fun reevaluateSeriesWatchedBadge() {
         val contentId = _effectiveContentId.value
         val meta = _uiState.value.meta ?: return
@@ -1985,7 +1395,6 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private fun calculateNextToWatch() {
-        refreshRewatchEpisodes()
         val meta = _uiState.value.meta ?: return
         val progressMap = _uiState.value.episodeProgressMap
         val watchedEpisodes = _uiState.value.watchedEpisodes
@@ -2081,69 +1490,7 @@ class MetaDetailsViewModel @Inject constructor(
         val nonSpecialEpisodes = allEpisodes.filter { (it.season ?: 0) > 0 }
         val episodePool = if (nonSpecialEpisodes.isNotEmpty()) nonSpecialEpisodes else allEpisodes
 
-        // A rewatch run the user is following decides where Play goes while the canonical watch has
-        // not moved past the run's next step. A local mark of that step is part of the run and moves
-        // it forward, while an episode the user watched further after the run retires it. When the
-        // run has no episode after it, or the account holds no run for this series, the canonical
-        // position decides exactly as it does without a run.
-        val rewatchRun = rewatchRunFor(meta.id) ?: rewatchRunFor(_effectiveContentId.value)
-        if (rewatchRun != null) {
-            val showUnairedNextUp = layoutPreferenceDataStore.showUnairedNextUp.first()
-            val expectedNext = nextEpisodeAfterRun(
-                episodes = episodePool,
-                run = rewatchRun,
-                showUnairedNextUp = showUnairedNextUp,
-            )
-            val latestMark = latestCompletedCanonicalMark(progressMap)
-            val action = rewatchRun.playActionFor(
-                expectedNextSeason = expectedNext?.season,
-                expectedNextEpisode = expectedNext?.episode,
-                latestMarkSeason = latestMark?.first,
-                latestMarkEpisode = latestMark?.second,
-                latestMarkedAtEpochMs = latestMark?.third ?: 0L,
-            )
-            val runEpisode = when (action) {
-                RewatchPlayAction.KEEP -> expectedNext
-                RewatchPlayAction.ADVANCE -> expectedNext?.let { next ->
-                    val advancedRun = rewatchRun.copy(
-                        seasonNumber = next.season ?: rewatchRun.seasonNumber,
-                        episodeNumber = next.episode ?: rewatchRun.episodeNumber,
-                        markedAtEpochMs = latestMark?.third ?: rewatchRun.markedAtEpochMs,
-                    )
-                    nextEpisodeAfterRun(episodePool, advancedRun, showUnairedNextUp)
-                }
-                RewatchPlayAction.REJECT -> null
-            }
-            if (runEpisode != null) {
-                // Starting the run's next episode does not throw away the position the user already
-                // reached in it: the player resumes from there, and the button says so.
-                val runProgress = runEpisode.season?.let { season ->
-                    runEpisode.episode?.let { episode -> progressMap[season to episode] }
-                }?.takeIf { progress -> shouldResumeProgress(progress) }
-                return NextToWatch(
-                    watchProgress = runProgress,
-                    isResume = runProgress != null,
-                    nextVideoId = runEpisode.id,
-                    nextSeason = runEpisode.season,
-                    nextEpisode = runEpisode.episode,
-                    displayText = if (runProgress != null) {
-                        localizedContext.getString(
-                            R.string.detail_btn_resume_episode,
-                            runEpisode.season,
-                            runEpisode.episode
-                        )
-                    } else {
-                        localizedContext.getString(
-                            R.string.detail_btn_next_episode,
-                            runEpisode.season,
-                            runEpisode.episode
-                        )
-                    }
-                )
-            }
-        }
-
-        val useFurthestEpisode = layoutPreferenceDataStore.nextUpFromFurthestEpisode.first()
+        val useFurthestEpisode = watchProgressSettingsDataStore.nextUpFromFurthestEpisode.first()
         val latestSeriesProgress = if (useFurthestEpisode) {
             // When using furthest episode mode, consider both progressMap entries
             // AND watchedEpisodes (batch marks) to find the furthest watched episode.
@@ -2401,12 +1748,7 @@ class MetaDetailsViewModel @Inject constructor(
     private fun shouldResumeProgress(progress: WatchProgress): Boolean = progress.isInProgress()
 
     private fun toggleLibrary() {
-        if (
-            _uiState.value.defaultLibraryTogglePending ||
-            _uiState.value.removalConfirmations.isNotEmpty()
-        ) {
-            return
-        }
+        if (_uiState.value.defaultLibraryTogglePending) return
         val meta = _uiState.value.meta ?: return
         viewModelScope.launch {
             val input = meta.toLibraryEntryInput()
@@ -2415,18 +1757,7 @@ class MetaDetailsViewModel @Inject constructor(
             _uiState.update { it.copy(defaultLibraryTogglePending = true) }
             runCatching {
                 libraryRepository.toggleDefault(input)
-            }.onSuccess { result ->
-                if (result.requiresRemovalConfirmation) {
-                    pendingDefaultLibraryToggle = input
-                    _uiState.update {
-                        it.copy(
-                            defaultLibraryTogglePending = false,
-                            removalConfirmations = result.requiredRemovalConfirmations
-                        )
-                    }
-                    return@onSuccess
-                }
-                pendingDefaultLibraryToggle = null
+            }.onSuccess {
                 _uiState.update { it.copy(defaultLibraryTogglePending = false) }
                 val message = if (wasInLibrary || wasInWatchlist) {
                     localizedContext.getString(R.string.detail_removed_from_library)
@@ -2435,7 +1766,6 @@ class MetaDetailsViewModel @Inject constructor(
                 }
                 showMessage(message)
             }.onFailure { error ->
-                pendingDefaultLibraryToggle = null
                 _uiState.update { it.copy(defaultLibraryTogglePending = false) }
                 showMessage(
                     message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed),
@@ -2443,213 +1773,6 @@ class MetaDetailsViewModel @Inject constructor(
                 )
             }
         }
-    }
-
-    private fun openListPicker() {
-        val meta = _uiState.value.meta ?: return
-        viewModelScope.launch {
-            _uiState.update { it.copy(pickerPending = true, pickerError = null) }
-            runCatching {
-                val snapshot = libraryRepository.getMembershipSnapshot(meta.toLibraryEntryInput())
-                _uiState.update {
-                    it.copy(
-                        showListPicker = true,
-                        pickerMembership = snapshot.listMembership,
-                        pickerPending = false,
-                        pickerError = null
-                    )
-                }
-            }.onFailure { error ->
-                _uiState.update {
-                    it.copy(
-                        pickerPending = false,
-                        pickerError = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_load_lists_failed),
-                        showListPicker = false
-                    )
-                }
-                showMessage(error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_load_lists_failed), isError = true)
-            }
-        }
-    }
-
-    private fun togglePickerMembership(listKey: String) {
-        _uiState.update { current ->
-            val updatedMembership = toggleTrackingMembershipSelection(
-                tabs = current.libraryListTabs,
-                membership = current.pickerMembership,
-                listKey = listKey,
-                contentType = current.meta?.apiType
-            ) ?: return@update current
-            current.copy(
-                pickerMembership = updatedMembership,
-                pickerError = null
-            )
-        }
-    }
-
-    private fun savePickerMembership() {
-        if (_uiState.value.pickerPending) return
-        val meta = _uiState.value.meta ?: return
-
-        viewModelScope.launch {
-            _uiState.update { it.copy(pickerPending = true, pickerError = null) }
-            runCatching {
-                libraryRepository.applyMembershipChanges(
-                    item = meta.toLibraryEntryInput(),
-                    changes = ListMembershipChanges(
-                        desiredMembership = _uiState.value.pickerMembership
-                    )
-                )
-            }.onSuccess { result ->
-                if (result.requiresRemovalConfirmation) {
-                    pendingDefaultLibraryToggle = null
-                    _uiState.update {
-                        it.copy(
-                            pickerPending = false,
-                            removalConfirmations = result.requiredRemovalConfirmations
-                        )
-                    }
-                } else {
-                    completePickerSave()
-                }
-            }.onFailure { error ->
-                _uiState.update {
-                    it.copy(
-                        pickerPending = false,
-                        pickerError = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed)
-                    )
-                }
-                showMessage(error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed), isError = true)
-            }
-        }
-    }
-
-    private fun dismissListPicker() {
-        pendingDefaultLibraryToggle = null
-        _uiState.update {
-            it.copy(
-                showListPicker = false,
-                pickerPending = false,
-                pickerError = null,
-                defaultLibraryTogglePending = false,
-                removalConfirmations = emptyList()
-            )
-        }
-    }
-
-    private fun confirmPickerRemoval() {
-        if (_uiState.value.pickerPending || _uiState.value.defaultLibraryTogglePending) return
-        val meta = _uiState.value.meta ?: return
-        val confirmations = _uiState.value.removalConfirmations
-        if (confirmations.isEmpty()) return
-        val defaultToggle = pendingDefaultLibraryToggle
-        if (defaultToggle != null) {
-            confirmDefaultLibraryRemoval(defaultToggle, confirmations)
-            return
-        }
-        viewModelScope.launch {
-            _uiState.update { it.copy(pickerPending = true) }
-            runCatching {
-                libraryRepository.applyMembershipChanges(
-                    item = meta.toLibraryEntryInput(),
-                    changes = ListMembershipChanges(_uiState.value.pickerMembership),
-                    confirmedRemovalProviders = confirmations.mapTo(linkedSetOf(), TrackingMembershipRemovalConfirmation::providerId)
-                )
-            }.onSuccess { result ->
-                if (result.requiresRemovalConfirmation) {
-                    _uiState.update {
-                        it.copy(
-                            pickerPending = false,
-                            removalConfirmations = result.requiredRemovalConfirmations
-                        )
-                    }
-                } else {
-                    completePickerSave()
-                }
-            }.onFailure { error ->
-                _uiState.update {
-                    it.copy(
-                        pickerPending = false,
-                        removalConfirmations = emptyList(),
-                        pickerError = error.message
-                            ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed)
-                    )
-                }
-            }
-        }
-    }
-
-    private fun confirmDefaultLibraryRemoval(
-        input: LibraryEntryInput,
-        confirmations: List<TrackingMembershipRemovalConfirmation>
-    ) {
-        viewModelScope.launch {
-            _uiState.update { it.copy(defaultLibraryTogglePending = true) }
-            runCatching {
-                libraryRepository.toggleDefault(
-                    item = input,
-                    confirmedRemovalProviders = confirmations.mapTo(
-                        linkedSetOf(),
-                        TrackingMembershipRemovalConfirmation::providerId
-                    )
-                )
-            }.onSuccess { result ->
-                if (result.requiresRemovalConfirmation) {
-                    _uiState.update {
-                        it.copy(
-                            defaultLibraryTogglePending = false,
-                            removalConfirmations = result.requiredRemovalConfirmations
-                        )
-                    }
-                } else {
-                    pendingDefaultLibraryToggle = null
-                    _uiState.update {
-                        it.copy(
-                            defaultLibraryTogglePending = false,
-                            removalConfirmations = emptyList()
-                        )
-                    }
-                    showMessage(localizedContext.getString(R.string.detail_removed_from_library))
-                }
-            }.onFailure { error ->
-                pendingDefaultLibraryToggle = null
-                _uiState.update {
-                    it.copy(
-                        defaultLibraryTogglePending = false,
-                        removalConfirmations = emptyList()
-                    )
-                }
-                showMessage(
-                    message = error.message
-                        ?: context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed),
-                    isError = true
-                )
-            }
-        }
-    }
-
-    private fun cancelPickerRemoval() {
-        pendingDefaultLibraryToggle = null
-        _uiState.update {
-            it.copy(
-                defaultLibraryTogglePending = false,
-                removalConfirmations = emptyList()
-            )
-        }
-    }
-
-    private fun completePickerSave() {
-        pendingDefaultLibraryToggle = null
-        _uiState.update {
-            it.copy(
-                pickerPending = false,
-                showListPicker = false,
-                pickerError = null,
-                defaultLibraryTogglePending = false,
-                removalConfirmations = emptyList()
-            )
-        }
-        showMessage(localizedContext.getString(R.string.detail_lists_updated))
     }
 
     private fun toggleMovieWatched() {
@@ -2746,6 +1869,16 @@ class MetaDetailsViewModel @Inject constructor(
         _uiState.update { it.copy(meta = meta) }
     }
 
+    /** Test seam: runs the More like this load for an item already shown. */
+    @androidx.annotation.VisibleForTesting
+    internal fun loadMoreLikeThisForTest(meta: Meta) {
+        loadMoreLikeThisAsync(meta)
+    }
+
+    /** Test seam: the raw state's More like this, which [uiState] only mirrors once its sources emit. */
+    @androidx.annotation.VisibleForTesting
+    internal val moreLikeThisForTest: List<com.nuvio.tv.domain.model.MetaPreview> get() = _uiState.value.moreLikeThis
+
     private fun isEpisodeWatched(season: Int, episode: Int): Boolean =
         _uiState.value.episodeProgressMap[season to episode]?.isCompleted() == true
             || _uiState.value.watchedEpisodes.contains(season to episode)
@@ -2793,138 +1926,6 @@ class MetaDetailsViewModel @Inject constructor(
                 )
             }
 
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKey)
-            }
-        }
-    }
-
-    /**
-     * Writes an episode the account already watched into the open rewatch run.
-     *
-     * The mark goes through the same history write as a first watch; Simkl turns a mark of an
-     * already watched episode into a repeat viewing and pins the run the account holds. The local
-     * watched state does not change, so the episode stays watched after the mark.
-     */
-    private fun markEpisodeRewatched(video: Video) {
-        val meta = _uiState.value.meta ?: return
-        val season = video.season ?: return
-        val episode = video.episode ?: return
-        val pendingKey = episodePendingKey(video)
-        if (_uiState.value.episodeWatchedPendingKeys.contains(pendingKey)) return
-
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
-            }
-            runCatching {
-                // Only Simkl hears about this one: a rewatch is its concept, and the shared mark
-                // path would also write the viewing to Trakt or MDBList.
-                val media = buildTrackingMediaReference(
-                    contentType = meta.apiType,
-                    parentMetaId = _effectiveContentId.value,
-                    videoId = video.id,
-                    title = meta.name,
-                    releaseInfo = meta.releaseInfo,
-                    seasonNumber = season,
-                    episodeNumber = episode,
-                    episodeTitle = video.title
-                )
-                val result = simklTrackingHistoryWriter.addToHistory(
-                    profileId = profileManager.activeProfileId.value,
-                    // The user picked the rewatch action, so the write says so. The writer still
-                    // owns the mode and plan gate and pins the open run only where it can take one.
-                    items = listOf(TrackingHistoryItem(media = media, isRewatch = true))
-                )
-                check(result.notFoundCount == 0) { "Simkl did not match the episode" }
-                val rewatchStatus = result.resolutions
-                    .firstOrNull { resolution -> resolution.rewatchStatus != null }
-                    ?.rewatchStatus
-                    ?.trim()
-                    ?.lowercase()
-                when {
-                    simklHistoryRewatchWasRecorded(rewatchStatus, result.addedCount) -> showMessage(
-                        localizedContext.getString(R.string.detail_episode_marked_rewatched)
-                    )
-                    rewatchStatus == "too_soon" -> showMessage(
-                        message = localizedContext.getString(R.string.detail_rewatch_too_soon),
-                        isError = true
-                    )
-                    // A history write inside the 2-day gap can still echo the active session, so
-                    // the missing added episode, not the status alone, says it did not book it.
-                    else -> showMessage(
-                        message = localizedContext.getString(R.string.detail_rewatch_not_recorded),
-                        isError = true
-                    )
-                }
-            }.onFailure { error ->
-                showMessage(
-                    message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_episode_watched_failed),
-                    isError = true
-                )
-            }
-            // The writer reads the run this write opened or extended back from the sessions and
-            // adopts it, so a second full sync here would only duplicate that read.
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKey)
-            }
-        }
-    }
-
-    /**
-     * Drops the visible rewatch of an episode without touching its original watch.
-     *
-     * The removal names the rewatch session the episode belongs to, so Simkl deletes only that
-     * viewing. The writer reads the session from the account snapshot; when it cannot name one, no
-     * request is sent.
-     */
-    private fun unmarkEpisodeRewatched(video: Video) {
-        val meta = _uiState.value.meta ?: return
-        val season = video.season ?: return
-        val episode = video.episode ?: return
-        val pendingKey = episodePendingKey(video)
-        if (_uiState.value.episodeWatchedPendingKeys.contains(pendingKey)) return
-
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
-            }
-            runCatching {
-                val media = buildTrackingMediaReference(
-                    contentType = meta.apiType,
-                    parentMetaId = _effectiveContentId.value,
-                    videoId = video.id,
-                    title = meta.name,
-                    releaseInfo = meta.releaseInfo,
-                    seasonNumber = season,
-                    episodeNumber = episode,
-                    episodeTitle = video.title
-                )
-                val result = simklTrackingHistoryWriter.removeRewatchFromHistory(
-                    profileId = profileManager.activeProfileId.value,
-                    items = listOf(media)
-                )
-                check(result != null && result.notFoundCount == 0) {
-                    "Simkl did not find the rewatch to remove"
-                }
-                // The committed receipt dropped the episode from the running session; re-read the
-                // set so the original watch loses its R marker at once.
-                refreshRewatchEpisodes()
-                showMessage(localizedContext.getString(R.string.detail_episode_marked_not_rewatched))
-            }.onFailure { error ->
-                showMessage(
-                    message = error.message ?: context.getString(R.string.detail_error_update_episode_watched_failed),
-                    isError = true
-                )
-            }
-            // The removed viewing is not gone from the snapshot until a read sees it; re-deriving
-            // only re-reads what is already stored.
-            runCatching {
-                delay(1_500)
-                simklSyncRepository.refresh(TrackingRefreshIntent.USER_INITIATED)
-            }.onFailure { error ->
-                Log.w(TAG, "Could not refresh Simkl after a rewatch removal", error)
-            }
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKey)
             }
@@ -3245,7 +2246,6 @@ class MetaDetailsViewModel @Inject constructor(
             itemType = apiType,
             title = name,
             year = year,
-            traktId = parsedIds.trakt,
             imdbId = parsedIds.imdb,
             tmdbId = parsedIds.tmdb,
             poster = poster,

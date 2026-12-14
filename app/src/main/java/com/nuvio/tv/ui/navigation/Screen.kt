@@ -149,7 +149,7 @@ sealed class Screen(val route: String) {
     data object Library : Screen("library")
     data object Calendar : Screen("calendar")
     data object Settings : Screen("settings")
-    data object Tracking : Screen("trakt")
+    data object Tracking : Screen("tracking")
     data object WatchParty : Screen("watch_party?code={code}") {
         fun createRoute(code: String = ""): String = "watch_party?code=$code"
     }

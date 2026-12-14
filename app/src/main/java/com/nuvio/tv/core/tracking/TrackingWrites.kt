@@ -15,8 +15,8 @@ enum class TrackingSeekScrobblePolicy {
  * Where a playback counts as already past the point the trackers report a completion at.
  *
  * One number for two sides that have to agree on it: the player, which reports a finished playback
- * from here up, and each provider, which decides for itself what a start sent above it means. Trakt
- * treats such a start as the beginning of a viewing, and the stop that follows would record the
+ * from here up, and each provider, which decides for itself what a start sent above it means. A tracker
+ * may treat such a start as the beginning of a viewing, and the stop that follows would record the
  * watch twice, so its scrobbler skips the start; a tracker whose "watching now" state is its own
  * wants to hear about the playback anyway.
  */
@@ -38,28 +38,12 @@ enum class TrackingListStatus(val wireValue: String) {
 data class TrackingHistoryItem(
     val media: TrackingMediaReference,
     val watchedAtEpochMs: Long? = null,
-    /**
-     * The viewing session this write belongs to, for a provider that keeps rewatches as sessions
-     * beside the watch history. Simkl asks for it on every write after the one that opened the
-     * session, so a run is continued rather than forked. Providers without the concept leave it unset
-     * and it is then never sent.
-     */
-    val rewatchId: Long? = null,
-
-    /**
-     * Whether this write records a repeat viewing rather than a first watch.
-     *
-     * Simkl records a plain add of something the account has already watched as nothing at all, so a
-     * mark that is a repeat has to say so for the account to book it: the write then joins the run of
-     * the item, or opens one. Providers without the concept leave it unset and nothing is sent.
-     */
-    val isRewatch: Boolean = false
 ) {
     /**
      * Whether this mark describes a whole series rather than something that was watched.
      *
-     * A mark without episode coordinates turns into a show-level entry, and providers such as Simkl
-     * and MDBList answer it by marking every episode of the show watched, including episodes the user
+     * A mark without episode coordinates turns into a show-level entry, and a tracker may
+     * answer it by marking every episode of the show watched, including episodes the user
      * never opened, which is how a single ill-timed mark wiped a full series. Only films are allowed
      * through without coordinates. An anime mark is dropped too: without more metadata the app cannot
      * tell an anime film from an anime series.
@@ -84,7 +68,7 @@ data class TrackingScrobbleEvent(
      * their own.
      *
      * A playback that sits above the completion bar never arms the pause and stop policy, so the
-     * events it produces belong to no session. Simkl wants them anyway; for Trakt a pause is a stop,
+     * events it produces belong to no session. Some providers want them anyway; for some trackers a pause is a stop,
      * and a stop above the bar records a watch, so such an event would write a viewing that never
      * happened. The player marks them and the coordinator leaves out the scrobblers that do not
      * accept them (see [TrackingScrobbler.acceptsSessionlessScrobbles]).
@@ -106,7 +90,7 @@ data class TrackingScrobbleEvent(
      *
      * A playback that resumes above [TRACKING_COMPLETION_BAR_PERCENT] is sessionless for the
      * trackers that record a watch on a stop, but the point that ends the viewing can be higher
-     * than that bar. Simkl reads this to tell a resumed viewing from the tail of a finished one.
+     * than that bar. A provider can read this to tell a resumed viewing from the tail of a finished one.
      * Null when the caller does not report it (an external player).
      */
     val startProgressPercent: Double? = null,
@@ -128,7 +112,7 @@ data class TrackingMutationResult(
     /**
      * How many items the provider reports as actually added by the write.
      *
-     * Simkl reports zero for a repeat it folded into an existing watch, even when the answer still
+     * A provider can report zero for a repeat it folded into an existing watch, even when the answer still
      * names the session it rejected. Providers without a count leave it at zero.
      */
     val addedCount: Int = 0
@@ -143,12 +127,7 @@ data class TrackingMutationResult(
 data class TrackingMutationResolution(
     val listStatus: TrackingListStatus? = null,
     val mediaKind: TrackingMediaKind? = null,
-    val providerSubtype: String? = null,
-    /**
-     * How a provider that keeps rewatches as sessions booked the view: the answer it gave back for the
-     * item, and null for a provider without the concept and for a plain first watch.
-     */
-    val rewatchStatus: String? = null
+    val providerSubtype: String? = null
 )
 
 interface TrackingListWriter {
@@ -188,9 +167,9 @@ interface TrackingScrobbler {
     /**
      * Whether a scrobble of a playback no session owns is welcome here.
      *
-     * Off by default. For Trakt a pause is a stop and a stop above the completion bar records a
+     * Off by default. For some trackers a pause is a stop and a stop above the completion bar records a
      * watch, so a sessionless pause or stop would write a viewing the user never finished. A tracker
-     * that keeps its own "watching now" state, such as Simkl, turns it on.
+     * that keeps its own "watching now" state, turns it on.
      */
     val acceptsSessionlessScrobbles: Boolean
         get() = false

@@ -221,9 +221,6 @@ internal fun trackingProviderName(provider: TrackingProviderId): String =
     stringResource(trackingProviderNameRes(provider))
 
 internal fun trackingProviderNameRes(provider: TrackingProviderId): Int = when (provider) {
-    TrackingProviderId.TRAKT -> R.string.trakt_name
-    TrackingProviderId.SIMKL -> R.string.simkl_name
-    TrackingProviderId.MDBLIST -> R.string.mdblist_name
     TrackingProviderId.ANILIST -> R.string.anilist_name
 }
 

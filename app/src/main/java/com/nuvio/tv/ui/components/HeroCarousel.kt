@@ -109,8 +109,6 @@ fun HeroCarousel(
     showBackdrop: Boolean = true,
     fullWidth: Dp = Dp.Unspecified,
     initialActiveIndex: Int = 0,
-    mdbListShowOnHero: Boolean = false,
-    mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
     descriptionAutoScrollEnabled: Boolean = false,
     modifier: Modifier = Modifier
 ) {
@@ -210,8 +208,6 @@ fun HeroCarousel(
                 item = item,
                 showImdbRatings = showImdbRatings,
                 showBackdrop = showBackdrop,
-                mdbListShowOnHero = mdbListShowOnHero,
-                mdbListRatingOrder = mdbListRatingOrder,
                 descriptionAutoScrollEnabled = descriptionAutoScrollEnabled,
                 onDescriptionScrollHoldChanged = { hold ->
                     // A slide can only clear its own hold, so the outgoing slide in the
@@ -268,8 +264,6 @@ private fun HeroCarouselSlide(
     item: MetaPreview,
     showImdbRatings: Boolean,
     showBackdrop: Boolean,
-    mdbListShowOnHero: Boolean = false,
-    mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
     descriptionAutoScrollEnabled: Boolean = false,
     onDescriptionScrollHoldChanged: (Boolean) -> Unit = {}
 ) {
@@ -322,10 +316,9 @@ private fun HeroCarouselSlide(
             ?.takeIf { showImdbRatings }
             ?.let { String.format("%.1f", it) }
     }
-    val hasMdbListRatings = mdbListShowOnHero && item.mdbListRatings?.isEmpty() == false
     val hasMetaBadge = ageRatingBadge != null || statusBadge != null
-    // As in the Modern hero: MDBList replaces the IMDb entry, and badges pull IMDb into the second row.
-    val showImdb = ratingText != null && !hasMdbListRatings
+    // Badges pull IMDb into the second row.
+    val showImdb = ratingText != null
     val showImdbInPrimary = showImdb && !hasMetaBadge
 
     Box(
@@ -415,7 +408,7 @@ private fun HeroCarouselSlide(
                 }
             }
 
-            if (hasMetaBadge || hasMdbListRatings) {
+            if (hasMetaBadge) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
@@ -426,15 +419,8 @@ private fun HeroCarouselSlide(
                         textStyle = MaterialTheme.typography.labelMedium,
                         contentColor = NuvioTheme.colors.TextPrimary
                     )
-                    if (hasMetaBadge && (showImdb || hasMdbListRatings)) HeroCarouselMetaDivider()
+                    if (hasMetaBadge && showImdb) HeroCarouselMetaDivider()
                     if (showImdb) HeroCarouselImdbMeta(ratingText.orEmpty())
-                    if (hasMdbListRatings) {
-                        MDBListRatingsRow(
-                            ratings = item.mdbListRatings!!,
-                            order = mdbListRatingOrder,
-                            maxItems = 3
-                        )
-                    }
                 }
             }
 

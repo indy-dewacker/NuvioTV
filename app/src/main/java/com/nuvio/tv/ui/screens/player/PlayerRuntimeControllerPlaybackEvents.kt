@@ -629,7 +629,7 @@ internal fun PlayerRuntimeController.checkExoPlaybackOverrun(
     )
     if (!naturalEnded) return
     // Stop the runaway clock. The completion scrobble below clears the active
-    // scrobble, so the pause that follows does not send a Trakt pause.
+    // scrobble, so the pause that follows does not send a pause.
     _uiState.update { it.copy(playbackEnded = true, isBuffering = false) }
     handleNaturalPlaybackEnded()
     player.pause()
@@ -1203,9 +1203,6 @@ internal fun PlayerRuntimeController.emitScrobbleStart() {
     val requestGeneration = ++scrobbleStartRequestGeneration
     logScrobbleDiagnostic("start_queued", "requestGeneration=$requestGeneration")
     scope.launch {
-        // Wait for the episode mapping to finish (with its own timeout) so that
-        // the scrobble start is sent with the correct season/episode number.
-        traktMappingJob?.join()
         currentScrobbleItem = buildScrobbleItem()
         val item = currentScrobbleItem
         if (item == null) {
@@ -1265,9 +1262,6 @@ internal fun PlayerRuntimeController.emitScrobbleStartAboveCompletionBar(progres
     hasSentCompletionScrobbleForCurrentItem = false
     logScrobbleDiagnostic("start_queued", "reason=above_completion progress=$progressPercent")
     scope.launch {
-        // The episode mapping decides the season and episode number a start is sent with, the same
-        // as on the way below the bar.
-        traktMappingJob?.join()
         currentScrobbleItem = buildScrobbleItem()
         val item = currentScrobbleItem
         if (item == null) {

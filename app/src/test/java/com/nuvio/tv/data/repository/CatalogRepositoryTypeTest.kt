@@ -34,7 +34,7 @@ class CatalogRepositoryTypeTest {
             every { customPosterEnabledScreens } returns flowOf(emptySet())
         }
         val repository = CatalogRepositoryImpl(mockk<Context>(relaxed = true), api, preferences, mockk(relaxed = true))
-        val descriptor = CatalogDescriptor(ContentType.SERIES, "Series", "mdblist.123", "My shows")
+        val descriptor = CatalogDescriptor(ContentType.SERIES, "Series", "shows.123", "My shows")
         val first = repository.getCatalog(
             addonBaseUrl = "https://example.com",
             addonId = "aio-metadata",
@@ -62,7 +62,7 @@ class CatalogRepositoryTypeTest {
         ).last()
 
         assertEquals(2, requestedUrls.size)
-        assertTrue(requestedUrls.all { it.contains("/catalog/Series/mdblist.123") })
+        assertTrue(requestedUrls.all { it.contains("/catalog/Series/shows.123") })
         assertEquals(ContentType.SERIES, row.type)
         assertEquals("series", row.items.single().apiType)
     }

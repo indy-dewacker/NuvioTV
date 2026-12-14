@@ -253,8 +253,8 @@ internal fun HomeViewModel.libraryPremiereCardsFlow(): Flow<List<ContinueWatchin
             } else {
                 combine(
                     calendarRepository.premieres,
-                    traktSettingsDataStore.dismissedNextUpKeys,
-                    layoutPreferenceDataStore.showUnairedNextUp,
+                    watchProgressSettingsDataStore.dismissedNextUpKeys,
+                    watchProgressSettingsDataStore.showUnairedNextUp,
                     libraryPremiereRecompute
                 ) { series, dismissed, showUnaired, _ ->
                     PremiereCardInputs(series, dismissed, showUnaired)

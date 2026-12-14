@@ -7,18 +7,10 @@ import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.util.isUnreleased
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.MDBListSettingsDataStore
-import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.TrailerSettingsDataStore
-import com.nuvio.tv.data.local.TraktAuthDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
-import com.nuvio.tv.data.repository.MDBListRepository
-import com.nuvio.tv.data.repository.TraktRelatedService
-import com.nuvio.tv.data.simkl.SimklAuthRepository
-import com.nuvio.tv.data.simkl.SimklRelatedService
 import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
@@ -48,13 +40,6 @@ internal class PostPlayRecommendationController(
     private val tmdbService: TmdbService,
     private val tmdbMetadataService: TmdbMetadataService,
     private val tmdbSettingsDataStore: TmdbSettingsDataStore,
-    private val mdbListRepository: MDBListRepository,
-    private val mdbListSettingsDataStore: MDBListSettingsDataStore,
-    private val traktRelatedService: TraktRelatedService,
-    private val traktAuthDataStore: TraktAuthDataStore,
-    private val traktSettingsDataStore: TraktSettingsDataStore,
-    private val simklRelatedService: SimklRelatedService,
-    private val simklAuthRepository: SimklAuthRepository,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val watchProgressRepository: WatchProgressRepository,
     private val watchedSeriesStateHolder: WatchedSeriesStateHolder,
@@ -95,7 +80,6 @@ internal class PostPlayRecommendationController(
     )
 
     private data class RatingPreferences(
-        val isMdbListActive: Boolean,
         val showStandardRatings: Boolean
     )
 
@@ -378,9 +362,6 @@ internal class PostPlayRecommendationController(
             recommendationCandidates = candidates
             val preferences = loadRatingPreferences()
             ratingPreferences = preferences
-            // Propagate rating order to UI state.
-            val mdbSettings = mdbListSettingsDataStore.settings.first()
-            _uiState.update { it.copy(mdbListRatingOrder = mdbSettings.enabledRatingOrder()) }
             autoPlayTrailerEnabled = postPlayTrailerPlaybackEnabled && runCatching {
                 trailerSettingsDataStore.settings.first().enabled
             }.getOrDefault(true)
@@ -415,7 +396,7 @@ internal class PostPlayRecommendationController(
                 launch {
                     val resolvedCandidate = awaitCandidateResolution(index) ?: return@launch
                     cacheRecommendation(index, resolvedCandidate, preferences)
-                    loadRecommendationDetails(index, resolvedCandidate, preferences)
+                    loadRecommendationDetails(index)
                 }
             }
         }
@@ -490,20 +471,15 @@ internal class PostPlayRecommendationController(
                             recommendationDetailJobs[targetIndex]?.isCompleted != true
                     )
                 }
-                loadRecommendationDetails(targetIndex, resolvedCandidate, preferences)
+                loadRecommendationDetails(targetIndex)
             } finally {
                 recommendationSelectionJob = null
             }
         }
     }
 
-    private fun loadRecommendationDetails(
-        index: Int,
-        resolvedCandidate: ResolvedCandidate,
-        preferences: RatingPreferences
-    ) {
+    private fun loadRecommendationDetails(index: Int) {
         if (index !in recommendationCandidates.indices || recommendationDetailJobs.containsKey(index)) return
-        val candidate = recommendationCandidates[index]
         recommendationDetailJobs[index] = scope.launch {
             _uiState.update { state ->
                 if (state.recommendationIndex == index) {
@@ -512,17 +488,6 @@ internal class PostPlayRecommendationController(
                     state
                 }
             }
-            val ratingsJob = launch {
-                val ratings = loadRatings(
-                    candidate = candidate,
-                    meta = resolvedCandidate.meta,
-                    enabled = preferences.isMdbListActive
-                )
-                updateCachedRecommendation(index) {
-                    it.copy(mdbListRatings = ratings)
-                }
-            }
-
             val trailerJob = launch {
                 if (!postPlayTrailerPlaybackEnabled) return@launch
                 val recommendation = recommendationCache[index] ?: return@launch
@@ -555,7 +520,6 @@ internal class PostPlayRecommendationController(
                 }
             }
 
-            ratingsJob.join()
             trailerJob.join()
             _uiState.update { state ->
                 if (state.recommendationIndex == index) state.copy(isLoadingTrailer = false) else state
@@ -579,33 +543,8 @@ internal class PostPlayRecommendationController(
     }
 
     private suspend fun loadRatingPreferences(): RatingPreferences {
-        val settings = mdbListSettingsDataStore.settings.first()
-        val isMdbListActive = mdbListRepository.isAvailable(settings)
         val visibility = layoutPreferenceDataStore.homeImdbRatingsVisibility.first()
-        return RatingPreferences(
-            isMdbListActive = isMdbListActive,
-            showStandardRatings = visibility.showStandardDetailRatings(isMdbListActive)
-        )
-    }
-
-    private suspend fun loadRatings(
-        candidate: MetaPreview,
-        meta: Meta?,
-        enabled: Boolean
-    ) = if (!enabled || meta == null) {
-        null
-    } else {
-        try {
-            mdbListRepository.getRatingsForMeta(
-                meta = meta,
-                fallbackItemId = candidate.id,
-                fallbackItemType = candidate.apiType
-            )?.ratings
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            null
-        }
+        return RatingPreferences(showStandardRatings = visibility.showRatings)
     }
 
     private suspend fun loadCurrentMeta(): Meta? {
@@ -629,39 +568,19 @@ internal class PostPlayRecommendationController(
             fallback = meta.type
         ) ?: return emptyList()
         val candidates = withTimeoutOrNull(10_000L) {
-            val sourcePreference = traktSettingsDataStore.moreLikeThisSource.first()
-            val traktAuthenticated = traktAuthDataStore.isAuthenticated.first()
-            if (sourcePreference == MoreLikeThisSourcePreference.SIMKL && simklAuthRepository.state.value.isAuthenticated) {
-                runCatching {
-                    simklRelatedService.getRelated(
-                        meta = meta,
-                        fallbackItemId = playbackController.contentId,
-                        fallbackItemType = playbackController.contentType
-                    )
-                }.getOrDefault(emptyList())
-            } else if (sourcePreference == MoreLikeThisSourcePreference.TRAKT && traktAuthenticated) {
-                runCatching {
-                    traktRelatedService.getRelated(
-                        meta = meta,
-                        fallbackItemId = playbackController.contentId,
-                        fallbackItemType = playbackController.contentType
-                    )
-                }.getOrDefault(emptyList())
-            } else {
-                val settings = tmdbSettingsDataStore.settings.first()
-                if (!settings.enabled || !settings.useMoreLikeThis) return@withTimeoutOrNull emptyList()
-                val lookupType = tmdbContentType.toApiString(playbackController.contentType)
-                val tmdbId = tmdbService.ensureTmdbId(meta.id, lookupType, fallbackImdbId = meta.imdbId)
-                    ?: playbackController.contentId?.let { tmdbService.ensureTmdbId(it, lookupType, fallbackImdbId = meta.imdbId) }
-                    ?: return@withTimeoutOrNull emptyList()
-                runCatching {
-                    tmdbMetadataService.fetchMoreLikeThis(
-                        tmdbId = tmdbId,
-                        contentType = tmdbContentType,
-                        language = settings.language
-                    )
-                }.getOrDefault(emptyList())
-            }
+            val settings = tmdbSettingsDataStore.settings.first()
+            if (!settings.enabled || !settings.useMoreLikeThis) return@withTimeoutOrNull emptyList()
+            val lookupType = tmdbContentType.toApiString(playbackController.contentType)
+            val tmdbId = tmdbService.ensureTmdbId(meta.id, lookupType, fallbackImdbId = meta.imdbId)
+                ?: playbackController.contentId?.let { tmdbService.ensureTmdbId(it, lookupType, fallbackImdbId = meta.imdbId) }
+                ?: return@withTimeoutOrNull emptyList()
+            runCatching {
+                tmdbMetadataService.fetchMoreLikeThis(
+                    tmdbId = tmdbId,
+                    contentType = tmdbContentType,
+                    language = settings.language
+                )
+            }.getOrDefault(emptyList())
         }.orEmpty()
 
         val hideUnreleased = layoutPreferenceDataStore.hideUnreleasedContent.first()

@@ -9,7 +9,6 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.core.player.StreamAutoPlayPolicy
 import com.nuvio.tv.core.recommendations.TvRecommendationManager
-import com.nuvio.tv.core.tracking.RewatchRunPosition
 import com.nuvio.tv.core.tmdb.MetaPreviewEnricher
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
@@ -18,9 +17,7 @@ import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.StartupAuthNotice
-import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.data.trailer.TrailerService
@@ -29,12 +26,8 @@ import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
-import com.nuvio.tv.domain.model.LibraryEntryInput
-import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.data.repository.MDBListRepository
-import com.nuvio.tv.domain.model.MDBListSettings
 import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
@@ -78,28 +71,23 @@ class HomeViewModel @Inject constructor(
     internal val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     internal val playerSettingsDataStore: PlayerSettingsDataStore,
     internal val tmdbSettingsDataStore: TmdbSettingsDataStore,
-    internal val mdbListSettingsDataStore: MDBListSettingsDataStore,
-    internal val traktSettingsDataStore: TraktSettingsDataStore,
+    internal val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
     internal val authSessionNoticeDataStore: AuthSessionNoticeDataStore,
     internal val tmdbService: TmdbService,
     internal val tmdbMetadataService: TmdbMetadataService,
-    internal val mdbListRepository: MDBListRepository,
     internal val imdbEpisodeRatingsRepository: com.nuvio.tv.data.repository.ImdbEpisodeRatingsRepository,
     internal val trailerService: TrailerService,
     internal val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     internal val cwEnrichmentCache: ContinueWatchingEnrichmentCache,
     internal val profileManager: com.nuvio.tv.core.profile.ProfileManager,
     internal val tvRecommendationManager: TvRecommendationManager,
-    internal val simklSyncRepository: com.nuvio.tv.data.simkl.SimklSyncRepository,
-    internal val simklRewatchWriter: com.nuvio.tv.data.simkl.SimklRewatchWriter,
     internal val serverCatalog: ServerCatalog,
     internal val calendarRepository: com.nuvio.tv.core.calendar.CalendarRepository,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
-        tmdbMetadataService,
-        mdbListRepository
+        tmdbMetadataService
     )
 ) : ViewModel() {
     companion object {
@@ -266,7 +254,6 @@ class HomeViewModel @Inject constructor(
     internal var trailerPreviewRequestVersion: Long = 0L
     internal var trailerPreviewJob: Job? = null
     internal var currentTmdbSettings: TmdbSettings = TmdbSettings()
-    internal var currentMdbListSettings: MDBListSettings = MDBListSettings()
     internal var heroEnrichmentJob: Job? = null
     internal var lastHeroEnrichmentSignature: String? = null
     internal var lastHeroEnrichedItems: List<MetaPreview> = emptyList()
@@ -282,9 +269,6 @@ class HomeViewModel @Inject constructor(
     /** Items an enrichment merge was applied for. */
     internal val enrichmentMergedIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
 
-    internal val mdbBatchNegativeIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
-    internal var mdbBatchRowFocusJob: Job? = null
-    @Volatile internal var mdbBatchHasFired: Boolean = false
     internal val cwMetaCache: MutableMap<String, CwMetaSummary?> = createLruMap(MAX_CW_CACHE_SIZE)
     internal val cwMetaNegativeCacheTimestamps: MutableMap<String, Long> = createLruMap(MAX_CW_CACHE_SIZE)
     /** Ultra-light cache for badge evaluation: contentId → set of aired (season, episode) pairs. */
@@ -303,15 +287,6 @@ class HomeViewModel @Inject constructor(
     internal val discoveredOlderNextUpItems = Collections.synchronizedList(mutableListOf<ContinueWatchingItem.NextUp>())
     internal val cwLastProcessedNextUpContentIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
     internal val cwProcessedOlderSeedContentIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
-    /** Running rewatch cards whose close write is still in flight. */
-    internal val cwPendingRewatchCloseContentIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
-
-    /**
-     * Runs advanced locally by a Continue Watching mark, kept over the account read until the read
-     * reports the same or a later episode. The classic mark is held by the provider's optimistic
-     * progress; a rewatch has no such provider row, so the run itself is advanced here.
-     */
-    internal val cwOptimisticRewatchRuns = MutableStateFlow<Map<String, RewatchRunPosition>>(emptyMap())
     internal val cwEnrichedNextUpOverlay = ConcurrentHashMap<String, NextUpInfo>()
     /** Next-up overlay entries restored from the disk snapshot and not enriched yet in this session. */
     internal val cwDiskSeededNextUpOverlayIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
@@ -345,8 +320,6 @@ class HomeViewModel @Inject constructor(
     internal var lastMovieWatchedItemKeys: Set<String> = emptySet()
     internal var seriesWatchedObserverJob: Job? = null
     internal var libraryTabsObserverJob: Job? = null
-    internal var activePosterListPickerInput: LibraryEntryInput? = null
-    internal var pendingPosterListPickerChanges: ListMembershipChanges? = null
     @Volatile
     internal var externalMetaPrefetchEnabled: Boolean = false
     @Volatile
@@ -410,16 +383,12 @@ class HomeViewModel @Inject constructor(
             watchedSeriesStateHolder.loadFromDisk()
             observeExternalMetaPrefetchPreference()
             observeContinueWatchingSortMode()
-            observeRewatchRuns()
             loadHomeCatalogOrderPreference()
             loadFollowAddonsOrder()
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
-            observeLibraryState()
             observeTmdbSettings()
-            observeMdbListSettings()
             observeBlurUnwatchedEpisodes()
-            observeProgressSourceChanges()
             observeCollections()
             observeInstalledAddons()
             observeManualAddonRefresh()
@@ -453,8 +422,6 @@ class HomeViewModel @Inject constructor(
                     cwEnrichedInProgressOverlay.clear()
                     cwLastBadgeEpisodeKeys = emptySet()
                     cwLastShowIdSiblings = emptyMap()
-                    cwPendingRewatchCloseContentIds.clear()
-                    cwOptimisticRewatchRuns.value = emptyMap()
                     _uiState.update {
                         it.copy(layoutPreferencesReady = false, continueWatchingItems = emptyList())
                     }
@@ -555,58 +522,6 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Rewatches in Continue Watching: the runs decide which series the row follows, and the caches hold
-     * the answers for the previous ones per content id. A run that appears or moves (a confirmed
-     * rewatch, a sync, or the mode setting re-deriving them) has to drop those answers, or the row
-     * keeps the one it already had until the app restarts.
-     */
-    private fun observeRewatchRuns() {
-        viewModelScope.launch {
-            var previousRuns: List<RewatchRunPosition>? = null
-            simklSyncRepository.state
-                .map { state -> state.snapshot.rewatchRuns }
-                .distinctUntilChanged()
-                .collect { runs ->
-                    // Dismissals are not healed here any more: clearing every run's keys on every
-                    // emission (the first included) made a dismissal unable to keep a run card
-                    // hidden. The close path clears the keys of the one run it actually closes; the
-                    // cost is that a stale dismissal from a build that could not close a session is
-                    // no longer swept away.
-                    val previous = previousRuns
-                    previousRuns = runs
-                    if (previous == null) return@collect
-                    invalidateCwCachesForRewatchRuns(changedRewatchRunKeys(previous, runs))
-                }
-        }
-    }
-
-    /**
-     * Drops the Continue Watching answers of the series whose run changed, and leaves the others.
-     *
-     * The pipeline already watches the runs, so it rebuilds on the change. Clearing every series
-     * instead is what made the other cards fall back to their raw provider titles until enrichment
-     * ran again. A run whose mark time alone changed is not passed here: its position did not move.
-     */
-    private fun invalidateCwCachesForRewatchRuns(keys: Set<String>) {
-        if (keys.isEmpty()) return
-        // The enriched overlays stay: they are reused for the same episode only, and the series
-        // title and artwork they hold are what the card keeps while its next episode is enriched.
-        // Dropping them made the card that just moved show its raw provider title in between.
-        synchronized(cwNextUpResolutionCache) {
-            cwNextUpResolutionCache.keys.removeAll { key -> key.substringBefore('|') in keys }
-        }
-        cwNextUpNegativeCacheTimestamps.keys.removeAll { key -> key.substringBefore('|') in keys }
-        synchronized(discoveredOlderNextUpItems) {
-            discoveredOlderNextUpItems.removeAll { item -> item.info.contentId in keys }
-        }
-        cwLastProcessedNextUpContentIds.removeAll(keys)
-        cwProcessedOlderSeedContentIds.removeAll(keys)
-        // A run that disappeared can put the canonical seed back in the row, and the older-seed
-        // path skips a series whose validation deadline is still fresh. Expire only this series.
-        watchedSeriesStateHolder.clearValidationStateFor(keys)
-    }
-
     private fun observeBlurUnwatchedEpisodes() {
         viewModelScope.launch {
             layoutPreferenceDataStore.blurContinueWatchingNextUp
@@ -672,7 +587,7 @@ class HomeViewModel @Inject constructor(
         // When "next up from furthest episode" changes, clear CW caches and retrigger pipeline
         viewModelScope.launch {
             var initial = true
-            layoutPreferenceDataStore.nextUpFromFurthestEpisode
+            watchProgressSettingsDataStore.nextUpFromFurthestEpisode
                 .collect {
                     if (initial) {
                         initial = false
@@ -738,59 +653,6 @@ class HomeViewModel @Inject constructor(
 
     private fun observeTmdbSettings() = observeTmdbSettingsPipeline()
 
-    private fun observeMdbListSettings() {
-        viewModelScope.launch {
-            mdbListSettingsDataStore.settings
-                .distinctUntilChanged()
-                .collectLatest { settings ->
-                    currentMdbListSettings = settings
-                    _uiState.update {
-                        it.copy(
-                            mdbListShowOnHero = settings.showOnHero,
-                            mdbListRatingOrder = settings.enabledRatingOrder()
-                        )
-                    }
-                }
-        }
-    }
-
-    /**
-     * When the watch-progress source changes (e.g. Trakt login/logout, or
-     * switching between Trakt and Nuvio Sync), clear the CW disk cache and
-     * in-memory state so items from the old source don't leak into the new one.
-     */
-    private fun observeProgressSourceChanges() {
-        viewModelScope.launch {
-            var previousSource: com.nuvio.tv.data.local.WatchProgressSource? = null
-            var previousProfileId: Int? = null
-            traktSettingsDataStore.watchProgressSource
-                .collect { source ->
-                    val currentProfileId = profileManager.activeProfileId.value
-                    val profileChanged = previousProfileId != null && previousProfileId != currentProfileId
-                    if (previousSource != null && previousSource != source && !profileChanged) {
-                        // Genuine in-profile source change — clear CW caches to prevent mixing.
-                        cwMetaCache.clear()
-                        libraryPremiereEnrichment.clear()
-                        libraryPremiereEnrichmentLoaded = false
-                        cwEnrichedNextUpOverlay.clear()
-                        cwDiskSeededNextUpOverlayIds.clear()
-                        cwEnrichedInProgressOverlay.clear()
-                        discoveredOlderNextUpItems.clear()
-                        cwLastProcessedNextUpContentIds.clear()
-                        // Clear disk cache for current profile.
-                        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                            runCatching { cwEnrichmentCache.saveNextUpSnapshot(emptyList(), force = true) }
-                            runCatching { cwEnrichmentCache.saveInProgressSnapshot(emptyList(), force = true) }
-                        }
-                        // Reload CW from fresh source.
-                        loadContinueWatching()
-                    }
-                    previousSource = source
-                    previousProfileId = currentProfileId
-                }
-        }
-    }
-
     private fun observeStartupAuthNotice() {
         viewModelScope.launch {
             authSessionNoticeDataStore.pendingNotice.collect { notice ->
@@ -839,8 +701,8 @@ class HomeViewModel @Inject constructor(
             val cachedInProgress = runCatching { cwEnrichmentCache.getInProgressSnapshot() }.getOrDefault(emptyList())
             val cachedNextUp = runCatching { cwEnrichmentCache.getNextUpSnapshot() }.getOrDefault(emptyList())
             if (cachedInProgress.isEmpty() && cachedNextUp.isEmpty()) return@launch
-            val dismissedNextUp = traktSettingsDataStore.dismissedNextUpKeys.first()
-            // Render cached items immediately — don't wait for Trakt/allProgress.
+            val dismissedNextUp = watchProgressSettingsDataStore.dismissedNextUpKeys.first()
+            // Render cached items immediately — don't wait for allProgress.
             // The pipeline will replace these with live data once it completes.
             val inProgressItems = cachedInProgress
                 .filter { !watchProgressRepository.isDroppedShow(it.contentId) }
@@ -909,7 +771,7 @@ class HomeViewModel @Inject constructor(
                 inProgressItems = inProgressItems,
                 nextUpItems = nextUpItems,
                 mode = sortMode,
-                nextUpFromFurthestEpisode = layoutPreferenceDataStore.nextUpFromFurthestEpisode.first()
+                nextUpFromFurthestEpisode = watchProgressSettingsDataStore.nextUpFromFurthestEpisode.first()
             )
             if (items.isNotEmpty()) {
                 val (mainItems, upcomingOnly) = splitUpcomingItems(items, sortMode)
@@ -934,74 +796,10 @@ class HomeViewModel @Inject constructor(
 
     private fun markContinueWatchingWatched(item: ContinueWatchingItem) {
         if (!item.canMarkWatched()) return
-        val optimisticRun = optimisticRewatchRunFor(item)
-        if (optimisticRun != null) {
-            cwOptimisticRewatchRuns.update { runs -> runs + (optimisticRun.contentId to optimisticRun) }
-            viewModelScope.launch {
-                withTimeoutOrNull(30_000) {
-                    simklSyncRepository.state.first { state ->
-                        accountCaughtUpWithOptimisticRun(state.snapshot.rewatchRuns, optimisticRun)
-                    }
-                }
-                cwOptimisticRewatchRuns.update { runs ->
-                    if (runs[optimisticRun.contentId] == optimisticRun) {
-                        runs - optimisticRun.contentId
-                    } else {
-                        runs
-                    }
-                }
-            }
-        }
         viewModelScope.launch {
             runCatching { watchProgressRepository.markAsCompleted(item.toCompletedProgress()) }
                 .onFailure { error -> Log.w(TAG, "Failed to mark continue watching item as watched", error) }
         }
-    }
-
-    /**
-     * The run position a Continue Watching mark asks for, before the account read sees it.
-     *
-     * Only the card the run itself offered may advance the run. The classic mark is held by the
-     * provider's optimistic progress until the account catches up; a rewatch has no such provider
-     * row, so the run is advanced here by the same rule the mark follows. A flat anime session has
-     * no season, so its next step is the next number.
-     */
-    private fun optimisticRewatchRunFor(item: ContinueWatchingItem): RewatchRunPosition? {
-        val contentId = when (item) {
-            is ContinueWatchingItem.NextUp -> item.info.contentId
-            is ContinueWatchingItem.InProgress -> item.progress.contentId
-        }
-        val accountRun = simklSyncRepository.state.value.snapshot.rewatchRuns
-            .firstOrNull { candidate -> candidate.matches(contentId) } ?: return null
-        val run = cwOptimisticRewatchRuns.value[accountRun.contentId]
-            ?.takeIf { optimistic -> optimistic.isAtOrPast(accountRun) }
-            ?: accountRun
-        val markedSeason: Int?
-        val markedEpisode: Int?
-        when (item) {
-            is ContinueWatchingItem.NextUp -> {
-                if (item.info.seedSeason != run.seasonNumber || item.info.seedEpisode != run.episodeNumber) {
-                    return null
-                }
-                markedSeason = item.info.season
-                markedEpisode = item.info.episode
-            }
-            is ContinueWatchingItem.InProgress -> {
-                markedSeason = item.progress.season
-                markedEpisode = item.progress.episode
-                if (markedSeason == null || markedEpisode == null) return null
-                if (markedSeason != run.seasonNumber) return null
-                if (markedEpisode != run.episodeNumber && markedEpisode != run.episodeNumber + 1) return null
-            }
-        }
-        val nextEpisode = markedEpisode ?: return null
-        val advancedSeason = if (run.seasonNumber == 0) 0 else markedSeason ?: run.seasonNumber
-        val advancedEpisode = if (run.seasonNumber == 0) run.episodeNumber + 1 else nextEpisode
-        return run.copy(
-            seasonNumber = advancedSeason,
-            episodeNumber = advancedEpisode,
-            markedAtEpochMs = System.currentTimeMillis()
-        )
     }
 
     private fun observeCollections() = observeCollectionsPipeline()
@@ -1029,7 +827,6 @@ class HomeViewModel @Inject constructor(
     /** Called by the Home content when the focused row changes. */
     fun setLiveFocusedRowKey(rowKey: String?) {
         liveFocusedRowKey = rowKey
-        onFocusedRowChangedForMdbBatch(rowKey)
     }
 
     /**

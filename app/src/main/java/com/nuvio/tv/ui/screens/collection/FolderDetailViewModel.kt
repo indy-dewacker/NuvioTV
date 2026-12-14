@@ -10,7 +10,6 @@ import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.core.util.hasNoReleaseInfo
 import com.nuvio.tv.core.util.isUnreleased
-import com.nuvio.tv.core.trakt.TraktPublicListSourceResolver
 import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -24,7 +23,6 @@ import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.TmdbCollectionSource
-import com.nuvio.tv.domain.model.TraktCollectionSource
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.model.findCollectionCatalog
 import com.nuvio.tv.domain.model.mergeCatalogPage
@@ -128,12 +126,9 @@ class FolderDetailViewModel @Inject constructor(
     private val tmdbService: com.nuvio.tv.core.tmdb.TmdbService,
     private val tmdbMetadataService: com.nuvio.tv.core.tmdb.TmdbMetadataService,
     private val tmdbSettingsDataStore: com.nuvio.tv.data.local.TmdbSettingsDataStore,
-    private val mdbListRepository: com.nuvio.tv.data.repository.MDBListRepository,
-    private val mdbListSettingsDataStore: com.nuvio.tv.data.local.MDBListSettingsDataStore,
     private val metaRepository: com.nuvio.tv.domain.repository.MetaRepository,
     private val trailerService: TrailerService,
     private val tmdbCollectionSourceResolver: TmdbCollectionSourceResolver,
-    private val traktPublicListSourceResolver: TraktPublicListSourceResolver,
     private val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     private val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
@@ -178,13 +173,6 @@ class FolderDetailViewModel @Inject constructor(
     private val prefetchedTmdbIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
     private val prefetchedExternalMetaIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
-    // MDBList batch prefetch for folder detail (follow-layout modern hero)
-    private val mdbBatchNegativeIds: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
-    private var mdbBatchJob: Job? = null
-    @Volatile private var mdbBatchHasFired = false
-    @Volatile private var mdbLastFocusedRowKey: String? = null
-    @Volatile private var currentMdbListSettings: com.nuvio.tv.domain.model.MDBListSettings? = null
-
     private val _rowsFocusState = MutableStateFlow(com.nuvio.tv.ui.screens.home.HomeScreenFocusState())
     val rowsFocusState: StateFlow<com.nuvio.tv.ui.screens.home.HomeScreenFocusState> = _rowsFocusState.asStateFlow()
 
@@ -198,9 +186,6 @@ class FolderDetailViewModel @Inject constructor(
         posterOptions.bind(viewModelScope)
         loadFolder()
         observeWatchedStatusCombined()
-        viewModelScope.launch {
-            mdbListSettingsDataStore.settings.distinctUntilChanged().collect { currentMdbListSettings = it }
-        }
         viewModelScope.launch {
             layoutPreferenceDataStore.focusedPosterTrailerContinueInDetails.collect { enabled ->
                 continueTrailerInDetails = enabled
@@ -300,7 +285,6 @@ class FolderDetailViewModel @Inject constructor(
                         Triple(labels.first, labels.second, catalog?.apiType ?: source.type)
                     }
                     is TmdbCollectionSource -> Triple(source.title, buildTmdbTypeLabel(source), source.mediaType.value.toCollectionRawType())
-                    is TraktCollectionSource -> Triple(source.title, buildTraktTypeLabel(source), source.mediaType.value.toCollectionRawType())
                 }
                 // Generate placeholder CatalogRow with shimmer items for Modern/Classic follow-layout
                 val placeholderRow = if (useShimmerPlaceholders) {
@@ -310,7 +294,6 @@ class FolderDetailViewModel @Inject constructor(
                             Triple(source.addonId, source.catalogId, baseUrl)
                         }
                         is TmdbCollectionSource -> Triple("tmdb", buildTmdbSourceKey(source), "")
-                        is TraktCollectionSource -> Triple("trakt", buildTraktSourceKey(source), "")
                     }
                     val apiType = rawType.ifBlank { "movie" }
                     val fakeItems = (0 until 8).map { i ->
@@ -474,7 +457,6 @@ class FolderDetailViewModel @Inject constructor(
                     val (phAddonId, phCatalogId, phBaseUrl) = when (val src = tab.source) {
                         is AddonCatalogCollectionSource -> Triple(src.addonId, src.catalogId, "")
                         is TmdbCollectionSource -> Triple("tmdb", buildTmdbSourceKey(src), "")
-                        is TraktCollectionSource -> Triple("trakt", buildTraktSourceKey(src), "")
                         else -> Triple("placeholder", tab.label, "")
                     }
                     val apiType = tab.rawType.ifBlank { "movie" }
@@ -604,12 +586,9 @@ class FolderDetailViewModel @Inject constructor(
                         movieWatchedStatus = s.movieWatchedStatus,
                         heroEnrichmentEnabled = computedHeroEnrichmentEnabled,
                         classicFocusGradientEnabled = s.classicFocusGradientEnabled,
-                        mdbListShowOnHero = currentMdbListSettings?.showOnHero ?: false,
-                        mdbListRatingOrder = currentMdbListSettings?.enabledRatingOrder() ?: com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER
                     )
                     s.copy(followLayoutHomeState = homeState.copy(modernHomePresentation = modernPresentation))
                 }
-                scheduleMdbBatchPrefetch()
             }
         } else {
             _uiState.update { s ->
@@ -642,106 +621,10 @@ class FolderDetailViewModel @Inject constructor(
                     movieWatchedStatus = s.movieWatchedStatus,
                     heroEnrichmentEnabled = false,
                     classicFocusGradientEnabled = s.classicFocusGradientEnabled,
-                    mdbListShowOnHero = currentMdbListSettings?.showOnHero ?: false,
-                    mdbListRatingOrder = currentMdbListSettings?.enabledRatingOrder() ?: com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER
                 )
                 s.copy(followLayoutHomeState = homeState)
             }
-            scheduleMdbBatchPrefetch()
         }
-    }
-
-    fun onFocusedRowChanged(rowKey: String?) {
-        if (rowKey == null) return
-        mdbLastFocusedRowKey = rowKey
-        val state = _uiState.value
-        if (state.viewMode != FolderViewMode.FOLLOW_LAYOUT || state.homeLayout != HomeLayout.MODERN) return
-        val settings = currentMdbListSettings
-        if (settings == null || !mdbListRepository.isAvailable(settings) || !settings.showOnHero) return
-
-        val isFirst = !mdbBatchHasFired
-        mdbBatchJob?.cancel()
-        mdbBatchJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            if (!isFirst) kotlinx.coroutines.delay(250)
-            mdbBatchHasFired = true
-            val homeState = _uiState.value.followLayoutHomeState ?: return@launch
-            val allRows = homeState.modernHomePresentation.rows.list
-            val focusedIdx = allRows.indexOfFirst { it.key == rowKey }
-            if (focusedIdx < 0) return@launch
-
-            val targetRowKeys = mutableListOf(rowKey)
-            if (focusedIdx + 1 < allRows.size) {
-                targetRowKeys.add(allRows[focusedIdx + 1].key)
-            }
-
-            val itemsToFetch = mutableListOf<MetaPreview>()
-            for (rk in targetRowKeys) {
-                val carouselRow = allRows.firstOrNull { it.key == rk } ?: continue
-                for (carouselItem in carouselRow.items.list) {
-                    val meta = carouselItem.metaPreview ?: continue
-                    if (meta.mdbListRatings != null) continue
-                    if (meta.id in mdbBatchNegativeIds) continue
-                    if (meta.id.startsWith("__placeholder")) continue
-                    itemsToFetch.add(meta)
-                }
-            }
-
-            if (itemsToFetch.isEmpty()) return@launch
-            val ratingOrder = settings.enabledRatingOrder()
-            kotlinx.coroutines.coroutineScope {
-                itemsToFetch.map { item ->
-                    async(kotlinx.coroutines.Dispatchers.IO) {
-                        try {
-                            val meta = com.nuvio.tv.domain.model.Meta(
-                                id = item.id, type = item.type, name = item.name,
-                                poster = item.poster, posterShape = item.posterShape,
-                                background = item.background, logo = item.logo,
-                                description = item.description, releaseInfo = item.releaseInfo,
-                                imdbRating = item.imdbRating, genres = item.genres,
-                                runtime = item.runtime, director = item.director,
-                                cast = emptyList(), videos = emptyList(),
-                                country = item.country, awards = null,
-                                language = item.language, links = item.links
-                            )
-                            val result = mdbListRepository.getRatingsForMeta(
-                                meta = meta, fallbackItemId = item.id, fallbackItemType = item.apiType
-                            )
-                            if (result != null) {
-                                updateItemInTabs(item.id) { current ->
-                                    current.copy(
-                                        mdbListRatings = result.ratings,
-                                        mdbListRatingOrder = ratingOrder,
-                                        imdbRating = result.ratings.imdb?.toFloat() ?: current.imdbRating
-                                    )
-                                }
-                                val existing = _enrichedPreviews.value[item.id]
-                                if (existing != null) {
-                                    val enriched = _uiState.value.tabs
-                                        .firstNotNullOfOrNull { tab -> tab.catalogRow?.items?.firstOrNull { it.id == item.id } }
-                                    if (enriched != null) {
-                                        publishEnrichedPreview(item.id, enriched)
-                                    }
-                                }
-                            } else {
-                                mdbBatchNegativeIds.add(item.id)
-                            }
-                        } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-                        catch (_: Exception) { }
-                    }
-                }.awaitAll()
-            }
-            rebuildFollowLayoutState()
-        }
-    }
-
-    private fun scheduleMdbBatchPrefetch() {
-        val state = _uiState.value
-        if (state.viewMode != FolderViewMode.FOLLOW_LAYOUT || state.homeLayout != HomeLayout.MODERN) return
-        val homeState = state.followLayoutHomeState ?: return
-        val rowKey = mdbLastFocusedRowKey
-            ?: homeState.modernHomePresentation.rows.list.firstOrNull()?.key
-            ?: return
-        onFocusedRowChanged(rowKey)
     }
 
     private fun roundRobinMerge(lists: List<List<MetaPreview>>): List<MetaPreview> {
@@ -763,7 +646,6 @@ class FolderDetailViewModel @Inject constructor(
         when (source) {
             is AddonCatalogCollectionSource -> loadAddonCatalogForTab(tabIndex, source)
             is TmdbCollectionSource -> loadTmdbSourceForTab(tabIndex, source, page = 1, append = false)
-            is TraktCollectionSource -> loadTraktSourceForTab(tabIndex, source, page = 1, append = false)
         }
     }
 
@@ -875,11 +757,6 @@ class FolderDetailViewModel @Inject constructor(
 
         if (tab.source is TmdbCollectionSource) {
             loadTmdbSourceForTab(tabIndex, tab.source, page = row.currentPage + 1, append = true)
-            return
-        }
-
-        if (tab.source is TraktCollectionSource) {
-            loadTraktSourceForTab(tabIndex, tab.source, page = row.currentPage + 1, append = true)
             return
         }
 
@@ -1111,69 +988,6 @@ class FolderDetailViewModel @Inject constructor(
         }
     }
 
-    private fun loadTraktSourceForTab(tabIndex: Int, source: TraktCollectionSource, page: Int, append: Boolean) {
-        if (append) {
-            _uiState.update { s ->
-                val tabs = s.tabs.toMutableList()
-                val row = tabs.getOrNull(tabIndex)?.catalogRow
-                if (row != null) tabs[tabIndex] = tabs[tabIndex].copy(catalogRow = row.copy(isLoading = true))
-                s.copy(tabs = tabs)
-            }
-            rebuildAllTab()
-            rebuildFollowLayoutState()
-        }
-        viewModelScope.launch {
-            traktPublicListSourceResolver.resolve(source, page).collect { result ->
-                when (result) {
-                    is NetworkResult.Success -> {
-                        val posterPattern = layoutPreferenceDataStore.customPosterUrlPattern.first()
-                        val enabledScreens = layoutPreferenceDataStore.customPosterEnabledScreens.first()
-                        _uiState.update { s ->
-                            val tabs = s.tabs.toMutableList()
-                            val currentRow = tabs.getOrNull(tabIndex)?.catalogRow
-                            val filteredData = result.data.filteredForRelease(
-                                hideUnreleased = s.hideUnreleasedContent,
-                                treatMissingDateAsUnreleased = true
-                            )
-                            val row = if (append && currentRow != null) {
-                                val existingIds = currentRow.items.map { "${it.apiType}:${it.id}" }.toHashSet()
-                                val newItems = filteredData.items.filter { "${it.apiType}:${it.id}" !in existingIds }
-                                filteredData.copy(
-                                    items = currentRow.items + newItems,
-                                    hasMore = filteredData.hasMore && newItems.isNotEmpty(),
-                                    isLoading = false
-                                )
-                            } else {
-                                filteredData
-                            }
-                            if (tabIndex < tabs.size) tabs[tabIndex] = tabs[tabIndex].copy(catalogRow = row.copy(items = row.items.withCustomPosterUrls(com.nuvio.tv.core.poster.patternForScreen(posterPattern, com.nuvio.tv.core.poster.CustomPosterScreen.COLLECTIONS, enabledScreens))), isLoading = false)
-                            s.copy(tabs = tabs)
-                        }
-                        rebuildAllTab()
-                        rebuildFollowLayoutState()
-                    }
-                    is NetworkResult.Error -> {
-                        _uiState.update { s ->
-                            val tabs = s.tabs.toMutableList()
-                            val current = tabs.getOrNull(tabIndex)
-                            if (current != null) {
-                                tabs[tabIndex] = current.copy(
-                                    isLoading = false,
-                                    error = result.message,
-                                    catalogRow = current.catalogRow?.copy(isLoading = false)
-                                )
-                            }
-                            s.copy(tabs = tabs)
-                        }
-                        rebuildAllTab()
-                        rebuildFollowLayoutState()
-                    }
-                    NetworkResult.Loading -> {}
-                }
-            }
-        }
-    }
-
     private fun buildAddonTabLabels(source: AddonCatalogCollectionSource, catalogName: String?): Pair<String, String> {
         val typeLabel = when (source.type.lowercase()) {
             "movie" -> appContext.getString(R.string.type_movies)
@@ -1202,13 +1016,6 @@ class FolderDetailViewModel @Inject constructor(
         }
     }
 
-    private fun buildTraktTypeLabel(source: TraktCollectionSource): String {
-        return when (source.mediaType) {
-            com.nuvio.tv.domain.model.TmdbCollectionMediaType.MOVIE -> appContext.getString(R.string.collections_editor_trakt_movie_list)
-            com.nuvio.tv.domain.model.TmdbCollectionMediaType.TV -> appContext.getString(R.string.collections_editor_trakt_series_list)
-        }
-    }
-
     private fun buildTmdbSourceKey(source: TmdbCollectionSource): String {
         return buildString {
             append("tmdb_")
@@ -1226,17 +1033,6 @@ class FolderDetailViewModel @Inject constructor(
                 append(source.filters.hashCode().toUInt().toString(16))
             }
         }
-    }
-
-    private fun buildTraktSourceKey(source: TraktCollectionSource): String {
-        return listOf(
-            "trakt",
-            "list",
-            source.traktListId.toString(),
-            source.mediaType.value,
-            source.sortBy.lowercase(java.util.Locale.US),
-            source.sortHow.lowercase(java.util.Locale.US)
-        ).joinToString("_")
     }
 
     private fun String.toCollectionRawType(): String {
@@ -1357,8 +1153,7 @@ class FolderDetailViewModel @Inject constructor(
                     }
                     // Propagate TMDB-fetched localized trailer YT ids onto the item
                     // so the trailer pipeline can use them as a fallback when the
-                    // direct TMDB videos lookup misses the user locale (e.g. Trakt
-                    // list items that didn't carry trailers from their addon).
+                    // direct TMDB videos lookup misses the user locale (e.g. list items that didn't carry trailers from their addon).
                     val enrichedYtIds = finalEnrichment.trailers.mapNotNull { it.ytId }.distinct()
                     if (enrichedYtIds.isNotEmpty() && result.trailerYtIds.isEmpty()) {
                         result = result.copy(trailerYtIds = enrichedYtIds)
@@ -1552,29 +1347,7 @@ class FolderDetailViewModel @Inject constructor(
     }
 
     private fun publishEnrichedPreview(itemId: String, item: MetaPreview) {
-        val withRatings = if (item.mdbListRatings == null) {
-            val existingRatings = _enrichedPreviews.value[itemId]?.mdbListRatings
-            val tabsRatings = if (existingRatings == null) {
-                _uiState.value.tabs
-                    .firstNotNullOfOrNull { tab -> tab.catalogRow?.items?.firstOrNull { it.id == itemId } }
-                    ?.mdbListRatings
-            } else null
-            val ratings = existingRatings ?: tabsRatings
-            if (ratings != null) {
-                val order = _enrichedPreviews.value[itemId]?.mdbListRatingOrder
-                    ?: _uiState.value.tabs
-                        .firstNotNullOfOrNull { tab -> tab.catalogRow?.items?.firstOrNull { it.id == itemId } }
-                        ?.mdbListRatingOrder
-                    ?: currentMdbListSettings?.enabledRatingOrder()
-                    ?: com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER
-                item.copy(
-                    mdbListRatings = ratings,
-                    mdbListRatingOrder = order,
-                    imdbRating = ratings.imdb?.toFloat() ?: item.imdbRating
-                )
-            } else item
-        } else item
-        _enrichedPreviews.update { it + (itemId to withRatings) }
+        _enrichedPreviews.update { it + (itemId to item) }
     }
 
     private fun updateItemInTabs(itemId: String, transform: (MetaPreview) -> MetaPreview) {
@@ -1762,7 +1535,7 @@ class FolderDetailViewModel @Inject constructor(
 /**
  * Drops unreleased items from a freshly-loaded row when the user toggle is on.
  * [treatMissingDateAsUnreleased] additionally drops items that have no release
- * information at all — used for TMDB- and Trakt-resolved rows, where a missing
+ * information at all — used for TMDB-resolved rows, where a missing
  * release date means the title is unannounced (#2793). Addon rows keep the
  * lenient behavior because sparse addon metadata often omits dates for
  * released content.

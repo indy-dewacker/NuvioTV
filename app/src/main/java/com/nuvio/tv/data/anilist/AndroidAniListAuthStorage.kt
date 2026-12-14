@@ -20,7 +20,7 @@ import kotlinx.serialization.json.Json
 
 /**
  * Keeps each profile's AniList account in SharedPreferences, keys suffixed `.p<profileId>`.
- * The access token is AES/GCM encrypted with an Android Keystore key, as Simkl does.
+ * The access token is AES/GCM encrypted with an Android Keystore key.
  */
 @Singleton
 class AndroidAniListAuthStorage internal constructor(
@@ -112,7 +112,7 @@ internal interface AniListTokenCipher {
     fun decrypt(value: String): String
 }
 
-/** AES/GCM with an Android Keystore key, the same scheme as AndroidSimklAuthStorage. */
+/** AES/GCM with an Android Keystore key. */
 internal class KeystoreAniListTokenCipher : AniListTokenCipher {
     override fun encrypt(value: String): String {
         val cipher = Cipher.getInstance(TRANSFORMATION)

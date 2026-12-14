@@ -13,6 +13,4 @@
     <string name="tracking_ratings_subtitle">Dove le tue valutazioni vengono salvate e lette</string>
     <string name="tracking_ratings_dialog_subtitle">Valuta i titoli dalla pagina dei dettagli. Le valutazioni vengono salvate e lette dal servizio che scegli.</string>
     <string name="tracking_ratings_off_description">Nascondi il pulsante di valutazione.</string>
-    <string name="tracking_ratings_simkl_description">Valuta film e serie. Valutare un titolo che non è nelle tue liste Simkl lo aggiunge.</string>
-    <string name="tracking_ratings_mdblist_description">Valuta film, serie ed episodi.</string>
 </resources>

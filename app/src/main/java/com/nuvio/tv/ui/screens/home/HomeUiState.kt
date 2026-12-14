@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.runtime.Immutable
-import com.nuvio.tv.core.tracking.TrackingMembershipRemovalConfirmation
 import com.nuvio.tv.data.local.StartupAuthNotice
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
@@ -11,8 +10,6 @@ import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
-import com.nuvio.tv.domain.model.LibraryListTab
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.WatchProgress
 
@@ -50,19 +47,10 @@ data class HomeUiState(
     val posterCardWidthDp: Int = 126,
     val posterCardHeightDp: Int = 189,
     val posterCardCornerRadiusDp: Int = 12,
-    val librarySourceMode: LibrarySourceMode = LibrarySourceMode.LOCAL,
-    val libraryListTabs: List<LibraryListTab> = emptyList(),
     val posterLibraryMembership: Map<String, Boolean> = emptyMap(),
     val movieWatchedStatus: Map<String, Boolean> = emptyMap(),
     val posterLibraryPending: Set<String> = emptySet(),
     val movieWatchedPending: Set<String> = emptySet(),
-    val showPosterListPicker: Boolean = false,
-    val posterListPickerTitle: String? = null,
-    val posterListPickerContentType: String? = null,
-    val posterListPickerMembership: Map<String, Boolean> = emptyMap(),
-    val posterListPickerPending: Boolean = false,
-    val posterListPickerError: String? = null,
-    val posterListPickerRemovalConfirmations: List<TrackingMembershipRemovalConfirmation> = emptyList(),
     val gridItems: List<GridItem> = emptyList(),
     val hideUnreleasedContent: Boolean = false,
     val showFullReleaseDate: Boolean = true,
@@ -76,9 +64,7 @@ data class HomeUiState(
     val homeRows: List<HomeRow> = emptyList(),
     val customPosterUrlPattern: String = "",
     val customPosterEnabledScreens: Set<com.nuvio.tv.core.poster.CustomPosterScreen> =
-        com.nuvio.tv.core.poster.CustomPosterScreen.ALL,
-    val mdbListShowOnHero: Boolean = false,
-    val mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER
+        com.nuvio.tv.core.poster.CustomPosterScreen.ALL
 )
 
 @Immutable
@@ -95,8 +81,7 @@ sealed class ContinueWatchingItem {
         val contentLanguage: String? = null,
         override val shufflePlayback: Boolean = false,
         val originalPoster: String? = null,
-        val customLandscapePoster: String? = null,
-        val mdbListRatings: com.nuvio.tv.domain.model.MDBListRatings? = null
+        val customLandscapePoster: String? = null
     ) : ContinueWatchingItem()
 
     @Immutable
@@ -148,8 +133,7 @@ data class NextUpInfo(
     val isPremiere: Boolean = false,
     val seedSeason: Int? = null,
     val seedEpisode: Int? = null,
-    val contentLanguage: String? = null,
-    val mdbListRatings: com.nuvio.tv.domain.model.MDBListRatings? = null
+    val contentLanguage: String? = null
 )
 
 @Immutable

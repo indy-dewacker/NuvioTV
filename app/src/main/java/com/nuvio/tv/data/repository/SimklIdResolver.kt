@@ -1,7 +1,7 @@
 package com.nuvio.tv.data.repository
 
 import android.util.Log
-import com.nuvio.tv.data.simkl.SimklApiConfiguration
+import com.nuvio.tv.BuildConfig
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
@@ -10,6 +10,20 @@ import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
+
+/** The unauthenticated key and identity the resolver sends with each request; no login is involved. */
+data class SimklApiConfiguration(
+    val clientId: String,
+    val appName: String,
+    val appVersion: String,
+    val baseUrl: String = "https://api.simkl.com"
+)
+
+fun defaultSimklApiConfiguration(): SimklApiConfiguration = SimklApiConfiguration(
+    clientId = BuildConfig.SIMKL_CLIENT_ID,
+    appName = "nuvio",
+    appVersion = BuildConfig.VERSION_NAME.ifBlank { "dev" }
+)
 
 private data class RedirectResult(val type: String, val simklId: Long)
 

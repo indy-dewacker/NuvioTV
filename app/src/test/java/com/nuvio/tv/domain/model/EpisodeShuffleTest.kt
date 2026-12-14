@@ -69,7 +69,7 @@ class EpisodeShuffleTest {
     @Test
     fun `partial progress remains eligible and source completion thresholds apply`() {
         val progress = mapOf(
-            (1 to 1) to progress(1, 80f).copy(source = WatchProgress.SOURCE_SIMKL_PLAYBACK),
+            (1 to 1) to progress(1, 80f).copy(completionThresholdOverride = 0.80f),
             (1 to 2) to progress(2, 80f)
         )
         assertEquals(2, select(videos = episodes.take(2), includeWatched = false, progress = progress)?.episode)

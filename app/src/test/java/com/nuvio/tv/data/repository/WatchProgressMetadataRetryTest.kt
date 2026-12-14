@@ -13,9 +13,7 @@ import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
-import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
@@ -23,6 +21,7 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.domain.repository.MetaRepository
+import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import java.util.concurrent.atomic.AtomicInteger
@@ -46,9 +45,7 @@ class WatchProgressMetadataRetryTest {
     fun `failed metadata fetch is retried without a profile change`() = runBlocking {
         val contentId = "tt-retry"
         val progress = watchProgress(contentId)
-        val providerProgress = MutableStateFlow(listOf(progress))
-        val provider = FakeProgressProvider(providerProgress)
-        val profileProgress = MutableStateFlow<List<WatchProgress>>(emptyList())
+        val localProgress = MutableStateFlow(listOf(progress))
         val activeProfile = MutableStateFlow(1)
         val attempts = AtomicInteger()
 
@@ -56,10 +53,8 @@ class WatchProgressMetadataRetryTest {
             every { activeProfileId } returns activeProfile
         }
         val progressPreferences = mockk<WatchProgressPreferences>(relaxed = true) {
-            every { observeAllProgress(1) } returns profileProgress
-        }
-        val traktSettings = mockk<TraktSettingsDataStore>(relaxed = true) {
-            every { watchProgressSource } returns MutableStateFlow(WatchProgressSource.SIMKL)
+            every { observeAllProgress(1) } returns localProgress
+            coEvery { saveProgress(any(), any()) } answers { localProgress.value = listOf(firstArg()) }
         }
         val metaRepository = mockk<MetaRepository>(relaxed = true) {
             every { getMetaFromPrimaryAddon(any(), contentId) } answers {
@@ -73,8 +68,7 @@ class WatchProgressMetadataRetryTest {
 
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
-            traktSettingsDataStore = traktSettings,
-            layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true),
+            watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
             watchedItemsSyncService = mockk<WatchedItemsSyncService>(relaxed = true),
@@ -82,7 +76,7 @@ class WatchProgressMetadataRetryTest {
             metaRepository = metaRepository,
             tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
-            trackingProgressProviders = TrackingProgressProviderRegistry(setOf(provider)),
+            trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
             mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
@@ -109,7 +103,7 @@ class WatchProgressMetadataRetryTest {
             var lastWatched = 101L
             withTimeout(5_000) {
                 while (enriched == null) {
-                    providerProgress.value = listOf(progress.copy(lastWatched = lastWatched++))
+                    localProgress.value = listOf(progress.copy(lastWatched = lastWatched++))
                     enriched = emissions.receive().firstOrNull { it.poster == "poster.jpg" }
                     if (enriched == null) delay(25)
                 }
@@ -128,9 +122,7 @@ class WatchProgressMetadataRetryTest {
         val successId = "tt-success"
         val failProgress = watchProgress(failId)
         val successProgress = watchProgress(successId)
-        val providerProgress = MutableStateFlow(listOf(failProgress, successProgress))
-        val provider = FakeProgressProvider(providerProgress)
-        val profileProgress = MutableStateFlow<List<WatchProgress>>(emptyList())
+        val localProgress = MutableStateFlow(listOf(failProgress, successProgress))
         val activeProfile = MutableStateFlow(1)
         val failAttempts = AtomicInteger()
         val successAttempts = AtomicInteger()
@@ -139,10 +131,7 @@ class WatchProgressMetadataRetryTest {
             every { activeProfileId } returns activeProfile
         }
         val progressPreferences = mockk<WatchProgressPreferences>(relaxed = true) {
-            every { observeAllProgress(1) } returns profileProgress
-        }
-        val traktSettings = mockk<TraktSettingsDataStore>(relaxed = true) {
-            every { watchProgressSource } returns MutableStateFlow(WatchProgressSource.SIMKL)
+            every { observeAllProgress(1) } returns localProgress
         }
         val metaRepository = mockk<MetaRepository>(relaxed = true) {
             every { getMetaFromPrimaryAddon(any(), failId) } answers {
@@ -157,8 +146,7 @@ class WatchProgressMetadataRetryTest {
 
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
-            traktSettingsDataStore = traktSettings,
-            layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true),
+            watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
             watchedItemsSyncService = mockk<WatchedItemsSyncService>(relaxed = true),
@@ -166,7 +154,7 @@ class WatchProgressMetadataRetryTest {
             metaRepository = metaRepository,
             tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
-            trackingProgressProviders = TrackingProgressProviderRegistry(setOf(provider)),
+            trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
             mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
@@ -185,7 +173,7 @@ class WatchProgressMetadataRetryTest {
             }
 
             for (i in 2..6) {
-                providerProgress.value = listOf(
+                localProgress.value = listOf(
                     failProgress.copy(lastWatched = 100L + i),
                     successProgress.copy(lastWatched = 100L + i)
                 )
@@ -236,45 +224,4 @@ class WatchProgressMetadataRetryTest {
         language = null,
         links = emptyList()
     )
-
-    private class FakeProgressProvider(
-        override val allProgress: MutableStateFlow<List<WatchProgress>>
-    ) : TrackingProgressProvider {
-        override val providerId = TrackingProviderId.SIMKL
-        override val isAuthenticated = flowOf(true)
-        override val remoteProgressLoaded = flowOf(true)
-        override val nextUpSeeds = flowOf(emptyList<WatchProgress>())
-        override val watchedMovieIds = flowOf(emptySet<String>())
-        override val watchedItems = flowOf(emptyList<WatchedItem>())
-
-        override fun episodeProgress(contentId: String): Flow<Map<Pair<Int, Int>, WatchProgress>> =
-            flowOf(emptyMap())
-
-        override fun airedEpisodeOrder(contentId: String): Flow<List<Pair<Int, Int>>> = flowOf(emptyList())
-
-        override fun isWatched(
-            contentId: String,
-            videoId: String?,
-            season: Int?,
-            episode: Int?
-        ): Flow<Boolean> = flowOf(false)
-
-        override suspend fun watchedShowEpisodes(): Map<String, Set<Pair<Int, Int>>> = emptyMap()
-
-        override suspend fun showIdSiblings(): Map<String, Set<String>> = emptyMap()
-
-        override suspend fun refresh(intent: TrackingRefreshIntent) = Unit
-
-        override suspend fun removeProgress(contentId: String, season: Int?, episode: Int?) = Unit
-
-        override fun applyOptimisticProgress(progress: WatchProgress, quiet: Boolean) = Unit
-
-        override fun applyOptimisticRemoval(contentId: String, season: Int?, episode: Int?) = Unit
-
-        override fun clearOptimistic() = Unit
-
-        override fun isHiddenFromProgress(contentId: String): Boolean = false
-
-        override suspend fun prepareNextUpSeed(progress: WatchProgress): WatchProgress = progress
-    }
 }

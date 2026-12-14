@@ -27,8 +27,7 @@ class ContinueWatchingMarkWatchedTest {
             position = 1_000L,
             duration = duration,
             lastWatched = 1L,
-            source = "trakt",
-            traktPlaybackId = 9L
+            source = "remote_playback"
         )
     )
 
@@ -90,7 +89,6 @@ class ContinueWatchingMarkWatchedTest {
         val result = inProgress().toCompletedProgress()
 
         assertEquals(WatchProgress.SOURCE_LOCAL, result.source)
-        assertEquals(null, result.traktPlaybackId)
     }
 
     @Test

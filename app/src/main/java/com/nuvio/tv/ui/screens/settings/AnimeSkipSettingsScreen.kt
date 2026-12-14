@@ -98,7 +98,7 @@ fun AnimeSkipSettingsContent(
                     SettingsActionRow(
                         title = stringResource(R.string.animeskip_client_id_title),
                         subtitle = stringResource(R.string.animeskip_client_id_subtitle),
-                        value = maskClientId(clientId, stringResource(R.string.mdblist_not_set)),
+                        value = maskClientId(clientId, stringResource(R.string.sub_not_set)),
                         onClick = { showDialog = true },
                         enabled = enabled,
                         modifier = Modifier
