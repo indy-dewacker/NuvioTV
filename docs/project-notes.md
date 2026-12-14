@@ -65,3 +65,5 @@ If the key is lost, the app cannot be updated in place: Android rejects an APK s
 
 ## Flaky
 2026-12-12 ServerMatcherTest > slowDetailsOnlyHoldTheMatchForAFewSeconds (timing-based; failed once in a full parallel suite run, passed alone; issue #15)
+2026-12-14 LibrarySortingTest (UncaughtExceptionsBeforeTest) and LocalhostZeroCopyDataSourceTest failed once in a full run, passed alone and in the rerun.
+2026-12-14 LocalhostZeroCopyDataSourceTest > testHttpError404 (failed in the full suite, passed when re-run alone)
