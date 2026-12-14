@@ -1556,7 +1556,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                                 )
                             }
                         }
-                        heldPercentResumeFrameRelease = null
                         revealFirstFrame()
                         refreshStableProgressResetGate()
                         cancelFirstFrameWatchdog()
@@ -2240,7 +2239,6 @@ internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {
         progress = null
     )
     hasRenderedFirstFrame = false
-    heldPercentResumeFrameRelease = null
     tunneledFirstFrameAssumed = false
     endDetectionArmed = false
     mpvEofSeenClear = false

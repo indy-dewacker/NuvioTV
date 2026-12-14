@@ -744,7 +744,6 @@ internal fun PlayerRuntimeController.tryApplyPendingResumeProgress(player: Playe
     if (!player.isCurrentMediaItemSeekable) {
         pendingResumeProgress = null
         _uiState.update { it.copy(pendingSeekPosition = null) }
-        releaseHeldPercentResumeFrame()
         return
     }
     val duration = player.duration
@@ -759,13 +758,6 @@ internal fun PlayerRuntimeController.tryApplyPendingResumeProgress(player: Playe
     }
     _uiState.update { it.copy(pendingSeekPosition = null) }
     pendingResumeProgress = null
-    if (target <= 0L) releaseHeldPercentResumeFrame()
-}
-
-private fun PlayerRuntimeController.releaseHeldPercentResumeFrame() {
-    val release = heldPercentResumeFrameRelease ?: return
-    heldPercentResumeFrameRelease = null
-    release()
 }
 
 internal fun PlayerRuntimeController.resolvePendingInitialResumePosition(): Long {

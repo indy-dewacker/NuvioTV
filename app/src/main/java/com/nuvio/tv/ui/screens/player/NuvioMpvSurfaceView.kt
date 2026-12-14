@@ -87,15 +87,12 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
     fun setMedia(
         url: String,
         headers: Map<String, String>,
-        startPositionMs: Long = 0L,
-        startPercent: Float? = null
+        startPositionMs: Long = 0L
     ) {
         playbackFailure.set(null)
         ensureInitialized()
-        val percentStart = startPercent?.takeIf { startPositionMs <= 0L && it > 0f && it < 100f }
         val requestKey = buildMediaRequestKey(url = url, headers = headers) +
-            "#start=${startPositionMs.coerceAtLeast(0L)}" +
-            (percentStart?.let { "#startPercent=$it" } ?: "")
+            "#start=${startPositionMs.coerceAtLeast(0L)}"
         if (hasQueuedInitialMedia && requestKey == lastMediaRequestKey) {
             return
         }
@@ -103,7 +100,6 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         markMediaRequested(url)
         val startValue = when {
             startPositionMs > 0L -> String.format(Locale.US, "+%.3f", startPositionMs / 1000.0)
-            percentStart != null -> String.format(Locale.US, "%.4f%%", percentStart)
             else -> null
         }
         val startOption = startValue
