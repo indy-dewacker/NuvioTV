@@ -17,7 +17,7 @@ Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack C
 ```
 
 - Local build setup (JDK 17 via `JAVA_HOME`, `sdk.dir`, a release keystore even for debug builds, the in-process Kotlin flag for parallel runs): see `docs/project-notes.md`.
-- Copy `local.example.properties` to `local.properties` and fill in what you need (Supabase, Simkl, MDBList, etc.). Placeholders let it build, but backend features will not work.
+- Copy `local.example.properties` to `local.properties` and fill in what you need (Supabase, `SIMKL_CLIENT_ID` for the Skip Intro mapper, etc.). Placeholders let it build, but backend features will not work.
 - Single build flavor. ApplicationIds are `be.ondie.nuvioanime` (release) and `be.ondie.nuvioanime.debug` (debug). The deep-link scheme is `nuvioanime://` (the `stremio` scheme is kept).
 - Deploy is by sideloading the APK onto the TV (ADR-0007). There is no store release and no in-app updater.
 - Every build, debug included, is signed with the fork's dedicated release key (ADR-0005), kept outside the repo and in GitHub Actions secrets. Setup, backup and restore: `docs/project-notes.md` (Signing key). Losing it means uninstalling the app to update.
@@ -30,19 +30,19 @@ Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack C
 Layered under `app/src/main/java/com/nuvio/tv/`:
 
 - `domain/`: models, repository interfaces and deeplink types.
-- `data/`: implementations of those repositories, plus `local` (DataStore/storage), `remote` (HTTP APIs), `mapper`, and one package per integration (`trakt`, `simkl`, `mdblist`, `mediaserver`, `trailer`).
+- `data/`: implementations of those repositories, plus `local` (DataStore/storage), `remote` (HTTP APIs), `mapper`, and one package per integration (`anilist`, `mediaserver`, `trailer`).
 - `core/`: cross-cutting engines that do not fit a single repository. Notable ones:
   - `player/`: Media3 setup, Dolby Vision RPU/HDR10+ handling, load control, auto-play/fallback policy (`StreamAutoPlaySelector`, `StreamFallbackSession`), external-player launching.
   - `streams/`: stream ranking, badges and release-name parsing.
   - `plugin/`: sandbox rules for user plugins.
   - `usenet/`, `torrent/`, `debrid/`: the built-in source types. See `BUILT_IN_USENET.md` and `STREAM_FALLBACK.md` at the root, and `docs/USENET_SORTING.md`.
-  - `sync/`, `tracking/`, `profile/`, `auth/`, `cloud/`: account-scoped sync via Supabase and the Trakt/Simkl/MDBList trackers. State is scoped per profile and account.
+  - `sync/`, `tracking/`, `profile/`, `auth/`, `cloud/`: account-scoped sync via Supabase and the AniList tracker. State is scoped per profile and account.
   - `di/`: Hilt modules, one per area (`NetworkModule`, `RepositoryModule`, `TrackingModule`, `UsenetModule`, ...). New repositories and services are wired there. `NuvioApplication` is the `@HiltAndroidApp`.
 - `ui/`: Compose TV UI. `navigation/` (`Screen`, `NuvioNavHost`), `screens/<feature>/` (screen + ViewModel per feature), shared `components/` and `theme/`.
 
 Things that span several files:
 
-- **Tracking providers.** Library sources (local, Trakt, Simkl, MDBList) sit behind `TrackingLibraryProvider`, with optional list management via `TrackingListManager`. The Library repository and dialogs go through these ports and never call a tracker directly. See `docs/architecture/mdblist-library.md` for the pattern, including the write-scoping and cache-invalidation rules.
+- **Tracking providers.** Library sources (local and AniList) sit behind `TrackingLibraryProvider`, with optional list management via `TrackingListManager`. The Library repository and dialogs go through these ports and never call a tracker directly. Trakt, Simkl and MDBList were removed and the ports stay (ADR-0011). `SimklIdResolver` stays as an unauthenticated ID and episode mapper for Skip Intro, keyed by `SIMKL_CLIENT_ID`.
 - **Experience modes.** Essential vs Advanced mode changes which settings and screens are exposed. See `docs/essential-mode.md`.
 - **Strings.** All user-facing text is in `app/src/main/res/values*/strings.xml`. Translations are accepted as PRs, and new strings need a default `values/` entry.
 - Compose stability is configured in `compose_stability_config.conf`.
