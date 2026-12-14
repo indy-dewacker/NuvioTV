@@ -18,7 +18,6 @@ import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.StartupAuthNotice
-import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
@@ -33,8 +32,6 @@ import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.data.repository.MDBListRepository
-import com.nuvio.tv.domain.model.MDBListSettings
 import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
@@ -78,12 +75,10 @@ class HomeViewModel @Inject constructor(
     internal val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     internal val playerSettingsDataStore: PlayerSettingsDataStore,
     internal val tmdbSettingsDataStore: TmdbSettingsDataStore,
-    internal val mdbListSettingsDataStore: MDBListSettingsDataStore,
     internal val traktSettingsDataStore: TraktSettingsDataStore,
     internal val authSessionNoticeDataStore: AuthSessionNoticeDataStore,
     internal val tmdbService: TmdbService,
     internal val tmdbMetadataService: TmdbMetadataService,
-    internal val mdbListRepository: MDBListRepository,
     internal val imdbEpisodeRatingsRepository: com.nuvio.tv.data.repository.ImdbEpisodeRatingsRepository,
     internal val trailerService: TrailerService,
     internal val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
@@ -98,8 +93,7 @@ class HomeViewModel @Inject constructor(
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
-        tmdbMetadataService,
-        mdbListRepository
+        tmdbMetadataService
     )
 ) : ViewModel() {
     companion object {
@@ -266,7 +260,6 @@ class HomeViewModel @Inject constructor(
     internal var trailerPreviewRequestVersion: Long = 0L
     internal var trailerPreviewJob: Job? = null
     internal var currentTmdbSettings: TmdbSettings = TmdbSettings()
-    internal var currentMdbListSettings: MDBListSettings = MDBListSettings()
     internal var heroEnrichmentJob: Job? = null
     internal var lastHeroEnrichmentSignature: String? = null
     internal var lastHeroEnrichedItems: List<MetaPreview> = emptyList()
@@ -282,9 +275,6 @@ class HomeViewModel @Inject constructor(
     /** Items an enrichment merge was applied for. */
     internal val enrichmentMergedIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
 
-    internal val mdbBatchNegativeIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
-    internal var mdbBatchRowFocusJob: Job? = null
-    @Volatile internal var mdbBatchHasFired: Boolean = false
     internal val cwMetaCache: MutableMap<String, CwMetaSummary?> = createLruMap(MAX_CW_CACHE_SIZE)
     internal val cwMetaNegativeCacheTimestamps: MutableMap<String, Long> = createLruMap(MAX_CW_CACHE_SIZE)
     /** Ultra-light cache for badge evaluation: contentId → set of aired (season, episode) pairs. */
@@ -417,7 +407,6 @@ class HomeViewModel @Inject constructor(
             loadCustomCatalogTitles()
             observeLibraryState()
             observeTmdbSettings()
-            observeMdbListSettings()
             observeBlurUnwatchedEpisodes()
             observeProgressSourceChanges()
             observeCollections()
@@ -738,22 +727,6 @@ class HomeViewModel @Inject constructor(
 
     private fun observeTmdbSettings() = observeTmdbSettingsPipeline()
 
-    private fun observeMdbListSettings() {
-        viewModelScope.launch {
-            mdbListSettingsDataStore.settings
-                .distinctUntilChanged()
-                .collectLatest { settings ->
-                    currentMdbListSettings = settings
-                    _uiState.update {
-                        it.copy(
-                            mdbListShowOnHero = settings.showOnHero,
-                            mdbListRatingOrder = settings.enabledRatingOrder()
-                        )
-                    }
-                }
-        }
-    }
-
     /**
      * When the watch-progress source changes (e.g. Trakt login/logout, or
      * switching between Trakt and Nuvio Sync), clear the CW disk cache and
@@ -1029,7 +1002,6 @@ class HomeViewModel @Inject constructor(
     /** Called by the Home content when the focused row changes. */
     fun setLiveFocusedRowKey(rowKey: String?) {
         liveFocusedRowKey = rowKey
-        onFocusedRowChangedForMdbBatch(rowKey)
     }
 
     /**

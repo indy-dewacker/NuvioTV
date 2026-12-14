@@ -1126,7 +1126,6 @@
     <string name="mdblist_revoke_failed">تم الفصل على هذا الجهاز. أزل هذا التطبيق من إعدادات حساب MDBList لإلغاء وصوله.</string>
 
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">تقييمات MDBList</string>
     <string name="mdblist_subtitle">اضبط التقييمات الخارجية الظاهرة في المحتوى المميز لصفحة التفاصيل</string>
     <string name="mdblist_enable_title">تفعيل تقييمات MDBList</string>

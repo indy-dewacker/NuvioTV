@@ -782,7 +782,6 @@
     <string name="layout_custom">தனிப்பயன்</string>
 
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">எம்டிபிலிஸ்ட் மதிப்பீடுகள்</string>
     <string name="mdblist_enable_title">எம்டிபிலிஸ்ட் மதிப்பீடுகளை இயக்கு</string>
     <string name="mdblist_enable_subtitle">மேட்டாடேட்டா விவரத்திரையில் வெளிப்புற வழங்குநர்களிலிருந்து மதிப்பீடுகளை பெறு</string>

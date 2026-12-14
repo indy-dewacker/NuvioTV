@@ -1237,7 +1237,6 @@
     <string name="mdblist_revoke_failed">Bu cihazda bağlantı kesildi. Erişimi iptal etmek için MDBList hesap ayarlarınızdan bu uygulamayı kaldırın.</string>
 
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList Değerlendirmeleri</string>
     <string name="mdblist_subtitle">Detaylarda gösterilecek harici derecelendirmeleri yapılandırın</string>
     <string name="mdblist_enable_title">MDBList Değerlendirmelerini Etkinleştir</string>

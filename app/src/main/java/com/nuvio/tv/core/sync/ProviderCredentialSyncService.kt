@@ -7,7 +7,6 @@ import com.nuvio.tv.core.debrid.DebridProviders
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.AnimeSkipSettingsDataStore
 import com.nuvio.tv.data.local.DebridSettingsDataStore
-import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.remote.supabase.SupabaseProviderCredential
 import com.nuvio.tv.domain.model.AuthState
 import io.github.jan.supabase.postgrest.Postgrest
@@ -53,7 +52,6 @@ class ProviderCredentialSyncService @Inject constructor(
     private val authManager: AuthManager,
     private val profileManager: ProfileManager,
     private val debridSettingsDataStore: DebridSettingsDataStore,
-    private val mdbListSettingsDataStore: MDBListSettingsDataStore,
     private val animeSkipSettingsDataStore: AnimeSkipSettingsDataStore,
     private val syncClientIdentity: SyncClientIdentity
 ) {
@@ -191,7 +189,6 @@ class ProviderCredentialSyncService @Inject constructor(
     private suspend fun currentSnapshot(profileId: Int): ProviderCredentialSnapshot {
         check(profileManager.activeProfileId.value == profileId)
         val debrid = debridSettingsDataStore.settings.first()
-        val mdbList = mdbListSettingsDataStore.settings.first()
         val animeSkipClientId = animeSkipSettingsDataStore.clientId.first()
         check(profileManager.activeProfileId.value == profileId)
         return ProviderCredentialSnapshot(
@@ -206,13 +203,6 @@ class ProviderCredentialSyncService @Inject constructor(
                         )
                     )
                 }
-                add(
-                    ProviderCredentialValue(
-                        provider = ProviderCredentialIds.MDBLIST,
-                        field = API_KEY_FIELD,
-                        value = mdbList.apiKey
-                    )
-                )
                 add(
                     ProviderCredentialValue(
                         provider = ProviderCredentialIds.ANIMESKIP,
@@ -231,9 +221,6 @@ class ProviderCredentialSyncService @Inject constructor(
                 credential.provider.startsWith("debrid:") -> {
                     val providerId = credential.provider.substringAfter("debrid:")
                     debridSettingsDataStore.setProviderApiKey(providerId, credential.value)
-                }
-                credential.provider == ProviderCredentialIds.MDBLIST -> {
-                    mdbListSettingsDataStore.setApiKey(credential.value)
                 }
                 credential.provider == ProviderCredentialIds.ANIMESKIP -> {
                     animeSkipSettingsDataStore.setClientId(credential.value)
@@ -261,9 +248,8 @@ class ProviderCredentialSyncService @Inject constructor(
                 .flatMapLatest { profileId ->
                     combine(
                         debridSettingsDataStore.settings,
-                        mdbListSettingsDataStore.settings,
                         animeSkipSettingsDataStore.clientId
-                    ) { debrid, mdbList, animeSkipClientId ->
+                    ) { debrid, animeSkipClientId ->
                         ProviderCredentialSnapshot(
                             profileId = profileId,
                             values = buildList {
@@ -276,13 +262,6 @@ class ProviderCredentialSyncService @Inject constructor(
                                         )
                                     )
                                 }
-                                add(
-                                    ProviderCredentialValue(
-                                        provider = ProviderCredentialIds.MDBLIST,
-                                        field = API_KEY_FIELD,
-                                        value = mdbList.apiKey
-                                    )
-                                )
                                 add(
                                     ProviderCredentialValue(
                                         provider = ProviderCredentialIds.ANIMESKIP,

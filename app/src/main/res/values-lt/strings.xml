@@ -418,7 +418,6 @@
     <string name="layout_custom">Pasirinktinis</string>
 
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList įvertinimai</string>
     <string name="mdblist_enable_title">Įjungti MDBList įvertinimus</string>
     <string name="mdblist_enable_subtitle">Gauti įvertinimus iš išorinių teikėjų išsamios informacijos ekrane</string>

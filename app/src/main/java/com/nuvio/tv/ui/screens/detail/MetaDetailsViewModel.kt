@@ -12,14 +12,12 @@ import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbMovieCollection
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.repository.AddonEpisodeAirDate
 import com.nuvio.tv.data.repository.ImdbEpisodeRatingsRepository
-import com.nuvio.tv.data.repository.MDBListRepository
 import com.nuvio.tv.data.repository.TraktCommentsService
 import com.nuvio.tv.data.repository.TraktRelatedService
 import com.nuvio.tv.data.repository.parseContentIds
@@ -34,8 +32,6 @@ import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.data.simkl.rewatchedCatalogueEpisodesOf
 import com.nuvio.tv.data.simkl.simklHistoryRewatchWasRecorded
 import com.nuvio.tv.core.tracking.toggleTrackingMembershipSelection
-import com.nuvio.tv.domain.model.MDBListRatings
-import com.nuvio.tv.domain.model.MDBListSettings
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaTrailer
 import com.nuvio.tv.domain.model.NextToWatch
@@ -106,8 +102,6 @@ class MetaDetailsViewModel @Inject constructor(
     private val tmdbService: TmdbService,
     private val tmdbMetadataService: TmdbMetadataService,
     private val imdbEpisodeRatingsRepository: ImdbEpisodeRatingsRepository,
-    private val mdbListRepository: MDBListRepository,
-    private val mdbListSettingsDataStore: MDBListSettingsDataStore,
     private val libraryRepository: LibraryRepository,
     private val watchProgressRepository: WatchProgressRepository,
     private val watchedItemsPreferences: WatchedItemsPreferences,
@@ -169,7 +163,6 @@ class MetaDetailsViewModel @Inject constructor(
     private var commentsJob: Job? = null
     private var commentsLoadMoreJob: Job? = null
     private var pendingDefaultLibraryToggle: LibraryEntryInput? = null
-    private var mdbListSettingsAtLoad: MDBListSettings? = null
 
     private var trailerDelayMs = 7000L
     private var trailerAutoplayEnabled = false
@@ -836,9 +829,6 @@ class MetaDetailsViewModel @Inject constructor(
     private fun loadMeta() {
         viewModelScope.launch {
             cancelCommentsRequests()
-            val mdbListSettings = mdbListSettingsDataStore.settings.first()
-            mdbListSettingsAtLoad = mdbListSettings
-            val isMdbListActive = mdbListRepository.isAvailable(mdbListSettings)
             _uiState.update {
                 it.copy(
                     isLoading = true,
@@ -846,8 +836,6 @@ class MetaDetailsViewModel @Inject constructor(
                     episodeImdbRatings = emptyMap(),
                     isEpisodeRatingsLoading = false,
                     episodeRatingsError = null,
-                    mdbListRatings = null,
-                    isMdbListRatingsActive = isMdbListActive,
                     tmdbRating = null,
                     moreLikeThis = emptyList(),
                     moreLikeThisSource = null,
@@ -1035,8 +1023,7 @@ class MetaDetailsViewModel @Inject constructor(
 
     private fun applyMeta(
         meta: Meta,
-        initialNextToWatch: NextToWatch?,
-        cachedMdbListRatings: CachedMdbListRatings?
+        initialNextToWatch: NextToWatch?
     ) {
         // Update the effective content ID so watch-progress observers pick up
         // the canonical ID (e.g. IMDB "tt0396375") instead of the navigation ID
@@ -1092,9 +1079,7 @@ class MetaDetailsViewModel @Inject constructor(
                 nextToWatch = effectiveNextToWatch,
                 error = null,
                 commentsEpisodeTarget = null,
-                shouldShowCommentsSection = traktCommentsEnabled && traktAuthenticated && supportsComments(meta),
-                mdbListRatings = cachedMdbListRatings?.ratings ?: it.mdbListRatings,
-                mdbListRatingOrder = cachedMdbListRatings?.order ?: it.mdbListRatingOrder
+                shouldShowCommentsSection = traktCommentsEnabled && traktAuthenticated && supportsComments(meta)
             )
         }
 
@@ -1121,13 +1106,9 @@ class MetaDetailsViewModel @Inject constructor(
             contentType = enriched.apiType
         )?.resolveForMeta(enriched)
 
-        // Home rows usually fetched this title's ratings already. Showing them with the meta avoids a second
-        // layout and draw of the hero when they would land a moment later, which froze a playing trailer.
-        val cachedMdbListRatings = if (isServerItem) null else cachedMdbListRatings(enriched)
         applyMeta(
             meta = withHandoffTrailer(enriched),
-            initialNextToWatch = cachedNextToWatch,
-            cachedMdbListRatings = cachedMdbListRatings
+            initialNextToWatch = cachedNextToWatch
         )
 
         val contentId = _effectiveContentId.value
@@ -1136,7 +1117,6 @@ class MetaDetailsViewModel @Inject constructor(
         // progress wait below, which can take long or never finish if the sync keeps failing.
         if (!isServerItem) {
             loadEpisodeRatingsAsync(enriched)
-            if (cachedMdbListRatings == null) viewModelScope.launch { loadMDBListRatings(enriched) }
         }
 
         // Wait for remote progress provider (Simkl/Trakt) to finish initial load.
@@ -1522,39 +1502,6 @@ class MetaDetailsViewModel @Inject constructor(
                     collectionName = collection.name ?: collectionName
                 )
             }
-        }
-    }
-
-    private fun cachedMdbListRatings(meta: Meta): CachedMdbListRatings? {
-        val settings = mdbListSettingsAtLoad ?: return null
-        val result = mdbListRepository.cachedRatingsForMeta(
-            meta = meta,
-            fallbackItemId = itemId,
-            fallbackItemType = itemType,
-            settings = settings
-        ) ?: return null
-        return CachedMdbListRatings(result.ratings, settings.enabledRatingOrder())
-    }
-
-    private class CachedMdbListRatings(val ratings: MDBListRatings, val order: List<String>)
-
-    private suspend fun loadMDBListRatings(meta: Meta) {
-        val settings = mdbListSettingsDataStore.settings.first()
-        val isMdbListActive = mdbListRepository.isAvailable(settings)
-        val ratingsResult = runCatching {
-            mdbListRepository.getRatingsForMeta(
-                meta = meta,
-                fallbackItemId = itemId,
-                fallbackItemType = itemType
-            )
-        }.getOrNull()
-
-        _uiState.update { state ->
-            state.copy(
-                mdbListRatings = ratingsResult?.ratings,
-                mdbListRatingOrder = settings.enabledRatingOrder(),
-                isMdbListRatingsActive = isMdbListActive
-            )
         }
     }
 
