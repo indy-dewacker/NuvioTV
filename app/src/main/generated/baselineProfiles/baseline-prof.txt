@@ -46198,8 +46198,6 @@ HSPLcom/nuvio/tv/core/di/NetworkModule_ProvideMoshiFactory;->provideMoshi()Lcom/
 HSPLcom/nuvio/tv/core/di/NetworkModule_ProvideOkHttpClientFactory;->provideOkHttpClient(Landroid/content/Context;)Lokhttp3/OkHttpClient;
 HSPLcom/nuvio/tv/core/di/NetworkModule_ProvidePlaybackReportsRetrofitFactory;->providePlaybackReportsRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 HSPLcom/nuvio/tv/core/di/NetworkModule_ProvideRetrofitFactory;->provideRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
-HSPLcom/nuvio/tv/core/di/NetworkModule_ProvideSimklApiClientFactory;->provideSimklApiClient(Lokhttp3/OkHttpClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lcom/nuvio/tv/data/simkl/SimklAuthStorage;)Lcom/nuvio/tv/data/simkl/SimklApiClient;
-HSPLcom/nuvio/tv/core/di/NetworkModule_ProvideSimklApiConfigurationFactory;->provideSimklApiConfiguration()Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;
 HSPLcom/nuvio/tv/core/di/NetworkModule_ProvideTmdbApiFactory;->provideTmdbApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/TmdbApi;
 HSPLcom/nuvio/tv/core/di/NetworkModule_ProvideTmdbRetrofitFactory;->provideTmdbRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 HSPLcom/nuvio/tv/core/di/NetworkModule_ProvideTrailerApiFactory;->provideTrailerApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/TrailerApi;
@@ -46222,8 +46220,6 @@ HSPLcom/nuvio/tv/core/di/NetworkModule;->provideOkHttpClient(Landroid/content/Co
 HSPLcom/nuvio/tv/core/di/NetworkModule;->provideOkHttpClient$lambda$1(Ljava/lang/String;Ljavax/net/ssl/SSLSession;)Z
 HSPLcom/nuvio/tv/core/di/NetworkModule;->providePlaybackReportsRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 HSPLcom/nuvio/tv/core/di/NetworkModule;->provideRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
-HSPLcom/nuvio/tv/core/di/NetworkModule;->provideSimklApiClient(Lokhttp3/OkHttpClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lcom/nuvio/tv/data/simkl/SimklAuthStorage;)Lcom/nuvio/tv/data/simkl/SimklApiClient;
-HSPLcom/nuvio/tv/core/di/NetworkModule;->provideSimklApiConfiguration()Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;
 HSPLcom/nuvio/tv/core/di/NetworkModule;->provideTmdbApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/TmdbApi;
 HSPLcom/nuvio/tv/core/di/NetworkModule;->provideTmdbRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 HSPLcom/nuvio/tv/core/di/NetworkModule;->provideTrailerApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/TrailerApi;
@@ -49454,14 +49450,6 @@ HSPLcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$fl
 HSPLcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$flatMapLatest$1;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 HSPLcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$flatMapLatest$1;->invoke(Lkotlinx/coroutines/flow/FlowCollector;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 HSPLcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$flatMapLatest$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-HSPLcom/nuvio/tv/data/simkl/SimklApiClient;-><init>(Lcom/nuvio/tv/data/simkl/SimklHttpEngine;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;)V
-HSPLcom/nuvio/tv/data/simkl/SimklApiClient;-><init>(Lcom/nuvio/tv/data/simkl/SimklHttpEngine;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-HSPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;-><clinit>()V
-HSPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-HSPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-HSPLcom/nuvio/tv/data/simkl/SimklApiMetadataKt;->defaultSimklApiConfiguration()Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;
-HSPLcom/nuvio/tv/data/simkl/SimklAuthRepository;-><init>(Lcom/nuvio/tv/data/simkl/SimklApiClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lcom/nuvio/tv/data/simkl/SimklAuthStorage;)V
-HSPLcom/nuvio/tv/data/simkl/SimklAuthRepository;-><init>(Lcom/nuvio/tv/data/simkl/SimklApiClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lcom/nuvio/tv/data/simkl/SimklAuthStorage;Lkotlin/jvm/functions/Function0;)V
 HSPLcom/nuvio/tv/data/trailer/InAppYouTubeExtractor;-><clinit>()V
 HSPLcom/nuvio/tv/data/trailer/InAppYouTubeExtractor;-><init>()V
 HSPLcom/nuvio/tv/data/trailer/InAppYouTubeExtractor$$ExternalSyntheticLambda0;-><init>()V
@@ -52463,7 +52451,6 @@ HSPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getGreen500-0d7_KjU()J
 HSPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getGreen700-0d7_KjU()J
 HSPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getImdb-0d7_KjU()J
 HSPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getInfo-0d7_KjU()J
-HSPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getMdblist-0d7_KjU()J
 HSPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getNeutral100-0d7_KjU()J
 HSPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getNeutral200-0d7_KjU()J
 HSPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getNeutral400-0d7_KjU()J
@@ -73930,7 +73917,6 @@ Lcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$combi
 Lcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$combine$1$3;
 Lcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$flatMapLatest$1;
 Lcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$flatMapLatest$2;
-Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;
 Lcom/nuvio/tv/data/trailer/InAppYouTubeExtractor;
 Lcom/nuvio/tv/data/trailer/InAppYouTubeExtractor$$ExternalSyntheticLambda0;
 Lcom/nuvio/tv/data/trailer/InAppYouTubeExtractor$$ExternalSyntheticLambda1;
@@ -125506,8 +125492,6 @@ HSPLcom/nuvio/tv/core/di/NetworkModule_ProvidePremiumizeApiFactory;->providePrem
 SPLcom/nuvio/tv/core/di/NetworkModule_ProvidePremiumizeRetrofitFactory;->providePremiumizeRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 HSPLcom/nuvio/tv/core/di/NetworkModule_ProvidePremiumizeRetrofitFactory;->providePremiumizeRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 SPLcom/nuvio/tv/core/di/NetworkModule_ProvideRetrofitFactory;->provideRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
-SPLcom/nuvio/tv/core/di/NetworkModule_ProvideSimklApiClientFactory;->provideSimklApiClient(Lokhttp3/OkHttpClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lcom/nuvio/tv/data/simkl/SimklAuthStorage;)Lcom/nuvio/tv/data/simkl/SimklApiClient;
-SPLcom/nuvio/tv/core/di/NetworkModule_ProvideSimklApiConfigurationFactory;->provideSimklApiConfiguration()Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;
 SPLcom/nuvio/tv/core/di/NetworkModule_ProvideTmdbApiFactory;->provideTmdbApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/TmdbApi;
 SPLcom/nuvio/tv/core/di/NetworkModule_ProvideTmdbRetrofitFactory;->provideTmdbRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 SPLcom/nuvio/tv/core/di/NetworkModule_ProvideTorboxApiFactory;->provideTorboxApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/TorboxApi;
@@ -125535,8 +125519,6 @@ SPLcom/nuvio/tv/core/di/NetworkModule;->providePlaybackReportsRetrofit(Lokhttp3/
 SPLcom/nuvio/tv/core/di/NetworkModule;->providePremiumizeApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/PremiumizeApi;
 SPLcom/nuvio/tv/core/di/NetworkModule;->providePremiumizeRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 SPLcom/nuvio/tv/core/di/NetworkModule;->provideRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
-SPLcom/nuvio/tv/core/di/NetworkModule;->provideSimklApiClient(Lokhttp3/OkHttpClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lcom/nuvio/tv/data/simkl/SimklAuthStorage;)Lcom/nuvio/tv/data/simkl/SimklApiClient;
-SPLcom/nuvio/tv/core/di/NetworkModule;->provideSimklApiConfiguration()Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;
 SPLcom/nuvio/tv/core/di/NetworkModule;->provideTmdbApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/TmdbApi;
 SPLcom/nuvio/tv/core/di/NetworkModule;->provideTmdbRetrofit(Lokhttp3/OkHttpClient;Lcom/squareup/moshi/Moshi;)Lretrofit2/Retrofit;
 SPLcom/nuvio/tv/core/di/NetworkModule;->provideTorboxApi(Lretrofit2/Retrofit;)Lcom/nuvio/tv/data/remote/api/TorboxApi;
@@ -128763,9 +128745,7 @@ HSPLcom/nuvio/tv/data/repository/RemoteProgressWriteDeduplicator;-><clinit>()V
 HSPLcom/nuvio/tv/data/repository/RemoteProgressWriteDeduplicator;-><init>(J)V
 HSPLcom/nuvio/tv/data/repository/RemoteProgressWriteDeduplicator;-><init>(JILkotlin/jvm/internal/DefaultConstructorMarker;)V
 SPLcom/nuvio/tv/data/repository/SimklIdResolver;-><clinit>()V
-SPLcom/nuvio/tv/data/repository/SimklIdResolver;-><init>(Lokhttp3/OkHttpClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;)V
 HSPLcom/nuvio/tv/data/repository/SimklIdResolver;-><clinit>()V
-HSPLcom/nuvio/tv/data/repository/SimklIdResolver;-><init>(Lokhttp3/OkHttpClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;)V
 SPLcom/nuvio/tv/data/repository/SimklIdResolver$Companion;-><init>()V
 SPLcom/nuvio/tv/data/repository/SimklIdResolver$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 HSPLcom/nuvio/tv/data/repository/SimklIdResolver$Companion;-><init>()V
@@ -128841,20 +128821,6 @@ SPLcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$com
 SPLcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$combine$1$3;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 SPLcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$combine$1$3;->invoke(Lkotlinx/coroutines/flow/FlowCollector;[Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 SPLcom/nuvio/tv/data/repository/WatchProgressRepositoryImpl$special$$inlined$combine$1$3;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-SPLcom/nuvio/tv/data/simkl/SimklApiClient;-><init>(Lcom/nuvio/tv/data/simkl/SimklHttpEngine;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;)V
-SPLcom/nuvio/tv/data/simkl/SimklApiClient;-><init>(Lcom/nuvio/tv/data/simkl/SimklHttpEngine;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-SPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;-><clinit>()V
-SPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-SPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-SPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;->getAppName()Ljava/lang/String;
-SPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;->getAppVersion()Ljava/lang/String;
-SPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;->getClientId()Ljava/lang/String;
-HSPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;->getAppName()Ljava/lang/String;
-HSPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;->getAppVersion()Ljava/lang/String;
-HSPLcom/nuvio/tv/data/simkl/SimklApiConfiguration;->getClientId()Ljava/lang/String;
-SPLcom/nuvio/tv/data/simkl/SimklApiMetadataKt;->defaultSimklApiConfiguration()Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;
-SPLcom/nuvio/tv/data/simkl/SimklAuthRepository;-><init>(Lcom/nuvio/tv/data/simkl/SimklApiClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lcom/nuvio/tv/data/simkl/SimklAuthStorage;)V
-SPLcom/nuvio/tv/data/simkl/SimklAuthRepository;-><init>(Lcom/nuvio/tv/data/simkl/SimklApiClient;Lcom/nuvio/tv/data/simkl/SimklApiConfiguration;Lcom/nuvio/tv/data/simkl/SimklAuthStorage;Lkotlin/jvm/functions/Function0;)V
 SPLcom/nuvio/tv/di/PluginModule_ProvidePluginManagerFactory;->providePluginManager(Lcom/nuvio/tv/data/local/PluginDataStore;Lcom/nuvio/tv/core/plugin/PluginRuntime;Lcom/nuvio/tv/core/sync/PluginSyncService;Lcom/nuvio/tv/core/auth/AuthManager;Lcom/nuvio/tv/core/plugin/cloudstream/ExternalRepoParser;Lcom/nuvio/tv/core/plugin/cloudstream/ExternalExtensionLoader;Lcom/nuvio/tv/core/plugin/cloudstream/ExternalExtensionRunner;)Lcom/nuvio/tv/core/plugin/PluginManager;
 SPLcom/nuvio/tv/di/PluginModule_ProvidePluginRuntimeFactory;->providePluginRuntime()Lcom/nuvio/tv/core/plugin/PluginRuntime;
 SPLcom/nuvio/tv/di/PluginModule;-><clinit>()V
@@ -130621,7 +130587,6 @@ SPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getGreen500-0d7_KjU()J
 SPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getGreen700-0d7_KjU()J
 SPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getImdb-0d7_KjU()J
 SPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getInfo-0d7_KjU()J
-SPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getMdblist-0d7_KjU()J
 SPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getNeutral100-0d7_KjU()J
 SPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getNeutral200-0d7_KjU()J
 SPLcom/nuvio/tv/ui/theme/NuvioPrimitives;->getNeutral400-0d7_KjU()J

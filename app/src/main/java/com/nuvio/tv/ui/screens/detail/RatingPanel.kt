@@ -221,8 +221,7 @@ internal fun trackingProviderName(provider: TrackingProviderId): String =
     stringResource(trackingProviderNameRes(provider))
 
 internal fun trackingProviderNameRes(provider: TrackingProviderId): Int = when (provider) {
-    TrackingProviderId.SIMKL -> R.string.simkl_name
-    else -> R.string.anilist_name
+    TrackingProviderId.ANILIST -> R.string.anilist_name
 }
 
 internal fun formatRating(value: Double): String =

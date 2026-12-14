@@ -685,7 +685,7 @@ private fun MetaInfoRow(
     val shouldShowTmdbRating = tmdbRating != null
     val tmdbModel = remember(context) {
         ImageRequest.Builder(context)
-            .data(com.nuvio.tv.R.raw.mdblist_tmdb)
+            .data(com.nuvio.tv.R.raw.tmdb_logo)
             .build()
     }
     val ageRatingBadge = remember(meta.ageRating) {

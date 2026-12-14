@@ -3,21 +3,30 @@ package com.nuvio.tv.core.tracking
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TrackingProviderRegistryTest {
     @Test
-    fun `registry order is deterministic and capability lookup requires connection`() {
-        val simkl = FakeProvider(TrackingProviderId.SIMKL, authenticated = true, scrobble = true)
-        val mdblist = FakeProvider(TrackingProviderId.MDBLIST, authenticated = false, scrobble = true)
-        val registry = TrackingProviderRegistry(listOf(simkl, mdblist))
+    fun `capability lookup requires connection`() {
+        val connected = TrackingProviderRegistry(listOf(FakeProvider(TrackingProviderId.ANILIST, authenticated = true, scrobble = true)))
+        val disconnected = TrackingProviderRegistry(listOf(FakeProvider(TrackingProviderId.ANILIST, authenticated = false, scrobble = true)))
 
-        assertEquals(listOf(TrackingProviderId.SIMKL, TrackingProviderId.MDBLIST), registry.providers().map { it.descriptor.id })
-        assertEquals(setOf(TrackingProviderId.SIMKL), registry.connectedProviderIds())
-        assertEquals(listOf(TrackingProviderId.SIMKL), registry.connectedScrobblers().map { it.providerId })
-        assertFalse(registry.isAuthenticated(TrackingProviderId.MDBLIST))
-        assertTrue(registry.isAuthenticated(TrackingProviderId.SIMKL))
+        assertEquals(setOf(TrackingProviderId.ANILIST), connected.connectedProviderIds())
+        assertEquals(listOf(TrackingProviderId.ANILIST), connected.connectedScrobblers().map { it.providerId })
+        assertTrue(connected.isAuthenticated(TrackingProviderId.ANILIST))
+        assertEquals(emptySet<TrackingProviderId>(), disconnected.connectedProviderIds())
+        assertEquals(emptyList<TrackingProviderId>(), disconnected.connectedScrobblers().map { it.providerId })
+        assertFalse(disconnected.isAuthenticated(TrackingProviderId.ANILIST))
+    }
+
+    @Test
+    fun `removed trackers are not provider ids`() {
+        assertNull(TrackingProviderId.fromStorage("trakt"))
+        assertNull(TrackingProviderId.fromStorage("simkl"))
+        assertNull(TrackingProviderId.fromStorage("mdblist"))
+        assertEquals(listOf(TrackingProviderId.ANILIST), TrackingProviderId.entries)
     }
 
     @Test
@@ -27,7 +36,7 @@ class TrackingProviderRegistryTest {
     }
 
     @Test
-    fun `registry lists the AniList provider last`() = kotlinx.coroutines.test.runTest {
+    fun `registry lists the AniList provider`() = kotlinx.coroutines.test.runTest {
         val aniList = com.nuvio.tv.data.anilist.AniListTrackingProvider(
             authRepository = object : com.nuvio.tv.data.anilist.AniListAuthRepository {
                 override val state = MutableStateFlow<com.nuvio.tv.data.anilist.AniListAuthState>(
@@ -43,13 +52,11 @@ class TrackingProviderRegistryTest {
             scrobbler = com.nuvio.tv.data.anilist.NoOpAniListScrobbler(),
             scope = backgroundScope
         )
-        val registry = TrackingProviderRegistry(
-            listOf(aniList, FakeProvider(TrackingProviderId.MDBLIST, authenticated = true))
-        )
+        val registry = TrackingProviderRegistry(listOf(aniList))
 
         val providers = registry.providers()
 
-        assertEquals(listOf(TrackingProviderId.MDBLIST, TrackingProviderId.ANILIST), providers.map { it.descriptor.id })
+        assertEquals(listOf(TrackingProviderId.ANILIST), providers.map { it.descriptor.id })
         assertEquals("AniList", providers.last().descriptor.displayName)
     }
 
@@ -57,8 +64,8 @@ class TrackingProviderRegistryTest {
     fun `registry rejects duplicate provider ids`() {
         TrackingProviderRegistry(
             listOf(
-                FakeProvider(TrackingProviderId.MDBLIST, authenticated = true),
-                FakeProvider(TrackingProviderId.MDBLIST, authenticated = false)
+                FakeProvider(TrackingProviderId.ANILIST, authenticated = true),
+                FakeProvider(TrackingProviderId.ANILIST, authenticated = false)
             )
         )
     }

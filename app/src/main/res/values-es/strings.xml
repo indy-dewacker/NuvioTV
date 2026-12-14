@@ -92,14 +92,12 @@
     <string name="web_import_error_source_invalid_format">Colección \"{collection}\", carpeta \"{folder}\", fuente {index}: formato no válido</string>
     <string name="web_import_error_source_missing_addon_fields">Colección \"{collection}\", carpeta \"{folder}\", fuente {index}: faltan campos obligatorios (addonId, type, catalogId)</string>
     <string name="web_import_error_source_missing_tmdb_type">Colección \"{collection}\", carpeta \"{folder}\", fuente {index}: falta el tipo de fuente TMDB</string>
-    <string name="web_import_error_source_missing_trakt_id">Colección \"{collection}\", carpeta \"{folder}\", fuente {index}: falta el ID de lista de Trakt</string>
     <string name="web_import_success">Se importaron {count} colección(es). Revísalas y pulsa Guardar cambios para aplicarlas.</string>
     <string name="web_import_invalid_json">JSON no válido</string>
 
     <string name="home_no_addons">No hay complementos instalados. Instala uno para empezar.</string>
     <string name="home_no_catalog_addons">No hay complementos de catálogo instalados. Instala un complemento de catálogo para ver contenido.</string>
     <string name="auth_notice_nuvio_logged_out">Has sido desconectado de Nuvio. Por favor, inicia sesión de nuevo.</string>
-    <string name="auth_notice_trakt_logged_out">Has sido desconectado de Trakt. Por favor, reconéctate.</string>
     <string name="error_generic">Ha ocurrido un error</string>
 
     <string name="action_retry">Reintentar</string>
@@ -408,16 +406,10 @@
     <string name="licenses_attributions_nuvio_body">El código fuente y los términos de la licencia están disponibles en el repositorio del proyecto. Con licencia GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio usa la API de TMDB para metadatos de películas y series, ilustraciones, tráilers, elenco, detalles de producción, colecciones y recomendaciones. Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB.</string>
-    <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">Nuvio se conecta a Trakt para autenticación de cuenta, historial de visualización, sincronización de progreso, datos de biblioteca, calificaciones, listas y comentarios. Nuvio no está afiliado ni respaldado por Trakt.</string>
-    <string name="licenses_attributions_simkl_title">Simkl</string>
-    <string name="licenses_attributions_simkl_body">Nuvio se conecta a Simkl para autenticación de cuenta, listas de deseos, historial de visualización, progreso de reproducción y scrobbling. Los datos de seguimiento de películas, series y anime los proporciona Simkl. Nuvio no está afiliado ni respaldado por Simkl.</string>
     <string name="licenses_attributions_premiumize_title">Premiumize</string>
     <string name="licenses_attributions_premiumize_body">Nuvio se conecta a Premiumize para autenticación de cuenta, acceso a la biblioteca en la nube, comprobaciones de caché y funciones de reproducción en la nube. Nuvio no está afiliado ni respaldado por Premiumize.</string>
     <string name="licenses_attributions_torbox_title">TorBox</string>
     <string name="licenses_attributions_torbox_body">Nuvio se conecta a TorBox para autenticación de cuenta, acceso a la biblioteca en la nube, comprobaciones de caché y funciones de reproducción en la nube. Nuvio no está afiliado ni respaldado por TorBox.</string>
-    <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">Nuvio usa MDBList para calificaciones, historial de visualización y seguimiento de reproducción. Nuvio no está afiliado ni respaldado por MDBList.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio usa la API de IntroDB para marcas de tiempo de introducción, resumen, créditos y avance proporcionadas por la comunidad, utilizadas por los controles de salto. Nuvio no está afiliado ni respaldado por IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -440,23 +432,12 @@
     <string name="settings_plugins_subtitle">Repositorios y proveedores</string>
     <string name="settings_integration">Integraciones</string>
     <string name="settings_playback">Reproducción</string>
-    <string name="settings_trakt_subtitle">Abre la pantalla de conexión de Trakt</string>
     <string name="settings_tracking_title">Seguimiento</string>
     <string name="settings_tracking_description">Conecta proveedores de seguimiento y elige cuál impulsa tu Biblioteca y Continuar viendo.</string>
     <string name="tracking_accounts_title">Cuentas</string>
     <string name="tracking_accounts_subtitle">Conecta y administra servicios de seguimiento</string>
     <string name="tracking_sources_title">Fuentes</string>
     <string name="tracking_sources_subtitle">Elige de dónde lee Nuvio tu biblioteca y tu progreso de visualización. La reproducción hace scrobbling en todos los servicios conectados.</string>
-    <string name="tracking_trakt_features_title">Funciones de Trakt</string>
-    <string name="tracking_trakt_features_subtitle">Historial, reseñas y recomendaciones específicas de Trakt</string>
-    <string name="tracking_simkl_features_title">Funciones de Simkl</string>
-    <string name="tracking_simkl_features_subtitle">Ajustes específicos de Simkl</string>
-    <string name="tracking_simkl_anime_id_title">Preferencia de ID de anime</string>
-    <string name="tracking_simkl_anime_id_subtitle">Controla cómo se identifican las series de anime. Elegir MAL o Kitsu da a cada temporada su propia entrada en lugar de agruparlas bajo un mismo ID de IMDB.</string>
-    <string name="tracking_simkl_anime_id_imdb">Preferir IMDB</string>
-    <string name="tracking_simkl_anime_id_mal">Preferir MyAnimeList</string>
-    <string name="tracking_simkl_anime_id_kitsu">Preferir Kitsu</string>
-    <string name="tracking_simkl_anime_id_tvdb">Preferir TVDB</string>
     <string name="tracking_status_connected">Conectado</string>
     <string name="tracking_status_disconnected">No conectado</string>
     <string name="tracking_status_waiting">Esperando aprobación</string>
@@ -465,9 +446,6 @@
     <string name="tracking_connecting_provider">Iniciando conexión con %1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Elige el servicio que Nuvio usa para reanudar y Continuar viendo. El scrobbling permanece activo en todos los servicios conectados.</string>
     <string name="tracking_library_source_dialog_subtitle">Elige el servicio que Nuvio lee para tu Biblioteca. La reproducción hace scrobbling en todos los servicios conectados.</string>
-    <string name="tracking_trakt_progress_required">Disponible cuando Trakt es la fuente de progreso de visualización</string>
-    <string name="trakt_name">Trakt</string>
-    <string name="simkl_name">Simkl</string>
     <string name="settings_network">Velocidad de red</string>
     <string name="settings_network_subtitle">Diagnóstico de latencia y descarga</string>
     <string name="settings_advanced">Avanzado</string>
@@ -476,7 +454,6 @@
     <string name="experience_mode_advanced">Avanzado</string>
     <string name="experience_mode_choose_title">Elige tu experiencia de Nuvio</string>
     <string name="experience_mode_choose_subtitle">Empieza de forma sencilla o desbloquea todas las personalizaciones. Puedes cambiar cuando quieras.</string>
-    <string name="experience_mode_essential_card_subtitle">Configuración enfocada, complementos, aspectos básicos de reproducción, Trakt y ajustes de cuenta.</string>
     <string name="experience_mode_advanced_card_subtitle">Ajustes completos, controles de diseño, orden de catálogo, colecciones, complementos y diagnóstico.</string>
     <string name="experience_mode_group_title">Modo de experiencia</string>
     <string name="essential_addon_continue_for_now">Continuar por ahora</string>
@@ -594,9 +571,7 @@
     <string name="account_stat_progress">progreso</string>
     <string name="account_stat_watched">visto</string>
     <string name="settings_integrations_section">Integraciones</string>
-    <string name="settings_integrations_section_subtitle">Gestionar integraciones disponibles</string>
     <string name="settings_tmdb_subtitle">Controles de enriquecimiento de metadatos</string>
-    <string name="settings_mdblist_subtitle">Proveedores de calificaciones externas</string>
     <string name="settings_animeskip_subtitle">Marcas de tiempo de salto de intro/outro de anime</string>
     <string name="settings_debrid_subtitle">Fuentes experimentales de cuentas en la nube</string>
 
@@ -965,7 +940,6 @@
     <string name="layout_section_detail_desc">Configuración para pantallas de detalles y episodios.</string>
     <string name="layout_overall_ratings">Calificaciones generales</string>
     <string name="layout_overall_ratings_sub_on">Se muestran las calificaciones estándar y de TMDB.</string>
-    <string name="layout_overall_ratings_sub_off">Las calificaciones estándar y de TMDB están ocultas. La configuración de proveedor de MDBList tiene prioridad en las páginas de detalles.</string>
     <string name="layout_episode_ratings">Calificaciones de episodios</string>
     <string name="layout_episode_ratings_sub">Elige qué calificaciones de episodios son visibles.</string>
     <string name="layout_ratings_show">Mostrar</string>
@@ -1128,64 +1102,6 @@
     <string name="web_custom_poster_placeholders_info">Marcadores de posición: {id} pasa todos los IDs de contenido. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} apuntan a un único tipo de ID; si no está disponible, se conserva el póster original. {imdb_id|tmdb_id|kitsu_id} declara los tipos de ID admitidos; se usa el que coincida, o se conserva el póster original. Añade ? para hacer que un marcador de posición sea opcional, resolviéndose a vacío en lugar de omitirse: {imdb_id?}. Otros marcadores de posición: {id_type}, {typed_id}, {type}, {shape}.</string>
 
 
-    <string name="mdblist_name">MDBList</string>
-    <string name="mdblist_tracking_description">Sincroniza el historial de visualización y el progreso de reproducción entre dispositivos</string>
-    <string name="mdblist_connected_as">Conectado como %1$s</string>
-    <string name="mdblist_account_fallback">Usuario de MDBList</string>
-    <string name="mdblist_insufficient_scope">MDBList no concedió permiso para actualizar el historial de visualización. Vuelve a conectar y permite el acceso de escritura.</string>
-    <string name="mdblist_awaiting_instruction">Escanea el código QR o introduce este código en la dirección de abajo.</string>
-    <string name="mdblist_qr_description">Código QR para conectar tu cuenta de MDBList</string>
-    <string name="mdblist_status_enter_code">Aprueba la conexión en tu cuenta de MDBList.</string>
-    <string name="mdblist_status_syncing">Sincronizando historial de visualización y progreso de reproducción…</string>
-    <string name="mdblist_last_synced">Última sincronización: %1$s</string>
-    <string name="mdblist_disconnect_title">¿Desconectar MDBList?</string>
-    <string name="mdblist_disconnect_subtitle">Deja de enviar actualizaciones de visualización desde este perfil. Tu historial de MDBList se conserva.</string>
-    <string name="mdblist_missing_client">La conexión con MDBList no está disponible en esta compilación.</string>
-    <string name="mdblist_invalid_response">MDBList devolvió una respuesta incompleta. Inténtalo de nuevo.</string>
-    <string name="mdblist_code_expired">Este código ha caducado. Inténtalo de nuevo para obtener un código nuevo.</string>
-    <string name="mdblist_access_denied">La conexión fue rechazada. Inténtalo de nuevo para conectar tu cuenta.</string>
-    <string name="mdblist_authorization_revoked">Tu conexión con MDBList ha caducado o ha sido revocada. Vuelve a conectar para reanudar la sincronización.</string>
-    <string name="mdblist_unavailable">No se pudo sincronizar con MDBList. Inténtalo de nuevo.</string>
-    <string name="mdblist_rate_limited">Se ha alcanzado el límite de solicitudes de MDBList. La sincronización se reanudará cuando se restablezca el límite.</string>
-    <string name="mdblist_revoke_failed">Desconectado en este dispositivo. Elimina esta aplicación en la configuración de tu cuenta de MDBList para revocar su acceso.</string>
-    <string name="mdblist_title">Calificaciones de MDBList</string>
-    <string name="mdblist_enable_title">Habilitar calificaciones de MDBList</string>
-    <string name="mdblist_enable_subtitle">Obtén calificaciones de proveedores externos en pantalla de detalles de metadatos</string>
-    <string name="mdblist_api_key_title">Clave API</string>
-    <string name="mdblist_api_key_subtitle">Requerido para obtener calificaciones de MDBList</string>
-    <string name="mdblist_ratings_credentials_subtitle">Usa tu cuenta de MDBList conectada en Seguimiento, o introduce una clave API independiente para las calificaciones.</string>
-    <string name="mdblist_ratings_connected_account">Usando cuenta conectada</string>
-    <string name="mdblist_ratings_key_override_subtitle">Una clave API anula tu cuenta conectada para las calificaciones. Límpiala para volver a usar la cuenta conectada.</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">Mostrar puntuación de Trakt</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">Mostrar puntuación de IMDb (y ocultar línea de IMDb predeterminada cuando esté disponible)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">Mostrar puntuación de TMDB</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">Mostrar puntuación de Letterboxd</string>
-    <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-    <string name="mdblist_tomatoes_subtitle">Mostrar puntuación de críticos</string>
-    <string name="mdblist_audience_title">Puntuación de audiencia</string>
-    <string name="mdblist_audience_subtitle">Mostrar puntuación de audiencia</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">Mostrar puntuación de Metacritic</string>
-    <string name="mdblist_mal_title">MyAnimeList</string>
-    <string name="mdblist_mal_subtitle">Mostrar puntuación de MyAnimeList</string>
-    <string name="mdblist_show_on_hero_title">Usar valoraciones en la cabecera</string>
-    <string name="mdblist_show_on_hero_subtitle">Muestra las valoraciones de MDBList en el carrusel de cabecera (moderno y clásico/cuadrícula)</string>
-    <string name="mdblist_rating_order_title">Orden de valoraciones</string>
-    <string name="mdblist_dialog_title">Clave API de MDBList</string>
-    <string name="mdblist_dialog_subtitle">Introduce tu clave API para obtener calificaciones externas</string>
-    <string name="mdblist_dialog_placeholder">Introduce clave API de MDBList</string>
-    <string name="mdblist_not_set">No configurado</string>
-    <string name="mdblist_invalid_api_key">Clave API de MDBList inválida</string>
-    <string name="mdblist_library_lists">Listas de la biblioteca</string>
-    <string name="mdblist_library_lists_description">Elige qué listas de MDBList aparecen en la Biblioteca y en Administrar listas. La lista de seguimiento se muestra siempre.</string>
-    <string name="mdblist_library_lists_empty">Aún no se han encontrado listas en tu cuenta de MDBList. Sincroniza para cargarlas.</string>
-    <string name="mdblist_library_lists_summary">%1$d de %2$d mostradas</string>
-    <string name="tracking_mdblist_features_title">Funciones de MDBList</string>
-    <string name="tracking_mdblist_features_subtitle">Ajustes específicos de MDBList</string>
 
     <string name="debrid_title">Servicios conectados</string>
     <string name="debrid_subtitle">Conecta cuentas para acceso a enlaces y biblioteca</string>
@@ -1400,11 +1316,6 @@
 
     <string name="tmdb_language_dialog_title">Idioma de TMDB</string>
 
-    <string name="trakt_description">Sincroniza tu lista de deseos, progreso de visualización, continuar viendo, scrobbles y listas personales con Trakt.</string>
-    <string name="trakt_connected_as">Conectado como %1$s</string>
-    <string name="trakt_account_login">Inicio de sesión de cuenta</string>
-    <string name="trakt_awaiting_instruction">Ve a trakt.tv/activate e introduce este código:</string>
-    <string name="trakt_waiting_approval">Esperando aprobación…</string>
     <string name="qr_login_approved">Inicio de sesión aprobado. Finalizando acceso…</string>
     <string name="qr_login_pending">Esperando aprobación en tu teléfono…</string>
     <string name="qr_login_expired">Inicio de sesión con QR expirado. Genera un nuevo código.</string>
@@ -1415,55 +1326,6 @@
     <string name="qr_login_signing_in">Iniciando sesión…</string>
     <string name="qr_login_success">Sesión iniciada correctamente</string>
     <string name="qr_login_exchange_failed">No se pudo completar el inicio de sesión con QR</string>
-    <string name="trakt_code_expires">El código caduca en %1$s</string>
-    <string name="trakt_token_refreshes">El token de acceso de Trakt se actualiza en %1$s</string>
-    <string name="trakt_login_instruction">Presiona Iniciar sesión para comenzar la autenticación de dispositivo de Trakt. Un código QR aparecerá aquí.</string>
-    <string name="trakt_missing_credentials">Falta TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET en local.properties.</string>
-    <string name="trakt_watch_progress_title">Progreso de visualización</string>
-    <string name="trakt_watch_progress_subtitle">Elige qué fuente de progreso impulsa la reanudación y continuar viendo</string>
-    <string name="trakt_watch_progress_dialog_title">Progreso de visualización</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Elige si la reanudación y continuar viendo deben usar Trakt o Nuvio Sync mientras el scrobbling de Trakt permanece activo.</string>
-    <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
-    <string name="trakt_library_source_title">Fuente de biblioteca</string>
-    <string name="trakt_library_source_subtitle">Elige de qué fuente lee Nuvio tu biblioteca</string>
-    <string name="trakt_library_source_dialog_title">Fuente de biblioteca</string>
-    <string name="trakt_library_source_dialog_subtitle">Elige dónde guardar y administrar los elementos de tu biblioteca</string>
-    <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Biblioteca de Nuvio</string>
-    <string name="trakt_library_source_trakt_selected">Biblioteca de Trakt seleccionada</string>
-    <string name="trakt_library_source_nuvio_selected">Biblioteca de Nuvio seleccionada</string>
-    <string name="trakt_setting_on">Activado</string>
-    <string name="trakt_setting_off">Desactivado</string>
-    <string name="trakt_watch_progress_trakt_selected">Fuente de progreso de visualización establecida en Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Fuente de progreso de visualización establecida en Nuvio Sync</string>
-    <string name="trakt_continue_watching_window">Ventana de continuar viendo</string>
-    <string name="trakt_continue_watching_subtitle">Historial de Trakt considerado para continuar viendo</string>
-    <string name="trakt_unaired_next_up">Episodios siguientes sin transmitir</string>
-    <string name="trakt_unaired_next_up_subtitle">Muestra próximos episodios antes de que se transmitan</string>
-    <string name="trakt_unaired_shown">Mostrado</string>
-    <string name="trakt_unaired_hidden">Oculto</string>
-    <string name="trakt_unaired_now_shown">Los episodios siguientes sin transmitir ahora se muestran</string>
-    <string name="trakt_unaired_now_hidden">Los episodios siguientes sin transmitir ahora están ocultos</string>
-    <string name="trakt_cached_label">En caché</string>
-    <string name="trakt_stat_movies">Películas</string>
-    <string name="trakt_stat_shows">Series</string>
-    <string name="trakt_stat_episodes">Episodios</string>
-    <string name="trakt_stat_watched_hours">Horas vistas</string>
-    <string name="trakt_disconnect">Desconectar</string>
-    <string name="trakt_disconnect_title">¿Desconectar Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Esto desconectará tu cuenta de Trakt de Nuvio.</string>
-    <string name="trakt_login">Iniciar sesión</string>
-    <string name="trakt_retry">Reintentar</string>
-    <string name="trakt_back">Atrás</string>
-    <string name="trakt_cw_window_title">Ventana de continuar viendo</string>
-    <string name="trakt_cw_window_subtitle">Elige cuánta actividad de Trakt debe aparecer en continuar viendo.</string>
-    <string name="trakt_unaired_dialog_title">Episodios siguientes sin transmitir</string>
-    <string name="trakt_unaired_dialog_subtitle">Elige si Continuar viendo debe incluir próximos episodios antes del lanzamiento.</string>
-    <string name="trakt_show_unaired">Mostrar episodios sin transmitir</string>
-    <string name="trakt_hide_unaired">Ocultar episodios sin transmitir</string>
-    <string name="trakt_all_history">Todo el historial</string>
-    <string name="trakt_days_format">%1$d días</string>
 
     <string name="debug_title">Depuración</string>
     <string name="debug_subtitle">Herramientas de desarrollador y marcas de características (solo compilaciones de depuración)</string>
@@ -1610,7 +1472,6 @@
     <string name="essential_addon_setup_subtitle">Instala un complemento para empezar a reproducir contenido. Puedes añadir más complementos más tarde desde Complementos.</string>
     <string name="essential_addon_show_qr">Mostrar código QR</string>
     <!-- Collection editor fallbacks -->
-    <string name="collection_editor_no_trakt_lists_found">No se encontraron listas de Trakt</string>
     <string name="collection_editor_untitled_folder">Sin título</string>
     <string name="collection_editor_untitled_collection">Colección sin título</string>
     <!-- AddonManagerScreen -->
@@ -1960,7 +1821,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="search_no_results_subtitle">Prueba a buscar con otras palabras clave</string>
     <string name="search_error_no_catalogs">No se encontraron catálogos con búsqueda en los complementos instalados</string>
 
-    <string name="library_syncing">Sincronizando biblioteca de Trakt\u2026</string>
     <string name="library_title">Biblioteca</string>
     <string name="library_filter_list">Lista</string>
     <string name="library_filter_type">Tipo</string>
@@ -2013,7 +1873,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="genre_sporting_event">Evento deportivo</string>
     <string name="genre_superhero">Superhéroes</string>
     <string name="genre_suspense">Suspense</string>
-    <string name="library_sort_trakt_order">Orden de Trakt</string>
     <string name="library_sort_provider_order">Orden del proveedor</string>
     <string name="library_sort_added_desc">Añadido ↓</string>
     <string name="library_sort_added_asc">Añadido ↑</string>
@@ -2023,7 +1882,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="library_sort_title_desc">Título Z-A</string>
     <string name="library_error_sort_failed">No se pudo cargar el orden. Se muestra el orden del proveedor.</string>
     <string name="library_manage_lists">Administrar listas</string>
-    <string name="library_manage_trakt_lists">Administrar listas de Trakt</string>
     <string name="library_no_lists">Sin listas personales aún.</string>
     <string name="library_list_create">Crear</string>
     <string name="library_list_edit">Editar</string>
@@ -2036,11 +1894,9 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="library_list_description_label">Descripción</string>
     <string name="library_list_privacy">Privacidad</string>
     <string name="library_delete_title">¿Eliminar esta lista?</string>
-    <string name="library_delete_subtitle">Esto elimina la lista y todos los elementos de la lista de Trakt.</string>
     <string name="library_delete_confirm">Eliminar</string>
     <string name="library_source_local">LOCAL</string>
     <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">Guardado</string>
     <string name="library_source_cloud">Nube</string>
     <string name="library_watchlist">Lista de deseos</string>
@@ -2051,10 +1907,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="library_status_dropped">Abandonado</string>
     <string name="library_syncing_library">Sincronizando biblioteca\u2026</string>
     <string name="library_type_all">Todos</string>
-    <string name="library_empty_trakt_not_auth_title">Trakt no conectado</string>
-    <string name="library_empty_trakt_not_auth_subtitle">Conecta tu cuenta de Trakt en Configuración para ver tu biblioteca de Trakt</string>
-    <string name="library_empty_simkl_not_auth_title">Simkl no conectado</string>
-    <string name="library_empty_simkl_not_auth_subtitle">Conecta tu cuenta de Simkl en Configuración para ver tu biblioteca de Simkl</string>
     <string name="library_list_create_dialog_title">Crear lista</string>
     <string name="library_list_edit_dialog_title">Editar lista</string>
     <string name="library_sync_btn">Sincronizar</string>
@@ -2281,7 +2133,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
 
     <!-- AccountScreen -->
     <string name="account_title">Cuenta</string>
-    <string name="account_sign_in_description">Inicia sesión para sincronizar tu biblioteca, progreso de visualización, complementos y complementos en dispositivos. La sincronización de biblioteca y progreso de visualización solo ocurre cuando Trakt no está conectado.</string>
     <string name="account_sync_code_title">Código de sincronización</string>
     <string name="account_sync_code_description">Sincroniza entre dispositivos sin crear una cuenta.</string>
     <string name="account_linked_devices">Dispositivos vinculados (%1$d)</string>
@@ -2362,30 +2213,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="plugin_repo_removed">Repositorio eliminado</string>
     <string name="plugin_repo_refreshed">Repositorio actualizado</string>
 
-    <!-- Trakt errors -->
 
-    <string name="trakt_error_code_expired">El código de dispositivo caducó. Empieza de nuevo.</string>
-    <string name="trakt_error_code_used">El código de dispositivo ya fue usado. Empieza de nuevo.</string>
-    <string name="trakt_error_denied">Autorización denegada en Trakt.</string>
-    <string name="trakt_error_missing_credentials">Faltan las credenciales de TRAKT</string>
-    <string name="trakt_error_network_retry">Error de red, inténtalo de nuevo</string>
-    <string name="trakt_error_network_will_retry">Error de red, se reintentará</string>
-    <string name="trakt_error_rate_limited_minutes">Trakt está limitando las solicitudes. Inténtalo de nuevo en ~%1$d min</string>
-    <string name="trakt_error_failed_start_code">Error al iniciar la autenticación de Trakt (%1$d)</string>
-    <string name="trakt_error_no_active_device_code">Ningún código de dispositivo de Trakt activo</string>
-    <string name="trakt_error_invalid_device_code">Código de dispositivo no válido</string>
-    <string name="trakt_error_token_polling_failed_code">Error al consultar el token (%1$d)</string>
-    <string name="trakt_error_public_request_failed">Error en la solicitud a Trakt</string>
-    <string name="trakt_error_list_not_found_or_private">Lista de Trakt no encontrada o no pública</string>
-    <string name="trakt_error_rate_limit_reached">Límite de solicitudes de Trakt alcanzado</string>
-    <string name="trakt_status_enter_activation_code">Introduce el código en trakt.tv/activate</string>
-    <string name="trakt_status_syncing">Sincronizando...</string>
-    <string name="trakt_status_sync_completed">Sincronización completada</string>
-    <string name="trakt_status_disconnected">Desconectado de Trakt</string>
-    <string name="trakt_status_cw_window_updated">Ventana de continuar viendo actualizada</string>
-    <string name="trakt_status_rate_limited_slowing_polling">Límite de solicitudes alcanzado, ralentizando las consultas...</string>
-    <string name="trakt_user_fallback">Usuario de Trakt</string>
-    <string name="trakt_error_failed_start">Error al iniciar la autenticación de Trakt</string>
 
     <!-- General errors -->
     <string name="error_unknown">Error desconocido</string>
@@ -2447,8 +2275,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="cd_seek_bar">Barra de progreso</string>
     <string name="cd_unlink">Desvincular</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_trakt_logo">Logotipo de Trakt</string>
-    <string name="cd_trakt_qr">Código QR de activación de Trakt</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Abrir descubrir</string>
     <string name="cd_clear_search">Limpiar búsqueda</string>
@@ -2548,18 +2374,8 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="collections_editor_addon_missing">Complemento no instalado: %1$s</string>
     <string name="collections_editor_catalog_missing">Catálogo no disponible</string>
     <string name="collections_editor_add_tmdb_source">Añadir fuente de TMDB</string>
-    <string name="collections_editor_add_trakt_source">Añadir lista de Trakt</string>
     <string name="collections_editor_edit_tmdb_source">Editar fuente de TMDB</string>
     <string name="collections_editor_tmdb_sources">Fuentes de TMDB</string>
-    <string name="collections_editor_trakt_sources">Listas de Trakt</string>
-    <string name="collections_editor_edit_trakt_source">Editar lista de Trakt</string>
-    <string name="collections_editor_trakt_list">Lista de Trakt</string>
-    <string name="collections_editor_trakt_search_results">Resultados de búsqueda</string>
-    <string name="collections_editor_trakt_trending">Listas en tendencia</string>
-    <string name="collections_editor_trakt_popular">Listas populares</string>
-    <string name="collections_editor_trakt_direction">Dirección</string>
-    <string name="collections_editor_trakt_ascending">Ascendente</string>
-    <string name="collections_editor_trakt_descending">Descendente</string>
     <string name="collections_editor_tmdb_id_or_url">ID o URL de TMDB</string>
     <string name="collections_editor_tmdb_public_list">Lista pública de TMDB</string>
     <string name="collections_editor_tmdb_network_id">ID de la red</string>
@@ -2643,27 +2459,13 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="collections_editor_sort_votes">Votos</string>
     <string name="collections_editor_direction_asc_short">Asc</string>
     <string name="collections_editor_direction_desc_short">Desc</string>
-    <string name="collections_editor_trakt_movie_list">Lista de películas de Trakt</string>
-    <string name="collections_editor_trakt_series_list">Lista de series de Trakt</string>
-    <string name="collections_editor_trakt_list_with_id">Lista de Trakt %1$d</string>
-    <string name="collections_editor_trakt_public_list">Lista pública de Trakt</string>
-    <string name="collections_editor_trakt_items_count">%1$d elementos</string>
-    <string name="collections_editor_trakt_likes_count">%1$d me gusta</string>
     <string name="collections_editor_error_valid_tmdb_id_or_url">Introduce un ID o URL de TMDB válido</string>
     <string name="collections_editor_error_load_tmdb_source">No se pudo cargar la fuente de TMDB</string>
-    <string name="collections_editor_error_trakt_list_id_or_url">Introduce un ID o URL de lista de Trakt</string>
-    <string name="collections_editor_error_trakt_list_name_id_or_url">Introduce un nombre, URL o ID de lista de Trakt</string>
-    <string name="collections_editor_error_load_trakt_list">No se pudo cargar la lista de Trakt</string>
-    <string name="collections_editor_error_load_trakt_lists">No se pudieron cargar las listas de Trakt</string>
-    <string name="collections_editor_error_search_trakt_lists">No se pudieron buscar listas de Trakt</string>
-    <string name="collections_editor_error_trakt_list_not_found">Lista de Trakt no encontrada</string>
-    <string name="collections_editor_error_trakt_list_missing_numeric_id">La lista de Trakt no incluía un ID numérico</string>
     <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 o 8504994</string>
     <string name="collections_editor_tmdb_placeholder_collection">10 para Star Wars Collection</string>
     <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, o URL de la productora</string>
     <string name="collections_editor_tmdb_placeholder_network">213 para Netflix, 49 para HBO, 2739 para Disney+</string>
     <string name="collections_editor_tmdb_person_placeholder">31 para Tom Hanks, o URL de persona</string>
-    <string name="collections_editor_trakt_id_placeholder">https://trakt.tv/lists/123456 o 123456</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
     <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
     <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
@@ -2716,9 +2518,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="collections_tab_combined">Combinado</string>
     <string name="collection_editor_remove_cd">Eliminar</string>
     <string name="collection_editor_choice_both">Ambos</string>
-    <string name="collection_editor_resolved_trakt_list">Lista de Trakt resuelta</string>
-    <string name="collection_editor_trakt_search_placeholder">Buscar título, URL de Trakt o ID de lista</string>
-    <string name="collection_editor_trakt_name_placeholder">Weekend Watch, Award Winners</string>
     <string name="collection_editor_folder_count_one">%1$d elemento</string>
     <string name="collection_editor_folder_count_other">%1$d elementos</string>
     <string name="collections_editor_delete_folder_title">¿Eliminar carpeta?</string>
@@ -2832,7 +2631,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="collections_import_error_source_invalid">Colección \"%1$s\", carpeta \"%2$s\", fuente %3$d: formato inválido</string>
     <string name="collections_import_error_source_required_fields">Colección \"%1$s\", carpeta \"%2$s\", fuente %3$d: faltan campos obligatorios</string>
     <string name="collections_import_error_missing_tmdb_type">Colección \"%1$s\", carpeta \"%2$s\", fuente %3$d: falta el tipo de fuente TMDB</string>
-    <string name="collections_import_error_missing_trakt_list_id">Colección \"%1$s\", carpeta \"%2$s\", fuente %3$d: falta el ID de la lista de Trakt</string>
     <string name="collections_import_error_json_parse">Error al analizar JSON: %1$s</string>
 
     <!-- Library messages -->
@@ -2853,67 +2651,13 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="library_privacy_friends">Amigos</string>
     <string name="library_privacy_public">Pública</string>
 
-    <!-- Trakt errors -->
-    <string name="trakt_error_auth_required">Se requiere autenticación de Trakt</string>
-    <string name="trakt_library_error_request_failed">Error en la solicitud de Trakt</string>
-    <string name="trakt_library_error_create_list_failed">No se pudo crear la lista</string>
-    <string name="trakt_library_error_update_list_failed">No se pudo actualizar la lista</string>
-    <string name="trakt_library_error_delete_list_failed">No se pudo eliminar la lista</string>
-    <string name="trakt_library_error_reorder_lists_failed">No se pudo reordenar las listas</string>
-    <string name="trakt_library_error_fetch_watchlist_movies">No se pudieron obtener las películas de la lista de deseos</string>
-    <string name="trakt_library_error_fetch_watchlist_shows">No se pudieron obtener las series de la lista de deseos</string>
-    <string name="trakt_library_error_fetch_personal_lists">No se pudieron obtener las listas personales</string>
-    <string name="trakt_library_error_add_watchlist_failed">No se pudo añadir a la lista de deseos</string>
-    <string name="trakt_library_error_remove_watchlist_failed">No se pudo eliminar de la lista de deseos</string>
-    <string name="trakt_library_error_add_to_list_failed">No se pudo añadir a la lista</string>
-    <string name="trakt_library_error_remove_from_list_failed">No se pudo eliminar de la lista</string>
-    <string name="trakt_library_error_missing_compatible_ids">Faltan IDs compatibles para la operación de lista de Trakt</string>
-    <string name="trakt_library_error_auth_expired">La autenticación de Trakt ha caducado</string>
-    <string name="trakt_library_error_list_not_found">Lista de Trakt no encontrada</string>
-    <string name="trakt_library_error_list_limit_reached">Se alcanzó el límite de listas de Trakt. Se requiere actualizar el plan.</string>
-    <string name="trakt_error_insufficient_ids_mark_watched">IDs de Trakt insuficientes para marcar como visto</string>
-    <string name="trakt_error_request_failed">Error en la solicitud de Trakt</string>
-    <string name="simkl_account_title">Cuenta de Simkl</string>
-    <string name="simkl_description">Conecta Simkl para sincronizar listas, historial de visualización, progreso de reproducción y scrobbles.</string>
-    <string name="simkl_connect">Conectar Simkl</string>
-    <string name="simkl_disconnect">Desconectar Simkl</string>
-    <string name="simkl_disconnect_title">¿Desconectar Simkl?</string>
-    <string name="simkl_disconnect_subtitle">Esto elimina la cuenta de Simkl y los datos de Simkl en caché de este perfil.</string>
-    <string name="simkl_connected_as">Conectado como %1$s</string>
-    <string name="simkl_user_fallback">Usuario de Simkl</string>
-    <string name="simkl_awaiting_instruction">Abre la página de verificación de Simkl e introduce este código.</string>
-    <string name="simkl_code_expires">El código caduca en %1$s</string>
-    <string name="simkl_sync_now">Sincronizar ahora</string>
-    <string name="simkl_visit">Visitar Simkl</string>
-    <string name="simkl_sync_info_action">Cómo funciona la sincronización</string>
-    <string name="simkl_sync_info_title">Cómo funciona la sincronización con Simkl</string>
-    <string name="simkl_sync_info_description">Nuvio comprueba Simkl automáticamente como máximo una vez cada %1$d minutos. Los cambios realizados a través de otra aplicación o del sitio web de Simkl pueden tardar ese tiempo en aparecer.</string>
-    <string name="simkl_sync_info_activity">Cada actualización comprueba primero si Simkl indica algún cambio y descarga solo las novedades. Esto sigue las reglas de la API de Simkl, reduce el uso innecesario de datos y ayuda a mantener el servicio estable.</string>
-    <string name="simkl_sync_info_manual">Los cambios realizados en Nuvio se envían a Simkl de inmediato. Usa Sincronizar ahora cuando quieras que Nuvio compruebe antes los cambios remotos.</string>
-    <string name="simkl_sync_info_library_statuses">Las series colocadas en las listas En espera o Abandonadas de Simkl se ocultan de Continuar viendo. Permanecen ocultas mientras sigan en cualquiera de esas listas.</string>
-    <string name="simkl_sync_info_docs">Lee la guía de sincronización de Simkl</string>
     <string name="error_open_browser_failed">No se pudo abrir el navegador</string>
-    <string name="simkl_missing_credentials">Falta SIMKL_CLIENT_ID</string>
-    <string name="simkl_status_enter_code">Introduce el código en Simkl para terminar de conectar</string>
-    <string name="simkl_status_waiting">Esperando aprobación de Simkl…</string>
-    <string name="simkl_status_connected">Conectado a Simkl</string>
-    <string name="simkl_status_disconnected">Desconectado de Simkl</string>
-    <string name="simkl_status_syncing">Sincronizando Simkl…</string>
-    <string name="simkl_status_synced">Sincronización de Simkl completada</string>
-    <string name="simkl_watch_progress_selected">Simkl seleccionado para Continuar viendo</string>
-    <string name="simkl_library_source_selected">Simkl seleccionado para Biblioteca</string>
-    <string name="simkl_error_code_expired">El código de Simkl ha caducado. Vuelve a empezar.</string>
-    <string name="simkl_error_authorization_revoked">Se ha revocado la autorización de Simkl. Vuelve a conectar.</string>
-    <string name="simkl_error_network">No se pudo contactar con Simkl. Inténtalo de nuevo.</string>
     <string name="tracking_removal_title">¿Eliminar de %1$s?</string>
     <string name="tracking_removal_message">Al eliminar «%1$s» de %2$s también se borrará su %3$s allí. Esta acción no se puede deshacer.</string>
     <string name="tracking_removal_impact_history">historial de visualización</string>
     <string name="tracking_removal_impact_rating">puntuación</string>
     <string name="tracking_removal_impact_history_rating">historial de visualización y puntuación</string>
     <string name="action_remove_anyway">Eliminar de todos modos</string>
-    <string name="cd_simkl_qr">QR de activación de Simkl</string>
-    <string name="cd_simkl_logo">Logo de Simkl</string>
-    <string name="trakt_error_mark_watched_failed">No se pudo marcar como visto en Trakt (%1$d)</string>
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">No se pudo actualizar la biblioteca</string>
@@ -2983,8 +2727,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="stream_error_detail_addon_request_failed">la solicitud al complemento falló</string>
     <string name="stream_error_fetch_failed">No se pudieron obtener las fuentes</string>
 
-    <!-- Trakt: paginated fetch -->
-    <string name="trakt_library_error_paginated_fetch_failed">Error al obtener datos paginados de Trakt (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">No se pudieron cargar las listas</string>
@@ -2994,8 +2736,6 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="profile_pin_saved_for_profile">PIN guardado para %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Bloqueo de PIN eliminado para %1$s.</string>
 
-    <!-- Trakt: list items error fallbacks -->
-    <string name="trakt_library_error_fetch_list_items">No se pudieron obtener los elementos de la lista</string>
 
     <string name="watchlist_removed">Eliminado de lista de deseos</string>
     <string name="watchlist_added">Añadido a lista de deseos</string>

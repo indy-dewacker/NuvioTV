@@ -87,10 +87,8 @@ data class NuvioDisabledColors(
 
 @Immutable
 data class NuvioSourceColors(
-    val trakt: Color,
     val tmdb: Color,
-    val imdb: Color,
-    val mdblist: Color
+    val imdb: Color
 )
 
 @Immutable
@@ -238,10 +236,8 @@ class NuvioColorScheme(
     )
 
     val source = NuvioSourceColors(
-        trakt = NuvioPrimitives.trakt,
         tmdb = NuvioPrimitives.tmdb,
-        imdb = NuvioPrimitives.imdb,
-        mdblist = NuvioPrimitives.mdblist
+        imdb = NuvioPrimitives.imdb
     )
 
     val contrastPairs = listOf(

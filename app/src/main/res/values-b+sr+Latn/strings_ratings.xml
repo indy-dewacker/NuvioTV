@@ -14,6 +14,4 @@
     <string name="tracking_ratings_subtitle">Gde se vaše ocene čuvaju i odakle se prikazuju</string>
     <string name="tracking_ratings_dialog_subtitle">Ocenjujte naslove sa njihove stranice sa detaljima. Vaše ocene se čuvaju u usluzi koju izaberete i prikazuju se iz nje.</string>
     <string name="tracking_ratings_off_description">Sakrij dugme za ocenjivanje.</string>
-    <string name="tracking_ratings_simkl_description">Ocenjujte filmove i serije. Ocenjivanje naslova koji nije na vašim Simkl listama dodaje ga na njih.</string>
-    <string name="tracking_ratings_mdblist_description">Ocenjujte filmove, serije i epizode.</string>
 </resources>

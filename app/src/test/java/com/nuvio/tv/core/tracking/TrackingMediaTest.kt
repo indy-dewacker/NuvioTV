@@ -8,16 +8,15 @@ import org.junit.Test
 
 class TrackingMediaTest {
     @Test
-    fun `canonical ids parse without treating unprefixed numbers as Simkl ids`() {
+    fun `canonical ids parse without treating unprefixed numbers as ids`() {
         assertEquals("tt1520211", parseTrackingExternalIds("tt1520211:1:2").imdb)
         assertEquals(1399L, parseTrackingExternalIds("tmdb:1399:1:2").tmdb)
         assertEquals("153021", parseTrackingExternalIds("tvdb:153021").tvdb)
-        assertEquals(2090L, parseTrackingExternalIds("simkl:2090").simkl)
         assertEquals(16498L, parseTrackingExternalIds("mal:16498").mal)
 
         val legacyNumeric = parseTrackingExternalIds("42")
         assertFalse(legacyNumeric.hasAny)
-        assertNull(legacyNumeric.simkl)
+        assertFalse(parseTrackingExternalIds("simkl:2090").hasAny)
     }
 
     @Test

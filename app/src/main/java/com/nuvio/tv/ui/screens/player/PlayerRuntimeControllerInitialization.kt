@@ -14,7 +14,6 @@ import android.util.Log
 import android.view.accessibility.CaptioningManager
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
-import androidx.media3.common.Timeline
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
@@ -1255,13 +1254,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                         }
                     }
 
-                    override fun onTimelineChanged(timeline: Timeline, reason: Int) {
-                        if (isReleasingPlayer) return
-                        if (pendingResumeProgress?.isPercentOnlyResume() == true && duration > 0L) {
-                            tryApplyPendingResumeProgress(this@apply)
-                        }
-                    }
-
                     override fun onPlaybackStateChanged(playbackState: Int) {
                         if (isReleasingPlayer) return
                         logScrobbleDiagnostic(
@@ -1564,12 +1556,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                                 )
                             }
                         }
-                        if (pendingResumeProgress?.isPercentOnlyResume() == true) {
-                            heldPercentResumeFrameRelease = revealFirstFrame
-                        } else {
-                            heldPercentResumeFrameRelease = null
-                            revealFirstFrame()
-                        }
+                        revealFirstFrame()
                         refreshStableProgressResetGate()
                         cancelFirstFrameWatchdog()
                         finishLoadingDiagnostics("first_frame_rendered")
@@ -2252,7 +2239,6 @@ internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {
         progress = null
     )
     hasRenderedFirstFrame = false
-    heldPercentResumeFrameRelease = null
     tunneledFirstFrameAssumed = false
     endDetectionArmed = false
     mpvEofSeenClear = false

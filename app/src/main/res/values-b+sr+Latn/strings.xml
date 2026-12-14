@@ -91,14 +91,12 @@
     <string name="web_import_error_source_invalid_format">Kolekcija \"{collection}\", fascikla \"{folder}\", izvor {index}: nevažeći format</string>
     <string name="web_import_error_source_missing_addon_fields">Kolekcija \"{collection}\", fascikla \"{folder}\", izvor {index}: nedostaju obavezna polja (addonId, type, catalogId)</string>
     <string name="web_import_error_source_missing_tmdb_type">Kolekcija \"{collection}\", fascikla \"{folder}\", izvor {index}: nedostaje tip TMDB izvora</string>
-    <string name="web_import_error_source_missing_trakt_id">Kolekcija \"{collection}\", fascikla \"{folder}\", izvor {index}: nedostaje Trakt ID liste</string>
     <string name="web_import_success">Uvezeno kolekcija: {count}. Pregledajte i pritisnite Sačuvaj izmene da biste ih primenili.</string>
     <string name="web_import_invalid_json">Nevažeći JSON</string>
 
     <string name="home_no_addons">Nema instaliranih dodataka. Dodajte jedan da biste započeli.</string>
     <string name="home_no_catalog_addons">Nema instaliranih dodataka za kataloge. Instalirajte dodatak za katalog da biste videli sadržaj.</string>
     <string name="auth_notice_nuvio_logged_out">Odjavljeni ste sa Nuvio naloga. Molimo prijavite se ponovo.</string>
-    <string name="auth_notice_trakt_logged_out">Odjavljeni ste sa Trakt naloga. Molimo vas da se ponovo povežete.</string>
     <string name="error_generic">Došlo je do greške</string>
 
     <string name="action_retry">Pokušaj ponovo</string>
@@ -223,8 +221,6 @@
     <string name="detail_episode_marked_unwatched">Epizoda označena kao neodgledana</string>
     <string name="detail_episode_marked_rewatched">Epizoda je označena kao ponovo odgledana</string>
     <string name="detail_episode_marked_not_rewatched">Epizoda je označena kao da nije ponovo odgledana</string>
-    <string name="detail_rewatch_too_soon">Simkl nije zabeležio ovo ponovno gledanje: epizoda je odgledana pre manje od 48 sati.</string>
-    <string name="detail_rewatch_not_recorded">Simkl nije zabeležio ovo ponovno gledanje.</string>
     <string name="detail_lists_updated">Liste ažurirane</string>
     <string name="detail_movie_marked_watched">Označeno kao odgledano</string>
     <string name="detail_movie_marked_unwatched">Označeno kao neodgledano</string>
@@ -425,16 +421,10 @@
     <string name="licenses_attributions_nuvio_body">Izvorni kod i uslovi licenciranja su dostupni u spremištu projekta. Licencirano pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio koristi TMDB API za metapodatke o filmovima i TV serijama, grafiku, trejlere, glumačku ekipu, detalje o produkciji, kolekcije i preporuke. Ovaj proizvod koristi TMDB API, ali nije podržan niti sertifikovan od strane TMDB-a.</string>
-    <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">Nuvio se povezuje sa Trakt-om radi autentifikacije naloga, istorije gledanja, sinhronizacije napretka, podataka biblioteke, ocena, lista i komentara. Nuvio nije povezan niti podržan od strane Trakt-a.</string>
-    <string name="licenses_attributions_simkl_title">Simkl</string>
-    <string name="licenses_attributions_simkl_body">Nuvio se povezuje sa Simkl-om radi autentifikacije naloga, lista gledanja, istorije gledanja, napretka reprodukcije i skrobovanja. Podatke o praćenju filmova, TV-a i animesa obezbeđuje Simkl. Nuvio nije povezan niti podržan od strane Simkl-a.</string>
     <string name="licenses_attributions_premiumize_title">Premiumize</string>
     <string name="licenses_attributions_premiumize_body">Nuvio se povezuje sa Premiumize-om radi autentifikacije naloga, pristupa biblioteci u oblaku, provere keša i funkcija reprodukcije iz oblaka. Nuvio nije povezan niti podržan od strane Premiumize-a.</string>
     <string name="licenses_attributions_torbox_title">TorBox</string>
     <string name="licenses_attributions_torbox_body">Nuvio se povezuje sa TorBox-om radi autentifikacije naloga, pristupa biblioteci u oblaku, provere keša i funkcija reprodukcije iz oblaka. Nuvio nije povezan niti podržan od strane TorBox-a.</string>
-    <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">Nuvio koristi MDBList za ocene i podatke eksternih provajdera rezulata. Nuvio nije povezan niti podržan od strane MDBList-a.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio koristi IntroDB API za vremenske oznake uvodnih špica, rezimea, odjavnih špica i pregleda koje obezbeđuje zajednica, a koje se koriste za preskakanje. Nuvio nije povezan niti podržan od strane IntroDB-a.</string>
     <string name="licenses_attributions_imdb_title">IMDb nekomercijalni skupovi podataka</string>
@@ -457,42 +447,25 @@
     <string name="settings_plugins_subtitle">Spremišta i provajderi</string>
     <string name="settings_integration">Integracije</string>
     <string name="settings_playback">Reprodukcija</string>
-    <string name="settings_trakt_subtitle">Otvori ekran za povezivanje sa Trakt-om</string>
     <string name="settings_tracking_title">Praćenje</string>
     <string name="settings_tracking_description">Povežite provajdere praćenja i izaberite koji pokreće vašu biblioteku i Nastavak gledanja.</string>
     <string name="tracking_accounts_title">Nalozi</string>
     <string name="tracking_accounts_subtitle">Povežite i upravljajte uslugama praćenja</string>
     <string name="tracking_sources_title">Izvori</string>
     <string name="tracking_sources_subtitle">Izaberite odakle Nuvio čita vašu biblioteku i napredak gledanja. Reprodukcija se skrobluje na svaku povezanu uslugu.</string>
-    <string name="tracking_trakt_features_title">Trakt funkcije</string>
-    <string name="tracking_trakt_features_subtitle">Istorija, recenzije i preporuke specifične za Trakt</string>
-    <string name="tracking_simkl_features_title">Simkl funkcije</string>
-    <string name="tracking_simkl_features_subtitle">Podešavanja specifična za Simkl</string>
-    <string name="tracking_simkl_anime_id_title">Podešavanje Anime ID-a</string>
-    <string name="tracking_simkl_anime_id_subtitle">Kontroliše kako se identifikuju anime serije. Izbor MAL ili Kitsu daje svakoj sezoni sopstveni unos umesto grupisanja pod jedan IMDB ID.</string>
-    <string name="tracking_simkl_anime_id_imdb">Prvenstveno IMDB</string>
-    <string name="tracking_simkl_anime_id_mal">Prvenstveno MyAnimeList</string>
-    <string name="tracking_simkl_anime_id_kitsu">Prvenstveno Kitsu</string>
-    <string name="tracking_simkl_anime_id_tvdb">Preferiraj TVDB</string>
     <string name="settings_tracking_completion_title">Prag za odgledano</string>
     <string name="settings_tracking_completion_subtitle">Procenat reprodukcije potreban da bi naslov bio označen kao odgledan. Oznake odjavne špice imaju prednost kada su dostupne.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
     <string name="settings_tracking_rewatch_title">Praćenje ponovnog gledanja</string>
-    <string name="settings_tracking_rewatch_subtitle">Beleži ponovna gledanja naslova završenih pre više od 2 dana kao zasebne Simkl sesije ponovnog gledanja i prati aktivna gledanja u Nastavku gledanja.</string>
     <string name="settings_tracking_rewatch_dialog_title">Praćenje ponovnog gledanja</string>
-    <string name="settings_tracking_rewatch_dialog_subtitle">Sesije ponovnog gledanja zahtevaju Simkl PRO ili VIP i kreiraju se samo za naslove koje ste već završili.</string>
     <string name="settings_tracking_rewatch_off">Isključeno</string>
-    <string name="settings_tracking_rewatch_off_subtitle">Ne beleži ponovna gledanja na Simkl i ne prikazuj aktivne sesije ponovnog gledanja u Nastavku gledanja.</string>
     <string name="settings_tracking_rewatch_semi">Poluautomatski</string>
     <string name="settings_tracking_rewatch_semi_subtitle">Pitaj jednom pre pokretanja nove sesije ponovnog gledanja. Kada je aktivna, preostale epizode se beleže automatski.</string>
     <string name="settings_tracking_rewatch_automatic">Automatski</string>
     <string name="settings_tracking_rewatch_automatic_subtitle">Automatski pokreni sesiju ponovnog gledanja i beleži ponovna gledanja kad god ponovo pustite završen naslov.</string>
-    <string name="settings_tracking_rewatch_pro_title">Praćenje ponovnog gledanja zahteva Simkl PRO ili VIP.</string>
-    <string name="settings_tracking_rewatch_pro_description">Simkl beleži ponovna gledanja samo za Pro ili VIP naloge. Sesije koje su već na vašem Simkl nalogu ostaju tamo ako promenite plan.</string>
     <string name="settings_tracking_rewatch_pro_upgrade">Nadogradi</string>
     <string name="settings_tracking_rewatch_pro_not_now">Ne sada</string>
     <string name="rewatch_prompt_title">Već ste završili ovaj naslov.</string>
-    <string name="rewatch_prompt_subtitle">Pokrenuti sesiju ponovnog gledanja na Simkl-u?</string>
     <string name="rewatch_prompt_confirm">Da</string>
     <string name="rewatch_prompt_dismiss">Ne</string>
     <string name="tracking_status_connected">Povezano</string>
@@ -503,9 +476,6 @@
     <string name="tracking_connecting_provider">Pokretanje %1$s veze…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Izaberite uslugu koju Nuvio čita za nastavak i Nastavak gledanja. Skrobovanje ostaje aktivno za svaku povezanu uslugu.</string>
     <string name="tracking_library_source_dialog_subtitle">Izaberite uslugu koju Nuvio čita za vašu Biblioteku. Reprodukcija se skrobluje na svaku povezanu uslugu.</string>
-    <string name="tracking_trakt_progress_required">Dostupno kada je Trakt izvor napretka gledanja</string>
-    <string name="trakt_name">Trakt</string>
-    <string name="simkl_name">Simkl</string>
     <string name="settings_network">Brzina mreže</string>
     <string name="settings_network_subtitle">Dijagnostika kašnjenja i preuzimanja</string>
     <string name="settings_advanced">Napredno</string>
@@ -514,7 +484,6 @@
     <string name="experience_mode_advanced">Napredno</string>
     <string name="experience_mode_choose_title">Izaberite vaše Nuvio iskustvo</string>
     <string name="experience_mode_choose_subtitle">Počnite jednostavno ili otključajte svako prilagođavanje. Možete promeniti bilo kada.</string>
-    <string name="experience_mode_essential_card_subtitle">Fokusirano podešavanje, dodaci, osnove reprodukcije, Trakt i podešavanja naloga.</string>
     <string name="experience_mode_advanced_card_subtitle">Puna podešavanja, kontrole rasporeda, redosled kataloga, kolekcije, priključci i dijagnostika.</string>
     <string name="experience_mode_group_title">Režim iskustva</string>
     <string name="essential_addon_continue_for_now">Nastavi za sada</string>
@@ -634,9 +603,7 @@
     <string name="account_stat_progress">napredak</string>
     <string name="account_stat_watched">odgledano</string>
     <string name="settings_integrations_section">Integracije</string>
-    <string name="settings_integrations_section_subtitle">Upravljanje dostupnim integracijama</string>
     <string name="settings_tmdb_subtitle">Kontrole obogaćivanja metapodataka</string>
-    <string name="settings_mdblist_subtitle">Eksterni provajderi ocena</string>
     <string name="settings_animeskip_subtitle">Vremenske oznake za preskakanje uvodnih/odjavnih špica za anime</string>
     <string name="settings_debrid_subtitle">Eksperimentalni izvori naloga u oblaku</string>
     <string name="settings_usenet_subtitle">Provajderi, indekseri, reprodukcija i dijagnostika</string>
@@ -1059,7 +1026,6 @@
     <string name="layout_section_detail_desc">Podešavanja za ekrane sa detaljima i epizodama.</string>
     <string name="layout_overall_ratings">Ukupne ocene</string>
     <string name="layout_overall_ratings_sub_on">Standardne i TMDB ocene su prikazane.</string>
-    <string name="layout_overall_ratings_sub_off">Standardne i TMDB ocene su sakrivene. Podešavanja MDBList provajdera imaju prioritet na stranicama sa detaljima.</string>
     <string name="layout_episode_ratings">Ocene epizoda</string>
     <string name="layout_episode_ratings_sub">Izaberite koje su ocene epizoda vidljive.</string>
     <string name="layout_ratings_show">Prikaži</string>
@@ -1246,68 +1212,8 @@
     <string name="web_subtitle_font_added">Dodato na vaš TV</string>
     <string name="web_subtitle_font_error">Uvoz ovog fonta nije uspeo. Izaberite ispravan .ttf ili .otf fajl manji od 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Greška u povezivanju</string>
-    <string name="mdblist_name">MDBList</string>
-    <string name="mdblist_tracking_description">Sinhronizuj istoriju gledanja i napredak reprodukcije između uređaja</string>
-    <string name="mdblist_connected_as">Povezan kao %1$s</string>
-    <string name="mdblist_account_fallback">MDBList korisnik</string>
-    <string name="mdblist_insufficient_scope">MDBList nije dao dozvolu za ažuriranje istorije gledanja. Povežite se ponovo i dozvolite pristup za upis.</string>
-    <string name="mdblist_awaiting_instruction">Skenirajte QR kod ili unesite ovaj kod na adresi ispod.</string>
-    <string name="mdblist_qr_description">QR kod za povezivanje MDBList naloga</string>
-    <string name="mdblist_status_enter_code">Odobrite povezivanje na svom MDBList nalogu.</string>
-    <string name="mdblist_status_syncing">Sinhronizacija istorije gledanja i napretka reprodukcije…</string>
-    <string name="mdblist_last_synced">Poslednja sinhronizacija %1$s</string>
-    <string name="mdblist_disconnect_title">Prekinuti vezu sa MDBList-om?</string>
-    <string name="mdblist_disconnect_subtitle">Prestani da šalješ ažuriranja gledanja sa ovog profila. Vaša MDBList istorija se čuva.</string>
-    <string name="mdblist_missing_client">MDBList povezivanje nije dostupno u ovoj verziji.</string>
-    <string name="mdblist_invalid_response">MDBList je vratio nepotpun odgovor. Pokušajte ponovo.</string>
-    <string name="mdblist_code_expired">Ovaj kod je istekao. Pokušajte ponovo da biste dobili novi kod.</string>
-    <string name="mdblist_access_denied">Povezivanje je odbijeno. Pokušajte ponovo da povežete nalog.</string>
-    <string name="mdblist_authorization_revoked">Vaša veza sa MDBList-om je istekla ili je opozvana. Povežite se ponovo da biste nastavili sinhronizaciju.</string>
-    <string name="mdblist_unavailable">Sinhronizacija sa MDBList-om nije uspela. Pokušajte ponovo.</string>
-    <string name="mdblist_rate_limited">Dostignut je limit zahteva za MDBList. Sinhronizacija će se nastaviti kada se limit resetuje.</string>
-    <string name="mdblist_revoke_failed">Veza je prekinuta na ovom uređaju. Uklonite ovu aplikaciju u podešavanjima MDBList naloga da biste opozvali njen pristup.</string>
 
 
-    <string name="mdblist_title">MDBList ocene</string>
-    <string name="mdblist_subtitle">Podesi spoljne ocene prikazane u glavnoj sekciji detalja</string>
-    <string name="mdblist_enable_title">Omogući MDBList ocene</string>
-    <string name="mdblist_enable_subtitle">Preuzmi ocene od eksternih provajdera na ekranu detalja metapodataka</string>
-    <string name="mdblist_api_key_title">API Ključ</string>
-    <string name="mdblist_api_key_subtitle">Potrebno za preuzimanje ocena sa MDBList-a</string>
-    <string name="mdblist_ratings_credentials_subtitle">Koristite MDBList nalog povezan u Praćenju ili unesite poseban API ključ za ocene.</string>
-    <string name="mdblist_ratings_connected_account">Koristi se povezani nalog</string>
-    <string name="mdblist_ratings_key_override_subtitle">API ključ ima prednost nad povezanim nalogom za ocene. Obrišite ga da biste ponovo koristili povezani nalog.</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">Prikaži Trakt rezultat</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">Prikaži IMDb rezultat (i sakrij podrazumevanu IMDb liniju kada je dostupno)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">Prikaži TMDB rezultat</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">Prikaži Letterboxd rezultat</string>
-    <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-    <string name="mdblist_tomatoes_subtitle">Prikaži ocenu kritičara</string>
-    <string name="mdblist_audience_title">Ocena publike</string>
-    <string name="mdblist_audience_subtitle">Prikaži ocenu publike</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">Prikaži Metacritic rezultat</string>
-    <string name="mdblist_mal_title">MyAnimeList</string>
-    <string name="mdblist_mal_subtitle">Prikaži MyAnimeList ocenu</string>
-    <string name="mdblist_show_on_hero_title">Prikaži ocene u glavnoj sekciji</string>
-    <string name="mdblist_show_on_hero_subtitle">Prikaži MDBList ocene u karuselu glavne sekcije (moderni i klasični/mrežni)</string>
-    <string name="mdblist_rating_order_title">Redosled ocena</string>
-    <string name="mdblist_rating_order_subtitle">Prve 3 omogućene i dostupne ocene prikazuju se u modernoj glavnoj sekciji. Koristite dugme za promenu redosleda da biste promenili njihov redosled.</string>
-    <string name="mdblist_dialog_title">MDBList API Ključ</string>
-    <string name="mdblist_dialog_subtitle">Unesite vaš API ključ za preuzimanje eksternih ocena</string>
-    <string name="mdblist_dialog_placeholder">Unesite MDBList API ključ</string>
-    <string name="mdblist_not_set">Nije podešeno</string>
-    <string name="mdblist_invalid_api_key">Nevažeći MDBList API ključ</string>
-    <string name="mdblist_library_lists">Liste u biblioteci</string>
-    <string name="mdblist_library_lists_description">Izaberite koje MDBList liste se prikazuju u Biblioteci i u Upravljanju listama. Lista za gledanje se uvek prikazuje.</string>
-    <string name="mdblist_library_lists_empty">Na vašem MDBList nalogu još nema lista. Sinhronizujte da biste ih učitali.</string>
-    <string name="mdblist_library_lists_summary">Prikazano %1$d od %2$d</string>
-    <string name="tracking_mdblist_features_title">MDBList funkcije</string>
-    <string name="tracking_mdblist_features_subtitle">Podešavanja specifična za MDBList</string>
 
     <string name="debrid_title">Povezane usluge</string>
     <string name="debrid_subtitle">Povežite naloge za veze i pristup biblioteci</string>
@@ -1526,11 +1432,6 @@
 
     <string name="tmdb_language_dialog_title">TMDB Jezik</string>
 
-    <string name="trakt_description">Sinhronizujte vašu listu gledanja, napredak gledanja, nastavak gledanja, skrobove i lične liste sa Trakt-om.</string>
-    <string name="trakt_connected_as">Povezan kao %1$s</string>
-    <string name="trakt_account_login">Prijava na nalog</string>
-    <string name="trakt_awaiting_instruction">Idite na trakt.tv/activate i unesite ovaj kod:</string>
-    <string name="trakt_waiting_approval">Čeka se odobrenje…</string>
     <string name="qr_login_approved">Prijava odobrena. Završavanje prijave…</string>
     <string name="qr_login_pending">Čeka se odobrenje na vašem telefonu…</string>
     <string name="qr_login_expired">QR prijava je istekla. Generišite novi kod.</string>
@@ -1541,55 +1442,6 @@
     <string name="qr_login_signing_in">Prijavljivanje u toku…</string>
     <string name="qr_login_success">Uspešno ste se prijavili</string>
     <string name="qr_login_exchange_failed">Dovršavanje QR prijave nije uspelo</string>
-    <string name="trakt_code_expires">Kod ističe za %1$s</string>
-    <string name="trakt_token_refreshes">Trakt pristupni token se osvežava za %1$s</string>
-    <string name="trakt_login_instruction">Pritisnite Prijava da započnete Trakt autentifikaciju uređaja. QR kod će se pojaviti ovde.</string>
-    <string name="trakt_missing_credentials">Nedostaje TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET u local.properties.</string>
-    <string name="trakt_watch_progress_title">Napredak gledanja</string>
-    <string name="trakt_watch_progress_subtitle">Izaberite koji izvor napretka pokreće nastavljanje i Nastavak gledanja</string>
-    <string name="trakt_watch_progress_dialog_title">Napredak gledanja</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Izaberite da li nastavljanje i Nastavak gledanja treba da koriste Trakt ili Nuvio Sync dok Trakt skrobovanje ostaje aktivno.</string>
-    <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
-    <string name="trakt_library_source_title">Izvor biblioteke</string>
-    <string name="trakt_library_source_subtitle">Izaberite koji izvor Nuvio čita za vašu Biblioteku</string>
-    <string name="trakt_library_source_dialog_title">Izvor biblioteke</string>
-    <string name="trakt_library_source_dialog_subtitle">Izaberite gde ćete čuvati i upravljati stavkama vaše biblioteke</string>
-    <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio biblioteka</string>
-    <string name="trakt_library_source_trakt_selected">Izabrana je Trakt biblioteka</string>
-    <string name="trakt_library_source_nuvio_selected">Izabrana je Nuvio biblioteka</string>
-    <string name="trakt_setting_on">Uključeno</string>
-    <string name="trakt_setting_off">Isključeno</string>
-    <string name="trakt_watch_progress_trakt_selected">Izvor napretka gledanja je podešen na Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Izvor napretka gledanja je podešen na Nuvio Sync</string>
-    <string name="trakt_continue_watching_window">Prozor Nastavka gledanja</string>
-    <string name="trakt_continue_watching_subtitle">Trakt istorija uzeta u obzir za Nastavak gledanja</string>
-    <string name="trakt_unaired_next_up">Neemitovane sledeće epizode</string>
-    <string name="trakt_unaired_next_up_subtitle">Prikaži predstojeće epizode pre nego što se emituju</string>
-    <string name="trakt_unaired_shown">Prikazano</string>
-    <string name="trakt_unaired_hidden">Sakriveno</string>
-    <string name="trakt_unaired_now_shown">Neemitovane sledeće epizode su sada prikazane</string>
-    <string name="trakt_unaired_now_hidden">Neemitovane sledeće epizode su sada sakrivene</string>
-    <string name="trakt_cached_label">Keširano</string>
-    <string name="trakt_stat_movies">Filmovi</string>
-    <string name="trakt_stat_shows">Serije</string>
-    <string name="trakt_stat_episodes">Epizode</string>
-    <string name="trakt_stat_watched_hours">Odgledano sati</string>
-    <string name="trakt_disconnect">Prekini vezu</string>
-    <string name="trakt_disconnect_title">Prekinuti vezu sa Trakt-om?</string>
-    <string name="trakt_disconnect_subtitle">Ovo će odspojiti vaš Trakt nalog sa Nuvio-a.</string>
-    <string name="trakt_login">Prijava</string>
-    <string name="trakt_retry">Pokušaj ponovo</string>
-    <string name="trakt_back">Nazad</string>
-    <string name="trakt_cw_window_title">Prozor Nastavka gledanja</string>
-    <string name="trakt_cw_window_subtitle">Izaberite koliko Trakt aktivnosti treba da se pojavi u nastavku gledanja.</string>
-    <string name="trakt_unaired_dialog_title">Neemitovane sledeće epizode</string>
-    <string name="trakt_unaired_dialog_subtitle">Izaberite da li Nastavak gledanja treba da uključi predstojeće epizode pre objavljivanja.</string>
-    <string name="trakt_show_unaired">Prikaži neemitovane epizode</string>
-    <string name="trakt_hide_unaired">Sakrij neemitovane epizode</string>
-    <string name="trakt_all_history">Cela istorija</string>
-    <string name="trakt_days_format">%1$d dana</string>
 
     <string name="debug_title">Otklanjanje grešaka (Debug)</string>
     <string name="debug_subtitle">Programerski alati i zastavice funkcija (samo za verzije za otklanjanje grešaka)</string>
@@ -1736,7 +1588,6 @@
     <string name="essential_addon_setup_subtitle">Instalirajte jedan dodatak da biste započeli strimovanje. Kasnije možete dodati još iz odeljka Dodaci.</string>
     <string name="essential_addon_show_qr">Prikaži QR</string>
     <!-- Collection editor fallbacks -->
-    <string name="collection_editor_no_trakt_lists_found">Nisu pronađene Trakt liste</string>
     <string name="collection_editor_untitled_folder">Neimenovano</string>
     <string name="collection_editor_untitled_collection">Neimenovana kolekcija</string>
     <!-- AddonManagerScreen -->
@@ -2100,7 +1951,6 @@
     <string name="search_no_results_subtitle">Pokušajte sa drugim ključnim rečima</string>
     <string name="search_error_no_catalogs">Nisu pronađeni pretraživi katalozi u instaliranim dodacima</string>
 
-    <string name="library_syncing">Sinhronizacija Trakt biblioteke\u2026</string>
     <string name="library_title">Biblioteka</string>
     <string name="calendar_title">Kalendar</string>
     <string name="calendar_today">Danas</string>
@@ -2174,7 +2024,6 @@
     <string name="genre_sporting_event">Sportski događaj</string>
     <string name="genre_superhero">Superheroji</string>
     <string name="genre_suspense">Napetost</string>
-    <string name="library_sort_trakt_order">Trakt redosled</string>
     <string name="library_sort_provider_order">Redosled provajdera</string>
     <string name="library_sort_added_desc">Dodato ↓</string>
     <string name="library_sort_added_asc">Dodato ↑</string>
@@ -2184,7 +2033,6 @@
     <string name="library_sort_title_desc">Naslov Z-A</string>
     <string name="library_error_sort_failed">Učitavanje redosleda sortiranja nije uspelo. Prikazuje se redosled provajdera.</string>
     <string name="library_manage_lists">Upravljaj listama</string>
-    <string name="library_manage_trakt_lists">Upravljaj Trakt listama</string>
     <string name="library_no_lists">Još nema ličnih lista.</string>
     <string name="library_list_create">Kreiraj</string>
     <string name="library_list_edit">Izmeni</string>
@@ -2197,11 +2045,9 @@
     <string name="library_list_description_label">Opis</string>
     <string name="library_list_privacy">Privatnost</string>
     <string name="library_delete_title">Obrisati ovu listu?</string>
-    <string name="library_delete_subtitle">Ovo uklanja listu i sve stavke u njoj sa Trakt-a.</string>
     <string name="library_delete_confirm">Obriši</string>
     <string name="library_source_local">LOKALNO</string>
     <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">Sačuvano</string>
     <string name="library_source_cloud">Cloud</string>
     <string name="library_watchlist">Lista za gledanje</string>
@@ -2214,12 +2060,6 @@
     <string name="library_type_all">Sve</string>
     <string name="library_empty_title">Nema stavki za prikaz</string>
     <string name="library_empty_local_hint">Promenite filtere ili počnite da čuvate omiljene naslove da biste ih videli ovde</string>
-    <string name="library_empty_trakt_hint">Promenite filtere ili koristite + u detaljima da biste dodali stavke na listu za gledanje ili u liste</string>
-    <string name="library_empty_simkl_hint">Promenite filtere ili koristite + u detaljima da biste dodali stavke u Simkl status</string>
-    <string name="library_empty_trakt_not_auth_title">Trakt nije povezan</string>
-    <string name="library_empty_trakt_not_auth_subtitle">Povežite svoj Trakt nalog u Podešavanjima da biste videli svoju Trakt biblioteku</string>
-    <string name="library_empty_simkl_not_auth_title">Simkl nije povezan</string>
-    <string name="library_empty_simkl_not_auth_subtitle">Povežite svoj Simkl nalog u Podešavanjima da biste videli svoju Simkl biblioteku</string>
     <string name="library_list_create_dialog_title">Kreiraj listu</string>
     <string name="library_list_edit_dialog_title">Izmeni listu</string>
     <string name="library_sync_btn">Sinhronizuj</string>
@@ -2447,7 +2287,6 @@
 
     <!-- AccountScreen -->
     <string name="account_title">Nalog</string>
-    <string name="account_sign_in_description">Prijavite se da biste sinhronizovali svoju biblioteku, napredak gledanja, dodatke i priključke na svim uređajima. Sinhronizacija biblioteke koristi Nuvio Sync kada Trakt nije povezan, a napredak gledanja može koristiti Trakt ili Nuvio Sync.</string>
     <string name="account_sync_code_title">Kod za sinhronizaciju</string>
     <string name="account_sync_code_description">Sinhronizujte na svim uređajima bez kreiranja naloga.</string>
     <string name="account_linked_devices">Povezani uređaji (%1$d)</string>
@@ -2533,30 +2372,7 @@
     <string name="plugin_repo_delete_no">Ne</string>
     <string name="plugin_repo_delete_yes">Da</string>
 
-    <!-- Trakt errors -->
 
-    <string name="trakt_error_code_expired">Kod uređaja je istekao. Započnite ponovo.</string>
-    <string name="trakt_error_code_used">Kod uređaja je već iskorišćen. Započnite ponovo.</string>
-    <string name="trakt_error_denied">Autorizacija je odbijena na Trakt-u.</string>
-    <string name="trakt_error_missing_credentials">Nedostaju TRAKT pristupni podaci</string>
-    <string name="trakt_error_network_retry">Mrežna greška, pokušajte ponovo</string>
-    <string name="trakt_error_network_will_retry">Mrežna greška, pokušaće se ponovo</string>
-    <string name="trakt_error_rate_limited_minutes">Trakt ograničava zahteve. Pokušajte ponovo za ~%1$d min</string>
-    <string name="trakt_error_failed_start_code">Pokretanje Trakt autorizacije nije uspelo (%1$d)</string>
-    <string name="trakt_error_no_active_device_code">Nema aktivnog Trakt koda uređaja</string>
-    <string name="trakt_error_invalid_device_code">Nevažeći kod uređaja</string>
-    <string name="trakt_error_token_polling_failed_code">Provera tokena nije uspela (%1$d)</string>
-    <string name="trakt_error_public_request_failed">Trakt zahtev nije uspeo</string>
-    <string name="trakt_error_list_not_found_or_private">Trakt lista nije pronađena ili nije javna</string>
-    <string name="trakt_error_rate_limit_reached">Dostignuto je Trakt ograničenje zahteva</string>
-    <string name="trakt_status_enter_activation_code">Unesite kod na trakt.tv/activate</string>
-    <string name="trakt_status_syncing">Sinhronizacija...</string>
-    <string name="trakt_status_sync_completed">Sinhronizacija je završena</string>
-    <string name="trakt_status_disconnected">Prekinuta veza sa Trakt-om</string>
-    <string name="trakt_status_cw_window_updated">Prozor za Nastavi gledanje je ažuriran</string>
-    <string name="trakt_status_rate_limited_slowing_polling">Brzina je ograničena, usporava se provera...</string>
-    <string name="trakt_user_fallback">Trakt korisnik</string>
-    <string name="trakt_error_failed_start">Pokretanje Trakt autorizacije nije uspelo</string>
 
     <!-- General errors -->
     <string name="error_unknown">Nepoznata greška</string>
@@ -2619,8 +2435,6 @@
     <string name="cd_seek_bar">Traka za premotavanje</string>
     <string name="cd_unlink">Prekini vezu</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_trakt_logo">Trakt logotip</string>
-    <string name="cd_trakt_qr">QR kod za Trakt aktivaciju</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Otvori sekciju Otkrijte</string>
     <string name="cd_clear_search">Očisti pretragu</string>
@@ -2731,18 +2545,8 @@
     <string name="collections_editor_addon_missing">Dodatak nije instaliran: %1$s</string>
     <string name="collections_editor_catalog_missing">Katalog nije dostupan</string>
     <string name="collections_editor_add_tmdb_source">Dodaj TMDB izvor</string>
-    <string name="collections_editor_add_trakt_source">Dodaj Trakt listu</string>
     <string name="collections_editor_edit_tmdb_source">Uredi TMDB izvor</string>
     <string name="collections_editor_tmdb_sources">TMDB izvori</string>
-    <string name="collections_editor_trakt_sources">Trakt liste</string>
-    <string name="collections_editor_edit_trakt_source">Uredi Trakt listu</string>
-    <string name="collections_editor_trakt_list">Trakt lista</string>
-    <string name="collections_editor_trakt_search_results">Rezultati pretrage</string>
-    <string name="collections_editor_trakt_trending">Popularne liste u porastu</string>
-    <string name="collections_editor_trakt_popular">Popularne liste</string>
-    <string name="collections_editor_trakt_direction">Smer</string>
-    <string name="collections_editor_trakt_ascending">Rastući</string>
-    <string name="collections_editor_trakt_descending">Opadajući</string>
     <string name="collections_editor_tmdb_id_or_url">TMDB ID ili URL</string>
     <string name="collections_editor_tmdb_public_list">Javna TMDB lista</string>
     <string name="collections_editor_tmdb_network_id">ID mreže</string>
@@ -2826,27 +2630,13 @@
     <string name="collections_editor_sort_votes">Broj glasova</string>
     <string name="collections_editor_direction_asc_short">Rast</string>
     <string name="collections_editor_direction_desc_short">Opad</string>
-    <string name="collections_editor_trakt_movie_list">Trakt lista filmova</string>
-    <string name="collections_editor_trakt_series_list">Trakt lista serija</string>
-    <string name="collections_editor_trakt_list_with_id">Trakt lista %1$d</string>
-    <string name="collections_editor_trakt_public_list">Javna Trakt lista</string>
-    <string name="collections_editor_trakt_items_count">%1$d stavki</string>
-    <string name="collections_editor_trakt_likes_count">%1$d sviđanja</string>
     <string name="collections_editor_error_valid_tmdb_id_or_url">Unesite validan TMDB ID ili URL</string>
     <string name="collections_editor_error_load_tmdb_source">Nije moguće učitati TMDB izvor</string>
-    <string name="collections_editor_error_trakt_list_id_or_url">Unesite ID ili URL Trakt liste</string>
-    <string name="collections_editor_error_trakt_list_name_id_or_url">Unesite naziv, URL ili ID Trakt liste</string>
-    <string name="collections_editor_error_load_trakt_list">Nije moguće učitati Trakt listu</string>
-    <string name="collections_editor_error_load_trakt_lists">Nije moguće učitati Trakt liste</string>
-    <string name="collections_editor_error_search_trakt_lists">Nije moguće pretražiti Trakt liste</string>
-    <string name="collections_editor_error_trakt_list_not_found">Trakt lista nije pronađena</string>
-    <string name="collections_editor_error_trakt_list_missing_numeric_id">Trakt lista ne sadrži numerički ID</string>
     <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 ili 8504994</string>
     <string name="collections_editor_tmdb_placeholder_collection">10 za Star Wars kolekciju</string>
     <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 ili URL kompanije</string>
     <string name="collections_editor_tmdb_placeholder_network">213 za Netflix, 49 za HBO, 2739 za Disney+</string>
     <string name="collections_editor_tmdb_person_placeholder">31 za Tom Hanks-a ili URL osobe</string>
-    <string name="collections_editor_trakt_id_placeholder">https://trakt.tv/lists/123456 ili 123456</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
     <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
     <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
@@ -2899,9 +2689,6 @@
     <string name="collections_tab_combined">Kombinovano</string>
     <string name="collection_editor_remove_cd">Ukloni</string>
     <string name="collection_editor_choice_both">Oba</string>
-    <string name="collection_editor_resolved_trakt_list">Razrešena Trakt lista</string>
-    <string name="collection_editor_trakt_search_placeholder">Pretraži naslov, Trakt URL ili ID liste</string>
-    <string name="collection_editor_trakt_name_placeholder">Vikend gledanje, Dobitnici nagrada</string>
     <string name="collection_editor_folder_count_one">%1$d stavka</string>
     <string name="collection_editor_folder_count_other">%1$d stavki</string>
     <string name="collections_editor_delete_folder_title">Obrisati fasciklu?</string>
@@ -3015,7 +2802,6 @@
     <string name="collections_import_error_source_invalid">Kolekcija „%1$s“, fascikla „%2$s“, izvor %3$d: nevažeći format</string>
     <string name="collections_import_error_source_required_fields">Kolekcija „%1$s“, fascikla „%2$s“, izvor %3$d: nedostaju obavezna polja</string>
     <string name="collections_import_error_missing_tmdb_type">Kolekcija „%1$s“, fascikla „%2$s“, izvor %3$d: nedostaje tip TMDB izvora</string>
-    <string name="collections_import_error_missing_trakt_list_id">Kolekcija „%1$s“, fascikla „%2$s“, izvor %3$d: nedostaje ID Trakt liste</string>
     <string name="collections_import_error_json_parse">Greška pri raščlanjivanju JSON-a: %1$s</string>
 
     <!-- Library messages -->
@@ -3036,67 +2822,13 @@
     <string name="library_privacy_friends">Prijatelji</string>
     <string name="library_privacy_public">Javno</string>
 
-    <!-- Trakt errors -->
-    <string name="trakt_error_auth_required">Potrebna je Trakt autentifikacija</string>
-    <string name="trakt_library_error_request_failed">Trakt zahtev nije uspeo</string>
-    <string name="trakt_library_error_create_list_failed">Kreiranje liste nije uspelo</string>
-    <string name="trakt_library_error_update_list_failed">Ažuriranje liste nije uspelo</string>
-    <string name="trakt_library_error_delete_list_failed">Brisanje liste nije uspelo</string>
-    <string name="trakt_library_error_reorder_lists_failed">Promena redosleda lista nije uspela</string>
-    <string name="trakt_library_error_fetch_watchlist_movies">Preuzimanje filmova sa liste za gledanje nije uspelo</string>
-    <string name="trakt_library_error_fetch_watchlist_shows">Preuzimanje serija sa liste za gledanje nije uspelo</string>
-    <string name="trakt_library_error_fetch_personal_lists">Preuzimanje ličnih lista nije uspelo</string>
-    <string name="trakt_library_error_add_watchlist_failed">Dodavanje na listu za gledanje nije uspelo</string>
-    <string name="trakt_library_error_remove_watchlist_failed">Uklanjanje sa liste za gledanje nije uspelo</string>
-    <string name="trakt_library_error_add_to_list_failed">Dodavanje na listu nije uspelo</string>
-    <string name="trakt_library_error_remove_from_list_failed">Uklanjanje sa liste nije uspelo</string>
-    <string name="trakt_library_error_missing_compatible_ids">Nedostaju kompatibilni ID-ovi za operaciju nad Trakt listom</string>
-    <string name="trakt_library_error_auth_expired">Trakt autentifikacija je istekla</string>
-    <string name="trakt_library_error_list_not_found">Trakt lista nije pronađena</string>
-    <string name="trakt_library_error_list_limit_reached">Dostignuto je ograničenje Trakt lista. Potrebna je nadogradnja.</string>
-    <string name="trakt_error_insufficient_ids_mark_watched">Nedovoljno Trakt ID-ova za označavanje kao odgledano</string>
-    <string name="trakt_error_request_failed">Trakt zahtev nije uspeo</string>
-    <string name="simkl_account_title">Simkl nalog</string>
-    <string name="simkl_description">Povežite Simkl da biste sinhronizovali liste, istoriju gledanja, napredak reprodukcije i skroblovanje.</string>
-    <string name="simkl_connect">Poveži Simkl</string>
-    <string name="simkl_disconnect">Prekini vezu sa Simkl-om</string>
-    <string name="simkl_disconnect_title">Prekinuti vezu sa Simkl-om?</string>
-    <string name="simkl_disconnect_subtitle">Ovo uklanja Simkl nalog i keširane Simkl podatke sa ovog profila.</string>
-    <string name="simkl_connected_as">Povezan kao %1$s</string>
-    <string name="simkl_user_fallback">Simkl korisnik</string>
-    <string name="simkl_awaiting_instruction">Otvorite Simkl stranicu za verifikaciju i unesite ovaj kod.</string>
-    <string name="simkl_code_expires">Kod ističe za %1$s</string>
-    <string name="simkl_sync_now">Sinhronizuj sada</string>
-    <string name="simkl_visit">Poseti Simkl</string>
-    <string name="simkl_sync_info_action">Kako funkcioniše sinhronizacija</string>
-    <string name="simkl_sync_info_title">Kako funkcioniše Simkl sinhronizacija</string>
-    <string name="simkl_sync_info_description">Nuvio automatski proverava Simkl najviše jednom u %1$d minuta. Promenama napravljenim putem druge aplikacije ili Simkl veb-sajta može biti potrebno toliko vremena da se prikažu.</string>
-    <string name="simkl_sync_info_activity">Svako osvežavanje prvo proverava da li Simkl prijavljuje promene i preuzima samo ažuriranja. Ovo prati pravila Simkl API-ja, smanjuje nepotrebnu potrošnju podataka i pomaže u održavanju stabilnosti usluge.</string>
-    <string name="simkl_sync_info_manual">Promene napravljene u Nuvio aplikaciji se odmah šalju na Simkl. Koristite „Sinhronizuj sada“ kad god želite da Nuvio ranije proveri ima li udaljenih promena.</string>
-    <string name="simkl_sync_info_library_statuses">Serije koje su na Simkl-u stavljene na liste „Na čekanju“ ili „Odbačeno“ sakrivene su iz odeljka „Nastavi gledanje“. Ostaju sakrivene sve dok se nalaze na bilo kojoj od te dve liste.</string>
-    <string name="simkl_sync_info_docs">Pročitajte vodič za Simkl sinhronizaciju</string>
     <string name="error_open_browser_failed">Otvaranje veb-pregledača nije uspelo</string>
-    <string name="simkl_missing_credentials">Nedostaje SIMKL_CLIENT_ID</string>
-    <string name="simkl_status_enter_code">Unesite kod na Simkl-u da biste završili povezivanje</string>
-    <string name="simkl_status_waiting">Čeka se odobrenje sa Simkl-a…</string>
-    <string name="simkl_status_connected">Povezano sa Simkl-om</string>
-    <string name="simkl_status_disconnected">Prekinuta veza sa Simkl-om</string>
-    <string name="simkl_status_syncing">Sinhronizacija sa Simkl-om…</string>
-    <string name="simkl_status_synced">Sinhronizacija sa Simkl-om je završena</string>
-    <string name="simkl_watch_progress_selected">Simkl je izabran za „Nastavi gledanje“</string>
-    <string name="simkl_library_source_selected">Simkl je izabran za Biblioteku</string>
-    <string name="simkl_error_code_expired">Simkl kod je istekao. Počnite ponovo.</string>
-    <string name="simkl_error_authorization_revoked">Simkl autorizacija je opozvana. Povežite se ponovo.</string>
-    <string name="simkl_error_network">Nije moguće pristupiti Simkl-u. Pokušajte ponovo.</string>
     <string name="tracking_removal_title">Ukloniti iz %1$s?</string>
     <string name="tracking_removal_message">Uklanjanjem „%1$s“ iz %2$s takođe ćete tamo obrisati i %3$s. Ova radnja se ne može opozvati.</string>
     <string name="tracking_removal_impact_history">istoriju gledanja</string>
     <string name="tracking_removal_impact_rating">ocenu</string>
     <string name="tracking_removal_impact_history_rating">istoriju gledanja i ocenu</string>
     <string name="action_remove_anyway">Ipak ukloni</string>
-    <string name="cd_simkl_qr">QR kod za Simkl aktivaciju</string>
-    <string name="cd_simkl_logo">Simkl logotip</string>
-    <string name="trakt_error_mark_watched_failed">Označavanje kao odgledano na Trakt-u nije uspelo (%1$d)</string>
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Ažuriranje biblioteke nije uspelo</string>
@@ -3165,8 +2897,6 @@
     <string name="stream_error_detail_addon_request_failed">zahtev prema dodatku nije uspeo</string>
     <string name="stream_error_fetch_failed">Preuzimanje strimova nije uspelo</string>
 
-    <!-- Trakt: paginated fetch -->
-    <string name="trakt_library_error_paginated_fetch_failed">Preuzimanje stranica sa Trakt-a nije uspelo (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Učitavanje lista nije uspelo</string>
@@ -3176,8 +2906,6 @@
     <string name="profile_pin_saved_for_profile">PIN je sačuvan za %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN zaključavanje je uklonjeno za %1$s.</string>
 
-    <!-- Trakt: list items error fallbacks -->
-    <string name="trakt_library_error_fetch_list_items">Preuzimanje stavki sa liste nije uspelo</string>
 
     <string name="watchlist_removed">Uklonjeno sa liste za gledanje</string>
     <string name="watchlist_added">Dodato na listu za gledanje</string>

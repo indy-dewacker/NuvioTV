@@ -92,7 +92,6 @@
     <string name="web_import_error_source_invalid_format">Kolekcia \"{collection}\", priečinok \"{folder}\", zdroj {index}: neplatný formát</string>
     <string name="web_import_error_source_missing_addon_fields">Kolekcia \"{collection}\", priečinok \"{folder}\", zdroj {index}: chýbajú povinné polia (addonId, type, catalogId)</string>
     <string name="web_import_error_source_missing_tmdb_type">Kolekcia \"{collection}\", priečinok \"{folder}\", zdroj {index}: chýba typ TMDB zdroja</string>
-    <string name="web_import_error_source_missing_trakt_id">Kolekcia \"{collection}\", priečinok \"{folder}\", zdroj {index}: chýba ID Trakt zoznamu</string>
     <string name="web_import_success">Importovaných {count} kolekcií. Skontrolujte a stlačte Uložiť zmeny pre použitie.</string>
     <string name="web_import_invalid_json">Neplatný JSON</string>
 
@@ -100,7 +99,6 @@
     <string name="home_no_addons">Žiadne doplnky nie sú nainštalované. Pridajte jeden pre začiatok.</string>
     <string name="home_no_catalog_addons">Žiadne katalógové doplnky. Nainštalujte katalógový doplnok pre zobrazenie obsahu.</string>
     <string name="auth_notice_nuvio_logged_out">Boli ste odhlásení z Nuvio. Prihláste sa znova.</string>
-    <string name="auth_notice_trakt_logged_out">Boli ste odhlásení z Trakt. Znova sa pripojte.</string>
     <string name="error_generic">Vyskytla sa chyba</string>
 
     
@@ -222,8 +220,6 @@
     <string name="detail_episode_marked_unwatched">Epizóda označená ako nevidená</string>
     <string name="detail_episode_marked_rewatched">Epizóda označená ako opakované pozretie</string>
     <string name="detail_episode_marked_not_rewatched">Opakované pozretie zrušené</string>
-    <string name="detail_rewatch_too_soon">Simkl nezaznamenal opakované pozretie: epizóda bola pozretá pred menej ako 48 hodinami.</string>
-    <string name="detail_rewatch_not_recorded">Simkl nezaznamenal opakované pozretie.</string>
     <string name="detail_lists_updated">Zoznamy aktualizované</string>
     <string name="detail_movie_marked_watched">Označené ako videné</string>
     <string name="detail_movie_marked_unwatched">Označené ako nevidené</string>
@@ -355,10 +351,6 @@
     <string name="licenses_attributions_nuvio_body">Zdrojový kód a licenčné podmienky sú dostupné v repozitári projektu. Licencované pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio používa TMDB API pre metadáta filmov a TV, grafiku, trailery, obsadenie, produkčné detaily, kolekcie a odporúčania. Tento produkt používa TMDB API, ale nie je schválený ani certifikovaný TMDB.</string>
-    <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">Nuvio sa pripája k Trakt pre autentifikáciu účtu, históriu sledovania, synchronizáciu postupu, dáta knižnice, hodnotenia, zoznamy a komentáre. Nuvio nie je pridružený k Trakt ani ním schválený.</string>
-    <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">Nuvio používa MDBList pre hodnotenia a dáta externých poskytovateľov skóre. Nuvio nie je pridružený k MDBList ani ním schválený.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio používa IntroDB API pre komunitou poskytované časové značky intra, rekapitulácie, kreditov a náhľadov používané ovládacími prvkami preskočenia. Nuvio nie je pridružený k IntroDB ani ním schválený.</string>
     <string name="licenses_attributions_imdb_title">IMDb nekomerčné datasety</string>
@@ -377,7 +369,6 @@
     <string name="settings_plugins_subtitle">Repozitáre a poskytovatelia</string>
     <string name="settings_integration">Integrácie</string>
     <string name="settings_playback">Prehrávanie</string>
-    <string name="settings_trakt_subtitle">Otvoriť obrazovku pripojenia Trakt</string>
     <string name="settings_network">Rýchlosť siete</string>
     <string name="settings_network_subtitle">Diagnostika latencie a sťahovania</string>
     <string name="settings_advanced">Pokročilé</string>
@@ -386,7 +377,6 @@
     <string name="experience_mode_advanced">Pokročilá</string>
     <string name="experience_mode_choose_title">Vyberte svoju skúsenosť s Nuvio</string>
     <string name="experience_mode_choose_subtitle">Začnite jednoducho alebo odomknite každé prispôsobenie. Môžete prepínať kedykoľvek.</string>
-    <string name="experience_mode_essential_card_subtitle">Zameraná konfigurácia, doplnky, základy prehrávania, Trakt a nastavenia účtu.</string>
     <string name="experience_mode_advanced_card_subtitle">Úplné nastavenia, ovládanie rozloženia, poradie katalógov, kolekcie, pluginy a diagnostika.</string>
     <string name="experience_mode_group_title">Režim skúsenosti</string>
     <string name="essential_addon_continue_for_now">Pokračovať zatiaľ</string>
@@ -484,9 +474,7 @@
     <string name="account_stat_progress">postup</string>
     <string name="account_stat_watched">videné</string>
     <string name="settings_integrations_section">Integrácie</string>
-    <string name="settings_integrations_section_subtitle">Spravujte dostupné integrácie</string>
     <string name="settings_tmdb_subtitle">Ovládanie obohatenia metadát</string>
-    <string name="settings_mdblist_subtitle">Externí poskytovatelia hodnotení</string>
     <string name="settings_animeskip_subtitle">Časové značky preskočenia intra/outra anime</string>
     <string name="settings_debrid_subtitle">Experimentálne cloudové zdroje účtov</string>
 
@@ -799,30 +787,6 @@
 
     
     
-    <string name="mdblist_title">MDBList hodnotenia</string>
-    <string name="mdblist_enable_title">Povoliť MDBList hodnotenia</string>
-    <string name="mdblist_enable_subtitle">Získať hodnotenia z externých poskytovateľov v detaile metadát</string>
-    <string name="mdblist_api_key_title">API kľúč</string>
-    <string name="mdblist_api_key_subtitle">Vyžaduje sa pre získanie hodnotení z MDBList</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">Zobraziť Trakt skóre</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">Zobraziť IMDb skóre (a skryť predvolený IMDb riadok, ak je dostupný)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">Zobraziť TMDB skóre</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">Zobraziť Letterboxd skóre</string>
-    <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-    <string name="mdblist_tomatoes_subtitle">Zobraziť hodnotenie kritikov</string>
-    <string name="mdblist_audience_title">Hodnotenie divákov</string>
-    <string name="mdblist_audience_subtitle">Zobraziť hodnotenie publika</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">Zobraziť Metacritic skóre</string>
-    <string name="mdblist_dialog_title">MDBList API kľúč</string>
-    <string name="mdblist_dialog_subtitle">Zadajte API kľúč pre získanie externých hodnotení</string>
-    <string name="mdblist_dialog_placeholder">Zadajte MDBList API kľúč</string>
-    <string name="mdblist_not_set">Nenastavené</string>
-    <string name="mdblist_invalid_api_key">Neplatný MDBList API kľúč</string>
 
       <string name="debrid_title">Pripojené služby</string>
     <string name="debrid_subtitle">Pripojte účty pre odkazy a prístup do knižnice</string>
@@ -996,11 +960,6 @@
     <string name="tmdb_language_dialog_title">Jazyk TMDB</string>
 
     
-    <string name="trakt_description">Synchronizujte svoj watchlist, postup sledovania, pokračovanie v sledovaní, scrobbly a osobné zoznamy s Trakt.</string>
-    <string name="trakt_connected_as">Pripojený ako %1$s</string>
-    <string name="trakt_account_login">Prihlásenie do účtu</string>
-    <string name="trakt_awaiting_instruction">Prejdite na trakt.tv/activate a zadajte tento kód:</string>
-    <string name="trakt_waiting_approval">Čaká sa na schválenie…</string>
     <string name="qr_login_approved">Prihlásenie schválené. Dokončuje sa prihlásenie…</string>
     <string name="qr_login_pending">Čaká sa na schválenie na vašom telefóne…</string>
     <string name="qr_login_expired">QR prihlásenie vypršalo. Vygenerujte nový kód.</string>
@@ -1011,55 +970,6 @@
     <string name="qr_login_signing_in">Prihlasovanie…</string>
     <string name="qr_login_success">Úspešne prihlásený</string>
     <string name="qr_login_exchange_failed">Nepodarilo sa dokončiť QR prihlásenie</string>
-    <string name="trakt_code_expires">Kód vyprší o %1$s</string>
-    <string name="trakt_token_refreshes">Prístupový token Trakt sa obnoví o %1$s</string>
-    <string name="trakt_login_instruction">Stlačte Prihlásiť sa pre spustenie autentifikácie Trakt. Tu sa zobrazí QR kód.</string>
-    <string name="trakt_missing_credentials">Chýba TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET v local.properties.</string>
-    <string name="trakt_watch_progress_title">Postup sledovania</string>
-    <string name="trakt_watch_progress_subtitle">Vyberte, ktorý zdroj postupu sledovania riadi pokračovanie a obnovenie</string>
-    <string name="trakt_watch_progress_dialog_title">Postup sledovania</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Vyberte, či má obnovenie a pokračovanie v sledovaní používať Trakt alebo Nuvio Sync, kým Trakt scrobbling zostane aktívny.</string>
-    <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
-    <string name="trakt_library_source_title">Zdroj knižnice</string>
-    <string name="trakt_library_source_subtitle">Vyberte, ktorú knižnicu použiť na ukladanie a zobrazovanie vašej kolekcie</string>
-    <string name="trakt_library_source_dialog_title">Zdroj knižnice</string>
-    <string name="trakt_library_source_dialog_subtitle">Vyberte, kde ukladať a spravovať položky knižnice</string>
-    <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio knižnica</string>
-    <string name="trakt_library_source_trakt_selected">Vybraná Trakt knižnica</string>
-    <string name="trakt_library_source_nuvio_selected">Vybraná Nuvio knižnica</string>
-    <string name="trakt_setting_on">Zapnuté</string>
-    <string name="trakt_setting_off">Vypnuté</string>
-    <string name="trakt_watch_progress_trakt_selected">Zdroj postupu sledovania nastavený na Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Zdroj postupu sledovania nastavený na Nuvio Sync</string>
-    <string name="trakt_continue_watching_window">Okno pokračovania v sledovaní</string>
-    <string name="trakt_continue_watching_subtitle">História Trakt zohľadnená pre pokračovanie v sledovaní</string>
-    <string name="trakt_unaired_next_up">Nevysielané epizódy Ďalej sledovať</string>
-    <string name="trakt_unaired_next_up_subtitle">Zobraziť nadchádzajúce epizódy pred ich odvysielaním</string>
-    <string name="trakt_unaired_shown">Zobrazené</string>
-    <string name="trakt_unaired_hidden">Skryté</string>
-    <string name="trakt_unaired_now_shown">Nevysielané epizódy Ďalej sledovať sa teraz zobrazujú</string>
-    <string name="trakt_unaired_now_hidden">Nevysielané epizódy Ďalej sledovať sú teraz skryté</string>
-    <string name="trakt_cached_label">V cache</string>
-    <string name="trakt_stat_movies">Filmy</string>
-    <string name="trakt_stat_shows">Seriály</string>
-    <string name="trakt_stat_episodes">Epizódy</string>
-    <string name="trakt_stat_watched_hours">Hodiny sledovania</string>
-    <string name="trakt_disconnect">Odpojiť</string>
-    <string name="trakt_disconnect_title">Odpojiť Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Týmto odpojíte svoj Trakt účet od Nuvio.</string>
-    <string name="trakt_login">Prihlásiť sa</string>
-    <string name="trakt_retry">Skúsiť znova</string>
-    <string name="trakt_back">Späť</string>
-    <string name="trakt_cw_window_title">Okno pokračovania v sledovaní</string>
-    <string name="trakt_cw_window_subtitle">Vyberte, koľko Trakt aktivity sa má zobrazovať v pokračovaní v sledovaní.</string>
-    <string name="trakt_unaired_dialog_title">Nevysielané epizódy Ďalej sledovať</string>
-    <string name="trakt_unaired_dialog_subtitle">Vyberte, či má Pokračovať v sledovaní zahŕňať nadchádzajúce epizódy ešte pred vydaním.</string>
-    <string name="trakt_show_unaired">Zobraziť nevysielané epizódy</string>
-    <string name="trakt_hide_unaired">Skryť nevysielané epizódy</string>
-    <string name="trakt_all_history">Celá história</string>
-    <string name="trakt_days_format">%1$d dní</string>
 
     
     <string name="debug_title">Debug</string>
@@ -1166,7 +1076,6 @@
     <string name="essential_addon_setup_subtitle">Nainštalujte jeden doplnok pre začatie streamovania. Ďalšie môžete pridať neskôr z Doplnkov.</string>
     <string name="essential_addon_show_qr">Zobraziť QR</string>
     
-    <string name="collection_editor_no_trakt_lists_found">Nenašli sa žiadne Trakt zoznamy</string>
     <string name="collection_editor_untitled_folder">Bez názvu</string>
     <string name="collection_editor_untitled_collection">Kolekcia bez názvu</string>
     
@@ -1451,7 +1360,6 @@
     <string name="search_voice_unavailable">Hlasové vyhľadávanie nie je na tomto zariadení dostupné.</string>
 
     
-    <string name="library_syncing">Synchronizuje sa knižnica Trakt…</string>
     <string name="library_title">Knižnica</string>
     <string name="library_filter_list">Zoznam</string>
     <string name="library_filter_type">Typ</string>
@@ -1487,13 +1395,11 @@
     <string name="genre_soap">Soap Opera</string>
     <string name="genre_talk">Talk Show</string>
     <string name="genre_war_politics">Vojna a Politika</string>
-    <string name="library_sort_trakt_order">Poradie Trakt</string>
     <string name="library_sort_added_desc">Pridané ↓</string>
     <string name="library_sort_added_asc">Pridané ↑</string>
     <string name="library_sort_title_asc">Názov A-Z</string>
     <string name="library_sort_title_desc">Názov Z-A</string>
     <string name="library_manage_lists">Spravovať zoznamy</string>
-    <string name="library_manage_trakt_lists">Spravovať Trakt zoznamy</string>
     <string name="library_no_lists">Zatiaľ žiadne osobné zoznamy.</string>
     <string name="library_list_create">Vytvoriť</string>
     <string name="library_list_edit">Upraviť</string>
@@ -1506,18 +1412,14 @@
     <string name="library_list_description_label">Popis</string>
     <string name="library_list_privacy">Súkromie</string>
     <string name="library_delete_title">Odstrániť tento zoznam?</string>
-    <string name="library_delete_subtitle">Týmto sa odstráni zoznam aj všetky položky zoznamu z Trakt.</string>
     <string name="library_delete_confirm">Odstrániť</string>
     <string name="library_source_local">LOKÁLNE</string>
     <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">Uložené</string>
     <string name="library_source_cloud">Cloud</string>
     <string name="library_watchlist">Watchlist</string>
     <string name="library_syncing_library">Synchronizuje sa knižnica…</string>
     <string name="library_type_all">Všetko</string>
-    <string name="library_empty_trakt_not_auth_title">Trakt nie je pripojený</string>
-    <string name="library_empty_trakt_not_auth_subtitle">Pripojte svoj účet Trakt v Nastaveniach pre zobrazenie knižnice Trakt</string>
     <string name="cloud_library_connect_action">Pripojiť účet</string>
     <string name="cloud_library_connect_message">Pripojte účet v nastaveniach Pripojených služieb, aby ste mohli prehliadať prehrateľné súbory z cloudovej knižnice.</string>
     <string name="cloud_library_connect_title">Nie je pripojený žiadny cloudový účet</string>
@@ -1667,7 +1569,6 @@
     
     
     <string name="account_title">Účet</string>
-    <string name="account_sign_in_description">Prihláste sa, aby sa synchronizovala vaša knižnica, postup sledovania, doplnky a pluginy medzi zariadeniami. Synchronizácia knižnice používa Nuvio Sync, keď Trakt nie je pripojený, a postup sledovania môže používať Trakt alebo Nuvio Sync.</string>
     <string name="account_sync_code_title">Synchronizačný kód</string>
     <string name="account_sync_code_description">Synchronizujte medzi zariadeniami bez vytvorenia účtu.</string>
     <string name="account_linked_devices">Prepojené zariadenia (%1$d)</string>
@@ -1779,28 +1680,6 @@
     <string name="plugin_repo_refreshed">Repozitár obnovený</string>
 
     
-    <string name="trakt_error_code_expired">Kód zariadenia vypršal. Začnite znova.</string>
-    <string name="trakt_error_code_used">Kód zariadenia už bol použitý. Začnite znova.</string>
-    <string name="trakt_error_denied">Autorizácia bola na Trakt zamietnutá.</string>
-    <string name="trakt_error_missing_credentials">Chýbajú prihlasovacie údaje TRAKT</string>
-    <string name="trakt_error_network_retry">Chyba siete, skúste to znova</string>
-    <string name="trakt_error_network_will_retry">Chyba siete, bude sa opakovať pokus</string>
-    <string name="trakt_error_rate_limited_minutes">Trakt obmedzuje požiadavky. Skúste to znova približne o %1$d min</string>
-    <string name="trakt_error_failed_start_code">Nepodarilo sa spustiť Trakt autentifikáciu (%1$d)</string>
-    <string name="trakt_error_no_active_device_code">Žiadny aktívny Trakt device code</string>
-    <string name="trakt_error_invalid_device_code">Neplatný device code</string>
-    <string name="trakt_error_token_polling_failed_code">Polling tokenu zlyhal (%1$d)</string>
-    <string name="trakt_error_public_request_failed">Požiadavka Trakt zlyhala</string>
-    <string name="trakt_error_list_not_found_or_private">Trakt zoznam sa nenašiel alebo nie je verejný</string>
-    <string name="trakt_error_rate_limit_reached">Bol dosiahnutý limit požiadaviek Trakt</string>
-    <string name="trakt_status_enter_activation_code">Zadajte kód na trakt.tv/activate</string>
-    <string name="trakt_status_syncing">Synchronizuje sa...</string>
-    <string name="trakt_status_sync_completed">Synchronizácia dokončená</string>
-    <string name="trakt_status_disconnected">Odpojené od Trakt</string>
-    <string name="trakt_status_cw_window_updated">Okno pokračovania v sledovaní bolo aktualizované</string>
-    <string name="trakt_status_rate_limited_slowing_polling">Obmedzenie požiadaviek, polling sa spomaľuje...</string>
-    <string name="trakt_user_fallback">Používateľ Trakt</string>
-    <string name="trakt_error_failed_start">Nepodarilo sa spustiť Trakt autentifikáciu</string>
 
     
     <string name="error_unknown">Neznáma chyba</string>
@@ -1864,8 +1743,6 @@
     <string name="cd_test">Testovať</string>
     <string name="cd_unlink">Odpojiť</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_trakt_logo">Logo Trakt</string>
-    <string name="cd_trakt_qr">Trakt aktivačné QR</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Otvoriť Objavovanie</string>
     <string name="cd_voice_search">Hlasové vyhľadávanie</string>
@@ -1964,18 +1841,8 @@
     <string name="collections_editor_shape_square">Štvorec</string>
     <string name="collections_editor_addon_missing">Doplnok nie je nainštalovaný: %1$s</string>
     <string name="collections_editor_add_tmdb_source">Pridať zdroj TMDB</string>
-    <string name="collections_editor_add_trakt_source">Pridať Trakt zoznam</string>
     <string name="collections_editor_edit_tmdb_source">Upraviť zdroj TMDB</string>
     <string name="collections_editor_tmdb_sources">Zdroje TMDB</string>
-    <string name="collections_editor_trakt_sources">Trakt zoznamy</string>
-    <string name="collections_editor_edit_trakt_source">Upraviť Trakt zoznam</string>
-    <string name="collections_editor_trakt_list">Trakt zoznam</string>
-    <string name="collections_editor_trakt_search_results">Výsledky vyhľadávania</string>
-    <string name="collections_editor_trakt_trending">Trendujúce zoznamy</string>
-    <string name="collections_editor_trakt_popular">Populárne zoznamy</string>
-    <string name="collections_editor_trakt_direction">Smer</string>
-    <string name="collections_editor_trakt_ascending">Vzostupne</string>
-    <string name="collections_editor_trakt_descending">Zostupne</string>
     <string name="collections_editor_tmdb_id_or_url">TMDB ID alebo URL</string>
     <string name="collections_editor_tmdb_public_list">Verejný TMDB zoznam</string>
     <string name="collections_editor_tmdb_network_id">ID stanice</string>
@@ -2053,27 +1920,13 @@
     <string name="collections_editor_sort_votes">Hlasy</string>
     <string name="collections_editor_direction_asc_short">Vzost.</string>
     <string name="collections_editor_direction_desc_short">Zost.</string>
-    <string name="collections_editor_trakt_movie_list">Trakt zoznam filmov</string>
-    <string name="collections_editor_trakt_series_list">Trakt zoznam seriálov</string>
-    <string name="collections_editor_trakt_list_with_id">Trakt zoznam %1$d</string>
-    <string name="collections_editor_trakt_public_list">Verejný Trakt zoznam</string>
-    <string name="collections_editor_trakt_items_count">%1$d položiek</string>
-    <string name="collections_editor_trakt_likes_count">%1$d páči sa mi</string>
     <string name="collections_editor_error_valid_tmdb_id_or_url">Zadajte platné TMDB ID alebo URL</string>
     <string name="collections_editor_error_load_tmdb_source">Nepodarilo sa načítať zdroj TMDB</string>
-    <string name="collections_editor_error_trakt_list_id_or_url">Zadajte ID alebo URL Trakt zoznamu</string>
-    <string name="collections_editor_error_trakt_list_name_id_or_url">Zadajte názov, URL alebo ID Trakt zoznamu</string>
-    <string name="collections_editor_error_load_trakt_list">Nepodarilo sa načítať Trakt zoznam</string>
-    <string name="collections_editor_error_load_trakt_lists">Nepodarilo sa načítať Trakt zoznamy</string>
-    <string name="collections_editor_error_search_trakt_lists">Nepodarilo sa vyhľadať Trakt zoznamy</string>
-    <string name="collections_editor_error_trakt_list_not_found">Trakt zoznam sa nenašiel</string>
-    <string name="collections_editor_error_trakt_list_missing_numeric_id">Trakt zoznam neobsahoval číselné ID</string>
     <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 alebo 8504994</string>
     <string name="collections_editor_tmdb_placeholder_collection">10 pre Star Wars Collection</string>
     <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 alebo URL spoločnosti</string>
     <string name="collections_editor_tmdb_placeholder_network">213 pre Netflix, 49 pre HBO, 2739 pre Disney+</string>
     <string name="collections_editor_tmdb_person_placeholder">31 pre Tom Hanks alebo URL osoby</string>
-    <string name="collections_editor_trakt_id_placeholder">https://trakt.tv/lists/123456 alebo 123456</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
     <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
     <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
@@ -2125,9 +1978,6 @@
     <string name="collections_tab_combined">Kombinované</string>
     <string name="collection_editor_remove_cd">Odstrániť</string>
     <string name="collection_editor_choice_both">Oboje</string>
-    <string name="collection_editor_resolved_trakt_list">Rozpoznaný Trakt zoznam</string>
-    <string name="collection_editor_trakt_search_placeholder">Hľadať názov, Trakt URL alebo ID zoznamu</string>
-    <string name="collection_editor_trakt_name_placeholder">Víkendové pozeranie, Ocenené filmy</string>
     <string name="collection_editor_folder_count_one">%1$d položka</string>
     <string name="collection_editor_folder_count_other">%1$d položiek</string>
     <string name="collections_editor_delete_folder_title">Odstrániť priečinok?</string>
@@ -2235,7 +2085,6 @@
     <string name="collections_import_error_source_invalid">Kolekcia „%1$s“, priečinok „%2$s“, zdroj %3$d: neplatný formát</string>
     <string name="collections_import_error_source_required_fields">Kolekcia „%1$s“, priečinok „%2$s“, zdroj %3$d: chýbajú povinné polia</string>
     <string name="collections_import_error_missing_tmdb_type">Kolekcia „%1$s“, priečinok „%2$s“, zdroj %3$d: chýba typ zdroja TMDB</string>
-    <string name="collections_import_error_missing_trakt_list_id">Kolekcia „%1$s“, priečinok „%2$s“, zdroj %3$d: chýba ID Trakt zoznamu</string>
     <string name="collections_import_error_json_parse">Chyba spracovania JSON: %1$s</string>
 
     
@@ -2257,26 +2106,6 @@
     <string name="library_privacy_public">Verejný</string>
 
     
-    <string name="trakt_error_auth_required">Vyžaduje sa prihlásenie do Trakt</string>
-    <string name="trakt_library_error_request_failed">Požiadavka Trakt zlyhala</string>
-    <string name="trakt_library_error_create_list_failed">Nepodarilo sa vytvoriť zoznam</string>
-    <string name="trakt_library_error_update_list_failed">Nepodarilo sa aktualizovať zoznam</string>
-    <string name="trakt_library_error_delete_list_failed">Nepodarilo sa odstrániť zoznam</string>
-    <string name="trakt_library_error_reorder_lists_failed">Nepodarilo sa zmeniť poradie zoznamov</string>
-    <string name="trakt_library_error_fetch_watchlist_movies">Nepodarilo sa načítať filmy vo watchliste</string>
-    <string name="trakt_library_error_fetch_watchlist_shows">Nepodarilo sa načítať seriály vo watchliste</string>
-    <string name="trakt_library_error_fetch_personal_lists">Nepodarilo sa načítať osobné zoznamy</string>
-    <string name="trakt_library_error_add_watchlist_failed">Nepodarilo sa pridať do watchlistu</string>
-    <string name="trakt_library_error_remove_watchlist_failed">Nepodarilo sa odstrániť z watchlistu</string>
-    <string name="trakt_library_error_add_to_list_failed">Nepodarilo sa pridať do zoznamu</string>
-    <string name="trakt_library_error_remove_from_list_failed">Nepodarilo sa odstrániť zo zoznamu</string>
-    <string name="trakt_library_error_missing_compatible_ids">Chýbajú kompatibilné ID pre operáciu Trakt zoznamu</string>
-    <string name="trakt_library_error_auth_expired">Prihlásenie do Trakt vypršalo</string>
-    <string name="trakt_library_error_list_not_found">Trakt zoznam sa nenašiel</string>
-    <string name="trakt_library_error_list_limit_reached">Dosiahnutý limit Trakt zoznamov. Vyžaduje sa upgrade.</string>
-    <string name="trakt_error_insufficient_ids_mark_watched">Nedostatočné Trakt ID pre označenie ako videné</string>
-    <string name="trakt_error_request_failed">Požiadavka Trakt zlyhala</string>
-    <string name="trakt_error_mark_watched_failed">Nepodarilo sa označiť ako videné v Trakt (%1$d)</string>
 
     
     <string name="detail_error_update_library_failed">Nepodarilo sa aktualizovať knižnicu</string>
@@ -2345,7 +2174,6 @@
     <string name="stream_error_fetch_failed">Nepodarilo sa načítať streamy</string>
 
     
-    <string name="trakt_library_error_paginated_fetch_failed">Stránkované načítanie Trakt zlyhalo (%1$d)</string>
 
     
     <string name="home_poster_lists_error_load_failed">Nepodarilo sa načítať zoznamy</string>
@@ -2356,7 +2184,6 @@
     <string name="profile_pin_lock_removed_for_profile">Zámok PIN odstránený pre %1$s.</string>
 
     
-    <string name="trakt_library_error_fetch_list_items">Nepodarilo sa načítať položky zoznamu</string>
 
 <string name="hero_synopsis_read_more">Čítať viac</string>
 <string name="hero_synopsis_dismiss_hint">Stlačiť Späť na zatvorenie</string>
@@ -2459,8 +2286,6 @@
 <string name="settings_card_depth_surface_episodes">Karty epizód</string>
 <string name="settings_card_depth_surface_cast">Obsadenie</string>
 <string name="settings_card_depth_surface_trailers">Trailery</string>
-<string name="mdblist_mal_title">MyAnimeList</string>
-<string name="mdblist_mal_subtitle">Zobrazovať hodnotenie MyAnimeList</string>
 <string name="debrid_stream_sort_original">Pôvodné poradie</string>
 <string name="debrid_stream_sort_best_quality">Najprv najlepšia kvalita</string>
 <string name="debrid_stream_sort_largest">Najprv najväčšie</string>
@@ -2737,42 +2562,25 @@
 <string name="stream_test_video_bitrate">Priemerná dátová rýchlosť videa: %1$s</string>
 <string name="stream_test_error_connection">Pripojenie zlyhalo. Odkaz na naposledy prehrávaný stream vypršal alebo je nedostupný. Prehrajte video znova a skúste to ešte raz.</string>
 
-<string name="licenses_attributions_simkl_title">Simkl</string>
-<string name="licenses_attributions_simkl_body">Aplikácia Nuvio sa pripája k službe Simkl na účely overenia účtu, zoznamov sledovania, histórie sledovania, priebehu prehrávania a scrobblovania. Údaje o sledovaní filmov, seriálov a anime poskytuje služba Simkl. Aplikácia Nuvio nie je spojená so službou Simkl ani ňou nie je podporovaná.</string>
 <string name="settings_tracking_title">Sledovanie obsahu</string>
 <string name="settings_tracking_description">Pripojte poskytovateľov sledovania obsahu a vyberte, ktorý z nich bude napájať vašu Knižnicu a Pokračovať v sledovaní.</string>
 <string name="tracking_accounts_title">Účty</string>
 <string name="tracking_accounts_subtitle">Pripojiť a spravovať služby sledovania</string>
 <string name="tracking_sources_title">Zdroje</string>
 <string name="tracking_sources_subtitle">Vyberte, odkiaľ má Nuvio načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
-<string name="tracking_trakt_features_title">Funkcie Trakt</string>
-<string name="tracking_trakt_features_subtitle">História, recenzie a odporúčania špecifické pre Trakt</string>
-<string name="tracking_simkl_features_title">Funkcie Simkl</string>
-<string name="tracking_simkl_features_subtitle">Nastavenia špecifické pre Simkl</string>
-<string name="tracking_simkl_anime_id_title">Preferencia ID pre anime</string>
-<string name="tracking_simkl_anime_id_subtitle">Určuje spôsob identifikácie anime seriálov. Výberom MAL alebo Kitsu získa každá séria vlastnú položku namiesto zoskupenia pod jedno IMDB ID.</string>
-<string name="tracking_simkl_anime_id_imdb">Uprednostniť IMDB</string>
-<string name="tracking_simkl_anime_id_mal">Uprednostniť MyAnimeList</string>
-<string name="tracking_simkl_anime_id_kitsu">Uprednostniť Kitsu</string>
 <string name="settings_tracking_completion_title">Hranica pozretia</string>
 <string name="settings_tracking_completion_subtitle">Percento prehratia potrebné na označenie titulu ako pozretého. Ak sú dostupné značky záverečných titulkov, majú prednosť.</string>
 <string name="settings_tracking_completion_value">%1$s %%</string>
 <string name="settings_tracking_rewatch_title">Sledovať opakované pozretia</string>
-<string name="settings_tracking_rewatch_subtitle">Zaznamenávať opakované pozretia titulov dokončených pred viac ako 2 dňami ako samostatné relácie opakovaného pozretia v Simkl a sledovať aktívne behy v Pokračovať v sledovaní.</string>
 <string name="settings_tracking_rewatch_dialog_title">Sledovať opakované pozretia</string>
-<string name="settings_tracking_rewatch_dialog_subtitle">Relácie opakovaného pozretia vyžadujú Simkl PRO alebo VIP a vytvárajú sa len pre tituly, ktoré ste už dokončili.</string>
 <string name="settings_tracking_rewatch_off">Vypnuté</string>
-<string name="settings_tracking_rewatch_off_subtitle">Nezaznamenávať opakované pozretia do Simkl ani nezobrazovať aktívne relácie opakovaného pozretia v Pokračovať v sledovaní.</string>
 <string name="settings_tracking_rewatch_semi">Semi-automaticky</string>
 <string name="settings_tracking_rewatch_semi_subtitle">Opýta sa raz pred začatím novej relácie opakovaného pozretia. Keď je aktívna, zvyšné epizódy v behu sa zaznamenajú automaticky.</string>
 <string name="settings_tracking_rewatch_automatic">Automaticky</string>
 <string name="settings_tracking_rewatch_automatic_subtitle">Automaticky začať reláciu opakovaného pozretia a zaznamenať opakované pozretia vždy, keď prehráte dokončený titul.</string>
-<string name="settings_tracking_rewatch_pro_title">Zaznamenávanie opakovaných pozretí vyžaduje Simkl PRO alebo VIP.</string>
-<string name="settings_tracking_rewatch_pro_description">Simkl zaznamenáva opakované pozretia len pre účty Pro alebo VIP. Relácie, ktoré už na účte Simkl máte, tam ostanú aj po zmene plánu.</string>
 <string name="settings_tracking_rewatch_pro_upgrade">Prejsť na Pro</string>
 <string name="settings_tracking_rewatch_pro_not_now">Teraz nie</string>
 <string name="rewatch_prompt_title">Tento titul ste už dokončili.</string>
-<string name="rewatch_prompt_subtitle">Začať reláciu opakovaného pozretia v Simkl?</string>
 <string name="rewatch_prompt_confirm">Áno</string>
 <string name="rewatch_prompt_dismiss">Nie</string>
 <string name="tracking_status_connected">Pripojené</string>
@@ -2783,53 +2591,15 @@
 <string name="tracking_connecting_provider">Spúšťa sa pripojenie k %1$s…</string>
 <string name="tracking_watch_progress_dialog_subtitle">Vyberte službu, z ktorej má Nuvio načítavať pozíciu prehrávania a zoznam Pokračovať v sledovaní. Scrobblovanie zostáva aktívne pre všetky pripojené služby.</string>
 <string name="tracking_library_source_dialog_subtitle">Vyberte službu, z ktorej má Nuvio načítavať vašu Knižnicu. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
-<string name="tracking_trakt_progress_required">Dostupné, keď je Trakt nastavený ako zdroj priebehu sledovania</string>
-<string name="trakt_name">Trakt</string>
-<string name="simkl_name">Simkl</string>
 <string name="action_back">Späť</string>
 <string name="library_sort_provider_order">Poradie poskytovateľa</string>
-<string name="library_empty_simkl_not_auth_title">Simkl nie je pripojený</string>
-<string name="library_empty_simkl_not_auth_subtitle">Pripojte svoj účet Simkl v Nastaveniach, aby ste si moli zobraziť svoju knižnicu Simkl</string>
-<string name="simkl_account_title">Účet Simkl</string>
-<string name="simkl_description">Pripojte Simkl pre synchronizáciu zoznamov, histórie sledovania, priebehu prehrávania a scrobblovania.</string>
-<string name="simkl_connect">Pripojiť Simkl</string>
-<string name="simkl_disconnect">Odpojiť Simkl</string>
-<string name="simkl_disconnect_title">Odpojiť Simkl?</string>
-<string name="simkl_disconnect_subtitle">Týmto sa z tohto profilu odstráni účet Simkl aj zakašírované dáta Simkl.</string>
-<string name="simkl_connected_as">Pripojené ako %1$s</string>
-<string name="simkl_user_fallback">Používateľ Simkl</string>
-<string name="simkl_awaiting_instruction">Otvorte overovaciu stránku Simkl a zadajte tento kód.</string>
-<string name="simkl_code_expires">Kód vyprší o %1$s</string>
-<string name="simkl_sync_now">Synchronizovať teraz</string>
-<string name="simkl_visit">Navštíviť Simkl</string>
-<string name="simkl_sync_info_action">Ako funguje synchronizácia</string>
-<string name="simkl_sync_info_title">Ako funguje synchronizácia Simkl</string>
-<string name="simkl_sync_info_description">Nuvio automaticky kontroluje Simkl najviac raz za %1$d minút. Zmeny vykonané prostredníctvom inej aplikácie alebo webu Simkl sa môžu zobraziť až po tomto čase.</string>
-<string name="simkl_sync_info_activity">Každé obnovenie najskôr skontroluje, či Simkl hlási nejaké zmeny, a stiahne iba aktualizácie. Tým sa dodržiavajú pravidlá API služby Simkl, znižuje sa zbytočné využitie dát a pomáha to udržiavať službu stabilnú.</string>
-<string name="simkl_sync_info_manual">Zmeny vykonané v Nuvio sa odosielajú na Simkl okamžite. Tlačidlo Synchronizovať teraz použite kedykoľvek, keď chcete, aby Nuvio skontrolovalo vzdialené zmeny skôr.</string>
-<string name="simkl_sync_info_library_statuses">Seriály zaradené do zoznamov Pozastavené (On Hold) alebo Zrušené (Dropped) na Simkl sa v sekcii Pokračovať v sledovaní skryjú. Zostanú skryté dovtedy, kým sa nachádzajú v týchto zoznamoch.</string>
-<string name="simkl_sync_info_docs">Prečítať si sprievodcu synchronizáciou Simkl</string>
 <string name="error_open_browser_failed">Nepodarilo sa otvoriť prehliadač</string>
-<string name="simkl_missing_credentials">Chýba SIMKL_CLIENT_ID</string>
-<string name="simkl_status_enter_code">Zadajte kód na stránke Simkl pre dokončenie pripojenia</string>
-<string name="simkl_status_waiting">Čaká sa na schválenie Simkl…</string>
-<string name="simkl_status_connected">Pripojené k Simkl</string>
-<string name="simkl_status_disconnected">Odpojené od Simkl</string>
-<string name="simkl_status_syncing">Prebieha synchronizácia Simkl…</string>
-<string name="simkl_status_synced">Synchronizácia Simkl dokončená</string>
-<string name="simkl_watch_progress_selected">Simkl bol vybraný pre Pokračovať v sledovaní</string>
-<string name="simkl_library_source_selected">Simkl bol vybraný pre Knižnicu</string>
-<string name="simkl_error_code_expired">Platnosť kódu Simkl vypršala. Začnite znova.</string>
-<string name="simkl_error_authorization_revoked">Autorizácia Simkl bola zrušená. Pripojte sa znova.</string>
-<string name="simkl_error_network">Nezadarilo sa spojiť so službou Simkl. Skúste to znova.</string>
 <string name="tracking_removal_title">Odstrániť z %1$s?</string>
 <string name="tracking_removal_message">Odstránením „%1$s“ z %2$s sa zároveň vymaže príslušný záznam (%3$s). Túto akciu nie je možné vrátiť späť.</string>
 <string name="tracking_removal_impact_history">história sledovania</string>
 <string name="tracking_removal_impact_rating">hodnotenie</string>
 <string name="tracking_removal_impact_history_rating">história sledovania a hodnotenie</string>
 <string name="action_remove_anyway">Aj tak odstrániť</string>
-<string name="cd_simkl_qr">Aktivácia Simkl cez QR kód</string>
-<string name="cd_simkl_logo">Logo Simkl</string>
 
     <string name="collections_editor_tmdb_without_watch_providers">Vylúčené ID poskytovateľov obsahu</string>
     <string name="collections_editor_tmdb_without_watch_providers_helper">Vylúčiť tituly dostupné od týchto čísel poskytovateľov TMDB vo vybranom regióne.</string>
@@ -2866,7 +2636,6 @@
     <string name="autoplay_next_episode_fallback_sub">Automaticky vybrať prvý dostupný stream, ak sa nenájde binge skupina; keď je možnosť vypnutá, zobrazí sa namiesto toho výber streamu.</string>
     <string name="layout_overall_ratings">Celkové hodnotenia</string>
     <string name="layout_overall_ratings_sub_on">Zobrazujú sa štandardné hodnotenia a hodnotenia TMDB.</string>
-    <string name="layout_overall_ratings_sub_off">Štandardné hodnotenia a hodnotenia TMDB sú skryté. Na stránkach detailov majú prioritu nastavenia poskytovateľa MDBList.</string>
     <string name="layout_episode_ratings">Hodnotenia epizód</string>
     <string name="layout_episode_ratings_sub">Vyberte, ktoré hodnotenia epizód budú viditeľné.</string>
     <string name="layout_ratings_show">Zobraziť</string>
@@ -3073,7 +2842,6 @@
     <string name="licenses_attributions_section_ui">KNIŽNICE UI</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Používa sa na efekty rozostrenia pozadia. Vytvoril Chris Banes. Licencované pod Apache License, Verzia 2.0.</string>
-    <string name="tracking_simkl_anime_id_tvdb">Uprednostniť TVDB</string>
     <string name="auto_skip_movie_credits">Záverečné titulky</string>
     <string name="auto_skip_movie_credits_sub">Automaticky preskakovať záverečné titulky filmov so zachovaním medzititulkových a potitulkových scén.</string>
     <string name="skip_movie_credits">Preskočiť titulky</string>
@@ -3106,29 +2874,6 @@
     <string name="web_custom_poster_none">Nenastavený žiadny vzor</string>
     <string name="web_custom_poster_loading">Načítava sa…</string>
     <string name="web_custom_poster_placeholders_info">Zástupné znaky: {id} prenáša všetky ID obsahu. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} cielia na jeden typ ID - ak nie je dostupný, ponechá sa pôvodný plagát. {imdb_id|tmdb_id|kitsu_id} deklaruje podporované typy ID - použije sa ten, ktorý sa zhoduje, inak sa ponechá pôvodný plagát. Pridaním ? urobíte zástupný znak voliteľným (namiesto preskočenia zostane prázdny): {imdb_id?}. Ďalšie zástupné znaky: {id_type}, {typed_id}, {type}, {shape}.</string>
-    <string name="mdblist_name">MDBList</string>
-    <string name="mdblist_tracking_description">Synchronizovať históriu sledovania a priebeh prehrávania naprieč zariadeniami</string>
-    <string name="mdblist_connected_as">Pripojené ako %1$s</string>
-    <string name="mdblist_account_fallback">Používateľ MDBList</string>
-    <string name="mdblist_insufficient_scope">MDBList neudelil povolenie na aktualizáciu histórie sledovania. Znova sa pripojte a povoľte prístup na zápis.</string>
-    <string name="mdblist_awaiting_instruction">Naskenujte QR kód alebo zadajte tento kód na adrese nižšie.</string>
-    <string name="mdblist_qr_description">QR kód na pripojenie vášho účtu MDBList</string>
-    <string name="mdblist_status_enter_code">Schváľte pripojenie vo svojom účte MDBList.</string>
-    <string name="mdblist_status_syncing">Synchronizuje sa história sledovania a priebeh prehrávania…</string>
-    <string name="mdblist_last_synced">Naposledy synchronizované %1$s</string>
-    <string name="mdblist_disconnect_title">Odpojiť MDBList?</string>
-    <string name="mdblist_disconnect_subtitle">Prestať odosielať aktualizácie o sledovaní z tohto profilu. Vaša história na MDBList sa zachová.</string>
-    <string name="mdblist_missing_client">Pripojenie MDBList nie je v tejto verzii dostupné.</string>
-    <string name="mdblist_invalid_response">MDBList vrátil neúplnú odpoveď. Skúste to znova.</string>
-    <string name="mdblist_code_expired">Platnosť tohto kódu vypršala. Skúste to znova, aby ste získali nový kód.</string>
-    <string name="mdblist_access_denied">Pripojenie bolo odmietnuté. Skúste znova pripojiť svoj účet.</string>
-    <string name="mdblist_authorization_revoked">Vaše pripojenie MDBList vypršalo alebo bolo zrušené. Znova sa pripojte, aby ste obnovili synchronizáciu.</string>
-    <string name="mdblist_unavailable">Nepodarilo sa synchronizovať s MDBList. Skúste to znova.</string>
-    <string name="mdblist_rate_limited">Bol dosiahnutý limit požiadaviek MDBList. Synchronizácia sa obnoví po resetovaní limitu.</string>
-    <string name="mdblist_revoke_failed">Odpojené na tomto zariadení. Ak chcete zrušiť prístup tejto aplikácie, odstráňte ju v nastaveniach svojho účtu MDBList.</string>
-    <string name="mdblist_ratings_credentials_subtitle">Použite svoj účet MDBList pripojený v sekcii Sledovanie (Tracking) alebo zadajte samostatný API kľúč pre hodnotenia.</string>
-    <string name="mdblist_ratings_connected_account">Používa sa pripojený účet</string>
-    <string name="mdblist_ratings_key_override_subtitle">API kľúč má prednosť pred pripojeným účtom pre hodnotenia. Ak ho vymažete, znova sa použije pripojený účet.</string>
     <string name="player_switch_to_mpv">Prepnúť na prehrávač MPV</string>
     <string name="library_error_sort_failed">Nepodarilo sa načítať poradie triedenia. Zobrazuje sa poradie poskytovateľa.</string>
     <string name="playback_cache_write_warning">Na zariadeniach so vstavaným úložiskom je aktivita zápisu neustála a môže časom spôsobiť jeho opotrebenie.</string>
@@ -3180,15 +2925,6 @@
     <string name="layout_detail_group_metadata">Metadáta</string>
     <string name="layout_always_show_landscape_clearlogo">Vždy pozadie s logom pre plagáty na šírku</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignorovať plagát na šírku z doplnku a namiesto neho použiť pozadie s prekrytím priesvitného loga.</string>
-    <string name="mdblist_show_on_hero_title">Použiť hodnotenia v hlavnom sekčnom paneli</string>
-    <string name="mdblist_show_on_hero_subtitle">Zobrazovať hodnotenia MDBList v hlavnom karuseli (moderné aj klasické/mriežka)</string>
-    <string name="mdblist_rating_order_title">Poradie hodnotení</string>
-    <string name="mdblist_library_lists">Zoznamy v knižnici</string>
-    <string name="mdblist_library_lists_description">Vyberte, ktoré zoznamy MDBList sa zobrazia v Knižnici a v Správe zoznamov. Zoznam sledovaných sa zobrazuje vždy.</string>
-    <string name="mdblist_library_lists_empty">Vo vašom účte MDBList sa zatiaľ nenašli žiadne zoznamy. Synchronizujte pre ich načítanie.</string>
-    <string name="mdblist_library_lists_summary">Zobrazené %1$d z %2$d</string>
-    <string name="tracking_mdblist_features_title">Funkcie MDBList</string>
-    <string name="tracking_mdblist_features_subtitle">Nastavenia špecifické pre MDBList</string>
     <string name="youtube_resolving_stream">Načítava sa video z YouTube</string>
     <string name="youtube_resolution_failed">Toto video z YouTube sa nepodarilo načítať.</string>
     <string name="settings_p2p_profile_title">Profil torrentu</string>
@@ -3392,8 +3128,6 @@
     <string name="addon_tracking_consent_install">Inštalovať</string>
     <string name="library_empty_title">Žiadne položky na zobrazenie</string>
     <string name="library_empty_local_hint">Zmeňte filtre alebo si začnite ukladať obľúbené položky, aby sa tu zobrazili</string>
-    <string name="library_empty_trakt_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do zoznamu sledovaných alebo iných zoznamov</string>
-    <string name="library_empty_simkl_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do stavu v službe Simkl</string>
 
     <string name="advanced_hardware_bitmaps">Hardvérové dekódovanie obrázkov</string>
     <string name="advanced_hardware_bitmaps_subtitle">Ponecháva dekódované obrázky iba v grafickej pamäti. Šetrí pamäť RAM, no načítavanie nových obrázkov môže na slabších grafických čipoch trhať.</string>
@@ -3405,8 +3139,6 @@
     <string name="layout_trailer_continue_in_details">Pokračovať v upútavke v detailoch</string>
     <string name="layout_trailer_continue_in_details_sub">Ponechať prehrávanie upútavky po otvorení stránky s detailmi.</string>
     <string name="layout_trailer_hero_media_no_expand">Médiá na úvodnom banneri (bez rozbalenia)</string>
-    <string name="mdblist_subtitle">Konfigurovať externé hodnotenia zobrazené na úvodnom banneri detailov</string>
-    <string name="mdblist_rating_order_subtitle">Na modernom banneri sa zobrazia prvé 3 povolené a dostupné hodnotenia. Na zmenu ich poradia použite tlačidlo zmeny poradia.</string>
     <string name="tmdb_season_posters_title">Plagáty sérií</string>
     <string name="tmdb_season_posters_subtitle">Plagáty sérií z TMDB pre karty sérií na stránke s detailmi</string>
     <string name="catalog_order_pinned">Pripnuté</string>

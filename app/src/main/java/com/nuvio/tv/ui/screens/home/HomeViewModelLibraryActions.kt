@@ -210,7 +210,6 @@ private fun MetaPreview.toLibraryEntryInput(addonBaseUrl: String?): LibraryEntry
         itemType = apiType,
         title = name,
         year = year,
-        simklId = parsedIds.simkl,
         imdbId = parsedIds.imdb,
         tmdbId = parsedIds.tmdb,
         poster = poster,

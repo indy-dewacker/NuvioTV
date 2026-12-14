@@ -14,6 +14,4 @@
     <string name="tracking_ratings_subtitle">המקום שבו הדירוגים שלך נשמרים ומוצגים</string>
     <string name="tracking_ratings_dialog_subtitle">דירוג כותרות מדף הפרטים שלהן. הדירוגים שלך נשמרים בשירות שנבחר ומוצגים ממנו.</string>
     <string name="tracking_ratings_off_description">הסתרת כפתור הדירוג.</string>
-    <string name="tracking_ratings_simkl_description">דירוג סרטים וסדרות. דירוג כותרת שאינה ברשימות Simkl שלך מוסיף אותה אליהן.</string>
-    <string name="tracking_ratings_mdblist_description">דירוג סרטים, סדרות ופרקים.</string>
 </resources>

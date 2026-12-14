@@ -30,7 +30,6 @@ internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
         val effectiveHeaders = PlayerPlaybackNetworking.resolvePlaybackHeadersForUrl(currentStreamUrl, currentHeaders)
         currentHeaders = effectiveHeaders
         mpvLastRequestedStartPositionMs = 0L
-        mpvLastRequestedStartPercent = null
         view.setMedia(currentStreamUrl, effectiveHeaders)
         view.setPlaybackSpeed(_uiState.value.playbackSpeed)
         view.applyAudioAmplificationDb(_uiState.value.audioAmplificationDb)
@@ -142,12 +141,8 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
         view.applyClearKeys(currentClearKeys)
         val effectiveHeaders = PlayerPlaybackNetworking.resolvePlaybackHeadersForUrl(url, headers)
         currentHeaders = effectiveHeaders
-        val initialResumePercent = pendingResumeProgress
-            ?.takeIf { initialResumePosition <= 0L && it.isPercentOnlyResume() }
-            ?.progressPercent
         mpvLastRequestedStartPositionMs = initialResumePosition.coerceAtLeast(0L)
-        mpvLastRequestedStartPercent = initialResumePercent
-        view.setMedia(url, effectiveHeaders, initialResumePosition, initialResumePercent)
+        view.setMedia(url, effectiveHeaders, initialResumePosition)
         playbackAnalyticsDiagnostics.recordRawEventLine(
             "PLAYER_INIT: engine=MPV host=${url.safeMpvTraceHost()} " +
                 "playbackSpeed=${_uiState.value.playbackSpeed} resumePositionMs=$initialResumePosition"
@@ -568,19 +563,13 @@ internal fun PlayerRuntimeController.applyPendingMpvSeekIfNeeded(
         return
     }
 
-    if (savedResume != null && mpvLastRequestedStartPercent != null &&
-        savedResume.isPercentOnlyResume() && !hasRenderedFirstFrame
-    ) {
-        return
-    }
-
     val target = when {
         savedResume != null && durationMs > 0L -> {
             savedResume.resolveResumePosition(durationMs).coerceAtLeast(0L)
         }
         savedResume != null -> {
             val requiresDurationForPercentResume = savedResume.progressPercent != null &&
-                (savedResume.duration <= 0L || savedResume.isPercentOnlyResume())
+                savedResume.duration <= 0L
             if (requiresDurationForPercentResume) {
                 return
             }

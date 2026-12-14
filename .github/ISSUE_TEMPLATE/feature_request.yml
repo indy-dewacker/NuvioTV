@@ -30,7 +30,7 @@ body:
         - Focus / Remote navigation
         - UI / Layout
         - Settings
-        - Sync (Trakt / remote)
+        - Sync (remote)
         - Other
     validations:
       required: true
