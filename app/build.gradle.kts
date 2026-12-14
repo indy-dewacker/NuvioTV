@@ -94,11 +94,18 @@ val useLocalFfmpegDecoder = truthy(
 val releaseStoreFilePath = env("NUVIO_RELEASE_STORE_FILE")
     ?: localProperties.getProperty("NUVIO_RELEASE_STORE_FILE")
 val releaseKeyAliasValue = env("NUVIO_RELEASE_KEY_ALIAS")
-    ?: localProperties.getProperty("NUVIO_RELEASE_KEY_ALIAS", "nuviotv")
+    ?: localProperties.getProperty("NUVIO_RELEASE_KEY_ALIAS")
 val releaseKeyPasswordValue = env("NUVIO_RELEASE_KEY_PASSWORD")
-    ?: localProperties.getProperty("NUVIO_RELEASE_KEY_PASSWORD", "815787")
+    ?: localProperties.getProperty("NUVIO_RELEASE_KEY_PASSWORD")
 val releaseStorePasswordValue = env("NUVIO_RELEASE_STORE_PASSWORD")
-    ?: localProperties.getProperty("NUVIO_RELEASE_STORE_PASSWORD", "815787")
+    ?: localProperties.getProperty("NUVIO_RELEASE_STORE_PASSWORD")
+// The fork's key has no defaults (ADR-0005). Missing keys fail only the tasks that sign with it.
+val missingReleaseSigningKeys = listOf(
+    "NUVIO_RELEASE_STORE_FILE" to releaseStoreFilePath,
+    "NUVIO_RELEASE_KEY_ALIAS" to releaseKeyAliasValue,
+    "NUVIO_RELEASE_KEY_PASSWORD" to releaseKeyPasswordValue,
+    "NUVIO_RELEASE_STORE_PASSWORD" to releaseStorePasswordValue,
+).filter { it.second.isNullOrBlank() }.map { it.first }
 
 android {
     namespace = "com.nuvio.tv"
@@ -168,7 +175,7 @@ android {
         create("release") {
             keyAlias = releaseKeyAliasValue
             keyPassword = releaseKeyPasswordValue
-            storeFile = releaseStoreFilePath?.let(::file) ?: file("../nuviotv.jks")
+            storeFile = releaseStoreFilePath?.takeIf { it.isNotBlank() }?.let(::file)
             storePassword = releaseStorePasswordValue
         }
     }
@@ -559,3 +566,18 @@ dependencies {
 extra["usenetSdkDirectory"] = android.sdkDirectory.absolutePath
 extra["usenetNdkVersion"] = android.ndkVersion
 apply(from = rootProject.file("native/usenet/android.gradle.kts"))
+
+// Fail early (before any task runs), naming the missing keys, when a task that signs with the
+// "release" config is scheduled. The debug variant always uses it; the release variant only when
+// CI_USE_DEBUG_SIGNING is off. Unit tests and the benchmark build type never schedule these.
+val signingTaskNames = setOf("packageDebug", "signDebugBundle") +
+    if (useDebugReleaseSigning) emptySet() else setOf("packageRelease", "signReleaseBundle")
+gradle.taskGraph.whenReady {
+    if (missingReleaseSigningKeys.isNotEmpty() && allTasks.any { it.project == project && it.name in signingTaskNames }) {
+        throw GradleException(
+            "Missing release signing keys: ${missingReleaseSigningKeys.joinToString(", ")}. " +
+                "Set them as environment variables or in local.properties. " +
+                "See docs/project-notes.md (Signing key)."
+        )
+    }
+}

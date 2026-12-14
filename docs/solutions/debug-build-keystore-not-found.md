@@ -1,28 +1,27 @@
 ---
-title: assembleFullDebug fails on a fresh checkout with "Keystore file ... nuviotv.jks not found for signing config 'release'"
+title: assembleDebug fails with "Missing release signing keys: ..."
 date: 2026-12-12
 module: build
-tags: [gradle, signing, keystore, nuviotv.jks, NUVIO_RELEASE_STORE_FILE, "signing config 'release'", JDK 17, kotlin daemon, in-process]
+tags: [gradle, signing, keystore, NUVIO_RELEASE_STORE_FILE, NUVIO_RELEASE_KEY_ALIAS, "signing config 'release'", JDK 17, kotlin daemon, in-process]
 files: [app/build.gradle.kts, local.example.properties]
 ---
 ## Problem
 
-On a fresh checkout or new worktree, `./gradlew :app:assembleFullDebug` fails with:
+On a fresh checkout or new worktree, `./gradlew :app:assembleDebug` fails with:
 
 ```
-Keystore file '.../nuviotv.jks' not found for signing config 'release'.
+Missing release signing keys: NUVIO_RELEASE_STORE_FILE, NUVIO_RELEASE_KEY_ALIAS, ... See docs/project-notes.md (Signing key).
 ```
 
 even though only a debug build was asked for.
 
 ## Root cause
 
-Debug builds are signed with the release signing config (`app/build.gradle.kts`, `signingConfigs` block). It reads the keystore path from `NUVIO_RELEASE_STORE_FILE` (env var, then `local.properties`) and otherwise falls back to `../nuviotv.jks`, a file not in the repo. Alias and passwords come from `NUVIO_RELEASE_KEY_ALIAS` / `NUVIO_RELEASE_KEY_PASSWORD` / `NUVIO_RELEASE_STORE_PASSWORD`, with defaults in the same file.
+Debug builds are signed with the fork's release signing config (`app/build.gradle.kts`, `signingConfigs` block, ADR-0005). It has no default alias, passwords or keystore path: `NUVIO_RELEASE_STORE_FILE`, `NUVIO_RELEASE_KEY_ALIAS`, `NUVIO_RELEASE_KEY_PASSWORD` and `NUVIO_RELEASE_STORE_PASSWORD` come only from env vars or `local.properties`. Without them the build fails with a message naming the missing keys.
 
 ## Fix
 
-1. Generate a local throwaway keystore with JDK 17 `keytool -genkeypair`, using the default alias and passwords that `app/build.gradle.kts` falls back to (or set your own and put them in `local.properties` under the `NUVIO_RELEASE_*` keys).
-2. Point `NUVIO_RELEASE_STORE_FILE` in `local.properties` at that keystore. Keep the keystore outside the repo.
+Set the four `NUVIO_RELEASE_*` keys in `local.properties` (or as env vars), pointing `NUVIO_RELEASE_STORE_FILE` at the fork's keystore kept outside the repo. How to generate, store and back up the key: `docs/project-notes.md` (Signing key). Unit tests and `CI_USE_DEBUG_SIGNING=true` release builds do not need the keys.
 
 Related setup that also bites a fresh environment:
 
