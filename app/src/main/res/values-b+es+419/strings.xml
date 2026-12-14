@@ -3113,7 +3113,7 @@
     <string name="stream_error_detail_addon_request_failed">la solicitud del addon falló</string>
     <string name="stream_error_fetch_failed">No se pudieron obtener los streams</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">La obtención paginada de Trakt falló (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -3124,8 +3124,7 @@
     <string name="profile_pin_saved_for_profile">PIN guardado para %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Bloqueo PIN eliminado para %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">La solicitud de relacionados de Trakt falló</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Error al obtener los elementos de la lista</string>
 
     <string name="watchlist_removed">Eliminado de la lista de seguimiento</string>

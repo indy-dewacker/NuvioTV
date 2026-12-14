@@ -2983,7 +2983,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="stream_error_detail_addon_request_failed">la solicitud al complemento falló</string>
     <string name="stream_error_fetch_failed">No se pudieron obtener las fuentes</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Error al obtener datos paginados de Trakt (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2994,8 +2994,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="profile_pin_saved_for_profile">PIN guardado para %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Bloqueo de PIN eliminado para %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Error en la solicitud de contenido relacionado de Trakt</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">No se pudieron obtener los elementos de la lista</string>
 
     <string name="watchlist_removed">Eliminado de lista de deseos</string>

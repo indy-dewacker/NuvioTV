@@ -2887,7 +2887,7 @@
   <string name="stream_error_detail_addon_cleartext_blocked">το πρόσθετο χρησιμοποιεί μη ασφαλή σύνδεση HTTP που αποκλείεται από το Android</string>
   <string name="stream_error_detail_addon_request_failed">το αίτημα προς το πρόσθετο απέτυχε</string>
   <string name="stream_error_fetch_failed">Αποτυχία ανάκτησης ροών</string>
-  <!-- Trakt: paginated fetch + comments -->
+  <!-- Trakt: paginated fetch -->
   <string name="trakt_library_error_paginated_fetch_failed">Αποτυχία σελιδοποιημένης ανάκτησης Trakt (%1$d)</string>
   <!-- Home: poster long-press list picker errors -->
   <string name="home_poster_lists_error_load_failed">Αποτυχία φόρτωσης λιστών</string>
@@ -2895,8 +2895,7 @@
   <!-- Profile selection: PIN overlay messages -->
   <string name="profile_pin_saved_for_profile">Το PIN αποθηκεύτηκε για %1$s.</string>
   <string name="profile_pin_lock_removed_for_profile">Το κλείδωμα PIN αφαιρέθηκε για %1$s.</string>
-  <!-- Trakt: Related / comments / list items error fallbacks -->
-  <string name="trakt_related_error_request_failed">Αποτυχία αιτήματος σχετικών Trakt</string>
+  <!-- Trakt: list items error fallbacks -->
   <string name="trakt_library_error_fetch_list_items">Αποτυχία ανάκτησης στοιχείων λίστας</string>
   <!-- Missing Greek locale parity -->
   <string name="playback_external_forward_subtitles">Προώθηση υποτίτλων στο εξωτερικό πρόγραμμα αναπαραγωγής</string>

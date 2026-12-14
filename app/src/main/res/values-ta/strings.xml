@@ -2142,7 +2142,7 @@
     <string name="stream_error_detail_addon_request_failed">ஆடான் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="stream_error_fetch_failed">ஸ்ட்ரீம்களைப் பெற முடியவில்லை</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">ட்ராக்ட் பக்கமிடப்பட்ட பெறுதல் தோல்வியடைந்தது (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2153,8 +2153,7 @@
     <string name="profile_pin_saved_for_profile">%1$s க்காக பின் சேமிக்கப்பட்டது.</string>
     <string name="profile_pin_lock_removed_for_profile">%1$s க்கான பின் பூட்டு அகற்றப்பட்டது.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">ட்ராக்ட் தொடர்புடைய கோரிக்கை தோல்வியடைந்தது</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">பட்டியல் உருப்படிகளைப் பெற முடியவில்லை</string>
 
 </resources>

@@ -445,7 +445,6 @@ fun TrackingSettingsContent(
         )
     }
 
-
     if (showRatingSourceDialog) {
         SettingsSingleChoiceDialog(
             title = stringResource(R.string.tracking_ratings_title),

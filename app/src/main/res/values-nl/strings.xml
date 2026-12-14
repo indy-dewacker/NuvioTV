@@ -3098,7 +3098,7 @@
     <string name="stream_error_detail_addon_request_failed">het verzoek aan de add-on is mislukt</string>
     <string name="stream_error_fetch_failed">Kon de streams niet ophalen</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Gepagineerd ophalen bij Trakt mislukt (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -3109,8 +3109,7 @@
     <string name="profile_pin_saved_for_profile">Pincode opgeslagen voor %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Pincodevergrendeling verwijderd voor %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Trakt-verzoek voor gerelateerde titels mislukt</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Kon de lijstitems niet ophalen</string>
 
     <string name="watchlist_removed">Verwijderd uit de kijklijst</string>

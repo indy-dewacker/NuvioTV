@@ -2521,7 +2521,7 @@
     <string name="stream_error_detail_addon_cleartext_blocked">shtesa përdor një lidhje të pasigurt HTTP të bllokuar nga Android</string>
     <string name="stream_error_detail_addon_request_failed">kërkesa e shtesës dështoi</string>
     <string name="stream_error_fetch_failed">Marrja e transmetimeve dështoi</string>
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Marrja e faqezuar nga Trakt dështoi (%1$d)</string>
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Ngarkimi i listave dështoi</string>
@@ -2529,8 +2529,7 @@
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN-i u ruajt për %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Bllokimi me PIN u hoq për %1$s.</string>
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Kërkesa e lidhur me Trakt dështoi</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Marrja e artikujve të listës dështoi</string>
     <string name="watchlist_removed">U hoq nga lista e shikimit</string>
     <string name="watchlist_added">U shtua në listën e shikimit</string>

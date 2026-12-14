@@ -2838,7 +2838,6 @@
     <string name="profile_pin_lock_removed_for_profile">已為 %1$s 移除 PIN 鎖定。</string>
 
     <!-- Trakt：相關 / 評論 / 清單項目錯誤備用文字 -->
-    <string name="trakt_related_error_request_failed">Trakt 相關請求失敗</string>
     <string name="trakt_library_error_fetch_list_items">擷取清單項目失敗</string>
 
     <string name="watchlist_removed">已從觀看清單移除</string>

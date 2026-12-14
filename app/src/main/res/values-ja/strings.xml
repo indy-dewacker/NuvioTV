@@ -2987,7 +2987,7 @@
     <string name="stream_error_detail_addon_request_failed">アドオンリクエストに失敗しました</string>
     <string name="stream_error_fetch_failed">ストリームの取得に失敗しました</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Traktページ分割取得に失敗しました (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2998,8 +2998,7 @@
     <string name="profile_pin_saved_for_profile">%1$s のPINを保存しました。</string>
     <string name="profile_pin_lock_removed_for_profile">%1$s のPINロックを削除しました。</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Trakt関連リクエストに失敗しました</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">リストアイテムの取得に失敗しました</string>
 
     <string name="watchlist_removed">ウォッチリストから削除しました</string>

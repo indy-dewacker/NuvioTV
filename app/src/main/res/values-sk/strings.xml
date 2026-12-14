@@ -2356,7 +2356,6 @@
     <string name="profile_pin_lock_removed_for_profile">Zámok PIN odstránený pre %1$s.</string>
 
     
-    <string name="trakt_related_error_request_failed">Požiadavka Trakt related zlyhala</string>
     <string name="trakt_library_error_fetch_list_items">Nepodarilo sa načítať položky zoznamu</string>
 
 <string name="hero_synopsis_read_more">Čítať viac</string>

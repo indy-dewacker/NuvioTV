@@ -3107,7 +3107,7 @@
     <string name="stream_error_detail_addon_request_failed">cererea către addon a eșuat</string>
     <string name="stream_error_fetch_failed">Nu s-au putut prelua stream-urile</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Preluarea paginată Trakt a eșuat (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -3118,8 +3118,7 @@
     <string name="profile_pin_saved_for_profile">PIN salvat pentru %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Blocarea cu PIN a fost eliminată pentru %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Cererea Trakt pentru titluri similare a eșuat</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Nu s-au putut prelua elementele din listă</string>
 
     <string name="watchlist_removed">Eliminat din lista de vizionare</string>

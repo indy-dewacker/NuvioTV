@@ -2838,7 +2838,6 @@
     <string name="profile_pin_lock_removed_for_profile">已为 %1$s 移除 PIN 锁定。</string>
 
     <!-- Trakt：相关 / 评论 / 列表项目错误备用文字 -->
-    <string name="trakt_related_error_request_failed">Trakt 相关请求失败</string>
     <string name="trakt_library_error_fetch_list_items">获取列表项目失败</string>
 
     <string name="watchlist_removed">已从观看列表移除</string>

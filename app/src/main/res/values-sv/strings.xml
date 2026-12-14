@@ -3512,7 +3512,7 @@
     <string name="stream_error_detail_addon_cleartext_blocked">använder en osäker HTTP-anslutning som Android blockerar</string>
     <string name="stream_error_detail_addon_request_failed">förfrågan till tillägget misslyckades</string>
     <string name="stream_error_fetch_failed">Det gick inte att hämta strömmar</string>
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Det gick inte att hämta nästa sida från Trakt (%1$d)</string>
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Det gick inte att läsa in listorna</string>
@@ -3520,8 +3520,7 @@
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN-koden för %1$s har sparats.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN-låset för %1$s har tagits bort.</string>
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Det gick inte att hämta relaterade titlar från Trakt</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Det gick inte att hämta listans innehåll</string>
     <string name="party_title">Visningsgrupp</string>
     <string name="party_settings_description">Gå med i en visningsgrupp med en gruppkod</string>

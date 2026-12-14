@@ -3144,7 +3144,6 @@
     <string name="profile_pin_lock_removed_for_profile">PIN zaključavanje uklonjeno za %1$s.</string>
 
     <!-- Trakt: zamjenske poruke za povezano / komentare / stavke popisa -->
-    <string name="trakt_related_error_request_failed">Trakt zahtjev za povezani sadržaj nije uspio</string>
     <string name="trakt_library_error_fetch_list_items">Dohvaćanje stavki popisa nije uspjelo</string>
 
     <string name="watchlist_removed">Uklonjeno s popisa za gledanje</string>

@@ -2932,7 +2932,6 @@
     <string name="home_poster_lists_error_update_failed">Nepavyko atnaujinti sąrašų</string>
     <string name="profile_pin_saved_for_profile">Profilio „%1$s“ PIN išsaugotas.</string>
     <string name="profile_pin_lock_removed_for_profile">Profilio „%1$s“ PIN užraktas pašalintas.</string>
-    <string name="trakt_related_error_request_failed">„Trakt“ susijusio turinio užklausa nepavyko</string>
     <string name="trakt_library_error_fetch_list_items">Nepavyko gauti sąrašo elementų</string>
     <string name="debrid_picker_preferred_resolutions_title">Pageidaujamos raiškos</string>
     <string name="debrid_picker_preferred_resolutions_subtitle">Pasirinktas raiškas rodyti pirmiausia, numatytąja tvarka.</string>

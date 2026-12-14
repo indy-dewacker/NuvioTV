@@ -3165,7 +3165,7 @@
     <string name="stream_error_detail_addon_request_failed">zahtev prema dodatku nije uspeo</string>
     <string name="stream_error_fetch_failed">Preuzimanje strimova nije uspelo</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Preuzimanje stranica sa Trakt-a nije uspelo (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -3176,8 +3176,7 @@
     <string name="profile_pin_saved_for_profile">PIN je sačuvan za %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN zaključavanje je uklonjeno za %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Trakt zahtev za srodni sadržaj nije uspeo</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Preuzimanje stavki sa liste nije uspelo</string>
 
     <string name="watchlist_removed">Uklonjeno sa liste za gledanje</string>

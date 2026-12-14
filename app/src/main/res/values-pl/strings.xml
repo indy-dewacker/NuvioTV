@@ -2499,7 +2499,6 @@
 
     <string name="trakt_library_error_paginated_fetch_failed">Stronicowane pobieranie Trakt nie powiodło się (%1$d)</string>
     <string name="trakt_library_error_fetch_list_items">Nie udało się pobrać elementów listy</string>
-    <string name="trakt_related_error_request_failed">Żądanie powiązanych z Trakt nie powiodło się</string>
 
     <string name="home_poster_lists_error_load_failed">Nie udało się załadować list</string>
     <string name="home_poster_lists_error_update_failed">Nie udało się zaktualizować list</string>

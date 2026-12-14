@@ -2307,6 +2307,16 @@ class MetaDetailsViewModel @Inject constructor(
         _uiState.update { it.copy(meta = meta) }
     }
 
+    /** Test seam: runs the More like this load for an item already shown. */
+    @androidx.annotation.VisibleForTesting
+    internal fun loadMoreLikeThisForTest(meta: Meta) {
+        loadMoreLikeThisAsync(meta)
+    }
+
+    /** Test seam: the raw state's More like this, which [uiState] only mirrors once its sources emit. */
+    @androidx.annotation.VisibleForTesting
+    internal val moreLikeThisForTest: List<com.nuvio.tv.domain.model.MetaPreview> get() = _uiState.value.moreLikeThis
+
     private fun isEpisodeWatched(season: Int, episode: Int): Boolean =
         _uiState.value.episodeProgressMap[season to episode]?.isCompleted() == true
             || _uiState.value.watchedEpisodes.contains(season to episode)
