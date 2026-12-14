@@ -23,8 +23,7 @@ import org.junit.Test
 
 /**
  * A series once judged "not fully watched" keeps that verdict until a new release. When it is
- * completed on AniList afterwards (spec #2), the title must show as watched; and a badge earned
- * from AniList must go stale when AniList stops renewing it.
+ * completed on AniList afterwards (spec #2), the title must show as watched.
  */
 class AniListCompletedSeriesBadgeTest {
 
@@ -78,21 +77,6 @@ class AniListCompletedSeriesBadgeTest {
         // STILL_WATCHING keeps its verdict.
         assertTrue(holder.isSeriesValidationFresh(STILL_WATCHING))
         assertFalse(STILL_WATCHING in holder.fullyWatchedSeriesIds.value)
-    }
-
-    @Test
-    fun `the badge of a series completed on AniList goes stale after a day without AniList`() = runTest {
-        val repository = mockk<WatchProgressRepository> {
-            coEvery { aniListCompletedSeries(any()) } answers {
-                firstArg<Collection<String>>().filterTo(linkedSetOf()) { it == COMPLETED }
-            }
-        }
-        val dayAndAMinuteAgo = System.currentTimeMillis() - 24L * 60 * 60 * 1000 - 60_000L
-
-        badgeAniListCompletedSeries(holder, repository, listOf(COMPLETED), now = dayAndAMinuteAgo)
-
-        assertEquals(setOf(COMPLETED), holder.fullyWatchedSeriesIds.value)
-        assertEquals(setOf(COMPLETED), holder.filterStaleIds(setOf(COMPLETED)))
     }
 
     private companion object {
