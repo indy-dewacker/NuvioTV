@@ -93,7 +93,7 @@ Additional missing roles and states were annotated across the app since the side
 ### Deliberately not changed
 
 - The `focusable()` key-capture containers (`PlayerOverlayScaffold`'s key sink with `captureKeys = true`, and the `PlayerScreen` root container) are pure key-handling surfaces with no click action. Naming them would either be meaningless or merge the whole player into one node, so they were left as-is.
-- The five settings text-field wrapper `Card(onClick = { field.requestFocus() })`s (Debrid, AnimeSkip, MDBList, PlaybackAutoPlay) still add an extra unnamed click stop beside the field. Removing the wrapper click changes touch/focus behaviour, so this was left for an intentional call rather than folded into a naming pass.
+- The four settings text-field wrapper `Card(onClick = { field.requestFocus() })`s (Debrid, AnimeSkip, PlaybackAutoPlay) still add an extra unnamed click stop beside the field. Removing the wrapper click changes touch/focus behaviour, so this was left for an intentional call rather than folded into a naming pass.
 
 ## Unrelated unit-test fix (2026-10-07)
 
@@ -106,7 +106,7 @@ Additional missing roles and states were annotated across the app since the side
 3. Still open: confirm by ear that the rail item is spoken as name + role + selected, and that Back restores content focus from a non-root screen (D-pad traversal / Back were not exercised deeper than Home).
 4. Still open: spot-check by ear the modern-sidebar variant and the extended pass — settings toggles announce as switches, profile tabs/pickers announce role + selected, and the pause-overlay cast back control is a single button. `uiautomator` cannot confirm roles, so these need a listening pass with TalkBack.
 5. Also still open from before: revert the local-only NDK pins and drop `hs_err_pid9004.log` before any commit/PR.
-6. New (2026-10-07): the static naming-sweep fixes are compile- and unit-test-verified but not installed or device-verified. When next on device, spot-check by ear: the hero carousel announces the active title, the play button announces when icon-only, a card with no poster announces its title, and the MDBList rating-order buttons announce "Move up"/"Move down".
+6. New (2026-10-07): the static naming-sweep fixes are compile- and unit-test-verified but not installed or device-verified. When next on device, spot-check by ear: the hero carousel announces the active title, the play button announces when icon-only, a card with no poster announces its title.
 
 
 ## 2026-10-11 — naming/state pass and the uiautomator artifact
