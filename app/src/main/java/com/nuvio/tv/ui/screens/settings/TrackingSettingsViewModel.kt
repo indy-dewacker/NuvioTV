@@ -2,13 +2,11 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.TrackingRatings
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
-import com.nuvio.tv.data.mdblist.MdbListAuthStore
 import com.nuvio.tv.data.simkl.SimklAnimeIdPreference
 import com.nuvio.tv.data.simkl.SimklAuthRepository
 import com.nuvio.tv.data.simkl.SimklRewatchMode
@@ -85,9 +83,7 @@ class TrackingSettingsViewModel @Inject constructor(
     private val simklSyncRepository: SimklSyncRepository,
     private val trackingRatings: TrackingRatings,
     traktAuthDataStore: TraktAuthDataStore,
-    private val simklAuthRepository: SimklAuthRepository,
-    mdbListAuth: MdbListAuthStore,
-    profiles: ProfileManager
+    private val simklAuthRepository: SimklAuthRepository
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(TrackingSettingsUiState())
     val uiState: StateFlow<TrackingSettingsUiState> = _uiState.asStateFlow()
@@ -103,11 +99,10 @@ class TrackingSettingsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val connected = combine(traktAuthDataStore.state, simklAuthRepository.state, mdbListAuth.state, profiles.activeProfileId) { trakt, simkl, mdblist, profileId ->
-                if (mdblist.scope.profileId != profileId) null else buildSet<TrackingProviderId> {
+            val connected = combine(traktAuthDataStore.state, simklAuthRepository.state) { trakt, simkl ->
+                buildSet<TrackingProviderId> {
                     if (trakt.isAuthenticated) add(TrackingProviderId.TRAKT)
                     if (simkl.isAuthenticated) add(TrackingProviderId.SIMKL)
-                    if (mdblist.isAuthenticated) add(TrackingProviderId.MDBLIST)
                 }
             }
             val simklPreferences = combine(

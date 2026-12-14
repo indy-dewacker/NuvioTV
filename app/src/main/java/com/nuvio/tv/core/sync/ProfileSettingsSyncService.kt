@@ -160,7 +160,6 @@ private val credentialProfileSettingsKeys = mapOf(
         "premiumize_api_key",
         "real_debrid_api_key"
     ),
-    "mdblist_settings" to setOf("mdblist_api_key"),
     "animeskip_settings" to setOf("animeskip_client_id")
 )
 
@@ -210,7 +209,6 @@ class ProfileSettingsSyncService @Inject constructor(
         PluginDataStore.FEATURE,
         "trailer_settings",
         "tmdb_settings",
-        "mdblist_settings",
         "trakt_settings",
         WatchProgressSettingsDataStore.FEATURE,
         "debrid_settings",

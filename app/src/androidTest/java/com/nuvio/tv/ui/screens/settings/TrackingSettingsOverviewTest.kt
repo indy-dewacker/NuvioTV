@@ -48,10 +48,9 @@ class TrackingSettingsOverviewTest {
 
         composeRule.onNodeWithTag(TrackingSettingsTestTags.TRAKT_PROVIDER).assertIsDisplayed()
         composeRule.onNodeWithTag(TrackingSettingsTestTags.SIMKL_PROVIDER).assertIsDisplayed()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MDBLIST_PROVIDER).assertIsDisplayed()
         composeRule.onAllNodesWithText(
             context.getString(R.string.tracking_status_disconnected)
-        ).assertCountEquals(3)
+        ).assertCountEquals(2)
 
         val traktTop = composeRule
             .onNodeWithTag(TrackingSettingsTestTags.TRAKT_PROVIDER)
@@ -64,10 +63,7 @@ class TrackingSettingsOverviewTest {
             .boundsInRoot
             .top
 
-        val mdblistTop = composeRule.onNodeWithTag(TrackingSettingsTestTags.MDBLIST_PROVIDER)
-            .fetchSemanticsNode().boundsInRoot.top
         assertTrue(traktTop < simklTop)
-        assertTrue(simklTop < mdblistTop)
     }
 
     @Test
@@ -102,18 +98,6 @@ class TrackingSettingsOverviewTest {
     }
 
     @Test
-    fun connectedMdbListDisplaysUsername() {
-        setOverview(
-            mdbListState = MdbListTrackerUiState(isConnected = true, username = "mdb-viewer"),
-            trackingState = TrackingSettingsUiState(
-                connectedProviderIds = setOf(TrackingProviderId.MDBLIST), isReady = true
-            )
-        )
-        composeRule.onNodeWithText(context.getString(R.string.mdblist_connected_as, "mdb-viewer")).assertIsDisplayed()
-        composeRule.onAllNodesWithText(context.getString(R.string.tracking_status_connected)).assertCountEquals(1)
-    }
-
-    @Test
     fun disconnectedTraktHidesItsProviderFeatures() {
         setOverview()
 
@@ -139,7 +123,7 @@ class TrackingSettingsOverviewTest {
     }
 
     @Test
-    fun remoteFocusMovesFromTraktThroughSimklToMdbList() {
+    fun remoteFocusMovesFromTraktThroughSimklToAniList() {
         lateinit var traktFocusRequester: FocusRequester
         composeRule.setContent {
             NuvioTheme {
@@ -147,15 +131,12 @@ class TrackingSettingsOverviewTest {
                 TrackingSettingsOverview(
                     traktState = TraktUiState(),
                     simklState = SimklSettingsUiState(),
-                    mdbListState = MdbListTrackerUiState(),
                     trackingState = TrackingSettingsUiState(isReady = true),
                     traktFocusRequester = traktFocusRequester,
                     simklFocusRequester = remember { FocusRequester() },
-                    mdbListFocusRequester = remember { FocusRequester() },
                     moreLikeThisFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
                     onSimklClick = {},
-                    onMdbListClick = {},
                     onCommentsChanged = {},
                     onMoreLikeThisClick = {},
                     onAnimeIdClick = {},
@@ -172,7 +153,7 @@ class TrackingSettingsOverviewTest {
             .assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
         composeRule.onNodeWithTag(TrackingSettingsTestTags.SIMKL_PROVIDER)
             .assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MDBLIST_PROVIDER).assertIsFocused()
+        composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).assertIsFocused()
     }
 
     @Test
@@ -288,7 +269,7 @@ class TrackingSettingsOverviewTest {
             )
         )
 
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MDBLIST_PROVIDER).requestFocus()
+        composeRule.onNodeWithTag(TrackingSettingsTestTags.SIMKL_PROVIDER).requestFocus()
             .assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
         composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).assertIsFocused()
         composeRule.onNodeWithTag(TrackingSettingsTestTags.OVERVIEW_LIST).performScrollToNode(
@@ -332,7 +313,6 @@ class TrackingSettingsOverviewTest {
     private fun setOverview(
         traktState: TraktUiState = TraktUiState(),
         simklState: SimklSettingsUiState = SimklSettingsUiState(),
-        mdbListState: MdbListTrackerUiState = MdbListTrackerUiState(),
         trackingState: TrackingSettingsUiState = TrackingSettingsUiState(isReady = true),
         aniListState: AniListSettingsUiState = AniListSettingsUiState(),
         onAniListClick: () -> Unit = {},
@@ -343,15 +323,12 @@ class TrackingSettingsOverviewTest {
                 TrackingSettingsOverview(
                     traktState = traktState,
                     simklState = simklState,
-                    mdbListState = mdbListState,
                     trackingState = trackingState,
                     traktFocusRequester = remember { FocusRequester() },
                     simklFocusRequester = remember { FocusRequester() },
-                    mdbListFocusRequester = remember { FocusRequester() },
                     moreLikeThisFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
                     onSimklClick = {},
-                    onMdbListClick = {},
                     onCommentsChanged = {},
                     onMoreLikeThisClick = {},
                     onAnimeIdClick = {},

@@ -11,9 +11,8 @@ fun LibraryListTab.localizedMembershipTitle(): String {
     val provider = when (TrackingProviderId.fromStorage(trackingProviderId)) {
         TrackingProviderId.TRAKT -> stringResource(R.string.trakt_name)
         TrackingProviderId.SIMKL -> stringResource(R.string.simkl_name)
-        TrackingProviderId.MDBLIST -> stringResource(R.string.mdblist_name)
-        TrackingProviderId.ANILIST -> stringResource(R.string.anilist_name)
         null -> null
+        else -> stringResource(R.string.anilist_name)
     }
     return provider?.let { "$it · ${localizedTitle()}" } ?: localizedTitle()
 }

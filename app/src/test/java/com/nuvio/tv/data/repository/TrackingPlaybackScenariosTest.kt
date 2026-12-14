@@ -12,14 +12,6 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.local.WatchedItemsPreferences
-import com.nuvio.tv.data.mdblist.MdbListDroppedRecord
-import com.nuvio.tv.data.mdblist.MdbListIds
-import com.nuvio.tv.data.mdblist.MdbListItemType
-import com.nuvio.tv.data.mdblist.MdbListMedia
-import com.nuvio.tv.data.mdblist.MdbListPlayback
-import com.nuvio.tv.data.mdblist.MdbListProgressProjection
-import com.nuvio.tv.data.mdblist.MdbListSyncSnapshot
-import com.nuvio.tv.data.mdblist.MdbListWatchedRecord
 import com.nuvio.tv.data.simkl.SimklEpisode
 import com.nuvio.tv.data.simkl.SimklLibraryEntry
 import com.nuvio.tv.data.simkl.SimklMedia
@@ -104,49 +96,6 @@ class TrackingPlaybackScenariosTest {
             assertEquals(percent.toFloat(), epProgress?.progressPercent ?: -1f, 0.01f)
 
             simklProjection = updated
-        }
-
-        // MDBList: Frequent pause/resume on S02E05
-        val mdbShowIds = MdbListIds(imdb = "tt_show_mdblist")
-        val mdbSnapshot = MdbListSyncSnapshot(
-            accountId = 555,
-            watched = listOf(
-                MdbListWatchedRecord(
-                    type = MdbListItemType.EPISODE,
-                    media = MdbListMedia(ids = mdbShowIds, title = "MDBList Show"),
-                    season = 1,
-                    episode = 1,
-                    watchedAt = "2026-01-01T00:00:00Z"
-                )
-            ),
-            playback = emptyList()
-        )
-        var mdbProjection = MdbListProgressProjection(mdbSnapshot)
-
-        listOf(15f, 30f, 52f, 74f).forEach { progress ->
-            val newPlayback = listOf(
-                MdbListPlayback(
-                    id = 2002L,
-                    type = MdbListItemType.EPISODE,
-                    media = MdbListMedia(ids = mdbShowIds, title = "MDBList Show"),
-                    season = 2,
-                    episode = 5,
-                    progress = progress,
-                    updatedAt = "2026-01-02T12:00:00Z"
-                )
-            )
-            val updated = mdbProjection.withUpdatedPlayback(newPlayback)
-
-            // Verify watched collections are preserved by reference
-            assertTrue(mdbProjection.watchedItems === updated.watchedItems)
-            assertTrue(mdbProjection.watchedMovieIds === updated.watchedMovieIds)
-            assertTrue(mdbProjection.watchedShowEpisodes === updated.watchedShowEpisodes)
-
-            val epProgress = updated.episodeProgress("tt_show_mdblist")[2 to 5]
-            assertNotNull(epProgress)
-            assertEquals(progress, epProgress?.progressPercent ?: -1f, 0.01f)
-
-            mdbProjection = updated
         }
     }
 
@@ -284,50 +233,6 @@ class TrackingPlaybackScenariosTest {
 
         // Verify Profile 1's progress was not touched when Profile 2 saved
         coVerify(exactly = 0) { progressPreferences.saveProgress(profile2Progress, profileId = 1) }
-    }
-
-    @Test
-    fun `scenario 4 - series with dropped season correctly excludes dropped season from next up candidates`() {
-        val showIds = MdbListIds(imdb = "tt_dropped_series")
-        val media = MdbListMedia(ids = showIds, title = "Dropped Series")
-
-        val snapshot = MdbListSyncSnapshot(
-            accountId = 777,
-            watched = listOf(
-                MdbListWatchedRecord(
-                    type = MdbListItemType.EPISODE,
-                    media = media,
-                    season = 1,
-                    episode = 10,
-                    watchedAt = "2026-01-01T00:00:00Z"
-                ),
-                MdbListWatchedRecord(
-                    type = MdbListItemType.EPISODE,
-                    media = media,
-                    season = 2,
-                    episode = 5,
-                    watchedAt = "2026-01-02T00:00:00Z"
-                )
-            ),
-            // User explicitly dropped Season 2
-            dropped = listOf(
-                MdbListDroppedRecord(ids = showIds, season = 2)
-            ),
-            playback = emptyList()
-        )
-
-        val projection = MdbListProgressProjection(snapshot)
-
-        // Verify Season 2 is hidden/dropped, Season 1 is not
-        assertTrue(projection.isHidden("tt_dropped_series", season = 2))
-        assertFalse(projection.isHidden("tt_dropped_series", season = 1))
-
-        // Next-Up candidate must include Season 2 in excludedNextUpSeasons
-        val nextUpSeeds = projection.nextUp(preferFurthest = true)
-        val seed = nextUpSeeds.firstOrNull { it.contentId == "tt_dropped_series" }
-        assertNotNull(seed)
-        assertTrue(seed!!.excludedNextUpSeasons.contains(2))
-        assertFalse(seed.excludedNextUpSeasons.contains(1))
     }
 
     @Test

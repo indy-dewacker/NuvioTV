@@ -97,23 +97,6 @@ class CalendarTargetsTest {
     }
 
     @Test
-    fun `read only mdblist lists do not make a series followed`() {
-        val targets = calendarTargets(
-            library = listOf(
-                libraryEntry("tt-dynamic", listedAt = 50, status = "mdblist:dynamic:1"),
-                libraryEntry("tt-external", listedAt = 40, status = "mdblist:external:2"),
-                libraryEntry("tt-liked", listedAt = 30, status = "mdblist:liked:3"),
-                libraryEntry("tt-watchlist", listedAt = 20, status = "mdblist:watchlist"),
-                libraryEntry("tt-own-list", listedAt = 10, status = "mdblist:list:4")
-            ),
-            progress = emptyList(),
-            nowMs = now
-        )
-
-        assertEquals(listOf("tt-watchlist", "tt-own-list"), targets.map { it.contentId })
-    }
-
-    @Test
     fun `older watch history fills the remaining places after the library`() {
         val targets = calendarTargets(
             library = listOf(libraryEntry("tt-library", listedAt = 10)),
