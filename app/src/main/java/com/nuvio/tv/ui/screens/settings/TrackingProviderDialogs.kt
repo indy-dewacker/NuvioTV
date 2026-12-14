@@ -656,13 +656,6 @@ private fun TrackingConnectedWordmark(
     logo: Painter,
     contentDescription: String
 ) {
-    if (brand == TrackingDialogBrand.MDBLIST) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Image(painter = logo, contentDescription = null, modifier = Modifier.size(40.dp))
-            Text(stringResource(R.string.mdblist_name), color = Color.White, style = MaterialTheme.typography.headlineSmall)
-        }
-        return
-    }
     Image(
         painter = logo,
         contentDescription = contentDescription,
@@ -673,7 +666,6 @@ private fun TrackingConnectedWordmark(
             TrackingDialogBrand.SIMKL -> Modifier
                 .width(124.dp)
                 .height(30.dp)
-            TrackingDialogBrand.MDBLIST -> Modifier.size(40.dp)
         },
         contentScale = ContentScale.Fit,
         alignment = Alignment.CenterStart
@@ -828,8 +820,7 @@ private fun TrackingProviderWordmark(
 
 internal enum class TrackingDialogBrand {
     TRAKT,
-    SIMKL,
-    MDBLIST
+    SIMKL
 }
 
 private fun TrackingDialogBrand.cardBrush(): Brush = when (this) {
@@ -838,9 +829,6 @@ private fun TrackingDialogBrand.cardBrush(): Brush = when (this) {
     )
     TrackingDialogBrand.SIMKL -> Brush.linearGradient(
         colors = listOf(Color(0xFF050505), Color(0xFF292929), NuvioPrimitives.neutral925)
-    )
-    TrackingDialogBrand.MDBLIST -> Brush.linearGradient(
-        colors = listOf(Color(0xFF173D69), Color(0xFF225C97), Color(0xFF16385D))
     )
 }
 

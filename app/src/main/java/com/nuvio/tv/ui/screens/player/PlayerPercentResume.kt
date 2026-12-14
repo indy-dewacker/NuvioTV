@@ -9,7 +9,6 @@ import com.nuvio.tv.domain.model.WatchProgress
  * percentage by it starts a shorter file past the point the user left, or past its end.
  */
 private val percentOnlyResumeProviders = setOf(
-    TrackingProviderId.MDBLIST.storageId,
     TrackingProviderId.SIMKL.storageId
 )
 

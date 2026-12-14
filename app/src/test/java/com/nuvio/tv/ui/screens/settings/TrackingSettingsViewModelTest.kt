@@ -1,25 +1,11 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingProviderId
-import com.nuvio.tv.core.tracking.TrackingRatings
-import com.nuvio.tv.data.local.TraktAuthDataStore
-import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.local.TraktSettingsDataStore
-import com.nuvio.tv.data.mdblist.MdbListTestHarness
 import com.nuvio.tv.data.simkl.SimklAnimeIdPreference
-import com.nuvio.tv.data.simkl.SimklAuthRepository
-import com.nuvio.tv.data.simkl.SimklAuthState
 import com.nuvio.tv.data.simkl.SimklRewatchMode
-import io.mockk.every
-import io.mockk.mockk
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.test.runCurrent
-import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -35,39 +21,6 @@ import org.junit.Test
 class TrackingSettingsViewModelTest {
     @get:Rule
     val mainDispatcher = MainDispatcherRule()
-
-    @Test
-    fun `state waits for credentials of the selected profile`() = runTest {
-        val harness = MdbListTestHarness()
-        harness.store.selectProfile(2)
-        harness.connected()
-        harness.store.selectProfile(1)
-        harness.connected()
-        val activeProfile = MutableStateFlow(1)
-        val profiles = mockk<ProfileManager> { every { activeProfileId } returns activeProfile }
-        val settings = mockk<TraktSettingsDataStore> {
-            every { simklAnimeIdPreference } returns MutableStateFlow(SimklAnimeIdPreference.DEFAULT)
-            every { simklRewatchMode } returns MutableStateFlow(SimklRewatchMode.Default)
-            every { simklWatchedThresholdPercent } returns MutableStateFlow(
-                TraktSettingsDataStore.DEFAULT_SIMKL_WATCHED_THRESHOLD_PERCENT
-            )
-        }
-        val trakt = mockk<TraktAuthDataStore> { every { state } returns flowOf(TraktAuthState()) }
-        val simkl = mockk<SimklAuthRepository> { every { state } returns MutableStateFlow(SimklAuthState()) }
-        val ratings = mockk<TrackingRatings> {
-            every { source } returns MutableStateFlow(null)
-            every { availableSources(any()) } returns emptyList()
-        }
-        val viewModel = TrackingSettingsViewModel(settings, mockk(), ratings, trakt, simkl, harness.store, profiles)
-        runCurrent()
-        assertEquals(setOf(TrackingProviderId.MDBLIST), viewModel.uiState.value.connectedProviderIds)
-        activeProfile.value = 2
-        runCurrent()
-        assertFalse(viewModel.uiState.value.isReady)
-        harness.store.selectProfile(2)
-        runCurrent()
-        assertTrue(viewModel.uiState.value.isReady)
-    }
 
     @Test
     fun `rewatch settings reach the state exactly as they are stored`() {

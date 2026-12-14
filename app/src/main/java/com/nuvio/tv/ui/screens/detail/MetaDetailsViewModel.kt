@@ -2062,7 +2062,7 @@ class MetaDetailsViewModel @Inject constructor(
             }
             runCatching {
                 // Only Simkl hears about this one: a rewatch is its concept, and the shared mark
-                // path would also write the viewing to Trakt or MDBList.
+                // path would also write the viewing to Trakt.
                 val media = buildTrackingMediaReference(
                     contentType = meta.apiType,
                     parentMetaId = _effectiveContentId.value,

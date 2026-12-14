@@ -67,22 +67,18 @@ fun TrackingSettingsScreen(
 fun TrackingSettingsContent(
     traktViewModel: TraktViewModel = hiltViewModel(),
     simklViewModel: SimklSettingsViewModel = hiltViewModel(),
-    mdbListViewModel: MdbListTrackerViewModel = hiltViewModel(),
     aniListViewModel: AniListSettingsViewModel = hiltViewModel(),
     trackingViewModel: TrackingSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null
 ) {
     val traktState by traktViewModel.uiState.collectAsStateWithLifecycle()
     val simklState by simklViewModel.uiState.collectAsStateWithLifecycle()
-    val mdbListState by mdbListViewModel.uiState.collectAsStateWithLifecycle()
-    val mdbListLibraryLists by mdbListViewModel.libraryLists.collectAsStateWithLifecycle()
     val trackingState by trackingViewModel.uiState.collectAsStateWithLifecycle()
     val aniListState by aniListViewModel.uiState.collectAsStateWithLifecycle()
     val rewatchUpgradeRequested by trackingViewModel.rewatchUpgradeRequested.collectAsStateWithLifecycle()
     val ownTraktFocusRequester = remember { FocusRequester() }
     val traktFocusRequester = initialFocusRequester ?: ownTraktFocusRequester
     val simklFocusRequester = remember { FocusRequester() }
-    val mdbListFocusRequester = remember { FocusRequester() }
     val aniListFocusRequester = remember { FocusRequester() }
     val ratingsFocusRequester = remember { FocusRequester() }
 
@@ -93,7 +89,6 @@ fun TrackingSettingsContent(
     var showRatingSourceDialog by remember { mutableStateOf(false) }
     var showAnimeIdDialog by remember { mutableStateOf(false) }
     var showRewatchModeDialog by remember { mutableStateOf(false) }
-    var showMdbListLibraryListsDialog by remember { mutableStateOf(false) }
 
     // The connect page listens only while its QR dialog is open, so leaving the screen stops it.
     StopAniListConnectOnLeave(onLeave = aniListViewModel::closeConnect)
@@ -104,23 +99,19 @@ fun TrackingSettingsContent(
         showRatingSourceDialog ||
         showAnimeIdDialog ||
         showRewatchModeDialog ||
-        rewatchUpgradeRequested ||
-        showMdbListLibraryListsDialog
+        rewatchUpgradeRequested
 
     LaunchedEffect(
         activeProvider,
         dismissOnConnected,
         traktState.mode,
-        simklState.mode,
-        mdbListState.isConnected
+        simklState.mode
     ) {
         val connected = when (dismissOnConnected) {
             TrackingProviderId.TRAKT -> traktState.mode == TraktConnectionMode.CONNECTED
             TrackingProviderId.SIMKL -> simklState.mode == SimklConnectionMode.CONNECTED
-            TrackingProviderId.MDBLIST -> mdbListState.isConnected
             // AniList has no account dialog on this screen yet, so it is never the active provider.
-            TrackingProviderId.ANILIST -> false
-            null -> false
+            else -> false
         }
         if (activeProvider == dismissOnConnected && connected) {
             activeProvider = null
@@ -136,7 +127,6 @@ fun TrackingSettingsContent(
             when (target) {
                 TrackingFocusTarget.TRAKT -> traktFocusRequester.requestFocus()
                 TrackingFocusTarget.SIMKL -> simklFocusRequester.requestFocus()
-                TrackingFocusTarget.MDBLIST -> mdbListFocusRequester.requestFocus()
                 TrackingFocusTarget.ANILIST -> aniListFocusRequester.requestFocus()
                 TrackingFocusTarget.RATINGS -> ratingsFocusRequester.requestFocus()
             }
@@ -148,8 +138,7 @@ fun TrackingSettingsContent(
         restoreFocusTarget = when (provider) {
             TrackingProviderId.TRAKT -> TrackingFocusTarget.TRAKT
             TrackingProviderId.SIMKL -> TrackingFocusTarget.SIMKL
-            TrackingProviderId.MDBLIST -> TrackingFocusTarget.MDBLIST
-            TrackingProviderId.ANILIST -> {
+            else -> {
                 restoreFocusTarget = TrackingFocusTarget.ANILIST
                 activeProvider = null
                 when (aniListEntryAction(aniListState.authState)) {
@@ -185,30 +174,18 @@ fun TrackingSettingsContent(
                     }
                 }
             }
-            TrackingProviderId.MDBLIST -> {
-                if (mdbListState.isConnected) {
-                    dismissOnConnected = null
-                    mdbListViewModel.onAccountOpened()
-                } else {
-                    dismissOnConnected = provider
-                    mdbListViewModel.onConnect()
-                }
-            }
-            TrackingProviderId.ANILIST -> Unit
+            else -> Unit
         }
     }
 
     TrackingSettingsOverview(
         traktState = traktState,
         simklState = simklState,
-        mdbListState = mdbListState,
         trackingState = trackingState,
         traktFocusRequester = traktFocusRequester,
         simklFocusRequester = simklFocusRequester,
-        mdbListFocusRequester = mdbListFocusRequester,
         onTraktClick = { openProvider(TrackingProviderId.TRAKT) },
         onSimklClick = { openProvider(TrackingProviderId.SIMKL) },
-        onMdbListClick = { openProvider(TrackingProviderId.MDBLIST) },
         aniListState = aniListState,
         aniListFocusRequester = aniListFocusRequester,
         onAniListClick = { openProvider(TrackingProviderId.ANILIST) },
@@ -219,11 +196,6 @@ fun TrackingSettingsContent(
         onWatchedThresholdChange = trackingViewModel::setSimklWatchedThresholdPercent,
         onRewatchModeClick = {
             showRewatchModeDialog = true
-        },
-        mdbListLibraryLists = mdbListLibraryLists,
-        onMdbListLibraryListsClick = {
-            mdbListViewModel.onLibraryListsOpened()
-            showMdbListLibraryListsDialog = true
         },
         ratingsFocusRequester = ratingsFocusRequester,
         onRatingsClick = {
@@ -273,25 +245,7 @@ fun TrackingSettingsContent(
                 }
             )
         }
-        TrackingProviderId.MDBLIST -> {
-            MdbListAccountDialog(
-                state = mdbListState,
-                onStartConnection = mdbListViewModel::onConnect,
-                onRetryPolling = mdbListViewModel::onRetryPolling,
-                onSync = mdbListViewModel::onSyncNow,
-                onDisconnect = {
-                    activeProvider = null
-                    dismissOnConnected = null
-                    disconnectProvider = TrackingProviderId.MDBLIST
-                },
-                onDismiss = {
-                    if (!mdbListState.isConnected) mdbListViewModel.onCancel()
-                    activeProvider = null
-                    dismissOnConnected = null
-                }
-            )
-        }
-        TrackingProviderId.ANILIST, null -> Unit
+        else -> Unit
     }
 
     disconnectProvider?.let { provider ->
@@ -304,16 +258,14 @@ fun TrackingSettingsContent(
                 when (provider) {
                     TrackingProviderId.TRAKT -> R.string.trakt_disconnect_title
                     TrackingProviderId.SIMKL -> R.string.simkl_disconnect_title
-                    TrackingProviderId.MDBLIST -> R.string.mdblist_disconnect_title
-                    TrackingProviderId.ANILIST -> R.string.anilist_disconnect_title
+                    else -> R.string.anilist_disconnect_title
                 }
             ),
             subtitle = stringResource(
                 when (provider) {
                     TrackingProviderId.TRAKT -> R.string.trakt_disconnect_subtitle
                     TrackingProviderId.SIMKL -> R.string.simkl_disconnect_subtitle
-                    TrackingProviderId.MDBLIST -> R.string.mdblist_disconnect_subtitle
-                    TrackingProviderId.ANILIST -> R.string.anilist_disconnect_subtitle
+                    else -> R.string.anilist_disconnect_subtitle
                 }
             ),
             width = 520.dp,
@@ -334,8 +286,7 @@ fun TrackingSettingsContent(
                         when (provider) {
                             TrackingProviderId.TRAKT -> traktViewModel.onDisconnectClick()
                             TrackingProviderId.SIMKL -> simklViewModel.onDisconnect()
-                            TrackingProviderId.MDBLIST -> mdbListViewModel.onDisconnect()
-                            TrackingProviderId.ANILIST -> aniListViewModel.disconnect()
+                            else -> aniListViewModel.disconnect()
                         }
                     },
                     primary = true
@@ -377,14 +328,6 @@ fun TrackingSettingsContent(
             onDismiss = { showRatingSourceDialog = false },
             width = 660.dp,
             maxHeight = 420.dp
-        )
-    }
-
-    if (showMdbListLibraryListsDialog) {
-        MdbListLibraryListsDialog(
-            state = mdbListLibraryLists,
-            onToggle = mdbListViewModel::onToggleLibraryList,
-            onDismiss = { showMdbListLibraryListsDialog = false }
         )
     }
 
@@ -446,19 +389,14 @@ fun TrackingSettingsContent(
 internal fun TrackingSettingsOverview(
     traktState: TraktUiState,
     simklState: SimklSettingsUiState,
-    mdbListState: MdbListTrackerUiState,
     trackingState: TrackingSettingsUiState,
     traktFocusRequester: FocusRequester,
     simklFocusRequester: FocusRequester,
-    mdbListFocusRequester: FocusRequester,
     onTraktClick: () -> Unit,
     onSimklClick: () -> Unit,
-    onMdbListClick: () -> Unit,
     onAnimeIdClick: () -> Unit,
     onWatchedThresholdChange: (Int) -> Unit = {},
     onRewatchModeClick: () -> Unit = {},
-    mdbListLibraryLists: MdbListLibraryListsUiState = MdbListLibraryListsUiState(),
-    onMdbListLibraryListsClick: () -> Unit = {},
     ratingsFocusRequester: FocusRequester? = null,
     onRatingsClick: () -> Unit = {},
     aniListState: AniListSettingsUiState = AniListSettingsUiState(),
@@ -469,7 +407,6 @@ internal fun TrackingSettingsOverview(
     val listState = rememberLazyListState()
     val traktPresentation = traktConnectionPresentation(traktState)
     val simklPresentation = simklConnectionPresentation(simklState)
-    val mdbListPresentation = mdbListConnectionPresentation(mdbListState)
     val aniListPresentation = aniListConnectionPresentation(aniListState)
     val traktConnected = traktState.mode == TraktConnectionMode.CONNECTED
 
@@ -518,18 +455,6 @@ internal fun TrackingSettingsOverview(
                             modifier = Modifier
                                 .focusRequester(simklFocusRequester)
                                 .testTag(TrackingSettingsTestTags.SIMKL_PROVIDER)
-                        )
-                        SettingsActionRow(
-                            title = stringResource(R.string.mdblist_name),
-                            subtitle = mdbListPresentation.subtitle,
-                            value = mdbListPresentation.value,
-                            valueColor = mdbListPresentation.color,
-                            leadingRawIconRes = R.raw.mdblist_logo,
-                            leadingArtworkSize = 40.dp,
-                            onClick = onMdbListClick,
-                            modifier = Modifier
-                                .focusRequester(mdbListFocusRequester)
-                                .testTag(TrackingSettingsTestTags.MDBLIST_PROVIDER)
                         )
                         SettingsActionRow(
                             title = stringResource(R.string.anilist_name),
@@ -622,24 +547,6 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
-                if (mdbListState.isConnected) {
-                    item(key = "tracking_mdblist_features") {
-                        SettingsGroupCard(
-                            title = stringResource(R.string.tracking_mdblist_features_title),
-                            subtitle = stringResource(R.string.tracking_mdblist_features_subtitle)
-                        ) {
-                            SettingsActionRow(
-                                title = stringResource(R.string.mdblist_library_lists),
-                                subtitle = stringResource(R.string.mdblist_library_lists_description),
-                                value = mdbListLibraryLists.lists.takeIf { it.isNotEmpty() }?.let { lists ->
-                                    stringResource(R.string.mdblist_library_lists_summary, lists.count { it.visible }, lists.size)
-                                },
-                                onClick = onMdbListLibraryListsClick,
-                                modifier = Modifier.testTag(TrackingSettingsTestTags.MDBLIST_LIBRARY_LISTS)
-                            )
-                        }
-                    }
-                }
             }
             SettingsVerticalScrollIndicators(state = listState)
         }
@@ -711,26 +618,6 @@ private fun simklConnectionPresentation(state: SimklSettingsUiState): TrackingCo
 }
 
 @Composable
-private fun mdbListConnectionPresentation(state: MdbListTrackerUiState): TrackingConnectionPresentation = when {
-    state.isLoading && !state.isConnected -> TrackingConnectionPresentation(
-        stringResource(R.string.tracking_connecting_provider, stringResource(R.string.mdblist_name)),
-        stringResource(R.string.tracking_status_connecting), NuvioTheme.colors.Info
-    )
-    state.isConnected -> TrackingConnectionPresentation(
-        stringResource(R.string.mdblist_connected_as, state.username ?: stringResource(R.string.mdblist_account_fallback)),
-        stringResource(R.string.tracking_status_connected), NuvioTheme.colors.Success
-    )
-    state.session != null -> TrackingConnectionPresentation(
-        state.errorMessage ?: stringResource(R.string.tracking_finish_connection),
-        stringResource(R.string.tracking_status_waiting), NuvioTheme.colors.Warning
-    )
-    else -> TrackingConnectionPresentation(
-        state.errorMessage ?: stringResource(R.string.mdblist_tracking_description),
-        stringResource(R.string.tracking_status_disconnected), NuvioTheme.colors.TextSecondary
-    )
-}
-
-@Composable
 private fun aniListConnectionPresentation(state: AniListSettingsUiState): TrackingConnectionPresentation {
     val resources = LocalContext.current.resources
     val presentation = aniListEntryPresentation(
@@ -766,18 +653,16 @@ private fun aniListConnectionPresentation(state: AniListSettingsUiState): Tracki
 private fun ratingSourceLabel(source: TrackingProviderId?): String = when (source) {
     TrackingProviderId.TRAKT -> stringResource(R.string.trakt_name)
     TrackingProviderId.SIMKL -> stringResource(R.string.simkl_name)
-    TrackingProviderId.MDBLIST -> stringResource(R.string.mdblist_name)
-    TrackingProviderId.ANILIST -> stringResource(R.string.anilist_name)
     null -> stringResource(R.string.trakt_setting_off)
+    else -> stringResource(R.string.anilist_name)
 }
 
 @Composable
 private fun ratingSourceDescription(source: TrackingProviderId): String? = when (source) {
     TrackingProviderId.SIMKL -> stringResource(R.string.tracking_ratings_simkl_description)
-    TrackingProviderId.MDBLIST -> stringResource(R.string.tracking_ratings_mdblist_description)
     TrackingProviderId.TRAKT -> stringResource(R.string.tracking_ratings_trakt_description)
     // AniList offers no ratings source.
-    TrackingProviderId.ANILIST -> null
+    else -> null
 }
 
 @Composable
@@ -817,7 +702,6 @@ private fun simklRewatchModeOptions(): List<SettingsPickerOption<SimklRewatchMod
 private enum class TrackingFocusTarget {
     TRAKT,
     SIMKL,
-    MDBLIST,
     ANILIST,
     RATINGS
 }
@@ -826,10 +710,8 @@ internal object TrackingSettingsTestTags {
     const val OVERVIEW_LIST = "tracking_overview_list"
     const val TRAKT_PROVIDER = "tracking_provider_trakt"
     const val SIMKL_PROVIDER = "tracking_provider_simkl"
-    const val MDBLIST_PROVIDER = "tracking_provider_mdblist"
     const val ANILIST_PROVIDER = "tracking_provider_anilist"
     const val ANILIST_USE_FOR_ANIME = "tracking_anilist_use_for_anime"
-    const val MDBLIST_LIBRARY_LISTS = "tracking_mdblist_library_lists"
     const val WATCHED_THRESHOLD = "tracking_simkl_watched_threshold"
     const val REWATCH_MODE = "tracking_simkl_rewatch_mode"
     const val RATINGS = "tracking_source_ratings"

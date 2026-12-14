@@ -22352,7 +22352,6 @@ HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->access$observeContinueWatchingS
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->access$observeExternalMetaPrefetchPreference(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;)V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->access$observeInstalledAddons(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;)V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->access$observeLayoutPreferences(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;)V
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->access$observeMdbListSettings(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;)V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->access$observeModernHomePresentation(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;)V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->access$observeProgressSourceChanges(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;)V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->access$observeTmdbSettings(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;)V
@@ -22459,7 +22458,6 @@ HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->observeContinueWatchingSortMode
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->observeExternalMetaPrefetchPreference()V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->observeInstalledAddons()V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->observeLayoutPreferences()V
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->observeMdbListSettings()V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->observeModernHomePresentation()V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->observeProgressSourceChanges()V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel;->observeStartupAuthNotice()V
@@ -22608,15 +22606,6 @@ Lcom/nuvio/tv/ui/screens/home/HomeViewModel$observeContinueWatchingSortMode$1$1;
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeContinueWatchingSortMode$1$1;-><init>(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;Lkotlin/jvm/internal/Ref$BooleanRef;)V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeContinueWatchingSortMode$1$1;->emit(Lcom/nuvio/tv/domain/model/ContinueWatchingSortMode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeContinueWatchingSortMode$1$1;->emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-Lcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1;
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1;-><init>(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;Lkotlin/coroutines/Continuation;)V
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
-Lcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1$1;
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1$1;-><init>(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;Lkotlin/coroutines/Continuation;)V
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1$1;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeMdbListSettings$1$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
 Lcom/nuvio/tv/ui/screens/home/HomeViewModel$observeProgressSourceChanges$1;
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeProgressSourceChanges$1;-><init>(Lcom/nuvio/tv/ui/screens/home/HomeViewModel;Lkotlin/coroutines/Continuation;)V
 HSPLcom/nuvio/tv/ui/screens/home/HomeViewModel$observeProgressSourceChanges$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;

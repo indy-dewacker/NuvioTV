@@ -26,8 +26,7 @@ internal fun calendarPremiereCandidates(
     .filter { entry ->
         (entry.type.equals("series", ignoreCase = true) || entry.type.equals("tv", ignoreCase = true)) &&
             entry.id.isNotBlank() &&
-            !ServerItemRef.isServerId(entry.id) &&
-            entry.isFollowedList()
+            !ServerItemRef.isServerId(entry.id)
     }
     .filter { entry -> releaseStartYear(entry.releaseInfo)?.let { it >= currentYear - 1 } ?: true }
     .filterNot { entry ->

@@ -1,8 +1,5 @@
 package com.nuvio.tv.core.calendar
 
-import com.nuvio.tv.data.mdblist.MDBLIST_DYNAMIC_LIST_KEY_PREFIX
-import com.nuvio.tv.data.mdblist.MDBLIST_EXTERNAL_LIST_KEY_PREFIX
-import com.nuvio.tv.data.mdblist.MDBLIST_LIKED_LIST_KEY_PREFIX
 import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.data.simkl.SimklListStatus
 import com.nuvio.tv.data.simkl.simklLibraryStatusDefinitions
@@ -61,7 +58,7 @@ internal fun calendarTargets(
         .sortedByDescending { (watchedAt, _) -> watchedAt }
         .forEach { (_, target) -> follow(target) }
     val (completedLibrary, activeLibrary) = library.asSequence()
-        .filter { it.type.isEpisodic() && it.id.isTrackable() && it.isFollowedList() }
+        .filter { it.type.isEpisodic() && it.id.isTrackable() }
         .filterNot { isDropped(it.id) || it.isPausedOrDropped() }
         .sortedWith(compareBy<LibraryEntry> { it.followRank() }.thenByDescending { it.listedAt })
         .partition { it.simklStatus() == SimklListStatus.COMPLETED }
@@ -103,15 +100,6 @@ internal fun videoSeriesId(videoId: String): String? {
     }
     return videoId.substring(0, second)
 }
-
-private val readOnlyMdbListPrefixes = listOf(
-    MDBLIST_DYNAMIC_LIST_KEY_PREFIX,
-    MDBLIST_EXTERNAL_LIST_KEY_PREFIX,
-    MDBLIST_LIKED_LIST_KEY_PREFIX
-)
-
-internal fun LibraryEntry.isFollowedList(): Boolean =
-    listKeys.isEmpty() || listKeys.any { key -> readOnlyMdbListPrefixes.none { key.startsWith(it) } }
 
 private val simklStatusByListKey = simklLibraryStatusDefinitions.associate { it.key to it.status }
 

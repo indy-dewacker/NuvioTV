@@ -34,11 +34,6 @@ class PlayerPercentResumeTest {
     )
 
     @Test
-    fun `an MDBList row waits for the stream's duration`() {
-        assertTrue(row("mdblist").isPercentOnlyResume())
-    }
-
-    @Test
     fun `Simkl movie and episode rows wait for the stream's duration`() {
         assertTrue(row("simkl").isPercentOnlyResume())
         assertTrue(row("simkl", duration = 0L).isPercentOnlyResume())
@@ -64,13 +59,13 @@ class PlayerPercentResumeTest {
 
     @Test
     fun `a row with a position of its own keeps it`() {
-        assertFalse(row("mdblist", position = 60_000L).isPercentOnlyResume())
+        assertFalse(row("simkl", position = 60_000L).isPercentOnlyResume())
         assertFalse(row(null, position = 60_000L, percent = null).isPercentOnlyResume())
     }
 
     @Test
     fun `a row without a percentage has nothing to place`() {
-        assertFalse(row("mdblist", percent = null).isPercentOnlyResume())
-        assertFalse(row("mdblist", percent = 0f).isPercentOnlyResume())
+        assertFalse(row("simkl", percent = null).isPercentOnlyResume())
+        assertFalse(row("simkl", percent = 0f).isPercentOnlyResume())
     }
 }
