@@ -171,6 +171,30 @@ class ProfileSettingsPluginSyncTest {
     }
 
     @Test
+    fun `a stored payload with a removed mdblist_settings entry still parses and the entry is ignored`() = runTest(dispatcher) {
+        val harness = harness()
+        harness.remote[1] = buildJsonObject {
+            put("version", 1)
+            put("features", buildJsonObject {
+                put("theme_settings", buildJsonObject { put("theme", encodedString("cloud primary theme")) })
+                put("mdblist_settings", buildJsonObject {
+                    put("mdblist_enabled", buildJsonObject {
+                        put("type", "boolean")
+                        put("value", true)
+                    })
+                })
+            })
+        }
+
+        assertTrue(harness.service.pullCurrentProfileFromRemote().getOrThrow())
+        assertEquals("cloud primary theme", harness.store(1, "theme_settings").data.first().asMap().values.single())
+        assertTrue(harness.store(1, "mdblist_settings").data.first().asMap().isEmpty())
+
+        harness.service.pushCurrentProfileToRemote().getOrThrow()
+        assertFalse(harness.remote.getValue(1)["features"]!!.jsonObject.containsKey("mdblist_settings"))
+    }
+
+    @Test
     fun `older cloud settings without grouping preserve the local choice`() = runTest(dispatcher) {
         val harness = harness()
         harness.plugins.setGroupStreamsByRepository(true)

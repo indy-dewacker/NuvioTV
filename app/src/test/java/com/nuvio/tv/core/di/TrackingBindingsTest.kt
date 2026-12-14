@@ -24,6 +24,12 @@ class TrackingBindingsTest {
     }
 
     @Test
+    fun `no tracking set binding mentions MDBList`() {
+        assertTrue(setBindings.size > 5)
+        assertTrue(setBindings.none { it.contains("MdbList", ignoreCase = true) })
+    }
+
+    @Test
     fun `SimklIdResolver is not bound into any set`() {
         assertFalse(setBindings.any { it.contains("SimklIdResolver") })
     }

@@ -43,6 +43,23 @@ class WatchProgressSettingsDataStoreTest {
     }
 
     @Test
+    fun `a legacy trakt_settings file with non-default values is never read`() = runTest {
+        stores.computeIfAbsent(1 to "trakt_settings") { MemoryPreferences() }.updateData { prefs ->
+            prefs.toMutablePreferences().apply {
+                this[androidx.datastore.preferences.core.intPreferencesKey("continue_watching_days_cap")] = 120
+                this[androidx.datastore.preferences.core.stringSetPreferencesKey("dismissed_next_up_keys")] = setOf("tt9")
+                this[androidx.datastore.preferences.core.booleanPreferencesKey("show_unaired_next_up")] = false
+                this[androidx.datastore.preferences.core.booleanPreferencesKey("next_up_from_furthest_episode")] = false
+            }
+        }
+        val store = store()
+        assertEquals(60, store.continueWatchingDaysCap.first())
+        assertEquals(emptySet<String>(), store.dismissedNextUpKeys.first())
+        assertEquals(true, store.showUnairedNextUp.first())
+        assertEquals(true, store.nextUpFromFurthestEpisode.first())
+    }
+
+    @Test
     fun `days cap writes are read back, clamped, and isolated per profile`() = runTest {
         val store = store()
         store.setContinueWatchingDaysCap(90)
