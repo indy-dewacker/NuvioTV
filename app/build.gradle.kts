@@ -75,6 +75,16 @@ fun truthy(value: String?): Boolean {
 }
 
 val buildingAppBundle = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
+val buildingRelease = gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
+val allAbis = listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+val devAbi = providers.gradleProperty("nuvio.devAbi").orNull?.trim()?.takeIf { it.isNotEmpty() } ?: "armeabi-v7a"
+if (devAbi != "all" && devAbi !in allAbis) {
+    throw GradleException(
+        "Unknown nuvio.devAbi '$devAbi'. Valid values: ${(allAbis + "all").joinToString(", ")}"
+    )
+}
+// Dev builds make one ABI and no universal APK; release/bundle builds and devAbi=all keep every ABI plus universal.
+val buildAllAbis = devAbi == "all" || buildingRelease || buildingAppBundle
 val useDebugReleaseSigning = env("CI_USE_DEBUG_SIGNING").equals("true", ignoreCase = true)
 val useLocalFfmpegDecoder = truthy(
     providers.gradleProperty("useLocalFfmpegDecoder").orNull
@@ -242,8 +252,8 @@ android {
         abi {
             isEnable = !buildingAppBundle
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-            isUniversalApk = true
+            if (buildAllAbis) include(*allAbis.toTypedArray()) else include(devAbi)
+            isUniversalApk = buildAllAbis
         }
     }
 
