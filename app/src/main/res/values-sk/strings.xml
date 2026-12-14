@@ -212,7 +212,6 @@
     <string name="episodes_mark_previous_watched">Označiť predchádzajúce epizódy ako videné</string>
     <string name="episodes_mark_previous_seasons_watched">Označiť predchádzajúce série ako videné</string>
     <string name="episodes_play">Prehrať</string>
-    <string name="episodes_open_comments">Otvoriť komentáre k epizóde</string>
     <string name="play_manually">Prehrať manuálne</string>
     <string name="episodes_season_actions">Akcie série</string>
 
@@ -250,29 +249,10 @@
     <string name="detail_tab_more_like_this">Podobné tituly</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Zabezpečuje TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Zabezpečuje Trakt</string>
-    <string name="detail_comments_title">Komentáre</string>
-    <string name="detail_comments_subtitle">Recenzie z Trakt</string>
-    <string name="detail_comments_subtitle_episode">Recenzie z Trakt pre S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Seriál</string>
-    <string name="detail_comments_mode_episode">Epizóda</string>
-    <string name="detail_comments_mode_episode_change">Zmeniť epizódu (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Vybrať epizódu</string>
-    <string name="detail_comments_episode_picker_subtitle">Vyberte epizódu pre zobrazenie jej Trakt recenzií</string>
     <string name="detail_section_network">Stanica</string>
     <string name="detail_section_production">Produkcia</string>
-    <string name="detail_comments_empty">Zatiaľ nie sú dostupné žiadne Trakt recenzie.</string>
-    <string name="detail_comments_error">Trakt recenzie sa momentálne nepodarilo načítať.</string>
     <string name="detail_trailer_loading">Načítava sa trailer...</string>
     <string name="detail_trailer_error">Trailer sa momentálne nepodarilo načítať.</string>
-    <string name="detail_comments_spoiler_hidden">Recenzia so spoilerom. Stlačte OK pre zobrazenie.</string>
-    <string name="detail_comments_reveal_spoiler">Zobraziť spoiler</string>
-    <string name="detail_comments_reveal_spoiler_hint">Stlačte OK pre zobrazenie spoileru.</string>
-    <string name="detail_comments_back_hint">Kliknite späť pre zatvorenie</string>
-    <string name="detail_comments_badge_review">Recenzia</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d páči sa</string>
     <string name="tmdb_entity_kind_company">Produkčná spoločnosť</string>
     <string name="tmdb_entity_kind_network">Stanica</string>
     <string name="tmdb_entity_rail_popular">Populárne</string>
@@ -1061,18 +1041,6 @@
     <string name="trakt_unaired_hidden">Skryté</string>
     <string name="trakt_unaired_now_shown">Nevysielané epizódy Ďalej sledovať sa teraz zobrazujú</string>
     <string name="trakt_unaired_now_hidden">Nevysielané epizódy Ďalej sledovať sú teraz skryté</string>
-    <string name="trakt_comments_title">Komentáre</string>
-    <string name="trakt_comments_subtitle">Zobraziť Trakt recenzie na stránkach metadát</string>
-    <string name="trakt_comments_dialog_title">Komentáre</string>
-    <string name="trakt_comments_dialog_subtitle">Vyberte, či majú stránky metadát zobrazovať Trakt recenzie, keď je váš účet pripojený.</string>
-    <string name="trakt_comments_now_shown">Trakt recenzie na stránkach metadát sa teraz zobrazujú</string>
-    <string name="trakt_comments_now_hidden">Trakt recenzie na stránkach metadát sú teraz skryté</string>
-    <string name="trakt_more_like_this_source_title">Zdroj Podobné tituly</string>
-    <string name="trakt_more_like_this_source_subtitle">Vyberte, odkiaľ pochádzajú odporúčania na stránkach detailov</string>
-    <string name="trakt_more_like_this_source_dialog_title">Zdroj Podobné tituly</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Vyberte zdroj odporúčaní zobrazených na stránkach detailov.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_cached_label">V cache</string>
     <string name="trakt_stat_movies">Filmy</string>
     <string name="trakt_stat_shows">Seriály</string>
@@ -2388,8 +2356,6 @@
     <string name="profile_pin_lock_removed_for_profile">Zámok PIN odstránený pre %1$s.</string>
 
     
-    <string name="trakt_related_error_request_failed">Požiadavka Trakt related zlyhala</string>
-    <string name="trakt_comments_error_request_failed">Požiadavka Trakt komentárov zlyhala</string>
     <string name="trakt_library_error_fetch_list_items">Nepodarilo sa načítať položky zoznamu</string>
 
 <string name="hero_synopsis_read_more">Čítať viac</string>
@@ -3081,7 +3047,6 @@
 
     <string name="playback_unavailable">Prehrávanie nie je k dispozícii</string>
     <string name="playback_unavailable_message">Prehrávanie tohto titulu nie je s vaším aktuálnym nastavením k dispozícii.</string>
-    <string name="detail_more_like_this_powered_by_simkl">S podporou Simkl</string>
     <string name="theme_color_custom">Vlastná</string>
     <string name="custom_theme_title">Váš vlastný farebný prechod</string>
     <string name="custom_theme_subtitle">Vyberte tri farby pre svoju tému. Kliknutím na farbu ju upravíte.</string>
@@ -3164,7 +3129,6 @@
     <string name="mdblist_ratings_credentials_subtitle">Použite svoj účet MDBList pripojený v sekcii Sledovanie (Tracking) alebo zadajte samostatný API kľúč pre hodnotenia.</string>
     <string name="mdblist_ratings_connected_account">Používa sa pripojený účet</string>
     <string name="mdblist_ratings_key_override_subtitle">API kľúč má prednosť pred pripojeným účtom pre hodnotenia. Ak ho vymažete, znova sa použije pripojený účet.</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="player_switch_to_mpv">Prepnúť na prehrávač MPV</string>
     <string name="library_error_sort_failed">Nepodarilo sa načítať poradie triedenia. Zobrazuje sa poradie poskytovateľa.</string>
     <string name="playback_cache_write_warning">Na zariadeniach so vstavaným úložiskom je aktivita zápisu neustála a môže časom spôsobiť jeho opotrebenie.</string>

@@ -208,7 +208,6 @@
   <string name="episodes_mark_previous_watched">Επισήμανση προηγούμενων αυτής της σεζόν ως προβληθέντα</string>
   <string name="episodes_mark_previous_seasons_watched">Σήμανση προηγούμενων σεζόν ως παρακολουθημένες</string>
   <string name="episodes_play">Αναπαραγωγή</string>
-  <string name="episodes_open_comments">Άνοιγμα σχολίων επεισοδίου</string>
   <string name="play_manually">Αναπαραγωγή χειροκίνητα</string>
   <string name="episodes_season_actions">Ενέργειες σεζόν</string>
   <!-- MetaDetailsViewModel -->
@@ -246,30 +245,10 @@
   <string name="detail_tab_more_like_this">Παρόμοια</string>
   <string name="detail_tab_trailer">Τρέιλερ</string>
   <string name="detail_more_like_this_powered_by_tmdb">Με την υποστήριξη του TMDB</string>
-  <string name="detail_more_like_this_powered_by_trakt">Με την υποστήριξη του Trakt</string>
-  <string name="detail_more_like_this_powered_by_simkl">Με την υποστήριξη του Simkl</string>
-  <string name="detail_comments_title">Σχόλια</string>
-  <string name="detail_comments_subtitle">Κριτικές από το Trakt</string>
-  <string name="detail_comments_subtitle_episode">Κριτικές από το Trakt για S%1$dE%2$d</string>
-  <string name="detail_comments_mode_show">Σειρά</string>
-  <string name="detail_comments_mode_episode">Επεισόδιο</string>
-  <string name="detail_comments_mode_episode_change">Αλλαγή επεισοδίου (%1$s)</string>
-  <string name="detail_comments_episode_picker_title">Επιλογή επεισοδίου</string>
-  <string name="detail_comments_episode_picker_subtitle">Επιλέξτε επεισόδιο για να δείτε τις κριτικές Trakt</string>
   <string name="detail_section_network">Δίκτυο</string>
   <string name="detail_section_production">Παραγωγή</string>
-  <string name="detail_comments_empty">Δεν υπάρχουν ακόμα κριτικές από το Trakt.</string>
-  <string name="detail_comments_error">Δεν ήταν δυνατή η φόρτωση κριτικών από το Trakt αυτή τη στιγμή.</string>
   <string name="detail_trailer_loading">Φόρτωση τρέιλερ...</string>
   <string name="detail_trailer_error">Δεν ήταν δυνατή η φόρτωση τρέιλερ αυτή τη στιγμή.</string>
-  <string name="detail_comments_spoiler_hidden">Κριτική με σπόιλερ. Πατήστε OK για αποκάλυψη.</string>
-  <string name="detail_comments_reveal_spoiler">Αποκάλυψη σπόιλερ</string>
-  <string name="detail_comments_reveal_spoiler_hint">Πατήστε OK για αποκάλυψη σπόιλερ.</string>
-  <string name="detail_comments_back_hint">Πατήστε πίσω για κλείσιμο</string>
-  <string name="detail_comments_badge_review">Κριτική</string>
-  <string name="detail_comments_badge_spoiler">Σπόιλερ</string>
-  <string name="detail_comments_badge_rating">%1$d/10</string>
-  <string name="detail_comments_likes">%1$d επισημάνσεις "Μου αρέσει"</string>
   <string name="tmdb_entity_kind_company">Εταιρεία παραγωγής</string>
   <string name="tmdb_entity_kind_network">Δίκτυο</string>
   <string name="tmdb_entity_rail_popular">Δημοφιλή</string>
@@ -1351,19 +1330,6 @@
   <string name="trakt_unaired_hidden">Απόκρυψη</string>
   <string name="trakt_unaired_now_shown">Τα επεισόδια που δεν έχουν προβληθεί εμφανίζονται πλέον</string>
   <string name="trakt_unaired_now_hidden">Τα επεισόδια που δεν έχουν προβληθεί είναι πλέον κρυφά</string>
-  <string name="trakt_comments_title">Σχόλια</string>
-  <string name="trakt_comments_subtitle">Εμφάνιση κριτικών Trakt στις σελίδες μεταδεδομένων</string>
-  <string name="trakt_comments_dialog_title">Σχόλια</string>
-  <string name="trakt_comments_dialog_subtitle">Επιλέξτε αν οι σελίδες μεταδεδομένων θα εμφανίζουν κριτικές Trakt όταν ο λογαριασμός σας είναι συνδεδεμένος.</string>
-  <string name="trakt_comments_now_shown">Οι κριτικές Trakt εμφανίζονται πλέον στις σελίδες μεταδεδομένων</string>
-  <string name="trakt_comments_now_hidden">Οι κριτικές Trakt είναι πλέον κρυφές στις σελίδες μεταδεδομένων</string>
-  <string name="trakt_more_like_this_source_title">Πηγή Παρόμοια</string>
-  <string name="trakt_more_like_this_source_subtitle">Επιλέξτε από πού προέρχονται οι προτάσεις στις σελίδες λεπτομερειών</string>
-  <string name="trakt_more_like_this_source_dialog_title">Πηγή Παρόμοια</string>
-  <string name="trakt_more_like_this_source_dialog_subtitle">Επιλέξτε την πηγή προτάσεων στις σελίδες λεπτομερειών.</string>
-  <string name="trakt_more_like_this_source_trakt">Trakt</string>
-  <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-  <string name="trakt_more_like_this_source_simkl">Simkl</string>
   <string name="trakt_cached_label">Αποθηκευμένο</string>
   <string name="trakt_stat_movies">Ταινίες</string>
   <string name="trakt_stat_shows">Σειρές</string>
@@ -2920,7 +2886,7 @@
   <string name="stream_error_detail_addon_cleartext_blocked">το πρόσθετο χρησιμοποιεί μη ασφαλή σύνδεση HTTP που αποκλείεται από το Android</string>
   <string name="stream_error_detail_addon_request_failed">το αίτημα προς το πρόσθετο απέτυχε</string>
   <string name="stream_error_fetch_failed">Αποτυχία ανάκτησης ροών</string>
-  <!-- Trakt: paginated fetch + comments -->
+  <!-- Trakt: paginated fetch -->
   <string name="trakt_library_error_paginated_fetch_failed">Αποτυχία σελιδοποιημένης ανάκτησης Trakt (%1$d)</string>
   <!-- Home: poster long-press list picker errors -->
   <string name="home_poster_lists_error_load_failed">Αποτυχία φόρτωσης λιστών</string>
@@ -2928,9 +2894,7 @@
   <!-- Profile selection: PIN overlay messages -->
   <string name="profile_pin_saved_for_profile">Το PIN αποθηκεύτηκε για %1$s.</string>
   <string name="profile_pin_lock_removed_for_profile">Το κλείδωμα PIN αφαιρέθηκε για %1$s.</string>
-  <!-- Trakt: Related / comments / list items error fallbacks -->
-  <string name="trakt_related_error_request_failed">Αποτυχία αιτήματος σχετικών Trakt</string>
-  <string name="trakt_comments_error_request_failed">Αποτυχία αιτήματος σχολίων Trakt</string>
+  <!-- Trakt: list items error fallbacks -->
   <string name="trakt_library_error_fetch_list_items">Αποτυχία ανάκτησης στοιχείων λίστας</string>
   <!-- Missing Greek locale parity -->
   <string name="playback_external_forward_subtitles">Προώθηση υποτίτλων στο εξωτερικό πρόγραμμα αναπαραγωγής</string>

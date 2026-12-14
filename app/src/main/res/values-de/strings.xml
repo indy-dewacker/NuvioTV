@@ -204,7 +204,6 @@
     <string name="episodes_mark_previous_watched">Vorherige Folgen in dieser Staffel als angesehen markieren</string>
     <string name="episodes_mark_previous_seasons_watched">Vorherige Staffeln als angesehen markieren</string>
     <string name="episodes_play">Abspielen</string>
-    <string name="episodes_open_comments">Episoden-Kommentare öffnen</string>
     <string name="play_manually">Manuell abspielen</string>
     <string name="episodes_season_actions">Aktionen für Staffel</string>
 
@@ -238,29 +237,10 @@
     <string name="detail_tab_more_like_this">Ähnliche Titel</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Bereitgestellt von TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Bereitgestellt von Trakt</string>
-    <string name="detail_comments_title">Kommentare</string>
-    <string name="detail_comments_subtitle">Bewertungen von Trakt</string>
-    <string name="detail_comments_subtitle_episode">Trakt-Bewertungen für S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Serie</string>
-    <string name="detail_comments_mode_episode">Folge</string>
-    <string name="detail_comments_mode_episode_change">Folge wechseln (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Folge wählen</string>
-    <string name="detail_comments_episode_picker_subtitle">Wähle eine Folge für die Trakt-Bewertungen gezeigt werden sollen</string>
     <string name="detail_section_network">Netzwerk</string>
     <string name="detail_section_production">Produktion</string>
-    <string name="detail_comments_empty">Noch keine Trakt-Bewertungen verfügbar.</string>
-    <string name="detail_comments_error">Trakt-Bewertungen konnten derzeit nicht geladen werden.</string>
     <string name="detail_trailer_loading">Lade Trailer...</string>
     <string name="detail_trailer_error">Trailer konnte gerade nicht geladen werden.</string>
-    <string name="detail_comments_spoiler_hidden">Bewertung enthält Spoiler. Drücke OK, um sie anzuzeigen.</string>
-    <string name="detail_comments_reveal_spoiler">Spoiler anzeigen</string>
-    <string name="detail_comments_reveal_spoiler_hint">Drücke OK, um den Spoiler anzuzeigen.</string>
-    <string name="detail_comments_back_hint">Zurück klicken, um zu schließen</string>
-    <string name="detail_comments_badge_review">Bewertung</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d Likes</string>
     <string name="tmdb_entity_kind_company">Produktionsfirma</string>
     <string name="tmdb_entity_kind_network">Sender</string>
     <string name="tmdb_entity_rail_popular">Beliebt</string>
@@ -916,18 +896,6 @@
     <string name="trakt_unaired_hidden">Ausgeblendet</string>
     <string name="trakt_unaired_now_shown">Noch nicht ausgestrahlte Folgen werden jetzt angezeigt</string>
     <string name="trakt_unaired_now_hidden">Noch nicht ausgestrahlte Folgen von „Next Up“ sind jetzt ausgeblendet</string>
-    <string name="trakt_comments_title">Kommentare</string>
-    <string name="trakt_comments_subtitle">Trakt-Bewertungen auf Metadatenseiten anzeigen</string>
-    <string name="trakt_comments_dialog_title">Kommentare</string>
-    <string name="trakt_comments_dialog_subtitle">Wähle, ob Metadatenseiten Trakt-Bewertungen anzeigen sollen, wenn dein Konto verbunden ist.</string>
-    <string name="trakt_comments_now_shown">Trakt-Bewertungen auf Metadatenseiten werden jetzt angezeigt</string>
-    <string name="trakt_comments_now_hidden">Trakt-Bewertungen auf Metadatenseiten werden jetzt ausgeblendet</string>
-    <string name="trakt_more_like_this_source_title">More Like This source</string>
-    <string name="trakt_more_like_this_source_subtitle">Choose where recommendations come from on detail pages</string>
-    <string name="trakt_more_like_this_source_dialog_title">More Like This source</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Select the source for recommendations shown on detail pages.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_cached_label">Zwischengespeichert</string>
     <string name="trakt_stat_movies">Filme</string>
     <string name="trakt_stat_shows">Serien</string>
@@ -2186,7 +2154,7 @@
     <string name="stream_error_detail_addon_request_failed">the addon request failed</string>
     <string name="stream_error_fetch_failed">Failed to fetch streams</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Trakt paginated fetch failed (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2197,9 +2165,7 @@
     <string name="profile_pin_saved_for_profile">PIN saved for %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN lock removed for %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Trakt related request failed</string>
-    <string name="trakt_comments_error_request_failed">Trakt comments request failed</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Failed to fetch list items</string>
 
 </resources>

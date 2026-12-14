@@ -197,7 +197,6 @@
     <string name="episodes_mark_previous_watched">Markér tidligere i denne sæson som set</string>
     <string name="episodes_mark_previous_seasons_watched">Markér tidligere sæsoner som set</string>
     <string name="episodes_play">Afspil</string>
-    <string name="episodes_open_comments">Åbn episodekommentarer</string>
     <string name="play_manually">Afspil manuelt</string>
     <string name="episodes_season_actions">Sæsonhandlinger</string>
 
@@ -229,29 +228,10 @@
     <string name="detail_tab_more_like_this">Mere som dette</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Drevet af TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Drevet af Trakt</string>
-    <string name="detail_comments_title">Kommentarer</string>
-    <string name="detail_comments_subtitle">Anmeldelser fra Trakt</string>
-    <string name="detail_comments_subtitle_episode">Anmeldelser fra Trakt for S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Serie</string>
-    <string name="detail_comments_mode_episode">Episode</string>
-    <string name="detail_comments_mode_episode_change">Skift episode (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Vælg episode</string>
-    <string name="detail_comments_episode_picker_subtitle">Vælg en episode for at se dens Trakt-anmeldelser</string>
     <string name="detail_section_network">Netværk</string>
     <string name="detail_section_production">Produktion</string>
-    <string name="detail_comments_empty">Ingen Trakt-anmeldelser tilgængelige endnu.</string>
-    <string name="detail_comments_error">Kunne ikke indlæse Trakt-anmeldelser lige nu.</string>
     <string name="detail_trailer_loading">Indlæser trailer...</string>
     <string name="detail_trailer_error">Kunne ikke indlæse traileren lige nu.</string>
-    <string name="detail_comments_spoiler_hidden">Spoiler-anmeldelse. Tryk OK for at afsløre.</string>
-    <string name="detail_comments_reveal_spoiler">Afsløre spoiler</string>
-    <string name="detail_comments_reveal_spoiler_hint">Tryk OK for at afsløre spoiler.</string>
-    <string name="detail_comments_back_hint">Klik tilbage for at lukke</string>
-    <string name="detail_comments_badge_review">Anmeldelse</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d likes</string>
     <string name="tmdb_entity_kind_company">Produktionsselskab</string>
     <string name="tmdb_entity_kind_network">Netværk</string>
     <string name="tmdb_entity_rail_popular">Populær</string>
@@ -1113,18 +1093,6 @@
     <string name="trakt_unaired_hidden">Skjult</string>
     <string name="trakt_unaired_now_shown">Kommende næste afsnit vises nu</string>
     <string name="trakt_unaired_now_hidden">Kommende næste afsnit er nu skjult</string>
-    <string name="trakt_comments_title">Kommentarer</string>
-    <string name="trakt_comments_subtitle">Vis Trakt-anmeldelser på metadatasider</string>
-    <string name="trakt_comments_dialog_title">Kommentarer</string>
-    <string name="trakt_comments_dialog_subtitle">Vælg om metadatasider skal vise Trakt-anmeldelser, når din konto er tilknyttet.</string>
-    <string name="trakt_comments_now_shown">Trakt-anmeldelser på metadatasider vises nu</string>
-    <string name="trakt_comments_now_hidden">Trakt-anmeldelser på metadatasider er nu skjult</string>
-    <string name="trakt_more_like_this_source_title">Mere som dette-kilde</string>
-    <string name="trakt_more_like_this_source_subtitle">Vælg hvorfra anbefalinger hentes på detaljesider</string>
-    <string name="trakt_more_like_this_source_dialog_title">Mere som dette-kilde</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Vælg kilden til anbefalinger vist på detaljesider.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_cached_label">Cachet</string>
     <string name="trakt_stat_movies">Film</string>
     <string name="trakt_stat_shows">Serier</string>
@@ -2404,7 +2372,7 @@
     <string name="stream_error_detail_addon_request_failed">addon-forespørgslen mislykkedes</string>
     <string name="stream_error_fetch_failed">Hentning af streams mislykkedes</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Trakt pagineret hentning mislykkedes (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2415,9 +2383,7 @@
     <string name="profile_pin_saved_for_profile">PIN gemt for %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN-lås fjernet for %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Trakt relateret forespørgsel mislykkedes</string>
-    <string name="trakt_comments_error_request_failed">Trakt kommentar-forespørgsel mislykkedes</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Hentning af listeelementer mislykkedes</string>
 
     <string name="watchlist_removed">Fjernet fra watchliste</string>

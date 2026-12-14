@@ -114,31 +114,6 @@ class TrackingSettingsOverviewTest {
     }
 
     @Test
-    fun disconnectedTraktHidesItsProviderFeatures() {
-        setOverview()
-
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.COMMENTS).assertDoesNotExist()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MORE_LIKE_THIS).assertDoesNotExist()
-    }
-
-    @Test
-    fun connectedTraktEnablesItsProviderFeatures() {
-        setOverview(
-            traktState = TraktUiState(mode = TraktConnectionMode.CONNECTED),
-            trackingState = TrackingSettingsUiState(
-                connectedProviderIds = setOf(TrackingProviderId.TRAKT),
-                isReady = true
-            )
-        )
-        scrollToTraktFeatures()
-
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.COMMENTS)
-            .assertIsEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MORE_LIKE_THIS)
-            .assertIsEnabled()
-    }
-
-    @Test
     fun remoteFocusMovesFromTraktThroughSimklToMdbList() {
         lateinit var traktFocusRequester: FocusRequester
         composeRule.setContent {
@@ -152,12 +127,9 @@ class TrackingSettingsOverviewTest {
                     traktFocusRequester = traktFocusRequester,
                     simklFocusRequester = remember { FocusRequester() },
                     mdbListFocusRequester = remember { FocusRequester() },
-                    moreLikeThisFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
                     onSimklClick = {},
                     onMdbListClick = {},
-                    onCommentsChanged = {},
-                    onMoreLikeThisClick = {},
                     onAnimeIdClick = {},
                     onWatchedThresholdChange = {},
                     onRewatchModeClick = {}
@@ -348,12 +320,9 @@ class TrackingSettingsOverviewTest {
                     traktFocusRequester = remember { FocusRequester() },
                     simklFocusRequester = remember { FocusRequester() },
                     mdbListFocusRequester = remember { FocusRequester() },
-                    moreLikeThisFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
                     onSimklClick = {},
                     onMdbListClick = {},
-                    onCommentsChanged = {},
-                    onMoreLikeThisClick = {},
                     onAnimeIdClick = {},
                     onWatchedThresholdChange = {},
                     onRewatchModeClick = {},
@@ -363,10 +332,5 @@ class TrackingSettingsOverviewTest {
                 )
             }
         }
-    }
-
-    private fun scrollToTraktFeatures() {
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.OVERVIEW_LIST)
-            .performScrollToIndex(2)
     }
 }

@@ -121,7 +121,6 @@
     <string name="episodes_mark_previous_watched">Markera föregående avsnitt i denna säsong som sedda</string>
     <string name="episodes_mark_previous_seasons_watched">Markera tidigare säsonger som sedda</string>
     <string name="episodes_play">Spela upp</string>
-    <string name="episodes_open_comments">Öppna avsnittets kommentarer</string>
     <string name="play_manually">Spela upp manuellt</string>
     <string name="episodes_season_actions">Säsongsåtgärder</string>
 
@@ -2157,27 +2156,7 @@
     <string name="addon_error_invalid_scheme">Tilläggs-URL måste börja med http eller https</string>
 
     <!-- Missing: Detail comments -->
-    <string name="detail_comments_title">Kommentarer</string>
-    <string name="detail_comments_subtitle">Recensioner från Trakt</string>
-    <string name="detail_comments_subtitle_episode">Recensioner från Trakt för S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Serie</string>
-    <string name="detail_comments_mode_episode">Avsnitt</string>
-    <string name="detail_comments_mode_episode_change">Byt avsnitt (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Välj avsnitt</string>
-    <string name="detail_comments_episode_picker_subtitle">Välj ett avsnitt för att läsa recensionerna från Trakt</string>
-    <string name="detail_comments_empty">Inga Trakt-recensioner tillgängliga ännu.</string>
-    <string name="detail_comments_error">Kunde inte ladda Trakt-recensioner just nu.</string>
-    <string name="detail_comments_spoiler_hidden">Recensionen innehåller spoilers. Tryck på OK för att visa den.</string>
-    <string name="detail_comments_reveal_spoiler">Visa spoiler</string>
-    <string name="detail_comments_reveal_spoiler_hint">Tryck OK för att visa spoiler.</string>
-    <string name="detail_comments_back_hint">Tryck på bakåtknappen för att stänga</string>
-    <string name="detail_comments_badge_review">Recension</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">Gilla-markeringar: %1$d</string>
     <string name="detail_more_like_this_powered_by_tmdb">Drivs av TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Drivs av Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Från Simkl</string>
 
     <!-- Missing: Layout settings -->
     <string name="layout_blur_cw_next_up">Gör osedda avsnitt oskarpa i Fortsätt titta</string>
@@ -2216,19 +2195,6 @@
     <string name="layout_show_full_release_date_sub">Visa fullständigt premiärdatum istället för bara år för filmer.</string>
 
     <!-- Missing: Trakt comments settings -->
-    <string name="trakt_comments_title">Kommentarer</string>
-    <string name="trakt_comments_subtitle">Visa Trakt-recensioner på metadatasidor</string>
-    <string name="trakt_comments_dialog_title">Kommentarer</string>
-    <string name="trakt_comments_dialog_subtitle">Välj om metadatasidor ska visa Trakt-recensioner när ditt konto är anslutet.</string>
-    <string name="trakt_comments_now_shown">Trakt-recensioner på metadatasidor visas nu</string>
-    <string name="trakt_comments_now_hidden">Trakt-recensioner på metadatasidor är nu dolda</string>
-    <string name="trakt_more_like_this_source_title">Källa för liknande titlar</string>
-    <string name="trakt_more_like_this_source_subtitle">Välj varifrån rekommendationer hämtas till detaljsidan och vyn efter uppspelning.</string>
-    <string name="trakt_more_like_this_source_dialog_title">Källa för liknande titlar</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Välj varifrån rekommendationerna på detaljsidan och efter uppspelning ska hämtas.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_setting_on">På</string>
     <string name="trakt_setting_off">Av</string>
 
@@ -3545,7 +3511,7 @@
     <string name="stream_error_detail_addon_cleartext_blocked">använder en osäker HTTP-anslutning som Android blockerar</string>
     <string name="stream_error_detail_addon_request_failed">förfrågan till tillägget misslyckades</string>
     <string name="stream_error_fetch_failed">Det gick inte att hämta strömmar</string>
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Det gick inte att hämta nästa sida från Trakt (%1$d)</string>
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Det gick inte att läsa in listorna</string>
@@ -3553,9 +3519,7 @@
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN-koden för %1$s har sparats.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN-låset för %1$s har tagits bort.</string>
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Det gick inte att hämta relaterade titlar från Trakt</string>
-    <string name="trakt_comments_error_request_failed">Det gick inte att hämta kommentarer från Trakt</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Det gick inte att hämta listans innehåll</string>
     <string name="party_title">Visningsgrupp</string>
     <string name="party_settings_description">Gå med i en visningsgrupp med en gruppkod</string>

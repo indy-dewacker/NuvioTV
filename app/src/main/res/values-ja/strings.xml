@@ -199,7 +199,6 @@
     <string name="episodes_mark_previous_watched">このシーズンの前のエピソードを視聴済みにする</string>
     <string name="episodes_mark_previous_seasons_watched">前のシーズンを視聴済みにする</string>
     <string name="episodes_play">再生</string>
-    <string name="episodes_open_comments">エピソードコメントを開く</string>
     <string name="play_manually">手動で再生</string>
     <string name="episodes_season_actions">シーズンの操作</string>
 
@@ -233,30 +232,10 @@
     <string name="detail_tab_more_like_this">関連作品</string>
     <string name="detail_tab_trailer">予告編</string>
     <string name="detail_more_like_this_powered_by_tmdb">Powered by TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Powered by Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Powered by Simkl</string>
-    <string name="detail_comments_title">コメント</string>
-    <string name="detail_comments_subtitle">Traktのレビュー</string>
-    <string name="detail_comments_subtitle_episode">S%1$dE%2$d のTraktレビュー</string>
-    <string name="detail_comments_mode_show">表示</string>
-    <string name="detail_comments_mode_episode">エピソード</string>
-    <string name="detail_comments_mode_episode_change">エピソードを変更 (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">エピソードを選択</string>
-    <string name="detail_comments_episode_picker_subtitle">Traktレビューを表示するエピソードを選択</string>
     <string name="detail_section_network">放送局</string>
     <string name="detail_section_production">制作会社</string>
-    <string name="detail_comments_empty">Traktのレビューはまだありません</string>
-    <string name="detail_comments_error">Traktのレビューを読み込めませんでした</string>
     <string name="detail_trailer_loading">予告編を読み込み中…</string>
     <string name="detail_trailer_error">予告編を読み込めませんでした</string>
-    <string name="detail_comments_spoiler_hidden">ネタバレを含むレビューです。OKを押すと表示されます</string>
-    <string name="detail_comments_reveal_spoiler">ネタバレを表示</string>
-    <string name="detail_comments_reveal_spoiler_hint">OKを押してネタバレを表示</string>
-    <string name="detail_comments_back_hint">戻るボタンで閉じる</string>
-    <string name="detail_comments_badge_review">レビュー</string>
-    <string name="detail_comments_badge_spoiler">ネタバレ</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d いいね</string>
     <string name="tmdb_entity_kind_company">制作会社</string>
     <string name="tmdb_entity_kind_network">放送局</string>
     <string name="tmdb_entity_rail_popular">人気</string>
@@ -1473,19 +1452,6 @@
     <string name="trakt_unaired_hidden">非表示</string>
     <string name="trakt_unaired_now_shown">未放送の次のエピソードが表示されるようになりました</string>
     <string name="trakt_unaired_now_hidden">未放送の次のエピソードが非表示になりました</string>
-    <string name="trakt_comments_title">コメント</string>
-    <string name="trakt_comments_subtitle">メタデータページにTraktのレビューを表示</string>
-    <string name="trakt_comments_dialog_title">コメント</string>
-    <string name="trakt_comments_dialog_subtitle">アカウント接続時にメタデータページでTraktのレビューを表示するか選択してください</string>
-    <string name="trakt_comments_now_shown">メタデータページのTraktレビューが表示されるようになりました</string>
-    <string name="trakt_comments_now_hidden">メタデータページのTraktレビューが非表示になりました</string>
-    <string name="trakt_more_like_this_source_title">関連作品ソース</string>
-    <string name="trakt_more_like_this_source_subtitle">詳細ページのレコメンドの提供元を選択</string>
-    <string name="trakt_more_like_this_source_dialog_title">関連作品ソース</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">詳細ページに表示するレコメンドのソースを選択します。</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">キャッシュ済み</string>
     <string name="trakt_stat_movies">映画</string>
     <string name="trakt_stat_shows">番組</string>
@@ -3021,7 +2987,7 @@
     <string name="stream_error_detail_addon_request_failed">アドオンリクエストに失敗しました</string>
     <string name="stream_error_fetch_failed">ストリームの取得に失敗しました</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Traktページ分割取得に失敗しました (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -3032,9 +2998,7 @@
     <string name="profile_pin_saved_for_profile">%1$s のPINを保存しました。</string>
     <string name="profile_pin_lock_removed_for_profile">%1$s のPINロックを削除しました。</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Trakt関連リクエストに失敗しました</string>
-    <string name="trakt_comments_error_request_failed">Traktコメントリクエストに失敗しました</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">リストアイテムの取得に失敗しました</string>
 
     <string name="watchlist_removed">ウォッチリストから削除しました</string>

@@ -204,7 +204,6 @@
     <string name="episodes_mark_previous_watched">Tandai episode sebelumnya di musim ini sudah ditonton</string>
     <string name="episodes_mark_previous_seasons_watched">Tandai musim sebelumnya sudah ditonton</string>
     <string name="episodes_play">Putar</string>
-    <string name="episodes_open_comments">Buka komentar episode</string>
     <string name="play_manually">Putar secara manual</string>
     <string name="episodes_season_actions">Aksi musim</string>
 
@@ -238,29 +237,10 @@
     <string name="detail_tab_more_like_this">Yang Serupa</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Disediakan oleh TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Disediakan oleh Trakt</string>
-    <string name="detail_comments_title">Komentar</string>
-    <string name="detail_comments_subtitle">Ulasan dari Trakt</string>
-    <string name="detail_comments_subtitle_episode">Ulasan dari Trakt untuk M%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Serial</string>
-    <string name="detail_comments_mode_episode">Episode</string>
-    <string name="detail_comments_mode_episode_change">Ganti Episode (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Pilih Episode</string>
-    <string name="detail_comments_episode_picker_subtitle">Pilih episode untuk melihat ulasan Trakt-nya</string>
     <string name="detail_section_network">Jaringan</string>
     <string name="detail_section_production">Produksi</string>
-    <string name="detail_comments_empty">Belum ada ulasan Trakt tersedia.</string>
-    <string name="detail_comments_error">Tidak dapat memuat ulasan Trakt saat ini.</string>
     <string name="detail_trailer_loading">Memuat trailer...</string>
     <string name="detail_trailer_error">Tidak dapat memuat trailer saat ini.</string>
-    <string name="detail_comments_spoiler_hidden">Ulasan mengandung spoiler. Tekan OK untuk menampilkan.</string>
-    <string name="detail_comments_reveal_spoiler">Tampilkan spoiler</string>
-    <string name="detail_comments_reveal_spoiler_hint">Tekan OK untuk menampilkan spoiler.</string>
-    <string name="detail_comments_back_hint">Klik kembali untuk menutup</string>
-    <string name="detail_comments_badge_review">Ulasan</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d suka</string>
     <string name="tmdb_entity_kind_company">Perusahaan Produksi</string>
     <string name="tmdb_entity_kind_network">Jaringan</string>
     <string name="tmdb_entity_rail_popular">Populer</string>
@@ -1046,18 +1026,6 @@
     <string name="trakt_unaired_hidden">Disembunyikan</string>
     <string name="trakt_unaired_now_shown">Episode Selanjutnya yang belum tayang kini ditampilkan</string>
     <string name="trakt_unaired_now_hidden">Episode Selanjutnya yang belum tayang kini disembunyikan</string>
-    <string name="trakt_comments_title">Komentar</string>
-    <string name="trakt_comments_subtitle">Tampilkan ulasan Trakt di halaman metadata</string>
-    <string name="trakt_comments_dialog_title">Komentar</string>
-    <string name="trakt_comments_dialog_subtitle">Pilih apakah halaman metadata harus menampilkan ulasan Trakt saat akun Anda terhubung.</string>
-    <string name="trakt_comments_now_shown">Ulasan Trakt di halaman metadata kini ditampilkan</string>
-    <string name="trakt_comments_now_hidden">Ulasan Trakt di halaman metadata kini disembunyikan</string>
-    <string name="trakt_more_like_this_source_title">Sumber Konten Yang Serupa</string>
-    <string name="trakt_more_like_this_source_subtitle">Pilih darimana rekomendasi berasal di halaman detail</string>
-    <string name="trakt_more_like_this_source_dialog_title">Sumber Konten Yang Serupa</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Pilih sumber darimana rekomendasi untuk ditampilkan di halaman detail.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_cached_label">Tersimpan</string>
     <string name="trakt_stat_movies">Film</string>
     <string name="trakt_stat_shows">Serial</string>
@@ -2361,7 +2329,7 @@
     <string name="stream_error_detail_addon_request_failed">permintaan addon gagal</string>
     <string name="stream_error_fetch_failed">Gagal mengambil stream</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Pengambilan halaman Trakt gagal (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2372,16 +2340,13 @@
     <string name="profile_pin_saved_for_profile">PIN disimpan untuk %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Kunci PIN dihapus untuk %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Permintaan terkait Trakt gagal</string>
-    <string name="trakt_comments_error_request_failed">Permintaan komentar Trakt gagal</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Gagal mengambil item daftar</string>
 
     <string name="hero_synopsis_read_more">Baca selengkapnya</string>
     <string name="hero_synopsis_dismiss_hint">Tekan kembali untuk menutup</string>
     <string name="playback_unavailable">Pemutaran tidak tersedia</string>
     <string name="playback_unavailable_message">Pemutaran tidak tersedia untuk judul ini dengan pengaturan Anda saat ini.</string>
-    <string name="detail_more_like_this_powered_by_simkl">Didukung oleh Simkl</string>
     <string name="collections_editor_tmdb_without_watch_providers">ID penyedia tontonan yang dikecualikan</string>
     <string name="collections_editor_tmdb_without_watch_providers_helper">Kecualikan judul yang tersedia dari nomor penyedia tontonan TMDB ini di wilayah yang dipilih.</string>
     <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
@@ -2846,7 +2811,6 @@
     <string name="streams_size">UKURAN %1$s</string>
     <string name="action_import">Impor</string>
     <string name="action_delete">Hapus</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="debug_section_progress">Indikator Progres</string>
     <string name="debug_progress_indicator_title">Indikator Pemuatan</string>
     <string name="debug_progress_indicator_subtitle">Pratinjau animasi pemuatan bersama pada ukuran UI umum</string>

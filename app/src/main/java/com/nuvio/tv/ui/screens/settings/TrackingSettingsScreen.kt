@@ -31,7 +31,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingProviderId
-import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.simkl.SIMKL_WATCHED_THRESHOLD_MAX_PERCENT
 import com.nuvio.tv.data.simkl.SIMKL_WATCHED_THRESHOLD_MIN_PERCENT
@@ -85,14 +84,12 @@ fun TrackingSettingsContent(
     val simklFocusRequester = remember { FocusRequester() }
     val mdbListFocusRequester = remember { FocusRequester() }
     val aniListFocusRequester = remember { FocusRequester() }
-    val moreLikeThisFocusRequester = remember { FocusRequester() }
     val ratingsFocusRequester = remember { FocusRequester() }
 
     var activeProvider by remember { mutableStateOf<TrackingProviderId?>(null) }
     var dismissOnConnected by remember { mutableStateOf<TrackingProviderId?>(null) }
     var disconnectProvider by remember { mutableStateOf<TrackingProviderId?>(null) }
     var restoreFocusTarget by remember { mutableStateOf<TrackingFocusTarget?>(null) }
-    var showMoreLikeThisSourceDialog by remember { mutableStateOf(false) }
     var showRatingSourceDialog by remember { mutableStateOf(false) }
     var showAnimeIdDialog by remember { mutableStateOf(false) }
     var showRewatchModeDialog by remember { mutableStateOf(false) }
@@ -104,7 +101,6 @@ fun TrackingSettingsContent(
     val hasOverlay = activeProvider != null ||
         disconnectProvider != null ||
         aniListState.connect != null ||
-        showMoreLikeThisSourceDialog ||
         showRatingSourceDialog ||
         showAnimeIdDialog ||
         showRewatchModeDialog ||
@@ -142,7 +138,6 @@ fun TrackingSettingsContent(
                 TrackingFocusTarget.SIMKL -> simklFocusRequester.requestFocus()
                 TrackingFocusTarget.MDBLIST -> mdbListFocusRequester.requestFocus()
                 TrackingFocusTarget.ANILIST -> aniListFocusRequester.requestFocus()
-                TrackingFocusTarget.MORE_LIKE_THIS -> moreLikeThisFocusRequester.requestFocus()
                 TrackingFocusTarget.RATINGS -> ratingsFocusRequester.requestFocus()
             }
         }
@@ -211,7 +206,6 @@ fun TrackingSettingsContent(
         traktFocusRequester = traktFocusRequester,
         simklFocusRequester = simklFocusRequester,
         mdbListFocusRequester = mdbListFocusRequester,
-        moreLikeThisFocusRequester = moreLikeThisFocusRequester,
         onTraktClick = { openProvider(TrackingProviderId.TRAKT) },
         onSimklClick = { openProvider(TrackingProviderId.SIMKL) },
         onMdbListClick = { openProvider(TrackingProviderId.MDBLIST) },
@@ -219,11 +213,6 @@ fun TrackingSettingsContent(
         aniListFocusRequester = aniListFocusRequester,
         onAniListClick = { openProvider(TrackingProviderId.ANILIST) },
         onAniListUseForAnimeChanged = aniListViewModel::setUseForAnime,
-        onCommentsChanged = traktViewModel::onShowMetaCommentsChanged,
-        onMoreLikeThisClick = {
-            restoreFocusTarget = TrackingFocusTarget.MORE_LIKE_THIS
-            showMoreLikeThisSourceDialog = true
-        },
         onAnimeIdClick = {
             showAnimeIdDialog = true
         },
@@ -362,34 +351,6 @@ fun TrackingSettingsContent(
         )
     }
 
-    if (showMoreLikeThisSourceDialog) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.trakt_more_like_this_source_dialog_title),
-            subtitle = stringResource(R.string.trakt_more_like_this_source_dialog_subtitle),
-            options = listOf(
-                SettingsPickerOption(
-                    MoreLikeThisSourcePreference.TRAKT,
-                    stringResource(R.string.trakt_more_like_this_source_trakt)
-                ),
-                SettingsPickerOption(
-                    MoreLikeThisSourcePreference.TMDB,
-                    stringResource(R.string.trakt_more_like_this_source_tmdb)
-                ),
-                SettingsPickerOption(
-                    MoreLikeThisSourcePreference.SIMKL,
-                    stringResource(R.string.trakt_more_like_this_source_simkl)
-                )
-            ),
-            selectedValue = traktState.moreLikeThisSource,
-            onOptionSelected = { source ->
-                traktViewModel.onMoreLikeThisSourceSelected(source)
-                showMoreLikeThisSourceDialog = false
-            },
-            onDismiss = { showMoreLikeThisSourceDialog = false },
-            width = 620.dp,
-            maxHeight = 320.dp
-        )
-    }
 
     if (showRatingSourceDialog) {
         SettingsSingleChoiceDialog(
@@ -490,12 +451,9 @@ internal fun TrackingSettingsOverview(
     traktFocusRequester: FocusRequester,
     simklFocusRequester: FocusRequester,
     mdbListFocusRequester: FocusRequester,
-    moreLikeThisFocusRequester: FocusRequester,
     onTraktClick: () -> Unit,
     onSimklClick: () -> Unit,
     onMdbListClick: () -> Unit,
-    onCommentsChanged: (Boolean) -> Unit,
-    onMoreLikeThisClick: () -> Unit,
     onAnimeIdClick: () -> Unit,
     onWatchedThresholdChange: (Int) -> Unit = {},
     onRewatchModeClick: () -> Unit = {},
@@ -590,18 +548,6 @@ internal fun TrackingSettingsOverview(
                         title = stringResource(R.string.tracking_sources_title),
                         subtitle = stringResource(R.string.tracking_sources_subtitle)
                     ) {
-                        if (traktConnected || simklState.mode == SimklConnectionMode.CONNECTED) {
-                            SettingsActionRow(
-                                title = stringResource(R.string.trakt_more_like_this_source_title),
-                                subtitle = stringResource(R.string.trakt_more_like_this_source_subtitle),
-                                value = moreLikeThisSourceLabel(traktState.moreLikeThisSource),
-                                enabled = true,
-                                onClick = onMoreLikeThisClick,
-                                modifier = Modifier
-                                    .focusRequester(moreLikeThisFocusRequester)
-                                    .testTag(TrackingSettingsTestTags.MORE_LIKE_THIS)
-                            )
-                        }
                         if (trackingState.availableRatingSources.isNotEmpty()) {
                             SettingsActionRow(
                                 title = stringResource(R.string.tracking_ratings_title),
@@ -611,25 +557,6 @@ internal fun TrackingSettingsOverview(
                                 modifier = Modifier
                                     .then(ratingsFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
                                     .testTag(TrackingSettingsTestTags.RATINGS)
-                            )
-                        }
-                    }
-                }
-                if (traktConnected) {
-                    item(key = "tracking_trakt_features") {
-                        SettingsGroupCard(
-                            title = stringResource(R.string.tracking_trakt_features_title),
-                            subtitle = stringResource(R.string.tracking_trakt_features_subtitle)
-                        ) {
-                            SettingsToggleRow(
-                                title = stringResource(R.string.trakt_comments_title),
-                                subtitle = stringResource(R.string.trakt_comments_subtitle),
-                                checked = traktState.showMetaComments,
-                                enabled = true,
-                                onToggle = {
-                                    onCommentsChanged(!traktState.showMetaComments)
-                                },
-                                modifier = Modifier.testTag(TrackingSettingsTestTags.COMMENTS)
                             )
                         }
                     }
@@ -836,13 +763,6 @@ private fun aniListConnectionPresentation(state: AniListSettingsUiState): Tracki
 }
 
 @Composable
-private fun moreLikeThisSourceLabel(source: MoreLikeThisSourcePreference): String = when (source) {
-    MoreLikeThisSourcePreference.TRAKT -> stringResource(R.string.trakt_name)
-    MoreLikeThisSourcePreference.TMDB -> stringResource(R.string.trakt_more_like_this_source_tmdb)
-    MoreLikeThisSourcePreference.SIMKL -> stringResource(R.string.trakt_more_like_this_source_simkl)
-}
-
-@Composable
 private fun ratingSourceLabel(source: TrackingProviderId?): String = when (source) {
     TrackingProviderId.TRAKT -> stringResource(R.string.trakt_name)
     TrackingProviderId.SIMKL -> stringResource(R.string.simkl_name)
@@ -899,7 +819,6 @@ private enum class TrackingFocusTarget {
     SIMKL,
     MDBLIST,
     ANILIST,
-    MORE_LIKE_THIS,
     RATINGS
 }
 
@@ -911,8 +830,6 @@ internal object TrackingSettingsTestTags {
     const val ANILIST_PROVIDER = "tracking_provider_anilist"
     const val ANILIST_USE_FOR_ANIME = "tracking_anilist_use_for_anime"
     const val MDBLIST_LIBRARY_LISTS = "tracking_mdblist_library_lists"
-    const val COMMENTS = "tracking_trakt_comments"
-    const val MORE_LIKE_THIS = "tracking_trakt_more_like_this"
     const val WATCHED_THRESHOLD = "tracking_simkl_watched_threshold"
     const val REWATCH_MODE = "tracking_simkl_rewatch_mode"
     const val RATINGS = "tracking_source_ratings"

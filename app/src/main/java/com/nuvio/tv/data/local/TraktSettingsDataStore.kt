@@ -23,12 +23,6 @@ import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import javax.inject.Singleton
 
-enum class MoreLikeThisSourcePreference {
-    TRAKT,
-    TMDB,
-    SIMKL
-}
-
 @Singleton
 @OptIn(ExperimentalCoroutinesApi::class)
 class TraktSettingsDataStore @Inject constructor(
@@ -40,8 +34,6 @@ class TraktSettingsDataStore @Inject constructor(
         const val CONTINUE_WATCHING_DAYS_CAP_ALL = 0
         const val DEFAULT_CONTINUE_WATCHING_DAYS_CAP = 60
         const val DEFAULT_SHOW_UNAIRED_NEXT_UP = true
-        const val DEFAULT_SHOW_META_COMMENTS = true
-        val DEFAULT_MORE_LIKE_THIS_SOURCE = MoreLikeThisSourcePreference.TRAKT
         const val MIN_CONTINUE_WATCHING_DAYS_CAP = 7
         const val MAX_CONTINUE_WATCHING_DAYS_CAP = 365
         const val DEFAULT_SIMKL_WATCHED_THRESHOLD_PERCENT = 80
@@ -56,8 +48,6 @@ class TraktSettingsDataStore @Inject constructor(
     private val dismissedNextUpKeysKey = stringSetPreferencesKey("dismissed_next_up_keys")
     private val showUnairedNextUpKey = booleanPreferencesKey("show_unaired_next_up")
     private val nextUpFromFurthestEpisodeKey = booleanPreferencesKey("next_up_from_furthest_episode")
-    private val showMetaCommentsKey = booleanPreferencesKey("show_meta_comments")
-    private val moreLikeThisSourceKey = stringPreferencesKey("more_like_this_source")
     private val simklAnimeIdPreferenceKey = stringPreferencesKey("simkl_anime_id_preference")
     /*
      * The rewatch settings belong here even though they carry SIMKL in the name: this store is the
@@ -95,12 +85,6 @@ class TraktSettingsDataStore @Inject constructor(
     val nextUpFromFurthestEpisode: Flow<Boolean> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
             prefs[nextUpFromFurthestEpisodeKey] ?: true
-        }
-    }
-
-    val showMetaComments: Flow<Boolean> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.map { prefs ->
-            prefs[showMetaCommentsKey] ?: DEFAULT_SHOW_META_COMMENTS
         }
     }
 
@@ -155,26 +139,6 @@ class TraktSettingsDataStore @Inject constructor(
     suspend fun setShowUnairedNextUp(enabled: Boolean) {
         store().edit { prefs ->
             prefs[showUnairedNextUpKey] = enabled
-        }
-    }
-
-    suspend fun setShowMetaComments(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[showMetaCommentsKey] = enabled
-        }
-    }
-
-    val moreLikeThisSource: Flow<MoreLikeThisSourcePreference> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.map { prefs ->
-            val stored = prefs[moreLikeThisSourceKey]
-            MoreLikeThisSourcePreference.entries.firstOrNull { it.name == stored }
-                ?: DEFAULT_MORE_LIKE_THIS_SOURCE
-        }
-    }
-
-    suspend fun setMoreLikeThisSource(source: MoreLikeThisSourcePreference) {
-        store().edit { prefs ->
-            prefs[moreLikeThisSourceKey] = source.name
         }
     }
 

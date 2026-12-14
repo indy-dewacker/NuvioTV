@@ -202,7 +202,6 @@
     <string name="episodes_mark_previous_watched">Позначити попередні в цьому сезоні як переглянуті</string>
     <string name="episodes_mark_previous_seasons_watched">Позначити попередні сезони як переглянуті</string>
     <string name="episodes_play">Дивитися</string>
-    <string name="episodes_open_comments">Відкрити коментарі до епізоду</string>
     <string name="play_manually">Відтворити вручну</string>
     <string name="episodes_season_actions">Дії із сезоном</string>
 
@@ -234,29 +233,10 @@
     <string name="detail_tab_more_like_this">Схожі</string>
     <string name="detail_tab_trailer">Трейлер</string>
     <string name="detail_more_like_this_powered_by_tmdb">На основі даних TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">На основі даних Trakt</string>
-    <string name="detail_comments_title">Коментарі</string>
-    <string name="detail_comments_subtitle">Відгуки з Trakt</string>
-    <string name="detail_comments_subtitle_episode">Відгуки з Trakt для С%1$dЕ%2$d</string>
-    <string name="detail_comments_mode_show">Шоу</string>
-    <string name="detail_comments_mode_episode">Епізод</string>
-    <string name="detail_comments_mode_episode_change">Змінити епізод (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Оберіть епізод</string>
-    <string name="detail_comments_episode_picker_subtitle">Оберіть епізод для перегляду відгуків Trakt</string>
     <string name="detail_section_network">Телемережа</string>
     <string name="detail_section_production">Виробництво</string>
-    <string name="detail_comments_empty">Поки що немає відгуків з Trakt.</string>
-    <string name="detail_comments_error">Не вдалося завантажити відгуки Trakt зараз.</string>
     <string name="detail_trailer_loading">Завантаження трейлера...</string>
     <string name="detail_trailer_error">Не вдалося завантажити трейлер.</string>
-    <string name="detail_comments_spoiler_hidden">Відгук зі спойлером. Натисніть OK, щоб показати.</string>
-    <string name="detail_comments_reveal_spoiler">Показати спойлер</string>
-    <string name="detail_comments_reveal_spoiler_hint">Натисніть OK, щоб показати спойлер.</string>
-    <string name="detail_comments_back_hint">Натисніть Назад, щоб закрити</string>
-    <string name="detail_comments_badge_review">Відгук</string>
-    <string name="detail_comments_badge_spoiler">Спойлер</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">Вподобань: %1$d</string>
     <string name="tmdb_entity_kind_company">Виробнича компанія</string>
     <string name="tmdb_entity_kind_network">Телемережа</string>
     <string name="tmdb_entity_rail_popular">Популярне</string>
@@ -1107,18 +1087,6 @@
     <string name="trakt_unaired_hidden">Приховані</string>
     <string name="trakt_unaired_now_shown">Невипущені епізоди «На черзі» тепер відображаються</string>
     <string name="trakt_unaired_now_hidden">Невипущені епізоди «На черзі» тепер приховані</string>
-    <string name="trakt_comments_title">Коментарі</string>
-    <string name="trakt_comments_subtitle">Показувати відгуки Trakt на сторінках метаданих</string>
-    <string name="trakt_comments_dialog_title">Коментарі</string>
-    <string name="trakt_comments_dialog_subtitle">Оберіть, чи повинні сторінки метаданих показувати відгуки Trakt при підключеному акаунті.</string>
-    <string name="trakt_comments_now_shown">Відгуки Trakt на сторінках метаданих тепер відображаються</string>
-    <string name="trakt_comments_now_hidden">Відгуки Trakt на сторінках метаданих тепер приховані</string>
-    <string name="trakt_more_like_this_source_title">Джерело «Схоже»</string>
-    <string name="trakt_more_like_this_source_subtitle">Оберіть, звідки беруться рекомендації на сторінках деталей</string>
-    <string name="trakt_more_like_this_source_dialog_title">Джерело «Схоже»</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Оберіть джерело рекомендацій на сторінках деталей.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_cached_label">У кеші</string>
     <string name="trakt_stat_movies">Фільми</string>
     <string name="trakt_stat_shows">Серіали</string>
@@ -2398,7 +2366,7 @@
     <string name="stream_error_detail_addon_request_failed">запит до адона не виконано</string>
     <string name="stream_error_fetch_failed">Не вдалося завантажити потоки</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Не вдалося завантажити список Trakt (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2409,9 +2377,7 @@
     <string name="profile_pin_saved_for_profile">PIN збережено для профілю \"%1$s\"</string>
     <string name="profile_pin_lock_removed_for_profile">Блокування PIN знято з профілю \"%1$s\"</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Не вдалося завантажити схожі</string>
-    <string name="trakt_comments_error_request_failed">Не вдалося завантажити коментарі</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Не вдалося завантажити елементи списку</string>
 
     <string name="watchlist_removed">Видалено зі списку перегляду</string>

@@ -199,7 +199,6 @@
     <string name="episodes_mark_previous_watched">Marcar anteriores desta temporada como vistos</string>
     <string name="episodes_mark_previous_seasons_watched">Marcar temporadas anteriores como vistas</string>
     <string name="episodes_play">Reproduzir</string>
-    <string name="episodes_open_comments">Abrir comentários do episódio</string>
     <string name="play_manually">Reproduzir manualmente</string>
     <string name="episodes_season_actions">Ações da temporada</string>
 
@@ -233,30 +232,10 @@
     <string name="detail_tab_more_like_this">Semelhantes</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Com tecnologia TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Com tecnologia Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Com tecnologia Simkl</string>
-    <string name="detail_comments_title">Comentários</string>
-    <string name="detail_comments_subtitle">Críticas do Trakt</string>
-    <string name="detail_comments_subtitle_episode">Críticas do Trakt para T%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Série</string>
-    <string name="detail_comments_mode_episode">Episódio</string>
-    <string name="detail_comments_mode_episode_change">Mudar episódio (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Escolher episódio</string>
-    <string name="detail_comments_episode_picker_subtitle">Escolhe um episódio para ver as respetivas críticas no Trakt</string>
     <string name="detail_section_network">Canal</string>
     <string name="detail_section_production">Produção</string>
-    <string name="detail_comments_empty">Ainda não existem críticas disponíveis no Trakt.</string>
-    <string name="detail_comments_error">Não foi possível carregar as críticas do Trakt neste momento.</string>
     <string name="detail_trailer_loading">A carregar trailer...</string>
     <string name="detail_trailer_error">Não foi possível carregar o trailer neste momento.</string>
-    <string name="detail_comments_spoiler_hidden">Crítica com spoiler. Prime OK para revelar.</string>
-    <string name="detail_comments_reveal_spoiler">Revelar spoiler</string>
-    <string name="detail_comments_reveal_spoiler_hint">Prime OK para revelar o spoiler.</string>
-    <string name="detail_comments_back_hint">Prime Voltar para fechar</string>
-    <string name="detail_comments_badge_review">Crítica</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d gostos</string>
     <string name="tmdb_entity_kind_company">Produtora</string>
     <string name="tmdb_entity_kind_network">Canal</string>
     <string name="tmdb_entity_rail_popular">Populares</string>
@@ -1538,19 +1517,6 @@
     <string name="trakt_unaired_hidden">Ocultos</string>
     <string name="trakt_unaired_now_shown">Os episódios seguintes por estrear estão agora visíveis</string>
     <string name="trakt_unaired_now_hidden">Os episódios seguintes por estrear estão agora ocultos</string>
-    <string name="trakt_comments_title">Comentários</string>
-    <string name="trakt_comments_subtitle">Mostrar críticas do Trakt nas páginas de metadados</string>
-    <string name="trakt_comments_dialog_title">Comentários</string>
-    <string name="trakt_comments_dialog_subtitle">Escolhe se as páginas de metadados devem mostrar críticas do Trakt quando a tua conta estiver ligada.</string>
-    <string name="trakt_comments_now_shown">As críticas do Trakt nas páginas de metadados estão agora visíveis</string>
-    <string name="trakt_comments_now_hidden">As críticas do Trakt nas páginas de metadados estão agora ocultas</string>
-    <string name="trakt_more_like_this_source_title">Fonte de Semelhantes</string>
-    <string name="trakt_more_like_this_source_subtitle">Escolhe de onde vêm as recomendações nos ecrãs de detalhes e pós-reprodução</string>
-    <string name="trakt_more_like_this_source_dialog_title">Fonte de Semelhantes</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Seleciona a fonte para as recomendações mostradas nos ecrãs de detalhes e pós-reprodução.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">Em cache</string>
     <string name="trakt_stat_movies">Filmes</string>
     <string name="trakt_stat_shows">Séries</string>
@@ -3117,7 +3083,7 @@
     <string name="stream_error_detail_addon_request_failed">o pedido à extensão falhou</string>
     <string name="stream_error_fetch_failed">Falha ao obter as fontes</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">A obtenção paginada do Trakt falhou (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -3128,9 +3094,7 @@
     <string name="profile_pin_saved_for_profile">PIN guardado para %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Bloqueio por PIN removido para %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">O pedido de itens relacionados do Trakt falhou</string>
-    <string name="trakt_comments_error_request_failed">O pedido de comentários do Trakt falhou</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Falha ao obter os itens da lista</string>
 
     <string name="watchlist_removed">Removido da lista de interesses</string>

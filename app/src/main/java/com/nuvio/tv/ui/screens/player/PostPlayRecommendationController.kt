@@ -7,16 +7,10 @@ import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.util.isUnreleased
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.TrailerSettingsDataStore
-import com.nuvio.tv.data.local.TraktAuthDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
-import com.nuvio.tv.data.repository.TraktRelatedService
-import com.nuvio.tv.data.simkl.SimklAuthRepository
-import com.nuvio.tv.data.simkl.SimklRelatedService
 import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
@@ -46,11 +40,6 @@ internal class PostPlayRecommendationController(
     private val tmdbService: TmdbService,
     private val tmdbMetadataService: TmdbMetadataService,
     private val tmdbSettingsDataStore: TmdbSettingsDataStore,
-    private val traktRelatedService: TraktRelatedService,
-    private val traktAuthDataStore: TraktAuthDataStore,
-    private val traktSettingsDataStore: TraktSettingsDataStore,
-    private val simklRelatedService: SimklRelatedService,
-    private val simklAuthRepository: SimklAuthRepository,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val watchProgressRepository: WatchProgressRepository,
     private val watchedSeriesStateHolder: WatchedSeriesStateHolder,
@@ -579,39 +568,19 @@ internal class PostPlayRecommendationController(
             fallback = meta.type
         ) ?: return emptyList()
         val candidates = withTimeoutOrNull(10_000L) {
-            val sourcePreference = traktSettingsDataStore.moreLikeThisSource.first()
-            val traktAuthenticated = traktAuthDataStore.isAuthenticated.first()
-            if (sourcePreference == MoreLikeThisSourcePreference.SIMKL && simklAuthRepository.state.value.isAuthenticated) {
-                runCatching {
-                    simklRelatedService.getRelated(
-                        meta = meta,
-                        fallbackItemId = playbackController.contentId,
-                        fallbackItemType = playbackController.contentType
-                    )
-                }.getOrDefault(emptyList())
-            } else if (sourcePreference == MoreLikeThisSourcePreference.TRAKT && traktAuthenticated) {
-                runCatching {
-                    traktRelatedService.getRelated(
-                        meta = meta,
-                        fallbackItemId = playbackController.contentId,
-                        fallbackItemType = playbackController.contentType
-                    )
-                }.getOrDefault(emptyList())
-            } else {
-                val settings = tmdbSettingsDataStore.settings.first()
-                if (!settings.enabled || !settings.useMoreLikeThis) return@withTimeoutOrNull emptyList()
-                val lookupType = tmdbContentType.toApiString(playbackController.contentType)
-                val tmdbId = tmdbService.ensureTmdbId(meta.id, lookupType, fallbackImdbId = meta.imdbId)
-                    ?: playbackController.contentId?.let { tmdbService.ensureTmdbId(it, lookupType, fallbackImdbId = meta.imdbId) }
-                    ?: return@withTimeoutOrNull emptyList()
-                runCatching {
-                    tmdbMetadataService.fetchMoreLikeThis(
-                        tmdbId = tmdbId,
-                        contentType = tmdbContentType,
-                        language = settings.language
-                    )
-                }.getOrDefault(emptyList())
-            }
+            val settings = tmdbSettingsDataStore.settings.first()
+            if (!settings.enabled || !settings.useMoreLikeThis) return@withTimeoutOrNull emptyList()
+            val lookupType = tmdbContentType.toApiString(playbackController.contentType)
+            val tmdbId = tmdbService.ensureTmdbId(meta.id, lookupType, fallbackImdbId = meta.imdbId)
+                ?: playbackController.contentId?.let { tmdbService.ensureTmdbId(it, lookupType, fallbackImdbId = meta.imdbId) }
+                ?: return@withTimeoutOrNull emptyList()
+            runCatching {
+                tmdbMetadataService.fetchMoreLikeThis(
+                    tmdbId = tmdbId,
+                    contentType = tmdbContentType,
+                    language = settings.language
+                )
+            }.getOrDefault(emptyList())
         }.orEmpty()
 
         val hideUnreleased = layoutPreferenceDataStore.hideUnreleasedContent.first()

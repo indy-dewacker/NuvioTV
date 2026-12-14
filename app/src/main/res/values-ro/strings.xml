@@ -205,7 +205,6 @@
     <string name="episodes_mark_previous_watched">Marchează episoadele anterioare din sezon ca vizionate</string>
     <string name="episodes_mark_previous_seasons_watched">Marchează sezoanele anterioare ca vizionate</string>
     <string name="episodes_play">Redă</string>
-    <string name="episodes_open_comments">Deschide comentariile episodului</string>
     <string name="play_manually">Redă manual</string>
     <string name="episodes_season_actions">Acțiuni sezon</string>
 
@@ -243,30 +242,10 @@
     <string name="detail_tab_more_like_this">Similare</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Oferit de TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Oferit de Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Oferit de Simkl</string>
-    <string name="detail_comments_title">Comentarii</string>
-    <string name="detail_comments_subtitle">Recenzii de pe Trakt</string>
-    <string name="detail_comments_subtitle_episode">Recenzii de pe Trakt pentru S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Serial</string>
-    <string name="detail_comments_mode_episode">Episod</string>
-    <string name="detail_comments_mode_episode_change">Schimbă episodul (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Alege episodul</string>
-    <string name="detail_comments_episode_picker_subtitle">Selectează un episod pentru a-i vedea recenziile de pe Trakt</string>
     <string name="detail_section_network">Rețea</string>
     <string name="detail_section_production">Producție</string>
-    <string name="detail_comments_empty">Nu există încă recenzii pe Trakt.</string>
-    <string name="detail_comments_error">Nu s-au putut încărca recenziile de pe Trakt acum.</string>
     <string name="detail_trailer_loading">Se încarcă trailerul...</string>
     <string name="detail_trailer_error">Nu s-a putut încărca trailerul acum.</string>
-    <string name="detail_comments_spoiler_hidden">Recenzie cu spoiler. Apasă OK pentru a dezvălui.</string>
-    <string name="detail_comments_reveal_spoiler">Dezvăluie spoilerul</string>
-    <string name="detail_comments_reveal_spoiler_hint">Apasă OK pentru a dezvălui spoilerul.</string>
-    <string name="detail_comments_back_hint">Apasă Înapoi pentru a închide</string>
-    <string name="detail_comments_badge_review">Recenzie</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d aprecieri</string>
     <string name="tmdb_entity_kind_company">Casă de producție</string>
     <string name="tmdb_entity_kind_network">Rețea</string>
     <string name="tmdb_entity_rail_popular">Populare</string>
@@ -1559,19 +1538,6 @@
     <string name="trakt_unaired_hidden">Ascunse</string>
     <string name="trakt_unaired_now_shown">Episoadele următoare nelansate sunt acum afișate</string>
     <string name="trakt_unaired_now_hidden">Episoadele următoare nelansate sunt acum ascunse</string>
-    <string name="trakt_comments_title">Comentarii</string>
-    <string name="trakt_comments_subtitle">Afișează recenziile Trakt pe paginile de detalii</string>
-    <string name="trakt_comments_dialog_title">Comentarii</string>
-    <string name="trakt_comments_dialog_subtitle">Alege dacă paginile de detalii afișează recenziile Trakt atunci când contul tău este conectat.</string>
-    <string name="trakt_comments_now_shown">Recenziile Trakt sunt acum afișate pe paginile de detalii</string>
-    <string name="trakt_comments_now_hidden">Recenziile Trakt sunt acum ascunse pe paginile de detalii</string>
-    <string name="trakt_more_like_this_source_title">Sursă Similar cu acesta</string>
-    <string name="trakt_more_like_this_source_subtitle">Alege de unde provin recomandările pe pagina de detalii și după redare</string>
-    <string name="trakt_more_like_this_source_dialog_title">Sursă Similar cu acesta</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Selectează sursa pentru recomandările afișate pe pagina de detalii și după redare.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">În cache</string>
     <string name="trakt_stat_movies">Filme</string>
     <string name="trakt_stat_shows">Seriale</string>
@@ -3141,7 +3107,7 @@
     <string name="stream_error_detail_addon_request_failed">cererea către addon a eșuat</string>
     <string name="stream_error_fetch_failed">Nu s-au putut prelua stream-urile</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Preluarea paginată Trakt a eșuat (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -3152,9 +3118,7 @@
     <string name="profile_pin_saved_for_profile">PIN salvat pentru %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Blocarea cu PIN a fost eliminată pentru %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Cererea Trakt pentru titluri similare a eșuat</string>
-    <string name="trakt_comments_error_request_failed">Cererea Trakt pentru comentarii a eșuat</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Nu s-au putut prelua elementele din listă</string>
 
     <string name="watchlist_removed">Eliminat din lista de vizionare</string>

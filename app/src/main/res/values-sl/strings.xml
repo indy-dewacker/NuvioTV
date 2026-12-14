@@ -190,7 +190,6 @@
     <string name="episodes_mark_previous_watched">Označi prejšnje v tej sezoni kot ogledane</string>
 	<string name="episodes_mark_previous_seasons_watched">Označi prejšnje sezone kot ogledane</string>
     <string name="episodes_play">Predvajaj</string>
-    <string name="episodes_open_comments">Odpri komentarje epizode</string>
 	<string name="play_manually">Ročna izbira vira</string>															  
     <string name="episodes_season_actions">Upravljanje sezone</string>
 	<!-- MetaDetailsViewModel -->																
@@ -222,29 +221,10 @@
     <string name="detail_tab_more_like_this">Podobno</string>
 	<string name="detail_tab_trailer">Napovednik</string>												  
     <string name="detail_more_like_this_powered_by_tmdb">Poganja TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Poganja Trakt</string>
-    <string name="detail_comments_title">Komentarji</string>
-	<string name="detail_comments_subtitle">Ocene s Trakta</string>
-    <string name="detail_comments_subtitle_episode">Ocene s Trakta za S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Serija</string>
-    <string name="detail_comments_mode_episode">Epizoda</string>
-    <string name="detail_comments_mode_episode_change">Spremeni epizodo (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Izberi epizodo</string>
-    <string name="detail_comments_episode_picker_subtitle">Izberite epizodo za ogled ocen s Trakta</string>
     <string name="detail_section_network">Mreža</string>
     <string name="detail_section_production">Produkcija</string>
-    <string name="detail_comments_empty">Na voljo še ni nobenih ocen s Trakta.</string>
-    <string name="detail_comments_error">Trenutno ni bilo mogoče naložiti ocen s Trakta.</string>
     <string name="detail_trailer_loading">Nalaganje napovednika...</string>
     <string name="detail_trailer_error">Trenutno ni bilo mogoče naložiti napovednika.</string>
-    <string name="detail_comments_spoiler_hidden">Ocena vsebuje kvarnik. Pritisnite OK za prikaz.</string>
-    <string name="detail_comments_reveal_spoiler">Prikaži kvarnik</string>
-    <string name="detail_comments_reveal_spoiler_hint">Pritisnite OK za prikaz kvarnika.</string>
-    <string name="detail_comments_back_hint">Kliknite nazaj za zapiranje</string>
-    <string name="detail_comments_badge_review">Ocena</string>
-    <string name="detail_comments_badge_spoiler">Spoiler (Kvarnik)</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d všečkov</string>
     <string name="tmdb_entity_kind_company">Produkcijska hiša</string>
     <string name="tmdb_entity_kind_network">Televizijska mreža</string>
     <string name="tmdb_entity_rail_popular">Priljubljeno</string>
@@ -874,18 +854,6 @@
     <string name="trakt_unaired_hidden">Skrito</string>
 	<string name="trakt_unaired_now_shown">Naslednje epizode, ki še niso izdane, so zdaj prikazane</string>																					  
 	<string name="trakt_unaired_now_hidden">Naslednje epizode, ki še niso izdane, so zdaj skrite</string>																						
-	<string name="trakt_comments_title">Komentarji</string>
-    <string name="trakt_comments_subtitle">Prikaži ocene s Trakta na straneh z metapodatki</string>
-    <string name="trakt_comments_dialog_title">Komentarji</string>
-    <string name="trakt_comments_dialog_subtitle">Izberite, ali naj strani z metapodatki prikazujejo ocene s Trakta, ko je vaš račun povezan.</string>
-	<string name="trakt_comments_now_shown">Ocene s Trakta na straneh z metapodatki so zdaj prikazane</string>
-    <string name="trakt_comments_now_hidden">Ocene s Trakta na straneh z metapodatki so zdaj skrite</string>
-	<string name="trakt_more_like_this_source_title">Vir za »Več takšnih«</string>
-    <string name="trakt_more_like_this_source_subtitle">Izberite, od kod prihajajo priporočila na straneh s podrobnostmi</string>
-    <string name="trakt_more_like_this_source_dialog_title">Vir za »Več takšnih«</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Izberite vir za priporočila, ki so prikazana na straneh s podrobnostmi.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
 	<string name="trakt_cached_label">V predpomnilniku</string>
     <string name="trakt_stat_movies">Filmi</string>
     <string name="trakt_stat_shows">Serije</string>
@@ -2088,7 +2056,7 @@
     <string name="stream_error_detail_addon_request_failed">zahteva za dodatek ni uspela</string>
     <string name="stream_error_fetch_failed">Pridobivanje virov ni uspelo</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Oštevilčeno pridobivanje s Trakt ni uspelo (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2099,9 +2067,7 @@
     <string name="profile_pin_saved_for_profile">PIN shranjen za %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Zaklepanje s PIN-om odstranjeno za %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Zahteva za povezane vsebine Trakt ni uspela</string>
-    <string name="trakt_comments_error_request_failed">Zahteva za komentarje Trakt ni uspela</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Pridobivanje elementov seznama ni uspelo</string>
 
 </resources>

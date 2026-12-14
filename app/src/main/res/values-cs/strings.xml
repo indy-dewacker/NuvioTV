@@ -203,7 +203,6 @@
     <string name="episodes_mark_previous_watched">Označit předchozí v této sezóně jako zhlédnuté</string>
     <string name="episodes_mark_previous_seasons_watched">Označit předchozí sezóny jako zhlédnuté</string>
     <string name="episodes_play">Přehrát</string>
-    <string name="episodes_open_comments">Otevřít komentáře k epizodě</string>
     <string name="play_manually">Přehrát ručně</string>
     <string name="episodes_season_actions">Akce sezóny</string>
 
@@ -235,29 +234,10 @@
     <string name="detail_tab_more_like_this">Podobné</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Běží na TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Běží na Trakt</string>
-    <string name="detail_comments_title">Komentáře</string>
-    <string name="detail_comments_subtitle">Recenze z Trakt</string>
-    <string name="detail_comments_subtitle_episode">Recenze z Trakt pro S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Seriál</string>
-    <string name="detail_comments_mode_episode">Epizoda</string>
-    <string name="detail_comments_mode_episode_change">Změnit epizodu (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Vybrat epizodu</string>
-    <string name="detail_comments_episode_picker_subtitle">Vyberte epizodu pro zobrazení jejích Trakt recenzí</string>
     <string name="detail_section_network">Síť</string>
     <string name="detail_section_production">Produkce</string>
-    <string name="detail_comments_empty">Zatím žádné dostupné recenze z Trakt.</string>
-    <string name="detail_comments_error">Nepodařilo se načíst recenze z Trakt.</string>
     <string name="detail_trailer_loading">Načítání traileru...</string>
     <string name="detail_trailer_error">Nepodařilo se načíst trailer.</string>
-    <string name="detail_comments_spoiler_hidden">Recenze se spoilerem. Stiskněte OK pro odhalení.</string>
-    <string name="detail_comments_reveal_spoiler">Odhalit spoiler</string>
-    <string name="detail_comments_reveal_spoiler_hint">Stiskněte OK pro odhalení spoileru.</string>
-    <string name="detail_comments_back_hint">Klikněte zpět pro zavření</string>
-    <string name="detail_comments_badge_review">Recenze</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d lajků</string>
     <string name="tmdb_entity_kind_company">Produkční společnost</string>
     <string name="tmdb_entity_kind_network">Síť</string>
     <string name="tmdb_entity_rail_popular">Populární</string>
@@ -1166,18 +1146,6 @@
     <string name="trakt_unaired_hidden">Skryty</string>
     <string name="trakt_unaired_now_shown">Nevysílané epizody Další díl jsou nyní zobrazeny</string>
     <string name="trakt_unaired_now_hidden">Nevysílané epizody Další díl jsou nyní skryty</string>
-    <string name="trakt_comments_title">Komentáře</string>
-    <string name="trakt_comments_subtitle">Zobrazit recenze Trakt na stránkách metadat</string>
-    <string name="trakt_comments_dialog_title">Komentáře</string>
-    <string name="trakt_comments_dialog_subtitle">Vyberte, zda mají stránky metadat zobrazovat recenze Trakt, když je váš účet připojen.</string>
-    <string name="trakt_comments_now_shown">Recenze Trakt na stránkách metadat jsou nyní zobrazeny</string>
-    <string name="trakt_comments_now_hidden">Recenze Trakt na stránkách metadat jsou nyní skryty</string>
-    <string name="trakt_more_like_this_source_title">Zdroj Více jako toto</string>
-    <string name="trakt_more_like_this_source_subtitle">Vyberte, odkud pocházejí doporučení na stránkách detailu</string>
-    <string name="trakt_more_like_this_source_dialog_title">Zdroj Více jako toto</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Vyberte zdroj doporučení zobrazovaných na stránkách detailu.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_cached_label">Mezipaměť</string>
     <string name="trakt_stat_movies">Filmy</string>
     <string name="trakt_stat_shows">Seriály</string>
@@ -2490,7 +2458,7 @@
     <string name="stream_error_detail_addon_request_failed">požadavek na doplněk selhal</string>
     <string name="stream_error_fetch_failed">Načtení streamů selhalo</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Stránkované načítání Trakt selhalo (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2501,9 +2469,7 @@
     <string name="profile_pin_saved_for_profile">PIN uložen pro %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Zámek PIN odebrán pro %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Požadavek na související položky Trakt selhal</string>
-    <string name="trakt_comments_error_request_failed">Požadavek na komentáře Trakt selhal</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Načtení položek seznamu selhalo</string>
 
     <string name="watchlist_removed">Odebráno z watchlistu</string>

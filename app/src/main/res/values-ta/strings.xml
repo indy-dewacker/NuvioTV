@@ -188,7 +188,6 @@
     <string name="episodes_mark_previous_watched">இந்த சீசனில் முந்தையவற்றை பார்த்ததாக குறி</string>
     <string name="episodes_mark_previous_seasons_watched">முந்தைய சீசன்களை பார்த்ததாக குறி</string>
     <string name="episodes_play">இயக்கு</string>
-    <string name="episodes_open_comments">அத்தியாய கருத்துகளை திற</string>
     <string name="play_manually">கைமுறையாக இயக்கு</string>
     <string name="episodes_season_actions">சீசன் செயல்கள்</string>
 
@@ -222,29 +221,10 @@
     <string name="detail_tab_more_like_this">இதை போன்றவை</string>
     <string name="detail_tab_trailer">ட்ரெய்லர்</string>
     <string name="detail_more_like_this_powered_by_tmdb">TMDB வழங்கியது</string>
-    <string name="detail_more_like_this_powered_by_trakt">Trakt வழங்கியது</string>
-    <string name="detail_comments_title">கருத்துகள்</string>
-    <string name="detail_comments_subtitle">Trakt விமர்சனங்கள்</string>
-    <string name="detail_comments_subtitle_episode">S%1$dE%2$d க்கான Trakt விமர்சனங்கள்</string>
-    <string name="detail_comments_mode_show">காட்டு</string>
-    <string name="detail_comments_mode_episode">அத்தியாயம்</string>
-    <string name="detail_comments_mode_episode_change">அத்தியாயம் மாற்று (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">அத்தியாயத்தை தேர்வு செய்</string>
-    <string name="detail_comments_episode_picker_subtitle">அத்தியாய விமர்சனங்களை காண ஒரு அத்தியாயத்தை தேர்வு செய்</string>
     <string name="detail_section_network">நெட்வொர்க்</string>
     <string name="detail_section_production">தயாரிப்பு</string>
-    <string name="detail_comments_empty">Trakt விமர்சனங்கள் இன்னும் இல்லை.</string>
-    <string name="detail_comments_error">Trakt விமர்சனங்களை இப்போது ஏற்ற முடியவில்லை.</string>
     <string name="detail_trailer_loading">ட்ரெய்லர் ஏற்றப்படுகிறது...</string>
     <string name="detail_trailer_error">ட்ரெய்லரை இப்போது ஏற்ற முடியவில்லை.</string>
-    <string name="detail_comments_spoiler_hidden">ஸ்பாய்லர் விமர்சனம். காண OK அழுத்தவும்.</string>
-    <string name="detail_comments_reveal_spoiler">ஸ்பாய்லரை காட்டு</string>
-    <string name="detail_comments_reveal_spoiler_hint">ஸ்பாய்லரை காண OK அழுத்தவும்.</string>
-    <string name="detail_comments_back_hint">மூட பின் அழுத்தவும்</string>
-    <string name="detail_comments_badge_review">விமர்சனம்</string>
-    <string name="detail_comments_badge_spoiler">ஸ்பாய்லர்</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d விருப்பங்கள்</string>
     <string name="tmdb_entity_kind_company">தயாரிப்பு நிறுவனம்</string>
     <string name="tmdb_entity_kind_network">நெட்வொர்க்</string>
     <string name="tmdb_entity_rail_popular">பிரபலமானவை</string>
@@ -900,18 +880,6 @@
     <string name="trakt_unaired_hidden">மறைக்கப்பட்டது</string>
     <string name="trakt_unaired_now_shown">ஒளிபரப்பாகாத அடுத்த அத்தியாயங்கள் இப்போது காட்டப்படுகின்றன</string>
     <string name="trakt_unaired_now_hidden">ஒளிபரப்பாகாத அடுத்த அத்தியாயங்கள் இப்போது மறைக்கப்படுகின்றன</string>
-    <string name="trakt_comments_title">கருத்துகள்</string>
-    <string name="trakt_comments_subtitle">மெட்டாடேட்டா பக்கங்களில் ட்ராக்ட் விமர்சனங்களை காட்டு</string>
-    <string name="trakt_comments_dialog_title">கருத்துகள்</string>
-    <string name="trakt_comments_dialog_subtitle">உங்கள் கணக்கு இணைக்கப்பட்டிருக்கும் போது, மெட்டாடேட்டா பக்கங்களில் ட்ராக்ட் விமர்சனங்களை காட்ட வேண்டுமா என்பதை தேர்வு செய்யவும்.</string>
-    <string name="trakt_comments_now_shown">மெட்டாடேட்டா பக்கங்களில் ட்ராக்ட் விமர்சனங்கள் இப்போது காட்டப்படுகின்றன</string>
-    <string name="trakt_comments_now_hidden">மெட்டாடேட்டா பக்கங்களில் ட்ராக்ட் விமர்சனங்கள் இப்போது மறைக்கப்படுகின்றன</string>
-    <string name="trakt_more_like_this_source_title">இதுபோன்றவை மூலம்</string>
-    <string name="trakt_more_like_this_source_subtitle">விவரப் பக்கங்களில் பரிந்துரைகள் எங்கிருந்து வர வேண்டும் என்பதை தேர்வு செய்யவும்</string>
-    <string name="trakt_more_like_this_source_dialog_title">இதுபோன்றவை மூலம்</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">விவரப் பக்கங்களில் காட்டப்படும் பரிந்துரைகளுக்கான மூலத்தை தேர்வு செய்யவும்.</string>
-    <string name="trakt_more_like_this_source_trakt">ட்ராக்ட்</string>
-    <string name="trakt_more_like_this_source_tmdb">டிஎம்டிபி</string>
     <string name="trakt_cached_label">தற்காலிக சேமிப்பு</string>
     <string name="trakt_stat_movies">திரைப்படங்கள்</string>
     <string name="trakt_stat_shows">நிகழ்ச்சிகள்</string>
@@ -2173,7 +2141,7 @@
     <string name="stream_error_detail_addon_request_failed">ஆடான் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="stream_error_fetch_failed">ஸ்ட்ரீம்களைப் பெற முடியவில்லை</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">ட்ராக்ட் பக்கமிடப்பட்ட பெறுதல் தோல்வியடைந்தது (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -2184,9 +2152,7 @@
     <string name="profile_pin_saved_for_profile">%1$s க்காக பின் சேமிக்கப்பட்டது.</string>
     <string name="profile_pin_lock_removed_for_profile">%1$s க்கான பின் பூட்டு அகற்றப்பட்டது.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">ட்ராக்ட் தொடர்புடைய கோரிக்கை தோல்வியடைந்தது</string>
-    <string name="trakt_comments_error_request_failed">ட்ராக்ட் கருத்துகள் கோரிக்கை தோல்வியடைந்தது</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">பட்டியல் உருப்படிகளைப் பெற முடியவில்லை</string>
 
 </resources>

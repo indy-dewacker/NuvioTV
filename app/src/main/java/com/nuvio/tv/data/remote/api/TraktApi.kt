@@ -9,7 +9,6 @@ import com.nuvio.tv.data.remote.dto.trakt.TraktHistoryRemoveResponseDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktHistoryAddRequestDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktHistoryAddResponseDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktHistoryItemDto
-import com.nuvio.tv.data.remote.dto.trakt.TraktCommentDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktCreateOrUpdateListRequestDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktListItemDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktListItemsMutationRequestDto
@@ -191,61 +190,6 @@ interface TraktApi {
         @Path("id") id: String,
         @Query("extended") extended: String? = null
     ): Response<List<TraktSeasonDto>>
-
-    @GET("movies/{id}/comments/{sort}")
-    suspend fun getMovieComments(
-        @Header("Authorization") authorization: String,
-        @Path("id") id: String,
-        @Path("sort") sort: String = "likes",
-        @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 10
-    ): Response<List<TraktCommentDto>>
-
-    @GET("shows/{id}/comments/{sort}")
-    suspend fun getShowComments(
-        @Header("Authorization") authorization: String,
-        @Path("id") id: String,
-        @Path("sort") sort: String = "likes",
-        @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 10
-    ): Response<List<TraktCommentDto>>
-
-    @GET("shows/{id}/seasons/{season}/episodes/{episode}/comments/{sort}")
-    suspend fun getEpisodeComments(
-        @Header("Authorization") authorization: String,
-        @Path("id") id: String,
-        @Path("season") season: Int,
-        @Path("episode") episode: Int,
-        @Path("sort") sort: String = "likes",
-        @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 10
-    ): Response<List<TraktCommentDto>>
-
-    @GET("movies/{id}/related")
-    suspend fun getMovieRelated(
-        @Header("Authorization") authorization: String? = null,
-        @Path("id") id: String,
-        @Query("extended") extended: String = "full,images",
-        @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 20
-    ): Response<List<TraktMovieDto>>
-
-    @GET("shows/{id}/related")
-    suspend fun getShowRelated(
-        @Header("Authorization") authorization: String? = null,
-        @Path("id") id: String,
-        @Query("extended") extended: String = "full,images",
-        @Query("page") page: Int = 1,
-        @Query("limit") limit: Int = 20
-    ): Response<List<TraktShowDto>>
-
-    @GET("search/{id_type}/{id}")
-    suspend fun searchById(
-        @Header("Authorization") authorization: String,
-        @Path("id_type") idType: String,
-        @Path("id") id: String,
-        @Query("type") type: String
-    ): Response<List<TraktSearchResultDto>>
 
     @GET("search/list")
     suspend fun searchLists(

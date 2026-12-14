@@ -192,7 +192,6 @@
     <string name="episodes_mark_previous_watched">Shëno episodet e mëparshme në këtë sezon si të shikuara</string>
     <string name="episodes_mark_previous_seasons_watched">Shëno sezonet e mëparshme si të shikuara</string>
     <string name="episodes_play">Luaj</string>
-    <string name="episodes_open_comments">Hap komentet e episodit</string>
     <string name="play_manually">Luaj manualisht</string>
     <string name="episodes_season_actions">Veprimet e sezonit</string>
     <string name="detail_added_to_library">U shtua në bibliotekë</string>
@@ -222,29 +221,10 @@
     <string name="detail_tab_more_like_this">Të ngjashme me këtë</string>
     <string name="detail_tab_trailer">Traileri</string>
     <string name="detail_more_like_this_powered_by_tmdb">Mundësuar nga TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Mundësuar nga Trakt</string>
-    <string name="detail_comments_title">Komentet</string>
-    <string name="detail_comments_subtitle">Vlerësime nga Trakt</string>
-    <string name="detail_comments_subtitle_episode">Vlerësime nga Trakt për S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Seriali</string>
-    <string name="detail_comments_mode_episode">Episod</string>
-    <string name="detail_comments_mode_episode_change">Ndrysho episodin (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Zgjidh episodin</string>
-    <string name="detail_comments_episode_picker_subtitle">Zgjidh një episod për të parë vlerësimet e tij në Trakt</string>
     <string name="detail_section_network">Rrjeti</string>
     <string name="detail_section_production">Produksioni</string>
-    <string name="detail_comments_empty">Ende nuk ka vlerësime të disponueshme nga Trakt.</string>
-    <string name="detail_comments_error">Nuk mund të ngarkohen vlerësimet nga Trakt tani.</string>
     <string name="detail_trailer_loading">Duke ngarkuar trailerin...</string>
     <string name="detail_trailer_error">Nuk mund të ngarkohet traileri tani.</string>
-    <string name="detail_comments_spoiler_hidden">Vlerësim me spoiler. Shtyp OK për ta zbuluar.</string>
-    <string name="detail_comments_reveal_spoiler">Zbulo spoilerin</string>
-    <string name="detail_comments_reveal_spoiler_hint">Shtyp OK për ta zbuluar spoilerin.</string>
-    <string name="detail_comments_back_hint">Kliko Kthehu për ta mbyllur</string>
-    <string name="detail_comments_badge_review">Vlerësim</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d pëlqime</string>
     <string name="tmdb_entity_kind_company">Kompania e produksionit</string>
     <string name="tmdb_entity_kind_network">Rrjeti</string>
     <string name="tmdb_entity_rail_popular">Të njohura</string>
@@ -1192,18 +1172,6 @@
     <string name="trakt_unaired_hidden">Fshehur</string>
     <string name="trakt_unaired_now_shown">Episodet e ardhshme që ende nuk janë transmetuar tani shfaqen</string>
     <string name="trakt_unaired_now_hidden">Episodet e ardhshme që ende nuk janë transmetuar tani fshihen</string>
-    <string name="trakt_comments_title">Komentet</string>
-    <string name="trakt_comments_subtitle">Shfaq vlerësimet Trakt në faqet e metadata-ve</string>
-    <string name="trakt_comments_dialog_title">Komentet</string>
-    <string name="trakt_comments_dialog_subtitle">Zgjidh nëse faqet e metadata-ve duhet të shfaqin vlerësimet Trakt kur llogaria juaj është e lidhur.</string>
-    <string name="trakt_comments_now_shown">Vlerësimet Trakt në faqet e metadata-ve tani shfaqen</string>
-    <string name="trakt_comments_now_hidden">Vlerësimet Trakt në faqet e metadata-ve tani fshihen</string>
-    <string name="trakt_more_like_this_source_title">Burimi i Të ngjashme me këtë</string>
-    <string name="trakt_more_like_this_source_subtitle">Zgjidh nga vijnë rekomandimet në faqet e detajeve</string>
-    <string name="trakt_more_like_this_source_dialog_title">Burimi i Të ngjashme me këtë</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Zgjidh burimin për rekomandimet e shfaqura në faqet e detajeve.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_cached_label">Në cache</string>
     <string name="trakt_stat_movies">Filma</string>
     <string name="trakt_stat_shows">Seriale</string>
@@ -2553,7 +2521,7 @@
     <string name="stream_error_detail_addon_cleartext_blocked">shtesa përdor një lidhje të pasigurt HTTP të bllokuar nga Android</string>
     <string name="stream_error_detail_addon_request_failed">kërkesa e shtesës dështoi</string>
     <string name="stream_error_fetch_failed">Marrja e transmetimeve dështoi</string>
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Marrja e faqezuar nga Trakt dështoi (%1$d)</string>
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Ngarkimi i listave dështoi</string>
@@ -2561,9 +2529,7 @@
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN-i u ruajt për %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Bllokimi me PIN u hoq për %1$s.</string>
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Kërkesa e lidhur me Trakt dështoi</string>
-    <string name="trakt_comments_error_request_failed">Kërkesa për komentet Trakt dështoi</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Marrja e artikujve të listës dështoi</string>
     <string name="watchlist_removed">U hoq nga lista e shikimit</string>
     <string name="watchlist_added">U shtua në listën e shikimit</string>

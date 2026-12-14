@@ -210,7 +210,6 @@
     <string name="episodes_mark_previous_watched">Đánh dấu đã xem các tập trước</string>
     <string name="episodes_mark_previous_seasons_watched">Đánh dấu đã xem các mùa trước</string>
     <string name="episodes_play">Phát</string>
-    <string name="episodes_open_comments">Mở bình luận tập phim</string>
     <string name="play_manually">Chọn nguồn phát</string>
     <string name="episodes_season_actions">Thao tác với mùa phim</string>
 
@@ -249,30 +248,10 @@
     <string name="detail_tab_more_like_this">Nội dung tương tự</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Cung cấp bởi TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Cung cấp bởi Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Cung cấp bởi Simkl</string>
-    <string name="detail_comments_title">Bình luận</string>
-    <string name="detail_comments_subtitle">Đánh giá và bình luận từ Trakt</string>
-    <string name="detail_comments_subtitle_episode">Đánh giá từ Trakt cho M%1$dT%2$d</string>
-    <string name="detail_comments_mode_show">Hiển thị</string>
-    <string name="detail_comments_mode_episode">Tập</string>
-    <string name="detail_comments_mode_episode_change">Chuyển sang tập (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Chọn tập</string>
-    <string name="detail_comments_episode_picker_subtitle">Chọn một tập để xem các bài đánh giá trên Trakt</string>
     <string name="detail_section_network">Đơn vị phát sóng</string>
     <string name="detail_section_production">Hãng sản xuất</string>
-    <string name="detail_comments_empty">Chưa có đánh giá trên Trakt</string>
-    <string name="detail_comments_error">Không thể tải đánh giá Trakt lúc này.</string>
     <string name="detail_trailer_loading">Đang tải trailer...</string>
     <string name="detail_trailer_error">Không thể tải trailer lúc này.</string>
-    <string name="detail_comments_spoiler_hidden">Bài đánh giá có tiết lộ nội dung. Nhấn OK để hiển thị.</string>
-    <string name="detail_comments_reveal_spoiler">Xem nội dung tiết lộ</string>
-    <string name="detail_comments_reveal_spoiler_hint">Nhấn OK để xem nội dung tiết lộ.</string>
-    <string name="detail_comments_back_hint">Nhấn Quay lại để đóng</string>
-    <string name="detail_comments_badge_review">Đánh giá</string>
-    <string name="detail_comments_badge_spoiler">Nội dung tiết lộ</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d lượt thích</string>
     <string name="tmdb_entity_kind_company">Hãng sản xuất</string>
     <string name="tmdb_entity_kind_network">Đơn vị phát sóng</string>
     <string name="tmdb_entity_rail_popular">Phổ biến</string>
@@ -1595,19 +1574,6 @@
     <string name="trakt_unaired_hidden">Ẩn</string>
     <string name="trakt_unaired_now_shown">Tập tiếp theo chưa phát sóng hiện đang hiển thị</string>
     <string name="trakt_unaired_now_hidden">Tập tiếp theo chưa phát sóng hiện đang ẩn</string>
-    <string name="trakt_comments_title">Bình luận</string>
-    <string name="trakt_comments_subtitle">Hiển thị đánh giá từ Trakt trên trang thông tin phim</string>
-    <string name="trakt_comments_dialog_title">Bình luận</string>
-    <string name="trakt_comments_dialog_subtitle">Chọn có hiển thị đánh giá Trakt trên các trang thông tin khi tài khoản của bạn đã được kết nối hay không.</string>
-    <string name="trakt_comments_now_shown">Đánh giá Trakt trên các trang thông tin hiện đang hiển thị</string>
-    <string name="trakt_comments_now_hidden">Đánh giá Trakt trên các trang thông tin hiện đang ẩn</string>
-    <string name="trakt_more_like_this_source_title">Nguồn Nội dung tương tự</string>
-    <string name="trakt_more_like_this_source_subtitle">Chọn nguồn đề xuất trên các trang chi tiết</string>
-    <string name="trakt_more_like_this_source_dialog_title">Nguồn Nội dung tương tự</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Chọn nguồn đề xuất hiển thị trên các trang chi tiết</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">Đã lưu bộ nhớ đệm</string>
     <string name="trakt_stat_movies">Phim</string>
     <string name="trakt_stat_shows">Chương trình</string>
@@ -3202,7 +3168,7 @@
     <string name="stream_error_detail_addon_request_failed">yêu cầu của tiện ích đã thất bại</string>
     <string name="stream_error_fetch_failed">Không thể tải các luồng phát</string>
 
-    <!-- Trakt: paginated fetch + comments -->
+    <!-- Trakt: paginated fetch -->
     <string name="trakt_library_error_paginated_fetch_failed">Tải dữ liệu phân trang từ Trakt đã thất bại (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
@@ -3213,9 +3179,7 @@
     <string name="profile_pin_saved_for_profile">Đã lưu mã PIN cho %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Đã gỡ khóa mã PIN cho %1$s. %1$s.</string>
 
-    <!-- Trakt: Related / comments / list items error fallbacks -->
-    <string name="trakt_related_error_request_failed">Yêu cầu liên quan đến Trakt đã thất bại</string>
-    <string name="trakt_comments_error_request_failed">Yêu cầu bình luận trên Trakt đã thất bại</string>
+    <!-- Trakt: list items error fallbacks -->
     <string name="trakt_library_error_fetch_list_items">Không thể tải các mục danh sách</string>
 
     <string name="watchlist_removed">Đã xóa khỏi danh sách theo dõi</string>

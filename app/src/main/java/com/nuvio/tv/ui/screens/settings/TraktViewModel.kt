@@ -8,7 +8,6 @@ import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
-import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
 import com.nuvio.tv.data.repository.TraktAuthService
 import com.nuvio.tv.data.repository.TraktLibraryService
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
@@ -50,11 +49,9 @@ data class TraktUiState(
     val pollIntervalSeconds: Int = 5,
     val deviceCodeExpiresAtMillis: Long? = null,
     val continueWatchingDaysCap: Int = WatchProgressSettingsDataStore.DEFAULT_CONTINUE_WATCHING_DAYS_CAP,
-    val showMetaComments: Boolean = TraktSettingsDataStore.DEFAULT_SHOW_META_COMMENTS,
     val connectedStats: TraktCachedStats? = null,
     val statusMessage: String? = null,
-    val errorMessage: String? = null,
-    val moreLikeThisSource: MoreLikeThisSourcePreference = TraktSettingsDataStore.DEFAULT_MORE_LIKE_THIS_SOURCE
+    val errorMessage: String? = null
 )
 
 @HiltViewModel
@@ -105,29 +102,6 @@ class TraktViewModel @Inject constructor(
                     statusMessage = context.getString(R.string.trakt_status_cw_window_updated)
                 )
             }
-        }
-    }
-
-    fun onShowMetaCommentsChanged(enabled: Boolean) {
-        viewModelScope.launch {
-            traktSettingsDataStore.setShowMetaComments(enabled)
-            _uiState.update {
-                it.copy(
-                    showMetaComments = enabled,
-                    statusMessage = if (enabled) {
-                        context.getString(R.string.trakt_comments_now_shown)
-                    } else {
-                        context.getString(R.string.trakt_comments_now_hidden)
-                    }
-                )
-            }
-        }
-    }
-
-    fun onMoreLikeThisSourceSelected(source: MoreLikeThisSourcePreference) {
-        viewModelScope.launch {
-            traktSettingsDataStore.setMoreLikeThisSource(source)
-            _uiState.update { it.copy(moreLikeThisSource = source) }
         }
     }
 
@@ -251,33 +225,11 @@ class TraktViewModel @Inject constructor(
 
     private fun observeSettings() {
         viewModelScope.launch {
-            combine(
-                watchProgressSettingsDataStore.continueWatchingDaysCap,
-                traktSettingsDataStore.showMetaComments,
-                traktSettingsDataStore.moreLikeThisSource
-            ) { daysCap, showMetaComments, moreLikeThisSource ->
-                SettingsSnapshot(
-                    continueWatchingDaysCap = daysCap,
-                    showMetaComments = showMetaComments,
-                    moreLikeThisSource = moreLikeThisSource
-                )
-            }.collectLatest { snapshot ->
-                _uiState.update {
-                    it.copy(
-                        continueWatchingDaysCap = snapshot.continueWatchingDaysCap,
-                        showMetaComments = snapshot.showMetaComments,
-                        moreLikeThisSource = snapshot.moreLikeThisSource
-                    )
-                }
+            watchProgressSettingsDataStore.continueWatchingDaysCap.collectLatest { daysCap ->
+                _uiState.update { it.copy(continueWatchingDaysCap = daysCap) }
             }
         }
     }
-
-    private data class SettingsSnapshot(
-        val continueWatchingDaysCap: Int,
-        val showMetaComments: Boolean,
-        val moreLikeThisSource: MoreLikeThisSourcePreference
-    )
 
     private fun applyAuthState(authState: TraktAuthState) {
         val expiresAtSeconds = (authState.createdAt ?: 0L) + (authState.expiresIn ?: 0)

@@ -206,7 +206,6 @@
     <string name="episodes_mark_previous_watched">Bu sezondaki öncekileri izlendi işaretle</string>
     <string name="episodes_mark_previous_seasons_watched">Önceki sezonları izlendi olarak işaretle</string>
     <string name="episodes_play">Oynat</string>
-    <string name="episodes_open_comments">Yorumları Aç</string>
     <string name="play_manually">Manuel oynat</string>
     <string name="episodes_season_actions">Sezon ayarları</string>
 
@@ -242,30 +241,10 @@
     <string name="detail_tab_more_like_this">Benzer İçerikler</string>
     <string name="detail_tab_trailer">Fragman</string>
     <string name="detail_more_like_this_powered_by_tmdb">TMDB tarafından desteklenmektedir</string>
-    <string name="detail_more_like_this_powered_by_trakt">Trakt tarafından desteklenmektedir</string>
-    <string name="detail_more_like_this_powered_by_simkl">Simkl tarafından desteklenmektedir</string>
-    <string name="detail_comments_title">Yorumlar</string>
-    <string name="detail_comments_subtitle">Trakt incelemeleri</string>
-    <string name="detail_comments_subtitle_episode">S%1$dE%2$d için Trakt incelemeleri</string>
-    <string name="detail_comments_mode_show">Dizi Yorumları</string>
-    <string name="detail_comments_mode_episode">Bölüm Yorumları</string>
-    <string name="detail_comments_mode_episode_change">Bölümü Değiştir (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Bölüm Seçin</string>
-    <string name="detail_comments_episode_picker_subtitle">Yorumlarını görmek istediğiniz bölümü seçin</string>
     <string name="detail_section_network">Kanal</string>
     <string name="detail_section_production">Yapım</string>
-    <string name="detail_comments_empty">Henüz Trakt incelemesi yok.</string>
-    <string name="detail_comments_error">Trakt incelemeleri şu an yüklenemiyor.</string>
     <string name="detail_trailer_loading">Fragman yükleniyor...</string>
     <string name="detail_trailer_error">Fragman yüklenemedi</string>
-    <string name="detail_comments_spoiler_hidden">Spoiler içeriyor. Görmek için Tamam\'a basın.</string>
-    <string name="detail_comments_reveal_spoiler">Spoiler\'ı göster</string>
-    <string name="detail_comments_reveal_spoiler_hint">Spoiler\'ı görmek için Tamam\'a basın.</string>
-    <string name="detail_comments_back_hint">Kapatmak için geri tuşuna basın</string>
-    <string name="detail_comments_badge_review">İnceleme</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d beğeni</string>
     <string name="tmdb_entity_kind_company">Yapım Şirketi</string>
     <string name="tmdb_entity_kind_network">Kanal</string>
     <string name="tmdb_entity_rail_popular">Popüler</string>
@@ -1538,12 +1517,6 @@
     <string name="trakt_unaired_hidden">Gizlenen</string>
     <string name="trakt_unaired_now_shown">Yayınlanmamış sıradaki bölümler artık gösteriliyor</string>
     <string name="trakt_unaired_now_hidden">Yayınlanmamış sıradaki bölümler artık gizleniyor</string>
-    <string name="trakt_comments_title">Yorumlar</string>
-    <string name="trakt_comments_subtitle">Meta veri sayfalarında Trakt incelemelerini göster</string>
-    <string name="trakt_comments_dialog_title">Yorumlar</string>
-    <string name="trakt_comments_dialog_subtitle">Hesabınız bağlıyken meta veri sayfalarının Trakt incelemelerini gösterip göstermeyeceğini seçin.</string>
-    <string name="trakt_comments_now_shown">Meta veri sayfalarındaki Trakt incelemeleri artık gösteriliyor</string>
-    <string name="trakt_comments_now_hidden">Meta veri sayfalarındaki Trakt incelemeleri artık gizleniyor</string>
     <string name="trakt_cached_label">Önbellekte</string>
     <string name="trakt_stat_movies">Filmler</string>
     <string name="trakt_stat_shows">Diziler</string>
@@ -2734,8 +2707,6 @@
     <string name="trakt_status_rate_limited_slowing_polling">İstek limiti aşıldı, anketleme yavaşlatılıyor...</string>
     <string name="trakt_user_fallback">Trakt kullanıcısı</string>
     <string name="trakt_error_failed_start">Trakt kimlik doğrulaması başlatılamadı</string>
-    <string name="trakt_related_error_request_failed">Trakt benzer içerik isteği başarısız oldu</string>
-    <string name="trakt_comments_error_request_failed">Trakt yorum isteği başarısız oldu</string>
     <string name="trakt_library_error_paginated_fetch_failed">Trakt sayfalı veri alınamadı (%1$d)</string>
     <string name="trakt_library_error_fetch_list_items">Liste öğeleri alınamadı</string>
 
@@ -3309,13 +3280,6 @@
     <string name="tracking_removal_impact_history_rating">izleme geçmişini ve puanını</string>
     <string name="action_remove_anyway">Yine de kaldır</string>
     <string name="trakt_error_mark_watched_failed">Trakt\'ta izlenendi olarak işaretlenemedi (%1$d)</string>
-    <string name="trakt_more_like_this_source_title">Benzer İçerik Kaynağı</string>
-    <string name="trakt_more_like_this_source_subtitle">Detay sayfasındaki önerilerin nereden geleceğini seçin</string>
-    <string name="trakt_more_like_this_source_dialog_title">Benzer İçerik Kaynağı</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Detay sayfalarında gösterilen öneriler için kaynağı seçin.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Kütüphane güncellenemedi</string>
