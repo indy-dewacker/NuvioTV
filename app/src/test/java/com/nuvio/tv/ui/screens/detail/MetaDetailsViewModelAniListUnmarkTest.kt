@@ -14,8 +14,6 @@ import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
-import com.nuvio.tv.data.simkl.SimklAuthRepository
-import com.nuvio.tv.data.simkl.SimklAuthState
 import com.nuvio.tv.data.simkl.SimklSyncRepository
 import com.nuvio.tv.data.simkl.SimklSyncState
 import com.nuvio.tv.domain.model.ContentType
@@ -173,8 +171,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
         // next coroutine test in the JVM fails with UncaughtExceptionsBeforeTest.
         val simklSyncRepository = mockk<SimklSyncRepository>(relaxed = true)
         every { simklSyncRepository.state } returns MutableStateFlow(SimklSyncState())
-        val simklAuthRepository = mockk<SimklAuthRepository>(relaxed = true)
-        every { simklAuthRepository.state } returns MutableStateFlow(SimklAuthState())
         val traktSettingsDataStore = mockk<TraktSettingsDataStore>(relaxed = true)
         every { traktSettingsDataStore.watchProgressSource } returns MutableStateFlow(WatchProgressSource.TRAKT)
         // A real holder: its updateWithValidation default argument reads a field a mock leaves null.
@@ -203,12 +199,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
             trailerSettingsDataStore = mockk(relaxed = true),
             trailerPlayerPool = trailerPool,
             backgroundTrailerController = backgroundTrailer,
-            traktAuthDataStore = mockk(relaxed = true),
-            traktCommentsService = mockk(relaxed = true),
-            traktRelatedService = mockk(relaxed = true),
             traktSettingsDataStore = traktSettingsDataStore,
-            simklRelatedService = mockk(relaxed = true),
-            simklAuthRepository = simklAuthRepository,
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             episodeShuffleStore = mockk(relaxed = true),
             episodeShuffle = mockk(relaxed = true),

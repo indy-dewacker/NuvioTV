@@ -209,7 +209,6 @@
     <string name="episodes_mark_previous_watched">Korábbiak megjelölése megtekintettként ebben az évadban</string>
     <string name="episodes_mark_previous_seasons_watched">Korábbi évadok megjelölése megtekintettként</string>
     <string name="episodes_play">Lejátszás</string>
-    <string name="episodes_open_comments">Epizódkritikák megnyitása</string>
     <string name="play_manually">Lejátszás forrásválasztással</string>
     <string name="episodes_season_actions">Évadműveletek</string>
 
@@ -248,30 +247,10 @@
     <string name="detail_tab_more_like_this">Hasonló tartalmak</string>
     <string name="detail_tab_trailer">Előzetes</string>
     <string name="detail_more_like_this_powered_by_tmdb">Forrás: TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Forrás: Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Forrás: Simkl</string>
-    <string name="detail_comments_title">Hozzászólások</string>
-    <string name="detail_comments_subtitle">Kritikák a Traktról</string>
-    <string name="detail_comments_subtitle_episode">Kritikák a Traktról (S%1$dE%2$d)</string>
-    <string name="detail_comments_mode_show">Sorozat</string>
-    <string name="detail_comments_mode_episode">Epizód</string>
-    <string name="detail_comments_mode_episode_change">Epizód váltása (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Epizód kiválasztása</string>
-    <string name="detail_comments_episode_picker_subtitle">Válassz egy epizódot a Trakt-kritikák megtekintéséhez</string>
     <string name="detail_section_network">Csatorna</string>
     <string name="detail_section_production">Gyártás</string>
-    <string name="detail_comments_empty">Még nincsenek Trakt-kritikák.</string>
-    <string name="detail_comments_error">Jelenleg nem sikerült betölteni a Trakt-kritikákat.</string>
     <string name="detail_trailer_loading">Előzetes betöltése...</string>
     <string name="detail_trailer_error">Jelenleg nem sikerült betölteni az előzetest.</string>
-    <string name="detail_comments_spoiler_hidden">Spoileres kritika. Nyomd meg az OK gombot a felfedéshez.</string>
-    <string name="detail_comments_reveal_spoiler">Spoiler felfedése</string>
-    <string name="detail_comments_reveal_spoiler_hint">Nyomd meg az OK gombot a spoiler felfedéséhez.</string>
-    <string name="detail_comments_back_hint">Kattints a vissza gombra a bezáráshoz</string>
-    <string name="detail_comments_badge_review">Kritika</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d kedvelés</string>
     <string name="tmdb_entity_kind_company">Gyártócég</string>
     <string name="tmdb_entity_kind_network">Csatorna</string>
     <string name="tmdb_entity_rail_popular">Népszerű</string>
@@ -1587,19 +1566,6 @@
     <string name="trakt_unaired_hidden">Rejtett</string>
     <string name="trakt_unaired_now_shown">A még adásba nem került következő epizódok mostantól láthatók</string>
     <string name="trakt_unaired_now_hidden">A még adásba nem került következő epizódok mostantól rejtettek</string>
-    <string name="trakt_comments_title">Hozzászólások</string>
-    <string name="trakt_comments_subtitle">Trakt-kritikák megjelenítése az adatlapon</string>
-    <string name="trakt_comments_dialog_title">Hozzászólások</string>
-    <string name="trakt_comments_dialog_subtitle">Válaszd ki, hogy az adatlap megjelenítse-e a Trakt-kritikákat, ha csatlakozva vagy.</string>
-    <string name="trakt_comments_now_shown">A Trakt-kritikák mostantól láthatóak</string>
-    <string name="trakt_comments_now_hidden">A Trakt-kritikák mostantól rejtettek</string>
-    <string name="trakt_more_like_this_source_title">„Hasonló tartalmak” forrása</string>
-    <string name="trakt_more_like_this_source_subtitle">Válaszd ki, honnan származzanak az ajánlások az adatlapon és a lejátszás utáni képernyőn</string>
-    <string name="trakt_more_like_this_source_dialog_title">„Hasonló tartalmak” forrása</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Válaszd ki az adatlapon és a lejátszás után megjelenő ajánlások forrását.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">Gyorsítótárazva</string>
     <string name="trakt_stat_movies">Film</string>
     <string name="trakt_stat_shows">Sorozat</string>
@@ -3207,7 +3173,6 @@
 
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">A Trakt kapcsolódó kérés sikertelen</string>
-    <string name="trakt_comments_error_request_failed">A Trakt-kritikák kérése sikertelen</string>
     <string name="trakt_library_error_fetch_list_items">A listaelemek lekérése sikertelen</string>
 
     <string name="watchlist_removed">Eltávolítva a megnézendők közül</string>

@@ -213,7 +213,6 @@
     <string name="episodes_mark_previous_watched">סימון פרקים קודמים בעונה זו כנצפו</string>
     <string name="episodes_mark_previous_seasons_watched">סימון עונות קודמות כנצפו</string>
     <string name="episodes_play">הפעלה</string>
-    <string name="episodes_open_comments">פתיחת תגובות לפרק</string>
     <string name="play_manually">הפעלה ידנית</string>
     <string name="episodes_season_actions">פעולות עבור העונה הזו</string>
 
@@ -251,30 +250,10 @@
     <string name="detail_tab_more_like_this">עוד כמו זה</string>
     <string name="detail_tab_trailer">טריילר</string>
     <string name="detail_more_like_this_powered_by_tmdb">מבוסס על TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">מבוסס על Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">מבוסס על Simkl</string>
-    <string name="detail_comments_title">תגובות</string>
-    <string name="detail_comments_subtitle">ביקורות מ-Trakt</string>
-    <string name="detail_comments_subtitle_episode">ביקורות מ-Trakt עבור S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">סדרה</string>
-    <string name="detail_comments_mode_episode">פרק</string>
-    <string name="detail_comments_mode_episode_change">החלפת פרק (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">בחירת פרק</string>
-    <string name="detail_comments_episode_picker_subtitle">יש לבחור פרק כדי לראות את הביקורות שלו מ-Trakt</string>
     <string name="detail_section_network">רשת שידור</string>
     <string name="detail_section_production">הפקה</string>
-    <string name="detail_comments_empty">אין עדיין ביקורות מ-Trakt.</string>
-    <string name="detail_comments_error">לא ניתן לטעון כרגע ביקורות מ-Trakt.</string>
     <string name="detail_trailer_loading">טוען טריילר…</string>
     <string name="detail_trailer_error">לא ניתן לטעון טריילר כרגע. תסתפקו בדימיון.</string>
-    <string name="detail_comments_spoiler_hidden">הביקורת מכילה ספוילר. יש ללחוץ על אישור כדי לחשוף.</string>
-    <string name="detail_comments_reveal_spoiler">חשיפת הספוילר</string>
-    <string name="detail_comments_reveal_spoiler_hint">יש ללחוץ על אישור כדי לחשוף את הספוילר.</string>
-    <string name="detail_comments_back_hint">יש ללחוץ חזרה כדי לסגור</string>
-    <string name="detail_comments_badge_review">ביקורת</string>
-    <string name="detail_comments_badge_spoiler">ספוילר</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d לייקים</string>
     <string name="tmdb_entity_kind_company">חברת הפקה</string>
     <string name="tmdb_entity_kind_network">רשת שידור</string>
     <string name="tmdb_entity_rail_popular">פופולרי</string>
@@ -1588,19 +1567,6 @@
     <string name="trakt_unaired_hidden">מוסתר</string>
     <string name="trakt_unaired_now_shown">הפרקים הבאים שטרם שודרו מוצגים כעת</string>
     <string name="trakt_unaired_now_hidden">הפרקים הבאים שטרם שודרו מוסתרים כעת</string>
-    <string name="trakt_comments_title">תגובות</string>
-    <string name="trakt_comments_subtitle">הצגת ביקורות Trakt בעמודי הפרטים</string>
-    <string name="trakt_comments_dialog_title">תגובות</string>
-    <string name="trakt_comments_dialog_subtitle">בחירה אם עמודי הפרטים יציגו ביקורות Trakt כאשר החשבון שלך מחובר.</string>
-    <string name="trakt_comments_now_shown">ביקורות Trakt בעמודי הפרטים מוצגות כעת</string>
-    <string name="trakt_comments_now_hidden">ביקורות Trakt בעמודי הפרטים מוסתרות כעת</string>
-    <string name="trakt_more_like_this_source_title">מקור \"עוד כמו זה\"</string>
-    <string name="trakt_more_like_this_source_subtitle">בחירת מקור ההמלצות במסכי הפרטים ואחרי ההפעלה</string>
-    <string name="trakt_more_like_this_source_dialog_title">מקור \"עוד כמו זה\"</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">יש לבחור את מקור ההמלצות המוצגות במסכי הפרטים ואחרי ההפעלה.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">שמור במטמון</string>
     <string name="trakt_stat_movies">סרטים</string>
     <string name="trakt_stat_shows">סדרות</string>
@@ -3203,7 +3169,6 @@
 
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">בקשת התוכן הקשור מ-Trakt נכשלה</string>
-    <string name="trakt_comments_error_request_failed">בקשת התגובות מ-Trakt נכשלה</string>
     <string name="trakt_library_error_fetch_list_items">משיכת פריטי הרשימה נכשלה</string>
 
     <string name="watchlist_removed">הוסר מרשימת צפייה</string>

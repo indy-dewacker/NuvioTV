@@ -224,7 +224,6 @@
     <string name="episodes_mark_previous_watched">تعليم الحلقات السابقة في هذا الموسم كمشاهَدة</string>
     <string name="episodes_mark_previous_seasons_watched">تعليم المواسم السابقة كمشاهَدة</string>
     <string name="episodes_play">تشغيل</string>
-    <string name="episodes_open_comments">فتح تعليقات الحلقة</string>
     <string name="play_manually">تشغيل يدوي</string>
     <string name="episodes_season_actions">إجراءات الموسم</string>
 
@@ -265,30 +264,10 @@
     <string name="detail_tab_more_like_this">مقترحات مشابهة</string>
     <string name="detail_tab_trailer">الإعلان</string>
     <string name="detail_more_like_this_powered_by_tmdb">بدعم من TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">بدعم من Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">بدعم من Simkl</string>
-    <string name="detail_comments_title">التعليقات</string>
-    <string name="detail_comments_subtitle">مراجعات Trakt</string>
-    <string name="detail_comments_subtitle_episode">مراجعات Trakt للموسم %1$d الحلقة %2$d</string>
-    <string name="detail_comments_mode_show">المسلسل</string>
-    <string name="detail_comments_mode_episode">الحلقة</string>
-    <string name="detail_comments_mode_episode_change">تغيير الحلقة (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">اختر الحلقة</string>
-    <string name="detail_comments_episode_picker_subtitle">اختر حلقة لعرض مراجعات Trakt</string>
     <string name="detail_section_network">شبكة العرض</string>
     <string name="detail_section_production">جهة الإنتاج</string>
-    <string name="detail_comments_empty">لا توجد مراجعات Trakt بعد.</string>
-    <string name="detail_comments_error">تعذّر تحميل مراجعات Trakt الآن.</string>
     <string name="detail_trailer_loading">جارٍ تحميل الإعلان...</string>
     <string name="detail_trailer_error">تعذّر تحميل الإعلان الآن.</string>
-    <string name="detail_comments_spoiler_hidden">مراجعة تتضمن حرقًا للأحداث. اضغط زر موافق لعرضها.</string>
-    <string name="detail_comments_reveal_spoiler">إظهار حرق الأحداث</string>
-    <string name="detail_comments_reveal_spoiler_hint">اضغط زر موافق لإظهار حرق الأحداث.</string>
-    <string name="detail_comments_back_hint">اضغط زر الرجوع للإغلاق</string>
-    <string name="detail_comments_badge_review">مراجعة</string>
-    <string name="detail_comments_badge_spoiler">حرق أحداث</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">الإعجابات: %1$d</string>
     <string name="tmdb_entity_kind_company">شركة الإنتاج</string>
     <string name="tmdb_entity_kind_network">شبكة العرض</string>
     <string name="tmdb_entity_rail_popular">رائج</string>
@@ -1417,19 +1396,6 @@
     <string name="trakt_unaired_hidden">مخفية</string>
     <string name="trakt_unaired_now_shown">أصبحت الحلقات التي لم تعرض بعد تظهر الآن في متابعة المشاهدة</string>
     <string name="trakt_unaired_now_hidden">الحلقات التي لم تعرض بعد أصبحت الآن مخفية في متابعة المشاهدة</string>
-    <string name="trakt_comments_title">التعليقات</string>
-    <string name="trakt_comments_subtitle">إظهار مراجعات Trakt في صفحات التفاصيل</string>
-    <string name="trakt_comments_dialog_title">التعليقات</string>
-    <string name="trakt_comments_dialog_subtitle">اختر ما إذا كانت صفحات التفاصيل ستعرض مراجعات Trakt عند اتصال حسابك.</string>
-    <string name="trakt_comments_now_shown">تُعرض مراجعات Trakt الآن في صفحات التفاصيل</string>
-    <string name="trakt_comments_now_hidden">أُخفيت مراجعات Trakt الآن في صفحات التفاصيل</string>
-    <string name="trakt_more_like_this_source_title">مصدر مقترحات مشابهة</string>
-    <string name="trakt_more_like_this_source_subtitle">اختر مصدر التوصيات في صفحة التفاصيل وشاشات ما بعد التشغيل</string>
-    <string name="trakt_more_like_this_source_dialog_title">مصدر مقترحات مشابهة</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">حدد مصدر التوصيات المعروضة في صفحة التفاصيل وشاشات ما بعد التشغيل.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">مخزّن مؤقتًا</string>
     <string name="trakt_stat_movies">أفلام</string>
     <string name="trakt_stat_shows">مسلسلات</string>
@@ -2907,7 +2873,6 @@
 
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">فشل طلب المحتوى ذي الصلة من Trakt</string>
-    <string name="trakt_comments_error_request_failed">فشل طلب التعليقات من Trakt</string>
     <string name="trakt_library_error_fetch_list_items">فشل جلب عناصر القائمة</string>
 
     <string name="watchlist_added">تمت الإضافة إلى قائمة المشاهدة</string>

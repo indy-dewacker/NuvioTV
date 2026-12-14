@@ -207,7 +207,6 @@
 <string name="episodes_mark_previous_watched">Segna come visti gli episodi precedenti in questa stagione</string>
 <string name="episodes_mark_previous_seasons_watched">Segna le stagioni precedenti come guardate</string>
 <string name="episodes_play">Riproduci</string>
-<string name="episodes_open_comments">Apri commenti episodio</string>
 <string name="play_manually">Riproduci manualmente</string>
 <string name="episodes_season_actions">Azioni stagione</string>
 
@@ -239,29 +238,10 @@
 <string name="detail_tab_more_like_this">Altro come questo</string>
 <string name="detail_tab_trailer">Trailer</string>
 <string name="detail_more_like_this_powered_by_tmdb">Fornito da TMDB</string>
-<string name="detail_more_like_this_powered_by_trakt">Fornito da Trakt</string>
-<string name="detail_comments_title">Commenti</string>
-<string name="detail_comments_subtitle">Recensioni da Trakt</string>
-<string name="detail_comments_subtitle_episode">Recensioni da Trakt per S%1$dE%2$d</string>
-<string name="detail_comments_mode_show">Serie</string>
-<string name="detail_comments_mode_episode">Episodio</string>
-<string name="detail_comments_mode_episode_change">Cambia episodio (%1$s)</string>
-<string name="detail_comments_episode_picker_title">Scegli episodio</string>
-<string name="detail_comments_episode_picker_subtitle">Scegli un episodio per vederne le recensioni su Trakt</string>
 <string name="detail_section_network">Emittente</string>
 <string name="detail_section_production">Produzione</string>
-<string name="detail_comments_empty">Non ci sono ancora recensioni Trakt.</string>
-<string name="detail_comments_error">Impossibile caricare le recensioni Trakt al momento.</string>
 <string name="detail_trailer_loading">Caricamento trailer...</string>
 <string name="detail_trailer_error">Impossibile caricare il trailer al momento.</string>
-<string name="detail_comments_spoiler_hidden">Recensione con spoiler. Premi OK per mostrarla.</string>
-<string name="detail_comments_reveal_spoiler">Mostra spoiler</string>
-<string name="detail_comments_reveal_spoiler_hint">Premi OK per mostrare lo spoiler.</string>
-<string name="detail_comments_back_hint">Premi indietro per chiudere</string>
-<string name="detail_comments_badge_review">Recensione</string>
-<string name="detail_comments_badge_spoiler">Spoiler</string>
-<string name="detail_comments_badge_rating">%1$d/10</string>
-<string name="detail_comments_likes">%1$d mi piace</string>
 <string name="tmdb_entity_kind_company">Casa di produzione</string>
 <string name="tmdb_entity_kind_network">Rete</string>
 <string name="tmdb_entity_rail_popular">Popolari</string>
@@ -1290,18 +1270,6 @@
 <string name="trakt_unaired_hidden">Nascosti</string>
 <string name="trakt_unaired_now_shown">I prossimi episodi non ancora andati in onda sono ora visibili</string>
 <string name="trakt_unaired_now_hidden">I prossimi episodi non ancora andati in onda sono ora nascosti</string>
-<string name="trakt_comments_title">Commenti</string>
-<string name="trakt_comments_subtitle">Mostra le recensioni Trakt nelle pagine dei metadati</string>
-<string name="trakt_comments_dialog_title">Commenti</string>
-<string name="trakt_comments_dialog_subtitle">Scegli se mostrare le recensioni Trakt nelle pagine dei metadati quando l\'account è collegato.</string>
-<string name="trakt_comments_now_shown">Le recensioni Trakt sono ora visibili nelle pagine dei metadati</string>
-<string name="trakt_comments_now_hidden">Le recensioni Trakt sono ora nascoste nelle pagine dei metadati</string>
-<string name="trakt_more_like_this_source_title">Sorgente di \"Altri contenuti simili\"</string>
-<string name="trakt_more_like_this_source_subtitle">Scegli da dove provengono i consigli nelle pagine dei dettagli</string>
-<string name="trakt_more_like_this_source_dialog_title">Sorgente di \"Altri contenuti simili\"</string>
-<string name="trakt_more_like_this_source_dialog_subtitle">Seleziona la sorgente per i consigli mostrati nelle pagine dei dettagli.</string>
-<string name="trakt_more_like_this_source_trakt">Trakt</string>
-<string name="trakt_more_like_this_source_tmdb">TMDB</string>
 <string name="trakt_cached_label">In cache</string>
 <string name="trakt_stat_movies">Film</string>
 <string name="trakt_stat_shows">Serie</string>
@@ -2817,7 +2785,6 @@
 
     <!-- Trakt: Related / comments / list items error fallbacks -->
 <string name="trakt_related_error_request_failed">Richiesta contenuti correlati Trakt fallita</string>
-<string name="trakt_comments_error_request_failed">Richiesta commenti Trakt fallita</string>
 <string name="trakt_library_error_fetch_list_items">Recupero elementi della lista fallito</string>
 
 <string name="watchlist_removed">Rimosso dalla watchlist</string>
@@ -3060,7 +3027,6 @@
 
     <string name="playback_unavailable">Riproduzione non disponibile</string>
     <string name="playback_unavailable_message">La riproduzione non è disponibile per questo titolo con la configurazione attuale.</string>
-    <string name="detail_more_like_this_powered_by_simkl">Offerto da Simkl</string>
     <string name="theme_color_custom">Personalizzato</string>
     <string name="custom_theme_title">Il tuo gradiente personalizzato</string>
     <string name="custom_theme_subtitle">Scegli tre colori per il tema. Seleziona un colore per modificarlo.</string>
@@ -3213,7 +3179,6 @@
     <string name="mdblist_library_lists_summary">%1$d su %2$d visualizzate</string>
     <string name="tracking_mdblist_features_title">Funzioni MDBList</string>
     <string name="tracking_mdblist_features_subtitle">Impostazioni specifiche di MDBList</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="youtube_resolving_stream">Caricamento del video YouTube</string>
     <string name="youtube_resolution_failed">Impossibile caricare questo video di YouTube.</string>
     <string name="settings_p2p_profile_title">Profilo torrent</string>

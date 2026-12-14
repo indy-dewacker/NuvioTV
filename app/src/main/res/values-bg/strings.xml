@@ -198,7 +198,6 @@
     <string name="episodes_mark_previous_watched">Отбележи предишния епизод от този сезон като гледан</string>
     <string name="episodes_mark_previous_seasons_watched">Маркиране на предишни сезони като гледани</string>
     <string name="episodes_play">Пусни</string>
-    <string name="episodes_open_comments">Отваряне на коментарите за епизода</string>
     <string name="play_manually">Ръчно възпроизвеждане</string>
     <string name="episodes_season_actions">Действия за сезона</string>
     
@@ -232,30 +231,10 @@
     <string name="detail_tab_more_like_this">Още подобни</string>
     <string name="detail_tab_trailer">Трейлър</string>
     <string name="detail_more_like_this_powered_by_tmdb">Задвижвано от TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Задвижвано от Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Задвижвано от Simkl</string>
-    <string name="detail_comments_title">Коментари</string>
-    <string name="detail_comments_subtitle">Отзиви от Trakt</string>
-    <string name="detail_comments_subtitle_episode">Отзиви от Trakt за Сезон %1$d еп. %2$d</string>
-    <string name="detail_comments_mode_show">Показване</string>
-    <string name="detail_comments_mode_episode">еп.</string>
-    <string name="detail_comments_mode_episode_change">Промяна на епизода (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Избор на епизод</string>
-    <string name="detail_comments_episode_picker_subtitle">Изберете епизод, за да видите рецензиите му в Trakt</string>
     <string name="detail_section_network">Мрежа</string>
     <string name="detail_section_production">Продукция</string>
-    <string name="detail_comments_empty">Все още няма налични отзиви за Trakt.</string>
-    <string name="detail_comments_error">Не можах да заредя отзивите за Trakt в момента.</string>
     <string name="detail_trailer_loading">Зареждане на трейлъра...</string>
     <string name="detail_trailer_error">Трейлърът не можа да се зареди в момента.</string>
-    <string name="detail_comments_spoiler_hidden">Преглед на спойлера. Натиснете OK, за да го разкриете.</string>
-    <string name="detail_comments_reveal_spoiler">Разкриване на спойлер</string>
-    <string name="detail_comments_reveal_spoiler_hint">Натиснете OK, за да разкриете спойлера.</string>
-    <string name="detail_comments_back_hint">Кликнете назад, за да затворите</string>
-    <string name="detail_comments_badge_review">Отзив</string>
-    <string name="detail_comments_badge_spoiler">Спойлер</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d харесвания</string>
     <string name="tmdb_entity_kind_company">Продуцентска компания</string>
     <string name="tmdb_entity_kind_network">Мрежа</string>
     <string name="tmdb_entity_rail_popular">Популярни</string>
@@ -1450,19 +1429,6 @@
     <string name="trakt_unaired_hidden">Скрито</string>
     <string name="trakt_unaired_now_shown">Неизлъчените епизоди на „Следващо“ вече се показват</string>
     <string name="trakt_unaired_now_hidden">Неизлъчваните епизоди на „Следващо“ вече са скрити</string>
-    <string name="trakt_comments_title">Коментари</string>
-    <string name="trakt_comments_subtitle">Показване на отзиви за Trakt на страници с метаданни</string>
-    <string name="trakt_comments_dialog_title">Коментари</string>
-    <string name="trakt_comments_dialog_subtitle">Изберете дали страниците с метаданни да показват отзиви в Trakt, когато акаунтът ви е свързан.</string>
-    <string name="trakt_comments_now_shown">Вече се показват рецензии за Trakt на страниците с метаданни</string>
-    <string name="trakt_comments_now_hidden">Отзивите за Trakt на страниците с метаданни вече са скрити</string>
-    <string name="trakt_more_like_this_source_title">Още подобни източници</string>
-    <string name="trakt_more_like_this_source_subtitle">Изберете откъде да идват препоръките на екраните с подробности и след игра</string>
-    <string name="trakt_more_like_this_source_dialog_title">Още подобни източници</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Изберете източника за препоръки, показвани на екраните с подробности и след игра.</string>
-    <string name="trakt_more_like_this_source_trakt">Тракт</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Симкл</string>
     <string name="trakt_cached_label">Кеширано</string>
     <string name="trakt_stat_movies">Филми</string>
     <string name="trakt_stat_shows">Представления</string>
@@ -3006,7 +2972,6 @@
 
 <!-- Trakt: Related / comments / list items error fallbacks --> 
     <string name="trakt_related_error_request_failed">Заявката, свързана с Trakt, е неуспешна</string>
-    <string name="trakt_comments_error_request_failed">Заявката за коментари в Trakt е неуспешна</string>
     <string name="trakt_library_error_fetch_list_items">Неуспешно извличане на елементи от списъка</string>
     
     <string name="watchlist_removed">Премахнато от списъка за наблюдение</string>

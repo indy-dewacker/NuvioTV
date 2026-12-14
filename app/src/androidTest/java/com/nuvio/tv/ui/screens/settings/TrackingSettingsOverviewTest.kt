@@ -126,8 +126,6 @@ class TrackingSettingsOverviewTest {
         setOverview()
 
         composeRule.onNodeWithTag(TrackingSettingsTestTags.CONTINUE_WATCHING).assertDoesNotExist()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.COMMENTS).assertDoesNotExist()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MORE_LIKE_THIS).assertDoesNotExist()
     }
 
     @Test
@@ -144,10 +142,6 @@ class TrackingSettingsOverviewTest {
 
         composeRule.onNodeWithTag(TrackingSettingsTestTags.CONTINUE_WATCHING)
             .assertIsNotEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.COMMENTS)
-            .assertIsEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MORE_LIKE_THIS)
-            .assertIsEnabled()
     }
 
     @Test
@@ -164,10 +158,6 @@ class TrackingSettingsOverviewTest {
         scrollToTraktFeatures()
 
         composeRule.onNodeWithTag(TrackingSettingsTestTags.CONTINUE_WATCHING)
-            .assertIsEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.COMMENTS)
-            .assertIsEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MORE_LIKE_THIS)
             .assertIsEnabled()
     }
 
@@ -188,15 +178,12 @@ class TrackingSettingsOverviewTest {
                     libraryFocusRequester = remember { FocusRequester() },
                     watchProgressFocusRequester = remember { FocusRequester() },
                     continueWatchingFocusRequester = remember { FocusRequester() },
-                    moreLikeThisFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
                     onSimklClick = {},
                     onMdbListClick = {},
                     onLibrarySourceClick = {},
                     onWatchProgressClick = {},
                     onContinueWatchingWindowClick = {},
-                    onCommentsChanged = {},
-                    onMoreLikeThisClick = {},
                     onAnimeIdClick = {},
                     onWatchedThresholdChange = {},
                     onRewatchModeClick = {}
@@ -390,15 +377,12 @@ class TrackingSettingsOverviewTest {
                     libraryFocusRequester = remember { FocusRequester() },
                     watchProgressFocusRequester = remember { FocusRequester() },
                     continueWatchingFocusRequester = remember { FocusRequester() },
-                    moreLikeThisFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
                     onSimklClick = {},
                     onMdbListClick = {},
                     onLibrarySourceClick = {},
                     onWatchProgressClick = {},
                     onContinueWatchingWindowClick = {},
-                    onCommentsChanged = {},
-                    onMoreLikeThisClick = {},
                     onAnimeIdClick = {},
                     onWatchedThresholdChange = {},
                     onRewatchModeClick = {},

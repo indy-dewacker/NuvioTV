@@ -1303,18 +1303,6 @@
         <item quantity="other">Premiera za %d dni</item>
     </plurals>
 
-    <string name="detail_comments_title">Komentarze</string>
-    <string name="detail_comments_subtitle">Recenzje z Trakt</string>
-    <string name="detail_comments_empty">Brak recenzji Trakt.</string>
-    <string name="detail_comments_error">Nie można teraz załadować recenzji Trakt.</string>
-    <string name="detail_comments_spoiler_hidden">Recenzja ze spoilerem. Naciśnij OK, aby ujawnić.</string>
-    <string name="detail_comments_reveal_spoiler">Ujawnij spoiler</string>
-    <string name="detail_comments_reveal_spoiler_hint">Naciśnij OK, aby ujawnić spoiler.</string>
-    <string name="detail_comments_back_hint">Naciśnij wstecz, aby zamknąć</string>
-    <string name="detail_comments_badge_review">Recenzja</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d polubień</string>
 
     <string name="tmdb_modern_home_title">Włącz w Modern Home</string>
     <string name="tmdb_modern_home_subtitle">Stosuj wzbogacanie TMDB również w Modern Home hero i zaznaczonych kartach</string>
@@ -1339,19 +1327,6 @@
     <string name="trakt_setting_off">Wył.</string>
     <string name="trakt_watch_progress_trakt_selected">Źródło postępu oglądania ustawione na Trakt</string>
     <string name="trakt_watch_progress_nuvio_selected">Źródło postępu oglądania ustawione na Nuvio Sync</string>
-    <string name="trakt_comments_title">Komentarze</string>
-    <string name="trakt_comments_subtitle">Pokaż recenzje Trakt na stronach metadanych</string>
-    <string name="trakt_comments_dialog_title">Komentarze</string>
-    <string name="trakt_comments_dialog_subtitle">Wybierz, czy strony metadanych mają pokazywać recenzje Trakt gdy konto jest połączone.</string>
-    <string name="trakt_comments_now_shown">Recenzje Trakt na stronach metadanych są teraz widoczne</string>
-    <string name="trakt_comments_now_hidden">Recenzje Trakt na stronach metadanych są teraz ukryte</string>
-    <string name="trakt_more_like_this_source_title">Źródło „Podobne"</string>
-    <string name="trakt_more_like_this_source_subtitle">Wybierz skąd pobierane są rekomendacje na stronach szczegółów</string>
-    <string name="trakt_more_like_this_source_dialog_title">Źródło „Podobne"</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Wybierz źródło rekomendacji wyświetlanych na stronach szczegółów.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
 
     <string name="network_speed_test_run">Uruchom test prędkości</string>
     <string name="network_speed_test_running">Trwa test prędkości</string>
@@ -1429,8 +1404,6 @@
 
 
     <string name="detail_more_like_this_powered_by_tmdb">Na podstawie danych TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Na podstawie danych Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Na podstawie danych Simkl</string>
     <string name="library_filter_genre">Gatunek</string>
     <string name="library_filter_year">Rok</string>
     <string name="library_filter_watched">Obejrzane</string>
@@ -1961,13 +1934,6 @@
     <string name="collections_editor_tmdb_votes_min">Minimalna liczba głosów</string>
     <string name="collections_editor_tmdb_year">Rok</string>
     <string name="collections_editor_tmdb_year_helper">Użyj czterocyfrowego roku, np. 2024.</string>
-    <string name="detail_comments_episode_picker_subtitle">Wybierz odcinek, aby zobaczyć recenzje z Trakt</string>
-    <string name="detail_comments_episode_picker_title">Wybierz odcinek</string>
-    <string name="detail_comments_mode_episode">Odcinek</string>
-    <string name="detail_comments_mode_episode_change">Zmień odcinek (%1$s)</string>
-    <string name="detail_comments_mode_show">Serial</string>
-    <string name="detail_comments_subtitle_episode">Recenzje z Trakt dla S%1$dE%2$d</string>
-    <string name="episodes_open_comments">Otwórz komentarze odcinka</string>
     <string name="layout_classic_focus_gradient">Gradient zaznaczonego elementu</string>
     <string name="layout_classic_focus_gradient_sub">Wmieszaj kolory grafiki w prawą stronę klasycznego ekranu głównego.</string>
 
@@ -2534,7 +2500,6 @@
     <string name="trakt_library_error_paginated_fetch_failed">Stronicowane pobieranie Trakt nie powiodło się (%1$d)</string>
     <string name="trakt_library_error_fetch_list_items">Nie udało się pobrać elementów listy</string>
     <string name="trakt_related_error_request_failed">Żądanie powiązanych z Trakt nie powiodło się</string>
-    <string name="trakt_comments_error_request_failed">Żądanie komentarzy Trakt nie powiodło się</string>
 
     <string name="home_poster_lists_error_load_failed">Nie udało się załadować list</string>
     <string name="home_poster_lists_error_update_failed">Nie udało się zaktualizować list</string>

@@ -213,7 +213,6 @@
     <string name="episodes_mark_previous_watched">Označi prethodne u ovoj sezoni kao odgledane</string>
     <string name="episodes_mark_previous_seasons_watched">Označi prethodne sezone kao odgledane</string>
     <string name="episodes_play">Pusti</string>
-    <string name="episodes_open_comments">Otvori komentare epizode</string>
     <string name="play_manually">Pusti ručno</string>
     <string name="episodes_season_actions">Akcije za mezonu</string>
 
@@ -252,30 +251,10 @@
     <string name="detail_tab_more_like_this">Sličan sadržaj</string>
     <string name="detail_tab_trailer">Trejler</string>
     <string name="detail_more_like_this_powered_by_tmdb">Omogućio TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Omogućio Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Pokreće Simkl</string>
-    <string name="detail_comments_title">Komentari</string>
-    <string name="detail_comments_subtitle">Recenzije sa Trakt-a</string>
-    <string name="detail_comments_subtitle_episode">Recenzije sa Trakt-a za S%1$dE%2$d</string>
-    <string name="detail_comments_mode_show">Serija</string>
-    <string name="detail_comments_mode_episode">Epizoda</string>
-    <string name="detail_comments_mode_episode_change">Promeni epizodu (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Izaberite epizodu</string>
-    <string name="detail_comments_episode_picker_subtitle">Izaberite epizodu da biste videli njene Trakt recenzije</string>
     <string name="detail_section_network">Mreža</string>
     <string name="detail_section_production">Produkcija</string>
-    <string name="detail_comments_empty">Još nema dostupnih Trakt recenzija.</string>
-    <string name="detail_comments_error">Učitavanje Trakt recenzija trenutno nije moguće.</string>
     <string name="detail_trailer_loading">Učitavanje trejlera...</string>
     <string name="detail_trailer_error">Učitavanje trejlera trenutno nije moguće.</string>
-    <string name="detail_comments_spoiler_hidden">Recenzija sadrži spojler. Pritisnite OK da prikažete.</string>
-    <string name="detail_comments_reveal_spoiler">Prikaži spojler</string>
-    <string name="detail_comments_reveal_spoiler_hint">Pritisnite OK da prikažete spojler.</string>
-    <string name="detail_comments_back_hint">Kliknite nazad za zatvaranje</string>
-    <string name="detail_comments_badge_review">Recenzija</string>
-    <string name="detail_comments_badge_spoiler">Spojler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d sviđanja</string>
     <string name="tmdb_entity_kind_company">Produkcijska kuća</string>
     <string name="tmdb_entity_kind_network">Mreža</string>
     <string name="tmdb_entity_rail_popular">Popularno</string>
@@ -1592,19 +1571,6 @@
     <string name="trakt_unaired_hidden">Sakriveno</string>
     <string name="trakt_unaired_now_shown">Neemitovane sledeće epizode su sada prikazane</string>
     <string name="trakt_unaired_now_hidden">Neemitovane sledeće epizode su sada sakrivene</string>
-    <string name="trakt_comments_title">Komentari</string>
-    <string name="trakt_comments_subtitle">Prikaži Trakt recenzije na stranicama metapodataka</string>
-    <string name="trakt_comments_dialog_title">Komentari</string>
-    <string name="trakt_comments_dialog_subtitle">Izaberite da li stranice sa metapodacima treba da prikazuju Trakt recenzije kada je vaš nalog povezan.</string>
-    <string name="trakt_comments_now_shown">Trakt recenzije na stranicama metapodataka su sada prikazane</string>
-    <string name="trakt_comments_now_hidden">Trakt recenzije na stranicama metapodataka su sada sakrivene</string>
-    <string name="trakt_more_like_this_source_title">Izvor za "Sličan sadržaj"</string>
-    <string name="trakt_more_like_this_source_subtitle">Izaberite odakle dolaze preporuke na ekranima sa detaljima i ekranima nakon reprodukcije</string>
-    <string name="trakt_more_like_this_source_dialog_title">Izvor za "Sličan sadržaj"</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Izaberite izvor za preporuke prikazane na ekranima sa detaljima i ekranima nakon reprodukcije.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">Keširano</string>
     <string name="trakt_stat_movies">Filmovi</string>
     <string name="trakt_stat_shows">Serije</string>
@@ -3212,7 +3178,6 @@
 
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Trakt zahtev za srodni sadržaj nije uspeo</string>
-    <string name="trakt_comments_error_request_failed">Trakt zahtev za komentare nije uspeo</string>
     <string name="trakt_library_error_fetch_list_items">Preuzimanje stavki sa liste nije uspelo</string>
 
     <string name="watchlist_removed">Uklonjeno sa liste za gledanje</string>

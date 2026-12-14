@@ -199,7 +199,6 @@
     <string name="episodes_mark_previous_watched">将本季之前的剧集标记为已观看</string>
     <string name="episodes_mark_previous_seasons_watched">将前几季标记为已观看</string>
     <string name="episodes_play">播放</string>
-    <string name="episodes_open_comments">打开剧集评论</string>
     <string name="play_manually">手动播放</string>
     <string name="episodes_season_actions">季操作</string>
 
@@ -233,29 +232,10 @@
     <string name="detail_tab_more_like_this">更多类似内容</string>
     <string name="detail_tab_trailer">预告片</string>
     <string name="detail_more_like_this_powered_by_tmdb">由 TMDB 提供</string>
-    <string name="detail_more_like_this_powered_by_trakt">由 Trakt 提供</string>
-    <string name="detail_comments_title">评论</string>
-    <string name="detail_comments_subtitle">来自 Trakt 的评论</string>
-    <string name="detail_comments_subtitle_episode">来自 Trakt 对 S%1$dE%2$d 的评论</string>
-    <string name="detail_comments_mode_show">显示</string>
-    <string name="detail_comments_mode_episode">剧集</string>
-    <string name="detail_comments_mode_episode_change">切换剧集 (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">选择剧集</string>
-    <string name="detail_comments_episode_picker_subtitle">选择一集以查看其 Trakt 评论</string>
     <string name="detail_section_network">频道</string>
     <string name="detail_section_production">制作公司</string>
-    <string name="detail_comments_empty">暂无 Trakt 评论。</string>
-    <string name="detail_comments_error">目前无法加载 Trakt 评论。</string>
     <string name="detail_trailer_loading">正在加载预告片…</string>
     <string name="detail_trailer_error">目前无法加载预告片。</string>
-    <string name="detail_comments_spoiler_hidden">此评论包含剧透。按确认键以显示。</string>
-    <string name="detail_comments_reveal_spoiler">显示剧透</string>
-    <string name="detail_comments_reveal_spoiler_hint">按确认键以显示剧透。</string>
-    <string name="detail_comments_back_hint">点击返回键关闭</string>
-    <string name="detail_comments_badge_review">评论</string>
-    <string name="detail_comments_badge_spoiler">剧透</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d 个赞</string>
     <string name="tmdb_entity_kind_company">制作公司</string>
     <string name="tmdb_entity_kind_network">频道</string>
     <string name="tmdb_entity_rail_popular">热门</string>
@@ -1362,18 +1342,6 @@
     <string name="trakt_unaired_hidden">隐藏</string>
     <string name="trakt_unaired_now_shown">现在显示未播出的下一集</string>
     <string name="trakt_unaired_now_hidden">现在隐藏未播出的下一集</string>
-    <string name="trakt_comments_title">评论</string>
-    <string name="trakt_comments_subtitle">在元数据页面上显示 Trakt 评论</string>
-    <string name="trakt_comments_dialog_title">评论</string>
-    <string name="trakt_comments_dialog_subtitle">选择当您的账户已连接时，元数据页面是否应显示 Trakt 评论。</string>
-    <string name="trakt_comments_now_shown">现在显示元数据页面上的 Trakt 评论</string>
-    <string name="trakt_comments_now_hidden">现在隐藏元数据页面上的 Trakt 评论</string>
-    <string name="trakt_more_like_this_source_title">更多类似内容来源</string>
-    <string name="trakt_more_like_this_source_subtitle">选择详情和播放后画面上推荐内容的来源</string>
-    <string name="trakt_more_like_this_source_dialog_title">更多类似内容来源</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">选择详情和播放后画面上显示的推荐来源。</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_cached_label">已缓存</string>
     <string name="trakt_stat_movies">电影</string>
     <string name="trakt_stat_shows">节目</string>
@@ -2871,7 +2839,6 @@
 
     <!-- Trakt：相关 / 评论 / 列表项目错误备用文字 -->
     <string name="trakt_related_error_request_failed">Trakt 相关请求失败</string>
-    <string name="trakt_comments_error_request_failed">Trakt 评论请求失败</string>
     <string name="trakt_library_error_fetch_list_items">获取列表项目失败</string>
 
     <string name="watchlist_removed">已从观看列表移除</string>

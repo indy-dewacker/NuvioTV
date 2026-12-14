@@ -202,7 +202,6 @@
     <string name="episodes_mark_previous_watched">Eerdere afleveringen van dit seizoen als bekeken markeren</string>
     <string name="episodes_mark_previous_seasons_watched">Vorige seizoenen als bekeken markeren</string>
     <string name="episodes_play">Afspelen</string>
-    <string name="episodes_open_comments">Reacties op aflevering openen</string>
     <string name="play_manually">Handmatig afspelen</string>
     <string name="episodes_season_actions">Seizoensacties</string>
 
@@ -240,30 +239,10 @@
     <string name="detail_tab_more_like_this">Vergelijkbare titels</string>
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_more_like_this_powered_by_tmdb">Mogelijk gemaakt door TMDB</string>
-    <string name="detail_more_like_this_powered_by_trakt">Mogelijk gemaakt door Trakt</string>
-    <string name="detail_more_like_this_powered_by_simkl">Mogelijk gemaakt door Simkl</string>
-    <string name="detail_comments_title">Reacties</string>
-    <string name="detail_comments_subtitle">Recensies van Trakt</string>
-    <string name="detail_comments_subtitle_episode">Recensies van Trakt voor S%1$dA%2$d</string>
-    <string name="detail_comments_mode_show">Serie</string>
-    <string name="detail_comments_mode_episode">Aflevering</string>
-    <string name="detail_comments_mode_episode_change">Aflevering wijzigen (%1$s)</string>
-    <string name="detail_comments_episode_picker_title">Aflevering kiezen</string>
-    <string name="detail_comments_episode_picker_subtitle">Kies een aflevering om de Trakt-recensies te bekijken</string>
     <string name="detail_section_network">Netwerk</string>
     <string name="detail_section_production">Productie</string>
-    <string name="detail_comments_empty">Nog geen Trakt-recensies beschikbaar.</string>
-    <string name="detail_comments_error">Trakt-recensies konden nu niet worden geladen.</string>
     <string name="detail_trailer_loading">Trailer laden...</string>
     <string name="detail_trailer_error">De trailer kon nu niet worden geladen.</string>
-    <string name="detail_comments_spoiler_hidden">Recensie met spoiler. Druk op OK om te tonen.</string>
-    <string name="detail_comments_reveal_spoiler">Spoiler tonen</string>
-    <string name="detail_comments_reveal_spoiler_hint">Druk op OK om de spoiler te tonen.</string>
-    <string name="detail_comments_back_hint">Druk op terug om te sluiten</string>
-    <string name="detail_comments_badge_review">Recensie</string>
-    <string name="detail_comments_badge_spoiler">Spoiler</string>
-    <string name="detail_comments_badge_rating">%1$d/10</string>
-    <string name="detail_comments_likes">%1$d likes</string>
     <string name="tmdb_entity_kind_company">Productiebedrijf</string>
     <string name="tmdb_entity_kind_network">Netwerk</string>
     <string name="tmdb_entity_rail_popular">Populair</string>
@@ -1549,19 +1528,6 @@
     <string name="trakt_unaired_hidden">Verborgen</string>
     <string name="trakt_unaired_now_shown">Nog niet uitgezonden afleveringen in Volgende worden nu getoond</string>
     <string name="trakt_unaired_now_hidden">Nog niet uitgezonden afleveringen in Volgende worden nu verborgen</string>
-    <string name="trakt_comments_title">Reacties</string>
-    <string name="trakt_comments_subtitle">Toon Trakt-recensies op metadatapagina\'s</string>
-    <string name="trakt_comments_dialog_title">Reacties</string>
-    <string name="trakt_comments_dialog_subtitle">Kies of metadatapagina\'s Trakt-recensies tonen wanneer je account is verbonden.</string>
-    <string name="trakt_comments_now_shown">Trakt-recensies op metadatapagina\'s worden nu getoond</string>
-    <string name="trakt_comments_now_hidden">Trakt-recensies op metadatapagina\'s worden nu verborgen</string>
-    <string name="trakt_more_like_this_source_title">Bron voor Meer zoals dit</string>
-    <string name="trakt_more_like_this_source_subtitle">Kies waar aanbevelingen vandaan komen op de detailpagina en na afloop van het afspelen</string>
-    <string name="trakt_more_like_this_source_dialog_title">Bron voor Meer zoals dit</string>
-    <string name="trakt_more_like_this_source_dialog_subtitle">Kies de bron voor aanbevelingen op de detailpagina en na afloop van het afspelen.</string>
-    <string name="trakt_more_like_this_source_trakt">Trakt</string>
-    <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="trakt_cached_label">In cache</string>
     <string name="trakt_stat_movies">Films</string>
     <string name="trakt_stat_shows">Series</string>
@@ -3145,7 +3111,6 @@
 
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Trakt-verzoek voor gerelateerde titels mislukt</string>
-    <string name="trakt_comments_error_request_failed">Trakt-verzoek voor reacties mislukt</string>
     <string name="trakt_library_error_fetch_list_items">Kon de lijstitems niet ophalen</string>
 
     <string name="watchlist_removed">Verwijderd uit de kijklijst</string>
