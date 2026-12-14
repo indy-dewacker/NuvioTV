@@ -23,8 +23,6 @@ import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
-import com.nuvio.tv.data.simkl.rewatchedCatalogueEpisodesOf
-import com.nuvio.tv.data.simkl.simklHistoryRewatchWasRecorded
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaTrailer
 import com.nuvio.tv.domain.model.NextToWatch
@@ -111,8 +109,6 @@ class MetaDetailsViewModel @Inject constructor(
     private val metaDetailsSessionState: MetaDetailsSessionState,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
-    private val simklSyncRepository: com.nuvio.tv.data.simkl.SimklSyncRepository,
-    private val simklTrackingHistoryWriter: com.nuvio.tv.data.simkl.SimklTrackingHistoryWriter,
     aniListOwnership: com.nuvio.tv.data.anilist.AniListOwnership,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -195,47 +191,8 @@ class MetaDetailsViewModel @Inject constructor(
         }
         observeShowFullReleaseDate()
         observeHideUnreleasedContent()
-        observeRewatchRuns()
         loadMeta()
     }
-
-    /**
-     * Re-derives the play action when the account's rewatch runs change.
-     *
-     * A run is read from the account and can arrive after the screen has already computed the
-     * button, so without this the button would keep offering the old watch position until something
-     * else moved.
-     */
-    private fun observeRewatchRuns() {
-        viewModelScope.launch {
-            simklSyncRepository.state
-                .map { state -> state.snapshot.rewatchRuns }
-                .distinctUntilChanged()
-                .collectLatest { calculateNextToWatch() }
-        }
-    }
-
-    /**
-     * The episodes the running rewatch of the item has covered, for the marker the episode list draws.
-     *
-     * Only a run's own episodes are collected; without a run the set is empty and the list draws its
-     * marker exactly as it did before rewatches existed.
-     */
-    private fun refreshRewatchEpisodes() {
-        val snapshot = simklSyncRepository.state.value.snapshot
-        val run = rewatchRunFor(_uiState.value.meta?.id) ?: rewatchRunFor(_effectiveContentId.value)
-        val episodes = run
-            ?.let { active -> snapshot.rewatchSessions.rewatchedCatalogueEpisodesOf(active.contentId) }
-            .orEmpty()
-        _uiState.update { state ->
-            if (state.rewatchEpisodes == episodes) state else state.copy(rewatchEpisodes = episodes)
-        }
-    }
-
-    /** The rewatch run that matches a content id, if the account is in the middle of one. */
-    private fun rewatchRunFor(contentId: String?): com.nuvio.tv.core.tracking.RewatchRunPosition? =
-        simklSyncRepository.state.value.snapshot.rewatchRuns
-            .firstOrNull { run -> run.matches(contentId) }
 
     private fun observeHideUnreleasedContent() {
         viewModelScope.launch {
@@ -357,8 +314,6 @@ class MetaDetailsViewModel @Inject constructor(
             is MetaDetailsEvent.OnToggleEpisodeWatched -> toggleEpisodeWatched(event.video)
             MetaDetailsEvent.OnAniListUnmarkConfirmed -> confirmAniListUnmark()
             MetaDetailsEvent.OnAniListUnmarkCancelled -> aniListUnmarkGate.cancel()
-            is MetaDetailsEvent.OnMarkEpisodeRewatched -> markEpisodeRewatched(event.video)
-            is MetaDetailsEvent.OnUnmarkEpisodeRewatched -> unmarkEpisodeRewatched(event.video)
             is MetaDetailsEvent.OnMarkSeasonWatched -> markSeasonWatched(event.season)
             is MetaDetailsEvent.OnMarkSeasonUnwatched -> markSeasonUnwatched(event.season)
             is MetaDetailsEvent.OnMarkPreviousEpisodesWatched -> markPreviousEpisodesWatched(event.video)
@@ -972,7 +927,7 @@ class MetaDetailsViewModel @Inject constructor(
             loadEpisodeRatingsAsync(enriched)
         }
 
-        // Wait for remote progress provider (Simkl/Trakt) to finish initial load.
+        // Wait for remote progress provider to finish initial load.
         watchProgressRepository.observeRemoteProgressLoaded().first { it }
 
         // After remote is loaded, getAllEpisodeProgress may start with an onStart{emptyMap()}
@@ -1442,7 +1397,6 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private fun calculateNextToWatch() {
-        refreshRewatchEpisodes()
         val meta = _uiState.value.meta ?: return
         val progressMap = _uiState.value.episodeProgressMap
         val watchedEpisodes = _uiState.value.watchedEpisodes
@@ -1537,68 +1491,6 @@ class MetaDetailsViewModel @Inject constructor(
 
         val nonSpecialEpisodes = allEpisodes.filter { (it.season ?: 0) > 0 }
         val episodePool = if (nonSpecialEpisodes.isNotEmpty()) nonSpecialEpisodes else allEpisodes
-
-        // A rewatch run the user is following decides where Play goes while the canonical watch has
-        // not moved past the run's next step. A local mark of that step is part of the run and moves
-        // it forward, while an episode the user watched further after the run retires it. When the
-        // run has no episode after it, or the account holds no run for this series, the canonical
-        // position decides exactly as it does without a run.
-        val rewatchRun = rewatchRunFor(meta.id) ?: rewatchRunFor(_effectiveContentId.value)
-        if (rewatchRun != null) {
-            val showUnairedNextUp = watchProgressSettingsDataStore.showUnairedNextUp.first()
-            val expectedNext = nextEpisodeAfterRun(
-                episodes = episodePool,
-                run = rewatchRun,
-                showUnairedNextUp = showUnairedNextUp,
-            )
-            val latestMark = latestCompletedCanonicalMark(progressMap)
-            val action = rewatchRun.playActionFor(
-                expectedNextSeason = expectedNext?.season,
-                expectedNextEpisode = expectedNext?.episode,
-                latestMarkSeason = latestMark?.first,
-                latestMarkEpisode = latestMark?.second,
-                latestMarkedAtEpochMs = latestMark?.third ?: 0L,
-            )
-            val runEpisode = when (action) {
-                RewatchPlayAction.KEEP -> expectedNext
-                RewatchPlayAction.ADVANCE -> expectedNext?.let { next ->
-                    val advancedRun = rewatchRun.copy(
-                        seasonNumber = next.season ?: rewatchRun.seasonNumber,
-                        episodeNumber = next.episode ?: rewatchRun.episodeNumber,
-                        markedAtEpochMs = latestMark?.third ?: rewatchRun.markedAtEpochMs,
-                    )
-                    nextEpisodeAfterRun(episodePool, advancedRun, showUnairedNextUp)
-                }
-                RewatchPlayAction.REJECT -> null
-            }
-            if (runEpisode != null) {
-                // Starting the run's next episode does not throw away the position the user already
-                // reached in it: the player resumes from there, and the button says so.
-                val runProgress = runEpisode.season?.let { season ->
-                    runEpisode.episode?.let { episode -> progressMap[season to episode] }
-                }?.takeIf { progress -> shouldResumeProgress(progress) }
-                return NextToWatch(
-                    watchProgress = runProgress,
-                    isResume = runProgress != null,
-                    nextVideoId = runEpisode.id,
-                    nextSeason = runEpisode.season,
-                    nextEpisode = runEpisode.episode,
-                    displayText = if (runProgress != null) {
-                        localizedContext.getString(
-                            R.string.detail_btn_resume_episode,
-                            runEpisode.season,
-                            runEpisode.episode
-                        )
-                    } else {
-                        localizedContext.getString(
-                            R.string.detail_btn_next_episode,
-                            runEpisode.season,
-                            runEpisode.episode
-                        )
-                    }
-                )
-            }
-        }
 
         val useFurthestEpisode = watchProgressSettingsDataStore.nextUpFromFurthestEpisode.first()
         val latestSeriesProgress = if (useFurthestEpisode) {
@@ -2036,138 +1928,6 @@ class MetaDetailsViewModel @Inject constructor(
                 )
             }
 
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKey)
-            }
-        }
-    }
-
-    /**
-     * Writes an episode the account already watched into the open rewatch run.
-     *
-     * The mark goes through the same history write as a first watch; Simkl turns a mark of an
-     * already watched episode into a repeat viewing and pins the run the account holds. The local
-     * watched state does not change, so the episode stays watched after the mark.
-     */
-    private fun markEpisodeRewatched(video: Video) {
-        val meta = _uiState.value.meta ?: return
-        val season = video.season ?: return
-        val episode = video.episode ?: return
-        val pendingKey = episodePendingKey(video)
-        if (_uiState.value.episodeWatchedPendingKeys.contains(pendingKey)) return
-
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
-            }
-            runCatching {
-                // Only Simkl hears about this one: a rewatch is its concept, and the shared mark
-                // path would also write the viewing to Trakt or MDBList.
-                val media = buildTrackingMediaReference(
-                    contentType = meta.apiType,
-                    parentMetaId = _effectiveContentId.value,
-                    videoId = video.id,
-                    title = meta.name,
-                    releaseInfo = meta.releaseInfo,
-                    seasonNumber = season,
-                    episodeNumber = episode,
-                    episodeTitle = video.title
-                )
-                val result = simklTrackingHistoryWriter.addToHistory(
-                    profileId = profileManager.activeProfileId.value,
-                    // The user picked the rewatch action, so the write says so. The writer still
-                    // owns the mode and plan gate and pins the open run only where it can take one.
-                    items = listOf(TrackingHistoryItem(media = media, isRewatch = true))
-                )
-                check(result.notFoundCount == 0) { "Simkl did not match the episode" }
-                val rewatchStatus = result.resolutions
-                    .firstOrNull { resolution -> resolution.rewatchStatus != null }
-                    ?.rewatchStatus
-                    ?.trim()
-                    ?.lowercase()
-                when {
-                    simklHistoryRewatchWasRecorded(rewatchStatus, result.addedCount) -> showMessage(
-                        localizedContext.getString(R.string.detail_episode_marked_rewatched)
-                    )
-                    rewatchStatus == "too_soon" -> showMessage(
-                        message = localizedContext.getString(R.string.detail_rewatch_too_soon),
-                        isError = true
-                    )
-                    // A history write inside the 2-day gap can still echo the active session, so
-                    // the missing added episode, not the status alone, says it did not book it.
-                    else -> showMessage(
-                        message = localizedContext.getString(R.string.detail_rewatch_not_recorded),
-                        isError = true
-                    )
-                }
-            }.onFailure { error ->
-                showMessage(
-                    message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_episode_watched_failed),
-                    isError = true
-                )
-            }
-            // The writer reads the run this write opened or extended back from the sessions and
-            // adopts it, so a second full sync here would only duplicate that read.
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKey)
-            }
-        }
-    }
-
-    /**
-     * Drops the visible rewatch of an episode without touching its original watch.
-     *
-     * The removal names the rewatch session the episode belongs to, so Simkl deletes only that
-     * viewing. The writer reads the session from the account snapshot; when it cannot name one, no
-     * request is sent.
-     */
-    private fun unmarkEpisodeRewatched(video: Video) {
-        val meta = _uiState.value.meta ?: return
-        val season = video.season ?: return
-        val episode = video.episode ?: return
-        val pendingKey = episodePendingKey(video)
-        if (_uiState.value.episodeWatchedPendingKeys.contains(pendingKey)) return
-
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
-            }
-            runCatching {
-                val media = buildTrackingMediaReference(
-                    contentType = meta.apiType,
-                    parentMetaId = _effectiveContentId.value,
-                    videoId = video.id,
-                    title = meta.name,
-                    releaseInfo = meta.releaseInfo,
-                    seasonNumber = season,
-                    episodeNumber = episode,
-                    episodeTitle = video.title
-                )
-                val result = simklTrackingHistoryWriter.removeRewatchFromHistory(
-                    profileId = profileManager.activeProfileId.value,
-                    items = listOf(media)
-                )
-                check(result != null && result.notFoundCount == 0) {
-                    "Simkl did not find the rewatch to remove"
-                }
-                // The committed receipt dropped the episode from the running session; re-read the
-                // set so the original watch loses its R marker at once.
-                refreshRewatchEpisodes()
-                showMessage(localizedContext.getString(R.string.detail_episode_marked_not_rewatched))
-            }.onFailure { error ->
-                showMessage(
-                    message = error.message ?: context.getString(R.string.detail_error_update_episode_watched_failed),
-                    isError = true
-                )
-            }
-            // The removed viewing is not gone from the snapshot until a read sees it; re-deriving
-            // only re-reads what is already stored.
-            runCatching {
-                delay(1_500)
-                simklSyncRepository.refresh(TrackingRefreshIntent.USER_INITIATED)
-            }.onFailure { error ->
-                Log.w(TAG, "Could not refresh Simkl after a rewatch removal", error)
-            }
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKey)
             }

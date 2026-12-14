@@ -12,8 +12,6 @@ import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
-import com.nuvio.tv.data.simkl.SimklSyncRepository
-import com.nuvio.tv.data.simkl.SimklSyncState
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
@@ -99,8 +97,6 @@ class MetaDetailsViewModelMoreLikeThisTest {
         every { backgroundTrailer.pendingTransfer(any()) } returns null
         val trailerPool = mockk<com.nuvio.tv.core.player.TrailerPlayerPool>(relaxed = true)
         every { trailerPool.peekHandoff(any()) } returns null
-        val simklSyncRepository = mockk<SimklSyncRepository>(relaxed = true)
-        every { simklSyncRepository.state } returns MutableStateFlow(SimklSyncState())
         val traktSettingsDataStore = mockk<TraktSettingsDataStore>(relaxed = true)
         val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true)
         every { layoutPreferenceDataStore.preferExternalMetaAddonDetail } returns MutableStateFlow(false)
@@ -134,8 +130,6 @@ class MetaDetailsViewModelMoreLikeThisTest {
             metaDetailsSessionState = mockk(relaxed = true),
             watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager),
             posterOptions = mockk(relaxed = true),
-            simklSyncRepository = simklSyncRepository,
-            simklTrackingHistoryWriter = mockk(relaxed = true),
             aniListOwnership = mockk<AniListOwnership>(relaxed = true),
             savedStateHandle = SavedStateHandle(mapOf("itemId" to META.id, "itemType" to "series"))
         )

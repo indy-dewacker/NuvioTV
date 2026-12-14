@@ -4,17 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingProviderId
-import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.TrackingRatings
 import com.nuvio.tv.data.local.TraktAuthDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.mdblist.MdbListAuthStore
-import com.nuvio.tv.data.simkl.SimklAnimeIdPreference
-import com.nuvio.tv.data.simkl.SimklAuthRepository
-import com.nuvio.tv.data.simkl.SimklRewatchMode
-import com.nuvio.tv.data.simkl.SimklSyncRepository
-import com.nuvio.tv.data.simkl.coerceSimklWatchedThresholdPercent
-import com.nuvio.tv.data.simkl.isSimklRewatchModeSelectable
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,31 +18,9 @@ import kotlinx.coroutines.launch
 
 data class TrackingSettingsUiState(
     val connectedProviderIds: Set<TrackingProviderId> = emptySet(),
-    val simklAnimeIdPreference: SimklAnimeIdPreference = SimklAnimeIdPreference.DEFAULT,
-    /**
-     * Rewatch recording is off until the user asks for it, exactly as on mobile: Simkl creates
-     * rewatch sessions only when the app opts in, and a default that writes them would change what
-     * the account holds without being asked.
-     */
-    val simklRewatchMode: SimklRewatchMode = SimklRewatchMode.Default,
-    val simklWatchedThresholdPercent: Int =
-        TraktSettingsDataStore.DEFAULT_SIMKL_WATCHED_THRESHOLD_PERCENT,
     val ratingSource: TrackingProviderId? = null,
     val availableRatingSources: List<TrackingProviderId> = emptyList(),
     val isReady: Boolean = false
-)
-
-/**
- * The Simkl preferences the tracking screen shows, read as one value.
- *
- * Held together because `combine` is overloaded only up to five flows: five screen state flows plus
- * the rewatch preferences are too many for one call, so the Simkl preferences are combined in an
- * inner `combine` and enter the outer one as a single value.
- */
-internal data class SimklTrackingPreferences(
-    val animeIdPreference: SimklAnimeIdPreference = SimklAnimeIdPreference.DEFAULT,
-    val rewatchMode: SimklRewatchMode = SimklRewatchMode.Default,
-    val watchedThresholdPercent: Int = TraktSettingsDataStore.DEFAULT_SIMKL_WATCHED_THRESHOLD_PERCENT
 )
 
 /**
@@ -63,16 +33,12 @@ internal data class SimklTrackingPreferences(
  */
 internal fun trackingSettingsUiState(
     connectedProviderIds: Set<TrackingProviderId>?,
-    simklPreferences: SimklTrackingPreferences,
     ratingSource: TrackingProviderId? = null,
     availableRatingSources: (Set<TrackingProviderId>) -> List<TrackingProviderId> = { emptyList() }
 ): TrackingSettingsUiState {
     if (connectedProviderIds == null) return TrackingSettingsUiState()
     return TrackingSettingsUiState(
         connectedProviderIds = connectedProviderIds,
-        simklAnimeIdPreference = simklPreferences.animeIdPreference,
-        simklRewatchMode = simklPreferences.rewatchMode,
-        simklWatchedThresholdPercent = simklPreferences.watchedThresholdPercent,
         ratingSource = ratingSource?.takeIf { it in connectedProviderIds },
         availableRatingSources = availableRatingSources(connectedProviderIds),
         isReady = true
@@ -81,54 +47,28 @@ internal fun trackingSettingsUiState(
 
 @HiltViewModel
 class TrackingSettingsViewModel @Inject constructor(
-    private val settingsDataStore: TraktSettingsDataStore,
-    private val simklSyncRepository: SimklSyncRepository,
     private val trackingRatings: TrackingRatings,
     traktAuthDataStore: TraktAuthDataStore,
-    private val simklAuthRepository: SimklAuthRepository,
     mdbListAuth: MdbListAuthStore,
     profiles: ProfileManager
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(TrackingSettingsUiState())
     val uiState: StateFlow<TrackingSettingsUiState> = _uiState.asStateFlow()
 
-    /**
-     * Set when the user picked a rewatch mode the account plan cannot record.
-     *
-     * Deliberately outside [uiState]: that state is built again from the combined flows on every
-     * emission, so a flag in it would close the dialog on the first message from the sync.
-     */
-    private val _rewatchUpgradeRequested = MutableStateFlow(false)
-    val rewatchUpgradeRequested: StateFlow<Boolean> = _rewatchUpgradeRequested.asStateFlow()
-
     init {
         viewModelScope.launch {
-            val connected = combine(traktAuthDataStore.state, simklAuthRepository.state, mdbListAuth.state, profiles.activeProfileId) { trakt, simkl, mdblist, profileId ->
+            val connected = combine(traktAuthDataStore.state, mdbListAuth.state, profiles.activeProfileId) { trakt, mdblist, profileId ->
                 if (mdblist.scope.profileId != profileId) null else buildSet<TrackingProviderId> {
                     if (trakt.isAuthenticated) add(TrackingProviderId.TRAKT)
-                    if (simkl.isAuthenticated) add(TrackingProviderId.SIMKL)
                     if (mdblist.isAuthenticated) add(TrackingProviderId.MDBLIST)
                 }
             }
-            val simklPreferences = combine(
-                settingsDataStore.simklAnimeIdPreference,
-                settingsDataStore.simklRewatchMode,
-                settingsDataStore.simklWatchedThresholdPercent
-            ) { animeIdPreference, rewatchMode, watchedThresholdPercent ->
-                SimklTrackingPreferences(
-                    animeIdPreference = animeIdPreference,
-                    rewatchMode = rewatchMode,
-                    watchedThresholdPercent = watchedThresholdPercent
-                )
-            }
             combine(
                 connected,
-                simklPreferences,
                 trackingRatings.source
-            ) { connectedProviderIds, preferences, ratingSource ->
+            ) { connectedProviderIds, ratingSource ->
                 trackingSettingsUiState(
                     connectedProviderIds = connectedProviderIds,
-                    simklPreferences = preferences,
                     ratingSource = ratingSource,
                     availableRatingSources = trackingRatings::availableSources
                 )
@@ -141,61 +81,6 @@ class TrackingSettingsViewModel @Inject constructor(
     fun selectRatingSource(source: TrackingProviderId?) {
         viewModelScope.launch {
             trackingRatings.setSource(source)
-        }
-    }
-
-    fun selectSimklAnimeIdPreference(preference: SimklAnimeIdPreference) {
-        viewModelScope.launch {
-            settingsDataStore.setSimklAnimeIdPreference(preference)
-            simklSyncRepository.invalidateProjections(preference)
-        }
-    }
-
-    /**
-     * Applies a rewatch mode, but only once the account plan is known to allow it.
-     *
-     * Simkl records rewatches for Pro and VIP accounts only, so the plan is read at the moment the
-     * mode is picked instead of at the first write: a mode the account cannot act on would look
-     * saved and do nothing. `OFF` needs no plan and is never refused, which is what keeps the way
-     * back always open.
-     *
-     * TV has no `LocalUriHandler`, which mobile uses to open the page with the Pro offer. The
-     * ViewModel therefore only says the plan is not enough and the screen shows a dialog with the link.
-     */
-    fun setSimklRewatchMode(mode: SimklRewatchMode) {
-        viewModelScope.launch {
-            if (mode != SimklRewatchMode.OFF) {
-                val plan = simklAuthRepository.ensurePlanLoaded()
-                if (!isSimklRewatchModeSelectable(mode, plan)) {
-                    _rewatchUpgradeRequested.value = true
-                    return@launch
-                }
-            }
-            settingsDataStore.setSimklRewatchMode(mode)
-            // The runs on the Continue Watching row follow the mode right away instead of at the next
-            // sync: the sessions the app already read are re-derived, and turning rewatches off drops
-            // the row's runs with them.
-            simklSyncRepository.refreshRewatchRuns()
-            if (mode != SimklRewatchMode.OFF &&
-                !simklSyncRepository.state.value.snapshot.rewatchSessionsComplete
-            ) {
-                // Only a snapshot whose sessions were never read needs the cold read; a complete one
-                // already holds them. The refresh runs on the repository's own scope, so leaving this
-                // screen cannot cancel it.
-                simklSyncRepository.refreshAsync(TrackingRefreshIntent.USER_INITIATED)
-            }
-        }
-    }
-
-    fun dismissRewatchUpgrade() {
-        _rewatchUpgradeRequested.value = false
-    }
-
-    fun setSimklWatchedThresholdPercent(percent: Int) {
-        viewModelScope.launch {
-            settingsDataStore.setSimklWatchedThresholdPercent(
-                coerceSimklWatchedThresholdPercent(percent)
-            )
         }
     }
 }

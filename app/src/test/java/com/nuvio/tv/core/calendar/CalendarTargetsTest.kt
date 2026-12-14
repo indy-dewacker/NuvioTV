@@ -64,36 +64,21 @@ class CalendarTargetsTest {
     }
 
     @Test
-    fun `simkl library statuses order the library and leave out paused and dropped series`() {
+    fun `library series are followed newest listed first and after the watch history`() {
         val targets = calendarTargets(
             library = listOf(
-                libraryEntry("tt-completed", listedAt = 60, status = "simkl:status:completed"),
-                libraryEntry("tt-plan", listedAt = 50, status = "simkl:status:plantowatch"),
-                libraryEntry("tt-hold", listedAt = 40, status = "simkl:status:hold"),
-                libraryEntry("tt-dropped", listedAt = 30, status = "simkl:status:dropped"),
-                libraryEntry("tt-watching", listedAt = 10, status = "simkl:status:watching"),
-                libraryEntry("tt-plain", listedAt = 20)
+                libraryEntry("tt-old", listedAt = 10),
+                libraryEntry("tt-new", listedAt = 30),
+                libraryEntry("tt-mid", listedAt = 20),
+                libraryEntry("tt-dropped", listedAt = 40)
             ),
             progress = listOf(progress("tt-dropped", lastWatched = now - day)),
-            nowMs = now
-        )
-
-        assertEquals(listOf("tt-watching", "tt-plain", "tt-plan", "tt-completed"), targets.map { it.contentId })
-    }
-
-    @Test
-    fun `completed simkl series come after the watch history`() {
-        val targets = calendarTargets(
-            library = listOf(
-                libraryEntry("tt-completed", listedAt = 30, status = "simkl:status:completed"),
-                libraryEntry("tt-watching", listedAt = 10, status = "simkl:status:watching")
-            ),
-            progress = emptyList(),
             nowMs = now,
+            isDropped = { it == "tt-dropped" },
             seeds = listOf(progress("tt-history", lastWatched = now - 200 * day))
         )
 
-        assertEquals(listOf("tt-watching", "tt-history", "tt-completed"), targets.map { it.contentId })
+        assertEquals(listOf("tt-new", "tt-mid", "tt-old", "tt-history"), targets.map { it.contentId })
     }
 
     @Test

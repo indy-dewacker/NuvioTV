@@ -12,8 +12,6 @@ import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
-import com.nuvio.tv.data.simkl.SimklSyncRepository
-import com.nuvio.tv.data.simkl.SimklSyncState
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.PosterShape
@@ -166,8 +164,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
         // A relaxed mock's generic StateFlow.value is an erased Object, so every StateFlow the
         // ViewModel reads by value gets a real one; otherwise init throws on Dispatchers.Main and the
         // next coroutine test in the JVM fails with UncaughtExceptionsBeforeTest.
-        val simklSyncRepository = mockk<SimklSyncRepository>(relaxed = true)
-        every { simklSyncRepository.state } returns MutableStateFlow(SimklSyncState())
         val traktSettingsDataStore = mockk<TraktSettingsDataStore>(relaxed = true)
         // A real holder: its updateWithValidation default argument reads a field a mock leaves null.
         val watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager)
@@ -201,8 +197,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
             metaDetailsSessionState = mockk(relaxed = true),
             watchedSeriesStateHolder = watchedSeriesStateHolder,
             posterOptions = mockk(relaxed = true),
-            simklSyncRepository = simklSyncRepository,
-            simklTrackingHistoryWriter = mockk(relaxed = true),
             aniListOwnership = RuleOwnership(useAniListForAnime),
             savedStateHandle = SavedStateHandle(mapOf("itemId" to PARENT, "itemType" to "series"))
         )

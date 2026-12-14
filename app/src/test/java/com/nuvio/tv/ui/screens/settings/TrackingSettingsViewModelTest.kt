@@ -6,12 +6,7 @@ import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRatings
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktAuthState
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.mdblist.MdbListTestHarness
-import com.nuvio.tv.data.simkl.SimklAnimeIdPreference
-import com.nuvio.tv.data.simkl.SimklAuthRepository
-import com.nuvio.tv.data.simkl.SimklAuthState
-import com.nuvio.tv.data.simkl.SimklRewatchMode
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +22,7 @@ import org.junit.Test
 /**
  * What the tracking screen state does with the values it is handed.
  *
- * The state is built by a pure function, so the rewatch preferences and the source fallback can be
+ * The state is built by a pure function, so the source fallback can be
  * checked without a data store or a running screen: the combine that reads the store needs coroutines
  * and a device, this does not.
  */
@@ -45,20 +40,12 @@ class TrackingSettingsViewModelTest {
         harness.connected()
         val activeProfile = MutableStateFlow(1)
         val profiles = mockk<ProfileManager> { every { activeProfileId } returns activeProfile }
-        val settings = mockk<TraktSettingsDataStore> {
-            every { simklAnimeIdPreference } returns MutableStateFlow(SimklAnimeIdPreference.DEFAULT)
-            every { simklRewatchMode } returns MutableStateFlow(SimklRewatchMode.Default)
-            every { simklWatchedThresholdPercent } returns MutableStateFlow(
-                TraktSettingsDataStore.DEFAULT_SIMKL_WATCHED_THRESHOLD_PERCENT
-            )
-        }
         val trakt = mockk<TraktAuthDataStore> { every { state } returns flowOf(TraktAuthState()) }
-        val simkl = mockk<SimklAuthRepository> { every { state } returns MutableStateFlow(SimklAuthState()) }
         val ratings = mockk<TrackingRatings> {
             every { source } returns MutableStateFlow(null)
             every { availableSources(any()) } returns emptyList()
         }
-        val viewModel = TrackingSettingsViewModel(settings, mockk(), ratings, trakt, simkl, harness.store, profiles)
+        val viewModel = TrackingSettingsViewModel(ratings, trakt, harness.store, profiles)
         runCurrent()
         assertEquals(setOf(TrackingProviderId.MDBLIST), viewModel.uiState.value.connectedProviderIds)
         activeProfile.value = 2
@@ -70,47 +57,13 @@ class TrackingSettingsViewModelTest {
     }
 
     @Test
-    fun `rewatch settings reach the state exactly as they are stored`() {
-        val state = trackingSettingsUiState(
-            connectedProviderIds = setOf(TrackingProviderId.SIMKL),
-            simklPreferences = SimklTrackingPreferences(
-                animeIdPreference = SimklAnimeIdPreference.MAL,
-                rewatchMode = SimklRewatchMode.SEMI_AUTOMATIC,
-                watchedThresholdPercent = 92
-            )
-        )
-
-        assertEquals(SimklAnimeIdPreference.MAL, state.simklAnimeIdPreference)
-        assertEquals(SimklRewatchMode.SEMI_AUTOMATIC, state.simklRewatchMode)
-        assertEquals(92, state.simklWatchedThresholdPercent)
-        assertTrue(state.isReady)
-    }
-
-    @Test
-    fun `rewatch defaults stay off on the threshold mobile ships`() {
-        val state = trackingSettingsUiState(
-            connectedProviderIds = emptySet(),
-            simklPreferences = SimklTrackingPreferences()
-        )
-
-        // Off is the default on both platforms. A device that never opened this screen must not
-        // start writing rewatch sessions into the account.
-        assertEquals(SimklRewatchMode.OFF, state.simklRewatchMode)
-        assertEquals(
-            TraktSettingsDataStore.DEFAULT_SIMKL_WATCHED_THRESHOLD_PERCENT,
-            state.simklWatchedThresholdPercent
-        )
-    }
-
-    @Test
     fun `connected providers are reported as connected`() {
         val state = trackingSettingsUiState(
-            connectedProviderIds = setOf(TrackingProviderId.TRAKT, TrackingProviderId.SIMKL),
-            simklPreferences = SimklTrackingPreferences()
+            connectedProviderIds = setOf(TrackingProviderId.TRAKT, TrackingProviderId.ANILIST)
         )
 
         assertEquals(
-            setOf(TrackingProviderId.TRAKT, TrackingProviderId.SIMKL),
+            setOf(TrackingProviderId.TRAKT, TrackingProviderId.ANILIST),
             state.connectedProviderIds
         )
     }
