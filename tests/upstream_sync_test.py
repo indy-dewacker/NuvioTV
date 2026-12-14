@@ -154,6 +154,22 @@ class UpstreamSyncTest(unittest.TestCase):
         self.assertEqual(before, self.repo.git("worktree", "list"))
         self.assertEqual("", self.repo.git("status", "--porcelain"))
 
+    def test_apply_check_clean_patch_editing_existing_lf_file(self):
+        self.repo.git("config", "core.autocrlf", "false")
+        lf = Path(self.root) / "app" / "lf.txt"
+        lf.write_bytes(b"one\ntwo\nthree\n")
+        self.repo.git("add", "-A")
+        self.repo.git("commit", "-m", "lf file")
+        base = self.repo.git("rev-parse", "HEAD")
+        self.repo.git("checkout", "-b", "up2")
+        lf.write_bytes(b"one\nTWO\nthree\n")
+        self.repo.git("add", "-A")
+        self.repo.git("commit", "-m", "edit lf")
+        head = self.repo.git("rev-parse", "HEAD")
+        self.repo.git("checkout", "main")
+        unit = {"pr": 3, "base": base, "head": head}
+        self.assertEqual({"status": "clean"}, us.apply_check(self.root, unit))
+
     def test_select_orders_fixes_before_features_and_caps(self):
         units = [{"pr": n, "kind": "feature" if n % 3 == 0 else "fix"} for n in range(1, 13)]
         result = us.select(units, 10)

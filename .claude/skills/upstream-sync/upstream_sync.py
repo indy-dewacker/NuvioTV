@@ -265,19 +265,21 @@ def render_digest(borderline, overflow, filed):
 
 def apply_check(repo, unit):
     """Dry-run the PR diff in a throwaway worktree; the worktree is always removed."""
-    diff = git(repo, "diff", "--binary", unit["base"], unit["head"]).stdout
+    # bytes end to end: text mode would translate line endings on Windows and break the patch
+    diff = subprocess.run(["git", "diff", "--binary", unit["base"], unit["head"]], cwd=repo,
+                          capture_output=True, check=True).stdout
     tmp = tempfile.mkdtemp(prefix="upstream-sync-")
     tree = os.path.join(tmp, "tree")
     try:
         git(repo, "worktree", "add", "--detach", tree, "HEAD")
         result = subprocess.run(
             ["git", "apply", "--check", "-"], cwd=tree, input=diff, capture_output=True,
-            text=True, encoding="utf-8", errors="replace",
         )
+        stderr = result.stderr.decode("utf-8", errors="replace")
         if result.returncode == 0:
             return {"status": "clean"}
         files = []
-        for line in result.stderr.splitlines():
+        for line in stderr.splitlines():
             match = re.match(r"error: patch failed: (.+?):\d+$", line) or \
                 re.match(r"error: (.+?): (patch does not apply|does not exist in index|already exists in working directory)", line)
             if match and match.group(1) not in files:
