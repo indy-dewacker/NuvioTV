@@ -10,7 +10,6 @@ import com.nuvio.tv.data.anilist.isAniListOwned
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.TraktSettingsDataStore
-import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.data.simkl.SimklAuthRepository
@@ -174,7 +173,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
         val simklAuthRepository = mockk<SimklAuthRepository>(relaxed = true)
         every { simklAuthRepository.state } returns MutableStateFlow(SimklAuthState())
         val traktSettingsDataStore = mockk<TraktSettingsDataStore>(relaxed = true)
-        every { traktSettingsDataStore.watchProgressSource } returns MutableStateFlow(WatchProgressSource.TRAKT)
         // A real holder: its updateWithValidation default argument reads a field a mock leaves null.
         val watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager)
         // loadMeta reads these with first(), which throws on a relaxed mock's empty flow.

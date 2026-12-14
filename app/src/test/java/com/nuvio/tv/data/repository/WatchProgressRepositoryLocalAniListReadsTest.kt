@@ -11,7 +11,6 @@ import com.nuvio.tv.data.anilist.FakeAniListOwnership
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
-import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
@@ -166,7 +165,6 @@ class WatchProgressRepositoryLocalAniListReadsTest {
 
         val progressPreferences = WatchProgressPreferences(factory, profileManager)
         val traktSettings = mockk<TraktSettingsDataStore>(relaxed = true)
-        every { traktSettings.watchProgressSource } returns MutableStateFlow(WatchProgressSource.NUVIO_SYNC)
         val authManager = mockk<AuthManager>(relaxed = true)
         every { authManager.isAuthenticated } returns false
         val layoutPreferences = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true)

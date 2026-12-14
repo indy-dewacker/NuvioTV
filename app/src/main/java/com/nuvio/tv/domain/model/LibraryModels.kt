@@ -56,13 +56,6 @@ data class LibraryEntry(
     }
 }
 
-enum class LibrarySourceMode {
-    LOCAL,
-    TRAKT,
-    SIMKL,
-    MDBLIST
-}
-
 enum class LibraryListPrivacy(val apiValue: String) {
     PRIVATE("private"),
     LINK("link"),

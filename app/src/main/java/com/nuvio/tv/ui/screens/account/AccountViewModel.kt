@@ -695,11 +695,7 @@ class AccountViewModel @Inject constructor(
             addonRepository.isSyncingFromRemote = false
 
             val isTraktConnected = traktAuthDataStore.isEffectivelyAuthenticated.first()
-            val shouldUseSupabaseWatchProgressSync = watchProgressSyncService.shouldUseSupabaseWatchProgressSync(profileId)
-            Log.d(
-                "AccountViewModel",
-                "pullRemoteData: isTraktConnected=$isTraktConnected shouldUseSupabaseWatchProgressSync=$shouldUseSupabaseWatchProgressSync"
-            )
+            Log.d("AccountViewModel", "pullRemoteData: isTraktConnected=$isTraktConnected")
             if (!isTraktConnected) {
                 watchProgressRepository.isSyncingFromRemote = true
                 val progressResult = watchProgressSyncService.syncDeltaFromRemote(profileId).getOrElse { throw it }
@@ -734,7 +730,7 @@ class AccountViewModel @Inject constructor(
                     Log.d("AccountViewModel", "pullRemoteData: detected unsynced watched items, pushing")
                     watchedItemsSyncService.pushToRemote(profileId)
                 }
-            } else if (shouldUseSupabaseWatchProgressSync) {
+            } else {
                 watchProgressRepository.isSyncingFromRemote = true
                 val progressResult = watchProgressSyncService.syncDeltaFromRemote(profileId).getOrElse { throw it }
                 watchProgressRepository.hasCompletedInitialPull = true

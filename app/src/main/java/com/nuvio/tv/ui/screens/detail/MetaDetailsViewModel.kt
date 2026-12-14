@@ -23,15 +23,11 @@ import com.nuvio.tv.data.repository.TraktRelatedService
 import com.nuvio.tv.data.repository.parseContentIds
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.LibraryEntryInput
-import com.nuvio.tv.domain.model.LibrarySourceMode
-import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
-import com.nuvio.tv.core.tracking.TrackingMembershipRemovalConfirmation
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.data.simkl.rewatchedCatalogueEpisodesOf
 import com.nuvio.tv.data.simkl.simklHistoryRewatchWasRecorded
-import com.nuvio.tv.core.tracking.toggleTrackingMembershipSelection
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaTrailer
 import com.nuvio.tv.domain.model.NextToWatch
@@ -163,7 +159,6 @@ class MetaDetailsViewModel @Inject constructor(
     private var nextToWatchJob: Job? = null
     private var commentsJob: Job? = null
     private var commentsLoadMoreJob: Job? = null
-    private var pendingDefaultLibraryToggle: LibraryEntryInput? = null
 
     private var trailerDelayMs = 7000L
     private var trailerAutoplayEnabled = false
@@ -367,7 +362,6 @@ class MetaDetailsViewModel @Inject constructor(
         _uiState.value.meta?.let { meta ->
             metaDetailsSessionState.putNextToWatch(
                 profileId = profileManager.activeProfileId.value,
-                progressSource = traktSettingsDataStore.watchProgressSource.value.name,
                 contentId = _effectiveContentId.value,
                 contentType = meta.apiType,
                 nextToWatch = nextToWatch
@@ -447,12 +441,6 @@ class MetaDetailsViewModel @Inject constructor(
             is MetaDetailsEvent.OnMarkSeasonUnwatched -> markSeasonUnwatched(event.season)
             is MetaDetailsEvent.OnMarkPreviousEpisodesWatched -> markPreviousEpisodesWatched(event.video)
             is MetaDetailsEvent.OnMarkPreviousSeasonsWatched -> markPreviousSeasonsWatched(event.season)
-            MetaDetailsEvent.OnLibraryLongPress -> openListPicker()
-            is MetaDetailsEvent.OnPickerMembershipToggled -> togglePickerMembership(event.listKey)
-            MetaDetailsEvent.OnPickerSave -> savePickerMembership()
-            MetaDetailsEvent.OnPickerDismiss -> dismissListPicker()
-            MetaDetailsEvent.OnRemovalConfirmed -> confirmPickerRemoval()
-            MetaDetailsEvent.OnRemovalCancelled -> cancelPickerRemoval()
             is MetaDetailsEvent.OnShowMessage -> showMessage(event.message, event.isError)
             MetaDetailsEvent.OnClearMessage -> clearMessage()
             MetaDetailsEvent.OnLifecyclePause -> handleLifecyclePause()
@@ -460,45 +448,6 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private fun observeLibraryState() {
-        viewModelScope.launch {
-            libraryRepository.sourceMode
-                .distinctUntilChanged()
-                .collectLatest { sourceMode ->
-                    _uiState.update { state ->
-                        if (state.librarySourceMode == sourceMode) {
-                            state
-                        } else {
-                            state.copy(librarySourceMode = sourceMode)
-                        }
-                    }
-                }
-        }
-
-        viewModelScope.launch {
-            libraryRepository.membershipListTabs
-                .distinctUntilChanged()
-                .collectLatest { tabs ->
-                _uiState.update { state ->
-                    val selectedMembership = state.pickerMembership
-                    val filteredMembership = if (selectedMembership.isEmpty()) {
-                        selectedMembership
-                    } else {
-                        tabs.associate { tab -> tab.key to (selectedMembership[tab.key] == true) }
-                    }
-                    if (state.libraryListTabs == tabs &&
-                        state.pickerMembership == filteredMembership
-                    ) {
-                        state
-                    } else {
-                        state.copy(
-                            libraryListTabs = tabs,
-                            pickerMembership = filteredMembership
-                        )
-                    }
-                }
-            }
-        }
-
         // Observe library/watchlist on the *same* (id, type) pair that
         // `toggleLibrary` writes via `meta.toLibraryEntryInput()`. Falling back
         // to navigation (itemId, itemType) until meta loads keeps the button
@@ -1102,7 +1051,6 @@ class MetaDetailsViewModel @Inject constructor(
         syncEffectiveContentId(enriched)
         val cachedNextToWatch = metaDetailsSessionState.getNextToWatch(
             profileId = profileManager.activeProfileId.value,
-            progressSource = traktSettingsDataStore.watchProgressSource.value.name,
             contentId = _effectiveContentId.value,
             contentType = enriched.apiType
         )?.resolveForMeta(enriched)
@@ -2349,12 +2297,7 @@ class MetaDetailsViewModel @Inject constructor(
     private fun shouldResumeProgress(progress: WatchProgress): Boolean = progress.isInProgress()
 
     private fun toggleLibrary() {
-        if (
-            _uiState.value.defaultLibraryTogglePending ||
-            _uiState.value.removalConfirmations.isNotEmpty()
-        ) {
-            return
-        }
+        if (_uiState.value.defaultLibraryTogglePending) return
         val meta = _uiState.value.meta ?: return
         viewModelScope.launch {
             val input = meta.toLibraryEntryInput()
@@ -2363,18 +2306,7 @@ class MetaDetailsViewModel @Inject constructor(
             _uiState.update { it.copy(defaultLibraryTogglePending = true) }
             runCatching {
                 libraryRepository.toggleDefault(input)
-            }.onSuccess { result ->
-                if (result.requiresRemovalConfirmation) {
-                    pendingDefaultLibraryToggle = input
-                    _uiState.update {
-                        it.copy(
-                            defaultLibraryTogglePending = false,
-                            removalConfirmations = result.requiredRemovalConfirmations
-                        )
-                    }
-                    return@onSuccess
-                }
-                pendingDefaultLibraryToggle = null
+            }.onSuccess {
                 _uiState.update { it.copy(defaultLibraryTogglePending = false) }
                 val message = if (wasInLibrary || wasInWatchlist) {
                     localizedContext.getString(R.string.detail_removed_from_library)
@@ -2383,7 +2315,6 @@ class MetaDetailsViewModel @Inject constructor(
                 }
                 showMessage(message)
             }.onFailure { error ->
-                pendingDefaultLibraryToggle = null
                 _uiState.update { it.copy(defaultLibraryTogglePending = false) }
                 showMessage(
                     message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed),
@@ -2391,213 +2322,6 @@ class MetaDetailsViewModel @Inject constructor(
                 )
             }
         }
-    }
-
-    private fun openListPicker() {
-        val meta = _uiState.value.meta ?: return
-        viewModelScope.launch {
-            _uiState.update { it.copy(pickerPending = true, pickerError = null) }
-            runCatching {
-                val snapshot = libraryRepository.getMembershipSnapshot(meta.toLibraryEntryInput())
-                _uiState.update {
-                    it.copy(
-                        showListPicker = true,
-                        pickerMembership = snapshot.listMembership,
-                        pickerPending = false,
-                        pickerError = null
-                    )
-                }
-            }.onFailure { error ->
-                _uiState.update {
-                    it.copy(
-                        pickerPending = false,
-                        pickerError = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_load_lists_failed),
-                        showListPicker = false
-                    )
-                }
-                showMessage(error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_load_lists_failed), isError = true)
-            }
-        }
-    }
-
-    private fun togglePickerMembership(listKey: String) {
-        _uiState.update { current ->
-            val updatedMembership = toggleTrackingMembershipSelection(
-                tabs = current.libraryListTabs,
-                membership = current.pickerMembership,
-                listKey = listKey,
-                contentType = current.meta?.apiType
-            ) ?: return@update current
-            current.copy(
-                pickerMembership = updatedMembership,
-                pickerError = null
-            )
-        }
-    }
-
-    private fun savePickerMembership() {
-        if (_uiState.value.pickerPending) return
-        val meta = _uiState.value.meta ?: return
-
-        viewModelScope.launch {
-            _uiState.update { it.copy(pickerPending = true, pickerError = null) }
-            runCatching {
-                libraryRepository.applyMembershipChanges(
-                    item = meta.toLibraryEntryInput(),
-                    changes = ListMembershipChanges(
-                        desiredMembership = _uiState.value.pickerMembership
-                    )
-                )
-            }.onSuccess { result ->
-                if (result.requiresRemovalConfirmation) {
-                    pendingDefaultLibraryToggle = null
-                    _uiState.update {
-                        it.copy(
-                            pickerPending = false,
-                            removalConfirmations = result.requiredRemovalConfirmations
-                        )
-                    }
-                } else {
-                    completePickerSave()
-                }
-            }.onFailure { error ->
-                _uiState.update {
-                    it.copy(
-                        pickerPending = false,
-                        pickerError = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed)
-                    )
-                }
-                showMessage(error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed), isError = true)
-            }
-        }
-    }
-
-    private fun dismissListPicker() {
-        pendingDefaultLibraryToggle = null
-        _uiState.update {
-            it.copy(
-                showListPicker = false,
-                pickerPending = false,
-                pickerError = null,
-                defaultLibraryTogglePending = false,
-                removalConfirmations = emptyList()
-            )
-        }
-    }
-
-    private fun confirmPickerRemoval() {
-        if (_uiState.value.pickerPending || _uiState.value.defaultLibraryTogglePending) return
-        val meta = _uiState.value.meta ?: return
-        val confirmations = _uiState.value.removalConfirmations
-        if (confirmations.isEmpty()) return
-        val defaultToggle = pendingDefaultLibraryToggle
-        if (defaultToggle != null) {
-            confirmDefaultLibraryRemoval(defaultToggle, confirmations)
-            return
-        }
-        viewModelScope.launch {
-            _uiState.update { it.copy(pickerPending = true) }
-            runCatching {
-                libraryRepository.applyMembershipChanges(
-                    item = meta.toLibraryEntryInput(),
-                    changes = ListMembershipChanges(_uiState.value.pickerMembership),
-                    confirmedRemovalProviders = confirmations.mapTo(linkedSetOf(), TrackingMembershipRemovalConfirmation::providerId)
-                )
-            }.onSuccess { result ->
-                if (result.requiresRemovalConfirmation) {
-                    _uiState.update {
-                        it.copy(
-                            pickerPending = false,
-                            removalConfirmations = result.requiredRemovalConfirmations
-                        )
-                    }
-                } else {
-                    completePickerSave()
-                }
-            }.onFailure { error ->
-                _uiState.update {
-                    it.copy(
-                        pickerPending = false,
-                        removalConfirmations = emptyList(),
-                        pickerError = error.message
-                            ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed)
-                    )
-                }
-            }
-        }
-    }
-
-    private fun confirmDefaultLibraryRemoval(
-        input: LibraryEntryInput,
-        confirmations: List<TrackingMembershipRemovalConfirmation>
-    ) {
-        viewModelScope.launch {
-            _uiState.update { it.copy(defaultLibraryTogglePending = true) }
-            runCatching {
-                libraryRepository.toggleDefault(
-                    item = input,
-                    confirmedRemovalProviders = confirmations.mapTo(
-                        linkedSetOf(),
-                        TrackingMembershipRemovalConfirmation::providerId
-                    )
-                )
-            }.onSuccess { result ->
-                if (result.requiresRemovalConfirmation) {
-                    _uiState.update {
-                        it.copy(
-                            defaultLibraryTogglePending = false,
-                            removalConfirmations = result.requiredRemovalConfirmations
-                        )
-                    }
-                } else {
-                    pendingDefaultLibraryToggle = null
-                    _uiState.update {
-                        it.copy(
-                            defaultLibraryTogglePending = false,
-                            removalConfirmations = emptyList()
-                        )
-                    }
-                    showMessage(localizedContext.getString(R.string.detail_removed_from_library))
-                }
-            }.onFailure { error ->
-                pendingDefaultLibraryToggle = null
-                _uiState.update {
-                    it.copy(
-                        defaultLibraryTogglePending = false,
-                        removalConfirmations = emptyList()
-                    )
-                }
-                showMessage(
-                    message = error.message
-                        ?: context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed),
-                    isError = true
-                )
-            }
-        }
-    }
-
-    private fun cancelPickerRemoval() {
-        pendingDefaultLibraryToggle = null
-        _uiState.update {
-            it.copy(
-                defaultLibraryTogglePending = false,
-                removalConfirmations = emptyList()
-            )
-        }
-    }
-
-    private fun completePickerSave() {
-        pendingDefaultLibraryToggle = null
-        _uiState.update {
-            it.copy(
-                pickerPending = false,
-                showListPicker = false,
-                pickerError = null,
-                defaultLibraryTogglePending = false,
-                removalConfirmations = emptyList()
-            )
-        }
-        showMessage(localizedContext.getString(R.string.detail_lists_updated))
     }
 
     private fun toggleMovieWatched() {

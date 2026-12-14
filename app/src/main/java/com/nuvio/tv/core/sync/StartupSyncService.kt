@@ -12,7 +12,6 @@ import com.nuvio.tv.data.repository.AddonRepositoryImpl
 import com.nuvio.tv.data.repository.LibraryRepositoryImpl
 import com.nuvio.tv.data.repository.WatchProgressRepositoryImpl
 import com.nuvio.tv.domain.model.AuthState
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,12 +20,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.coroutines.coroutineContext
@@ -318,11 +317,7 @@ class StartupSyncService @Inject constructor(
                     )
                 }
                 "watched_items" -> {
-                    if (watchProgressSyncService.shouldUseSupabaseWatchProgressSync(profileId)) {
-                        pullWatchedItemsDelta(profileId = profileId, pushUnsynced = false)
-                    } else {
-                        watchProgressRepository.hasCompletedInitialWatchedItemsPull = true
-                    }
+                    pullWatchedItemsDelta(profileId = profileId, pushUnsynced = false)
                 }
                 "profile_settings" -> {
                     profileSettingsSyncService.pullCurrentProfileFromRemote()
@@ -411,26 +406,13 @@ class StartupSyncService @Inject constructor(
         if (authManager.authState.value !is AuthState.FullAccount) return false
 
         val profileId = profileManager.activeProfileId.value
-        val shouldUseSupabaseWatchProgressSync = watchProgressSyncService.shouldUseSupabaseWatchProgressSync(profileId)
-        Log.d(
-            TAG,
-            "Periodic watch state pull: profile=$profileId shouldUseSupabaseWatchProgressSync=$shouldUseSupabaseWatchProgressSync"
-        )
-
-        if (shouldUseSupabaseWatchProgressSync) {
-            val watchedItemsSucceeded = pullWatchedItemsDelta(profileId)
-            val watchProgressSucceeded = syncWatchProgressDelta(
-                profileId = profileId,
-                pushUnsynced = true,
-                failureMessage = "Periodic watch progress pull failed"
-            ).isSuccess
-            return watchedItemsSucceeded && watchProgressSucceeded
-        } else {
-            watchProgressRepository.hasCompletedInitialPull = true
-            watchProgressRepository.hasCompletedInitialWatchedItemsPull = true
-            Log.d(TAG, "Skipping periodic Supabase watch state pull for profile $profileId because a tracking provider is active")
-            return true
-        }
+        val watchedItemsSucceeded = pullWatchedItemsDelta(profileId)
+        val watchProgressSucceeded = syncWatchProgressDelta(
+            profileId = profileId,
+            pushUnsynced = true,
+            failureMessage = "Periodic watch progress pull failed"
+        ).isSuccess
+        return watchedItemsSucceeded && watchProgressSucceeded
     }
 
     private suspend fun pullPeriodicLibrary(): Boolean {
@@ -561,25 +543,14 @@ class StartupSyncService @Inject constructor(
 
             Log.d(TAG, "Pulling remote data for profile $profileId")
             pullBroadRemoteData(profileId, includeProfileSettings) {
-                val shouldUseSupabaseWatchProgressSync = watchProgressSyncService.shouldUseSupabaseWatchProgressSync(profileId)
-                Log.d(
-                    TAG,
-                    "Watch progress sync: shouldUseSupabaseWatchProgressSync=$shouldUseSupabaseWatchProgressSync"
-                )
-                if (shouldUseSupabaseWatchProgressSync) {
-                    // Watched items and progress live in separate stores, so they pull side by side.
-                    coroutineScope {
-                        launch { pullWatchedItemsSnapshot(profileId) }
-                        syncWatchProgressSnapshot(
-                            profileId = profileId,
-                            pushUnsynced = true,
-                            failureMessage = "Failed to sync watch progress, continuing"
-                        )
-                    }
-                } else {
-                    watchProgressRepository.hasCompletedInitialPull = true
-                    watchProgressRepository.hasCompletedInitialWatchedItemsPull = true
-                    Log.d(TAG, "Skipping Supabase watched items and watch progress for profile $profileId because a tracking provider is active")
+                // Watched items and progress live in separate stores, so they pull side by side.
+                coroutineScope {
+                    launch { pullWatchedItemsSnapshot(profileId) }
+                    syncWatchProgressSnapshot(
+                        profileId = profileId,
+                        pushUnsynced = true,
+                        failureMessage = "Failed to sync watch progress, continuing"
+                    )
                 }
             }
             startupSyncPreferences.markFullPull(
@@ -605,24 +576,13 @@ class StartupSyncService @Inject constructor(
         try {
             Log.d(TAG, "Running warm remote sync for profile $profileId")
             pullBroadRemoteData(profileId, includeProfileSettings) {
-                val shouldUseSupabaseWatchProgressSync = watchProgressSyncService.shouldUseSupabaseWatchProgressSync(profileId)
-                Log.d(
-                    TAG,
-                    "Warm watch progress sync: shouldUseSupabaseWatchProgressSync=$shouldUseSupabaseWatchProgressSync"
-                )
-                if (shouldUseSupabaseWatchProgressSync) {
-                    coroutineScope {
-                        launch { pullWatchedItemsDelta(profileId) }
-                        syncWatchProgressDelta(
-                            profileId = profileId,
-                            pushUnsynced = true,
-                            failureMessage = "Failed to sync warm watch progress, continuing"
-                        )
-                    }
-                } else {
-                    watchProgressRepository.hasCompletedInitialPull = true
-                    watchProgressRepository.hasCompletedInitialWatchedItemsPull = true
-                    Log.d(TAG, "Skipping warm Supabase watch progress sync for profile $profileId because a tracking provider is active")
+                coroutineScope {
+                    launch { pullWatchedItemsDelta(profileId) }
+                    syncWatchProgressDelta(
+                        profileId = profileId,
+                        pushUnsynced = true,
+                        failureMessage = "Failed to sync warm watch progress, continuing"
+                    )
                 }
             }
             startupSyncPreferences.markFullPull(
@@ -667,25 +627,20 @@ class StartupSyncService @Inject constructor(
 
         coroutineScope {
             val libraryJob = async {
-                val isTrackingLibrary = libraryRepository.sourceMode.first() != LibrarySourceMode.LOCAL
-                if (!isTrackingLibrary) {
-                    libraryRepository.isSyncingFromRemote = true
-                    try {
-                        val result = librarySyncService.syncFromRemote(profileId).getOrElse { throw it }
-                        libraryRepository.hasCompletedInitialPull = true
-                        Log.d(
-                            TAG,
-                            "Library sync completed profile=$profileId snapshot=${result.usedSnapshot} " +
-                                "upserts=${result.appliedUpserts} deletes=${result.appliedDeletes}"
-                        )
-                    } catch (e: Exception) {
-                        Log.e(TAG, "Failed to pull library, continuing with other syncs", e)
-                        libraryRepository.hasCompletedInitialPull = true
-                    } finally {
-                        libraryRepository.isSyncingFromRemote = false
-                    }
-                } else {
+                libraryRepository.isSyncingFromRemote = true
+                try {
+                    val result = librarySyncService.syncFromRemote(profileId).getOrElse { throw it }
                     libraryRepository.hasCompletedInitialPull = true
+                    Log.d(
+                        TAG,
+                        "Library sync completed profile=$profileId snapshot=${result.usedSnapshot} " +
+                            "upserts=${result.appliedUpserts} deletes=${result.appliedDeletes}"
+                    )
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to pull library, continuing with other syncs", e)
+                    libraryRepository.hasCompletedInitialPull = true
+                } finally {
+                    libraryRepository.isSyncingFromRemote = false
                 }
             }
 
@@ -801,13 +756,6 @@ class StartupSyncService @Inject constructor(
     }
 
     private suspend fun pullNuvioLibrary(profileId: Int): Boolean {
-        val isTrackingLibrary = libraryRepository.sourceMode.first() != LibrarySourceMode.LOCAL
-        if (isTrackingLibrary) {
-            libraryRepository.hasCompletedInitialPull = true
-            Log.d(TAG, "Skipping Nuvio library pull for profile $profileId because a tracking library provider is active")
-            return true
-        }
-
         libraryRepository.isSyncingFromRemote = true
         return try {
             val result = librarySyncService.syncFromRemote(profileId).getOrElse { throw it }

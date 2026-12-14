@@ -13,7 +13,6 @@ class MetaDetailsSessionStateTest {
 
         state.putNextToWatch(
             profileId = 2,
-            progressSource = "trakt",
             contentId = " TT123 ",
             contentType = "Series",
             nextToWatch = nextToWatch
@@ -23,7 +22,6 @@ class MetaDetailsSessionStateTest {
             nextToWatch,
             state.getNextToWatch(
                 profileId = 2,
-                progressSource = "TRAKT",
                 contentId = "tt123",
                 contentType = "series"
             )
@@ -31,19 +29,17 @@ class MetaDetailsSessionStateTest {
     }
 
     @Test
-    fun `next to watch cache is isolated by profile and source`() {
+    fun `next to watch cache is isolated by profile`() {
         val state = MetaDetailsSessionState()
 
         state.putNextToWatch(
             profileId = 1,
-            progressSource = "TRAKT",
             contentId = "tt123",
             contentType = "series",
             nextToWatch = nextToWatch("Play S1E1")
         )
 
-        assertNull(state.getNextToWatch(2, "TRAKT", "tt123", "series"))
-        assertNull(state.getNextToWatch(1, "SIMKL", "tt123", "series"))
+        assertNull(state.getNextToWatch(2, "tt123", "series"))
     }
 
     private fun nextToWatch(label: String) = NextToWatch(

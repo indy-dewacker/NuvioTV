@@ -16,20 +16,17 @@ import org.junit.Test
 
 class RoutedTrackingProgressProviderTest {
 
-    private val simkl = FakeProgressProvider(TrackingProviderId.SIMKL)
     private val aniList = FakeProgressProvider(TrackingProviderId.ANILIST)
-    private val routed = RoutedTrackingProgressProvider(simkl, aniList, ::isAniListId)
+    private val routed = RoutedTrackingProgressProvider(aniList, ::isAniListId)
 
     @Test
-    fun `isWatched asks AniList for an AniList id and Simkl for any other`() = runBlocking {
-        aniList.watchedIds.value = setOf(ANIME)
-        simkl.watchedIds.value = setOf(SHOW)
+    fun `isWatched asks AniList for an AniList id and no tracker for any other`() = runBlocking {
+        aniList.watchedIds.value = setOf(ANIME, SHOW)
 
         assertTrue(routed.isWatched(ANIME, null, 1, 3).first())
-        assertTrue(routed.isWatched(SHOW, null, 1, 1).first())
+        assertFalse(routed.isWatched(SHOW, null, 1, 1).first())
 
         assertEquals(listOf("isWatched:$ANIME"), aniList.calls)
-        assertEquals(listOf("isWatched:$SHOW"), simkl.calls)
     }
 
     @Test
@@ -37,151 +34,80 @@ class RoutedTrackingProgressProviderTest {
         routed.isWatched("mal:16498", "kitsu:7442:3", 1, 3).first()
 
         assertEquals(listOf("isWatched:mal:16498"), aniList.calls)
-        assertEquals(emptyList<String>(), simkl.calls)
     }
 
     @Test
     fun `a kitsu video id whose AniList parent was seen goes to AniList`() = runBlocking {
         aniList.watchedByVideoId = true
-        simkl.watchedByVideoId = false
         routed.isWatched("mal:16498", "kitsu:7442:3", 1, 3).first()
 
         assertEquals(true, routed.isWatchedByVideoId("kitsu:7442:5", 5))
         assertTrue("byVideoId:kitsu:7442:5" in aniList.calls)
-        assertFalse(simkl.calls.any { it.startsWith("byVideoId") })
     }
 
     @Test
-    fun `an unknown kitsu video id gets null and reaches neither provider`() {
+    fun `an unknown kitsu video id and a non-kitsu one get null and reach no tracker`() {
         aniList.watchedByVideoId = true
-        simkl.watchedByVideoId = true
 
         assertNull(routed.isWatchedByVideoId("kitsu:9999:1", 1))
-        assertEquals(emptyList<String>(), aniList.calls)
-        assertEquals(emptyList<String>(), simkl.calls)
-    }
-
-    @Test
-    fun `a non-kitsu video id goes to the base`() {
-        simkl.watchedByVideoId = true
-
-        assertEquals(true, routed.isWatchedByVideoId("tt0903747:1:2", 2))
+        assertNull(routed.isWatchedByVideoId("tt0903747:1:2", 2))
         assertEquals(emptyList<String>(), aniList.calls)
     }
 
     @Test
-    fun `watched show episodes take AniList's anime and the base's everything else`() = runBlocking {
-        simkl.showEpisodes = mapOf(
-            ANIME to setOf(1 to 1),
-            SHOW to setOf(1 to 1, 1 to 2)
+    fun `watched show episodes carry only AniList's anime`() = runBlocking {
+        aniList.showEpisodes = mapOf(
+            ANIME to (1..12).map { 1 to it }.toSet(),
+            SHOW to setOf(1 to 1)
         )
-        aniList.showEpisodes = mapOf(ANIME to (1..12).map { 1 to it }.toSet())
 
         val merged = routed.watchedShowEpisodes()
 
-        assertEquals(setOf(ANIME, SHOW), merged.keys)
+        assertEquals(setOf(ANIME), merged.keys)
         assertEquals(12, merged.getValue(ANIME).size)
-        assertTrue((1 to 12) in merged.getValue(ANIME))
-        assertEquals(setOf(1 to 1, 1 to 2), merged.getValue(SHOW))
     }
 
     @Test
-    fun `next up seeds drop the base's anime seeds and add AniList's`() = runBlocking {
-        simkl.seeds.value = listOf(progress(ANIME, lastWatched = 1L), progress(SHOW, lastWatched = 2L))
-        aniList.seeds.value = listOf(progress(ANIME, lastWatched = 3L))
+    fun `aggregates carry only the AniList-owned entries`() = runBlocking {
+        aniList.seeds.value = listOf(progress(ANIME, 3L), progress(SHOW, 4L))
+        aniList.progress.value = listOf(progress(ANIME, 3L), progress(SHOW, 4L))
+        aniList.items.value = listOf(watched("anilist:9"), watched(SHOW))
+        aniList.watchedIds.value = setOf("tt0000001", "mal:3", "anilist:2")
 
-        val seeds = routed.nextUpSeeds.first()
-
-        assertEquals(listOf(SHOW to 2L, ANIME to 3L), seeds.map { it.contentId to it.lastWatched })
+        assertEquals(listOf(ANIME), routed.nextUpSeeds.first().map { it.contentId })
+        assertEquals(listOf(ANIME), routed.allProgress.first().map { it.contentId })
+        assertEquals(listOf("anilist:9"), routed.watchedItems.first().map { it.contentId })
+        assertEquals(setOf("mal:3", "anilist:2"), routed.watchedMovieIds.first())
+        assertEquals(setOf("mal:3", "anilist:2"), routed.reportedWatchedMovieIds.first())
     }
 
     @Test
-    fun `watched movie ids drop the base's mal and anilist ids and add AniList's`() = runBlocking {
-        simkl.watchedIds.value = setOf("tt0000001", "mal:1", "anilist:2")
-        aniList.watchedIds.value = setOf("mal:3")
+    fun `refresh reaches AniList`() = runBlocking {
+        routed.refresh(TrackingRefreshIntent.USER_INITIATED)
 
-        assertEquals(setOf("tt0000001", "mal:3"), routed.watchedMovieIds.first())
-    }
-
-    @Test
-    fun `reported watched ids carry AniList's reports, not the base's anime reports`() = runBlocking {
-        simkl.watchedIds.value = setOf("tt0000001", "mal:1")
-        aniList.watchedIds.value = setOf("mal:3")
-
-        assertEquals(setOf("tt0000001", "mal:3"), routed.reportedWatchedMovieIds.first())
-    }
-
-    @Test
-    fun `all progress and watched items are merged the same way`() = runBlocking {
-        simkl.progress.value = listOf(progress(ANIME, 1L), progress(SHOW, 2L))
-        aniList.progress.value = listOf(progress(ANIME, 3L))
-        simkl.items.value = listOf(watched(ANIME), watched(SHOW))
-        aniList.items.value = listOf(watched("anilist:9"))
-
-        assertEquals(listOf(SHOW to 2L, ANIME to 3L), routed.allProgress.first().map { it.contentId to it.lastWatched })
-        assertEquals(listOf(SHOW, "anilist:9"), routed.watchedItems.first().map { it.contentId })
-    }
-
-    @Test
-    fun `refresh reaches both providers even when one fails`() = runBlocking {
-        simkl.refreshFailure = IllegalStateException("simkl down")
-        aniList.refreshDelayMs = 50
-
-        val error = runCatching { routed.refresh(TrackingRefreshIntent.USER_INITIATED) }.exceptionOrNull()
-
-        assertEquals("simkl down", error?.message)
         assertEquals(listOf("refresh", "refreshed"), aniList.calls)
-        assertEquals(listOf("refresh"), simkl.calls)
     }
 
     @Test
-    fun `remote progress is loaded once both have loaded`() = runBlocking {
-        simkl.loaded.value = true
-        aniList.loaded.value = false
-        assertFalse(routed.remoteProgressLoaded.first())
-
-        aniList.loaded.value = true
-        assertTrue(routed.remoteProgressLoaded.first())
-    }
-
-    @Test
-    fun `optimistic writes reach only the owner`() {
+    fun `optimistic writes reach AniList only for an AniList-owned item`() {
         routed.applyOptimisticRemoval(ANIME, 1, 8)
         routed.applyOptimisticProgress(progress(SHOW, 1L), quiet = false)
+        routed.applyOptimisticProgress(progress("mal:1535", 1L), quiet = false)
 
-        assertEquals(listOf("optimisticRemoval:$ANIME"), aniList.calls)
-        assertEquals(listOf("optimisticProgress:$SHOW"), simkl.calls)
+        assertEquals(listOf("optimisticRemoval:$ANIME", "optimisticProgress:mal:1535"), aniList.calls)
     }
 
     @Test
-    fun `clearing optimistic state clears both`() {
-        routed.clearOptimistic()
-
-        assertEquals(listOf("clearOptimistic"), aniList.calls)
-        assertEquals(listOf("clearOptimistic"), simkl.calls)
-    }
-
-    @Test
-    fun `per-content calls go to the owner`() = runBlocking {
-        aniList.hidden = setOf(ANIME)
-        simkl.hidden = setOf(SHOW)
+    fun `per-content calls reach AniList only for an AniList-owned item`() = runBlocking {
+        aniList.hidden = setOf(ANIME, SHOW)
         assertTrue(routed.isHiddenFromProgress(ANIME))
-        assertTrue(routed.isHiddenFromProgress(SHOW))
+        assertFalse(routed.isHiddenFromProgress(SHOW))
 
         routed.removeProgress(ANIME, 1, 2)
-        routed.normalizeParentContentId(SHOW, null)
+        routed.removeProgress(SHOW, 1, 2)
+        assertEquals(SHOW, routed.normalizeParentContentId(SHOW, null))
 
         assertEquals(listOf("hidden:$ANIME", "remove:$ANIME"), aniList.calls)
-        assertEquals(listOf("hidden:$SHOW", "normalize:$SHOW"), simkl.calls)
-    }
-
-    @Test
-    fun `source-wide settings are the base's`() = runBlocking {
-        simkl.threshold = 80.0
-        aniList.threshold = 50.0
-
-        assertEquals(TrackingProviderId.SIMKL, routed.providerId)
-        assertEquals(80.0, routed.completionThresholdPercent(null)!!, 0.0)
     }
 
     private class FakeProgressProvider(override val providerId: TrackingProviderId) : TrackingProgressProvider {

@@ -10,7 +10,6 @@ import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.data.simkl.SimklAnimeIdPreference
 import com.nuvio.tv.data.simkl.SimklRewatchMode
 import com.nuvio.tv.data.simkl.coerceSimklWatchedThresholdPercent
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -18,25 +17,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import javax.inject.Singleton
-
-enum class WatchProgressSource {
-    TRAKT,
-    SIMKL,
-    MDBLIST,
-    NUVIO_SYNC;
-
-    companion object {
-        fun fromStorage(value: String?): WatchProgressSource {
-            return entries.firstOrNull { it.name == value } ?: TRAKT
-        }
-    }
-}
 
 enum class MoreLikeThisSourcePreference {
     TRAKT,
@@ -56,8 +41,6 @@ class TraktSettingsDataStore @Inject constructor(
         const val DEFAULT_CONTINUE_WATCHING_DAYS_CAP = 60
         const val DEFAULT_SHOW_UNAIRED_NEXT_UP = true
         const val DEFAULT_SHOW_META_COMMENTS = true
-        val DEFAULT_WATCH_PROGRESS_SOURCE = WatchProgressSource.TRAKT
-        val DEFAULT_LIBRARY_SOURCE_MODE = LibrarySourceMode.TRAKT
         val DEFAULT_MORE_LIKE_THIS_SOURCE = MoreLikeThisSourcePreference.TRAKT
         const val MIN_CONTINUE_WATCHING_DAYS_CAP = 7
         const val MAX_CONTINUE_WATCHING_DAYS_CAP = 365
@@ -74,10 +57,6 @@ class TraktSettingsDataStore @Inject constructor(
     private val showUnairedNextUpKey = booleanPreferencesKey("show_unaired_next_up")
     private val nextUpFromFurthestEpisodeKey = booleanPreferencesKey("next_up_from_furthest_episode")
     private val showMetaCommentsKey = booleanPreferencesKey("show_meta_comments")
-    private val watchProgressSourceKey = stringPreferencesKey("watch_progress_source")
-    private val librarySourceModeKey = stringPreferencesKey("library_source_mode")
-    private val rememberedWatchProgressSourceKey = stringPreferencesKey("remembered_watch_progress_source")
-    private val rememberedLibrarySourceModeKey = stringPreferencesKey("remembered_library_source_mode")
     private val moreLikeThisSourceKey = stringPreferencesKey("more_like_this_source")
     private val simklAnimeIdPreferenceKey = stringPreferencesKey("simkl_anime_id_preference")
     /*
@@ -123,20 +102,6 @@ class TraktSettingsDataStore @Inject constructor(
         factory.get(pid, FEATURE).data.map { prefs ->
             prefs[showMetaCommentsKey] ?: DEFAULT_SHOW_META_COMMENTS
         }
-    }
-
-    val watchProgressSource: StateFlow<WatchProgressSource> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.map { prefs ->
-            WatchProgressSource.fromStorage(prefs[watchProgressSourceKey])
-        }
-    }.stateIn(scope, SharingStarted.Eagerly, DEFAULT_WATCH_PROGRESS_SOURCE)
-
-    suspend fun getWatchProgressSource(profileId: Int): WatchProgressSource =
-        WatchProgressSource.fromStorage(store(profileId).data.first()[watchProgressSourceKey])
-
-    suspend fun getLibrarySourceMode(profileId: Int): LibrarySourceMode {
-        val stored = store(profileId).data.first()[librarySourceModeKey]
-        return LibrarySourceMode.entries.firstOrNull { it.name == stored } ?: DEFAULT_LIBRARY_SOURCE_MODE
     }
 
     suspend fun setContinueWatchingDaysCap(days: Int) {
@@ -196,55 +161,6 @@ class TraktSettingsDataStore @Inject constructor(
     suspend fun setShowMetaComments(enabled: Boolean) {
         store().edit { prefs ->
             prefs[showMetaCommentsKey] = enabled
-        }
-    }
-
-    suspend fun setWatchProgressSource(
-        source: WatchProgressSource,
-        profileId: Int = profileManager.activeProfileId.value
-    ) {
-        store(profileId).edit { prefs ->
-            prefs[watchProgressSourceKey] = source.name
-        }
-    }
-
-    val librarySourceMode: Flow<LibrarySourceMode> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.map { prefs ->
-            val stored = prefs[librarySourceModeKey]
-            LibrarySourceMode.entries.firstOrNull { it.name == stored } ?: DEFAULT_LIBRARY_SOURCE_MODE
-        }
-    }
-
-    suspend fun setLibrarySourceMode(
-        mode: LibrarySourceMode,
-        profileId: Int = profileManager.activeProfileId.value
-    ) {
-        store(profileId).edit { prefs ->
-            prefs[librarySourceModeKey] = mode.name
-        }
-    }
-
-    suspend fun getRememberedWatchProgressSource(profileId: Int): WatchProgressSource? {
-        val stored = store(profileId).data.first()[rememberedWatchProgressSourceKey]
-        return WatchProgressSource.entries.firstOrNull { it.name == stored }
-    }
-
-    suspend fun setRememberedWatchProgressSource(source: WatchProgressSource?, profileId: Int) {
-        store(profileId).edit { prefs ->
-            if (source == null) prefs.remove(rememberedWatchProgressSourceKey)
-            else prefs[rememberedWatchProgressSourceKey] = source.name
-        }
-    }
-
-    suspend fun getRememberedLibrarySourceMode(profileId: Int): LibrarySourceMode? {
-        val stored = store(profileId).data.first()[rememberedLibrarySourceModeKey]
-        return LibrarySourceMode.entries.firstOrNull { it.name == stored }
-    }
-
-    suspend fun setRememberedLibrarySourceMode(mode: LibrarySourceMode?, profileId: Int) {
-        store(profileId).edit { prefs ->
-            if (mode == null) prefs.remove(rememberedLibrarySourceModeKey)
-            else prefs[rememberedLibrarySourceModeKey] = mode.name
         }
     }
 
