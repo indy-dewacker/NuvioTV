@@ -104,7 +104,7 @@ class TrackingNextUpSeedPolicyTest {
         season: Int,
         episode: Int,
         lastWatched: Long,
-        source: String = WatchProgress.SOURCE_SIMKL_PLAYBACK
+        source: String = WatchProgress.SOURCE_REMOTE_PLAYBACK
     ) = WatchProgress(
         contentId = contentId,
         contentType = "series",

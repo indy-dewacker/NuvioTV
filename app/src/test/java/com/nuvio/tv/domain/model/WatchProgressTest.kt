@@ -92,7 +92,7 @@ class WatchProgressTest {
             position = 0,
             duration = 0,
             progressPercent = 90f,
-            source = WatchProgress.SOURCE_SIMKL_PLAYBACK,
+            source = WatchProgress.SOURCE_REMOTE_PLAYBACK,
             isProviderPlaybackPosition = true
         )
 
@@ -110,7 +110,7 @@ class WatchProgressTest {
             position = 0,
             duration = 0,
             progressPercent = 96f,
-            source = WatchProgress.SOURCE_SIMKL_PLAYBACK,
+            source = WatchProgress.SOURCE_REMOTE_PLAYBACK,
             isProviderPlaybackPosition = true
         )
 
@@ -127,10 +127,10 @@ class WatchProgressTest {
             position = 1,
             duration = 1,
             progressPercent = 100f,
-            source = WatchProgress.SOURCE_SIMKL_PLAYBACK
+            source = WatchProgress.SOURCE_REMOTE_PLAYBACK
         )
 
-        // A Simkl playback row and a Simkl watch recorded into history share SOURCE_SIMKL_PLAYBACK,
+        // A playback row and a watch recorded into history can share a source,
         // so the exemption travels with the row the playback projection builds and not with the
         // source: real completed state still completes.
         assertFalse(wp.isProviderPlaybackPosition)

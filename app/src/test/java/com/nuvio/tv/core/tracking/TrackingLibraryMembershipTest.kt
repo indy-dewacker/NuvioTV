@@ -110,8 +110,8 @@ class TrackingLibraryMembershipTest {
         key = key,
         title = key,
         type = LibraryListTab.Type.STATUS,
-        trackingProviderId = TrackingProviderId.SIMKL.storageId,
-        selectionGroup = "simkl:status",
+        trackingProviderId = TrackingProviderId.TRAKT.storageId,
+        selectionGroup = "trakt:status",
         supportedContentTypes = contentTypes,
         isMembershipDestination = destination
     )
