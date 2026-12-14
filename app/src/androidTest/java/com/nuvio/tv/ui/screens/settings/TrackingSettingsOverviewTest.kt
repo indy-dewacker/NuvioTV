@@ -10,7 +10,6 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -27,9 +26,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.data.anilist.AniListAuthState
-import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.simkl.SimklConnectionMode
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -105,66 +102,36 @@ class TrackingSettingsOverviewTest {
     }
 
     @Test
-    fun connectedMdbListDisplaysUsernameAndSelectedWatchSource() {
+    fun connectedMdbListDisplaysUsername() {
         setOverview(
             mdbListState = MdbListTrackerUiState(isConnected = true, username = "mdb-viewer"),
             trackingState = TrackingSettingsUiState(
-                watchProgressSource = WatchProgressSource.MDBLIST,
                 connectedProviderIds = setOf(TrackingProviderId.MDBLIST), isReady = true
             )
         )
         composeRule.onNodeWithText(context.getString(R.string.mdblist_connected_as, "mdb-viewer")).assertIsDisplayed()
         composeRule.onAllNodesWithText(context.getString(R.string.tracking_status_connected)).assertCountEquals(1)
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.OVERVIEW_LIST).performScrollToIndex(1)
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.WATCH_PROGRESS_SOURCE).assertIsEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.LIBRARY_SOURCE).assertIsEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.CONTINUE_WATCHING).assertDoesNotExist()
     }
 
     @Test
     fun disconnectedTraktHidesItsProviderFeatures() {
         setOverview()
 
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.CONTINUE_WATCHING).assertDoesNotExist()
         composeRule.onNodeWithTag(TrackingSettingsTestTags.COMMENTS).assertDoesNotExist()
         composeRule.onNodeWithTag(TrackingSettingsTestTags.MORE_LIKE_THIS).assertDoesNotExist()
     }
 
     @Test
-    fun connectedTraktRequiresTraktProgressOnlyForContinueWatchingWindow() {
+    fun connectedTraktEnablesItsProviderFeatures() {
         setOverview(
             traktState = TraktUiState(mode = TraktConnectionMode.CONNECTED),
             trackingState = TrackingSettingsUiState(
-                watchProgressSource = WatchProgressSource.NUVIO_SYNC,
                 connectedProviderIds = setOf(TrackingProviderId.TRAKT),
                 isReady = true
             )
         )
         scrollToTraktFeatures()
 
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.CONTINUE_WATCHING)
-            .assertIsNotEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.COMMENTS)
-            .assertIsEnabled()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.MORE_LIKE_THIS)
-            .assertIsEnabled()
-    }
-
-    @Test
-    fun TraktProgressEnablesEveryConnectedTraktFeature() {
-        setOverview(
-            traktState = TraktUiState(mode = TraktConnectionMode.CONNECTED),
-            trackingState = TrackingSettingsUiState(
-                watchProgressSource = WatchProgressSource.TRAKT,
-                librarySourceMode = LibrarySourceMode.TRAKT,
-                connectedProviderIds = setOf(TrackingProviderId.TRAKT),
-                isReady = true
-            )
-        )
-        scrollToTraktFeatures()
-
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.CONTINUE_WATCHING)
-            .assertIsEnabled()
         composeRule.onNodeWithTag(TrackingSettingsTestTags.COMMENTS)
             .assertIsEnabled()
         composeRule.onNodeWithTag(TrackingSettingsTestTags.MORE_LIKE_THIS)
@@ -185,16 +152,10 @@ class TrackingSettingsOverviewTest {
                     traktFocusRequester = traktFocusRequester,
                     simklFocusRequester = remember { FocusRequester() },
                     mdbListFocusRequester = remember { FocusRequester() },
-                    libraryFocusRequester = remember { FocusRequester() },
-                    watchProgressFocusRequester = remember { FocusRequester() },
-                    continueWatchingFocusRequester = remember { FocusRequester() },
                     moreLikeThisFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
                     onSimklClick = {},
                     onMdbListClick = {},
-                    onLibrarySourceClick = {},
-                    onWatchProgressClick = {},
-                    onContinueWatchingWindowClick = {},
                     onCommentsChanged = {},
                     onMoreLikeThisClick = {},
                     onAnimeIdClick = {},
@@ -387,16 +348,10 @@ class TrackingSettingsOverviewTest {
                     traktFocusRequester = remember { FocusRequester() },
                     simklFocusRequester = remember { FocusRequester() },
                     mdbListFocusRequester = remember { FocusRequester() },
-                    libraryFocusRequester = remember { FocusRequester() },
-                    watchProgressFocusRequester = remember { FocusRequester() },
-                    continueWatchingFocusRequester = remember { FocusRequester() },
                     moreLikeThisFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
                     onSimklClick = {},
                     onMdbListClick = {},
-                    onLibrarySourceClick = {},
-                    onWatchProgressClick = {},
-                    onContinueWatchingWindowClick = {},
                     onCommentsChanged = {},
                     onMoreLikeThisClick = {},
                     onAnimeIdClick = {},

@@ -146,8 +146,6 @@ class WatchStateSyncServiceTest {
             authManager = authManager,
             postgrest = postgrest,
             watchProgressPreferences = preferences,
-            trackingProviderRegistry = TrackingProgressProviderRegistry(emptySet()),
-            traktSettingsDataStore = mockk(relaxed = true),
             profileManager = profileManager(),
             syncClientIdentity = syncClientIdentity(),
             mutationStore = mutationStore
@@ -165,8 +163,6 @@ class WatchStateSyncServiceTest {
             authManager = authManager,
             postgrest = postgrest,
             watchedItemsPreferences = preferences,
-            trackingProviderRegistry = TrackingProgressProviderRegistry(emptySet()),
-            traktSettingsDataStore = mockk(relaxed = true),
             profileManager = profileManager(),
             syncClientIdentity = syncClientIdentity(),
             mutationStore = mutationStore

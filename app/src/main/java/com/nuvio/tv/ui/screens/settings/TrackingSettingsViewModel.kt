@@ -6,14 +6,8 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.TrackingRatings
-import com.nuvio.tv.core.tracking.TrackingSourceController
-import com.nuvio.tv.core.tracking.TrackingSourceSelection
-import com.nuvio.tv.core.tracking.availableLibrarySourceModes
-import com.nuvio.tv.core.tracking.availableWatchProgressSources
-import com.nuvio.tv.core.tracking.effectiveTrackingSourceSelection
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
-import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.mdblist.MdbListAuthStore
 import com.nuvio.tv.data.simkl.SimklAnimeIdPreference
 import com.nuvio.tv.data.simkl.SimklAuthRepository
@@ -21,7 +15,6 @@ import com.nuvio.tv.data.simkl.SimklRewatchMode
 import com.nuvio.tv.data.simkl.SimklSyncRepository
 import com.nuvio.tv.data.simkl.coerceSimklWatchedThresholdPercent
 import com.nuvio.tv.data.simkl.isSimklRewatchModeSelectable
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,8 +25,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class TrackingSettingsUiState(
-    val watchProgressSource: WatchProgressSource = WatchProgressSource.NUVIO_SYNC,
-    val librarySourceMode: LibrarySourceMode = LibrarySourceMode.LOCAL,
     val connectedProviderIds: Set<TrackingProviderId> = emptySet(),
     val simklAnimeIdPreference: SimklAnimeIdPreference = SimklAnimeIdPreference.DEFAULT,
     /**
@@ -47,13 +38,7 @@ data class TrackingSettingsUiState(
     val ratingSource: TrackingProviderId? = null,
     val availableRatingSources: List<TrackingProviderId> = emptyList(),
     val isReady: Boolean = false
-) {
-    val availableWatchProgressSources: List<WatchProgressSource>
-        get() = availableWatchProgressSources(connectedProviderIds)
-
-    val availableLibrarySourceModes: List<LibrarySourceMode>
-        get() = availableLibrarySourceModes(connectedProviderIds)
-}
+)
 
 /**
  * The Simkl preferences the tracking screen shows, read as one value.
@@ -71,28 +56,19 @@ internal data class SimklTrackingPreferences(
 /**
  * The screen state for one set of emitted values.
  *
- * Pure on purpose: the only logic the state carries is the fallback of the requested sources to the
- * connected providers, so it can be reasoned about and tested with plain values instead of a data
+ * Pure on purpose, so it can be reasoned about and tested with plain values instead of a data
  * store. A null [connectedProviderIds] means the stored credentials do not belong to the profile the
  * app is showing, so nothing can be read yet and the state stays [TrackingSettingsUiState.isReady]
  * false; every other caller reaches it once the providers answered.
  */
 internal fun trackingSettingsUiState(
-    watchProgressSource: WatchProgressSource,
-    librarySourceMode: LibrarySourceMode,
     connectedProviderIds: Set<TrackingProviderId>?,
     simklPreferences: SimklTrackingPreferences,
     ratingSource: TrackingProviderId? = null,
     availableRatingSources: (Set<TrackingProviderId>) -> List<TrackingProviderId> = { emptyList() }
 ): TrackingSettingsUiState {
     if (connectedProviderIds == null) return TrackingSettingsUiState()
-    val effective = effectiveTrackingSourceSelection(
-        requested = TrackingSourceSelection(watchProgressSource, librarySourceMode),
-        connectedProviderIds = connectedProviderIds
-    )
     return TrackingSettingsUiState(
-        watchProgressSource = effective.watchProgressSource,
-        librarySourceMode = effective.librarySourceMode,
         connectedProviderIds = connectedProviderIds,
         simklAnimeIdPreference = simklPreferences.animeIdPreference,
         simklRewatchMode = simklPreferences.rewatchMode,
@@ -105,7 +81,6 @@ internal fun trackingSettingsUiState(
 
 @HiltViewModel
 class TrackingSettingsViewModel @Inject constructor(
-    private val sourceController: TrackingSourceController,
     private val settingsDataStore: TraktSettingsDataStore,
     private val simklSyncRepository: SimklSyncRepository,
     private val trackingRatings: TrackingRatings,
@@ -147,15 +122,11 @@ class TrackingSettingsViewModel @Inject constructor(
                 )
             }
             combine(
-                sourceController.watchProgressSource,
-                sourceController.librarySourceMode,
                 connected,
                 simklPreferences,
                 trackingRatings.source
-            ) { watchProgressSource, librarySourceMode, connectedProviderIds, preferences, ratingSource ->
+            ) { connectedProviderIds, preferences, ratingSource ->
                 trackingSettingsUiState(
-                    watchProgressSource = watchProgressSource,
-                    librarySourceMode = librarySourceMode,
                     connectedProviderIds = connectedProviderIds,
                     simklPreferences = preferences,
                     ratingSource = ratingSource,
@@ -163,22 +134,7 @@ class TrackingSettingsViewModel @Inject constructor(
                 )
             }.collect { state ->
                 _uiState.value = state
-                if (state.isReady && mdbListAuth.scope().profileId == profiles.activeProfileId.value) {
-                    sourceController.reconcileConnectedProviders(state.connectedProviderIds)
-                }
             }
-        }
-    }
-
-    fun selectWatchProgressSource(source: WatchProgressSource) {
-        viewModelScope.launch {
-            sourceController.selectWatchProgressSource(source)
-        }
-    }
-
-    fun selectLibrarySourceMode(mode: LibrarySourceMode) {
-        viewModelScope.launch {
-            sourceController.selectLibrarySourceMode(mode)
         }
     }
 

@@ -92,8 +92,6 @@ import com.nuvio.tv.core.cloud.CloudLibraryFile
 import com.nuvio.tv.core.cloud.CloudLibraryItem
 import com.nuvio.tv.core.cloud.CloudLibraryItemType
 import com.nuvio.tv.core.cloud.CloudLibraryPlaybackInfo
-import com.nuvio.tv.domain.model.LibraryListTab
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.ui.components.EmptyScreenState
@@ -104,7 +102,6 @@ import com.nuvio.tv.ui.screens.stream.PlayerChoiceDialog
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.components.PosterCardDefaults
-import com.nuvio.tv.domain.model.localizedTitle
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -145,7 +142,6 @@ fun LibraryScreen(
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
     val activityContext = LocalContext.current
     val scope = rememberCoroutineScope()
-    var showDeleteConfirm by remember(uiState.showManageDialog) { mutableStateOf(false) }
     var expandedPicker by remember { mutableStateOf<String?>(null) }
     var selectedViewMode by rememberSaveable { mutableStateOf(LibraryViewMode.Saved) }
     val servers by serversViewModel.servers.collectAsState()
@@ -219,7 +215,7 @@ fun LibraryScreen(
         }
     }
 
-    LaunchedEffect(uiState.isLoading, uiState.sourceMode, uiState.listTabs.size) {
+    LaunchedEffect(uiState.isLoading) {
         if (!uiState.isLoading && pendingPrimaryFocus && viewMode == LibraryViewMode.Servers && serverFocusTarget != null) {
             pendingPrimaryFocus = false
         }
@@ -351,9 +347,6 @@ fun LibraryScreen(
                     text = when {
                         viewMode == LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud).uppercase()
                         viewMode == LibraryViewMode.Servers -> stringResource(R.string.library_source_servers).uppercase()
-                        uiState.sourceMode == LibrarySourceMode.TRAKT -> "TRAKT"
-                        uiState.sourceMode == LibrarySourceMode.SIMKL -> "SIMKL"
-                        uiState.sourceMode == LibrarySourceMode.MDBLIST -> "MDBLIST"
                         uiState.isNuvioAccount -> "NUVIO"
                         else -> stringResource(R.string.library_source_local)
                     },
@@ -403,13 +396,10 @@ fun LibraryScreen(
         if (viewMode == LibraryViewMode.Saved) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 LibrarySelectorsRow(
-                    sourceMode = uiState.sourceMode,
-                    listTabs = uiState.listTabs,
                     typeTabs = uiState.availableTypeTabs,
                     sortOptions = uiState.availableSortOptions,
                     genres = uiState.availableGenres,
                     years = uiState.availableYears,
-                    selectedListKey = uiState.selectedListKey,
                     selectedTypeTab = uiState.selectedTypeTab,
                     selectedSortOption = uiState.selectedSortOption,
                     selectedGenre = uiState.selectedGenre,
@@ -420,10 +410,6 @@ fun LibraryScreen(
                     expandedPicker = expandedPicker,
                     onExpandedChange = { picker, shouldExpand ->
                         expandedPicker = if (shouldExpand) picker else null
-                    },
-                    onSelectList = { key ->
-                        viewModel.onSelectListTab(key)
-                        expandedPicker = null
                     },
                     onSelectType = { type ->
                         viewModel.onSelectTypeTab(type)
@@ -448,32 +434,10 @@ fun LibraryScreen(
                 )
             }
 
-            if (uiState.listManagement != null && uiState.isTrackingAuthenticated) {
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    LibraryActionsRow(
-                        pending = uiState.pendingOperation,
-                        isSyncing = uiState.isSyncing,
-                        showManageLists = uiState.listManagement != null,
-                        onManageLists = viewModel::onOpenManageLists,
-                        onRefresh = viewModel::onRefresh
-                    )
-                }
-            }
-
             if (uiState.visibleItems.isEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    val title = when {
-                        uiState.sourceMode == LibrarySourceMode.TRAKT && !uiState.isTrackingAuthenticated -> stringResource(R.string.library_empty_trakt_not_auth_title)
-                        uiState.sourceMode == LibrarySourceMode.SIMKL && !uiState.isTrackingAuthenticated -> stringResource(R.string.library_empty_simkl_not_auth_title)
-                        else -> stringResource(R.string.library_empty_title)
-                    }
-                    val subtitle = when {
-                        uiState.sourceMode == LibrarySourceMode.TRAKT && !uiState.isTrackingAuthenticated -> stringResource(R.string.library_empty_trakt_not_auth_subtitle)
-                        uiState.sourceMode == LibrarySourceMode.SIMKL && !uiState.isTrackingAuthenticated -> stringResource(R.string.library_empty_simkl_not_auth_subtitle)
-                        uiState.sourceMode == LibrarySourceMode.TRAKT || uiState.sourceMode == LibrarySourceMode.MDBLIST -> stringResource(R.string.library_empty_trakt_hint)
-                        uiState.sourceMode == LibrarySourceMode.SIMKL -> stringResource(R.string.library_empty_simkl_hint)
-                        else -> stringResource(R.string.library_empty_local_hint)
-                    }
+                    val title = stringResource(R.string.library_empty_title)
+                    val subtitle = stringResource(R.string.library_empty_local_hint)
                     EmptyScreenState(
                         title = title,
                         subtitle = subtitle,
@@ -619,48 +583,6 @@ fun LibraryScreen(
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) { Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm)) }
-    }
-
-    if (uiState.showManageDialog && uiState.listManagement != null) {
-        ManageListsDialog(
-            capabilities = requireNotNull(uiState.listManagement),
-            tabs = uiState.listTabs,
-            selectedKey = uiState.manageSelectedListKey,
-            errorMessage = uiState.errorMessage,
-            pending = uiState.pendingOperation,
-            onSelect = viewModel::onSelectManageList,
-            onCreate = viewModel::onStartCreateList,
-            onEdit = viewModel::onStartEditList,
-            onMoveUp = viewModel::onMoveSelectedListUp,
-            onMoveDown = viewModel::onMoveSelectedListDown,
-            onDelete = { showDeleteConfirm = true },
-            onDismiss = viewModel::onCloseManageLists
-        )
-    }
-
-    if (showDeleteConfirm && uiState.showManageDialog) {
-        ConfirmDeleteDialog(
-            pending = uiState.pendingOperation,
-            onConfirm = {
-                showDeleteConfirm = false
-                viewModel.onDeleteSelectedList()
-            },
-            onCancel = { showDeleteConfirm = false }
-        )
-    }
-
-    val listEditor = uiState.listEditorState
-    if (listEditor != null && uiState.showManageDialog && uiState.listManagement != null) {
-        ListEditorDialog(
-            capabilities = requireNotNull(uiState.listManagement),
-            state = listEditor,
-            pending = uiState.pendingOperation,
-            onNameChanged = viewModel::onUpdateEditorName,
-            onDescriptionChanged = viewModel::onUpdateEditorDescription,
-            onPrivacyChanged = viewModel::onUpdateEditorPrivacy,
-            onSave = viewModel::onSubmitEditor,
-            onCancel = viewModel::onCancelEditor
-        )
     }
 
     activeCloudItem?.let { item ->
@@ -1156,13 +1078,10 @@ private fun CloudFilePickerDialog(
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun LibrarySelectorsRow(
-    sourceMode: LibrarySourceMode,
-    listTabs: List<LibraryListTab>,
     typeTabs: List<LibraryTypeTab>,
     sortOptions: List<LibrarySortOption>,
     genres: List<FilterOption>,
     years: List<FilterOption>,
-    selectedListKey: String?,
     selectedTypeTab: LibraryTypeTab?,
     selectedSortOption: LibrarySortOption,
     selectedGenre: String?,
@@ -1172,15 +1091,12 @@ private fun LibrarySelectorsRow(
     upFocusRequester: FocusRequester,
     expandedPicker: String?,
     onExpandedChange: (String, Boolean) -> Unit,
-    onSelectList: (String) -> Unit,
     onSelectType: (LibraryTypeTab) -> Unit,
     onSelectSort: (LibrarySortOption) -> Unit,
     onSelectGenre: (String?) -> Unit,
     onSelectYear: (String?) -> Unit,
     onSelectWatchedFilter: (LibraryWatchedFilter) -> Unit
 ) {
-    val selectedListLabel = listTabs.firstOrNull { it.key == selectedListKey }?.localizedTitle()
-        ?: stringResource(R.string.action_select)
     val selectedTypeLabel = selectedTypeTab?.let {
         if (it.key == LibraryTypeTab.ALL_KEY) stringResource(R.string.library_type_all) else localizedTypeLabel(it.key)
     } ?: stringResource(R.string.library_type_all)
@@ -1197,30 +1113,10 @@ private fun LibrarySelectorsRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            if (sourceMode != LibrarySourceMode.LOCAL) {
-                LibraryDropdownPicker(
-                    modifier = Modifier
-                        .weight(1f)
-                        .focusRequester(primaryFocusRequester),
-                    upFocusRequester = upFocusRequester,
-                    title = stringResource(R.string.library_filter_list),
-                    value = selectedListLabel,
-                    selectedValue = selectedListKey,
-                    expanded = expandedPicker == "list",
-                    options = listTabs.map { LibraryOption(it.localizedTitle(), it.key) },
-                    onExpandedChange = { onExpandedChange("list", it) },
-                    onSelect = { onSelectList(it.value) }
-                )
-            }
-
             LibraryDropdownPicker(
-                modifier = if (sourceMode != LibrarySourceMode.LOCAL) {
-                    Modifier.weight(1f)
-                } else {
-                    Modifier
-                        .weight(1f)
-                        .focusRequester(primaryFocusRequester)
-                },
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(primaryFocusRequester),
                 upFocusRequester = upFocusRequester,
                 title = stringResource(R.string.library_filter_type),
                 value = selectedTypeLabel,
@@ -1509,68 +1405,3 @@ private data class LibraryOption(
     val label: String,
     val value: String
 )
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun LibraryActionsRow(
-    pending: Boolean,
-    isSyncing: Boolean,
-    showManageLists: Boolean,
-    onManageLists: () -> Unit,
-    onRefresh: () -> Unit
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-    ) {
-        if (showManageLists) {
-            Button(
-                onClick = onManageLists,
-                enabled = !pending && !isSyncing,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.library_manage_lists))
-            }
-        }
-        Button(
-            onClick = onRefresh,
-            enabled = !pending && !isSyncing,
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(if (isSyncing) stringResource(R.string.library_syncing_btn) else stringResource(R.string.library_sync_btn))
-        }
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun ConfirmDeleteDialog(
-    pending: Boolean,
-    onConfirm: () -> Unit,
-    onCancel: () -> Unit
-) {
-    NuvioDialog(
-        onDismiss = onCancel,
-        title = stringResource(R.string.library_delete_title),
-        subtitle = stringResource(R.string.library_delete_subtitle),
-        width = 420.dp
-    ) {
-        Button(
-            onClick = onConfirm,
-            enabled = !pending,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = Color(0xFF4A2323),
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(stringResource(R.string.library_list_delete))
-        }
-    }
-}

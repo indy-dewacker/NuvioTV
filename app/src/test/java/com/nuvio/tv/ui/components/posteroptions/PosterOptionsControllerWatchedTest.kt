@@ -5,7 +5,6 @@ import android.util.Log
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.WatchProgress
@@ -101,16 +100,12 @@ class PosterOptionsControllerWatchedTest {
 
     private fun controller(watchProgressRepository: WatchProgressRepository): PosterOptionsController {
         val libraryRepository = mockk<LibraryRepository>(relaxed = true) {
-            every { sourceMode } returns flowOf(LibrarySourceMode.LOCAL)
-            every { listTabs } returns flowOf(emptyList())
-            every { membershipListTabs } returns flowOf(emptyList())
             every { isInLibrary(any(), any()) } returns flowOf(false)
         }
         val watchedSeriesStateHolder = mockk<WatchedSeriesStateHolder>(relaxed = true) {
             every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet())
         }
         return PosterOptionsController(
-            appContext = mockk<Context>(relaxed = true),
             libraryRepository = libraryRepository,
             watchProgressRepository = watchProgressRepository,
             metaRepository = mockk<MetaRepository>(relaxed = true),

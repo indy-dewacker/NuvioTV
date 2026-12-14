@@ -29,8 +29,6 @@ import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
-import com.nuvio.tv.domain.model.LibraryEntryInput
-import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.data.repository.MDBListRepository
@@ -345,8 +343,6 @@ class HomeViewModel @Inject constructor(
     internal var lastMovieWatchedItemKeys: Set<String> = emptySet()
     internal var seriesWatchedObserverJob: Job? = null
     internal var libraryTabsObserverJob: Job? = null
-    internal var activePosterListPickerInput: LibraryEntryInput? = null
-    internal var pendingPosterListPickerChanges: ListMembershipChanges? = null
     @Volatile
     internal var externalMetaPrefetchEnabled: Boolean = false
     @Volatile
@@ -415,11 +411,9 @@ class HomeViewModel @Inject constructor(
             loadFollowAddonsOrder()
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
-            observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()
             observeBlurUnwatchedEpisodes()
-            observeProgressSourceChanges()
             observeCollections()
             observeInstalledAddons()
             observeManualAddonRefresh()
@@ -750,43 +744,6 @@ class HomeViewModel @Inject constructor(
                             mdbListRatingOrder = settings.enabledRatingOrder()
                         )
                     }
-                }
-        }
-    }
-
-    /**
-     * When the watch-progress source changes (e.g. Trakt login/logout, or
-     * switching between Trakt and Nuvio Sync), clear the CW disk cache and
-     * in-memory state so items from the old source don't leak into the new one.
-     */
-    private fun observeProgressSourceChanges() {
-        viewModelScope.launch {
-            var previousSource: com.nuvio.tv.data.local.WatchProgressSource? = null
-            var previousProfileId: Int? = null
-            traktSettingsDataStore.watchProgressSource
-                .collect { source ->
-                    val currentProfileId = profileManager.activeProfileId.value
-                    val profileChanged = previousProfileId != null && previousProfileId != currentProfileId
-                    if (previousSource != null && previousSource != source && !profileChanged) {
-                        // Genuine in-profile source change — clear CW caches to prevent mixing.
-                        cwMetaCache.clear()
-                        libraryPremiereEnrichment.clear()
-                        libraryPremiereEnrichmentLoaded = false
-                        cwEnrichedNextUpOverlay.clear()
-                        cwDiskSeededNextUpOverlayIds.clear()
-                        cwEnrichedInProgressOverlay.clear()
-                        discoveredOlderNextUpItems.clear()
-                        cwLastProcessedNextUpContentIds.clear()
-                        // Clear disk cache for current profile.
-                        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                            runCatching { cwEnrichmentCache.saveNextUpSnapshot(emptyList(), force = true) }
-                            runCatching { cwEnrichmentCache.saveInProgressSnapshot(emptyList(), force = true) }
-                        }
-                        // Reload CW from fresh source.
-                        loadContinueWatching()
-                    }
-                    previousSource = source
-                    previousProfileId = currentProfileId
                 }
         }
     }

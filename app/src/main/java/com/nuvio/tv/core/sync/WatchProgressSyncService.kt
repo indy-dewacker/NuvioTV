@@ -3,9 +3,6 @@ package com.nuvio.tv.core.sync
 import android.util.Log
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
-import com.nuvio.tv.core.tracking.providerId
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.data.remote.supabase.SupabaseWatchProgress
@@ -13,7 +10,6 @@ import com.nuvio.tv.data.remote.supabase.SupabaseWatchProgressEvent
 import com.nuvio.tv.domain.model.WatchProgress
 import io.github.jan.supabase.postgrest.Postgrest
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -43,8 +39,6 @@ class WatchProgressSyncService @Inject constructor(
     private val authManager: AuthManager,
     private val postgrest: Postgrest,
     private val watchProgressPreferences: WatchProgressPreferences,
-    private val trackingProviderRegistry: TrackingProgressProviderRegistry,
-    private val traktSettingsDataStore: TraktSettingsDataStore,
     private val profileManager: ProfileManager,
     private val syncClientIdentity: SyncClientIdentity,
     private val mutationStore: WatchStateMutationStore
@@ -66,14 +60,6 @@ class WatchProgressSyncService @Inject constructor(
             if (!authManager.refreshSessionIfJwtExpired(e)) throw e
             block()
         }
-    }
-
-    suspend fun shouldUseSupabaseWatchProgressSync(
-        profileId: Int = profileManager.activeProfileId.value
-    ): Boolean {
-        val source = traktSettingsDataStore.getWatchProgressSource(profileId)
-        val providerId = source.providerId ?: return true
-        return trackingProviderRegistry.provider(providerId)?.isAuthenticated?.first() != true
     }
 
     private suspend fun fetchDeltaCursor(profileId: Int): Long {
@@ -281,10 +267,6 @@ class WatchProgressSyncService @Inject constructor(
         limit: Int? = null
     ): Result<List<Pair<String, WatchProgress>>> = withContext(Dispatchers.IO) {
         try {
-            if (!shouldUseSupabaseWatchProgressSync(profileId)) {
-                Log.d(TAG, "Using tracking provider watch progress, skipping watch progress pull")
-                return@withContext Result.success(emptyList())
-            }
 
             val params = buildJsonObject {
                 put("p_profile_id", profileId)
@@ -346,10 +328,6 @@ class WatchProgressSyncService @Inject constructor(
     ): Result<WatchProgressRemoteSyncResult> = withContext(Dispatchers.IO) {
         deltaSyncMutex.withLock {
             try {
-                if (!shouldUseSupabaseWatchProgressSync(profileId)) {
-                    Log.d(TAG, "Using tracking provider watch progress, skipping watch progress snapshot pull")
-                    return@withLock Result.success(WatchProgressRemoteSyncResult(0, 0, usedSnapshot = false, preservedLocalItems = false))
-                }
                 val cursorBeforeSnapshot = try {
                     fetchDeltaCursor(profileId)
                 } catch (e: Exception) {
@@ -379,10 +357,6 @@ class WatchProgressSyncService @Inject constructor(
                 TAG,
                 "syncDeltaFromRemote: start profile=$profileId localCount=$localCount deltaInitialized=$deltaInitialized cursor=$deltaCursor"
             )
-            if (!shouldUseSupabaseWatchProgressSync(profileId)) {
-                Log.d(TAG, "Using tracking provider watch progress, skipping watch progress delta pull")
-                return Result.success(WatchProgressRemoteSyncResult(0, 0, usedSnapshot = false, preservedLocalItems = false))
-            }
 
             if (!deltaInitialized) {
                 Log.d(TAG, "syncDeltaFromRemote: delta not initialized, taking one watch progress snapshot for profile $profileId")
