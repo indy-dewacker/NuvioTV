@@ -142,6 +142,7 @@ class AniListCompletedBadgeWithoutMetaTest {
             tmdbSettingsDataStore = mockk(relaxed = true),
             mdbListSettingsDataStore = mockk(relaxed = true),
             traktSettingsDataStore = mockk(relaxed = true),
+            watchProgressSettingsDataStore = mockk(relaxed = true),
             authSessionNoticeDataStore = mockk(relaxed = true),
             tmdbService = mockk(relaxed = true),
             tmdbMetadataService = mockk(relaxed = true),

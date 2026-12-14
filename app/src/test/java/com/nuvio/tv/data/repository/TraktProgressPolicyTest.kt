@@ -1,6 +1,6 @@
 package com.nuvio.tv.data.repository
 
-import com.nuvio.tv.data.local.TraktSettingsDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
 import org.junit.Assert.assertEquals
@@ -16,7 +16,7 @@ class TraktProgressPolicyTest {
 
         assertNull(
             traktContinueWatchingCutoffEpochMs(
-                TraktSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL,
+                WatchProgressSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL,
                 now
             )
         )

@@ -189,6 +189,7 @@ class LayoutSettingsViewModel @Inject constructor(
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val streamBadgeSettingsDataStore: StreamBadgeSettingsDataStore,
     private val traktSettingsDataStore: TraktSettingsDataStore,
+    private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
     private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val addonRepository: AddonRepository,
     private val metaRepository: com.nuvio.tv.domain.repository.MetaRepository,
@@ -423,12 +424,12 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.nextUpFromFurthestEpisode.collectLatest { enabled ->
+            watchProgressSettingsDataStore.nextUpFromFurthestEpisode.collectLatest { enabled ->
                 updateUiStateIfChanged { it.copy(nextUpFromFurthestEpisode = enabled) }
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.showUnairedNextUp.distinctUntilChanged().collectLatest { enabled ->
+            watchProgressSettingsDataStore.showUnairedNextUp.distinctUntilChanged().collectLatest { enabled ->
                 updateUiStateIfChanged { it.copy(showUnairedNextUp = enabled) }
             }
         }
@@ -968,14 +969,14 @@ class LayoutSettingsViewModel @Inject constructor(
     private fun setNextUpFromFurthestEpisode(enabled: Boolean) {
         if (_uiState.value.nextUpFromFurthestEpisode == enabled) return
         viewModelScope.launch {
-            layoutPreferenceDataStore.setNextUpFromFurthestEpisode(enabled)
+            watchProgressSettingsDataStore.setNextUpFromFurthestEpisode(enabled)
         }
     }
 
     private fun setShowUnairedNextUp(enabled: Boolean) {
         if (_uiState.value.showUnairedNextUp == enabled) return
         viewModelScope.launch {
-            layoutPreferenceDataStore.setShowUnairedNextUp(enabled)
+            watchProgressSettingsDataStore.setShowUnairedNextUp(enabled)
         }
     }
 

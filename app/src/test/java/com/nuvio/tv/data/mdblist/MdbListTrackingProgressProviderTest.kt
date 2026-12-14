@@ -1,7 +1,7 @@
 package com.nuvio.tv.data.mdblist
 
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.repository.EpisodeMappingEntry
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
@@ -111,7 +111,7 @@ class MdbListTrackingProgressProviderTest {
         mapping: MdbListEpisodeMapping? = null
     ): MdbListTrackingProgressProvider {
         val profiles = mockk<ProfileManager> { every { activeProfileId } returns harness.activeProfile }
-        val layout = mockk<LayoutPreferenceDataStore> { every { nextUpFromFurthestEpisode } returns MutableStateFlow(true) }
+        val layout = mockk<WatchProgressSettingsDataStore> { every { nextUpFromFurthestEpisode } returns MutableStateFlow(true) }
         val episodeMappings = mockk<MdbListEpisodeMappingService> {
             every { cached(any()) } returns mapping
             coEvery { resolve(any(), any()) } returns mapping

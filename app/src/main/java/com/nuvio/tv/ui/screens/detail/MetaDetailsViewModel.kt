@@ -119,6 +119,7 @@ class MetaDetailsViewModel @Inject constructor(
     private val traktCommentsService: TraktCommentsService,
     private val traktRelatedService: TraktRelatedService,
     private val traktSettingsDataStore: TraktSettingsDataStore,
+    private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
     private val simklRelatedService: com.nuvio.tv.data.simkl.SimklRelatedService,
     private val simklAuthRepository: com.nuvio.tv.data.simkl.SimklAuthRepository,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
@@ -680,7 +681,7 @@ class MetaDetailsViewModel @Inject constructor(
         }
         // Re-calculate next-to-watch when "furthest episode" preference changes
         viewModelScope.launch {
-            layoutPreferenceDataStore.nextUpFromFurthestEpisode
+            watchProgressSettingsDataStore.nextUpFromFurthestEpisode
                 .collectLatest {
                     calculateNextToWatch()
                 }
@@ -2088,7 +2089,7 @@ class MetaDetailsViewModel @Inject constructor(
         // position decides exactly as it does without a run.
         val rewatchRun = rewatchRunFor(meta.id) ?: rewatchRunFor(_effectiveContentId.value)
         if (rewatchRun != null) {
-            val showUnairedNextUp = layoutPreferenceDataStore.showUnairedNextUp.first()
+            val showUnairedNextUp = watchProgressSettingsDataStore.showUnairedNextUp.first()
             val expectedNext = nextEpisodeAfterRun(
                 episodes = episodePool,
                 run = rewatchRun,
@@ -2143,7 +2144,7 @@ class MetaDetailsViewModel @Inject constructor(
             }
         }
 
-        val useFurthestEpisode = layoutPreferenceDataStore.nextUpFromFurthestEpisode.first()
+        val useFurthestEpisode = watchProgressSettingsDataStore.nextUpFromFurthestEpisode.first()
         val latestSeriesProgress = if (useFurthestEpisode) {
             // When using furthest episode mode, consider both progressMap entries
             // AND watchedEpisodes (batch marks) to find the furthest watched episode.

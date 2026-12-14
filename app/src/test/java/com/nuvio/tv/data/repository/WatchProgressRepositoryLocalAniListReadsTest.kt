@@ -169,14 +169,14 @@ class WatchProgressRepositoryLocalAniListReadsTest {
         every { traktSettings.watchProgressSource } returns MutableStateFlow(WatchProgressSource.NUVIO_SYNC)
         val authManager = mockk<AuthManager>(relaxed = true)
         every { authManager.isAuthenticated } returns false
-        val layoutPreferences = mockk<com.nuvio.tv.data.local.LayoutPreferenceDataStore>(relaxed = true)
+        val layoutPreferences = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true)
         every { layoutPreferences.nextUpFromFurthestEpisode } returns MutableStateFlow(false)
 
         Harness(
             WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
                 traktSettingsDataStore = traktSettings,
-                layoutPreferenceDataStore = layoutPreferences,
+                watchProgressSettingsDataStore = layoutPreferences,
                 watchProgressSyncService = mockk(relaxed = true),
                 watchedItemsPreferences = watchedPreferences,
                 watchedItemsSyncService = mockk(relaxed = true),

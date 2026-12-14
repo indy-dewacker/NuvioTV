@@ -4,9 +4,8 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.TraktAuthDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.trakt.TraktHistoryService
 import com.nuvio.tv.data.trakt.TraktSyncRepository
 import com.nuvio.tv.domain.model.WatchProgress
@@ -44,10 +43,9 @@ class TraktTrackingProgressProvider @Inject constructor(
     private val syncRepository: TraktSyncRepository,
     private val historyService: TraktHistoryService,
     private val episodeMappingService: TraktEpisodeMappingService,
-    private val layoutPreferences: LayoutPreferenceDataStore,
+    private val watchProgressSettings: WatchProgressSettingsDataStore,
     private val profileManager: ProfileManager,
     private val mappingStorage: TraktEpisodeMappingStorage,
-    settingsDataStore: TraktSettingsDataStore,
     authDataStore: TraktAuthDataStore
 ) : TrackingProgressProvider {
     private val addonEpisodes = ConcurrentHashMap<String, AddonEpisode>()
@@ -63,7 +61,7 @@ class TraktTrackingProgressProvider @Inject constructor(
     override val clearsLocalProgressOnSelection = true
     override val allProgress = combine(
         syncRepository.projection,
-        settingsDataStore.continueWatchingDaysCap
+        watchProgressSettings.continueWatchingDaysCap
     ) { projection, daysCap ->
         projection.progress.withinContinueWatchingWindow(daysCap, System.currentTimeMillis())
     }.distinctUntilChanged().inAddonNumbering().loadOnStart()
@@ -80,7 +78,7 @@ class TraktTrackingProgressProvider @Inject constructor(
                     progress.isRecentCompletedPlaybackSeed(now)
             }
         },
-        layoutPreferences.nextUpFromFurthestEpisode
+        watchProgressSettings.nextUpFromFurthestEpisode
     ) { projection, recent, useFurthest ->
         mergeTrackingNextUpSeeds(projection.nextUp(useFurthest), recent, useFurthest)
     }.distinctUntilChanged()
@@ -405,7 +403,7 @@ internal fun shouldRetainTraktLocalWatchedEpisode(item: WatchedItem): Boolean =
             item.contentType.equals("tv", ignoreCase = true))
 
 internal fun traktContinueWatchingCutoffEpochMs(daysCap: Int, nowEpochMs: Long): Long? {
-    if (daysCap == TraktSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL) return null
+    if (daysCap == WatchProgressSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL) return null
     return nowEpochMs - daysCap.toLong() * 24L * 60L * 60L * 1_000L
 }
 

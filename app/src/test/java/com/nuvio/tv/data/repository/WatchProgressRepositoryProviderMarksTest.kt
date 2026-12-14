@@ -273,7 +273,7 @@ class WatchProgressRepositoryProviderMarksTest {
             WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
                 traktSettingsDataStore = traktSettings,
-                layoutPreferenceDataStore = mockk(relaxed = true),
+                watchProgressSettingsDataStore = mockk(relaxed = true),
                 watchProgressSyncService = mockk(relaxed = true),
                 watchedItemsPreferences = watchedPreferences,
                 watchedItemsSyncService = mockk(relaxed = true),

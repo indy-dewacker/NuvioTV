@@ -136,7 +136,7 @@ internal fun resolveProviderEpisodeProgress(
 class WatchProgressRepositoryImpl @Inject constructor(
     private val watchProgressPreferences: WatchProgressPreferences,
     private val traktSettingsDataStore: TraktSettingsDataStore,
-    private val layoutPreferenceDataStore: com.nuvio.tv.data.local.LayoutPreferenceDataStore,
+    private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
     private val watchProgressSyncService: WatchProgressSyncService,
     private val watchedItemsPreferences: WatchedItemsPreferences,
     private val watchedItemsSyncService: WatchedItemsSyncService,
@@ -714,7 +714,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
                     // instead of watch progress (limited to 1000 entries).
                     combine(
                         watchedItemsPreferences.allItems,
-                        layoutPreferenceDataStore.nextUpFromFurthestEpisode
+                        watchProgressSettingsDataStore.nextUpFromFurthestEpisode
                     ) { items, useFurthest ->
                         items
                             .filter { item ->
@@ -949,7 +949,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
     ) {
         if (progress.contentType.equals("series", ignoreCase = true) ||
             progress.contentType.equals("tv", ignoreCase = true)) {
-            traktSettingsDataStore.removeDismissedNextUpKeysForContent(progress.contentId, profileId)
+            watchProgressSettingsDataStore.removeDismissedNextUpKeysForContent(progress.contentId, profileId)
         }
         val progressKey = progressKey(progress)
         val shouldPushRemote = syncRemote &&
@@ -1253,7 +1253,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
     ) {
         if (progress.contentType.equals("series", ignoreCase = true) ||
             progress.contentType.equals("tv", ignoreCase = true)) {
-            traktSettingsDataStore.removeDismissedNextUpKeysForContent(progress.contentId, profileId)
+            watchProgressSettingsDataStore.removeDismissedNextUpKeysForContent(progress.contentId, profileId)
         }
         val now = System.currentTimeMillis()
         val progressKey = progressKey(progress)
@@ -1318,7 +1318,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
         val firstProgress = progressList.first()
         if (firstProgress.contentType.equals("series", ignoreCase = true) ||
             firstProgress.contentType.equals("tv", ignoreCase = true)) {
-            traktSettingsDataStore.removeDismissedNextUpKeysForContent(firstProgress.contentId, profileId)
+            watchProgressSettingsDataStore.removeDismissedNextUpKeysForContent(firstProgress.contentId, profileId)
         }
         val now = System.currentTimeMillis()
         val rawEntries = watchProgressPreferences.getAllRawEntries(profileId)

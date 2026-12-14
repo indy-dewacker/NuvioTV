@@ -138,7 +138,7 @@ class WatchProgressRepositoryHistoryRoutingTest {
             repository = WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
                 traktSettingsDataStore = traktSettings,
-                layoutPreferenceDataStore = mockk(relaxed = true),
+                watchProgressSettingsDataStore = mockk(relaxed = true),
                 watchProgressSyncService = mockk(relaxed = true),
                 watchedItemsPreferences = mockk(relaxed = true),
                 watchedItemsSyncService = mockk(relaxed = true),

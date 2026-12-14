@@ -308,10 +308,10 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                 ProgressSnapshot(items, nextUpSeeds, hasLoaded)
             },
             combine(
-                traktSettingsDataStore.continueWatchingDaysCap,
-                traktSettingsDataStore.dismissedNextUpKeys,
-                layoutPreferenceDataStore.showUnairedNextUp,
-                layoutPreferenceDataStore.nextUpFromFurthestEpisode,
+                watchProgressSettingsDataStore.continueWatchingDaysCap,
+                watchProgressSettingsDataStore.dismissedNextUpKeys,
+                watchProgressSettingsDataStore.showUnairedNextUp,
+                watchProgressSettingsDataStore.nextUpFromFurthestEpisode,
                 layoutPreferenceDataStore.continueWatchingSortMode
             ) { daysCap, dismissedNextUp, showUnairedNextUp, nextUpFromFurthest, sortMode ->
                 arrayOf(daysCap, dismissedNextUp, showUnairedNextUp, nextUpFromFurthest, sortMode)
@@ -3496,7 +3496,7 @@ internal suspend fun HomeViewModel.closeRunningRewatchFor(contentId: String): Bo
             .map(String::trim)
             .filter(String::isNotEmpty)
             .distinct()
-            .forEach { key -> runCatching { traktSettingsDataStore.removeDismissedNextUpKeysForContent(key) } }
+            .forEach { key -> runCatching { watchProgressSettingsDataStore.removeDismissedNextUpKeysForContent(key) } }
     }
     return true
 }
@@ -3570,7 +3570,7 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
         }
         removeNextUpCardLocally(dismissKey)
         viewModelScope.launch {
-            traktSettingsDataStore.addDismissedNextUpKey(dismissKey)
+            watchProgressSettingsDataStore.addDismissedNextUpKey(dismissKey)
         }
         return
     }
