@@ -39,7 +39,7 @@ class RandomEpisodePickerTest {
         val picker = picker(
             episodes = listOf(episode(1), episode(2)),
             progress = mapOf(
-                (1 to 1) to progress(1, 80f).copy(source = WatchProgress.SOURCE_SIMKL_PLAYBACK),
+                (1 to 1) to progress(1, 80f).copy(completionThresholdOverride = 0.80f),
                 (1 to 2) to progress(2, 80f)
             )
         )

@@ -40,11 +40,6 @@ data class MetaDetailsUiState(
     val isMovieWatched: Boolean = false,
     val isMovieWatchedPending: Boolean = false,
     val watchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
-    /**
-     * The episodes the running rewatch of this item has covered, empty when no run is open. The
-     * episode list marks them apart from the ones watched before the run.
-     */
-    val rewatchEpisodes: Set<Pair<Int, Int>> = emptySet(),
     val episodeWatchedPendingKeys: Set<String> = emptySet(),
     val blurUnwatchedEpisodes: Boolean = false,
     val seasonPostersEnabled: Boolean = false,
@@ -85,8 +80,6 @@ sealed class MetaDetailsEvent {
     data object OnRetrySharedTrailer : MetaDetailsEvent()
     data object OnToggleMovieWatched : MetaDetailsEvent()
     data class OnToggleEpisodeWatched(val video: Video) : MetaDetailsEvent()
-    data class OnMarkEpisodeRewatched(val video: Video) : MetaDetailsEvent()
-    data class OnUnmarkEpisodeRewatched(val video: Video) : MetaDetailsEvent()
     data class OnMarkSeasonWatched(val season: Int) : MetaDetailsEvent()
     data class OnMarkSeasonUnwatched(val season: Int) : MetaDetailsEvent()
     data object OnAniListUnmarkConfirmed : MetaDetailsEvent()

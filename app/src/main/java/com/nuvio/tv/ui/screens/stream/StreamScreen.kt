@@ -99,7 +99,6 @@ import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.ui.components.SourceChipItem
 import com.nuvio.tv.ui.components.SourceChipStatus
 import com.nuvio.tv.ui.components.P2pConsentDialog
-import com.nuvio.tv.ui.components.RewatchPromptOverlay
 import com.nuvio.tv.ui.components.StreamBadgeChips
 import com.nuvio.tv.ui.components.StreamsSkeletonList
 import com.nuvio.tv.ui.screens.player.LoadingOverlay
@@ -167,22 +166,6 @@ fun StreamScreen(
         initialValue = StreamBadgeSettings()
     )
     val scope = rememberCoroutineScope()
-
-    /*
-     * Host the question in this screen, beside the P2P consent dialog, instead of the activity
-     * level overlay. The local host is what makes the dialog appear over the source list before the
-     * player is navigated to; the activity host remains only as a fallback for questions raised
-     * after this screen is gone.
-     */
-    DisposableEffect(viewModel.rewatchConsentRepository) {
-        viewModel.rewatchConsentRepository.setLocalHostActive(true)
-        onDispose {
-            viewModel.rewatchConsentRepository.setLocalHostActive(false)
-            if (viewModel.rewatchConsentRepository.question.value != null) {
-                viewModel.rewatchConsentRepository.dismiss()
-            }
-        }
-    }
 
     val streamHazeState = remember {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) HazeState() else null
@@ -565,11 +548,6 @@ fun StreamScreen(
                 )
             }
         }
-
-        RewatchPromptOverlay(
-            repository = viewModel.rewatchConsentRepository,
-            isLocalHost = true
-        )
 
         // Player choice dialog for "Ask every time" preference
         if (showPlayerChoiceDialog && pendingPlaybackInfo != null) {

@@ -34,7 +34,7 @@ internal fun calendarPremiereCandidates(
             id in progressContentIds || watchedEpisodes[id].orEmpty().isNotEmpty()
         }
     }
-    .filterNot { entry -> isDropped(entry.id) || entry.isPausedOrDropped() }
+    .filterNot { entry -> isDropped(entry.id) }
     .distinctBy { it.id }
     .sortedByDescending { it.listedAt }
     .take(limit)

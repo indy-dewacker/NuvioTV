@@ -26,7 +26,6 @@ class CalendarPremieresTest {
                 libraryEntry("tt-in-progress"),
                 libraryEntry("tt-watched-sibling"),
                 libraryEntry("tt-dropped"),
-                libraryEntry("tt-simkl-dropped", listKeys = setOf("simkl:status:dropped")),
                 libraryEntry("tt-movie", type = "movie"),
                 libraryEntry("srv1:connection:item")
             ),

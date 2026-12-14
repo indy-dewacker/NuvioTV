@@ -17,12 +17,8 @@ import com.nuvio.tv.data.remote.api.RealDebridApi
 import com.nuvio.tv.data.remote.api.SeriesGraphApi
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TorboxApi
-import com.nuvio.tv.data.simkl.OkHttpSimklEngine
-import com.nuvio.tv.data.simkl.SimklApiClient
-import com.nuvio.tv.data.simkl.SimklApiConfiguration
-import com.nuvio.tv.data.simkl.SimklAuthError
-import com.nuvio.tv.data.simkl.SimklAuthStorage
-import com.nuvio.tv.data.simkl.defaultSimklApiConfiguration
+import com.nuvio.tv.data.repository.SimklApiConfiguration
+import com.nuvio.tv.data.repository.defaultSimklApiConfiguration
 import com.nuvio.tv.LocaleCache
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -210,25 +206,6 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideSimklApiConfiguration(): SimklApiConfiguration = defaultSimklApiConfiguration()
-
-    @Provides
-    @Singleton
-    fun provideSimklApiClient(
-        @Named("simkl") okHttpClient: OkHttpClient,
-        configuration: SimklApiConfiguration,
-        storage: SimklAuthStorage
-    ): SimklApiClient = SimklApiClient(
-        engine = OkHttpSimklEngine(okHttpClient),
-        configuration = configuration,
-        authorization = storage::authorization,
-        onUnauthorized = { authorization ->
-            storage.clearAuth(
-                error = SimklAuthError.AUTHORIZATION_REVOKED,
-                scope = authorization.scope,
-                expectedAccessToken = authorization.accessToken
-            )
-        }
-    )
 
     @Provides
     @Singleton

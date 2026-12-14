@@ -26,7 +26,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.data.anilist.AniListAuthState
-import com.nuvio.tv.data.simkl.SimklConnectionMode
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -47,23 +46,23 @@ class TrackingSettingsOverviewTest {
         setOverview()
 
         composeRule.onNodeWithTag(TrackingSettingsTestTags.TRAKT_PROVIDER).assertIsDisplayed()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.SIMKL_PROVIDER).assertIsDisplayed()
+        composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).assertIsDisplayed()
         composeRule.onAllNodesWithText(
             context.getString(R.string.tracking_status_disconnected)
-        ).assertCountEquals(2)
+        ).assertCountEquals(1)
 
         val traktTop = composeRule
             .onNodeWithTag(TrackingSettingsTestTags.TRAKT_PROVIDER)
             .fetchSemanticsNode()
             .boundsInRoot
             .top
-        val simklTop = composeRule
-            .onNodeWithTag(TrackingSettingsTestTags.SIMKL_PROVIDER)
+        val aniListTop = composeRule
+            .onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER)
             .fetchSemanticsNode()
             .boundsInRoot
             .top
 
-        assertTrue(traktTop < simklTop)
+        assertTrue(traktTop < aniListTop)
     }
 
     @Test
@@ -73,47 +72,31 @@ class TrackingSettingsOverviewTest {
                 mode = TraktConnectionMode.CONNECTED,
                 username = "trakt-user"
             ),
-            simklState = SimklSettingsUiState(
-                mode = SimklConnectionMode.CONNECTED,
-                username = "simkl-user"
-            ),
             trackingState = TrackingSettingsUiState(
-                connectedProviderIds = setOf(
-                    TrackingProviderId.TRAKT,
-                    TrackingProviderId.SIMKL
-                ),
+                connectedProviderIds = setOf(TrackingProviderId.TRAKT),
                 isReady = true
             )
         )
 
         composeRule.onAllNodesWithText(
             context.getString(R.string.tracking_status_connected)
-        ).assertCountEquals(2)
+        ).assertCountEquals(1)
         composeRule.onNodeWithText(
             context.getString(R.string.trakt_connected_as, "trakt-user")
-        ).assertIsDisplayed()
-        composeRule.onNodeWithText(
-            context.getString(R.string.simkl_connected_as, "simkl-user")
         ).assertIsDisplayed()
     }
 
     @Test
-    fun remoteFocusMovesFromTraktThroughSimklToAniList() {
+    fun remoteFocusMovesFromTraktToAniList() {
         lateinit var traktFocusRequester: FocusRequester
         composeRule.setContent {
             NuvioTheme {
                 traktFocusRequester = remember { FocusRequester() }
                 TrackingSettingsOverview(
                     traktState = TraktUiState(),
-                    simklState = SimklSettingsUiState(),
                     trackingState = TrackingSettingsUiState(isReady = true),
                     traktFocusRequester = traktFocusRequester,
-                    simklFocusRequester = remember { FocusRequester() },
-                    onTraktClick = {},
-                    onSimklClick = {},
-                    onAnimeIdClick = {},
-                    onWatchedThresholdChange = {},
-                    onRewatchModeClick = {}
+                    onTraktClick = {}
                 )
             }
         }
@@ -122,8 +105,6 @@ class TrackingSettingsOverviewTest {
         }
 
         composeRule.onNodeWithTag(TrackingSettingsTestTags.TRAKT_PROVIDER)
-            .assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.SIMKL_PROVIDER)
             .assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
         composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).assertIsFocused()
     }
@@ -241,7 +222,7 @@ class TrackingSettingsOverviewTest {
             )
         )
 
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.SIMKL_PROVIDER).requestFocus()
+        composeRule.onNodeWithTag(TrackingSettingsTestTags.TRAKT_PROVIDER).requestFocus()
             .assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
         composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).assertIsFocused()
         composeRule.onNodeWithTag(TrackingSettingsTestTags.OVERVIEW_LIST).performScrollToNode(
@@ -284,7 +265,6 @@ class TrackingSettingsOverviewTest {
 
     private fun setOverview(
         traktState: TraktUiState = TraktUiState(),
-        simklState: SimklSettingsUiState = SimklSettingsUiState(),
         trackingState: TrackingSettingsUiState = TrackingSettingsUiState(isReady = true),
         aniListState: AniListSettingsUiState = AniListSettingsUiState(),
         onAniListClick: () -> Unit = {},
@@ -294,15 +274,9 @@ class TrackingSettingsOverviewTest {
             NuvioTheme {
                 TrackingSettingsOverview(
                     traktState = traktState,
-                    simklState = simklState,
                     trackingState = trackingState,
                     traktFocusRequester = remember { FocusRequester() },
-                    simklFocusRequester = remember { FocusRequester() },
                     onTraktClick = {},
-                    onSimklClick = {},
-                    onAnimeIdClick = {},
-                    onWatchedThresholdChange = {},
-                    onRewatchModeClick = {},
                     aniListState = aniListState,
                     onAniListClick = onAniListClick,
                     onAniListUseForAnimeChanged = onAniListUseForAnimeChanged

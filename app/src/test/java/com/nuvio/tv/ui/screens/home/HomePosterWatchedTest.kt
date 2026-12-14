@@ -57,6 +57,38 @@ class HomePosterWatchedTest {
     }
 
     @Test
+    fun `marking a finished anime episode watched from Continue Watching hands the AniList-owned item to the repository`() {
+        val repository = watchProgressRepository(watchedIds = emptySet())
+        val viewModel = newViewModel(repository)
+        val progress = WatchProgress(
+            contentId = "mal:5114",
+            contentType = "series",
+            name = "Anime",
+            poster = null,
+            backdrop = null,
+            logo = null,
+            videoId = "mal:5114:1:3",
+            season = 1,
+            episode = 3,
+            episodeTitle = null,
+            position = 1_300_000L,
+            duration = 1_400_000L,
+            lastWatched = 100L
+        )
+
+        viewModel.onEvent(HomeEvent.OnMarkContinueWatchingWatched(ContinueWatchingItem.InProgress(progress)))
+
+        // The repository routes an AniList-owned id to AniList (WatchProgressRepositoryHistoryRoutingTest);
+        // Home must reach it with the mal id and the episode intact and no tracker-specific step in between.
+        coVerify(timeout = 2_000, exactly = 1) {
+            repository.markAsCompleted(
+                match<WatchProgress> { it.contentId == "mal:5114" && it.season == 1 && it.episode == 3 },
+                any<Boolean>()
+            )
+        }
+    }
+
+    @Test
     fun `Home reports a watched youtube video as watched, so its menu offers to unmark it`() {
         val viewModel = newViewModel(watchProgressRepository(watchedIds = setOf(VIDEO_ID)))
 
@@ -133,8 +165,6 @@ class HomePosterWatchedTest {
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
             tvRecommendationManager = mockk(relaxed = true),
-            simklSyncRepository = mockk(relaxed = true),
-            simklRewatchWriter = mockk(relaxed = true),
             serverCatalog = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())

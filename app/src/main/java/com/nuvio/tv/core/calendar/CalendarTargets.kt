@@ -1,8 +1,6 @@
 package com.nuvio.tv.core.calendar
 
 import com.nuvio.tv.data.mediaserver.ServerItemRef
-import com.nuvio.tv.data.simkl.SimklListStatus
-import com.nuvio.tv.data.simkl.simklLibraryStatusDefinitions
 import com.nuvio.tv.domain.model.LibraryEntry
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
@@ -10,7 +8,7 @@ import com.nuvio.tv.domain.model.WatchedItem
 internal const val CALENDAR_MAX_TARGETS = 150
 internal const val CALENDAR_RECENT_PROGRESS_MS = 90L * 24 * 3_600_000L
 private const val AMBIGUOUS_SIBLING = "__ambiguous__"
-private val VIDEO_SERIES_NAMESPACES = setOf("kitsu", "mal", "anilist", "anidb", "tmdb", "tvdb", "trakt", "simkl")
+private val VIDEO_SERIES_NAMESPACES = setOf("kitsu", "mal", "anilist", "anidb", "tmdb", "tvdb", "trakt")
 
 data class CalendarTarget(
     val contentId: String,
@@ -41,8 +39,7 @@ internal fun calendarTargets(
         targets += target
     }
     val recentCutoff = nowMs - CALENDAR_RECENT_PROGRESS_MS
-    val droppedInLibrary = library.asSequence().filter { it.isPausedOrDropped() }.mapTo(HashSet()) { it.id }
-    fun isLeftOut(contentId: String) = isDropped(contentId) || contentId in droppedInLibrary
+    fun isLeftOut(contentId: String) = isDropped(contentId)
     val recentProgress = progress.asSequence()
         .filter { it.contentType.isEpisodic() && it.lastWatched >= recentCutoff && it.contentId.isTrackable() }
         .map { item ->
@@ -57,14 +54,13 @@ internal fun calendarTargets(
         .filterNot { (_, target) -> isLeftOut(target.contentId) }
         .sortedByDescending { (watchedAt, _) -> watchedAt }
         .forEach { (_, target) -> follow(target) }
-    val (completedLibrary, activeLibrary) = library.asSequence()
+    library.asSequence()
         .filter { it.type.isEpisodic() && it.id.isTrackable() }
-        .filterNot { isDropped(it.id) || it.isPausedOrDropped() }
-        .sortedWith(compareBy<LibraryEntry> { it.followRank() }.thenByDescending { it.listedAt })
-        .partition { it.simklStatus() == SimklListStatus.COMPLETED }
-    activeLibrary.forEach { entry ->
-        follow(CalendarTarget(entry.id, entry.type, entry.name, entry.poster, entry.background, entry.logo))
-    }
+        .filterNot { isDropped(it.id) }
+        .sortedByDescending { it.listedAt }
+        .forEach { entry ->
+            follow(CalendarTarget(entry.id, entry.type, entry.name, entry.poster, entry.background, entry.logo))
+        }
     seeds.asSequence()
         .filter { it.contentType.isEpisodic() && it.contentId.isTrackable() }
         .filterNot { isLeftOut(it.contentId) }
@@ -72,9 +68,6 @@ internal fun calendarTargets(
         .forEach { seed ->
             follow(CalendarTarget(seed.contentId, seed.contentType, seed.name, seed.poster, seed.backdrop, seed.logo))
         }
-    completedLibrary.forEach { entry ->
-        follow(CalendarTarget(entry.id, entry.type, entry.name, entry.poster, entry.background, entry.logo))
-    }
     val upcomingPastLimit = targets.drop(limit).filter { target ->
         siblings.validSiblingIds(target.contentId).any { it in upcomingIds }
     }
@@ -101,19 +94,6 @@ internal fun videoSeriesId(videoId: String): String? {
     return videoId.substring(0, second)
 }
 
-private val simklStatusByListKey = simklLibraryStatusDefinitions.associate { it.key to it.status }
-
-private fun LibraryEntry.simklStatus(): SimklListStatus? = listKeys.firstNotNullOfOrNull(simklStatusByListKey::get)
-
-internal fun LibraryEntry.isPausedOrDropped(): Boolean =
-    simklStatus() == SimklListStatus.DROPPED || simklStatus() == SimklListStatus.ON_HOLD
-
-private fun LibraryEntry.followRank(): Int = when (simklStatus()) {
-    SimklListStatus.WATCHING -> 0
-    null -> 1
-    SimklListStatus.PLAN_TO_WATCH -> 2
-    else -> 3
-}
 
 private fun String.isEpisodic(): Boolean =
     equals("series", ignoreCase = true) || equals("tv", ignoreCase = true)

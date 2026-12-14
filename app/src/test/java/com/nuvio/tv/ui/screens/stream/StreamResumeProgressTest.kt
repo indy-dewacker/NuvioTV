@@ -37,7 +37,7 @@ class StreamResumeProgressTest {
     }
 
     @Test fun `provider specific completion threshold is respected`() {
-        val remote = progress.copy(position = 0L, progressPercent = 85f, source = WatchProgress.SOURCE_SIMKL_PLAYBACK)
+        val remote = progress.copy(position = 0L, progressPercent = 85f, completionThresholdOverride = 0.80f)
         assertNull(streamResumeProgress(remote, false))
         assertEquals(remote.copy(completionThresholdOverride = 0.95f),
             streamResumeProgress(remote.copy(completionThresholdOverride = 0.95f), false))

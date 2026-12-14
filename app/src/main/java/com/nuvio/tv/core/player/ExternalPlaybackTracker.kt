@@ -53,7 +53,7 @@ internal fun PlayerSettings.shouldSendSkipSegments(): Boolean = externalPlayerSe
 /**
  * The segment types and the margin `PlayerContentEndPolicy` uses for the content end.
  *
- * The tracker needs the same point for the Simkl rewatch decision, and it sits in `core`, below
+ * The tracker needs the same point for the same decision, and it sits in `core`, below
  * the player package. Kept here as a copy rather than importing the UI: the two must move together.
  */
 private val EXTERNAL_CONTENT_END_TYPES = setOf("outro", "ed", "mixed-ed", "movie-credits")

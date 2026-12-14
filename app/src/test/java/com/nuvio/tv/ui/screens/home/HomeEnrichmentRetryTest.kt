@@ -465,8 +465,6 @@ class HomeEnrichmentRetryTest {
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
             tvRecommendationManager = mockk(relaxed = true),
-            simklSyncRepository = mockk(relaxed = true),
-            simklRewatchWriter = mockk(relaxed = true),
             serverCatalog = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())

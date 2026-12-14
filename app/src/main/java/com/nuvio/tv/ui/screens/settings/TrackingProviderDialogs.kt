@@ -59,12 +59,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.data.trakt.TraktCachedStats
-import com.nuvio.tv.data.simkl.SIMKL_AUTOMATIC_REFRESH_INTERVAL_MINUTES
-import com.nuvio.tv.data.simkl.SimklConnectionMode
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioMotion
-import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import java.util.concurrent.TimeUnit
@@ -137,130 +134,6 @@ internal fun TraktAccountDialog(
                 statusMessage = state.statusMessage,
                 errorMessage = state.errorMessage,
                 missingCredentialsMessage = stringResource(R.string.trakt_missing_credentials),
-                onStartConnection = onStartConnection,
-                onRetryPolling = onRetryPolling,
-                onDismiss = onDismiss
-            )
-        }
-    }
-}
-
-@Composable
-internal fun SimklAccountDialog(
-    state: SimklSettingsUiState,
-    onStartConnection: () -> Unit,
-    onRetryPolling: () -> Unit,
-    onSync: () -> Unit,
-    onDisconnect: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    val context = LocalContext.current
-    val logo = rememberRawSvgPainter(R.raw.simkl_tv_wordmark, 220.dp)
-    var showSyncInfo by rememberSaveable { mutableStateOf(false) }
-    var browserError by rememberSaveable { mutableStateOf(false) }
-    if (state.mode == SimklConnectionMode.CONNECTED) {
-        val glyph = rememberRawSvgPainter(R.raw.simkl_tv_glyph, 150.dp)
-        ConnectedTrackingAccountDialog(
-            brand = TrackingDialogBrand.SIMKL,
-            glyph = glyph,
-            onDismiss = {
-                if (showSyncInfo) {
-                    browserError = false
-                    showSyncInfo = false
-                } else {
-                    onDismiss()
-                }
-            }
-        ) {
-            Crossfade(
-                targetState = showSyncInfo,
-                animationSpec = tween(NuvioMotion.tokens.durations.fast),
-                label = "SimklSyncInfo"
-            ) { infoVisible ->
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    if (infoVisible) {
-                        SimklSyncInfoContent(
-                            logo = logo,
-                            browserError = browserError,
-                            onOpenGuide = {
-                                browserError = false
-                                runCatching {
-                                    context.startActivity(
-                                        Intent(
-                                            Intent.ACTION_VIEW,
-                                            Uri.parse(SIMKL_SYNC_GUIDE_URL)
-                                        )
-                                    )
-                                }.onFailure {
-                                    browserError = true
-                                }
-                            },
-                            onBack = {
-                                browserError = false
-                                showSyncInfo = false
-                            }
-                        )
-                    } else {
-                        ConnectedTrackingAccountContent(
-                            brand = TrackingDialogBrand.SIMKL,
-                            logo = logo,
-                            logoContentDescription = stringResource(R.string.cd_simkl_logo),
-                            connectedLabel = stringResource(
-                                R.string.simkl_connected_as,
-                                state.username ?: stringResource(R.string.simkl_user_fallback)
-                            ),
-                            connectedDescription = stringResource(R.string.simkl_description),
-                            statusMessage = state.statusMessage,
-                            errorMessage = state.errorMessage,
-                            isLoading = state.isLoading,
-                            onSync = onSync,
-                            onDisconnect = onDisconnect,
-                            onVisit = {
-                                runCatching {
-                                    context.startActivity(
-                                        Intent(
-                                            Intent.ACTION_VIEW,
-                                            Uri.parse(SIMKL_WEBSITE_URL)
-                                        )
-                                    )
-                                }
-                            },
-                            onInfo = {
-                                browserError = false
-                                showSyncInfo = true
-                            }
-                        )
-                    }
-                }
-            }
-        }
-    } else {
-        NuvioDialog(
-            onDismiss = onDismiss,
-            title = "",
-            width = 720.dp,
-            titleTextAlign = TextAlign.Center,
-            suppressFirstKeyUp = false
-        ) {
-            TrackingDeviceAuthContent(
-                providerName = stringResource(R.string.simkl_name),
-                logo = logo,
-                logoContentDescription = stringResource(R.string.cd_simkl_logo),
-                qrContentDescription = stringResource(R.string.cd_simkl_qr),
-                instruction = stringResource(R.string.simkl_awaiting_instruction),
-                userCode = state.userCode,
-                displayUrl = state.verificationUri,
-                qrUrl = state.verificationUri,
-                expiresAtEpochMs = state.expiresAtEpochMs,
-                isLoading = state.isLoading,
-                isPolling = state.isPolling,
-                credentialsConfigured = state.credentialsConfigured,
-                statusMessage = state.statusMessage,
-                errorMessage = state.errorMessage,
-                missingCredentialsMessage = stringResource(R.string.simkl_missing_credentials),
                 onStartConnection = onStartConnection,
                 onRetryPolling = onRetryPolling,
                 onDismiss = onDismiss
@@ -576,81 +449,6 @@ internal fun ConnectedTrackingAccountContent(
 }
 
 @Composable
-private fun SimklSyncInfoContent(
-    logo: Painter,
-    browserError: Boolean,
-    onOpenGuide: () -> Unit,
-    onBack: () -> Unit
-) {
-    val backFocusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) {
-        delay(80L)
-        runCatching { backFocusRequester.requestFocus() }
-    }
-
-    TrackingConnectedWordmark(
-        brand = TrackingDialogBrand.SIMKL,
-        logo = logo,
-        contentDescription = stringResource(R.string.cd_simkl_logo)
-    )
-    Text(
-        text = stringResource(R.string.simkl_sync_info_title),
-        style = MaterialTheme.typography.titleLarge,
-        color = Color.White,
-        fontWeight = FontWeight.SemiBold
-    )
-    Text(
-        text = stringResource(
-            R.string.simkl_sync_info_description,
-            SIMKL_AUTOMATIC_REFRESH_INTERVAL_MINUTES
-        ),
-        style = MaterialTheme.typography.bodyMedium,
-        color = Color.White.copy(alpha = 0.78f)
-    )
-    Text(
-        text = stringResource(R.string.simkl_sync_info_activity),
-        style = MaterialTheme.typography.bodyMedium,
-        color = Color.White.copy(alpha = 0.78f)
-    )
-    Text(
-        text = stringResource(R.string.simkl_sync_info_manual),
-        style = MaterialTheme.typography.bodyMedium,
-        color = Color.White.copy(alpha = 0.78f)
-    )
-    Text(
-        text = stringResource(R.string.simkl_sync_info_library_statuses),
-        style = MaterialTheme.typography.bodyMedium,
-        color = Color.White.copy(alpha = 0.78f)
-    )
-    if (browserError) {
-        TrackingBrandMessage(
-            text = stringResource(R.string.error_open_browser_failed),
-            isError = true
-        )
-    }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        TrackingBrandFooterButton(
-            text = stringResource(R.string.action_back),
-            onClick = onBack,
-            modifier = Modifier
-                .weight(0.8f)
-                .focusRequester(backFocusRequester),
-            fillContentWidth = true
-        )
-        TrackingBrandFooterButton(
-            text = stringResource(R.string.simkl_sync_info_docs),
-            onClick = onOpenGuide,
-            modifier = Modifier.weight(1.8f),
-            fillContentWidth = true
-        )
-    }
-}
-
-@Composable
 private fun TrackingConnectedWordmark(
     brand: TrackingDialogBrand,
     logo: Painter,
@@ -663,9 +461,6 @@ private fun TrackingConnectedWordmark(
             TrackingDialogBrand.TRAKT -> Modifier
                 .width(86.dp)
                 .height(38.dp)
-            TrackingDialogBrand.SIMKL -> Modifier
-                .width(124.dp)
-                .height(30.dp)
         },
         contentScale = ContentScale.Fit,
         alignment = Alignment.CenterStart
@@ -820,15 +615,11 @@ private fun TrackingProviderWordmark(
 
 internal enum class TrackingDialogBrand {
     TRAKT,
-    SIMKL
 }
 
 private fun TrackingDialogBrand.cardBrush(): Brush = when (this) {
     TrackingDialogBrand.TRAKT -> Brush.linearGradient(
         colors = listOf(Color(0xFF7D279B), Color(0xFFD61F56), Color(0xFFF22125))
-    )
-    TrackingDialogBrand.SIMKL -> Brush.linearGradient(
-        colors = listOf(Color(0xFF050505), Color(0xFF292929), NuvioPrimitives.neutral925)
     )
 }
 
@@ -923,53 +714,6 @@ internal fun formatTrackingDuration(valueMs: Long): String {
     }
 }
 
-/**
- * Shown when a free Simkl account tries to turn rewatch recording on.
- *
- * Simkl stores rewatch sessions for Pro and VIP accounts only, so the picker keeps its previous value
- * until the plan allows the change. Mobile opens the page with the Pro offer through `LocalUriHandler`,
- * which TV does not have at this layer, so the link is opened through an `Intent` in `runCatching`,
- * the same as TV does elsewhere, and a failed open is reported in the dialog, not a silent click.
- */
-@Composable
-internal fun SimklRewatchUpgradeDialog(onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    var browserFailed by remember { mutableStateOf(false) }
-
-    NuvioDialog(
-        onDismiss = onDismiss,
-        title = stringResource(R.string.settings_tracking_rewatch_pro_title),
-        subtitle = stringResource(R.string.settings_tracking_rewatch_pro_description),
-        width = 560.dp,
-        suppressFirstKeyUp = false
-    ) {
-        if (browserFailed) {
-            Text(
-                text = stringResource(R.string.error_open_browser_failed),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.Error
-            )
-        }
-        SettingsDialogActionRow {
-            SettingsDialogActionButton(
-                text = stringResource(R.string.settings_tracking_rewatch_pro_not_now),
-                onClick = onDismiss
-            )
-            SettingsDialogActionButton(
-                text = stringResource(R.string.settings_tracking_rewatch_pro_upgrade),
-                onClick = {
-                    browserFailed = false
-                    val opened = runCatching {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SIMKL_VIP_URL)))
-                    }.isSuccess
-                    browserFailed = !opened
-                },
-                primary = true
-            )
-        }
-    }
-}
-
 /** The QR code for the AniList connect page, open while the page is served. */
 @Composable
 internal fun AniListConnectDialog(
@@ -1031,9 +775,6 @@ internal fun AniListConnectDialog(
     }
 }
 
-private const val SIMKL_VIP_URL = "https://simkl.com/vip/"
 private const val TRAKT_ACTIVATION_URL = "https://trakt.tv/activate"
-private const val SIMKL_WEBSITE_URL = "https://simkl.com"
-private const val SIMKL_SYNC_GUIDE_URL = "https://api.simkl.org/guides/sync"
 private val TrackingBrandButtonContent = Color(0xFF171717)
 private val TrackingBrandError = Color(0xFFFFDAD6)
