@@ -84,7 +84,7 @@ class CalendarPremieresTest {
             watchedEpisodes = emptyMap(),
             siblings = mapOf(
                 "tt-anthology" to setOf("__ambiguous__"),
-                "tmdb:2" to setOf("tt-anthology", "trakt:2")
+                "tmdb:2" to setOf("tt-anthology", "tvdb:2")
             ),
             isDropped = { false },
             currentYear = 2026

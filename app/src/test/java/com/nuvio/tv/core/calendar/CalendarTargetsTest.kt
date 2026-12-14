@@ -143,8 +143,8 @@ class CalendarTargetsTest {
             nowMs = now,
             siblings = mapOf(
                 "tt-anthology" to setOf("__ambiguous__"),
-                "tmdb:1" to setOf("tt-anthology", "trakt:1"),
-                "tmdb:2" to setOf("tt-anthology", "trakt:2")
+                "tmdb:1" to setOf("tt-anthology", "tvdb:1"),
+                "tmdb:2" to setOf("tt-anthology", "tvdb:2")
             )
         )
 
@@ -155,11 +155,11 @@ class CalendarTargetsTest {
     fun `valid sibling ids skip the ambiguous marker and ambiguous siblings`() {
         val siblings = mapOf(
             "tt-anthology" to setOf("__ambiguous__"),
-            "tmdb:1" to setOf("tt-anthology", "trakt:1")
+            "tmdb:1" to setOf("tt-anthology", "tvdb:1")
         )
 
         assertEquals(setOf("tt-anthology"), siblings.validSiblingIds("tt-anthology"))
-        assertEquals(setOf("tmdb:1", "trakt:1"), siblings.validSiblingIds("tmdb:1"))
+        assertEquals(setOf("tmdb:1", "tvdb:1"), siblings.validSiblingIds("tmdb:1"))
         assertEquals(setOf("tt-other"), siblings.validSiblingIds("tt-other"))
     }
 
