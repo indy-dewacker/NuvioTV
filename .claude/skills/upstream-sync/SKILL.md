@@ -13,7 +13,7 @@ The deterministic work lives in `.claude/skills/upstream-sync/upstream_sync.py` 
 
 ## Run
 
-1. **Fetch and read the watermark.** Run `helper preflight`; if it exits non-zero the `upstream` remote is missing, so stop and show its message before reading or writing anything on #41. Then `git fetch upstream`, read the body of #41 (`bash <scripts-dir>/tracker.sh issue-view 41`) and pass it to `helper marker-read`. If it is null (first run) start at the merge-base with `upstream/dev` (`b0968f45`).
+1. **Fetch and read the watermark.** Run `helper preflight`; if it exits non-zero the `upstream` remote is missing, so stop and show its message before reading or writing anything on #41. Then `git fetch upstream`, read the body of #41 (`gh issue view 41 --json body`) and pass it to `helper marker-read`. If it is null (first run) start at the merge-base with `upstream/dev` (`b0968f45`).
 2. **Group by PR.** `helper group --from <watermark> --to upstream/dev`. Each unit is one PR, oldest first, with its commits, files, title and head sha.
 3. **Drop what is already handled.** List all issues in any state with `upstream-pr:` in the body (`gh issue list --state all --search "upstream-pr:" --json body --limit 1000`), pipe to `helper filed-prs`, and write the numbers one per line to a file. Patch-id matching against our history (hand cherry-picks) is done by the `filter` step below.
 4. **Drop by rule.** `helper filter --units <units.json> --filed <filed.txt> --exclusions .claude/skills/upstream-sync/exclusions.md` returns `kept` and `dropped` with reasons `in-history`, `already-filed`, `files-gone`, `excluded`, `noise` (i18n-only, CI-only, version-bump-only).

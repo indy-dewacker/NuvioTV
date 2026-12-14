@@ -19,8 +19,9 @@ MARKER_RE = re.compile(r"<!--\s*upstream-sync:\s*last=(\S+?)\s*-->")
 FILED_RE = re.compile(r"<!--\s*upstream-pr:\s*#(\d+)\s*-->")
 FENCE_BLOCK_RE = re.compile(r"^(`{3,})[^\n]*\n.*?^\1[ \t]*$", re.S | re.M)
 MERGE_PR_RE = re.compile(r"^Merge pull request #(\d+)\b")
-SQUASH_PR_RE = re.compile(r"\(#(\d+)\)\s*$")
 
+# locale qualifiers only (values-fr, values-pt-rBR, values-b+sr+Latn); values-night, -v31, -sw600dp are real UI
+LOCALE_DIR_RE = re.compile(r"(^|/)res/values-([a-z]{2}(-r[A-Z]{2})?|b\+[A-Za-z]+(\+[A-Za-z0-9]+)*)/")
 VERSION_FILES = {"version.properties", "version.txt", "version.json", "VERSION"}
 HANDLED = {"filed", "dropped", "digested"}
 
@@ -53,24 +54,17 @@ def group(repo, start, end):
         parents = git(repo, "rev-list", "--parents", "-n", "1", sha).stdout.split()[1:]
         subject = git(repo, "show", "-s", "--format=%s", sha).stdout.strip()
         body = git(repo, "show", "-s", "--format=%b", sha).stdout.strip()
-        if len(parents) >= 2:
-            match = MERGE_PR_RE.match(subject)
-            if not match:
-                continue  # a merge that is not a PR merge (a branch sync)
-            commits = lines(git(repo, "rev-list", "--reverse", "--no-merges",
-                                "%s..%s" % (parents[0], parents[1])).stdout)
-            title = body.splitlines()[0] if body else subject
-            base = parents[0]
-            files = sorted({f for c in commits for f in commit_files(repo, c)})
-            units.append({"pr": int(match.group(1)), "commits": commits or [sha], "files": files,
-                          "title": title, "body": body, "base": base, "head": sha})
-        else:
-            match = SQUASH_PR_RE.search(subject)
-            if not match:
-                continue  # direct push without a PR number: nothing to key a ticket on
-            units.append({"pr": int(match.group(1)), "commits": [sha], "files": sorted(commit_files(repo, sha)),
-                          "title": subject, "body": body, "base": parents[0] if parents else None,
-                          "head": sha})
+        if len(parents) < 2:
+            continue  # direct push without a PR merge: nothing to key a ticket on
+        match = MERGE_PR_RE.match(subject)
+        if not match:
+            continue  # a merge that is not a PR merge (a branch sync)
+        commits = lines(git(repo, "rev-list", "--reverse", "--no-merges",
+                            "%s..%s" % (parents[0], parents[1])).stdout)
+        title = body.splitlines()[0] if body else subject
+        files = sorted({f for c in commits for f in commit_files(repo, c)})
+        units.append({"pr": int(match.group(1)), "commits": commits or [sha], "files": files,
+                      "title": title, "base": parents[0], "head": sha})
     return units
 
 
@@ -98,7 +92,7 @@ def is_excluded(path, patterns):
 def is_noise(path):
     if path.startswith(".github/"):
         return True
-    if re.search(r"(^|/)res/values-[^/]+/", path):
+    if LOCALE_DIR_RE.search(path):
         return True
     return os.path.basename(path) in VERSION_FILES
 
@@ -138,7 +132,7 @@ def is_ancestor(repo, sha):
 def in_history(repo, unit, head_ids):
     if not unit["commits"]:
         return False
-    if unit["commits"] and all(is_ancestor(repo, c) for c in unit["commits"]):
+    if all(is_ancestor(repo, c) for c in unit["commits"]):
         return True
     ids = unit_patch_ids(repo, unit)
     if ids and all(i in head_ids for i in ids):
@@ -241,10 +235,10 @@ def render_issue(item, hub=41):
         fence(item.get("title", "")),
         "",
         "## Summary",
-        item.get("summary", ""),
+        fence(item.get("summary", "")),
         "",
         "## Why it is relevant",
-        item.get("why", ""),
+        fence(item.get("why", "")),
         "",
         "## Files touched that still exist here",
         "\n".join("- `%s`" % f for f in item.get("files", [])) or "(none)",
@@ -291,7 +285,6 @@ def apply_check(repo, unit):
         return {"status": "conflicts", "files": files}
     finally:
         git(repo, "worktree", "remove", "--force", tree, check=False)
-        git(repo, "worktree", "prune", check=False)
         shutil.rmtree(tmp, ignore_errors=True)
 
 
@@ -321,8 +314,7 @@ def main(argv=None):
     parser.add_argument("--repo", default=".")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("preflight")
-    p.add_argument("--remote", default="upstream")
+    sub.add_parser("preflight")
 
     p = sub.add_parser("group")
     p.add_argument("--from", dest="start", required=True)
@@ -332,7 +324,6 @@ def main(argv=None):
     p.add_argument("--units", default="-")
     p.add_argument("--filed", required=True, help="file with one PR number per line")
     p.add_argument("--exclusions", required=True)
-    p.add_argument("--since", default=None)
 
     sub.add_parser("marker-read")
     p = sub.add_parser("marker-write")
@@ -357,18 +348,17 @@ def main(argv=None):
     args = parser.parse_args(argv)
     repo = args.repo
     if args.cmd == "preflight":
-        result = git(repo, "remote", "get-url", args.remote, check=False)
+        result = git(repo, "remote", "get-url", "upstream", check=False)
         if result.returncode != 0:
-            sys.stderr.write("git remote '%s' is missing; add it before running /upstream-sync "
-                             "(git remote add %s https://github.com/NuvioMedia/NuvioTV.git)\n"
-                             % (args.remote, args.remote))
+            sys.stderr.write("git remote 'upstream' is missing; add it before running /upstream-sync "
+                             "(git remote add upstream https://github.com/NuvioMedia/NuvioTV.git)\n")
             return 2
-        out({"remote": args.remote, "url": result.stdout.strip()})
+        out({"remote": "upstream", "url": result.stdout.strip()})
     elif args.cmd == "group":
         out(group(repo, args.start, args.end))
     elif args.cmd == "filter":
         filed = {int(x) for x in lines(read_text(args.filed))}
-        out(filter_units(repo, read_json(args.units), filed, read_text(args.exclusions), args.since))
+        out(filter_units(repo, read_json(args.units), filed, read_text(args.exclusions)))
     elif args.cmd == "marker-read":
         out(marker_read(sys.stdin.read()))
     elif args.cmd == "marker-write":
