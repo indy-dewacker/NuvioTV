@@ -12,7 +12,7 @@ import org.junit.Test
 class TrackingScrobbleCoordinatorTest {
     @Test
     fun `fanout isolates a provider failure`() = runTest {
-        val successful = FakeScrobbler(TrackingProviderId.TRAKT)
+        val successful = FakeScrobbler(TrackingProviderId.MDBLIST)
         val failing = FakeScrobbler(TrackingProviderId.SIMKL, IllegalStateException("offline"))
         val anilist = FakeScrobbler(TrackingProviderId.ANILIST)
         val event = TrackingScrobbleEvent(
@@ -39,8 +39,8 @@ class TrackingScrobbleCoordinatorTest {
 
     @Test
     fun `seek fanout targets only providers that restart sessions`() = runTest {
-        val trakt = FakeScrobbler(
-            providerId = TrackingProviderId.TRAKT,
+        val mdblist = FakeScrobbler(
+            providerId = TrackingProviderId.MDBLIST,
             seekPolicy = TrackingSeekScrobblePolicy.STOP_AND_RESTART
         )
         val simkl = FakeScrobbler(TrackingProviderId.SIMKL)
@@ -54,19 +54,19 @@ class TrackingScrobbleCoordinatorTest {
         )
 
         dispatchTrackingSeekScrobble(
-            scrobblers = listOf(trakt, simkl, anilist),
+            scrobblers = listOf(mdblist, simkl, anilist),
             action = TrackingScrobbleAction.STOP,
             event = event
         )
 
-        assertEquals(1, trakt.callCount)
+        assertEquals(1, mdblist.callCount)
         assertEquals(0, simkl.callCount)
         assertEquals(0, anilist.callCount)
     }
 
     @Test
     fun `a sessionless scrobble reaches only the scrobblers that accept it`() = runTest {
-        val trakt = FakeScrobbler(TrackingProviderId.TRAKT)
+        val mdblist = FakeScrobbler(TrackingProviderId.MDBLIST)
         val simkl = FakeScrobbler(TrackingProviderId.SIMKL, acceptsSessionless = true)
         val event = TrackingScrobbleEvent(
             media = TrackingMediaReference(
@@ -78,18 +78,18 @@ class TrackingScrobbleCoordinatorTest {
         )
 
         dispatchTrackingScrobble(
-            scrobblers = listOf(trakt, simkl),
+            scrobblers = listOf(mdblist, simkl),
             action = TrackingScrobbleAction.PAUSE,
             event = event
         )
 
-        assertEquals(0, trakt.callCount)
+        assertEquals(0, mdblist.callCount)
         assertEquals(1, simkl.callCount)
     }
 
     @Test
     fun `a sessioned scrobble still reaches every scrobbler`() = runTest {
-        val trakt = FakeScrobbler(TrackingProviderId.TRAKT)
+        val mdblist = FakeScrobbler(TrackingProviderId.MDBLIST)
         val simkl = FakeScrobbler(TrackingProviderId.SIMKL, acceptsSessionless = true)
         val event = TrackingScrobbleEvent(
             media = TrackingMediaReference(
@@ -100,12 +100,12 @@ class TrackingScrobbleCoordinatorTest {
         )
 
         dispatchTrackingScrobble(
-            scrobblers = listOf(trakt, simkl),
+            scrobblers = listOf(mdblist, simkl),
             action = TrackingScrobbleAction.PAUSE,
             event = event
         )
 
-        assertEquals(1, trakt.callCount)
+        assertEquals(1, mdblist.callCount)
         assertEquals(1, simkl.callCount)
     }
 
@@ -117,17 +117,17 @@ class TrackingScrobbleCoordinatorTest {
 
         assertEquals(listOf(TrackingScrobbleAction.STOP), setup.aniList.actions)
         assertEquals(0, setup.simkl.callCount)
-        assertEquals(0, setup.trakt.callCount)
+        assertEquals(0, setup.mdblist.callCount)
     }
 
     @Test
-    fun `a stop for an imdb item reaches Simkl and Trakt and not AniList`() = runTest {
+    fun `a stop for an imdb item reaches Simkl and MDBList and not AniList`() = runTest {
         val setup = RoutingSetup()
 
         setup.coordinator.scrobble(TrackingScrobbleAction.STOP, event(TrackingExternalIds(imdb = "tt0903747")))
 
         assertEquals(listOf(TrackingScrobbleAction.STOP), setup.simkl.actions)
-        assertEquals(listOf(TrackingScrobbleAction.STOP), setup.trakt.actions)
+        assertEquals(listOf(TrackingScrobbleAction.STOP), setup.mdblist.actions)
         assertEquals(0, setup.aniList.callCount)
     }
 
@@ -138,7 +138,7 @@ class TrackingScrobbleCoordinatorTest {
         setup.coordinator.scrobble(TrackingScrobbleAction.STOP, event(TrackingExternalIds(mal = 5114)))
 
         assertEquals(1, setup.simkl.callCount)
-        assertEquals(1, setup.trakt.callCount)
+        assertEquals(1, setup.mdblist.callCount)
         assertEquals(0, setup.aniList.callCount)
     }
 
@@ -149,7 +149,7 @@ class TrackingScrobbleCoordinatorTest {
         setup.coordinator.scrobble(TrackingScrobbleAction.STOP, event(TrackingExternalIds(mal = 5114)))
 
         assertEquals(1, setup.simkl.callCount)
-        assertEquals(1, setup.trakt.callCount)
+        assertEquals(1, setup.mdblist.callCount)
         assertEquals(0, setup.aniList.callCount)
     }
 
@@ -161,7 +161,7 @@ class TrackingScrobbleCoordinatorTest {
 
         assertEquals(1, setup.aniList.callCount)
         assertEquals(0, setup.simkl.callCount)
-        assertEquals(0, setup.trakt.callCount)
+        assertEquals(0, setup.mdblist.callCount)
     }
 
     @Test
@@ -179,7 +179,7 @@ class TrackingScrobbleCoordinatorTest {
 
         assertEquals(1, setup.aniList.callCount)
         assertEquals(0, setup.simkl.callCount)
-        assertEquals(0, setup.trakt.callCount)
+        assertEquals(0, setup.mdblist.callCount)
     }
 
     @Test
@@ -188,12 +188,12 @@ class TrackingScrobbleCoordinatorTest {
 
         setup.coordinator.scrobbleSeek(TrackingScrobbleAction.STOP, event(TrackingExternalIds(mal = 5114)))
         assertEquals(1, setup.aniList.callCount)
-        assertEquals(0, setup.trakt.callCount)
+        assertEquals(0, setup.mdblist.callCount)
         assertEquals(0, setup.simkl.callCount)
 
         setup.coordinator.scrobbleSeek(TrackingScrobbleAction.STOP, event(TrackingExternalIds(imdb = "tt0903747")))
         assertEquals(1, setup.aniList.callCount)
-        assertEquals(1, setup.trakt.callCount)
+        assertEquals(1, setup.mdblist.callCount)
         assertEquals(1, setup.simkl.callCount)
     }
 
@@ -203,12 +203,12 @@ class TrackingScrobbleCoordinatorTest {
 
         setup.coordinator.preparePlayback(media(TrackingExternalIds(mal = 5114)))
         assertEquals(0, setup.simkl.prepareCount)
-        assertEquals(0, setup.trakt.prepareCount)
+        assertEquals(0, setup.mdblist.prepareCount)
         assertEquals(1, setup.aniList.prepareCount)
 
         setup.coordinator.preparePlayback(media(TrackingExternalIds(imdb = "tt0903747")))
         assertEquals(1, setup.simkl.prepareCount)
-        assertEquals(1, setup.trakt.prepareCount)
+        assertEquals(1, setup.mdblist.prepareCount)
         assertEquals(1, setup.aniList.prepareCount)
     }
 
@@ -227,7 +227,7 @@ class TrackingScrobbleCoordinatorTest {
             event(TrackingExternalIds(imdb = "tt0903747")).copy(sessionless = true)
         )
         assertEquals(1, setup.simkl.callCount)
-        assertEquals(0, setup.trakt.callCount)
+        assertEquals(0, setup.mdblist.callCount)
         assertEquals(0, setup.aniList.callCount)
     }
 
@@ -245,7 +245,7 @@ class TrackingScrobbleCoordinatorTest {
         seekPolicy: TrackingSeekScrobblePolicy = TrackingSeekScrobblePolicy.NONE,
         simklAcceptsSessionless: Boolean = false
     ) {
-        val trakt = FakeScrobbler(TrackingProviderId.TRAKT, seekPolicy = seekPolicy)
+        val mdblist = FakeScrobbler(TrackingProviderId.MDBLIST, seekPolicy = seekPolicy)
         val simkl = FakeScrobbler(
             TrackingProviderId.SIMKL,
             seekPolicy = seekPolicy,
@@ -255,7 +255,7 @@ class TrackingScrobbleCoordinatorTest {
         val coordinator = TrackingScrobbleCoordinator(
             providerRegistry = TrackingProviderRegistry(
                 listOf(
-                    ScrobbleProvider(trakt, authenticated = true),
+                    ScrobbleProvider(mdblist, authenticated = true),
                     ScrobbleProvider(simkl, authenticated = true),
                     ScrobbleProvider(aniList, authenticated = state !is AniListAuthState.Disconnected)
                 )

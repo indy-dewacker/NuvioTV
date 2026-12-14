@@ -9,7 +9,6 @@ import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.ContentType
@@ -97,7 +96,6 @@ class MetaDetailsViewModelMoreLikeThisTest {
         every { backgroundTrailer.pendingTransfer(any()) } returns null
         val trailerPool = mockk<com.nuvio.tv.core.player.TrailerPlayerPool>(relaxed = true)
         every { trailerPool.peekHandoff(any()) } returns null
-        val traktSettingsDataStore = mockk<TraktSettingsDataStore>(relaxed = true)
         val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true)
         every { layoutPreferenceDataStore.preferExternalMetaAddonDetail } returns MutableStateFlow(false)
         every { layoutPreferenceDataStore.hideUnreleasedContent } returns flowOf(false)
@@ -120,7 +118,6 @@ class MetaDetailsViewModelMoreLikeThisTest {
             trailerSettingsDataStore = mockk(relaxed = true),
             trailerPlayerPool = trailerPool,
             backgroundTrailerController = backgroundTrailer,
-            traktSettingsDataStore = traktSettingsDataStore,
             watchProgressSettingsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             episodeShuffleStore = mockk(relaxed = true),

@@ -13,7 +13,6 @@ import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.domain.model.ContentType
@@ -57,8 +56,6 @@ class WatchProgressMetadataRetryTest {
             every { observeAllProgress(1) } returns localProgress
             coEvery { saveProgress(any(), any()) } answers { localProgress.value = listOf(firstArg()) }
         }
-        val traktSettings = mockk<TraktSettingsDataStore>(relaxed = true) {
-        }
         val metaRepository = mockk<MetaRepository>(relaxed = true) {
             every { getMetaFromPrimaryAddon(any(), contentId) } answers {
                 if (attempts.incrementAndGet() == 1) {
@@ -71,7 +68,6 @@ class WatchProgressMetadataRetryTest {
 
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
-            traktSettingsDataStore = traktSettings,
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
@@ -137,8 +133,6 @@ class WatchProgressMetadataRetryTest {
         val progressPreferences = mockk<WatchProgressPreferences>(relaxed = true) {
             every { observeAllProgress(1) } returns localProgress
         }
-        val traktSettings = mockk<TraktSettingsDataStore>(relaxed = true) {
-        }
         val metaRepository = mockk<MetaRepository>(relaxed = true) {
             every { getMetaFromPrimaryAddon(any(), failId) } answers {
                 failAttempts.incrementAndGet()
@@ -152,7 +146,6 @@ class WatchProgressMetadataRetryTest {
 
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
-            traktSettingsDataStore = traktSettings,
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),

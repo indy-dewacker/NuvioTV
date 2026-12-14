@@ -141,7 +141,6 @@ class MediaBrowserMapperTest {
         assertEquals(21L, ids.anilist)
         assertEquals(7442L, ids.kitsu)
         assertEquals(5114L, ids.mal)
-        assertNull(ids.trakt)
     }
 
     @Test

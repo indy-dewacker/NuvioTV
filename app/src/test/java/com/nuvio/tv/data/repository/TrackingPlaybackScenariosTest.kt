@@ -9,7 +9,6 @@ import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.domain.model.WatchProgress
@@ -67,12 +66,9 @@ class TrackingPlaybackScenariosTest {
         coEvery { progressPreferences.getProgress("tt_shared_movie", 1) } returns flowOf(profile1Progress)
         coEvery { progressPreferences.getProgress("tt_shared_movie", 2) } returns flowOf(profile2Progress)
 
-        val traktSettings = mockk<TraktSettingsDataStore>(relaxed = true) {
-        }
 
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
-            traktSettingsDataStore = traktSettings,
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),

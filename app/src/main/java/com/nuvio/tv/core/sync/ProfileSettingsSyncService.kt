@@ -209,7 +209,6 @@ class ProfileSettingsSyncService @Inject constructor(
         PluginDataStore.FEATURE,
         "trailer_settings",
         "tmdb_settings",
-        "trakt_settings",
         WatchProgressSettingsDataStore.FEATURE,
         "debrid_settings",
         "animeskip_settings",

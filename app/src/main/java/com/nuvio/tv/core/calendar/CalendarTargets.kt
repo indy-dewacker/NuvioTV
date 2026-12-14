@@ -8,7 +8,7 @@ import com.nuvio.tv.domain.model.WatchedItem
 internal const val CALENDAR_MAX_TARGETS = 150
 internal const val CALENDAR_RECENT_PROGRESS_MS = 90L * 24 * 3_600_000L
 private const val AMBIGUOUS_SIBLING = "__ambiguous__"
-private val VIDEO_SERIES_NAMESPACES = setOf("kitsu", "mal", "anilist", "anidb", "tmdb", "tvdb", "trakt")
+private val VIDEO_SERIES_NAMESPACES = setOf("kitsu", "mal", "anilist", "anidb", "tmdb", "tvdb")
 
 data class CalendarTarget(
     val contentId: String,

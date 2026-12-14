@@ -8,7 +8,6 @@ import com.nuvio.tv.core.sync.WatchedItemsSyncService
 import android.os.SystemClock
 import android.util.Log
 import com.nuvio.tv.data.anilist.AniListOwnership
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.mediaserver.ServerItemRef
@@ -126,7 +125,6 @@ internal fun resolveProviderEpisodeProgress(
 @OptIn(ExperimentalCoroutinesApi::class)
 class WatchProgressRepositoryImpl @Inject constructor(
     private val watchProgressPreferences: WatchProgressPreferences,
-    private val traktSettingsDataStore: TraktSettingsDataStore,
     private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
     private val watchProgressSyncService: WatchProgressSyncService,
     private val watchedItemsPreferences: WatchedItemsPreferences,
@@ -313,7 +311,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
         val idCandidates = buildList {
             add(contentId)
             if (contentId.startsWith("tmdb:")) add(contentId.substringAfter(':'))
-            if (contentId.startsWith("trakt:")) add(contentId.substringAfter(':'))
         }.distinct()
 
         for (type in typeCandidates) {
@@ -584,10 +581,8 @@ class WatchProgressRepositoryImpl @Inject constructor(
         val lowered = trimmed.lowercase()
         return lowered == "tmdb" ||
             lowered == "imdb" ||
-            lowered == "trakt" ||
             lowered == "tmdb:" ||
-            lowered == "imdb:" ||
-            lowered == "trakt:"
+            lowered == "imdb:"
     }
 
     override fun observeOptimisticContinueWatchingUpdates(): Flow<WatchProgress> {

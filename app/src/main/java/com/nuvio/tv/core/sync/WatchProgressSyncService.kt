@@ -256,7 +256,7 @@ class WatchProgressSyncService @Inject constructor(
      * Pull watch progress from Supabase via SECURITY DEFINER RPC.
      * Uses get_sync_owner() server-side to fetch the correct user's data,
      * bypassing RLS (which would block linked devices from reading owner data).
-     * Skips if Trakt is connected. Caller is responsible for merging into local.
+     * Caller is responsible for merging into local.
      *
      * @param profileId The profile to pull data for. Captured at call-site to
      *   prevent race conditions when the active profile changes mid-operation.

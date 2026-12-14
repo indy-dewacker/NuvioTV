@@ -9,7 +9,6 @@ import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.data.anilist.FakeAniListOwnership
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.domain.model.WatchProgress
@@ -164,7 +163,6 @@ class WatchProgressRepositoryLocalAniListReadsTest {
         val ownership = FakeAniListOwnership(aniListReadRouting)
 
         val progressPreferences = WatchProgressPreferences(factory, profileManager)
-        val traktSettings = mockk<TraktSettingsDataStore>(relaxed = true)
         val authManager = mockk<AuthManager>(relaxed = true)
         every { authManager.isAuthenticated } returns false
         val layoutPreferences = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true)
@@ -173,7 +171,6 @@ class WatchProgressRepositoryLocalAniListReadsTest {
         Harness(
             WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
-                traktSettingsDataStore = traktSettings,
                 watchProgressSettingsDataStore = layoutPreferences,
                 watchProgressSyncService = mockk(relaxed = true),
                 watchedItemsPreferences = watchedPreferences,

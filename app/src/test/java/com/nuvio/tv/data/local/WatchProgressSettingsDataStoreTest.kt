@@ -3,7 +3,6 @@ package com.nuvio.tv.data.local
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
-import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.edit
 import com.nuvio.tv.core.profile.ProfileManager
 import io.mockk.every
@@ -22,10 +21,10 @@ class WatchProgressSettingsDataStoreTest {
     }
 
     private val activeProfile = MutableStateFlow(1)
-    private val stores = mutableMapOf<Pair<Int, String>, MemoryPreferences>()
+    private val stores = java.util.concurrent.ConcurrentHashMap<Pair<Int, String>, MemoryPreferences>()
     private val factory = mockk<ProfileDataStoreFactory> {
         every { get(any(), any()) } answers {
-            stores.getOrPut(firstArg<Int>() to secondArg<String>(), ::MemoryPreferences)
+            stores.computeIfAbsent(firstArg<Int>() to secondArg<String>()) { MemoryPreferences() }
         }
     }
     private val profiles = mockk<ProfileManager> {
@@ -101,13 +100,5 @@ class WatchProgressSettingsDataStoreTest {
         assertEquals(false, store.nextUpFromFurthestEpisode.first())
         activeProfile.value = 2
         assertEquals(true, store.nextUpFromFurthestEpisode.first())
-    }
-
-    @Test
-    fun `non-default values in the old trakt settings file are never read`() = runTest {
-        stores.getOrPut(1 to "trakt_settings", ::MemoryPreferences).edit { prefs ->
-            prefs[intPreferencesKey("continue_watching_days_cap")] = 120
-        }
-        assertEquals(60, store().continueWatchingDaysCap.first())
     }
 }

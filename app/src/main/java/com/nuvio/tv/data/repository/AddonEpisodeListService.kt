@@ -126,7 +126,6 @@ class AddonEpisodeListService @Inject constructor(
         val idCandidates = buildList {
             add(contentId)
             if (contentId.startsWith("tmdb:")) add(contentId.substringAfter(':'))
-            if (contentId.startsWith("trakt:")) add(contentId.substringAfter(':'))
         }.distinct()
 
         for (type in typeCandidates) {

@@ -40,8 +40,8 @@ internal fun shouldSendStopScrobble(
  * Whether a stop goes only to the trackers that take sessionless reports.
  *
  * A playback that never opened a session below the bar began past it, so the viewing it finishes was
- * counted already, where the earlier playback stopped at or above the bar. Trakt records a
- * watch on every stop from the bar up, so hearing this stop it would count the same viewing twice.
+ * counted already, where the earlier playback stopped at or above the bar. A tracker that records a
+ * watch on every stop from the bar up would count the same viewing twice.
  * A seek back below the bar opens a session, and the stop of that playback is a viewing of its own.
  *
  * Below the bar, the stop of a playback whose start went out above it is only where the user left it.
