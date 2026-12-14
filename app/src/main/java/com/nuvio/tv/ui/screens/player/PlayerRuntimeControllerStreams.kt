@@ -1773,8 +1773,6 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     endDetectionArmed = false
     mpvEofSeenClear = false
     exoEndOverrunHandled = false
-    currentTraktEpisodeMapping = null
-    currentTraktEpisodeMappingKey = null
     lastSavedPosition = 0L
     resetPlaybackTimeline()
 

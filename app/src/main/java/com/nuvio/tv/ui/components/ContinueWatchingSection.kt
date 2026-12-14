@@ -373,7 +373,7 @@ internal fun continueWatchingImageModel(
         fun firstUsable(vararg candidates: String?): String? =
             candidates.firstOrNull { !it.isNullOrBlank() && it !in brokenImageUrls }?.trim()
         // Movies carry no episode thumbnail, so they keep their poster without needing a content type check.
-        // A thumbnail that is switched off leaves the chain entirely, because Trakt rows hydrate their artwork late and a demoted thumbnail would show until it lands.
+        // A thumbnail that is switched off leaves the chain entirely, because remote rows hydrate their artwork late and a demoted thumbnail would show until it lands.
         return if (useEpisodeThumbnails) {
             firstUsable(thumbnail, poster, backdrop)
         } else {

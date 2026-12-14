@@ -13,7 +13,6 @@ import com.nuvio.tv.core.tmdb.TmdbMovieCollection
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.repository.AddonEpisodeAirDate
 import com.nuvio.tv.data.repository.ImdbEpisodeRatingsRepository
@@ -99,7 +98,6 @@ class MetaDetailsViewModel @Inject constructor(
     private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     private val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
-    private val traktSettingsDataStore: TraktSettingsDataStore,
     private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val episodeShuffleStore: com.nuvio.tv.data.local.EpisodeShuffleStore,
@@ -843,7 +841,7 @@ class MetaDetailsViewModel @Inject constructor(
         // Update the effective content ID so watch-progress observers pick up
         // the canonical ID (e.g. IMDB "tt0396375") instead of the navigation ID
         // (which may be "tmdb:13836").  Don't downgrade from an IMDB ID to a
-        // less canonical one (e.g. tmdb:) — Trakt stores progress under IMDB.
+        // less canonical one (e.g. tmdb:) — remote sources store progress under IMDB.
         syncEffectiveContentId(meta)
 
         val seasons = if (meta.apiType.equals("tv", ignoreCase = true)) {
@@ -2248,7 +2246,6 @@ class MetaDetailsViewModel @Inject constructor(
             itemType = apiType,
             title = name,
             year = year,
-            traktId = parsedIds.trakt,
             imdbId = parsedIds.imdb,
             tmdbId = parsedIds.tmdb,
             poster = poster,

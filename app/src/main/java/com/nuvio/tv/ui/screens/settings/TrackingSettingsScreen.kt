@@ -30,8 +30,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
-import com.nuvio.tv.core.tracking.TrackingProviderId
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
@@ -60,174 +58,62 @@ fun TrackingSettingsScreen(
 
 @Composable
 fun TrackingSettingsContent(
-    traktViewModel: TraktViewModel = hiltViewModel(),
     aniListViewModel: AniListSettingsViewModel = hiltViewModel(),
-    trackingViewModel: TrackingSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null
 ) {
-    val traktState by traktViewModel.uiState.collectAsStateWithLifecycle()
-    val trackingState by trackingViewModel.uiState.collectAsStateWithLifecycle()
     val aniListState by aniListViewModel.uiState.collectAsStateWithLifecycle()
-    val ownTraktFocusRequester = remember { FocusRequester() }
-    val traktFocusRequester = initialFocusRequester ?: ownTraktFocusRequester
-    val aniListFocusRequester = remember { FocusRequester() }
-    val ratingsFocusRequester = remember { FocusRequester() }
+    val ownAniListFocusRequester = remember { FocusRequester() }
+    val aniListFocusRequester = initialFocusRequester ?: ownAniListFocusRequester
 
-    var activeProvider by remember { mutableStateOf<TrackingProviderId?>(null) }
-    var dismissOnConnected by remember { mutableStateOf<TrackingProviderId?>(null) }
-    var disconnectProvider by remember { mutableStateOf<TrackingProviderId?>(null) }
-    var restoreFocusTarget by remember { mutableStateOf<TrackingFocusTarget?>(null) }
-    var showRatingSourceDialog by remember { mutableStateOf(false) }
+    var showDisconnect by remember { mutableStateOf(false) }
+    var restoreFocus by remember { mutableStateOf(false) }
 
     // The connect page listens only while its QR dialog is open, so leaving the screen stops it.
     StopAniListConnectOnLeave(onLeave = aniListViewModel::closeConnect)
 
-    val hasOverlay = activeProvider != null ||
-        disconnectProvider != null ||
-        aniListState.connect != null ||
-        showRatingSourceDialog
+    val hasOverlay = showDisconnect || aniListState.connect != null
 
-    LaunchedEffect(
-        activeProvider,
-        dismissOnConnected,
-        traktState.mode
-    ) {
-        val connected = when (dismissOnConnected) {
-            TrackingProviderId.TRAKT -> traktState.mode == TraktConnectionMode.CONNECTED
-            // AniList has no account dialog on this screen yet, so it is never the active provider.
-            else -> false
-        }
-        if (activeProvider == dismissOnConnected && connected) {
-            activeProvider = null
-            dismissOnConnected = null
-        }
-    }
-
-    LaunchedEffect(hasOverlay, restoreFocusTarget) {
-        val target = restoreFocusTarget ?: return@LaunchedEffect
-        if (hasOverlay) return@LaunchedEffect
+    LaunchedEffect(hasOverlay, restoreFocus) {
+        if (!restoreFocus || hasOverlay) return@LaunchedEffect
         delay(120L)
-        runCatching {
-            when (target) {
-                TrackingFocusTarget.TRAKT -> traktFocusRequester.requestFocus()
-                TrackingFocusTarget.ANILIST -> aniListFocusRequester.requestFocus()
-                TrackingFocusTarget.RATINGS -> ratingsFocusRequester.requestFocus()
-            }
-        }
-        restoreFocusTarget = null
-    }
-
-    val openProvider: (TrackingProviderId) -> Unit = openProvider@{ provider ->
-        restoreFocusTarget = when (provider) {
-            TrackingProviderId.TRAKT -> TrackingFocusTarget.TRAKT
-            TrackingProviderId.ANILIST -> {
-                restoreFocusTarget = TrackingFocusTarget.ANILIST
-                activeProvider = null
-                when (aniListEntryAction(aniListState.authState)) {
-                    AniListEntryAction.CONFIRM_DISCONNECT -> disconnectProvider = provider
-                    AniListEntryAction.START_CONNECT -> {
-                        disconnectProvider = null
-                        aniListViewModel.startConnect()
-                    }
-                }
-                return@openProvider
-            }
-            else -> return@openProvider
-        }
-        activeProvider = provider
-        disconnectProvider = null
-        when (provider) {
-            TrackingProviderId.TRAKT -> {
-                if (traktState.mode == TraktConnectionMode.CONNECTED) {
-                    dismissOnConnected = null
-                } else {
-                    dismissOnConnected = provider
-                    if (traktState.mode == TraktConnectionMode.DISCONNECTED && !traktState.isLoading) {
-                        traktViewModel.onConnectClick()
-                    }
-                }
-            }
-            else -> Unit
-        }
+        runCatching { aniListFocusRequester.requestFocus() }
+        restoreFocus = false
     }
 
     TrackingSettingsOverview(
-        traktState = traktState,
-        trackingState = trackingState,
-        traktFocusRequester = traktFocusRequester,
-        onTraktClick = { openProvider(TrackingProviderId.TRAKT) },
         aniListState = aniListState,
         aniListFocusRequester = aniListFocusRequester,
-        onAniListClick = { openProvider(TrackingProviderId.ANILIST) },
-        onAniListUseForAnimeChanged = aniListViewModel::setUseForAnime,
-        ratingsFocusRequester = ratingsFocusRequester,
-        onRatingsClick = {
-            restoreFocusTarget = TrackingFocusTarget.RATINGS
-            showRatingSourceDialog = true
-        }
+        onAniListClick = {
+            restoreFocus = true
+            when (aniListEntryAction(aniListState.authState)) {
+                AniListEntryAction.CONFIRM_DISCONNECT -> showDisconnect = true
+                AniListEntryAction.START_CONNECT -> {
+                    showDisconnect = false
+                    aniListViewModel.startConnect()
+                }
+            }
+        },
+        onAniListUseForAnimeChanged = aniListViewModel::setUseForAnime
     )
 
-    when (activeProvider) {
-        TrackingProviderId.TRAKT -> {
-            TraktAccountDialog(
-                state = traktState,
-                onStartConnection = traktViewModel::onConnectClick,
-                onRetryPolling = traktViewModel::onRetryPolling,
-                onSync = traktViewModel::onSyncNow,
-                onDisconnect = {
-                    activeProvider = null
-                    dismissOnConnected = null
-                    disconnectProvider = TrackingProviderId.TRAKT
-                },
-                onDismiss = {
-                    if (traktState.mode != TraktConnectionMode.CONNECTED) {
-                        traktViewModel.onCancelDeviceFlow()
-                    }
-                    activeProvider = null
-                    dismissOnConnected = null
-                }
-            )
-        }
-        else -> Unit
-    }
-
-    disconnectProvider?.let { provider ->
+    if (showDisconnect) {
         NuvioDialog(
-            onDismiss = {
-                disconnectProvider = null
-                activeProvider = provider.takeIf { it != TrackingProviderId.ANILIST }
-            },
-            title = stringResource(
-                when (provider) {
-                    TrackingProviderId.TRAKT -> R.string.trakt_disconnect_title
-                    else -> R.string.anilist_disconnect_title
-                }
-            ),
-            subtitle = stringResource(
-                when (provider) {
-                    TrackingProviderId.TRAKT -> R.string.trakt_disconnect_subtitle
-                    else -> R.string.anilist_disconnect_subtitle
-                }
-            ),
+            onDismiss = { showDisconnect = false },
+            title = stringResource(R.string.anilist_disconnect_title),
+            subtitle = stringResource(R.string.anilist_disconnect_subtitle),
             width = 520.dp,
             suppressFirstKeyUp = false
         ) {
             SettingsDialogActionRow {
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_cancel),
-                    onClick = {
-                        disconnectProvider = null
-                        activeProvider = provider.takeIf { it != TrackingProviderId.ANILIST }
-                    }
+                    onClick = { showDisconnect = false }
                 )
                 SettingsDialogActionButton(
-                    text = stringResource(R.string.trakt_disconnect),
+                    text = stringResource(R.string.debrid_disconnect),
                     onClick = {
-                        disconnectProvider = null
-                        when (provider) {
-                            TrackingProviderId.TRAKT -> traktViewModel.onDisconnectClick()
-                            else -> aniListViewModel.disconnect()
-                        }
+                        showDisconnect = false
+                        aniListViewModel.disconnect()
                     },
                     primary = true
                 )
@@ -241,54 +127,17 @@ fun TrackingSettingsContent(
             onDismiss = aniListViewModel::closeConnect
         )
     }
-
-
-    if (showRatingSourceDialog) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.tracking_ratings_title),
-            subtitle = stringResource(R.string.tracking_ratings_dialog_subtitle),
-            options = listOf(
-                SettingsPickerOption<TrackingProviderId?>(
-                    null,
-                    ratingSourceLabel(null),
-                    description = stringResource(R.string.tracking_ratings_off_description)
-                )
-            ) + trackingState.availableRatingSources.map { source ->
-                SettingsPickerOption<TrackingProviderId?>(
-                    source,
-                    ratingSourceLabel(source),
-                    description = ratingSourceDescription(source)
-                )
-            },
-            selectedValue = trackingState.ratingSource,
-            onOptionSelected = { source ->
-                trackingViewModel.selectRatingSource(source)
-                showRatingSourceDialog = false
-            },
-            onDismiss = { showRatingSourceDialog = false },
-            width = 660.dp,
-            maxHeight = 420.dp
-        )
-    }
 }
 
 @Composable
 internal fun TrackingSettingsOverview(
-    traktState: TraktUiState,
-    trackingState: TrackingSettingsUiState,
-    traktFocusRequester: FocusRequester,
-    onTraktClick: () -> Unit,
-    ratingsFocusRequester: FocusRequester? = null,
-    onRatingsClick: () -> Unit = {},
     aniListState: AniListSettingsUiState = AniListSettingsUiState(),
     aniListFocusRequester: FocusRequester? = null,
     onAniListClick: () -> Unit = {},
     onAniListUseForAnimeChanged: (Boolean) -> Unit = {}
 ) {
     val listState = rememberLazyListState()
-    val traktPresentation = traktConnectionPresentation(traktState)
     val aniListPresentation = aniListConnectionPresentation(aniListState)
-    val traktConnected = traktState.mode == TraktConnectionMode.CONNECTED
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -313,18 +162,6 @@ internal fun TrackingSettingsOverview(
                         subtitle = stringResource(R.string.tracking_accounts_subtitle)
                     ) {
                         SettingsActionRow(
-                            title = stringResource(R.string.trakt_name),
-                            subtitle = traktPresentation.subtitle,
-                            value = traktPresentation.value,
-                            valueColor = traktPresentation.color,
-                            leadingRawIconRes = R.raw.trakt_tv_favicon,
-                            leadingArtworkSize = 40.dp,
-                            onClick = onTraktClick,
-                            modifier = Modifier
-                                .focusRequester(traktFocusRequester)
-                                .testTag(TrackingSettingsTestTags.TRAKT_PROVIDER)
-                        )
-                        SettingsActionRow(
                             title = stringResource(R.string.anilist_name),
                             subtitle = aniListPresentation.subtitle,
                             value = aniListPresentation.value,
@@ -334,24 +171,6 @@ internal fun TrackingSettingsOverview(
                                 .then(aniListFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
                                 .testTag(TrackingSettingsTestTags.ANILIST_PROVIDER)
                         )
-                    }
-                }
-                item(key = "tracking_sources") {
-                    SettingsGroupCard(
-                        title = stringResource(R.string.tracking_sources_title),
-                        subtitle = stringResource(R.string.tracking_sources_subtitle)
-                    ) {
-                        if (trackingState.availableRatingSources.isNotEmpty()) {
-                            SettingsActionRow(
-                                title = stringResource(R.string.tracking_ratings_title),
-                                subtitle = stringResource(R.string.tracking_ratings_subtitle),
-                                value = ratingSourceLabel(trackingState.ratingSource),
-                                onClick = onRatingsClick,
-                                modifier = Modifier
-                                    .then(ratingsFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
-                                    .testTag(TrackingSettingsTestTags.RATINGS)
-                            )
-                        }
                     }
                 }
                 if (showsAniListToggle(aniListState)) {
@@ -381,35 +200,6 @@ private data class TrackingConnectionPresentation(
     val value: String,
     val color: Color
 )
-
-@Composable
-private fun traktConnectionPresentation(state: TraktUiState): TrackingConnectionPresentation {
-    return when {
-        state.isLoading && state.mode != TraktConnectionMode.CONNECTED -> TrackingConnectionPresentation(
-            subtitle = stringResource(R.string.tracking_connecting_provider, stringResource(R.string.trakt_name)),
-            value = stringResource(R.string.tracking_status_connecting),
-            color = NuvioTheme.colors.Info
-        )
-        state.mode == TraktConnectionMode.CONNECTED -> TrackingConnectionPresentation(
-            subtitle = stringResource(
-                R.string.trakt_connected_as,
-                state.username ?: stringResource(R.string.trakt_user_fallback)
-            ),
-            value = stringResource(R.string.tracking_status_connected),
-            color = NuvioTheme.colors.Success
-        )
-        state.mode == TraktConnectionMode.AWAITING_APPROVAL -> TrackingConnectionPresentation(
-            subtitle = stringResource(R.string.tracking_finish_connection),
-            value = stringResource(R.string.tracking_status_waiting),
-            color = NuvioTheme.colors.Warning
-        )
-        else -> TrackingConnectionPresentation(
-            subtitle = stringResource(R.string.trakt_description),
-            value = stringResource(R.string.tracking_status_disconnected),
-            color = NuvioTheme.colors.TextSecondary
-        )
-    }
-}
 
 @Composable
 private fun aniListConnectionPresentation(state: AniListSettingsUiState): TrackingConnectionPresentation {
@@ -443,30 +233,8 @@ private fun aniListConnectionPresentation(state: AniListSettingsUiState): Tracki
     }
 }
 
-@Composable
-private fun ratingSourceLabel(source: TrackingProviderId?): String = when (source) {
-    TrackingProviderId.TRAKT -> stringResource(R.string.trakt_name)
-    null -> stringResource(R.string.trakt_setting_off)
-    else -> stringResource(R.string.anilist_name)
-}
-
-@Composable
-private fun ratingSourceDescription(source: TrackingProviderId): String? = when (source) {
-    TrackingProviderId.TRAKT -> stringResource(R.string.tracking_ratings_trakt_description)
-    // AniList offers no ratings source.
-    else -> null
-}
-
-private enum class TrackingFocusTarget {
-    TRAKT,
-    ANILIST,
-    RATINGS
-}
-
 internal object TrackingSettingsTestTags {
     const val OVERVIEW_LIST = "tracking_overview_list"
-    const val TRAKT_PROVIDER = "tracking_provider_trakt"
     const val ANILIST_PROVIDER = "tracking_provider_anilist"
     const val ANILIST_USE_FOR_ANIME = "tracking_anilist_use_for_anime"
-    const val RATINGS = "tracking_source_ratings"
 }

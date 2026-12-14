@@ -14,8 +14,7 @@ class ProfileSettingsCredentialPolicyTest {
     }
 
     @Test
-    fun `tracker and non credential settings remain in their existing sync surfaces`() {
-        assertFalse(shouldExcludePreferenceFromProfileSettingsSync("trakt_settings", "trakt_access_token"))
+    fun `non credential settings remain in their existing sync surfaces`() {
         assertFalse(shouldExcludePreferenceFromProfileSettingsSync("debrid_settings", "debrid_enabled"))
         assertFalse(shouldExcludePreferenceFromProfileSettingsSync("animeskip_settings", "animeskip_enabled"))
     }

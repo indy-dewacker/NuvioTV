@@ -40,19 +40,6 @@ class PlayerPercentResumeTest {
     }
 
     @Test
-    fun `a Trakt playback row with the metadata runtime waits for the stream's duration`() {
-        assertTrue(row(null, source = WatchProgress.SOURCE_TRAKT_PLAYBACK).isPercentOnlyResume())
-        assertTrue(row(null, source = WatchProgress.SOURCE_TRAKT_PLAYBACK, duration = 0L).isPercentOnlyResume())
-    }
-
-    @Test
-    fun `a Trakt playback row with a position of its own keeps it`() {
-        assertFalse(
-            row(null, source = WatchProgress.SOURCE_TRAKT_PLAYBACK, position = 60_000L).isPercentOnlyResume()
-        )
-    }
-
-    @Test
     fun `a local row with a percentage keeps its path`() {
         assertFalse(row(null).isPercentOnlyResume())
     }

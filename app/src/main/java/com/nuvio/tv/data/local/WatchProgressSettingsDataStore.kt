@@ -3,18 +3,26 @@ package com.nuvio.tv.data.local
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.profile.ProfileManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
  * Profile-scoped settings for the Continue Watching row and Next Up. Starts at defaults: it never
- * reads the older `trakt_settings` file, so nothing is migrated.
+ * reads any older settings file, so nothing is migrated.
  */
 @Singleton
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -39,6 +47,8 @@ class WatchProgressSettingsDataStore @Inject constructor(
     private val dismissedNextUpKeysKey = stringSetPreferencesKey("dismissed_next_up_keys")
     private val showUnairedNextUpKey = booleanPreferencesKey("show_unaired_next_up")
     private val nextUpFromFurthestEpisodeKey = booleanPreferencesKey("next_up_from_furthest_episode")
+    private val ratingSourceKey = stringPreferencesKey("rating_source")
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val continueWatchingDaysCap: Flow<Int> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
@@ -115,5 +125,21 @@ class WatchProgressSettingsDataStore @Inject constructor(
 
     suspend fun setNextUpFromFurthestEpisode(enabled: Boolean) {
         store().edit { prefs -> prefs[nextUpFromFurthestEpisodeKey] = enabled }
+    }
+
+    val ratingSource: StateFlow<TrackingProviderId?> = profileManager.activeProfileId.flatMapLatest { pid ->
+        factory.get(pid, FEATURE).data.map { prefs ->
+            TrackingProviderId.fromStorage(prefs[ratingSourceKey])
+        }
+    }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    suspend fun setRatingSource(source: TrackingProviderId?) {
+        store().edit { prefs ->
+            if (source == null) {
+                prefs.remove(ratingSourceKey)
+            } else {
+                prefs[ratingSourceKey] = source.storageId
+            }
+        }
     }
 }

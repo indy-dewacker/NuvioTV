@@ -16,7 +16,7 @@ class TrackingMediaTest {
         assertEquals(16498L, parseTrackingExternalIds("mal:16498").mal)
 
         val legacyNumeric = parseTrackingExternalIds("42")
-        assertEquals(42L, legacyNumeric.trakt)
+        assertFalse(legacyNumeric.hasAny)
         assertNull(legacyNumeric.simkl)
     }
 

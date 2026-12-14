@@ -106,7 +106,7 @@ interface WatchProgressRepository {
 
     /**
      * Returns sibling ID mapping: each content ID maps to its alternate IDs
-     * from the same show (e.g. IMDB ↔ TMDB). Empty map for non-Trakt sources.
+     * from the same show (e.g. IMDB ↔ TMDB). Empty map when no source provides sibling ids.
      */
     suspend fun getShowIdSiblings(): Map<String, Set<String>>
 

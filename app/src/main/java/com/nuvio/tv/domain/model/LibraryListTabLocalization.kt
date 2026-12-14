@@ -9,7 +9,6 @@ import com.nuvio.tv.core.tracking.TrackingProviderId
 @Composable
 fun LibraryListTab.localizedMembershipTitle(): String {
     val provider = when (TrackingProviderId.fromStorage(trackingProviderId)) {
-        TrackingProviderId.TRAKT -> stringResource(R.string.trakt_name)
         TrackingProviderId.SIMKL -> stringResource(R.string.simkl_name)
         null -> null
         else -> stringResource(R.string.anilist_name)

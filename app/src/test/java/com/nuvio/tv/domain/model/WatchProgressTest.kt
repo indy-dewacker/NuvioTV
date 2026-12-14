@@ -141,17 +141,17 @@ class WatchProgressTest {
     @Test
     fun `a row from a source that is not a provider playback completes as before`() {
         val local = watchProgress(position = 0, duration = 0, progressPercent = 92f)
-        val traktPlayback = watchProgress(
+        val remotePlayback = watchProgress(
             position = 0,
             duration = 0,
             progressPercent = 95f,
-            source = WatchProgress.SOURCE_TRAKT_PLAYBACK
+            source = WatchProgress.SOURCE_REMOTE_PLAYBACK
         )
 
         assertTrue(local.isCompleted())
         assertFalse(local.isInProgress())
-        assertTrue(traktPlayback.isCompleted())
-        assertFalse(traktPlayback.isInProgress())
+        assertTrue(remotePlayback.isCompleted())
+        assertFalse(remotePlayback.isInProgress())
     }
 
     private fun watchProgress(

@@ -9,7 +9,6 @@ import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.isAniListOwned
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.ContentType
@@ -164,7 +163,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
         // A relaxed mock's generic StateFlow.value is an erased Object, so every StateFlow the
         // ViewModel reads by value gets a real one; otherwise init throws on Dispatchers.Main and the
         // next coroutine test in the JVM fails with UncaughtExceptionsBeforeTest.
-        val traktSettingsDataStore = mockk<TraktSettingsDataStore>(relaxed = true)
         // A real holder: its updateWithValidation default argument reads a field a mock leaves null.
         val watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager)
         // loadMeta reads these with first(), which throws on a relaxed mock's empty flow.
@@ -187,7 +185,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
             trailerSettingsDataStore = mockk(relaxed = true),
             trailerPlayerPool = trailerPool,
             backgroundTrailerController = backgroundTrailer,
-            traktSettingsDataStore = traktSettingsDataStore,
             watchProgressSettingsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             episodeShuffleStore = mockk(relaxed = true),

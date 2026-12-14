@@ -1153,8 +1153,7 @@ class FolderDetailViewModel @Inject constructor(
                     }
                     // Propagate TMDB-fetched localized trailer YT ids onto the item
                     // so the trailer pipeline can use them as a fallback when the
-                    // direct TMDB videos lookup misses the user locale (e.g. Trakt
-                    // list items that didn't carry trailers from their addon).
+                    // direct TMDB videos lookup misses the user locale (e.g. list items that didn't carry trailers from their addon).
                     val enrichedYtIds = finalEnrichment.trailers.mapNotNull { it.ytId }.distinct()
                     if (enrichedYtIds.isNotEmpty() && result.trailerYtIds.isEmpty()) {
                         result = result.copy(trailerYtIds = enrichedYtIds)
@@ -1536,7 +1535,7 @@ class FolderDetailViewModel @Inject constructor(
 /**
  * Drops unreleased items from a freshly-loaded row when the user toggle is on.
  * [treatMissingDateAsUnreleased] additionally drops items that have no release
- * information at all — used for TMDB- and Trakt-resolved rows, where a missing
+ * information at all — used for TMDB-resolved rows, where a missing
  * release date means the title is unannounced (#2793). Addon rows keep the
  * lenient behavior because sparse addon metadata often omits dates for
  * released content.

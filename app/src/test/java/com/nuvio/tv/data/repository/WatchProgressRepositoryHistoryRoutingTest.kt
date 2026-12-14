@@ -13,7 +13,6 @@ import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.data.anilist.AniListAuthState
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.isAniListOwned
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.domain.model.WatchProgress
 import io.mockk.coEvery
@@ -176,14 +175,12 @@ class WatchProgressRepositoryHistoryRoutingTest {
             progressPreferences = mockk<WatchProgressPreferences>(relaxed = true)
             coEvery { progressPreferences.getAllRawEntries(any()) } returns emptyMap()
             every { progressPreferences.allProgress } returns flowOf(emptyList())
-            val traktSettings = mockk<TraktSettingsDataStore>(relaxed = true)
             val authManager = mockk<AuthManager>(relaxed = true)
             every { authManager.isAuthenticated } returns false
             val writers = if (registerAniListWriter) setOf(aniList, simkl) else setOf(simkl)
 
             repository = WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
-                traktSettingsDataStore = traktSettings,
                 watchProgressSettingsDataStore = mockk(relaxed = true),
                 watchProgressSyncService = mockk(relaxed = true),
                 watchedItemsPreferences = mockk(relaxed = true),
