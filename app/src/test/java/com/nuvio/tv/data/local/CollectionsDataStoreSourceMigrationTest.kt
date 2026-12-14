@@ -7,7 +7,6 @@ import com.nuvio.tv.domain.model.TmdbCollectionFilters
 import com.nuvio.tv.domain.model.TmdbCollectionMediaType
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
-import com.nuvio.tv.domain.model.TraktCollectionSource
 import io.mockk.mockk
 import io.mockk.verify
 import org.junit.Assert.assertEquals
@@ -99,57 +98,30 @@ class CollectionsDataStoreSourceMigrationTest {
     }
 
     @Test
-    fun `export and import preserve trakt public list sources`() {
-        val collection = com.nuvio.tv.domain.model.Collection(
-            id = "collection",
-            title = "Trakt",
-            folders = listOf(
-                com.nuvio.tv.domain.model.CollectionFolder(
-                    id = "folder",
-                    title = "Public Lists",
-                    sources = listOf(
-                        TraktCollectionSource(
-                            title = "Criterion Movies",
-                            traktListId = 123456L,
-                            mediaType = TmdbCollectionMediaType.MOVIE,
-                            sortBy = "added",
-                            sortHow = "desc"
-                        )
-                    )
-                )
-            )
-        )
-
-        val json = store.exportToJson(listOf(collection))
-        val source = store.importFromJson(json).single().folders.single().sources.single()
-
-        assertTrue(json.contains("\"provider\":\"trakt\""))
-        assertTrue(json.contains("\"traktListId\":123456"))
-        assertTrue(source is TraktCollectionSource)
-        source as TraktCollectionSource
-        assertEquals("Criterion Movies", source.title)
-        assertEquals(123456L, source.traktListId)
-        assertEquals(TmdbCollectionMediaType.MOVIE, source.mediaType)
-        assertEquals("added", source.sortBy)
-        assertEquals("desc", source.sortHow)
-    }
-
-    @Test
-    fun `validation rejects trakt sources without list id`() {
+    fun `import skips a removed trakt list source and keeps the catalog source`() {
         val json = """
             [
               {
                 "id": "collection",
-                "title": "Trakt",
+                "title": "Old",
                 "folders": [
                   {
                     "id": "folder",
-                    "title": "Public Lists",
+                    "title": "Mixed",
                     "sources": [
                       {
                         "provider": "trakt",
-                        "title": "Missing ID",
-                        "mediaType": "MOVIE"
+                        "title": "Criterion Movies",
+                        "traktListId": 123456,
+                        "mediaType": "MOVIE",
+                        "sortBy": "added",
+                        "sortHow": "desc"
+                      },
+                      {
+                        "provider": "addon",
+                        "addonId": "addon",
+                        "type": "movie",
+                        "catalogId": "top"
                       }
                     ]
                   }
@@ -158,17 +130,25 @@ class CollectionsDataStoreSourceMigrationTest {
             ]
         """.trimIndent()
 
-        val result = store.validateCollectionsJson(json)
+        val sources = store.importFromJson(json).single().folders.single().sources
 
-        assertFalse(result.valid)
-        verify {
-            context.getString(
-                com.nuvio.tv.R.string.collections_import_error_missing_trakt_list_id,
-                "Trakt",
-                "Public Lists",
-                1
-            )
-        }
+        assertEquals(
+            listOf(AddonCatalogCollectionSource(addonId = "addon", type = "movie", catalogId = "top")),
+            sources
+        )
+    }
+
+    @Test
+    fun `a folder whose only source was a trakt list imports as an empty folder`() {
+        val json = """
+            [{"id":"c","title":"Old","folders":[{"id":"f","title":"Lists","sources":[
+              {"provider":"trakt","title":"X","traktListId":42,"mediaType":"TV"}
+            ]}]}]
+        """.trimIndent()
+
+        val folder = store.importFromJson(json).single().folders.single()
+
+        assertTrue(folder.sources.isEmpty())
     }
 
     @Test

@@ -9,7 +9,6 @@ import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.core.sync.StartupSyncService
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
-import com.nuvio.tv.core.trakt.TraktPublicListSourceResolver
 import com.nuvio.tv.core.usenet.UsenetIndexer
 import com.nuvio.tv.core.usenet.UsenetProvider
 import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
@@ -87,7 +86,6 @@ class AddonManagerViewModelReorderTest {
                 every { activeProfileId } returns MutableStateFlow(1)
             },
             tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true),
-            traktPublicListSourceResolver = mockk<TraktPublicListSourceResolver>(relaxed = true),
             usenetSourceSettings = usenetSettings,
             trackingAddonConsentController = mockk<TrackingAddonConsentController>(relaxed = true),
             context = mockk<Context>(relaxed = true)

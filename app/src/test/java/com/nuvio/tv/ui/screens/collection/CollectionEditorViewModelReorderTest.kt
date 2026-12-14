@@ -5,7 +5,6 @@ import androidx.lifecycle.SavedStateHandle
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
-import com.nuvio.tv.core.trakt.TraktPublicListSourceResolver
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.Collection
@@ -61,7 +60,6 @@ class CollectionEditorViewModelReorderTest {
             collectionsDataStore = collectionsDataStore,
             addonRepository = addonRepository,
             tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true),
-            traktPublicListSourceResolver = mockk<TraktPublicListSourceResolver>(relaxed = true),
             collectionSyncService = mockk<CollectionSyncService>(relaxed = true)
         )
     }
