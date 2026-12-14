@@ -149,7 +149,7 @@ class WatchProgressRepositoryProfileIsolationTest {
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
             traktSettingsDataStore = traktSettings,
-            layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true),
+            watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = watchedPreferences,
             watchedItemsSyncService = mockk<WatchedItemsSyncService>(relaxed = true),

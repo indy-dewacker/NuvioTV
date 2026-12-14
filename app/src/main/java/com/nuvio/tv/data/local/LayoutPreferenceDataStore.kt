@@ -120,11 +120,9 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val continueWatchingEnabledKey = booleanPreferencesKey("continue_watching_enabled")
     private val continueWatchingCardStyleKey = stringPreferencesKey("continue_watching_card_style")
     private val calendarViewModeKey = stringPreferencesKey("calendar_view_mode")
-    private val showUnairedNextUpKey = booleanPreferencesKey("show_unaired_next_up")
     private val showPremieresInCwKey = booleanPreferencesKey("show_premieres_in_cw")
     private val showLibraryBadgeKey = booleanPreferencesKey("show_library_badge")
     private val hideCalendarKey = booleanPreferencesKey("hide_calendar")
-    private val nextUpFromFurthestEpisodeKey = booleanPreferencesKey("next_up_from_furthest_episode")
     private val blurContinueWatchingNextUpKey = booleanPreferencesKey("blur_continue_watching_next_up")
     private val continueWatchingSortModeKey = stringPreferencesKey("continue_watching_sort_mode")
     private val continueWatchingClickActionKey = stringPreferencesKey("continue_watching_click_action")
@@ -411,10 +409,6 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[useEpisodeThumbnailsInCwKey] ?: true
     }
 
-    val showUnairedNextUp: Flow<Boolean> = profileFlow { prefs ->
-        prefs[showUnairedNextUpKey] ?: true
-    }
-
     val showPremieresInCw: Flow<Boolean> = profileFlow { prefs ->
         prefs[showPremieresInCwKey] ?: true
     }
@@ -426,10 +420,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     val hideCalendar: Flow<Boolean> = profileFlow { prefs ->
         prefs[hideCalendarKey] ?: false
     }
-
-    val nextUpFromFurthestEpisode: StateFlow<Boolean> = profileFlow { prefs ->
-        prefs[nextUpFromFurthestEpisodeKey] ?: true
-    }.stateIn(scope, SharingStarted.Eagerly, true)
 
     val blurContinueWatchingNextUp: Flow<Boolean> = profileFlow { prefs ->
         prefs[blurContinueWatchingNextUpKey] ?: false
@@ -875,12 +865,6 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    suspend fun setShowUnairedNextUp(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[showUnairedNextUpKey] = enabled
-        }
-    }
-
     suspend fun setShowPremieresInCw(enabled: Boolean) {
         store().edit { prefs ->
             prefs[showPremieresInCwKey] = enabled
@@ -896,12 +880,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setHideCalendar(hidden: Boolean) {
         store().edit { prefs ->
             prefs[hideCalendarKey] = hidden
-        }
-    }
-
-    suspend fun setNextUpFromFurthestEpisode(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[nextUpFromFurthestEpisodeKey] = enabled
         }
     }
 

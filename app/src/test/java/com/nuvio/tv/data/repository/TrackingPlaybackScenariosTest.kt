@@ -259,7 +259,7 @@ class TrackingPlaybackScenariosTest {
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
             traktSettingsDataStore = traktSettings,
-            layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true),
+            watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
             watchedItemsSyncService = mockk<WatchedItemsSyncService>(relaxed = true),

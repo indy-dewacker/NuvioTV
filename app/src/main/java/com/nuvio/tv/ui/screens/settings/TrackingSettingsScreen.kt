@@ -32,7 +32,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
-import com.nuvio.tv.data.local.TraktSettingsDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressSource
 import com.nuvio.tv.data.simkl.SIMKL_WATCHED_THRESHOLD_MAX_PERCENT
 import com.nuvio.tv.data.simkl.SIMKL_WATCHED_THRESHOLD_MIN_PERCENT
@@ -436,7 +436,7 @@ fun TrackingSettingsContent(
                 90,
                 180,
                 365,
-                TraktSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL
+                WatchProgressSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL
             )
         }
         SettingsSingleChoiceDialog(
@@ -1013,7 +1013,7 @@ private fun ratingSourceDescription(source: TrackingProviderId): String? = when 
 
 @Composable
 private fun continueWatchingWindowLabel(days: Int): String {
-    return if (days == TraktSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL) {
+    return if (days == WatchProgressSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL) {
         stringResource(R.string.trakt_all_history)
     } else {
         stringResource(R.string.trakt_days_format, days)

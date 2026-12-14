@@ -123,6 +123,7 @@ class HomePosterWatchedTest {
             playerSettingsDataStore = mockk(relaxed = true),
             tmdbSettingsDataStore = mockk(relaxed = true),
             traktSettingsDataStore = mockk(relaxed = true),
+            watchProgressSettingsDataStore = mockk(relaxed = true),
             authSessionNoticeDataStore = mockk(relaxed = true),
             tmdbService = mockk(relaxed = true),
             tmdbMetadataService = mockk(relaxed = true),

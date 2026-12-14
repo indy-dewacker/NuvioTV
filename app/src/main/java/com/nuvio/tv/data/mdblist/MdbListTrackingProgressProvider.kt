@@ -5,7 +5,7 @@ import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.parseTrackingExternalIds
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.repository.EpisodeMappingEntry
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
@@ -31,7 +31,7 @@ class MdbListTrackingProgressProvider @Inject constructor(
     private val episodeMappings: MdbListEpisodeMappingService,
     auth: MdbListAuthStore,
     profiles: ProfileManager,
-    layout: LayoutPreferenceDataStore
+    layout: WatchProgressSettingsDataStore
 ) : TrackingProgressProvider {
     override val providerId = TrackingProviderId.MDBLIST
     override val isAuthenticated = combine(auth.state, profiles.activeProfileId) { authorization, profileId ->

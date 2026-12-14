@@ -7,6 +7,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.local.TraktSettingsDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
 import com.nuvio.tv.data.repository.TraktAuthService
 import com.nuvio.tv.data.repository.TraktLibraryService
@@ -48,7 +49,7 @@ data class TraktUiState(
     val verificationUrl: String? = null,
     val pollIntervalSeconds: Int = 5,
     val deviceCodeExpiresAtMillis: Long? = null,
-    val continueWatchingDaysCap: Int = TraktSettingsDataStore.DEFAULT_CONTINUE_WATCHING_DAYS_CAP,
+    val continueWatchingDaysCap: Int = WatchProgressSettingsDataStore.DEFAULT_CONTINUE_WATCHING_DAYS_CAP,
     val showMetaComments: Boolean = TraktSettingsDataStore.DEFAULT_SHOW_META_COMMENTS,
     val connectedStats: TraktCachedStats? = null,
     val statusMessage: String? = null,
@@ -64,6 +65,7 @@ class TraktViewModel @Inject constructor(
     private val traktStatsService: TraktStatsService,
     private val traktLibraryService: TraktLibraryService,
     private val traktSettingsDataStore: TraktSettingsDataStore,
+    private val watchProgressSettingsDataStore: WatchProgressSettingsDataStore,
     @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(TraktUiState())
@@ -96,7 +98,7 @@ class TraktViewModel @Inject constructor(
 
     fun onContinueWatchingDaysCapSelected(days: Int) {
         viewModelScope.launch {
-            traktSettingsDataStore.setContinueWatchingDaysCap(days)
+            watchProgressSettingsDataStore.setContinueWatchingDaysCap(days)
             _uiState.update {
                 it.copy(
                     continueWatchingDaysCap = days,
@@ -250,7 +252,7 @@ class TraktViewModel @Inject constructor(
     private fun observeSettings() {
         viewModelScope.launch {
             combine(
-                traktSettingsDataStore.continueWatchingDaysCap,
+                watchProgressSettingsDataStore.continueWatchingDaysCap,
                 traktSettingsDataStore.showMetaComments,
                 traktSettingsDataStore.moreLikeThisSource
             ) { daysCap, showMetaComments, moreLikeThisSource ->

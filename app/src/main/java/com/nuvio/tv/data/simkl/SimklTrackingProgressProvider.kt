@@ -3,7 +3,7 @@ package com.nuvio.tv.data.simkl
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.domain.model.WatchProgress
 import javax.inject.Inject
@@ -22,7 +22,7 @@ class SimklTrackingProgressProvider @Inject constructor(
     private val syncRepository: SimklSyncRepository,
     private val apiClient: SimklApiClient,
     private val authStorage: SimklAuthStorage,
-    private val layoutPreferences: LayoutPreferenceDataStore,
+    private val watchProgressSettings: WatchProgressSettingsDataStore,
     private val settingsDataStore: TraktSettingsDataStore
 ) : TrackingProgressProvider {
     override val providerId = TrackingProviderId.SIMKL
@@ -44,7 +44,7 @@ class SimklTrackingProgressProvider @Inject constructor(
     }.distinctUntilChanged()
     override val nextUpSeeds = combine(
         syncRepository.projection,
-        layoutPreferences.nextUpFromFurthestEpisode
+        watchProgressSettings.nextUpFromFurthestEpisode
     ) { projection, preferFurthestEpisode ->
         projection.nextUp(preferFurthestEpisode)
     }.distinctUntilChanged()

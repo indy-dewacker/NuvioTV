@@ -1,9 +1,8 @@
 package com.nuvio.tv.data.repository
 
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.TraktAuthDataStore
-import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.trakt.TraktSnapshotProjection
 import com.nuvio.tv.data.trakt.TraktSyncRepository
 import com.nuvio.tv.data.trakt.TraktSyncSnapshot
@@ -136,14 +135,12 @@ class TraktTrackingProgressProviderTest {
             syncRepository = sync,
             historyService = mockk(relaxed = true),
             episodeMappingService = mapping,
-            layoutPreferences = mockk<LayoutPreferenceDataStore> {
+            watchProgressSettings = mockk<WatchProgressSettingsDataStore> {
                 every { nextUpFromFurthestEpisode } returns MutableStateFlow(true)
+                every { continueWatchingDaysCap } returns flowOf(WatchProgressSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL)
             },
             profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
             mappingStorage = storage,
-            settingsDataStore = mockk<TraktSettingsDataStore> {
-                every { continueWatchingDaysCap } returns flowOf(TraktSettingsDataStore.CONTINUE_WATCHING_DAYS_CAP_ALL)
-            },
             authDataStore = mockk<TraktAuthDataStore> { every { isEffectivelyAuthenticated } returns flowOf(true) }
         )
     }

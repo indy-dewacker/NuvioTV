@@ -455,6 +455,7 @@ class HomeEnrichmentRetryTest {
             playerSettingsDataStore = mockk(relaxed = true),
             tmdbSettingsDataStore = mockk(relaxed = true),
             traktSettingsDataStore = mockk(relaxed = true),
+            watchProgressSettingsDataStore = mockk(relaxed = true),
             authSessionNoticeDataStore = mockk(relaxed = true),
             tmdbService = tmdbService,
             tmdbMetadataService = tmdbMetadataService,

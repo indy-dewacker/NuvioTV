@@ -201,6 +201,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
             traktCommentsService = mockk(relaxed = true),
             traktRelatedService = mockk(relaxed = true),
             traktSettingsDataStore = traktSettingsDataStore,
+            watchProgressSettingsDataStore = mockk(relaxed = true),
             simklRelatedService = mockk(relaxed = true),
             simklAuthRepository = simklAuthRepository,
             layoutPreferenceDataStore = layoutPreferenceDataStore,
