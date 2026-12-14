@@ -602,19 +602,7 @@ internal fun HomeViewModel.onItemFocusPipeline(item: MetaPreview) {
             // hero data immediately (e.g. when adjacent prefetch resolved it
             // before the user focused on it).
             if (item.id !in _enrichedPreviews.value) {
-                var enriched = findCatalogItemById(item.id) ?: item
-                // Preserve MDBList ratings from batch prefetch if the catalog
-                // snapshot lost them (e.g. row rebuild between batch and focus).
-                if (enriched.mdbListRatings == null) {
-                    val existing = _enrichedPreviews.value[item.id]
-                    if (existing?.mdbListRatings != null) {
-                        enriched = enriched.copy(
-                            mdbListRatings = existing.mdbListRatings,
-                            mdbListRatingOrder = existing.mdbListRatingOrder,
-                            imdbRating = existing.mdbListRatings.imdb?.toFloat() ?: enriched.imdbRating
-                        )
-                    }
-                }
+                val enriched = findCatalogItemById(item.id) ?: item
                 addEnrichedPreview(item.id, enriched)
             }
             if (_enrichingItemId.value == item.id) setEnrichingItemId(null)
@@ -712,18 +700,7 @@ internal fun HomeViewModel.onItemFocusPipeline(item: MetaPreview) {
             // so UI doesn't keep showing spinner. Skip titles a merge already reached: a row
             // loaded after that merge carries raw data, and publishing it would downgrade them.
             if (tmdbEnrichment == null && externalMeta == null && item.id !in enrichmentMergedIds) {
-                var preview = findCatalogItemById(item.id) ?: item
-                // Preserve MDBList ratings from batch prefetch.
-                if (preview.mdbListRatings == null) {
-                    val existing = _enrichedPreviews.value[item.id]
-                    if (existing?.mdbListRatings != null) {
-                        preview = preview.copy(
-                            mdbListRatings = existing.mdbListRatings,
-                            mdbListRatingOrder = existing.mdbListRatingOrder,
-                            imdbRating = existing.mdbListRatings.imdb?.toFloat() ?: preview.imdbRating
-                        )
-                    }
-                }
+                val preview = findCatalogItemById(item.id) ?: item
                 if (_enrichedPreviews.value[item.id] != preview) addEnrichedPreview(item.id, preview)
             }
 
@@ -813,9 +790,6 @@ internal fun HomeViewModel.preloadAdjacentItemPipeline(item: MetaPreview) {
             if (tmdbEnrichment != null) {
                 updateCatalogItemWithTmdb(item.id, tmdbEnrichment)
             }
-
-            // MDBList ratings are handled by batch row prefetch
-            // (see HomeViewModelMdbListBatchPrefetch.kt).
 
             if (tmdbEnrichment == null && externalMeta == null) {
                 addEnrichedPreview(item.id, item)
@@ -923,49 +897,6 @@ private fun HomeViewModel.updateCatalogItemWithTmdb(itemId: String, enrichment: 
     findCatalogItemById(itemId)?.let { enriched ->
         _lastEnrichedPreview.value = enriched
         addEnrichedPreview(itemId, enriched)
-    }
-}
-
-internal fun HomeViewModel.updateCatalogItemMdbListRatings(
-    itemId: String,
-    ratings: com.nuvio.tv.domain.model.MDBListRatings
-) {
-    val order = currentMdbListSettings.ratingOrder
-    fun mergeItem(currentItem: MetaPreview): MetaPreview =
-        currentItem.copy(
-            mdbListRatings = ratings,
-            mdbListRatingOrder = order,
-            imdbRating = ratings.imdb?.toFloat() ?: currentItem.imdbRating
-        )
-
-    updateIndexedCatalogItem(itemId, ::mergeItem)
-    // Apply to _uiState.catalogRows for ALL layouts including MODERN.
-    // applyEnrichmentToDisplayedRows skips MODERN, but MDB ratings must
-    // reach catalogRows so the carousel presentation rebuild picks them up.
-    _uiState.update { state ->
-        var changed = false
-        val updatedRows = state.catalogRows.map { row ->
-            val idx = row.items.indexOfFirst { it.id == itemId }
-            if (idx < 0) row
-            else {
-                val merged = mergeItem(row.items[idx])
-                if (merged == row.items[idx]) row
-                else {
-                    changed = true
-                    row.copy(items = row.items.toMutableList().apply { set(idx, merged) })
-                }
-            }
-        }
-        if (changed) state.copy(catalogRows = updatedRows) else state
-    }
-
-    val existing = _enrichedPreviews.value[itemId]
-    if (existing != null) {
-        val enriched = findCatalogItemById(itemId)
-        if (enriched != null && enriched != existing) {
-            _lastEnrichedPreview.value = enriched
-            addEnrichedPreview(itemId, enriched)
-        }
     }
 }
 
@@ -1080,7 +1011,7 @@ private fun HomeViewModel.updateCatalogItemArtworkOnly(itemId: String, meta: Met
 internal suspend fun HomeViewModel.enrichHeroItemsPipeline(
     items: List<MetaPreview>,
     settings: TmdbSettings
-): List<MetaPreview> = metaPreviewEnricher.enrich(items, settings, currentMdbListSettings)
+): List<MetaPreview> = metaPreviewEnricher.enrich(items, settings)
 
 internal fun HomeViewModel.replaceGridHeroItemsPipeline(
     gridItems: List<GridItem>,

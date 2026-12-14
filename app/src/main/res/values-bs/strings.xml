@@ -547,7 +547,6 @@
     <string name="layout_reset_default">Vrati na Zadano</string>
     <string name="layout_custom">Prilagođeno</string>
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList Ocjene</string>
     <string name="mdblist_enable_title">Omogući MDBList Ocjene</string>
     <string name="mdblist_enable_subtitle">Dohvati ocjene od vanjskih provajdera na ekranu detalja</string>

@@ -670,7 +670,6 @@
     <string name="layout_reset_default">Сбросить по умолчанию</string>
     <string name="layout_custom">Пользовательский</string>
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">Рейтинги MDBList</string>
     <string name="mdblist_enable_title">Включить рейтинги MDBList</string>
     <string name="mdblist_enable_subtitle">Получать рейтинги от внешних провайдеров на странице метаданных</string>

@@ -597,8 +597,6 @@ fun ClassicHomeContent(
                     items = uiState.heroItems.asStable(),
                     focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
                     showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
-                    mdbListShowOnHero = uiState.mdbListShowOnHero,
-                    mdbListRatingOrder = uiState.mdbListRatingOrder,
                     descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                     onActiveItemChanged = { item ->
                         activeHeroItem = item

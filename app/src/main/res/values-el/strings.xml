@@ -1067,7 +1067,6 @@
   <string name="settings_card_depth_surface_episodes">Κάρτες επεισοδίων</string>
   <string name="settings_card_depth_surface_cast">Ηθοποιοί</string>
   <string name="settings_card_depth_surface_trailers">Τρέιλερ</string>
-  <!-- MDBListSettingsScreen -->
   <string name="layout_custom_poster_title">Προσαρμοσμένη πηγή αφίσας</string>
   <string name="layout_custom_poster_description">Δώστε ένα μοτίβο URL αφίσας από εξωτερική υπηρεσία. Αν ένα σύμβολο θέσης δεν έχει τιμή για κάποιον τίτλο, χρησιμοποιείται η αρχική αφίσα.</string>
   <string name="layout_custom_poster_clear">Καθαρισμός</string>

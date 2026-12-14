@@ -8,7 +8,6 @@ import com.nuvio.tv.data.anilist.AniListAuthState
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.isAniListOwned
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.WatchProgressSource
@@ -19,7 +18,6 @@ import com.nuvio.tv.data.simkl.SimklAuthState
 import com.nuvio.tv.data.simkl.SimklSyncRepository
 import com.nuvio.tv.data.simkl.SimklSyncState
 import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.MDBListSettings
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.Video
@@ -180,8 +178,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
         // A real holder: its updateWithValidation default argument reads a field a mock leaves null.
         val watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager)
         // loadMeta reads these with first(), which throws on a relaxed mock's empty flow.
-        val mdbListSettingsDataStore = mockk<MDBListSettingsDataStore>(relaxed = true)
-        every { mdbListSettingsDataStore.settings } returns flowOf(MDBListSettings())
         val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true)
         every { layoutPreferenceDataStore.preferExternalMetaAddonDetail } returns MutableStateFlow(false)
         val metaRepository = mockk<MetaRepository>(relaxed = true)
@@ -194,8 +190,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
             tmdbService = mockk(relaxed = true),
             tmdbMetadataService = mockk(relaxed = true),
             imdbEpisodeRatingsRepository = mockk(relaxed = true),
-            mdbListRepository = mockk(relaxed = true),
-            mdbListSettingsDataStore = mdbListSettingsDataStore,
             libraryRepository = mockk(relaxed = true),
             watchProgressRepository = repository,
             watchedItemsPreferences = WatchedItemsPreferences(factory, profileManager),

@@ -474,7 +474,6 @@
     <string name="layout_custom">Egendefinert</string>
 
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList-vurderinger</string>
     <string name="mdblist_enable_title">Aktiver MDBList-vurderinger</string>
     <string name="mdblist_enable_subtitle">Hent vurderinger fra eksterne leverandører i detaljedskjermen for metadata</string>

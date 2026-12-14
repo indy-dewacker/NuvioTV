@@ -2928,8 +2928,7 @@ private suspend fun HomeViewModel.applyContinueWatchingEnrichmentOverlay(
                         hasAired = effectiveOverlay.hasAired,
                         airDateLabel = effectiveOverlay.airDateLabel ?: item.info.airDateLabel,
                         releaseTimestamp = effectiveOverlay.releaseTimestamp ?: item.info.releaseTimestamp,
-                        contentLanguage = effectiveOverlay.contentLanguage ?: item.info.contentLanguage,
-                        mdbListRatings = effectiveOverlay.mdbListRatings ?: item.info.mdbListRatings
+                        contentLanguage = effectiveOverlay.contentLanguage ?: item.info.contentLanguage
                     ))
                 }
                 is ContinueWatchingItem.InProgress -> {
@@ -2948,8 +2947,7 @@ private suspend fun HomeViewModel.applyContinueWatchingEnrichmentOverlay(
                         episodeImdbRating = overlay.episodeImdbRating ?: item.episodeImdbRating,
                         genres = overlay.genres.ifEmpty { item.genres },
                         releaseInfo = overlay.releaseInfo ?: item.releaseInfo,
-                        contentLanguage = overlay.contentLanguage ?: item.contentLanguage,
-                        mdbListRatings = overlay.mdbListRatings ?: item.mdbListRatings
+                        contentLanguage = overlay.contentLanguage ?: item.contentLanguage
                     )
                 }
             }
@@ -3218,22 +3216,13 @@ private suspend fun HomeViewModel.resolveContinueWatchingTmdbData(
 
     if (!isSeriesTypeCW(progress.contentType)) {
         val startedAtMs = SystemClock.elapsedRealtime()
-        val mdbEnabled = mdbListRepository.isAvailable(currentMdbListSettings)
-        val (movieMeta, mdbImdbRating) = coroutineScope {
-            val movieDeferred = async {
-                runCatching {
-                    tmdbMetadataService.fetchEnrichment(
-                        tmdbId = tmdbId,
-                        contentType = ContentType.MOVIE,
-                        language = language
-                    )
-                }.getOrNull()
-            }
-            val mdbDeferred = if (mdbEnabled) async {
-                runCatching { mdbListRepository.getImdbRatingForItem(progress.contentId, progress.contentType) }.getOrNull()
-            } else null
-            movieDeferred.await() to mdbDeferred?.await()
-        }
+        val movieMeta = runCatching {
+            tmdbMetadataService.fetchEnrichment(
+                tmdbId = tmdbId,
+                contentType = ContentType.MOVIE,
+                language = language
+            )
+        }.getOrNull()
         debug?.recordTmdbCall(
             kind = "in-progress-movie-enrichment",
             elapsedMs = SystemClock.elapsedRealtime() - startedAtMs,
@@ -3250,7 +3239,7 @@ private suspend fun HomeViewModel.resolveContinueWatchingTmdbData(
                 airDate = null,
                 overview = it.description?.trim()?.takeIf { t -> t.isNotEmpty() },
                 showDescription = null,
-                rating = mdbImdbRating ?: it.rating,
+                rating = it.rating,
                 contentLanguage = it.language
             )
         }
@@ -3631,8 +3620,7 @@ internal fun NextUpInfo.withSeriesFieldsFrom(source: NextUpInfo): NextUpInfo = c
     logo = source.logo ?: logo,
     genres = source.genres.ifEmpty { genres },
     releaseInfo = source.releaseInfo ?: releaseInfo,
-    contentLanguage = source.contentLanguage ?: contentLanguage,
-    mdbListRatings = source.mdbListRatings ?: mdbListRatings
+    contentLanguage = source.contentLanguage ?: contentLanguage
 )
 
 /** [withSeriesFieldsFrom] for a card that was in progress, e.g. an episode marked watched mid-way. */
@@ -3643,6 +3631,5 @@ internal fun NextUpInfo.withSeriesFieldsFrom(source: ContinueWatchingItem.InProg
     logo = source.progress.logo ?: logo,
     genres = source.genres.ifEmpty { genres },
     releaseInfo = source.releaseInfo ?: releaseInfo,
-    contentLanguage = source.contentLanguage ?: contentLanguage,
-    mdbListRatings = source.mdbListRatings ?: mdbListRatings
+    contentLanguage = source.contentLanguage ?: contentLanguage
 )

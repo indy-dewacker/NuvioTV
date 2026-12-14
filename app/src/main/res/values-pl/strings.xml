@@ -584,7 +584,6 @@
     <string name="web_subtitle_font_connection_error">Błąd połączenia</string>
 
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">Oceny MDBList</string>
     <string name="mdblist_subtitle">Skonfiguruj zewnętrzne oceny wyświetlane na ekranie szczegółów</string>
     <string name="mdblist_enable_title">Włącz oceny MDBList</string>

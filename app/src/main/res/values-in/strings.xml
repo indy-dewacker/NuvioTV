@@ -804,7 +804,6 @@
     <string name="layout_custom">Kustom</string>
 
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">Rating MDBList</string>
     <string name="mdblist_enable_title">Aktifkan Rating MDBList</string>
     <string name="mdblist_enable_subtitle">Ambil rating dari penyedia eksternal di layar detail metadata</string>

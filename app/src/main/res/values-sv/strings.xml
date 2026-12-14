@@ -845,7 +845,6 @@
     <string name="mdblist_revoke_failed">Enheten har kopplats från. Ta bort appen i kontoinställningarna för MDBList om du vill återkalla dess åtkomst.</string>
 
 
-    <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList-betyg</string>
     <string name="mdblist_subtitle">Välj vilka externa betyg som visas högst upp på detaljsidan</string>
     <string name="mdblist_enable_title">Aktivera MDBList-betyg</string>
