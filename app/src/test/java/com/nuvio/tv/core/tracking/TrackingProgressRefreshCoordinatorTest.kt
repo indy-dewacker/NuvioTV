@@ -16,50 +16,47 @@ import org.junit.Test
 
 class TrackingProgressRefreshCoordinatorTest {
     @Test
-    fun `refreshes every connected provider and isolates failures`() = runTest {
-        val mdbFailure = IllegalStateException("mdblist unavailable")
-        val mdblist = FakeProgressProvider(
-            id = TrackingProviderId.MDBLIST,
+    fun `refreshes a connected provider and reports its failure`() = runTest {
+        val failure = IllegalStateException("anilist unavailable")
+        val failing = FakeProgressProvider(
+            id = TrackingProviderId.ANILIST,
             authenticated = true,
-            refreshFailure = mdbFailure
+            refreshFailure = failure
         )
-        val simkl = FakeProgressProvider(
-            id = TrackingProviderId.SIMKL,
-            authenticated = true
-        )
-        val coordinator = TrackingProgressRefreshCoordinator(
-            TrackingProgressProviderRegistry(setOf(simkl, mdblist))
-        )
+        val working = FakeProgressProvider(id = TrackingProviderId.ANILIST, authenticated = true)
 
-        val failures = coordinator.refreshConnected(TrackingRefreshIntent.INVALIDATED)
+        val failures = TrackingProgressRefreshCoordinator(
+            TrackingProgressProviderRegistry(setOf(failing))
+        ).refreshConnected(TrackingRefreshIntent.INVALIDATED)
+        val noFailures = TrackingProgressRefreshCoordinator(
+            TrackingProgressProviderRegistry(setOf(working))
+        ).refreshConnected(TrackingRefreshIntent.INVALIDATED)
 
-        assertEquals(1, mdblist.refreshCount)
-        assertEquals(1, simkl.refreshCount)
-        assertEquals(TrackingRefreshIntent.INVALIDATED, mdblist.lastIntent)
-        assertEquals(TrackingRefreshIntent.INVALIDATED, simkl.lastIntent)
-        assertEquals(listOf(TrackingProviderId.MDBLIST), failures.map { it.providerId })
-        assertTrue(failures.single().cause === mdbFailure)
+        assertEquals(1, failing.refreshCount)
+        assertEquals(listOf(TrackingProviderId.ANILIST), failures.map { it.providerId })
+        assertTrue(failures.single().cause === failure)
+        assertEquals(1, working.refreshCount)
+        assertEquals(TrackingRefreshIntent.INVALIDATED, working.lastIntent)
+        assertTrue(noFailures.isEmpty())
     }
 
     @Test
-    fun `skips disconnected providers`() = runTest {
-        val mdblist = FakeProgressProvider(TrackingProviderId.MDBLIST, authenticated = false)
-        val simkl = FakeProgressProvider(TrackingProviderId.SIMKL, authenticated = true)
+    fun `skips a disconnected provider`() = runTest {
+        val anilist = FakeProgressProvider(TrackingProviderId.ANILIST, authenticated = false)
         val coordinator = TrackingProgressRefreshCoordinator(
-            TrackingProgressProviderRegistry(setOf(mdblist, simkl))
+            TrackingProgressProviderRegistry(setOf(anilist))
         )
 
         val failures = coordinator.refreshConnected(TrackingRefreshIntent.AUTOMATIC)
 
-        assertEquals(0, mdblist.refreshCount)
-        assertEquals(1, simkl.refreshCount)
+        assertEquals(0, anilist.refreshCount)
         assertTrue(failures.isEmpty())
     }
 
     @Test
     fun `rethrows cancellation`() = runTest {
         val provider = FakeProgressProvider(
-            id = TrackingProviderId.SIMKL,
+            id = TrackingProviderId.ANILIST,
             authenticated = true,
             refreshFailure = CancellationException("cancel")
         )
@@ -77,7 +74,7 @@ class TrackingProgressRefreshCoordinatorTest {
 
     @Test
     fun `default provider policy is neutral`() = runTest {
-        val provider = FakeProgressProvider(TrackingProviderId.SIMKL, authenticated = true)
+        val provider = FakeProgressProvider(TrackingProviderId.ANILIST, authenticated = true)
         val completed = progress(position = 90L, duration = 100L)
         val incomplete = progress(position = 50L, duration = 100L)
 

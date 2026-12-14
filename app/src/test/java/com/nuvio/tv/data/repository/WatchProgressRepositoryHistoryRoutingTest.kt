@@ -45,7 +45,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
         assertEquals(1, harness.aniList.adds.size)
         assertEquals(listOf(5114L, 5114L), harness.aniList.adds.single().map { it.media.ids.mal })
         assertEquals(listOf(3, 4), harness.aniList.adds.single().map { it.media.episode?.number })
-        assertEquals(0, harness.simkl.adds.size)
     }
 
     @Test
@@ -57,7 +56,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
         harness.repository.saveProgress(episode("mal:5114", 1, 3), syncRemote = false)
 
         assertEquals(listOf("mal:5114"), harness.aniListProvider.optimistic)
-        assertEquals(emptyList<String>(), harness.simklProvider.optimistic)
     }
 
     @Test
@@ -67,8 +65,19 @@ class WatchProgressRepositoryHistoryRoutingTest {
         harness.repository.saveProgress(movie("tt0944947"), syncRemote = false)
 
         assertEquals(emptyList<String>(), harness.aniListProvider.optimistic)
-        assertEquals(emptyList<String>(), harness.simklProvider.optimistic)
         coVerify { harness.progressPreferences.saveProgress(match { it.contentId == "tt0944947" }, any()) }
+    }
+
+    @Test
+    fun `with only AniList bound, mal 1535 finished at 100 percent reaches the AniList provider and the writer`() = runBlocking {
+        val harness = Harness()
+        delay(500)
+
+        harness.repository.saveProgress(episode("mal:1535", 1, 1), syncRemote = false)
+        assertEquals(listOf("mal:1535"), harness.aniListProvider.optimistic)
+
+        harness.repository.markAsCompletedBatch(listOf(episode("mal:1535", 1, 1)))
+        assertEquals(listOf(1535L), harness.aniList.adds.single().map { it.media.ids.mal })
     }
 
     @Test
@@ -90,8 +99,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
 
         assertEquals(0, harness.aniList.adds.size)
         assertEquals(0, harness.aniList.removals.size)
-        assertEquals(0, harness.simkl.adds.size)
-        assertEquals(0, harness.simkl.removals.size)
     }
 
     @Test
@@ -101,7 +108,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
         harness.repository.removeFromHistory("anilist:21", season = 1, episode = 2)
 
         assertEquals(listOf(21L), harness.aniList.removals.single().map { it.ids.anilist })
-        assertEquals(0, harness.simkl.removals.size)
     }
 
     @Test
@@ -110,7 +116,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
 
         harness.repository.removeFromHistory("tmdb:1396", season = 1, episode = 2)
 
-        assertEquals(0, harness.simkl.removals.size)
         assertEquals(0, harness.aniList.removals.size)
     }
 
@@ -121,7 +126,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
         harness.repository.markAsCompletedBatch(listOf(episode("mal:1535", 1, 1)))
 
         assertEquals(0, harness.aniList.adds.size)
-        assertEquals(0, harness.simkl.adds.size)
     }
 
     @Test
@@ -131,7 +135,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
         harness.repository.markAsCompletedBatch(listOf(episode("mal:5114", 1, 3), movie("tt0944947")))
 
         assertEquals(0, harness.aniList.adds.size)
-        assertEquals(0, harness.simkl.adds.size)
     }
 
     @Test
@@ -141,8 +144,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
         harness.repository.markAsCompletedBatch(listOf(episode("mal:5114", 1, 3), movie("tt0944947")))
         harness.repository.removeFromHistory("mal:5114", season = 1, episode = 3)
 
-        assertEquals(0, harness.simkl.adds.size)
-        assertEquals(0, harness.simkl.removals.size)
     }
 
     @Test
@@ -152,21 +153,17 @@ class WatchProgressRepositoryHistoryRoutingTest {
         harness.repository.markAsCompletedBatch(listOf(episode("mal:5114", 1, 3), movie("tt0944947")))
 
         assertEquals(1, harness.aniList.adds.size)
-        assertEquals(0, harness.simkl.adds.size)
     }
 
     private class Harness(
         useAniListForAnime: Boolean = true,
         connected: Boolean = true,
         registerAniListWriter: Boolean = true,
-        aniListFailure: Throwable? = null,
-        simklFailure: Throwable? = null
+        aniListFailure: Throwable? = null
     ) {
         val aniList = RecordingWriter(TrackingProviderId.ANILIST, aniListFailure)
-        val simkl = RecordingWriter(TrackingProviderId.SIMKL, simklFailure)
         val repository: WatchProgressRepositoryImpl
         val aniListProvider = RecordingProvider(TrackingProviderId.ANILIST)
-        val simklProvider = RecordingProvider(TrackingProviderId.SIMKL)
         val progressPreferences: WatchProgressPreferences
 
         init {
@@ -177,7 +174,7 @@ class WatchProgressRepositoryHistoryRoutingTest {
             every { progressPreferences.allProgress } returns flowOf(emptyList())
             val authManager = mockk<AuthManager>(relaxed = true)
             every { authManager.isAuthenticated } returns false
-            val writers = if (registerAniListWriter) setOf(aniList, simkl) else setOf(simkl)
+            val writers = if (registerAniListWriter) setOf(aniList) else emptySet()
 
             repository = WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
@@ -189,7 +186,7 @@ class WatchProgressRepositoryHistoryRoutingTest {
                 metaRepository = mockk(relaxed = true),
                 tmdbService = mockk(relaxed = true),
                 profileManager = profileManager,
-                trackingProgressProviders = TrackingProgressProviderRegistry(setOf(simklProvider, aniListProvider)),
+                trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniListProvider)),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(writers),
                 mutationStore = mockk(relaxed = true),
                 serverWatched = mockk(relaxed = true),

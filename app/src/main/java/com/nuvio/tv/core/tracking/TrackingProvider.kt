@@ -5,9 +5,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 enum class TrackingProviderId(val storageId: String) {
-    TRAKT("trakt"),
-    SIMKL("simkl"),
-    MDBLIST("mdblist"),
     ANILIST("anilist");
 
     companion object {
@@ -30,8 +27,6 @@ enum class TrackingCapability {
     PROGRESS_READ,
     PROGRESS_WRITE,
     SCROBBLE,
-    COMMENTS,
-    RECOMMENDATIONS,
     RATINGS
 }
 

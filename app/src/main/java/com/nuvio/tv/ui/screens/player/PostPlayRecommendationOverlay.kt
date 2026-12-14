@@ -670,7 +670,7 @@ private fun StandardRatingsRow(
         }
         tmdbRating?.let { rating ->
             AsyncImage(
-                model = R.raw.mdblist_tmdb,
+                model = R.raw.tmdb_logo,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(NuvioTheme.spacing.xl)

@@ -21,7 +21,6 @@ data class LibraryEntry(
     val listedAt: Long = 0L,
     val imdbId: String? = null,
     val tmdbId: Int? = null,
-    val simklId: Long? = null,
     /** Original media category from the tracking provider (e.g. "anime").
      *  Used for UI filtering while [type] stays as "movie"/"series" for meta addon compatibility. */
     val mediaCategory: String? = null,
@@ -106,7 +105,6 @@ data class LibraryEntryInput(
     val itemType: String,
     val title: String,
     val year: Int? = null,
-    val simklId: Long? = null,
     val imdbId: String? = null,
     val tmdbId: Int? = null,
     val poster: String? = null,

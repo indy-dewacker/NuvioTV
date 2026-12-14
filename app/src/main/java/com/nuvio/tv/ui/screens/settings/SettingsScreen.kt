@@ -1149,7 +1149,7 @@ private fun IntegrationSettingsContent(
                                 SettingsActionRow(
                                     title = "TMDB",
                                     subtitle = stringResource(R.string.settings_tmdb_subtitle),
-                                    leadingRawIconRes = R.raw.mdblist_tmdb,
+                                    leadingRawIconRes = R.raw.tmdb_logo,
                                     onClick = { onSelectSection(IntegrationSettingsSection.Tmdb) },
                                     modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Tmdb) {
                                         Modifier.focusRequester(hubEntryFocusRequester)

@@ -92,14 +92,12 @@
     <string name="web_import_error_source_invalid_format">Collection \"{collection}\", folder \"{folder}\", source {index}: invalid format</string>
     <string name="web_import_error_source_missing_addon_fields">Collection \"{collection}\", folder \"{folder}\", source {index}: missing required fields (addonId, type, catalogId)</string>
     <string name="web_import_error_source_missing_tmdb_type">Collection \"{collection}\", folder \"{folder}\", source {index}: missing TMDB source type</string>
-    <string name="web_import_error_source_missing_trakt_id">Collection \"{collection}\", folder \"{folder}\", source {index}: missing Trakt list ID</string>
     <string name="web_import_success">Imported {count} collection(s). Review and hit Save Changes to apply.</string>
     <string name="web_import_invalid_json">Invalid JSON</string>
 
     <string name="home_no_addons">No addons installed. Add one to get started.</string>
     <string name="home_no_catalog_addons">No catalog addons installed. Install a catalog addon to see content.</string>
     <string name="auth_notice_nuvio_logged_out">You have been signed out of Nuvio. Please sign in again.</string>
-    <string name="auth_notice_trakt_logged_out">You have been signed out of Trakt. Please reconnect.</string>
     <string name="error_generic">An error occurred</string>
 
     <string name="action_retry">Retry</string>
@@ -221,8 +219,6 @@
     <string name="detail_episode_marked_unwatched">Episode marked as unwatched</string>
     <string name="detail_episode_marked_rewatched">Episode marked as rewatched</string>
     <string name="detail_episode_marked_not_rewatched">Episode marked as not rewatched</string>
-    <string name="detail_rewatch_too_soon">Simkl did not record this rewatch: the episode was watched less than 48 hours ago.</string>
-    <string name="detail_rewatch_not_recorded">Simkl did not record this rewatch.</string>
     <string name="detail_lists_updated">Lists updated</string>
     <string name="detail_movie_marked_watched">Marked as watched</string>
     <string name="detail_movie_marked_unwatched">Marked as unwatched</string>
@@ -422,16 +418,10 @@
     <string name="licenses_attributions_nuvio_body">Source code and license terms are available in the project repository. Licensed under the GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio uses the TMDB API for movie and TV metadata, artwork, trailers, cast, production details, collections, and recommendations. This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
-    <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">Nuvio connects to Trakt for account authentication, watched history, progress sync, library data, ratings, lists, and comments. Nuvio is not affiliated with or endorsed by Trakt.</string>
-    <string name="licenses_attributions_simkl_title">Simkl</string>
-    <string name="licenses_attributions_simkl_body">Nuvio connects to Simkl for account authentication, watchlists, watched history, playback progress, and scrobbling. Movie, TV, and anime tracking data is provided by Simkl. Nuvio is not affiliated with or endorsed by Simkl.</string>
     <string name="licenses_attributions_premiumize_title">Premiumize</string>
     <string name="licenses_attributions_premiumize_body">Nuvio connects to Premiumize for account authentication, cloud library access, cache checks, and cloud playback features. Nuvio is not affiliated with or endorsed by Premiumize.</string>
     <string name="licenses_attributions_torbox_title">TorBox</string>
     <string name="licenses_attributions_torbox_body">Nuvio connects to TorBox for account authentication, cloud library access, cache checks, and cloud playback features. Nuvio is not affiliated with or endorsed by TorBox.</string>
-    <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">Nuvio uses MDBList for ratings, watched history and playback tracking. Nuvio is not affiliated with or endorsed by MDBList.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio uses the IntroDB API for community-provided intro, recap, credits, and preview timestamps used by skip controls. Nuvio is not affiliated with or endorsed by IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -454,42 +444,25 @@
     <string name="settings_plugins_subtitle">Repositories and providers</string>
     <string name="settings_integration">Integrations</string>
     <string name="settings_playback">Playback</string>
-    <string name="settings_trakt_subtitle">Open Trakt connection screen</string>
     <string name="settings_tracking_title">Tracking</string>
     <string name="settings_tracking_description">Connect tracking providers and choose which one powers your Library and Continue Watching.</string>
     <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Connect and manage tracking services</string>
     <string name="tracking_sources_title">Sources</string>
     <string name="tracking_sources_subtitle">Choose where Nuvio reads your library and watch progress. Playback scrobbles to every connected service.</string>
-    <string name="tracking_trakt_features_title">Trakt features</string>
-    <string name="tracking_trakt_features_subtitle">Trakt-specific history, reviews, and recommendations</string>
-    <string name="tracking_simkl_features_title">Simkl features</string>
-    <string name="tracking_simkl_features_subtitle">Simkl-specific settings</string>
-    <string name="tracking_simkl_anime_id_title">Anime ID preference</string>
-    <string name="tracking_simkl_anime_id_subtitle">Controls how anime series are identified. Choosing MAL or Kitsu gives each season its own entry instead of grouping under one IMDB ID.</string>
-    <string name="tracking_simkl_anime_id_imdb">Prefer IMDB</string>
-    <string name="tracking_simkl_anime_id_mal">Prefer MyAnimeList</string>
-    <string name="tracking_simkl_anime_id_kitsu">Prefer Kitsu</string>
-    <string name="tracking_simkl_anime_id_tvdb">Prefer TVDB</string>
     <string name="settings_tracking_completion_title">Watched threshold</string>
     <string name="settings_tracking_completion_subtitle">Playback percentage required to mark a title as watched. End-credits markers take priority when available.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
     <string name="settings_tracking_rewatch_title">Track Rewatches</string>
-    <string name="settings_tracking_rewatch_subtitle">Log repeat viewings of titles finished over 2 days ago as separate Simkl rewatch sessions, and track active runs in Continue Watching.</string>
     <string name="settings_tracking_rewatch_dialog_title">Track Rewatches</string>
-    <string name="settings_tracking_rewatch_dialog_subtitle">Rewatch sessions require Simkl PRO or VIP and are only created for titles you already finished.</string>
     <string name="settings_tracking_rewatch_off">Off</string>
-    <string name="settings_tracking_rewatch_off_subtitle">Don\'t log repeat viewings to Simkl or display active rewatch sessions in Continue Watching.</string>
     <string name="settings_tracking_rewatch_semi">Semi-automatic</string>
     <string name="settings_tracking_rewatch_semi_subtitle">Ask once before starting a new rewatch session. Once active, remaining episodes in the run log automatically.</string>
     <string name="settings_tracking_rewatch_automatic">Automatic</string>
     <string name="settings_tracking_rewatch_automatic_subtitle">Automatically start a rewatch session and log repeat viewings whenever you replay a completed title.</string>
-    <string name="settings_tracking_rewatch_pro_title">Rewatch tracking requires Simkl PRO or VIP.</string>
-    <string name="settings_tracking_rewatch_pro_description">Simkl records rewatches only for Pro or VIP accounts. Sessions already on your Simkl account stay there if your plan changes.</string>
     <string name="settings_tracking_rewatch_pro_upgrade">Upgrade</string>
     <string name="settings_tracking_rewatch_pro_not_now">Not now</string>
     <string name="rewatch_prompt_title">You already finished this title.</string>
-    <string name="rewatch_prompt_subtitle">Start a rewatch session on Simkl?</string>
     <string name="rewatch_prompt_confirm">Yes</string>
     <string name="rewatch_prompt_dismiss">No</string>
     <string name="tracking_status_connected">Connected</string>
@@ -500,9 +473,6 @@
     <string name="tracking_connecting_provider">Starting %1$s connection…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Choose the service Nuvio reads for resume and Continue Watching. Scrobbling remains active for every connected service.</string>
     <string name="tracking_library_source_dialog_subtitle">Choose the service Nuvio reads for your Library. Playback scrobbles to every connected service.</string>
-    <string name="tracking_trakt_progress_required">Available when Trakt is the Watch Progress source</string>
-    <string name="trakt_name">Trakt</string>
-    <string name="simkl_name">Simkl</string>
     <string name="settings_network">Network speed</string>
     <string name="settings_network_subtitle">Latency and download diagnostics</string>
     <string name="settings_advanced">Advanced</string>
@@ -511,7 +481,7 @@
     <string name="experience_mode_advanced">Advanced</string>
     <string name="experience_mode_choose_title">Choose your Nuvio experience</string>
     <string name="experience_mode_choose_subtitle">Start simple or unlock every customization. You can switch anytime.</string>
-    <string name="experience_mode_essential_card_subtitle">Focused setup, add-ons, playback basics, Trakt, and account settings.</string>
+    <string name="experience_mode_essential_card_subtitle">Focused setup, add-ons, playback basics, and account settings.</string>
     <string name="experience_mode_advanced_card_subtitle">Full settings, layout controls, catalog order, collections, plug-ins, and diagnostics.</string>
     <string name="experience_mode_group_title">Experience mode</string>
     <string name="essential_addon_continue_for_now">Continue for now</string>
@@ -633,7 +603,6 @@
     <string name="settings_integrations_section">Integrations</string>
     <string name="settings_integrations_section_subtitle">Manage available integrations</string>
     <string name="settings_tmdb_subtitle">Metadata enrichment controls</string>
-    <string name="settings_mdblist_subtitle">External ratings providers</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro skip timestamps</string>
     <string name="settings_debrid_subtitle">Experimental cloud account sources</string>
     <string name="settings_usenet_subtitle">Providers, indexers, playback and diagnostics</string>
@@ -1057,7 +1026,7 @@
     <string name="layout_section_detail_desc">Settings for the detail and episode screens.</string>
     <string name="layout_overall_ratings">Overall Ratings</string>
     <string name="layout_overall_ratings_sub_on">Standard and TMDB ratings are shown.</string>
-    <string name="layout_overall_ratings_sub_off">Standard and TMDB ratings are Hidden. MDBList provider settings take priority on detail pages.</string>
+    <string name="layout_overall_ratings_sub_off">Standard and TMDB ratings are Hidden.</string>
     <string name="layout_episode_ratings">Episode Ratings</string>
     <string name="layout_episode_ratings_sub">Choose which episode ratings are visible.</string>
     <string name="layout_ratings_show">Show</string>
@@ -1252,66 +1221,6 @@
     <string name="web_subtitle_font_connection_error">Connection error</string>
 
 
-    <string name="mdblist_name">MDBList</string>
-    <string name="mdblist_tracking_description">Sync watched history and playback progress across devices</string>
-    <string name="mdblist_connected_as">Connected as %1$s</string>
-    <string name="mdblist_account_fallback">MDBList user</string>
-    <string name="mdblist_insufficient_scope">MDBList did not grant permission to update watch history. Reconnect and allow write access.</string>
-    <string name="mdblist_awaiting_instruction">Scan the QR code, or enter this code at the address below.</string>
-    <string name="mdblist_qr_description">QR code to connect your MDBList account</string>
-    <string name="mdblist_status_enter_code">Approve the connection in your MDBList account.</string>
-    <string name="mdblist_status_syncing">Syncing watched history and playback progress…</string>
-    <string name="mdblist_last_synced">Last synced %1$s</string>
-    <string name="mdblist_disconnect_title">Disconnect MDBList?</string>
-    <string name="mdblist_disconnect_subtitle">Stop sending watch updates from this profile. Your MDBList history is kept.</string>
-    <string name="mdblist_missing_client">MDBList connection is unavailable in this build.</string>
-    <string name="mdblist_invalid_response">MDBList returned an incomplete response. Please try again.</string>
-    <string name="mdblist_code_expired">This code has expired. Try again to get a new code.</string>
-    <string name="mdblist_access_denied">Connection was declined. Try again to connect your account.</string>
-    <string name="mdblist_authorization_revoked">Your MDBList connection has expired or been revoked. Connect again to resume syncing.</string>
-    <string name="mdblist_unavailable">Could not sync with MDBList. Please try again.</string>
-    <string name="mdblist_rate_limited">MDBList’s request limit has been reached. Syncing will resume after the limit resets.</string>
-    <string name="mdblist_revoke_failed">Disconnected on this device. Remove this app in your MDBList account settings to revoke its access.</string>
-    <string name="mdblist_title">MDBList Ratings</string>
-    <string name="mdblist_subtitle">Configure external ratings shown in the detail hero</string>
-    <string name="mdblist_enable_title">Enable MDBList Ratings</string>
-    <string name="mdblist_enable_subtitle">Fetch ratings from external providers in metadata detail screen</string>
-    <string name="mdblist_api_key_title">API Key</string>
-    <string name="mdblist_api_key_subtitle">Required to fetch ratings from MDBList</string>
-    <string name="mdblist_ratings_credentials_subtitle">Use your MDBList account connected in Tracking, or enter a separate API key for ratings.</string>
-    <string name="mdblist_ratings_connected_account">Using connected account</string>
-    <string name="mdblist_ratings_key_override_subtitle">An API key overrides your connected account for ratings. Clear it to use the connected account again.</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">Show Trakt score</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">Show IMDb score (and hide default IMDb line when available)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">Show TMDB score</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">Show Letterboxd score</string>
-    <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-    <string name="mdblist_tomatoes_subtitle">Show critics score</string>
-    <string name="mdblist_audience_title">Audience Score</string>
-    <string name="mdblist_audience_subtitle">Show audience score</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">Show Metacritic score</string>
-    <string name="mdblist_mal_title">MyAnimeList</string>
-    <string name="mdblist_mal_subtitle">Show MyAnimeList rating</string>
-    <string name="mdblist_show_on_hero_title">Use Ratings on Hero</string>
-    <string name="mdblist_show_on_hero_subtitle">Show MDBList ratings on hero carousel (modern and classic/grid)</string>
-    <string name="mdblist_rating_order_title">Rating Order</string>
-    <string name="mdblist_rating_order_subtitle">First 3 enabled and available ratings are shown on the modern hero. Use the reorder button to change their order.</string>
-    <string name="mdblist_dialog_title">MDBList API Key</string>
-    <string name="mdblist_dialog_subtitle">Enter your API key to fetch external ratings</string>
-    <string name="mdblist_dialog_placeholder">Enter MDBList API key</string>
-    <string name="mdblist_not_set">Not set</string>
-    <string name="mdblist_invalid_api_key">Invalid MDBList API key</string>
-    <string name="mdblist_library_lists">Library lists</string>
-    <string name="mdblist_library_lists_description">Choose which MDBList lists appear in the Library and in Manage Lists. The Watchlist is always shown.</string>
-    <string name="mdblist_library_lists_empty">No lists found in your MDBList account yet. Sync to load them.</string>
-    <string name="mdblist_library_lists_summary">%1$d of %2$d shown</string>
-    <string name="tracking_mdblist_features_title">MDBList features</string>
-    <string name="tracking_mdblist_features_subtitle">MDBList-specific settings</string>
 
     <string name="debrid_title">Connected Services</string>
     <string name="debrid_subtitle">Connect accounts for links and library access</string>
@@ -1530,11 +1439,6 @@
 
     <string name="tmdb_language_dialog_title">TMDB Language</string>
 
-    <string name="trakt_description">Sync your watchlist, watch progress, continue watching, scrobbles, and personal lists with Trakt.</string>
-    <string name="trakt_connected_as">Connected as %1$s</string>
-    <string name="trakt_account_login">Account Login</string>
-    <string name="trakt_awaiting_instruction">Go to trakt.tv/activate and enter this code:</string>
-    <string name="trakt_waiting_approval">Waiting for approval…</string>
     <string name="qr_login_approved">Login approved. Finishing sign in…</string>
     <string name="qr_login_pending">Waiting for approval on your phone…</string>
     <string name="qr_login_expired">QR login expired. Generate a new code.</string>
@@ -1545,55 +1449,6 @@
     <string name="qr_login_signing_in">Signing you in…</string>
     <string name="qr_login_success">Signed in successfully</string>
     <string name="qr_login_exchange_failed">Could not complete QR sign in</string>
-    <string name="trakt_code_expires">Code expires in %1$s</string>
-    <string name="trakt_token_refreshes">Trakt access token refreshes in %1$s</string>
-    <string name="trakt_login_instruction">Press Login to start Trakt device authentication. A QR code will appear here.</string>
-    <string name="trakt_missing_credentials">Missing TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET in local.properties.</string>
-    <string name="trakt_watch_progress_title">Watch Progress</string>
-    <string name="trakt_watch_progress_subtitle">Choose which progress source powers resume and continue watching</string>
-    <string name="trakt_watch_progress_dialog_title">Watch Progress</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Choose whether resume and continue watching should use Trakt or Nuvio Sync while Trakt scrobbling stays active.</string>
-    <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
-    <string name="trakt_library_source_title">Library Source</string>
-    <string name="trakt_library_source_subtitle">Choose which source Nuvio reads for your Library</string>
-    <string name="trakt_library_source_dialog_title">Library Source</string>
-    <string name="trakt_library_source_dialog_subtitle">Choose where to save and manage your library items</string>
-    <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio Library</string>
-    <string name="trakt_library_source_trakt_selected">Trakt library selected</string>
-    <string name="trakt_library_source_nuvio_selected">Nuvio library selected</string>
-    <string name="trakt_setting_on">On</string>
-    <string name="trakt_setting_off">Off</string>
-    <string name="trakt_watch_progress_trakt_selected">Watch progress source set to Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Watch progress source set to Nuvio Sync</string>
-    <string name="trakt_continue_watching_window">Continue Watching Window</string>
-    <string name="trakt_continue_watching_subtitle">Trakt history considered for continue watching</string>
-    <string name="trakt_unaired_next_up">Unaired Next Up Episodes</string>
-    <string name="trakt_unaired_next_up_subtitle">Show upcoming episodes before they air</string>
-    <string name="trakt_unaired_shown">Shown</string>
-    <string name="trakt_unaired_hidden">Hidden</string>
-    <string name="trakt_unaired_now_shown">Unaired Next Up episodes are now shown</string>
-    <string name="trakt_unaired_now_hidden">Unaired Next Up episodes are now hidden</string>
-    <string name="trakt_cached_label">Cached</string>
-    <string name="trakt_stat_movies">Movies</string>
-    <string name="trakt_stat_shows">Shows</string>
-    <string name="trakt_stat_episodes">Episodes</string>
-    <string name="trakt_stat_watched_hours">Watched Hours</string>
-    <string name="trakt_disconnect">Disconnect</string>
-    <string name="trakt_disconnect_title">Disconnect Trakt?</string>
-    <string name="trakt_disconnect_subtitle">This will disconnect your Trakt account from Nuvio.</string>
-    <string name="trakt_login">Login</string>
-    <string name="trakt_retry">Retry</string>
-    <string name="trakt_back">Back</string>
-    <string name="trakt_cw_window_title">Continue Watching Window</string>
-    <string name="trakt_cw_window_subtitle">Choose how much Trakt activity should appear in continue watching.</string>
-    <string name="trakt_unaired_dialog_title">Unaired Next Up Episodes</string>
-    <string name="trakt_unaired_dialog_subtitle">Choose whether Continue Watching should include upcoming episodes before release.</string>
-    <string name="trakt_show_unaired">Show unaired episodes</string>
-    <string name="trakt_hide_unaired">Hide unaired episodes</string>
-    <string name="trakt_all_history">All history</string>
-    <string name="trakt_days_format">%1$d days</string>
 
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Developer tools and feature flags (debug builds only)</string>
@@ -1740,7 +1595,6 @@
     <string name="essential_addon_setup_subtitle">Install one add-on to start streaming. You can add more later from Addons.</string>
     <string name="essential_addon_show_qr">Show QR</string>
     <!-- Collection editor fallbacks -->
-    <string name="collection_editor_no_trakt_lists_found">No Trakt lists found</string>
     <string name="collection_editor_untitled_folder">Untitled</string>
     <string name="collection_editor_untitled_collection">Untitled Collection</string>
     <!-- AddonManagerScreen -->
@@ -2105,7 +1959,6 @@
     <string name="search_no_results_subtitle">Try searching with different keywords</string>
     <string name="search_error_no_catalogs">No searchable catalogs found in installed addons</string>
 
-    <string name="library_syncing">Syncing Trakt library\u2026</string>
     <string name="library_title">Library</string>
     <string name="calendar_title">Calendar</string>
     <string name="calendar_today">Today</string>
@@ -2178,7 +2031,6 @@
     <string name="genre_sporting_event">Sporting Event</string>
     <string name="genre_superhero">Superhero</string>
     <string name="genre_suspense">Suspense</string>
-    <string name="library_sort_trakt_order">Trakt Order</string>
     <string name="library_sort_provider_order">Provider Order</string>
     <string name="library_sort_added_desc">Added ↓</string>
     <string name="library_sort_added_asc">Added ↑</string>
@@ -2188,7 +2040,6 @@
     <string name="library_sort_title_desc">Title Z-A</string>
     <string name="library_error_sort_failed">Couldn\'t load sort order. Showing provider order.</string>
     <string name="library_manage_lists">Manage Lists</string>
-    <string name="library_manage_trakt_lists">Manage Trakt Lists</string>
     <string name="library_no_lists">No personal lists yet.</string>
     <string name="library_list_create">Create</string>
     <string name="library_list_edit">Edit</string>
@@ -2201,11 +2052,9 @@
     <string name="library_list_description_label">Description</string>
     <string name="library_list_privacy">Privacy</string>
     <string name="library_delete_title">Delete this list?</string>
-    <string name="library_delete_subtitle">This removes the list and all list items from Trakt.</string>
     <string name="library_delete_confirm">Delete</string>
     <string name="library_source_local">LOCAL</string>
     <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">Saved</string>
     <string name="library_source_cloud">Cloud</string>
     <string name="library_watchlist">Watchlist</string>
@@ -2218,12 +2067,6 @@
     <string name="library_type_all">All</string>
     <string name="library_empty_title">No items to display</string>
     <string name="library_empty_local_hint">Change your filters or start saving your favorites to see them here</string>
-    <string name="library_empty_trakt_hint">Change your filters or use + in details to add items to watchlist or lists</string>
-    <string name="library_empty_simkl_hint">Change your filters or use + in details to add items to a Simkl status</string>
-    <string name="library_empty_trakt_not_auth_title">Trakt not connected</string>
-    <string name="library_empty_trakt_not_auth_subtitle">Connect your Trakt account in Settings to view your Trakt library</string>
-    <string name="library_empty_simkl_not_auth_title">Simkl not connected</string>
-    <string name="library_empty_simkl_not_auth_subtitle">Connect your Simkl account in Settings to view your Simkl library</string>
     <string name="library_list_create_dialog_title">Create List</string>
     <string name="library_list_edit_dialog_title">Edit List</string>
     <string name="library_sync_btn">Sync</string>
@@ -2451,7 +2294,7 @@
 
     <!-- AccountScreen -->
     <string name="account_title">Account</string>
-    <string name="account_sign_in_description">Sign in to sync your library, watch progress, addons, and plugins across devices. Library sync uses Nuvio Sync when Trakt is not connected, and watch progress can use either Trakt or Nuvio Sync.</string>
+    <string name="account_sign_in_description">Sign in to sync your library, watch progress, addons, and plugins across devices. Library and watch progress sync through Nuvio Sync.</string>
     <string name="account_sync_code_title">Sync Code</string>
     <string name="account_sync_code_description">Sync across devices without creating an account.</string>
     <string name="account_linked_devices">Linked Devices (%1$d)</string>
@@ -2537,30 +2380,7 @@
     <string name="plugin_repo_delete_no">No</string>
     <string name="plugin_repo_delete_yes">Yes</string>
 
-    <!-- Trakt errors -->
 
-    <string name="trakt_error_code_expired">Device code expired. Start again.</string>
-    <string name="trakt_error_code_used">Device code already used. Start again.</string>
-    <string name="trakt_error_denied">Authorization denied on Trakt.</string>
-    <string name="trakt_error_missing_credentials">Missing TRAKT credentials</string>
-    <string name="trakt_error_network_retry">Network error, please try again</string>
-    <string name="trakt_error_network_will_retry">Network error, will retry</string>
-    <string name="trakt_error_rate_limited_minutes">Trakt is rate limiting requests. Try again in ~%1$d min</string>
-    <string name="trakt_error_failed_start_code">Failed to start Trakt auth (%1$d)</string>
-    <string name="trakt_error_no_active_device_code">No active Trakt device code</string>
-    <string name="trakt_error_invalid_device_code">Invalid device code</string>
-    <string name="trakt_error_token_polling_failed_code">Token polling failed (%1$d)</string>
-    <string name="trakt_error_public_request_failed">Trakt request failed</string>
-    <string name="trakt_error_list_not_found_or_private">Trakt list not found or not public</string>
-    <string name="trakt_error_rate_limit_reached">Trakt rate limit reached</string>
-    <string name="trakt_status_enter_activation_code">Enter code on trakt.tv/activate</string>
-    <string name="trakt_status_syncing">Syncing...</string>
-    <string name="trakt_status_sync_completed">Sync completed</string>
-    <string name="trakt_status_disconnected">Disconnected from Trakt</string>
-    <string name="trakt_status_cw_window_updated">Continue watching window updated</string>
-    <string name="trakt_status_rate_limited_slowing_polling">Rate limited, slowing down polling...</string>
-    <string name="trakt_user_fallback">Trakt user</string>
-    <string name="trakt_error_failed_start">Failed to start Trakt auth</string>
 
     <!-- General errors -->
     <string name="error_unknown">Unknown error</string>
@@ -2623,8 +2443,6 @@
     <string name="cd_seek_bar">Seek bar</string>
     <string name="cd_unlink">Unlink</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_trakt_logo">Trakt Logo</string>
-    <string name="cd_trakt_qr">Trakt activation QR</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Open discover</string>
     <string name="cd_clear_search">Clear search</string>
@@ -2735,18 +2553,8 @@
     <string name="collections_editor_addon_missing">Addon not installed: %1$s</string>
     <string name="collections_editor_catalog_missing">Catalog unavailable</string>
     <string name="collections_editor_add_tmdb_source">Add TMDB Source</string>
-    <string name="collections_editor_add_trakt_source">Add Trakt List</string>
     <string name="collections_editor_edit_tmdb_source">Edit TMDB Source</string>
     <string name="collections_editor_tmdb_sources">TMDB Sources</string>
-    <string name="collections_editor_trakt_sources">Trakt Lists</string>
-    <string name="collections_editor_edit_trakt_source">Edit Trakt List</string>
-    <string name="collections_editor_trakt_list">Trakt list</string>
-    <string name="collections_editor_trakt_search_results">Search results</string>
-    <string name="collections_editor_trakt_trending">Trending lists</string>
-    <string name="collections_editor_trakt_popular">Popular lists</string>
-    <string name="collections_editor_trakt_direction">Direction</string>
-    <string name="collections_editor_trakt_ascending">Ascending</string>
-    <string name="collections_editor_trakt_descending">Descending</string>
     <string name="collections_editor_tmdb_id_or_url">TMDB ID or URL</string>
     <string name="collections_editor_tmdb_public_list">Public TMDB list</string>
     <string name="collections_editor_tmdb_network_id">Network ID</string>
@@ -2830,27 +2638,13 @@
     <string name="collections_editor_sort_votes">Votes</string>
     <string name="collections_editor_direction_asc_short">Asc</string>
     <string name="collections_editor_direction_desc_short">Desc</string>
-    <string name="collections_editor_trakt_movie_list">Trakt Movie List</string>
-    <string name="collections_editor_trakt_series_list">Trakt Series List</string>
-    <string name="collections_editor_trakt_list_with_id">Trakt List %1$d</string>
-    <string name="collections_editor_trakt_public_list">Trakt public list</string>
-    <string name="collections_editor_trakt_items_count">%1$d items</string>
-    <string name="collections_editor_trakt_likes_count">%1$d likes</string>
     <string name="collections_editor_error_valid_tmdb_id_or_url">Enter a valid TMDB ID or URL</string>
     <string name="collections_editor_error_load_tmdb_source">Could not load TMDB source</string>
-    <string name="collections_editor_error_trakt_list_id_or_url">Enter a Trakt list ID or URL</string>
-    <string name="collections_editor_error_trakt_list_name_id_or_url">Enter a Trakt list name, URL, or ID</string>
-    <string name="collections_editor_error_load_trakt_list">Could not load Trakt list</string>
-    <string name="collections_editor_error_load_trakt_lists">Could not load Trakt lists</string>
-    <string name="collections_editor_error_search_trakt_lists">Could not search Trakt lists</string>
-    <string name="collections_editor_error_trakt_list_not_found">Trakt list not found</string>
-    <string name="collections_editor_error_trakt_list_missing_numeric_id">Trakt list did not include a numeric ID</string>
     <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 or 8504994</string>
     <string name="collections_editor_tmdb_placeholder_collection">10 for Star Wars Collection</string>
     <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, or company URL</string>
     <string name="collections_editor_tmdb_placeholder_network">213 for Netflix, 49 for HBO, 2739 for Disney+</string>
     <string name="collections_editor_tmdb_person_placeholder">31 for Tom Hanks, or person URL</string>
-    <string name="collections_editor_trakt_id_placeholder">https://trakt.tv/lists/123456 or 123456</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
     <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
     <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
@@ -2903,9 +2697,6 @@
     <string name="collections_tab_combined">Combined</string>
     <string name="collection_editor_remove_cd">Remove</string>
     <string name="collection_editor_choice_both">Both</string>
-    <string name="collection_editor_resolved_trakt_list">Resolved Trakt list</string>
-    <string name="collection_editor_trakt_search_placeholder">Search title, Trakt URL, or list ID</string>
-    <string name="collection_editor_trakt_name_placeholder">Weekend Watch, Award Winners</string>
     <string name="collection_editor_folder_count_one">%1$d item</string>
     <string name="collection_editor_folder_count_other">%1$d items</string>
     <string name="collections_editor_delete_folder_title">Delete Folder?</string>
@@ -3019,7 +2810,6 @@
     <string name="collections_import_error_source_invalid">Collection \"%1$s\", folder \"%2$s\", source %3$d: invalid format</string>
     <string name="collections_import_error_source_required_fields">Collection \"%1$s\", folder \"%2$s\", source %3$d: missing required fields</string>
     <string name="collections_import_error_missing_tmdb_type">Collection \"%1$s\", folder \"%2$s\", source %3$d: missing TMDB source type</string>
-    <string name="collections_import_error_missing_trakt_list_id">Collection \"%1$s\", folder \"%2$s\", source %3$d: missing Trakt list ID</string>
     <string name="collections_import_error_json_parse">JSON parse error: %1$s</string>
 
     <!-- Library messages -->
@@ -3040,67 +2830,13 @@
     <string name="library_privacy_friends">Friends</string>
     <string name="library_privacy_public">Public</string>
 
-    <!-- Trakt errors -->
-    <string name="trakt_error_auth_required">Trakt authentication required</string>
-    <string name="trakt_library_error_request_failed">Trakt request failed</string>
-    <string name="trakt_library_error_create_list_failed">Failed to create list</string>
-    <string name="trakt_library_error_update_list_failed">Failed to update list</string>
-    <string name="trakt_library_error_delete_list_failed">Failed to delete list</string>
-    <string name="trakt_library_error_reorder_lists_failed">Failed to reorder lists</string>
-    <string name="trakt_library_error_fetch_watchlist_movies">Failed to fetch watchlist movies</string>
-    <string name="trakt_library_error_fetch_watchlist_shows">Failed to fetch watchlist shows</string>
-    <string name="trakt_library_error_fetch_personal_lists">Failed to fetch personal lists</string>
-    <string name="trakt_library_error_add_watchlist_failed">Failed to add to watchlist</string>
-    <string name="trakt_library_error_remove_watchlist_failed">Failed to remove from watchlist</string>
-    <string name="trakt_library_error_add_to_list_failed">Failed to add to list</string>
-    <string name="trakt_library_error_remove_from_list_failed">Failed to remove from list</string>
-    <string name="trakt_library_error_missing_compatible_ids">Missing compatible IDs for Trakt list operation</string>
-    <string name="trakt_library_error_auth_expired">Trakt authentication expired</string>
-    <string name="trakt_library_error_list_not_found">Trakt list not found</string>
-    <string name="trakt_library_error_list_limit_reached">Trakt list limit reached. Upgrade required.</string>
-    <string name="trakt_error_insufficient_ids_mark_watched">Insufficient Trakt IDs to mark watched</string>
-    <string name="trakt_error_request_failed">Trakt request failed</string>
-    <string name="simkl_account_title">Simkl account</string>
-    <string name="simkl_description">Connect Simkl to sync lists, watched history, playback progress, and scrobbles.</string>
-    <string name="simkl_connect">Connect Simkl</string>
-    <string name="simkl_disconnect">Disconnect Simkl</string>
-    <string name="simkl_disconnect_title">Disconnect Simkl?</string>
-    <string name="simkl_disconnect_subtitle">This removes the Simkl account and cached Simkl data from this profile.</string>
-    <string name="simkl_connected_as">Connected as %1$s</string>
-    <string name="simkl_user_fallback">Simkl user</string>
-    <string name="simkl_awaiting_instruction">Open the Simkl verification page and enter this code.</string>
-    <string name="simkl_code_expires">Code expires in %1$s</string>
-    <string name="simkl_sync_now">Sync now</string>
-    <string name="simkl_visit">Visit Simkl</string>
-    <string name="simkl_sync_info_action">How syncing works</string>
-    <string name="simkl_sync_info_title">How Simkl syncing works</string>
-    <string name="simkl_sync_info_description">Nuvio automatically checks Simkl at most once every %1$d minutes. Changes made through another app or the Simkl website may take that long to appear.</string>
-    <string name="simkl_sync_info_activity">Each refresh first checks whether Simkl reports any changes and downloads only the updates. This follows Simkl’s API rules, reduces unnecessary data use, and helps keep the service stable.</string>
-    <string name="simkl_sync_info_manual">Changes made in Nuvio are sent to Simkl immediately. Use Sync now whenever you want Nuvio to check for remote changes sooner.</string>
-    <string name="simkl_sync_info_library_statuses">Shows placed in Simkl’s On Hold or Dropped lists are hidden from Continue Watching. They remain hidden for as long as they stay in either list.</string>
-    <string name="simkl_sync_info_docs">Read the Simkl sync guide</string>
     <string name="error_open_browser_failed">Failed to open browser</string>
-    <string name="simkl_missing_credentials">Missing SIMKL_CLIENT_ID</string>
-    <string name="simkl_status_enter_code">Enter the code on Simkl to finish connecting</string>
-    <string name="simkl_status_waiting">Waiting for Simkl approval…</string>
-    <string name="simkl_status_connected">Connected to Simkl</string>
-    <string name="simkl_status_disconnected">Disconnected from Simkl</string>
-    <string name="simkl_status_syncing">Syncing Simkl…</string>
-    <string name="simkl_status_synced">Simkl sync completed</string>
-    <string name="simkl_watch_progress_selected">Simkl selected for Continue Watching</string>
-    <string name="simkl_library_source_selected">Simkl selected for Library</string>
-    <string name="simkl_error_code_expired">Simkl code expired. Start again.</string>
-    <string name="simkl_error_authorization_revoked">Simkl authorization was revoked. Connect again.</string>
-    <string name="simkl_error_network">Unable to reach Simkl. Try again.</string>
     <string name="tracking_removal_title">Remove from %1$s?</string>
     <string name="tracking_removal_message">Removing “%1$s” from %2$s will also clear its %3$s there. This can’t be undone.</string>
     <string name="tracking_removal_impact_history">watched history</string>
     <string name="tracking_removal_impact_rating">rating</string>
     <string name="tracking_removal_impact_history_rating">watched history and rating</string>
     <string name="action_remove_anyway">Remove anyway</string>
-    <string name="cd_simkl_qr">Simkl activation QR</string>
-    <string name="cd_simkl_logo">Simkl logo</string>
-    <string name="trakt_error_mark_watched_failed">Failed to mark watched on Trakt (%1$d)</string>
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Failed to update library</string>
@@ -3169,8 +2905,6 @@
     <string name="stream_error_detail_addon_request_failed">the addon request failed</string>
     <string name="stream_error_fetch_failed">Failed to fetch streams</string>
 
-    <!-- Trakt: paginated fetch -->
-    <string name="trakt_library_error_paginated_fetch_failed">Trakt paginated fetch failed (%1$d)</string>
 
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Failed to load lists</string>
@@ -3180,8 +2914,6 @@
     <string name="profile_pin_saved_for_profile">PIN saved for %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN lock removed for %1$s.</string>
 
-    <!-- Trakt: list items error fallbacks -->
-    <string name="trakt_library_error_fetch_list_items">Failed to fetch list items</string>
 
     <string name="watchlist_removed">Removed from watchlist</string>
     <string name="watchlist_added">Added to watchlist</string>

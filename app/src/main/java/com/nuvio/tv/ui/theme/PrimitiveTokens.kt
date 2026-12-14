@@ -46,8 +46,6 @@ object NuvioPrimitives {
     val info = Color(0xFF29B6F6)
     val torrent = Color(0xFF7E57C2)
     val premium = Color(0xFFFFD54F)
-    val trakt = Color(0xFFED1C24)
     val tmdb = Color(0xFF01B4E4)
     val imdb = Color(0xFFF5C518)
-    val mdblist = Color(0xFF7DD3FC)
 }

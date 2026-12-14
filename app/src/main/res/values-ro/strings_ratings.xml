@@ -14,6 +14,4 @@
     <string name="tracking_ratings_subtitle">Unde sunt salvate și de unde sunt afișate notele tale</string>
     <string name="tracking_ratings_dialog_subtitle">Acordă note titlurilor direct din pagina de detalii. Notele tale sunt salvate și afișate din serviciul ales.</string>
     <string name="tracking_ratings_off_description">Ascunde butonul de notare.</string>
-    <string name="tracking_ratings_simkl_description">Acordă note filmelor și serialelor. Dacă notezi un titlu care nu este în listele tale Simkl, acesta va fi adăugat automat.</string>
-    <string name="tracking_ratings_mdblist_description">Acordă note filmelor, serialelor și episoadelor.</string>
 </resources>

@@ -68,11 +68,8 @@ import com.nuvio.tv.ui.util.rememberRawSvgPainter
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
 private const val TmdbUrl = "https://www.themoviedb.org"
-private const val TraktUrl = "https://trakt.tv"
-private const val SimklUrl = "https://simkl.com"
 private const val PremiumizeUrl = "https://www.premiumize.me"
 private const val TorboxUrl = "https://torbox.app"
-private const val MdbListUrl = "https://mdblist.com"
 private const val IntroDbUrl = "https://introdb.app/"
 private const val ImdbDatasetsUrl = "https://developer.imdb.com/non-commercial-datasets/"
 private const val ApacheLicenseUrl = "https://www.apache.org/licenses/LICENSE-2.0"
@@ -366,18 +363,6 @@ private fun dataAttributionItems() = listOf(
         logo = LicenseLogo.Drawable(R.drawable.rating_tmdb)
     ),
     LicenseAttributionItem(
-        title = stringResource(R.string.licenses_attributions_trakt_title),
-        body = stringResource(R.string.licenses_attributions_trakt_body),
-        url = TraktUrl,
-        logo = LicenseLogo.Raw(R.raw.trakt_tv_favicon)
-    ),
-    LicenseAttributionItem(
-        title = stringResource(R.string.licenses_attributions_simkl_title),
-        body = stringResource(R.string.licenses_attributions_simkl_body),
-        url = SimklUrl,
-        logo = LicenseLogo.Raw(R.raw.simkl_tv_glyph)
-    ),
-    LicenseAttributionItem(
         title = stringResource(R.string.licenses_attributions_premiumize_title),
         body = stringResource(R.string.licenses_attributions_premiumize_body),
         url = PremiumizeUrl,
@@ -388,12 +373,6 @@ private fun dataAttributionItems() = listOf(
         body = stringResource(R.string.licenses_attributions_torbox_body),
         url = TorboxUrl,
         logo = cloudLibraryDisplayArtworkUrl(TorboxCloudLibraryPosterUrl)?.let(LicenseLogo::Url)
-    ),
-    LicenseAttributionItem(
-        title = stringResource(R.string.licenses_attributions_mdblist_title),
-        body = stringResource(R.string.licenses_attributions_mdblist_body),
-        url = MdbListUrl,
-        logo = LicenseLogo.Raw(R.raw.mdblist_logo)
     ),
     LicenseAttributionItem(
         title = stringResource(R.string.licenses_attributions_introdb_title),
