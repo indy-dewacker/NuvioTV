@@ -9,6 +9,9 @@
 - Needs the fork's release keystore even for debug builds (they use the release signing config): set the four `NUVIO_RELEASE_*` keys in `local.properties`. See Signing key below and `docs/solutions/debug-build-keystore-not-found.md`.
 - Parallel Gradle runs (one per worktree): add `-Pkotlin.compiler.execution.strategy=in-process`, or the Kotlin daemon runs out.
 - Build cache: Gradle user home (~/.gradle) is shared across worktrees; each worktree has its own `build/` and needs its own `local.properties`.
+- Dev build defaults (memory/time): `assembleDebug` builds one APK, `armeabi-v7a` only, no universal APK. Pick another ABI with `-Pnuvio.devAbi=x86_64` (emulator) or `-Pnuvio.devAbi=all` (every ABI plus universal). Unknown values fail the build. Tasks containing `release` or `bundle`, and CI, always build every ABI plus universal.
+- `gradle.properties`: heap stays `-Xmx6144m`, daemon idle timeout 60 s, build cache on, `org.gradle.workers.max=3`; `org.gradle.parallel` stays off on purpose. Run at most 3 concurrent builds across parallel worktrees.
+- Before sideloading the default APK, confirm `adb shell getprop ro.product.cpu.abilist` includes `armeabi-v7a`.
 
 ## Conventions
 
