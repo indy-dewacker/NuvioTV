@@ -243,7 +243,7 @@ IMDb id and numbering, taken from the first of these that gives them:
    the details page loaded or, when it is no longer held, from the catalog's
    addon (up to 5 s).
 3. Simkl's mapping of the catalog id: the meta's IMDb id, or Simkl's, and the
-   episode's TVDB season and episode (up to 5 s; only with Simkl set up).
+   episode's TVDB season and episode (up to 5 s).
 
 The catalog's own numbers are never used with an IMDb id: they restart with each
 season's entry or run past a thousand, so an episode none of these maps is not

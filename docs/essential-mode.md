@@ -48,7 +48,6 @@ Current settings rail:
 - Plugins
 - Integration
 - Playback
-- Trakt
 - About
 - Advanced
 - Debug in debug builds
@@ -81,7 +80,7 @@ Essential mode hides:
 - Layout customization beyond one or two safe choices.
 - Catalog ordering and collection editing.
 - Plug-in repository management.
-- Integration tuning for TMDB, MDBList, Anime-Skip, and Trakt advanced options.
+- Integration tuning for TMDB and Anime-Skip.
 - Detailed playback tuning, decoder settings, frame-rate switching, subtitle renderer controls, P2P stats, cache tools, and debug tools.
 
 ### Advanced Mode
@@ -93,7 +92,7 @@ Advanced mode is for users who want:
 - Full layout and home customization.
 - Catalog order and collection management.
 - Plug-in repositories and scraper management.
-- Trakt, TMDB, MDBList, and Anime-Skip configuration.
+- TMDB and Anime-Skip configuration.
 - Playback engine selection, frame-rate matching, subtitle rendering, P2P settings, and diagnostics.
 
 ### Non-Goals
@@ -214,7 +213,6 @@ Essential behavior:
 - Keep Library visible.
 - Keep basic local and account-backed library browsing.
 - Keep filters and sorting because they are part of finding content, not app customization.
-- Hide advanced Trakt library source settings unless Trakt is connected and the user switches to Advanced.
 
 Advanced behavior:
 
@@ -333,10 +331,7 @@ Advanced settings should continue to use the existing `SettingsScreen` rail.
 | P2P enable consent | Show when needed | Show | Essential must not surprise users with torrents. |
 | P2P stats visibility | Hide | Show | Advanced diagnostics. |
 | TMDB settings | Hide | Show | Keep defaults in Essential. |
-| MDBList settings | Hide | Show | Advanced ratings integration. |
 | Anime-Skip settings | Hide | Show | Advanced integration. |
-| Trakt connection | Show as optional account integration or hide under Advanced | Show full | For Essential, prefer Nuvio account sync first. |
-| Trakt library/progress/comment settings | Hide | Show | Advanced integration. |
 | Advanced performance settings | Hide | Show | Advanced only. |
 | Network speed test | Hide | Show | Diagnostics. |
 | Clear Continue Watching cache | Hide | Show | Diagnostics/recovery. |
@@ -530,7 +525,6 @@ Advanced mode should keep the existing settings rail and current behavior:
 - Plugins
 - Integration
 - Playback
-- Trakt
 - About
 - Advanced
 - Debug for debug builds
@@ -815,7 +809,7 @@ Switching modes must never:
 - Clear watch progress.
 - Reset theme, layout, playback, subtitle, or account settings.
 - Change P2P state without explicit user action.
-- Change Trakt or account sync source without explicit user action.
+- Change the account sync source without explicit user action.
 
 Switching to Essential only changes visibility.
 
