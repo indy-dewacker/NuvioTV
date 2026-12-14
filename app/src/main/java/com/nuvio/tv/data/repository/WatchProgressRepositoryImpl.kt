@@ -18,6 +18,7 @@ import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.domain.model.WatchedMutationKey
 import com.nuvio.tv.core.tmdb.TmdbService
+import com.nuvio.tv.core.tracking.RoutedTrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
 import com.nuvio.tv.core.tracking.TrackingHistoryWriter
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
@@ -384,7 +385,15 @@ class WatchProgressRepositoryImpl @Inject constructor(
      */
     @OptIn(FlowPreview::class)
     private val aniListState: StateFlow<TrackingProgressProvider?> = aniListOwnership.readRoutingActive
-        .map { active -> if (active) trackingProgressProviders.provider(TrackingProviderId.ANILIST) else null }
+        .map { active ->
+            if (active) {
+                trackingProgressProviders.provider(TrackingProviderId.ANILIST)?.let { aniList ->
+                    RoutedTrackingProgressProvider(aniList, aniListOwnership::isAniListContentId)
+                }
+            } else {
+                null
+            }
+        }
         .debounce(100L)
         .distinctUntilChanged()
         .stateIn(syncScope, SharingStarted.Eagerly, null)
