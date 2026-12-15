@@ -666,9 +666,7 @@ private fun PlaybackNavHost(
                     }
                 },
                 onStreamSelected = { playbackInfo ->
-                    val streamUrl = playbackInfo.url
-                        ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
-                    streamUrl?.let { url ->
+                    playbackInfo.url?.let { url ->
                         navController.navigate(
                             Screen.Player.createRoute(
                                 streamUrl = url,
@@ -697,8 +695,6 @@ private fun PlaybackNavHost(
                                 addonName = playbackInfo.addonName,
                                 addonLogo = playbackInfo.addonLogo,
                                 streamDescription = playbackInfo.streamDescription,
-                                infoHash = playbackInfo.infoHash,
-                                fileIdx = playbackInfo.fileIdx,
                                 sources = playbackInfo.sources,
                                 contentLanguage = playbackInfo.contentLanguage,
                                 profileId = playbackInfo.profileId,
@@ -711,9 +707,7 @@ private fun PlaybackNavHost(
                     }
                 },
                 onAutoPlayResolved = { playbackInfo ->
-                    val autoPlayUrl = playbackInfo.url
-                        ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
-                    autoPlayUrl?.let { url ->
+                    playbackInfo.url?.let { url ->
                         navController.navigate(
                             Screen.Player.createRoute(
                                 streamUrl = url,
@@ -742,8 +736,6 @@ private fun PlaybackNavHost(
                                 addonName = playbackInfo.addonName,
                                 addonLogo = playbackInfo.addonLogo,
                                 streamDescription = playbackInfo.streamDescription,
-                                infoHash = playbackInfo.infoHash,
-                                fileIdx = playbackInfo.fileIdx,
                                 sources = playbackInfo.sources,
                                 contentLanguage = playbackInfo.contentLanguage,
                                 profileId = playbackInfo.profileId,

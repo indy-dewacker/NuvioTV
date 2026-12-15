@@ -62,9 +62,7 @@ internal class ParallelRangeDataSource(
         private const val HEDGE_MAX_RESTARTS = 3
 
         private const val HEDGE_STALL_RATE_CDN = 256L * 1024L
-        private const val HEDGE_STALL_RATE_USENET = 128L * 1024L
         private const val HEDGE_WINDOWS_CDN = 1
-        private const val HEDGE_WINDOWS_USENET = 2
 
         @VisibleForTesting
         internal var allocateChunk: (Int) -> Allocation? = { DefaultAllocatorNative.createAllocation(it) }
@@ -1389,9 +1387,8 @@ internal class ParallelRangeDataSource(
         var hedgeLastCheckT0 = hedgeChunkT0
         var hedgeLastCheckBytes = 0
 
-        val hedgeIsUsenet = activeSession.resolvedUri?.path?.contains("/usenet/") == true
-        val hedgeStallRateBps = if (hedgeIsUsenet) HEDGE_STALL_RATE_USENET else HEDGE_STALL_RATE_CDN
-        val hedgeWindowsRequired = if (hedgeIsUsenet) HEDGE_WINDOWS_USENET else HEDGE_WINDOWS_CDN
+        val hedgeStallRateBps = HEDGE_STALL_RATE_CDN
+        val hedgeWindowsRequired = HEDGE_WINDOWS_CDN
         var hedgeConsecutiveStalled = 0
         try {
             val byteBufferReader = if (useNativeMemory && ds is androidx.media3.common.ByteBufferDataReader && ds.supportsByteBufferRead()) {
@@ -1448,7 +1445,7 @@ internal class ParallelRangeDataSource(
                         "windowBytes=$hedgeWindowBytes windowMs=$hedgeWindowMs " +
                         "rateBps=$hedgeRateBps stalled=$hedgeStalled " +
                         "consec=$hedgeConsecutiveStalled/$hedgeWindowsRequired " +
-                        "usenet=$hedgeIsUsenet clamp=$hudClampLatched " +
+                        "clamp=$hudClampLatched " +
                         "restartable=$allowStallRestart")
                     if (hedgeConsecutiveStalled >= hedgeWindowsRequired &&
                         allowStallRestart && !hudClampLatched) {

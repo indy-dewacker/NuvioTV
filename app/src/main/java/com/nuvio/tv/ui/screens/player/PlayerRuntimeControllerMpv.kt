@@ -80,7 +80,6 @@ internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
         ) {
             return@onFailure
         }
-        if (tryNextStream(detailedError)) return@onFailure
         cancelNextEpisodeAutoPlayOnFatalError()
         _uiState.update { state ->
             state.copy(
@@ -211,7 +210,6 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
         ) {
             return@onFailure
         }
-        if (tryNextStream(detailedError)) return@onFailure
         cancelNextEpisodeAutoPlayOnFatalError()
         _uiState.update {
             it.copy(
@@ -237,14 +235,6 @@ private fun String.safeMpvTraceHost(): String {
 }
 
 internal fun PlayerRuntimeController.pauseForLifecycle() {
-    cancelStreamFallback(showError = true)
-    if (streamFallbackSession != null && debridResolveJob?.isActive == true) {
-        debridResolveJob?.cancel()
-        debridResolveJob = null
-        _uiState.update {
-            it.copy(isLoadingSourceStreams = false, isLoadingEpisodeStreams = false, showLoadingOverlay = false)
-        }
-    }
     // Mark we're in background so onPlayerError can defer recovery to onResume.
     isInBackground = true
 

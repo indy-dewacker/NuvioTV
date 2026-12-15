@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
 import android.util.Log
-import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.domain.model.Stream
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
@@ -14,13 +13,12 @@ private const val CACHED_LINK_REFRESH_POLL_INTERVAL_MS = 500L
 internal data class CachedSourceIdentity(
     val addonName: String?,
     val streamName: String?,
-    val infoHash: String?,
     val filename: String?,
     val bingeGroup: String?
 )
 
 /**
- * Fetches the playing source again from its add-on (re-resolving debrid) and continues from the
+ * Fetches the playing source again from its add-on and continues from the
  * saved position when its link has likely expired:
  * - a link reopened from the reuse-last-link cache, which may have expired since it was saved;
  * - a link with expiring credentials in its URL, which may already be stale when picked from
@@ -31,7 +29,7 @@ internal data class CachedSourceIdentity(
  */
 internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(errorMessage: String): Boolean {
     val failedUrl = currentStreamUrl
-    if (failedUrl.isBlank() || failedUrl.startsWith("torrent://")) return false
+    if (failedUrl.isBlank()) return false
     val fromLinkCache = failedUrl == linkCacheSourceUrl
     if (!fromLinkCache && !failedUrl.hasLikelyExpiringPlaybackCredentials()) return false
     if (failedUrl == linkRefreshAttemptedUrl) return false
@@ -42,12 +40,9 @@ internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(errorMessag
     val expected = CachedSourceIdentity(
         addonName = currentAddonName,
         streamName = state.currentStreamName ?: streamName,
-        infoHash = state.currentStreamInfoHash ?: navigationArgs.infoHash,
         filename = currentFilename,
         bingeGroup = currentStreamBingeGroup
     )
-    val season = currentSeason
-    val episode = currentEpisode
     Log.i(PlayerRuntimeController.TAG, "Link likely expired, fetching the source again from ${expected.addonName}")
 
     errorRetryJob?.cancel()
@@ -66,21 +61,7 @@ internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(errorMessag
             polls++
         }
 
-        val refreshed = candidate?.let { found ->
-            // Debrid links are always requested anew; a prepared or in-memory one may be the expired link.
-            val unresolved = if (found.debridResolved) {
-                found.copy(url = null, externalUrl = null, debridResolved = false)
-            } else {
-                found
-            }
-            val result = directDebridResolver.resolveToPlayableStream(
-                stream = unresolved,
-                season = season,
-                episode = episode,
-                forceRefresh = true
-            )
-            (result as? DirectDebridPlayableResult.Success)?.stream
-        }?.takeIf { stream ->
+        val refreshed = candidate?.takeIf { stream ->
             val url = stream.getStreamUrl()
             !url.isNullOrBlank() && url != failedUrl
         }
@@ -110,16 +91,9 @@ internal fun findCachedSourceRefreshCandidate(
         .mapNotNull { stream ->
             val url = stream.getStreamUrl()
             val hasFreshUrl = !url.isNullOrBlank() && url != failedUrl
-            val canResolve = stream.debridResolved ||
-                (url.isNullOrBlank() && (stream.isDirectDebrid() || stream.needsLocalDebridResolve()))
-            if (!hasFreshUrl && !canResolve) return@mapNotNull null
+            if (!hasFreshUrl) return@mapNotNull null
 
             var score = 100
-            if (!expected.infoHash.isNullOrBlank() &&
-                stream.getEffectiveInfoHash().equals(expected.infoHash, ignoreCase = true)
-            ) {
-                score += 60
-            }
             val name = stream.name?.takeIf { it.isNotBlank() } ?: stream.addonName
             if (!expected.streamName.isNullOrBlank() && name == expected.streamName) score += 40
             if (!expected.filename.isNullOrBlank() && stream.behaviorHints?.filename == expected.filename) score += 30

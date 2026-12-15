@@ -26,9 +26,7 @@ class PlayerStreamRouteStateTest {
             "episode" to "3",
             "episodeTitle" to "Episode%203",
             "bingeGroup" to "addon|1080p",
-            "startFromBeginning" to "true",
-            "infoHash" to "",
-            "fileIdx" to ""
+            "startFromBeginning" to "true"
         )
     )
 
@@ -95,8 +93,6 @@ class PlayerStreamRouteStateTest {
         assertEquals(1_288_490_188L, args.videoSize)
         assertEquals("Addon & Co", args.addonName)
         assertEquals("Size 1.2 GB", args.streamDescription)
-        assertNull(args.infoHash)
-        assertNull(args.fileIdx)
         // Content identity comes from the original launch and stays untouched.
         assertEquals("tt1234567", args.contentId)
         assertEquals("Show", args.title)
@@ -122,27 +118,25 @@ class PlayerStreamRouteStateTest {
     }
 
     @Test
-    fun `restored torrent episode keeps the torrent launch form`() {
-        val args = restore(
-            playerStreamRouteValues(
-                stream = stream(
-                    url = null,
-                    infoHash = "0123456789abcdef0123456789abcdef01234567",
-                    fileIdx = 4,
-                    sources = listOf("tracker:udp://tracker.example:1337/announce", "dht:0123")
-                ),
-                streamUrl = "torrent://0123456789abcdef0123456789abcdef01234567",
-                headers = emptyMap(),
-                videoId = "tt1234567:1:6",
-                season = 1,
-                episode = 6,
-                episodeTitle = null
-            )
+    fun `route values carry no torrent identity even for a stream that has one`() {
+        val values = playerStreamRouteValues(
+            stream = stream(
+                infoHash = "0123456789abcdef0123456789abcdef01234567",
+                fileIdx = 4,
+                sources = listOf("tracker:udp://tracker.example:1337/announce", "dht:0123")
+            ),
+            streamUrl = "https://debrid.example/ep6.mkv",
+            headers = emptyMap(),
+            videoId = "tt1234567:1:6",
+            season = 1,
+            episode = 6,
+            episodeTitle = null
         )
+        val args = restore(values)
 
-        assertEquals("torrent://0123456789abcdef0123456789abcdef01234567", args.streamUrl)
-        assertEquals("0123456789abcdef0123456789abcdef01234567", args.infoHash)
-        assertEquals(4, args.fileIdx)
+        assertFalse(values.containsKey("infoHash"))
+        assertFalse(values.containsKey("fileIdx"))
+        assertEquals("https://debrid.example/ep6.mkv", args.streamUrl)
         assertEquals(
             listOf("tracker:udp://tracker.example:1337/announce", "dht:0123"),
             Json.parseToJsonElement(args.sourcesJson!!).jsonArray.map { it.jsonPrimitive.content }
