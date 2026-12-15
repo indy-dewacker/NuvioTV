@@ -9,10 +9,6 @@ import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.core.sync.StartupSyncService
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
-import com.nuvio.tv.core.usenet.UsenetIndexer
-import com.nuvio.tv.core.usenet.UsenetProvider
-import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
-import com.nuvio.tv.core.usenet.UsenetSourceSettings
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.ExperienceModeDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -59,7 +55,6 @@ class AddonManagerViewModelReorderTest {
     private fun createViewModel(
         addonsFlow: MutableStateFlow<List<Addon>>,
         addonRepository: AddonRepository = mockk(relaxed = true),
-        usenetSettings: UsenetSourceSettings = mockUsenetSettings(),
     ): Pair<AddonManagerViewModel, AddonRepository> {
         every { addonRepository.getInstalledAddons() } returns addonsFlow
         val layoutPrefs = mockk<LayoutPreferenceDataStore>(relaxed = true) {
@@ -86,24 +81,11 @@ class AddonManagerViewModelReorderTest {
                 every { activeProfileId } returns MutableStateFlow(1)
             },
             tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true),
-            usenetSourceSettings = usenetSettings,
             trackingAddonConsentController = mockk<TrackingAddonConsentController>(relaxed = true),
             context = mockk<Context>(relaxed = true)
         )
         return vm to addonRepository
     }
-
-    private fun mockUsenetSettings(configuration: UsenetSourceConfiguration = UsenetSourceConfiguration()) =
-        mockk<UsenetSourceSettings>(relaxed = true) {
-            every { snapshots } returns flowOf(1 to Result.success(configuration))
-            every { read(1) } returns configuration
-        }
-
-    private fun configuredUsenet() = UsenetSourceConfiguration(
-        providers = listOf(UsenetProvider(name = "Provider", host = "nntp.example")),
-        indexers = listOf(UsenetIndexer(name = "Indexer", apiUrl = "https://indexer.example")),
-        addonsAbove = listOf("a")
-    )
 
     @Test
     fun `enterAddonMoveMode ignores single-addon list`() = runTest {
@@ -209,48 +191,24 @@ class AddonManagerViewModelReorderTest {
     }
 
     @Test
-    fun `moving Usenet by itself saves its position locally`() = runTest {
-        val configuration = configuredUsenet()
-        val settings = mockUsenetSettings(configuration)
-        val addonsFlow = MutableStateFlow(listOf(testAddon("a")))
-        val (vm, repo) = createViewModel(addonsFlow, usenetSettings = settings)
-        vm.uiState.first { it.addonOrderKeys == listOf("a", BUILT_IN_USENET_KEY) }
+    fun `moving an addon down confirms the new order`() = runTest {
+        val addonsFlow = MutableStateFlow(listOf(testAddon("a"), testAddon("b")))
+        val (vm, repo) = createViewModel(addonsFlow)
+        vm.uiState.first { it.addonOrderKeys == listOf("a", "b") }
 
-        vm.enterAddonMoveMode(BUILT_IN_USENET_KEY)
-        assertEquals(0, vm.moveAddonDuringDrag(BUILT_IN_USENET_KEY, -1))
-        verify(exactly = 0) { settings.update(any(), any()) }
+        vm.enterAddonMoveMode("a")
+        assertEquals(1, vm.moveAddonDuringDrag("a", 1))
         vm.confirmAddonMove()
         runCurrent()
 
-        assertEquals(listOf(BUILT_IN_USENET_KEY, "a"), vm.uiState.value.addonOrderKeys)
-        verify(exactly = 1) { settings.update(configuration.copy(addonsAbove = emptyList()), 1) }
-        coVerify(exactly = 0) { repo.setAddonOrder(any()) }
+        assertEquals(listOf("b", "a"), vm.uiState.value.addonOrderKeys)
+        coVerify(exactly = 1) { repo.setAddonOrder(listOf("b", "a")) }
     }
 
     @Test
-    fun `moving an addon across Usenet confirms both orders`() = runTest {
-        val configuration = configuredUsenet()
-        val settings = mockUsenetSettings(configuration)
+    fun `the order keys list installed addons only`() = runTest {
         val addonsFlow = MutableStateFlow(listOf(testAddon("a"), testAddon("b")))
-        val (vm, repo) = createViewModel(addonsFlow, usenetSettings = settings)
-        vm.uiState.first { it.addonOrderKeys == listOf("a", BUILT_IN_USENET_KEY, "b") }
-
-        vm.enterAddonMoveMode("b")
-        assertEquals(1, vm.moveAddonDuringDrag("b", -1))
-        assertEquals(0, vm.moveAddonDuringDrag("b", -1))
-        vm.cancelAddonMove()
-        assertEquals(listOf("a", BUILT_IN_USENET_KEY, "b"), vm.uiState.value.addonOrderKeys)
-        verify(exactly = 0) { settings.update(any(), any()) }
-        coVerify(exactly = 0) { repo.setAddonOrder(any()) }
-
-        vm.enterAddonMoveMode("b")
-        vm.moveAddonDuringDrag("b", -1)
-        vm.moveAddonDuringDrag("b", -1)
-        vm.confirmAddonMove()
-        runCurrent()
-
-        assertEquals(listOf("b", "a", BUILT_IN_USENET_KEY), vm.uiState.value.addonOrderKeys)
-        verify(exactly = 1) { settings.update(configuration.copy(addonsAbove = listOf("b", "a")), 1) }
-        coVerify(exactly = 1) { repo.setAddonOrder(listOf("b", "a")) }
+        val (vm, _) = createViewModel(addonsFlow)
+        assertEquals(listOf("a", "b"), vm.uiState.first { it.installedAddons.size == 2 }.addonOrderKeys)
     }
 }
