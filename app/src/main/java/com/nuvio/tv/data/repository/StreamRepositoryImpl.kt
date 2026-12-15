@@ -356,7 +356,7 @@ class StreamRepositoryImpl @Inject constructor(
         return "$base$nameSuffix"
     }
 
-        override suspend fun getStreamsFromAddon(
+    override suspend fun getStreamsFromAddon(
         addon: Addon,
         type: String,
         videoId: String

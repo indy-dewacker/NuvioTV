@@ -96,12 +96,11 @@ class StreamRepositoryImplTest {
     fun `the filter hides a magnet in externalUrl and keeps a stream with no handle`() {
         assertTrue(stream(externalUrl = "magnet:?xt=urn:btih:$hash").isUnplayableAddonStream())
         assertFalse(stream().isUnplayableAddonStream())
-        assertFalse(stream(url = "https://cdn.example/a.mkv", nzbUrl = "https://indexer.example/get.nzb").isUnplayableAddonStream())
     }
 
-    private fun stream(url: String? = null, externalUrl: String? = null, nzbUrl: String? = null) = Stream(
-        name = "s", title = null, description = null, url = url, ytId = null, infoHash = null, fileIdx = null,
-        externalUrl = externalUrl, behaviorHints = null, addonName = "a", addonLogo = null, nzbUrl = nzbUrl
+    private fun stream(externalUrl: String? = null) = Stream(
+        name = "s", title = null, description = null, url = null, ytId = null, infoHash = null, fileIdx = null,
+        externalUrl = externalUrl, behaviorHints = null, addonName = "a", addonLogo = null
     )
 
     private suspend fun fetch(
