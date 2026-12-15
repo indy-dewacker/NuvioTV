@@ -70,3 +70,4 @@ If the key is lost, the app cannot be updated in place: Android rejects an APK s
 2026-12-14 LocalhostZeroCopyDataSourceTest > testHttpError404 (failed in the full suite, passed when re-run alone)
 2026-12-15 AsrMatchingTest
 2026-12-15 DefaultDataSourceRoutingTest > testRoutingToLocalhostZeroCopyWhenEnabled
+2026-12-15 AniListCompletedSeriesBadgeTest (UncaughtExceptionsBeforeTest leaked from an earlier ui/screens/home test; passed alone and on a package rerun)
