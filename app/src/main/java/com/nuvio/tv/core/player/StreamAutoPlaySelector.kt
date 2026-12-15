@@ -66,20 +66,16 @@ object StreamAutoPlaySelector {
         source: StreamAutoPlaySource,
         installedAddonNames: Set<String>,
         selectedAddons: Set<String>,
-        selectedPlugins: Set<String>,
         preferredBingeGroup: String? = null,
         preferBingeGroupInSelection: Boolean = false,
         bingeGroupOnly: Boolean = false
     ): Stream? {
         if (streams.isEmpty()) return null
 
-        // Plugins are gone: a saved plugins-only source behaves as installed addons only.
-        // `selectedPlugins` is ignored and stays only for the caller's signature.
         fun isAddonStream(stream: Stream) = stream.addonName in installedAddonNames
         val sourceScopedStreams = when (source) {
             StreamAutoPlaySource.ALL_SOURCES -> streams
-            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
-            StreamAutoPlaySource.ENABLED_PLUGINS_ONLY ->
+            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY ->
                 streams.filter { it.serverTarget != null || isAddonStream(it) }
         }
         val candidateStreams = sourceScopedStreams.filter { stream ->

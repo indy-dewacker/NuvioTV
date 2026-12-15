@@ -389,7 +389,6 @@ data class PlayerSettings(
     val streamAutoPlayMode: StreamAutoPlayMode = StreamAutoPlayMode.MANUAL,
     val streamAutoPlaySource: StreamAutoPlaySource = StreamAutoPlaySource.ALL_SOURCES,
     val streamAutoPlaySelectedAddons: Set<String> = emptySet(),
-    val streamAutoPlaySelectedPlugins: Set<String> = emptySet(),
     val streamAutoPlayRegex: String = "",
     val postPlayRecommendationsEnabled: Boolean = true,
     val postPlayMovieThresholdPercent: Int = DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
@@ -522,7 +521,14 @@ enum class StreamAutoPlayMode {
 }
 
 enum class StreamAutoPlaySource {
-    ALL_SOURCES, INSTALLED_ADDONS_ONLY, ENABLED_PLUGINS_ONLY
+    ALL_SOURCES, INSTALLED_ADDONS_ONLY
+}
+
+/** Reads a stored source name. A removed plugins-only value is installed addons only; an unknown one is all sources. */
+internal fun String?.toStreamAutoPlaySource(): StreamAutoPlaySource = when (this) {
+    "ENABLED_PLUGINS_ONLY" -> StreamAutoPlaySource.INSTALLED_ADDONS_ONLY
+    else -> this?.let { name -> StreamAutoPlaySource.entries.firstOrNull { it.name == name } }
+        ?: StreamAutoPlaySource.ALL_SOURCES
 }
 
 enum class VodCacheSizeMode {
@@ -741,7 +747,6 @@ class PlayerSettingsDataStore @Inject constructor(
     private val streamAutoPlayModeKey = stringPreferencesKey("stream_auto_play_mode")
     private val streamAutoPlaySourceKey = stringPreferencesKey("stream_auto_play_source")
     private val streamAutoPlaySelectedAddonsKey = stringSetPreferencesKey("stream_auto_play_selected_addons")
-    private val streamAutoPlaySelectedPluginsKey = stringSetPreferencesKey("stream_auto_play_selected_plugins")
     private val streamAutoPlayRegexKey = stringPreferencesKey("stream_auto_play_regex")
     private val postPlayRecommendationsEnabledKey = booleanPreferencesKey("post_play_recommendations_enabled")
     private val postPlayMovieThresholdPercentKey = intPreferencesKey("post_play_movie_threshold_percent")
@@ -1162,11 +1167,9 @@ class PlayerSettingsDataStore @Inject constructor(
                 streamAutoPlayMode = prefs[streamAutoPlayModeKey]?.let {
                     runCatching { StreamAutoPlayMode.valueOf(it) }.getOrDefault(StreamAutoPlayMode.MANUAL)
                 } ?: StreamAutoPlayMode.MANUAL,
-                streamAutoPlaySource = prefs[streamAutoPlaySourceKey]?.let {
-                    runCatching { StreamAutoPlaySource.valueOf(it) }.getOrDefault(StreamAutoPlaySource.ALL_SOURCES)
-                } ?: StreamAutoPlaySource.ALL_SOURCES,
+                streamAutoPlaySource = prefs[streamAutoPlaySourceKey]
+                    .toStreamAutoPlaySource(),
                 streamAutoPlaySelectedAddons = prefs[streamAutoPlaySelectedAddonsKey] ?: emptySet(),
-                streamAutoPlaySelectedPlugins = prefs[streamAutoPlaySelectedPluginsKey] ?: emptySet(),
                 streamAutoPlayRegex = prefs[streamAutoPlayRegexKey] ?: "",
                 postPlayRecommendationsEnabled = prefs[postPlayRecommendationsEnabledKey] ?: true,
                 postPlayMovieThresholdPercent = (prefs[postPlayMovieThresholdPercentKey]
@@ -1575,12 +1578,6 @@ class PlayerSettingsDataStore @Inject constructor(
     suspend fun setStreamAutoPlaySelectedAddons(addons: Set<String>) {
         store().edit { prefs ->
             prefs[streamAutoPlaySelectedAddonsKey] = addons
-        }
-    }
-
-    suspend fun setStreamAutoPlaySelectedPlugins(plugins: Set<String>) {
-        store().edit { prefs ->
-            prefs[streamAutoPlaySelectedPluginsKey] = plugins
         }
     }
 

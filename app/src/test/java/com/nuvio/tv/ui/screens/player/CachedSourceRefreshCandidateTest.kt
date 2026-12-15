@@ -26,8 +26,6 @@ class CachedSourceRefreshCandidateTest {
         description = null,
         url = url,
         ytId = null,
-        infoHash = null,
-        fileIdx = null,
         externalUrl = null,
         behaviorHints = filename?.let {
             StreamBehaviorHints(notWebReady = null, bingeGroup = null, countryWhitelist = null, proxyHeaders = null, filename = it)

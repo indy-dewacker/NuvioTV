@@ -421,10 +421,6 @@
     <string name="licenses_attributions_nuvio_body">Izvorni kôd i uvjeti licence dostupni su u repozitoriju projekta. Licencirano pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio koristi TMDB API za metapodatke o filmovima i serijama, grafike, trailere, glumce, produkcijske detalje, kolekcije i preporuke. Ovaj proizvod koristi TMDB API, ali ga TMDB ne podržava niti certificira.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio se povezuje s Premiumizeom radi autentifikacije računa, pristupa biblioteci u oblaku, provjere predmemorije i reprodukcije iz oblaka. Nuvio nije povezan s Premiumizeom niti ga Premiumize podržava.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio se povezuje s TorBoxom radi autentifikacije računa, pristupa biblioteci u oblaku, provjere predmemorije i reprodukcije iz oblaka. Nuvio nije povezan s TorBoxom niti ga TorBox podržava.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio koristi IntroDB API za vremenske oznake uvoda, sažetaka, odjavne špice i pretpregleda koje pruža zajednica, a koriste ih kontrole preskakanja. Nuvio nije povezan s IntroDB-om niti ga IntroDB podržava.</string>
     <string name="licenses_attributions_imdb_title">IMDb nekomercijalni skupovi podataka</string>
@@ -442,9 +438,6 @@
     <string name="settings_content_discovery">Sadržaj i otkrivanje</string>
     <string name="settings_content_discovery_subtitle">Dodaci, pluginovi, katalozi i izvori za otkrivanje</string>
     <string name="settings_content_discovery_addons_subtitle">Upravljaj dodacima, redoslijedom kataloga i kolekcijama</string>
-    <string name="settings_content_discovery_plugins_subtitle">Upravljaj repozitorijima i pružateljima streamova</string>
-    <string name="settings_plugins">Pluginovi</string>
-    <string name="settings_plugins_subtitle">Repozitoriji i pružatelji</string>
     <string name="settings_integration">Integracije</string>
     <string name="settings_playback">Reprodukcija</string>
     <string name="settings_tracking_title">Praćenje</string>
@@ -502,8 +495,6 @@
     <string name="essential_autoplay_next_episode">Automatski reproduciraj sljedeću epizodu</string>
     <string name="essential_autoplay_next_episode_subtitle">Nastavi na sljedeću epizodu nakon što stream završi.</string>
     <string name="external_auto_next_loading">Učitavanje sljedeće epizode…</string>
-    <string name="essential_p2p_streams">P2P streamovi</string>
-    <string name="essential_p2p_streams_subtitle">Dopusti peer-to-peer izvore streamova.</string>
     <string name="essential_subtitle_language_subtitle">Preferirani jezik titlova.</string>
     <string name="essential_audio_language_subtitle">Preferirani jezik zvuka.</string>
     <!-- Poruke o pogreškama računa / prijave -->
@@ -594,18 +585,14 @@
     <string name="advanced_confirm_exit_subtitle">Potpuno zatvori aplikaciju i oslobodi memoriju pri izlasku. Za potvrdu je potrebno dvaput pritisnuti natrag.</string>
     <string name="confirm_exit_toast">Ponovno pritisni natrag za izlaz</string>
     <string name="settings_debug">Otklanjanje grešaka</string>
-    <string name="settings_plugins_section_subtitle">Upravljaj repozitorijima, pružateljima i stanjem pluginova</string>
     <string name="settings_account_section_subtitle">Račun i status sinkronizacije</string>
     <string name="account_stat_addons">dodaci</string>
-    <string name="account_stat_plugins">pluginovi</string>
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">napredak</string>
     <string name="account_stat_watched">pogledano</string>
     <string name="settings_integrations_section">Integracije</string>
     <string name="settings_tmdb_subtitle">Kontrole obogaćivanja metapodataka</string>
     <string name="settings_animeskip_subtitle">Vremenske oznake za preskakanje uvoda/odjave animea</string>
-    <string name="settings_debrid_subtitle">Eksperimentalni izvori računa u oblaku</string>
-    <string name="settings_usenet_subtitle">Pružatelji, indekseri, reprodukcija i dijagnostika</string>
 
     <string name="playback_title">Postavke reprodukcije</string>
     <string name="playback_subtitle">Konfiguriraj opcije reprodukcije videa i titlova</string>
@@ -926,7 +913,6 @@
     <string name="autoplay_threshold_min_sub">Rezerva kada ne postoji vremenska oznaka odjave.</string>
     <string name="autoplay_scope_all">Svi izvori</string>
     <string name="autoplay_scope_addons">Samo instalirani dodaci</string>
-    <string name="autoplay_scope_plugins">Samo omogućeni pluginovi</string>
     <string name="autoplay_scope">Opseg izvora za automatsku reprodukciju</string>
     <string name="autoplay_timeout_title">Vremensko ograničenje odabira streama</string>
     <string name="autoplay_timeout_sub">Vrijeme čekanja na dodatke prije odabira.</string>
@@ -934,8 +920,6 @@
     <string name="autoplay_timeout_unlimited">Neograničeno</string>
     <string name="autoplay_allowed_addons">Dopušteni dodaci</string>
     <string name="autoplay_all_addons">Svi instalirani dodaci</string>
-    <string name="autoplay_allowed_plugins">Dopušteni pluginovi</string>
-    <string name="autoplay_all_plugins">Svi omogućeni pluginovi</string>
     <string name="autoplay_regex_placeholder">Uzorak nije postavljen. Primjer: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex uzorak</string>
     <string name="autoplay_no_items">Nema dostupnih stavki</string>
@@ -944,7 +928,6 @@
     <string name="autoplay_mode_regex_desc">Reproduciraj prvi izvor čiji se tekst podudara s tvojim regex uzorkom.</string>
     <string name="autoplay_scope_all_desc">Automatska reprodukcija može koristiti i instalirane dodatke i omogućene pluginove.</string>
     <string name="autoplay_scope_addons_desc">Automatska reprodukcija razmatra samo streamove iz instaliranih dodataka.</string>
-    <string name="autoplay_scope_plugins_desc">Automatska reprodukcija razmatra samo streamove iz omogućenih pluginova.</string>
     <string name="autoplay_threshold_pct_desc">Prikaži prema postotku reprodukcije kada vremenska oznaka odjave nije dostupna.</string>
     <string name="autoplay_threshold_min_desc">Prikaži ovoliko minuta prije kraja epizode kada vremenska oznaka odjave nije dostupna.</string>
     <string name="autoplay_regex_matches">Podudara se s nazivom/naslovom/opisom/dodatkom/URL-om streama. Primjer: 4K|2160p|Remux</string>
@@ -1197,137 +1180,10 @@
 
 
 
-    <string name="debrid_title">Povezane usluge</string>
-    <string name="debrid_subtitle">Poveži račune za poveznice i pristup biblioteci</string>
-    <string name="debrid_experimental_notice">Ove integracije su eksperimentalne i kasnije se mogu zadržati, promijeniti ili ukloniti.</string>
-    <string name="debrid_cloud_library">Biblioteka u oblaku</string>
-    <string name="debrid_cloud_library_description">Pregledaj i reproduciraj datoteke koje su već na tvojim povezanim računima.</string>
-    <string name="debrid_enable_title">Razriješi poveznice za reprodukciju</string>
-    <string name="debrid_enable_subtitle">Zatraži od povezane usluge poveznice za reprodukciju kada ih rezultat treba. To može dodati stavku u tu uslugu.</string>
-    <string name="debrid_resolve_with">Razriješi putem</string>
-    <string name="debrid_resolve_with_description">Odaberi koji povezani račun obrađuje poveznice za reprodukciju.</string>
-    <string name="debrid_add_key_first">Najprije poveži račun.</string>
-    <string name="debrid_section_account">Računi</string>
-    <string name="debrid_section_instant_playback">Priprema poveznica</string>
-    <string name="debrid_section_filters">Filtri i sortiranje</string>
-    <string name="debrid_section_formatting">Oblikovanje</string>
-    <string name="debrid_provider_title">Pružatelj</string>
-    <string name="debrid_provider_subtitle">Dodatni pružatelji bit će dodani kasnije</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Poveži svoj Torbox račun.</string>
-    <string name="debrid_provider_description">Poveži svoj %1$s račun.</string>
-    <string name="debrid_provider_device_description">Poveži svoj %1$s račun u pregledniku.</string>
-    <string name="debrid_api_key_dialog_title">%1$s API ključ</string>
-    <string name="debrid_api_key_dialog_subtitle">Unesi svoj %1$s API ključ.</string>
-    <string name="debrid_api_key_dialog_placeholder">Unesi %1$s API ključ</string>
-    <string name="debrid_dialog_title">Torbox API ključ</string>
-    <string name="debrid_dialog_subtitle">Unesi svoj Torbox API ključ.</string>
-    <string name="debrid_dialog_placeholder">Unesi Torbox API ključ</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API token</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Potreban za lokalno razrješavanje Real-Debrid poveznica</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API token</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Unesi svoj Real-Debrid API token za Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Unesi Real-Debrid API token</string>
-    <string name="debrid_not_set">Nije postavljeno</string>
-    <string name="debrid_connected">Povezano</string>
-    <string name="debrid_connect_provider">Poveži %1$s</string>
-    <string name="debrid_disconnect_provider">Prekini vezu s %1$s</string>
     <string name="debrid_disconnect">Prekini vezu</string>
-    <string name="debrid_device_auth_connected">%1$s je povezan na ovom uređaju.</string>
-    <string name="debrid_device_auth_starting">Pokretanje sigurne prijave...</string>
-    <string name="debrid_device_auth_instructions">Skeniraj QR i unesi ovaj kôd za odobrenje Nuvija.</string>
-    <string name="debrid_device_auth_code_copied">Kôd kopiran.</string>
-    <string name="debrid_device_auth_waiting">Čeka se odobrenje...</string>
-    <string name="debrid_device_auth_failed">Nije moguće pokrenuti prijavu.</string>
-    <string name="debrid_device_auth_missing_configuration">Ovaj način prijave nije konfiguriran u ovom buildu.</string>
-    <string name="debrid_device_auth_expired">Ovaj kôd je istekao. Pokušaj ponovno.</string>
-    <string name="debrid_key_invalid">Nije moguće potvrditi ovaj API ključ.</string>
-    <string name="debrid_invalid_torbox_api_key">Nije moguće potvrditi ovaj API ključ.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Nije moguće potvrditi ovaj API ključ.</string>
-    <string name="debrid_prepare_instant_playback">Pripremi poveznice</string>
-    <string name="debrid_prepare_instant_playback_description">Razriješi poveznice za reprodukciju prije početka reprodukcije.</string>
-    <string name="debrid_prepare_stream_count">Broj poveznica za pripremu</string>
-    <string name="debrid_prepare_stream_count_warning">Kad god je moguće, koristi manji broj. Povezane usluge mogu ograničiti koliko se poveznica može razriješiti u određenom razdoblju. Otvaranje filma ili epizode može se ubrojiti u ta ograničenja čak i ako ne pritisneš Gledaj, jer se poveznice pripremaju unaprijed.</string>
-    <string name="debrid_prepare_count_one">1 poveznica</string>
-    <string name="debrid_prepare_count_many">Poveznica: %1$d</string>
-    <string name="debrid_stream_max_results_title">Najviše rezultata</string>
-    <string name="debrid_stream_max_results_subtitle">Ograniči koliko se Direct Debrid izvora prikazuje.</string>
-    <string name="debrid_stream_max_results_all">Svi streamovi</string>
-    <string name="debrid_stream_max_results_count">Streamova: %1$d</string>
-    <string name="debrid_stream_sort_title">Sortiraj rezultate</string>
-    <string name="debrid_stream_sort_subtitle">Odaberi kako su rezultati poredani.</string>
-    <string name="debrid_stream_sort_original">Izvorni redoslijed</string>
-    <string name="debrid_stream_sort_best_quality">Najbolja kvaliteta prvo</string>
-    <string name="debrid_stream_sort_largest">Najveće prvo</string>
-    <string name="debrid_stream_sort_smallest">Najmanje prvo</string>
-    <string name="debrid_stream_sort_best_audio">Najbolji zvuk prvo</string>
-    <string name="debrid_stream_sort_language">Jezik prvo</string>
-    <string name="debrid_stream_sort_default">Izvorni redoslijed</string>
-    <string name="debrid_stream_sort_quality">Najbolja kvaliteta prvo</string>
-    <string name="debrid_stream_sort_size_desc">Najveće prvo</string>
-    <string name="debrid_stream_sort_size_asc">Najmanje prvo</string>
-    <string name="debrid_stream_min_quality_title">Minimalna kvaliteta</string>
-    <string name="debrid_stream_min_quality_subtitle">Sakrij izvore ispod odabrane rezolucije.</string>
-    <string name="debrid_stream_min_quality_any">Bilo koja kvaliteta</string>
-    <string name="debrid_stream_min_quality_720">720p i više</string>
-    <string name="debrid_stream_min_quality_1080">1080p i više</string>
-    <string name="debrid_stream_min_quality_2160">Samo 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Prikaži, sakrij ili zahtijevaj Dolby Vision izvore.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Prikaži, sakrij ili zahtijevaj HDR izvore.</string>
-    <string name="debrid_stream_feature_any">Bilo koji</string>
-    <string name="debrid_stream_feature_exclude">Sakrij</string>
-    <string name="debrid_stream_feature_only">Samo</string>
-    <string name="debrid_stream_codec_title">Kodek</string>
-    <string name="debrid_stream_codec_subtitle">Filtriraj izvore prema video kodeku.</string>
-    <string name="debrid_stream_codec_any">Bilo koji kodek</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid dijalozi filtara streamova -->
-    <string name="debrid_stream_per_resolution_limit_title">Ograničenje po rezoluciji</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Ograniči ponovljene 2160p, 1080p, 720p rezultate nakon sortiranja.</string>
-    <string name="debrid_stream_per_quality_limit_title">Ograničenje po kvaliteti</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Ograniči ponovljene BluRay, WEB-DL, REMUX rezultate nakon sortiranja.</string>
-    <string name="debrid_stream_size_range_title">Raspon veličine</string>
-    <string name="debrid_stream_size_range_subtitle">Filtriraj streamove prema veličini datoteke.</string>
-    <string name="debrid_stream_resolutions_preferred">Preferirane rezolucije</string>
-    <string name="debrid_stream_resolutions_required">Obavezne rezolucije</string>
-    <string name="debrid_stream_resolutions_excluded">Isključene rezolucije</string>
-    <string name="debrid_stream_qualities_preferred">Preferirane kvalitete</string>
-    <string name="debrid_stream_qualities_required">Obavezne kvalitete</string>
-    <string name="debrid_stream_qualities_excluded">Isključene kvalitete</string>
-    <string name="debrid_stream_visual_tags_preferred">Preferirane vizualne oznake</string>
-    <string name="debrid_stream_visual_tags_required">Obavezne vizualne oznake</string>
-    <string name="debrid_stream_visual_tags_excluded">Isključene vizualne oznake</string>
-    <string name="debrid_stream_audio_tags_preferred">Preferirane audio oznake</string>
-    <string name="debrid_stream_audio_tags_required">Obavezne audio oznake</string>
-    <string name="debrid_stream_audio_tags_excluded">Isključene audio oznake</string>
-    <string name="debrid_stream_channels_preferred">Preferirani kanali</string>
-    <string name="debrid_stream_channels_required">Obavezni kanali</string>
-    <string name="debrid_stream_channels_excluded">Isključeni kanali</string>
-    <string name="debrid_stream_encodes_preferred">Preferirana kodiranja</string>
-    <string name="debrid_stream_encodes_required">Obavezna kodiranja</string>
-    <string name="debrid_stream_encodes_excluded">Isključena kodiranja</string>
-    <string name="debrid_stream_languages_preferred">Preferirani jezici</string>
-    <string name="debrid_stream_languages_required">Obavezni jezici</string>
-    <string name="debrid_stream_languages_excluded">Isključeni jezici</string>
-    <string name="debrid_stream_release_groups_required">Obavezne release grupe</string>
-    <string name="debrid_stream_release_groups_excluded">Isključene release grupe</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Unesi jednu grupu po retku.</string>
 
-    <string name="debrid_formatter_title">Web uređivač</string>
-    <string name="debrid_formatter_subtitle">Konfiguriraj prikaz izvora, filtre i sortiranje s drugog uređaja.</string>
-    <string name="debrid_formatter_configure">Otvori web uređivač</string>
-    <string name="debrid_formatter_reset_title">Poništi oblikovanje</string>
-    <string name="debrid_formatter_reset_subtitle">Vrati zadano oblikovanje izvora.</string>
-    <string name="debrid_format_server_results">Koristi za medijske poslužitelje</string>
-    <string name="debrid_format_server_results_description">Prikaži rezultate medijskih poslužitelja s ovim predlošcima umjesto njihovih uobičajenih detalja.</string>
-    <string name="debrid_formatter_qr_instruction">Skeniraj ovaj QR kôd mobitelom za konfiguraciju postavki Debrid izvora.</string>
     <string name="settings_stream_badges_section">Fusion stil</string>
     <string name="settings_stream_size_badges_title">Oznake veličine</string>
     <string name="settings_stream_size_badges_description">Prikaži oznake veličine datoteke u rezultatima streamova i pločama izvora u playeru.</string>
@@ -1481,13 +1337,11 @@
     <string name="profile_name_placeholder">Naziv profila</string>
     <string name="profile_avatar_color">Boja avatara</string>
     <string name="profile_use_primary_addons">Koristi dodatke primarnog profila</string>
-    <string name="profile_use_primary_plugins">Koristi pluginove primarnog profila</string>
     <string name="profile_creating">Stvaranje\u2026</string>
     <string name="profile_create_btn">Stvori</string>
     <string name="profile_confirm">Potvrdi</string>
     <string name="profile_delete">Izbriši</string>
     <string name="profile_addons">dodaci</string>
-    <string name="profile_plugins">pluginovi</string>
     <string name="profile_choose_avatar">Odaberi avatar</string>
     <string name="profile_custom_avatar_web_panel_note">Prilagođeni URL-ovi avatara mogu se konfigurirati na Nuvio web ploči.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
@@ -1643,47 +1497,13 @@
     <string name="stream_no_streams">Nisu pronađeni streamovi</string>
     <string name="stream_no_streams_hint">Pokušaj instalirati više dodataka za pronalazak streamova</string>
     <string name="stream_finding_source">Traženje izvora streama</string>
-    <string name="debrid_resolving_stream">Razrješavanje debrid streama</string>
-    <string name="debrid_stale_stream">Ovaj Debrid rezultat je istekao. Osvježavanje streamova.</string>
-    <string name="debrid_missing_api_key">Dodaj Debrid API ključ u Postavkama.</string>
-    <string name="debrid_not_cached">Nije predmemorirano na ovoj usluzi.</string>
-    <string name="debrid_resolution_failed">Nije moguće razriješiti ovaj Debrid stream.</string>
     <string name="youtube_resolving_stream">Učitavanje YouTube videa</string>
     <string name="youtube_resolution_failed">Nije moguće učitati ovaj YouTube video.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P streamanje</string>
     <string name="p2p_consent_body">Ovaj stream koristi peer-to-peer (P2P) tehnologiju. Omogućavanjem P2P-a potvrđuješ i prihvaćaš sljedeće:\n\n\u2022 Tvoja IP adresa bit će vidljiva ostalim sudionicima u mreži\n\u2022 Odgovornost za sadržaj kojem pristupaš isključivo je tvoja\n\u2022 Potvrđuješ da imaš zakonsko pravo streamati ovaj sadržaj u svojoj jurisdikciji\n\u2022 Nuvio ne hostira, ne distribuira niti kontrolira bilo kakav P2P sadržaj\n\u2022 Nuvio ne snosi odgovornost za bilo kakve pravne posljedice koje proizlaze iz tvog korištenja P2P streamanja\n\nOvu značajku koristiš u potpunosti na vlastiti rizik. P2P se može isključiti bilo kada u Postavkama.</string>
     <string name="p2p_consent_enable">Omogući P2P</string>
     <string name="p2p_consent_cancel">Odustani</string>
-    <string name="settings_p2p_title">P2P streamanje</string>
-    <string name="settings_p2p_subtitle">Dopusti peer-to-peer (torrent) streamove</string>
-    <string name="settings_p2p_hide_stats_title">Sakrij statistiku torrenta</string>
-    <string name="settings_p2p_hide_stats_subtitle">Sakrij međuspremnik, seedove, peerove i brzinu preuzimanja tijekom učitavanja i reprodukcije</string>
-    <string name="settings_p2p_profile_title">Torrent profil</string>
-    <string name="settings_p2p_profile_soft">Blagi</string>
-    <string name="settings_p2p_profile_balanced">Uravnoteženi</string>
-    <string name="settings_p2p_profile_fast">Brzi</string>
-    <string name="settings_p2p_profile_soft_description">Koristi manje veza s peerovima radi smanjenja opterećenja baterije i mreže</string>
-    <string name="settings_p2p_profile_balanced_description">Preporučena ravnoteža brzine pokretanja i stabilnosti veze</string>
-    <string name="settings_p2p_profile_fast_description">Koristi više veza s peerovima za zahtjevne torrente ili torrente visokog bitratea</string>
-    <string name="settings_p2p_cache_size_title">Veličina torrent predmemorije</string>
-    <string name="settings_p2p_cache_size_description">Preuzeti torrent podaci koji se čuvaju na ovom uređaju za brže ponovne reprodukcije</string>
-    <string name="settings_p2p_cache_memory_only">Samo memorija</string>
-    <string name="settings_p2p_cache_memory_only_description">Torrent podaci ostaju u RAM-u i nikad se ne zapisuju u pohranu. Premotavanje unatrag ponovno ih preuzima.</string>
-    <string name="settings_p2p_cache_none">Bez trajne predmemorije</string>
-    <string name="settings_p2p_cache_2_gb">2 GB</string>
-    <string name="settings_p2p_cache_5_gb">5 GB</string>
-    <string name="settings_p2p_cache_10_gb">10 GB</string>
-    <string name="settings_p2p_clear_cache_title">Očisti torrent predmemoriju</string>
-    <string name="settings_p2p_clear_cache_usage">Trenutno se koristi %1$s</string>
-    <string name="settings_p2p_clear_cache_usage_pending">Potrošnja se mjeri nakon pokretanja P2P-a; odaberi za čišćenje predmemoriranih torrent podataka</string>
-    <string name="settings_p2p_clear_cache_clearing">Čišćenje neaktivnih torrent podataka…</string>
-    <string name="settings_p2p_clear_cache_playback_active">Zaustavi P2P reprodukciju prije čišćenja predmemorije</string>
-    <string name="settings_p2p_clear_cache_done">Očišćeno %1$s neaktivnih torrent podataka</string>
-    <string name="settings_p2p_clear_cache_failed">Nije moguće očistiti torrent predmemoriju</string>
-    <string name="p2p_download_title">Preuzimanje P2P pogona</string>
-    <string name="p2p_download_subtitle">Ovo je jednokratno preuzimanje potrebno za P2P streamanje.</string>
     <string name="stream_type_external">Vanjski</string>
     <string name="stream_player_picker_title">Koji player koristiti?</string>
     <string name="stream_player_internal">Interni</string>
@@ -2045,40 +1865,8 @@
     <string name="library_list_edit_dialog_title">Uredi popis</string>
     <string name="library_sync_btn">Sinkroniziraj</string>
     <string name="library_syncing_btn">Sinkronizacija\u2026</string>
-    <string name="cloud_library_connect_action">Poveži račun</string>
-    <string name="cloud_library_connect_message">Poveži račun u postavkama Povezanih usluga za pregledavanje datoteka iz biblioteke u oblaku.</string>
-    <string name="cloud_library_connect_title">Nije povezan račun u oblaku</string>
-    <string name="cloud_library_disabled_action">Otvori Povezane usluge</string>
-    <string name="cloud_library_disabled_message">Uključi Biblioteku u oblaku u postavkama Povezanih usluga za pregledavanje datoteka s povezanih računa.</string>
-    <string name="cloud_library_disabled_title">Biblioteka u oblaku je isključena</string>
-    <string name="cloud_library_empty_message">Nijedna datoteka u oblaku ne odgovara trenutnim filtrima.</string>
-    <string name="cloud_library_empty_title">Ovdje još nema ničega</string>
-    <string name="cloud_library_file_picker_title">Odaberi datoteku za reprodukciju</string>
-    <string name="cloud_library_load_failed">Nije moguće učitati %1$s biblioteku u oblaku</string>
-    <string name="cloud_library_no_files_message">Ova stavka nema video datoteku za reprodukciju.</string>
-    <string name="cloud_library_no_files_title">Nema datoteka za reprodukciju</string>
-    <string name="cloud_library_no_playable_files">Nema datoteka za reprodukciju</string>
-    <string name="cloud_library_one_playable_file">1 datoteka za reprodukciju</string>
-    <string name="cloud_library_opening">Otvaranje\u2026</string>
-    <string name="cloud_library_play_failed">Nije moguće reproducirati ovu datoteku iz oblaka.</string>
-    <string name="cloud_library_play_file">Reproduciraj datoteku</string>
-    <string name="cloud_library_playable_file_count">Datoteka za reprodukciju: %1$d</string>
-    <string name="cloud_library_provider_all">Sve</string>
-    <string name="cloud_library_refresh">Osvježi biblioteku u oblaku</string>
-    <string name="cloud_library_search_clear">Očisti pretraživanje</string>
-    <string name="cloud_library_search_label">Pretraži biblioteku u oblaku</string>
-    <string name="cloud_library_select_provider">Odaberi pružatelja</string>
-    <string name="cloud_library_select_type">Odaberi vrstu</string>
-    <string name="cloud_library_status_ready">Spremno za reprodukciju</string>
-    <string name="cloud_library_type_all">Sve</string>
-    <string name="cloud_library_type_torrents">Torrenti</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Datoteke</string>
 
     <!-- Pogreške repozitorija biblioteke u oblaku -->
-    <string name="cloud_library_error_provider_unavailable">Biblioteka u oblaku nije dostupna za %1$s.</string>
-    <string name="cloud_library_error_disabled">Biblioteka u oblaku je onemogućena.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Učitavanje\u2026</string>
@@ -2193,51 +1981,6 @@
     <string name="sync_claim_pin_placeholder">Unesi PIN</string>
     <string name="sync_claim_linking">Povezivanje\u2026</string>
 
-    <string name="plugin_readonly_notice">Koriste se pluginovi primarnog profila i ne mogu se mijenjati</string>
-    <string name="plugin_repositories_section">Repozitoriji (%1$d)</string>
-    <string name="plugin_providers_section">Pružatelji (%1$d)</string>
-    <string name="plugin_title">Pluginovi</string>
-    <string name="plugin_subtitle">Upravljaj lokalnim scraperima i pružateljima</string>
-    <string name="plugin_enable_plugins_title">Globalno omogući pružatelje iz pluginova</string>
-    <string name="plugin_enable_plugins_subtitle">Koristi pružatelje iz pluginova tijekom traženja streamova</string>
-    <string name="plugin_group_by_repository_title">Grupiraj pružatelje iz pluginova po repozitoriju</string>
-    <string name="plugin_group_by_repository_subtitle">U Streamovima prikaži jednog pružatelja po repozitoriju umjesto jednog po izvoru</string>
-    <string name="plugin_add_repository">Dodaj repozitorij</string>
-    <string name="plugin_add_btn">Dodaj</string>
-    <string name="plugin_manage_from_phone_title">Upravljaj s mobitela</string>
-    <string name="plugin_manage_from_phone_subtitle">Skeniraj QR kôd za dodavanje ili uklanjanje repozitorija s mobitela</string>
-    <string name="plugin_qr_instruction">Skeniraj mobitelom za upravljanje repozitorijima</string>
-    <string name="plugin_qr_close">Zatvori</string>
-    <string name="plugin_confirm_title">Potvrdi promjene repozitorija</string>
-    <string name="plugin_confirm_subtitle">S mobitela su napravljene sljedeće promjene:</string>
-    <string name="plugin_confirm_added">Dodano:</string>
-    <string name="plugin_confirm_removed">Uklonjeno:</string>
-    <string name="plugin_confirm_no_changes">Nisu otkrivene promjene</string>
-    <string name="plugin_confirm_total">Ukupno repozitorija: %1$d</string>
-    <string name="plugin_confirm_reject">Odbij</string>
-    <string name="plugin_confirm_confirm">Potvrdi</string>
-    <string name="plugin_url_or_short_code_placeholder">URL ili kratki kôd</string>
-    <string name="plugin_diagnostics_collapse">Dijagnostika (dodirni za sažimanje)</string>
-    <string name="plugin_diagnostics_expand">Dijagnostika (dodirni za proširenje)</string>
-    <string name="plugin_risky_enable_title">Omogućiti pružatelja?</string>
-    <string name="plugin_risky_enable_message">Poznato je da %1$s uzrokuje rušenja na nekom sadržaju. Svejedno omogućiti?</string>
-    <string name="plugin_risky_enable_cancel">Odustani</string>
-    <string name="plugin_risky_enable_confirm">Omogući</string>
-    <string name="plugin_updated_format">Ažurirano: %1$s</string>
-    <string name="plugin_test_btn">Testiraj</string>
-    <string name="plugin_test_results">Rezultati testa (streamova: %1$d)</string>
-    <string name="plugin_and_more">... i još %1$d</string>
-    <string name="plugin_providers_count">Pružatelja: %1$d</string>
-    <string name="plugin_enabled">Omogućeno</string>
-    <string name="plugin_disabled">Onemogućeno</string>
-    <string name="plugin_no_repos">Još nema dodanih repozitorija.\nDodaj repozitorij za početak.</string>
-    <string name="plugin_error_invalid_url">Unesi ispravan URL</string>
-    <string name="plugin_error_add_repo">Dodavanje repozitorija nije uspjelo: %1$s</string>
-    <string name="plugin_error_refresh">Osvježavanje nije uspjelo: %1$s</string>
-    <string name="plugin_error_test">Test nije uspio: %1$s</string>
-    <string name="plugin_test_no_results">Nema pronađenih rezultata</string>
-    <string name="plugin_test_found_streams">Pronađeno streamova: %1$d</string>
-    <string name="plugin_version">Verzija %1$s</string>
 
     <string name="profile_selection_title">Tko gleda?</string>
     <string name="profile_selection_subtitle">Odaberi profil za nastavak</string>
@@ -2336,13 +2079,6 @@
     <string name="error_server_ports_unavailable">Nije moguće pokrenuti poslužitelj. Svi portovi su zauzeti.</string>
 
     <!-- Pogreške pluginova -->
-    <string name="plugin_repo_added_with_providers">Dodano: %1$s (pružatelja: %2$d)</string>
-    <string name="plugin_repo_removed">Repozitorij uklonjen</string>
-    <string name="plugin_repo_refreshed">Repozitorij osvježen</string>
-    <string name="plugin_repo_delete_confirm_title">Izbrisati repozitorij?</string>
-    <string name="plugin_repo_delete_confirm_message">Jesi li siguran da ga želiš izbrisati?</string>
-    <string name="plugin_repo_delete_no">Ne</string>
-    <string name="plugin_repo_delete_yes">Da</string>
 
 
     <!-- Opće pogreške -->
@@ -2354,7 +2090,6 @@
     <string name="home_error_no_catalog_addons">Nema instaliranih dodataka s katalozima</string>
 
     <!-- Pogreške playera -->
-    <string name="player_error_failed_start_torrent">Pokretanje torrenta nije uspjelo: %1$s</string>
 
     <!-- Postavke titlova za reprodukciju -->
 
@@ -2722,15 +2457,6 @@
     <string name="playback_player_internal_desc">Koristi ugrađeni player NuvioTV-a</string>
 
     <!-- Player: torrent sloj + zapisi -->
-    <string name="player_torrent_peer_info">%1$d seedova · %2$d peerova</string>
-    <string name="player_torrent_buffered_status">%1$s u međuspremniku · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peerova · %2$d seedova · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Povezivanje s peerovima…</string>
-    <string name="player_torrent_fetching_metadata">Dohvaćanje metapodataka torrenta…</string>
-    <string name="player_torrent_preparing_stream">Priprema torrent streama…</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s preuzeto · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">Zvuk %1$d</string>
     <string name="player_track_subtitle_fallback">Titlovi %1$d</string>
 
@@ -2746,7 +2472,6 @@
     <string name="player_error_initialize_failed">Inicijalizacija playera nije uspjela</string>
     <string name="player_error_mpv_surface_failed">Inicijalizacija libmpv površine nije uspjela</string>
     <string name="player_error_mpv_playback_failed">Inicijalizacija libmpv reprodukcije nije uspjela</string>
-    <string name="player_error_torrent">Pogreška torrenta: %1$s</string>
     <string name="player_error_playback_fallback">Pogreška reprodukcije</string>
     <!-- Oporavak vremena titlova -->
     <string name="subtitle_timing_file_no_lines">U ovoj datoteci nisu pronađeni redci titlova.</string>
@@ -2837,11 +2562,8 @@
     <string name="network_fast_error_token_missing">fast.com: token nije pronađen u paketu</string>
 
     <!-- Pogreške torrent usluge -->
-    <string name="torrent_error_start_timeout">Torrent stream nije pokrenut unutar %1$ds</string>
 
     <!-- Player: pogreške streama / vanjskih poveznica -->
-    <string name="player_torrent_starting_engine">Pokretanje P2P pogona…</string>
-    <string name="player_torrent_rebuffer_status">%1$s u međuspremniku</string>
     <string name="player_stream_error_invalid_external_url">Neispravan vanjski URL</string>
     <string name="player_stream_error_open_external_link_failed">Nije moguće otvoriti vanjsku poveznicu</string>
     <string name="player_stream_error_invalid_url">Neispravan URL streama</string>
@@ -2878,64 +2600,8 @@
     <string name="watchlist_added">Dodano na popis za gledanje</string>
 
     <!-- Debrid: retci pravila filtara (naslov + podnaslov) -->
-    <string name="debrid_picker_preferred_resolutions_title">Preferirane rezolucije</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Poredaj odabrane rezolucije prve, zadanim redoslijedom.</string>
-    <string name="debrid_picker_required_resolutions_title">Obavezne rezolucije</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Prikaži samo odabrane rezolucije.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Isključene rezolucije</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Sakrij odabrane rezolucije.</string>
-    <string name="debrid_picker_preferred_qualities_title">Preferirane kvalitete</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Poredaj odabrane kvalitete prve, zadanim redoslijedom.</string>
-    <string name="debrid_picker_required_qualities_title">Obavezne kvalitete</string>
-    <string name="debrid_picker_required_qualities_subtitle">Prikaži samo odabrane kvalitete izvora.</string>
-    <string name="debrid_picker_excluded_qualities_title">Isključene kvalitete</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Sakrij odabrane kvalitete izvora.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Preferirane vizualne oznake</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Sortiraj DV, HDR, 10bit, IMAX i slične oznake.</string>
-    <string name="debrid_picker_required_visual_tags_title">Obavezne vizualne oznake</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Zahtijevaj DV, HDR, 10bit, IMAX, SDR i slične oznake.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Isključene vizualne oznake</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Sakrij DV, HDR, 10bit, 3D i slične oznake.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Preferirane audio oznake</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Sortiraj Atmos, TrueHD, DTS, AAC i slične oznake.</string>
-    <string name="debrid_picker_required_audio_tags_title">Obavezne audio oznake</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Zahtijevaj Atmos, TrueHD, DTS, AAC i slične oznake.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Isključene audio oznake</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Sakrij odabrane audio oznake.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Preferirani kanali</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Poredaj preferirane rasporede kanala prve.</string>
-    <string name="debrid_picker_required_audio_channels_title">Obavezni kanali</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Prikaži samo odabrane rasporede kanala.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Isključeni kanali</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Sakrij odabrane rasporede kanala.</string>
-    <string name="debrid_picker_preferred_encodes_title">Preferirana kodiranja</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Sortiraj AV1, HEVC, AVC i slična kodiranja.</string>
-    <string name="debrid_picker_required_encodes_title">Obavezna kodiranja</string>
-    <string name="debrid_picker_required_encodes_subtitle">Zahtijevaj AV1, HEVC, AVC i slična kodiranja.</string>
-    <string name="debrid_picker_excluded_encodes_title">Isključena kodiranja</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Sakrij odabrana kodiranja.</string>
-    <string name="debrid_picker_preferred_languages_title">Preferirani jezici</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Poredaj preferirane jezike zvuka prve.</string>
-    <string name="debrid_picker_required_languages_title">Obavezni jezici</string>
-    <string name="debrid_picker_required_languages_subtitle">Prikaži samo streamove s odabranim jezicima.</string>
-    <string name="debrid_picker_excluded_languages_title">Isključeni jezici</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Sakrij streamove u kojima su svi jezici isključeni.</string>
-    <string name="debrid_picker_required_release_groups_title">Obavezne release grupe</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Prikaži samo odabrane release grupe.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Isključene release grupe</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Sakrij odabrane release grupe.</string>
 
     <!-- Debrid: broj odabranih + oznake raspona veličine -->
-    <string name="debrid_selection_count_any">Bilo koji</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d odabran</item>
-        <item quantity="few">%d odabrana</item>
-        <item quantity="other">%d odabrano</item>
-    </plurals>
-    <string name="debrid_size_range_any">Bilo koja</string>
-    <string name="debrid_size_range_up_to">Do %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
 
     <!-- Odabir titlova: zamjenska vrijednost za nepoznati jezik -->
     <string name="subtitle_language_unknown">Nepoznato</string>
@@ -2945,24 +2611,6 @@
     <string name="external_playback_channel_description">Održava aplikaciju aktivnom tijekom reprodukcije u vanjskom playeru</string>
 
     <!-- Web stranica konfiguracije: Direct Debrid formatiranje -->
-    <string name="web_debrid_title">Postavke Direct Debrida</string>
-    <string name="web_debrid_intro_title">Prilagodi Debrid streamove</string>
-    <string name="web_debrid_intro_copy">Podesi oznake streamova, filtre i sortiranje za Direct Debrid rezultate.</string>
-    <string name="web_debrid_tab_formatter">Oblikovanje</string>
-    <string name="web_debrid_tab_rules">Filtri i sortiranje</string>
-    <string name="web_debrid_template_fields">Polja predloška</string>
-    <string name="web_debrid_name_template">Predložak naziva</string>
-    <string name="web_debrid_description_template">Predložak opisa</string>
-    <string name="web_debrid_error_templates_required">Oba predloška su obavezna</string>
-    <string name="web_debrid_stream_rules">Pravila streamova</string>
-    <string name="web_debrid_per_resolution">Po rezoluciji</string>
-    <string name="web_debrid_per_quality">Po kvaliteti</string>
-    <string name="web_debrid_min_size_gb">Min. veličina GB</string>
-    <string name="web_debrid_max_size_gb">Maks. veličina GB</string>
-    <string name="web_debrid_restore_default">Vrati zadano</string>
-    <string name="web_debrid_preset_detailed">Detaljni predložak</string>
-    <string name="web_debrid_save_settings">Spremi postavke</string>
-    <string name="web_debrid_status_load_error">Nije moguće učitati Debrid postavke</string>
 
     <!-- Web stranice konfiguracije: zajednički status spremanja -->
     <string name="web_status_saving">Spremanje…</string>
@@ -3122,10 +2770,6 @@
     <string name="player_finding_next_stream">Traženje sljedećeg streama…</string>
     <string name="player_trying_next_stream">Pokušavam sljedeći stream (pokušaj %1$d)…</string>
     <string name="player_stream_fallback_exhausted">Nema više ispravnih streamova. Odaberi drugi izvor ili pokušaj ponovno.</string>
-    <string name="usenet_builtin_addon_title">Ugrađeni Usenet</string>
-    <string name="usenet_builtin_addon_desc">Rezultati s tvojih NNTP pružatelja i Newznab indeksera. Premjesti ga kako bi odabrao gdje se prikazuju.</string>
-    <string name="usenet_fallback">Automatska Usenet rezerva</string>
-    <string name="usenet_fallback_description">Ako Usenet stream ne uspije, isprobaj sljedeće Usenet izvore do konfiguriranog ograničenja pokušaja. Torrent i ostali streamovi nikada se ne prebacuju automatski.</string>
 
     <string name="random_episode_title">Nasumično</string>
     <string name="layout_random_episode_sub">Nasumično reproduciraj epizode bilo koje serije. Isključivanjem se pauzira nasumična reprodukcija.</string>

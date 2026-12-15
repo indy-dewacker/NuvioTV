@@ -6,16 +6,15 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.network.safeApiCall
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.local.DebridSettingsDataStore
 import com.nuvio.tv.data.mapper.toDomain
 import com.nuvio.tv.data.mediaserver.ServerStreamSource
 import com.nuvio.tv.data.mediaserver.ServerStreams
 import com.nuvio.tv.data.mediaserver.messageRes
 import com.nuvio.tv.data.mediaserver.serverFailure
 import com.nuvio.tv.data.remote.api.AddonApi
+import com.nuvio.tv.data.remote.dto.StreamDto
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AddonStreams
-import com.nuvio.tv.domain.model.DebridSettings
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.core.streams.supportsStreamResource
 import com.nuvio.tv.domain.model.enabledAddons
@@ -41,23 +40,28 @@ private const val TAG = "StreamRepositoryImpl"
  * debrid `clientResolve`. No engine plays those (ADR-0012), so they are never listed. A stream with
  * a URL, a YouTube id or an external URL is kept, and so is one with no handle at all.
  */
-internal fun Stream.isUnplayableAddonStream(): Boolean =
-    getStreamUrl().isNullOrBlank() &&
-        ytId.isNullOrBlank() &&
-        (isUsenet() || isTorrent() || clientResolve != null)
+internal fun StreamDto.isUnplayableAddonStream(): Boolean {
+    val handles = listOfNotNull(url, externalUrl)
+    val playableUrl = handles.firstOrNull { !it.isMagnetLink() && !it.isTorrentUrl() }
+    if (!playableUrl.isNullOrBlank() || !ytId.isNullOrBlank()) return false
+    return (!nzbUrl.isNullOrBlank() && url.isNullOrBlank()) ||
+        !infoHash.isNullOrBlank() ||
+        handles.any { it.isMagnetLink() || it.isTorrentUrl() } ||
+        clientResolve != null
+}
+
+private fun String.isMagnetLink(): Boolean = trimStart().startsWith("magnet:", ignoreCase = true)
+
+private fun String.isTorrentUrl(): Boolean = trimStart().startsWith("torrent:", ignoreCase = true)
 
 class StreamRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val api: AddonApi,
     private val addonRepository: AddonRepository,
     private val profileManager: ProfileManager,
-    private val debridSettingsDataStore: DebridSettingsDataStore,
     private val serverStreams: ServerStreams
 ) : StreamRepository {
     private val streamSearchSessions = StreamSearchSessionCache()
-
-    // No plugin search is left to pause. The cleanup ticket removes this method from the interface.
-    override fun setLocalPluginSearchPaused(paused: Boolean) = Unit
 
     private enum class StreamFailureKind {
         MISSING,
@@ -72,11 +76,9 @@ class StreamRepositoryImpl @Inject constructor(
 
     private data class StreamSourceConfigurationSnapshot(
         val profileId: Int,
-        val addons: List<Addon>,
-        val debridSettings: DebridSettings
+        val addons: List<Addon>
     )
 
-    // preferredPluginOnly and continuePluginOnly are ignored: no plugin search exists any more.
     override fun getStreamsFromAllAddons(
         type: String,
         videoId: String,
@@ -84,8 +86,6 @@ class StreamRepositoryImpl @Inject constructor(
         episode: Int?,
         forceRefresh: Boolean,
         priorityBingeGroup: String?,
-        preferredPluginOnly: Boolean,
-        continuePluginOnly: Boolean,
         contentId: String?
     ): Flow<NetworkResult<List<AddonStreams>>> = flow {
         val sourceConfiguration = captureSourceConfiguration()
@@ -130,9 +130,6 @@ class StreamRepositoryImpl @Inject constructor(
         episode = episode,
         sourceConfiguration = buildSourceConfigurationKey(
             addons = sourceConfiguration.addons,
-            serverFormatConfiguration = sourceConfiguration.debridSettings
-                .withoutRawCredentials()
-                .toString(),
             serverRevision = serverStreams.revision
         )
     )
@@ -141,14 +138,12 @@ class StreamRepositoryImpl @Inject constructor(
         while (true) {
             val profileId = profileManager.activeProfileId.value
             val addons = addonRepository.getInstalledAddons().first().enabledAddons()
-            val debridSettings = debridSettingsDataStore.settings.first()
 
             if (profileManager.activeProfileId.value != profileId) continue
 
             return StreamSourceConfigurationSnapshot(
                 profileId = profileId,
-                addons = addons,
-                debridSettings = debridSettings
+                addons = addons
             )
         }
     }
@@ -299,22 +294,14 @@ class StreamRepositoryImpl @Inject constructor(
 
     private fun buildSourceConfigurationKey(
         addons: List<Addon>,
-        serverFormatConfiguration: String,
         serverRevision: Int
     ): String = buildString {
         append("addons:")
         addons.forEach { addon ->
             append("|addon:").append(addon)
         }
-        append("|serverFormat:").append(serverFormatConfiguration)
         append("|servers:").append(serverRevision)
     }.sha256()
-
-    private fun DebridSettings.withoutRawCredentials(): DebridSettings = copy(
-        torboxApiKey = torboxApiKey.sha256(),
-        premiumizeApiKey = premiumizeApiKey.sha256(),
-        realDebridApiKey = realDebridApiKey.sha256()
-    )
 
     private fun String.sha256(): String =
         MessageDigest.getInstance("SHA-256")
@@ -341,9 +328,7 @@ class StreamRepositoryImpl @Inject constructor(
     }
 
     private fun Stream.dedupKey(): String {
-        val base = infoHash?.lowercase()?.let { hash -> "$hash:${fileIdx ?: ""}" }
-            ?: clientResolve?.infoHash?.lowercase()?.let { hash -> "$hash:${clientResolve.fileIdx}" }
-            ?: url
+        val base = url
             ?: externalUrl
             ?: ytId
             ?: serverTarget?.key()
@@ -379,8 +364,8 @@ class StreamRepositoryImpl @Inject constructor(
         return when (val result = safeApiCall(context) { api.getStreams(streamUrl) }) {
             is NetworkResult.Success -> {
                 val streams = result.data.streams
-                    ?.map { it.toDomain(addonName, addonLogo) }
                     ?.filterNot { it.isUnplayableAddonStream() }
+                    ?.map { it.toDomain(addonName, addonLogo) }
                     ?: emptyList()
                 Log.d(TAG, "Streams success addon=$addonName count=${streams.size} url=$streamUrl")
                 NetworkResult.Success(streams)
@@ -445,8 +430,8 @@ class StreamRepositoryImpl @Inject constructor(
                     val metaDto = result.data.meta ?: return emptyList()
                     val matchingVideo = metaDto.videos?.firstOrNull { it.id == videoId }
                     val streams = matchingVideo?.streams
-                        ?.mapNotNull { it.toDomain(addon.displayName, addon.logo) }
                         ?.filterNot { it.isUnplayableAddonStream() }
+                        ?.mapNotNull { it.toDomain(addon.displayName, addon.logo) }
                         ?: emptyList()
                     Log.d(TAG, "Inline streams from meta: addon=${addon.displayName} videoId=$videoId found=${streams.size}")
                     streams

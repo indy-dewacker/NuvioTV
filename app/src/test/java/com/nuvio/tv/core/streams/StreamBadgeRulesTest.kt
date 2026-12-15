@@ -1,17 +1,7 @@
-package com.nuvio.tv.core.debrid
+package com.nuvio.tv.core.streams
 
-import com.nuvio.tv.core.streams.StreamBadgeFilter
-import com.nuvio.tv.core.streams.StreamBadgeImport
-import com.nuvio.tv.core.streams.StreamBadgeMatcher
-import com.nuvio.tv.core.streams.StreamBadgeRules
-import com.nuvio.tv.core.streams.StreamBadgeRulesParser
-import com.nuvio.tv.domain.model.DebridSettings
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBehaviorHints
-import com.nuvio.tv.domain.model.StreamClientResolve
-import com.nuvio.tv.domain.model.StreamClientResolveParsed
-import com.nuvio.tv.domain.model.StreamClientResolveRaw
-import com.nuvio.tv.domain.model.StreamClientResolveStream
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -96,7 +86,7 @@ class StreamBadgeRulesTest {
 
     @Test
     fun `matches active badge filters against stream metadata`() {
-        val stream = directDebridStream()
+        val stream = plainStream()
         val rules = StreamBadgeRules(
             imports = listOf(
                 badgeImport("inactive", active = false, name = "Inactive", pattern = "Movie"),
@@ -118,32 +108,6 @@ class StreamBadgeRulesTest {
     }
 
     @Test
-    fun `formatter exposes matched badges and badge variables`() {
-        val formatter = DebridStreamFormatter(DebridStreamTemplateEngine())
-        val rules = StreamBadgeRules(
-            imports = listOf(
-                StreamBadgeImport(
-                    sourceUrl = "https://example.com/badges.json",
-                    filters = listOf(
-                        StreamBadgeFilter(name = "Dolby Vision", pattern = "DV", imageURL = "https://cdn/dv.png"),
-                        StreamBadgeFilter(name = "Atmos", pattern = "Atmos", imageURL = "https://cdn/atmos.png")
-                    )
-                )
-            )
-        )
-        val settings = DebridSettings(
-            streamNameTemplate = "{stream.rseMatched::join(' + ')}",
-            streamDescriptionTemplate = "{stream.regexMatched::join(', ')}"
-        )
-
-        val formatted = formatter.format(directDebridStream(), settings, StreamBadgeMatcher.compile(rules))
-
-        assertEquals("Dolby Vision + Atmos", formatted.name)
-        assertEquals("Dolby Vision, Atmos", formatted.description)
-        assertEquals(listOf("Dolby Vision", "Atmos"), formatted.badges.map { it.name })
-    }
-
-    @Test
     fun `matches badge filters against regular addon streams`() {
         val stream = Stream(
             name = "Movie 2026 2160p WEB-DL DV Atmos",
@@ -151,8 +115,6 @@ class StreamBadgeRulesTest {
             description = "Movie.2026.2160p.WEB-DL.DV.Atmos.mkv",
             url = "https://example.com/movie.mkv",
             ytId = null,
-            infoHash = null,
-            fileIdx = null,
             externalUrl = null,
             behaviorHints = null,
             addonName = "Addon",
@@ -183,8 +145,6 @@ class StreamBadgeRulesTest {
             description = "Video.mkv",
             url = "https://example.com/Video.mkv",
             ytId = null,
-            infoHash = null,
-            fileIdx = null,
             externalUrl = null,
             behaviorHints = StreamBehaviorHints(
                 notWebReady = null,
@@ -235,34 +195,6 @@ class StreamBadgeRulesTest {
         )
     }
 
-    @Test
-    fun `badges come from the stream's own text, not a debrid cache status`() {
-        val stream = Stream(
-            name = "Movie 2160p DV", title = null, description = "10 GB", url = "https://example.com/movie.mkv",
-            ytId = null, infoHash = null, fileIdx = null, externalUrl = null, behaviorHints = null,
-            addonName = "Addon", addonLogo = null,
-            debridCacheStatus = com.nuvio.tv.domain.model.StreamDebridCacheStatus(
-                "rd", "Real-Debrid", com.nuvio.tv.domain.model.StreamDebridCacheState.CACHED, cachedName = "Movie Atmos"
-            )
-        )
-        val rules = StreamBadgeRules(
-            imports = listOf(
-                StreamBadgeImport(
-                    sourceUrl = "https://example.com/badges.json",
-                    filters = listOf(
-                        StreamBadgeFilter(name = "Dolby Vision", pattern = "DV"),
-                        StreamBadgeFilter(name = "Atmos", pattern = "Atmos"),
-                        StreamBadgeFilter(name = "Cached", pattern = "cached")
-                    )
-                )
-            )
-        )
-
-        val badges = StreamBadgeMatcher.matchedBadges(stream, StreamBadgeMatcher.compile(rules))
-
-        assertEquals(listOf("Dolby Vision"), badges.map { it.name })
-    }
-
     private fun badgeImport(
         sourceUrl: String,
         active: Boolean,
@@ -275,15 +207,13 @@ class StreamBadgeRulesTest {
             filters = listOf(StreamBadgeFilter(name = name, pattern = pattern))
         )
 
-    private fun directDebridStream(): Stream =
+    private fun plainStream(): Stream =
         Stream(
             name = "Movie 2026 DV Atmos",
             title = "Movie",
             description = null,
             url = "https://stream.example/movie.mkv",
             ytId = null,
-            infoHash = "abc123",
-            fileIdx = 0,
             externalUrl = null,
             behaviorHints = StreamBehaviorHints(
                 notWebReady = null,
@@ -293,60 +223,7 @@ class StreamBadgeRulesTest {
                 filename = "Movie.2026.DV.Atmos.mkv"
             ),
             addonName = "Fusion",
-            addonLogo = null,
-            clientResolve = StreamClientResolve(
-                type = "debrid",
-                infoHash = "abc123",
-                fileIdx = 0,
-                magnetUri = null,
-                sources = null,
-                torrentName = "Movie.2026.DV.Atmos",
-                filename = "Movie.2026.DV.Atmos.mkv",
-                mediaType = "movie",
-                mediaId = "tt123",
-                mediaOnlyId = "tt123",
-                title = "Movie",
-                season = null,
-                episode = null,
-                service = DebridProviders.TORBOX_ID,
-                serviceIndex = 0,
-                serviceExtension = "TB",
-                isCached = true,
-                stream = StreamClientResolveStream(
-                    raw = StreamClientResolveRaw(
-                        torrentName = "Movie.2026.DV.Atmos",
-                        filename = "Movie.2026.DV.Atmos.mkv",
-                        size = 1_000L,
-                        folderSize = 1_000L,
-                        tracker = null,
-                        indexer = null,
-                        network = null,
-                        parsed = StreamClientResolveParsed(
-                            rawTitle = "Movie",
-                            parsedTitle = "Movie",
-                            year = 2026,
-                            resolution = "2160p",
-                            seasons = emptyList(),
-                            episodes = emptyList(),
-                            quality = "WEB-DL",
-                            hdr = listOf("DV"),
-                            codec = "HEVC",
-                            audio = listOf("Atmos"),
-                            channels = listOf("5.1"),
-                            languages = listOf("en"),
-                            group = "Nuvio",
-                            network = null,
-                            edition = null,
-                            duration = null,
-                            bitDepth = null,
-                            extended = null,
-                            theatrical = null,
-                            remastered = null,
-                            unrated = null
-                        )
-                    )
-                )
-            )
+            addonLogo = null
         )
 
     private fun fusionPayload(): String =

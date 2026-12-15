@@ -32,8 +32,6 @@ class PlayerStreamRouteStateTest {
 
     private fun stream(
         url: String? = "https://debrid.example/ep6.mkv",
-        infoHash: String? = null,
-        fileIdx: Int? = null,
         sources: List<String>? = null
     ) = Stream(
         name = "1080p WEB",
@@ -41,8 +39,6 @@ class PlayerStreamRouteStateTest {
         description = "Size 1.2 GB",
         url = url,
         ytId = null,
-        infoHash = infoHash,
-        fileIdx = fileIdx,
         externalUrl = null,
         behaviorHints = StreamBehaviorHints(
             notWebReady = null,
@@ -118,11 +114,9 @@ class PlayerStreamRouteStateTest {
     }
 
     @Test
-    fun `route values carry no torrent identity even for a stream that has one`() {
+    fun `route values carry no torrent identity`() {
         val values = playerStreamRouteValues(
             stream = stream(
-                infoHash = "0123456789abcdef0123456789abcdef01234567",
-                fileIdx = 4,
                 sources = listOf("tracker:udp://tracker.example:1337/announce", "dht:0123")
             ),
             streamUrl = "https://debrid.example/ep6.mkv",

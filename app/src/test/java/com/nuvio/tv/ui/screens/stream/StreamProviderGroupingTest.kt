@@ -7,7 +7,7 @@ import org.junit.Test
 class StreamProviderGroupingTest {
     private fun stream(name: String, addon: String) = Stream(
         name = name, title = null, description = null, url = name, ytId = null,
-        infoHash = null, fileIdx = null, externalUrl = null, behaviorHints = null,
+        externalUrl = null, behaviorHints = null,
         addonName = addon, addonLogo = null
     )
 

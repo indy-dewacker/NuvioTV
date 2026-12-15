@@ -406,10 +406,6 @@
     <string name="licenses_attributions_nuvio_body">Kaynak kodu ve lisans koşulları proje deposunda mevcuttur. GNU Genel Kamu Lisansı v3.0 altında lisanslanmıştır.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio, film ve dizi meta verileri, görseller, fragmanlar, oyuncular, yapım detayları, koleksiyonlar ve öneriler için TMDB API\'sini kullanır. Bu ürün TMDB API\'sini kullanır ancak TMDB tarafından onaylanmamıştır veya sertifikalandırılmamıştır.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio; hesap doğrulama, bulut kütüphanesine erişim, önbellek kontrolü ve bulut oynatma özellikleri için Premiumize\'a bağlanır. Nuvio\'nun Premiumize ile herhangi bir ortaklığı veya resmi bağı yoktur.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio; hesap doğrulama, bulut kütüphanesine erişim, önbellek kontrolü ve bulut oynatma özellikleri için TorBox\'a bağlanır. Nuvio\'nun TorBox ile herhangi bir ortaklığı veya resmi bağı yoktur.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio, atlatma kontrolleri için topluluk tarafından sağlanan intro, özet, jenerik ve önizleme zaman damgaları için IntroDB API\'sini kullanır. Nuvio IntroDB ile bağlantılı veya onaylanmış değildir.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -427,9 +423,6 @@
     <string name="settings_content_discovery">İçerik ve Keşif</string>
     <string name="settings_content_discovery_subtitle">Eklentiler, eklenti paketleri, kataloglar ve içerik bulma kaynakları</string>
     <string name="settings_content_discovery_addons_subtitle">Eklentileri, katalog sırasını ve koleksiyonları yönetin</string>
-    <string name="settings_content_discovery_plugins_subtitle">Depoları ve yayın sağlayıcılarını yönetin</string>
-    <string name="settings_plugins">Uzantılar</string>
-    <string name="settings_plugins_subtitle">Depolar ve sağlayıcılar</string>
     <string name="settings_integration">Entegrasyonlar</string>
     <string name="settings_playback">Oynatma</string>
     <string name="settings_tracking_title">Takip</string>
@@ -474,8 +467,6 @@
     <string name="essential_autoplay_next_episode">Sonraki bölümü otomatik oynat</string>
     <string name="essential_autoplay_next_episode_subtitle">Bir yayın bittikten sonra sonraki bölüme geç.</string>
     <string name="external_auto_next_loading">Sonraki bölüm yükleniyor…</string>
-    <string name="essential_p2p_streams">P2P yayınları</string>
-    <string name="essential_p2p_streams_subtitle">Eşler arası (peer-to-peer) yayın kaynaklarına izin ver.</string>
     <string name="essential_subtitle_language_subtitle">Tercih edilen altyazı dili.</string>
     <string name="essential_audio_language_subtitle">Tercih edilen ses dili.</string>
     <!-- Account / sign-in error messages -->
@@ -565,17 +556,14 @@
     <string name="advanced_confirm_exit_subtitle">Çıkışta uygulamayı tamamen sonlandırır ve belleği boşaltır. Onaylamak için geri tuşuna iki kez basmanız gerekir.</string>
     <string name="confirm_exit_toast">Çıkmak için tekrar geri tuşuna basın</string>
     <string name="settings_debug">Hata Ayıklama</string>
-    <string name="settings_plugins_section_subtitle">Depoları, sağlayıcıları ve eklenti durumlarını yönetin</string>
     <string name="settings_account_section_subtitle">Hesap ve senkronizasyon durumu</string>
     <string name="account_stat_addons">eklentiler</string>
-    <string name="account_stat_plugins">uzantılar</string>
     <string name="account_stat_library">kütüphane</string>
     <string name="account_stat_progress">ilerleme</string>
     <string name="account_stat_watched">izlenen</string>
     <string name="settings_integrations_section">Entegrasyonlar</string>
     <string name="settings_tmdb_subtitle">Meta veri zenginleştirme kontrolleri</string>
     <string name="settings_animeskip_subtitle">Anime jeneriklerini (intro/outro) otomatik atlama ayarları</string>
-    <string name="settings_debrid_subtitle">Deneysel bulut hesabı kaynakları</string>
 
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">Oynatma Ayarları</string>
@@ -915,7 +903,6 @@
     <string name="autoplay_threshold_min_sub">Bitiş zaman damgası olmadığında kullanılacak alternatif süre.</string>
     <string name="autoplay_scope_all">Tüm kaynaklar</string>
     <string name="autoplay_scope_addons">Yalnızca kurulu eklentiler</string>
-    <string name="autoplay_scope_plugins">Yalnızca etkin uzantılar</string>
     <string name="autoplay_scope">Otomatik Oynatma Kaynak Kapsamı</string>
     <string name="autoplay_timeout_title">Kaynak Seçim Zaman Aşımı</string>
     <string name="autoplay_timeout_sub">Seçim yapılmadan önce eklentiler için beklenecek süre.</string>
@@ -923,8 +910,6 @@
     <string name="autoplay_timeout_unlimited">Sınırsız</string>
     <string name="autoplay_allowed_addons">İzin Verilen Eklentiler</string>
     <string name="autoplay_all_addons">Tüm kurulu eklentiler</string>
-    <string name="autoplay_allowed_plugins">İzin Verilen Uzantılar</string>
-    <string name="autoplay_all_plugins">Tüm etkin uzantılar</string>
     <string name="autoplay_regex_placeholder">Desen ayarlanmadı. Örnek: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex Deseni</string>
     <string name="autoplay_no_items">Öğe bulunamadı</string>
@@ -933,7 +918,6 @@
     <string name="autoplay_mode_regex_desc">Metni regex deseninizle eşleşen ilk kaynağı oynat.</string>
     <string name="autoplay_scope_all_desc">Otomatik oynatma, hem kurulu eklentileri hem de etkin uzantıları kullanabilir.</string>
     <string name="autoplay_scope_addons_desc">Otomatik oynatma yalnızca kurulu eklentilerinizden gelen yayınları dikkate alır.</string>
-    <string name="autoplay_scope_plugins_desc">Otomatik oynatma yalnızca etkin uzantılarınızdan gelen yayınları dikkate alır.</string>
     <string name="autoplay_threshold_pct_desc">Bitiş zaman damgası mevcut olmadığında yüzdeye göre göster.</string>
     <string name="autoplay_threshold_min_desc">Bitiş zaman damgası mevcut olmadığında bölümün bitmesine bu kadar dakika kala göster.</string>
     <string name="autoplay_regex_matches">Yayın adı/başlık/açıklama/eklenti/url ile eşleşir. Örnek: 4K|2160p|Remux</string>
@@ -1170,134 +1154,9 @@
     <string name="web_subtitle_font_connection_error">Bağlantı hatası</string>
 
 
-    <string name="debrid_title">Bağlı Servisler</string>
-    <string name="debrid_subtitle">Bağlantılar ve kütüphane erişimi için hesapları bağlayın</string>
-    <string name="debrid_experimental_notice">Bu entegrasyonlar deneyseldir; daha sonra tutulabilir, değiştirilebilir veya kaldırılabilir.</string>
-    <string name="debrid_cloud_library">Bulut kütüphanesi</string>
-    <string name="debrid_cloud_library_description">Bağlı hesaplarınızda zaten var olan dosyalara göz atın ve oynatın.</string>
-    <string name="debrid_enable_title">Oynatılabilir bağlantıları çöz</string>
-    <string name="debrid_enable_subtitle">Bir sonuç gerektirdiğinde bağlı bir servisten oynatılabilir bağlantılar isteyin. Bu, öğeyi o servise ekleyebilir.</string>
-    <string name="debrid_resolve_with">Şununla çöz:</string>
-    <string name="debrid_resolve_with_description">Oynatılabilir bağlantıları hangi bağlı hesabın işleyeceğini seçin.</string>
-    <string name="debrid_add_key_first">Önce bir hesap bağlayın.</string>
-    <string name="debrid_section_account">Hesaplar</string>
-    <string name="debrid_section_instant_playback">Bağlantı Hazırlığı</string>
-    <string name="debrid_section_filters">Filtreleme ve Sıralama</string>
-    <string name="debrid_section_formatting">Biçimlendirme</string>
-    <string name="debrid_provider_title">Sağlayıcı</string>
-    <string name="debrid_provider_subtitle">Ek sağlayıcılar daha sonra eklenecektir</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Torbox hesabınızı bağlayın.</string>
-    <string name="debrid_provider_description">%1$s hesabınızı bağlayın.</string>
-    <string name="debrid_provider_device_description">Tarayıcıda %1$s hesabınızı bağlayın.</string>
-    <string name="debrid_api_key_dialog_title">%1$s API Anahtarı</string>
-    <string name="debrid_api_key_dialog_subtitle">%1$s API anahtarınızı girin.</string>
-    <string name="debrid_api_key_dialog_placeholder">%1$s API anahtarını girin</string>
-    <string name="debrid_dialog_title">Torbox API Anahtarı</string>
-    <string name="debrid_dialog_subtitle">Torbox API anahtarınızı girin.</string>
-    <string name="debrid_dialog_placeholder">Torbox API anahtarını girin</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API Anahtarı</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Yerel Real-Debrid bağlantılarının çözülmesi için gereklidir</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API Anahtarı</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Direct Debrid için Real-Debrid API anahtarınızı girin</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Real-Debrid API anahtarını girin</string>
-    <string name="debrid_not_set">Ayarlanmadı</string>
-    <string name="debrid_connected">Bağlandı</string>
-    <string name="debrid_connect_provider">%1$s Bağla</string>
-    <string name="debrid_disconnect_provider">%1$s Bağlantısını Kes</string>
     <string name="debrid_disconnect">Bağlantıyı Kes</string>
-    <string name="debrid_device_auth_connected">%1$s bu cihaza bağlandı.</string>
-    <string name="debrid_device_auth_starting">Güvenli giriş başlatılıyor...</string>
-    <string name="debrid_device_auth_instructions">Nuvio\'yu onaylamak için QR kodu taratın ve bu kodu girin.</string>
-    <string name="debrid_device_auth_code_copied">Kod kopyalandı.</string>
-    <string name="debrid_device_auth_waiting">Onay bekleniyor...</string>
-    <string name="debrid_device_auth_failed">Giriş başlatıladı.</string>
-    <string name="debrid_device_auth_missing_configuration">Bu giriş yöntemi bu sürümde yapılandırılmamış.</string>
-    <string name="debrid_device_auth_expired">Bu kodun süresi doldu. Tekrar deneyin.</string>
-    <string name="debrid_key_invalid">Bu API anahtarı doğrulanamadı.</string>
-    <string name="debrid_invalid_torbox_api_key">Bu API anahtarı doğrulanamadı.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Bu API anahtarı doğrulanamadı.</string>
-    <string name="debrid_prepare_instant_playback">Bağlantıları hazırla</string>
-    <string name="debrid_prepare_instant_playback_description">Oynatma başlamadan önce oynatılabilir bağlantıları çözün.</string>
-    <string name="debrid_prepare_stream_count">Hazırlanacak bağlantı sayısı</string>
-    <string name="debrid_prepare_stream_count_warning">Mümkünse daha düşük bir sayı kullanın. Bağlı servisler, belirli bir süre içinde çözülebilecek bağlantı sayısını sınırlayabilir. Bir film veya bölümü açmak, İzle seçeneğine basmasanız bile bu limitlere sayılabilir çünkü bağlantılar önceden hazırlanır.</string>
-    <string name="debrid_prepare_count_one">1 bağlantı</string>
-    <string name="debrid_prepare_count_many">%1$d bağlantı</string>
-    <string name="debrid_stream_max_results_title">Maksimum sonuç</string>
-    <string name="debrid_stream_max_results_subtitle">Görünecek Direct Debrid kaynak sayısını sınırla.</string>
-    <string name="debrid_stream_max_results_all">Tüm yayınlar</string>
-    <string name="debrid_stream_max_results_count">%1$d yayın</string>
-    <string name="debrid_stream_sort_title">Yayınları sırala</string>
-    <string name="debrid_stream_sort_subtitle">Direct Debrid kaynaklarının nasıl sıralanacağını seçin.</string>
-    <string name="debrid_stream_sort_original">Orijinal sıralama</string>
-    <string name="debrid_stream_sort_best_quality">Önce en iyi kalite</string>
-    <string name="debrid_stream_sort_largest">Önce en büyük</string>
-    <string name="debrid_stream_sort_smallest">Önce en küçük</string>
-    <string name="debrid_stream_sort_best_audio">Önce en iyi ses</string>
-    <string name="debrid_stream_sort_language">Önce dil</string>
-    <string name="debrid_stream_sort_default">Varsayılan</string>
-    <string name="debrid_stream_sort_quality">Kalite, önce en yüksek</string>
-    <string name="debrid_stream_sort_size_desc">Boyut, önce en büyük</string>
-    <string name="debrid_stream_sort_size_asc">Boyut, önce en küçük</string>
-    <string name="debrid_stream_min_quality_title">Minimum kalite</string>
-    <string name="debrid_stream_min_quality_subtitle">Seçilen çözünürlüğün altındaki kaynakları gizle.</string>
-    <string name="debrid_stream_min_quality_any">Herhangi bir kalite</string>
-    <string name="debrid_stream_min_quality_720">720p ve üzeri</string>
-    <string name="debrid_stream_min_quality_1080">1080p ve üzeri</string>
-    <string name="debrid_stream_min_quality_2160">Yalnızca 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Dolby Vision kaynaklarını göster, gizle veya zorunlu kıl.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">HDR kaynaklarını göster, gizle veya zorunlu kıl.</string>
-    <string name="debrid_stream_feature_any">Herhangi</string>
-    <string name="debrid_stream_feature_exclude">Gizle</string>
-    <string name="debrid_stream_feature_only">Yalnızca</string>
-    <string name="debrid_stream_codec_title">Kodek</string>
-    <string name="debrid_stream_codec_subtitle">Kaynakları video kodekine göre filtrele.</string>
-    <string name="debrid_stream_codec_any">Herhangi bir kodek</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Çözünürlük başına sınır</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Sıralamadan sonra tekrarlanan 2160p, 1080p, 720p sonuçlarını sınırlandırır.</string>
-    <string name="debrid_stream_per_quality_limit_title">Kalite başına sınır</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Sıralamadan sonra tekrarlanan BluRay, WEB-DL, REMUX sonuçlarını sınırlandırır.</string>
-    <string name="debrid_stream_size_range_title">Boyut aralığı</string>
-    <string name="debrid_stream_size_range_subtitle">Yayınları dosya boyutuna göre filtreler.</string>
-    <string name="debrid_stream_resolutions_preferred">Tercih edilen çözünürlükler</string>
-    <string name="debrid_stream_resolutions_required">Zorunlu çözünürlükler</string>
-    <string name="debrid_stream_resolutions_excluded">Hariç tutulan çözünürlükler</string>
-    <string name="debrid_stream_qualities_preferred">Tercih edilen kaliteler</string>
-    <string name="debrid_stream_qualities_required">Zorunlu kaliteler</string>
-    <string name="debrid_stream_qualities_excluded">Hariç tutulan kaliteler</string>
-    <string name="debrid_stream_visual_tags_preferred">Tercih edilen görsel etiketler</string>
-    <string name="debrid_stream_visual_tags_required">Zorunlu görsel etiketler</string>
-    <string name="debrid_stream_visual_tags_excluded">Hariç tutulan görsel etiketler</string>
-    <string name="debrid_stream_audio_tags_preferred">Tercih edilen ses etiketleri</string>
-    <string name="debrid_stream_audio_tags_required">Zorunlu ses etiketleri</string>
-    <string name="debrid_stream_audio_tags_excluded">Hariç tutulan ses etiketleri</string>
-    <string name="debrid_stream_channels_preferred">Tercih edilen kanal sayıları</string>
-    <string name="debrid_stream_channels_required">Zorunlu kanal sayıları</string>
-    <string name="debrid_stream_channels_excluded">Hariç tutulan kanal sayıları</string>
-    <string name="debrid_stream_encodes_preferred">Tercih edilen kodlamalar</string>
-    <string name="debrid_stream_encodes_required">Zorunlu kodlamalar</string>
-    <string name="debrid_stream_encodes_excluded">Hariç tutulan kodlamalar</string>
-    <string name="debrid_stream_languages_preferred">Tercih edilen diller</string>
-    <string name="debrid_stream_languages_required">Zorunlu diller</string>
-    <string name="debrid_stream_languages_excluded">Hariç tutulan diller</string>
-    <string name="debrid_stream_release_groups_required">Zorunlu paylaşım grupları</string>
-    <string name="debrid_stream_release_groups_excluded">Hariç tutulan paylaşım grupları</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Her satıra bir grup girin.</string>
-    <string name="debrid_formatter_title">Web düzenleyici</string>
-    <string name="debrid_formatter_subtitle">Kaynak görünümünü, filtrelerini ve sıralamasını başka bir cihazdan yapılandırın.</string>
-    <string name="debrid_formatter_configure">Web düzenleyiciyi aç</string>
-    <string name="debrid_formatter_reset_title">Biçimlendirmeyi sıfırla</string>
-    <string name="debrid_formatter_reset_subtitle">Varsayılan kaynak biçimlendirmesini geri yükleyin.</string>
-    <string name="debrid_formatter_qr_instruction">Debrid kaynak ayarlarını yapılandırmak için bu QR kodu telefonunuzda taratın.</string>
     <string name="settings_stream_badges_section">Fusion Tarzı</string>
     <string name="settings_stream_size_badges_title">Boyut etiketleri</string>
     <string name="settings_stream_size_badges_description">Yayın sonuçlarında ve oynatıcı kaynak panellerinde dosya boyutu etiketlerini gösterir.</string>
@@ -1454,13 +1313,11 @@
     <string name="profile_name_placeholder">Profil Adı</string>
     <string name="profile_avatar_color">Avatar Rengi</string>
     <string name="profile_use_primary_addons">Birincil profilin eklentilerini kullan</string>
-    <string name="profile_use_primary_plugins">Birincil profilin uzantılarını kullan</string>
     <string name="profile_creating">Oluşturuluyor\u2026</string>
     <string name="profile_create_btn">Oluştur</string>
     <string name="profile_confirm">Onayla</string>
     <string name="profile_delete">Sil</string>
     <string name="profile_addons">eklentiler</string>
-    <string name="profile_plugins">uzantılar</string>
     <string name="profile_choose_avatar">Profil Resmi Seçin</string>
     <string name="profile_custom_avatar_web_panel_note">Özel avatar URL\'leri Nuvio web panelinden yapılandırılabilir.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
@@ -1615,45 +1472,13 @@
     <string name="stream_no_streams">Akış bulunamadı</string>
     <string name="stream_no_streams_hint">Daha fazla akış bulmak için farklı eklentiler kurmayı deneyin</string>
     <string name="stream_finding_source">Kaynak aranıyor</string>
-    <string name="debrid_resolving_stream">Debrid yayını çözümleniyor</string>
-    <string name="debrid_stale_stream">Bu Debrid sonucunun süresi doldu. Yayınlar yenileniyor.</string>
-    <string name="debrid_missing_api_key">Ayarlar\'dan bir Debrid API anahtarı ekleyin.</string>
-    <string name="debrid_not_cached">Bu serviste önbelleğe alınmamış.</string>
-    <string name="debrid_resolution_failed">Bu Debrid yayını çözümlenemedi.</string>
     <string name="youtube_resolving_stream">YouTube videosu yükleniyor…</string>
     <string name="youtube_resolution_failed">Bu YouTube videosu yüklenemedi.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P Yayın</string>
     <string name="p2p_consent_body">Bu yayın eşler arası (P2P) teknolojisini kullanmaktadır. P2P\'yi etkinleştirerek şunları kabul etmiş olursunuz:\n\n\u2022 IP adresiniz ağdaki diğer kullanıcılara görünür hale gelecektir\n\u2022 Eriştiğiniz içerikten yalnızca siz sorumlusunuz\n\u2022 Bulunduğunuz yerde bu içeriği yasal olarak izleme hakkınız olduğunu onaylayıyorsunuz\n\u2022 Nuvio hiçbir P2P içeriği barındırmaz, dağıtmaz veya kontrol etmez\n\u2022 Nuvio, P2P yayını kullanımınızdan doğabilecek hukuki sonuçlardan sorumlu değildir\n\nBu özelliği tamamen kendi riskinizle kullanırsınız. P2P, istediğiniz zaman Ayarlar\'dan kapatılabilir.</string>
     <string name="p2p_consent_enable">P2P\'yi Etkinleştir</string>
     <string name="p2p_consent_cancel">İptal</string>
-    <string name="settings_p2p_title">P2P Yayın</string>
-    <string name="settings_p2p_subtitle">Eşler arası (torrent) yayınlara izin ver</string>
-    <string name="settings_p2p_hide_stats_title">Torrent istatistiklerini gizle</string>
-    <string name="settings_p2p_hide_stats_subtitle">Yükleme ve oynatma sırasında tampon, tohum, eş ve indirme hızı bilgisini gizle</string>
-    <string name="settings_p2p_profile_title">Torrent Profili</string>
-    <string name="settings_p2p_profile_soft">Hafif</string>
-    <string name="settings_p2p_profile_balanced">Dengeli</string>
-    <string name="settings_p2p_profile_fast">Hızlı</string>
-    <string name="settings_p2p_profile_soft_description">Pil ve ağ yükünü azaltmak için daha az eş bağlantısı kullanır</string>
-    <string name="settings_p2p_profile_balanced_description">Başlangıç hızı ile bağlantı kararlılığı arasında önerilen denge</string>
-    <string name="settings_p2p_profile_fast_description">Zor veya yüksek bit hızlı torrentler için daha fazla eş bağlantısı kullanır</string>
-    <string name="settings_p2p_cache_size_title">Torrent Önbellek Boyutu</string>
-    <string name="settings_p2p_cache_size_description">Daha hızlı tekrar oynatma için bu cihazda saklanan indirilen torrent verileri</string>
-    <string name="settings_p2p_cache_none">Kalıcı önbellek yok</string>
-    <string name="settings_p2p_cache_2_gb">2 GB</string>
-    <string name="settings_p2p_cache_5_gb">5 GB</string>
-    <string name="settings_p2p_cache_10_gb">10 GB</string>
-    <string name="settings_p2p_clear_cache_title">Torrent Önbelleğini Temizle</string>
-    <string name="settings_p2p_clear_cache_usage">Şu anda %1$s kullanılıyor</string>
-    <string name="settings_p2p_clear_cache_usage_pending">Kullanım P2P başladıktan sonra ölçülür; önbelleğe alınan torrent verilerini temizlemek için seçin</string>
-    <string name="settings_p2p_clear_cache_clearing">Etkin olmayan torrent verileri temizleniyor…</string>
-    <string name="settings_p2p_clear_cache_playback_active">Önbelleği temizlemeden önce P2P oynatmayı durdurun</string>
-    <string name="settings_p2p_clear_cache_done">%1$s etkin olmayan torrent verisi temizlendi</string>
-    <string name="settings_p2p_clear_cache_failed">Torrent önbelleği temizlenemedi</string>
-    <string name="p2p_download_title">P2P Motoru İndiriliyor</string>
-    <string name="p2p_download_subtitle">Bu, P2P yayın için gereken tek seferlik bir indirmedir.</string>
     <string name="stream_type_external">Harici</string>
     <string name="stream_player_picker_title">Hangi oynatıcı kullanılsın?</string>
     <string name="stream_player_internal">Dahili Oynatıcı</string>
@@ -1991,40 +1816,8 @@
     <string name="library_type_all">Tümü</string>
     <string name="library_empty_title">Görüntülenecek öğe yok</string>
     <string name="library_empty_local_hint">Filtrelerinizi değiştirin veya buradakileri görmek için favorilerinizi kaydetmeye başlayın</string>
-    <string name="cloud_library_connect_action">Hesabı bağla</string>
-    <string name="cloud_library_connect_message">Bulut kütüphanenizdeki oynatılabilir dosyalara göz atmak için Bağlı Servisler ayarlarından bir hesap bağlayın.</string>
-    <string name="cloud_library_connect_title">Hiçbir bulut hesabı bağlı değil</string>
-    <string name="cloud_library_disabled_action">Bağlı Servisleri Aç</string>
-    <string name="cloud_library_disabled_message">Bağlı hesaplardaki dosyalara göz atmak için Bağlı Servisler ayarlarında Bulut kütüphanesini açın.</string>
-    <string name="cloud_library_disabled_title">Bulut kütüphanesi kapalı</string>
-    <string name="cloud_library_empty_message">Mevcut filtrelerle eşleşen oynatılabilir bulut dosyası yok.</string>
-    <string name="cloud_library_empty_title">Henüz burada bir şey yok</string>
-    <string name="cloud_library_file_picker_title">Oynatmak için bir dosya seçin</string>
-    <string name="cloud_library_load_failed">%1$s bulut kütüphanesi yüklenemedi</string>
-    <string name="cloud_library_no_files_message">Bu öğe oynatılabilir bir video dosyası barındırmıyor.</string>
-    <string name="cloud_library_no_files_title">Oynatılabilir dosya yok</string>
-    <string name="cloud_library_no_playable_files">Oynatılabilir dosya yok</string>
-    <string name="cloud_library_one_playable_file">1 oynatılabilir dosya</string>
-    <string name="cloud_library_opening">Açılıyor…</string>
-    <string name="cloud_library_play_failed">Bu bulut dosyası oynatılamadı.</string>
-    <string name="cloud_library_play_file">Dosyayı oynat</string>
-    <string name="cloud_library_playable_file_count">%1$d oynatılabilir dosya</string>
-    <string name="cloud_library_provider_all">Tümü</string>
-    <string name="cloud_library_refresh">Bulut kütüphanesini yenile</string>
-    <string name="cloud_library_search_clear">Aramayı temizle</string>
-    <string name="cloud_library_search_label">Bulut kütüphanesinde ara</string>
-    <string name="cloud_library_select_provider">Sağlayıcı seçin</string>
-    <string name="cloud_library_select_type">Tür seçin</string>
-    <string name="cloud_library_status_ready">Oynatmaya hazır</string>
-    <string name="cloud_library_type_all">Tümü</string>
-    <string name="cloud_library_type_torrents">Torrentler</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Dosyalar</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">%1$s için bulut kütüphanesi kullanılamıyor.</string>
-    <string name="cloud_library_error_disabled">Bulut kütüphanesi kapalı.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Yükleniyor\u2026</string>
@@ -2133,39 +1926,6 @@
     <string name="sync_claim_pin_placeholder">PIN numarasını gir</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Birincil profilin uzantıları eşleştirildi. Başka değişiklik yapmanız kısıtlanmıştır</string>
-    <string name="plugin_repositories_section">Depolar (%1$d)</string>
-    <string name="plugin_providers_section">Sağlayıcılar (%1$d)</string>
-    <string name="plugin_title">Uzantılar</string>
-    <string name="plugin_subtitle">Sağlayıcıları ve bağımsız geliştirici depolarını yönet</string>
-    <string name="plugin_add_repository">Depo ekle</string>
-    <string name="plugin_add_btn">Ekle</string>
-    <string name="plugin_manage_from_phone_title">Telefondan Yönet</string>
-    <string name="plugin_manage_from_phone_subtitle">Yeni bir uzantı deposu eklemek ya da silmek için telefondan kodu tarayın</string>
-    <string name="plugin_qr_instruction">Depoları yönetmek için bu adresi açıp kontrol edin</string>
-    <string name="plugin_qr_close">Kapat</string>
-    <string name="plugin_confirm_title">Depo Değişikliklerini Uygula</string>
-    <string name="plugin_confirm_subtitle">Telefon aracılığıyla aşağıdaki eşitleme başlatıldı:</string>
-    <string name="plugin_confirm_added">Gelenler:</string>
-    <string name="plugin_confirm_removed">Silinenler:</string>
-    <string name="plugin_confirm_no_changes">Durum: Güncel</string>
-    <string name="plugin_confirm_total">Listeye kayıtlı toplam depo: %1$d</string>
-    <string name="plugin_confirm_reject">Reddet</string>
-    <string name="plugin_confirm_confirm">Tamam, Uygula</string>
-    <string name="plugin_url_or_short_code_placeholder">URL veya kısa kod</string>
-    <string name="plugin_diagnostics_collapse">Tanılama (daraltmak için seçin)</string>
-    <string name="plugin_diagnostics_expand">Tanılama (genişletmek için seçin)</string>
-    <string name="plugin_risky_enable_title">Sağlayıcı etkinleştirilsin mi?</string>
-    <string name="plugin_risky_enable_message">%1$s bazı içeriklerde çökmeye yol açabileceği bilinmektedir. Yine de etkinleştirmek istiyor musunuz?</string>
-    <string name="plugin_risky_enable_cancel">İptal</string>
-    <string name="plugin_risky_enable_confirm">Etkinleştir</string>
-    <string name="plugin_updated_format">Güncellenme: %1$s</string>
-    <string name="plugin_test_btn">Test Et</string>
-    <string name="plugin_test_results">Deneme Sonucu (%1$d Bağlantı bulundu)</string>
-    <string name="plugin_enable_plugins_title">Uzantı sağlayıcılarını etkinleştir</string>
-    <string name="plugin_enable_plugins_subtitle">Yayın keşfinde uzantı sağlayıcılarını kullan</string>
-    <string name="plugin_group_by_repository_title">Uzantıları depoya göre gruplandır</string>
-    <string name="plugin_group_by_repository_subtitle">Yayınlarda kaynak başına değil depo başına bir sağlayıcı göster</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Kim izliyor?</string>
@@ -2232,11 +1992,6 @@
     <string name="addon_catalogs_types">%1$d Katalog | Tür: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... ve %1$d daha</string>
-    <string name="plugin_providers_count">%1$d sağlayıcı</string>
-    <string name="plugin_enabled">Etkin</string>
-    <string name="plugin_disabled">Devre Dışı</string>
-    <string name="plugin_no_repos">Henüz depo eklenmedi.\nBaşlamak için bir depo ekleyin.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Profili Düzenle: %1$d</string>
@@ -2264,63 +2019,8 @@
     <string name="watchlist_added">İzleme listesine eklendi</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Tercih edilen çözünürlükler</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Seçilen çözünürlükleri varsayılan sırayla en üstte gösterir.</string>
-    <string name="debrid_picker_required_resolutions_title">Zorunlu çözünürlükler</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Yalnızca seçilen çözünürlükleri gösterir.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Hariç tutulan çözünürlükler</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Seçilen çözünürlükleri gizler.</string>
-    <string name="debrid_picker_preferred_qualities_title">Tercih edilen kaliteler</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Seçilen kaliteleri varsayılan sırayla en üstte gösterir.</string>
-    <string name="debrid_picker_required_qualities_title">Zorunlu kaliteler</string>
-    <string name="debrid_picker_required_qualities_subtitle">Yalnızca seçilen kaynak kalitelerini gösterir.</string>
-    <string name="debrid_picker_excluded_qualities_title">Hariç tutulan kaliteler</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Seçilen kaynak kalitelerini gizler.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Tercih edilen görsel etiketler</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">DV, HDR, 10bit, IMAX ve benzeri etiketleri önce sıralar.</string>
-    <string name="debrid_picker_required_visual_tags_title">Zorunlu görsel etiketler</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">DV, HDR, 10bit, IMAX, SDR ve benzeri etiketleri zorunlu tutar.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Hariç tutulan görsel etiketler</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">DV, HDR, 10bit, 3D ve benzeri etiketleri gizler.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Tercih edilen ses etiketleri</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Atmos, TrueHD, DTS, AAC ve benzeri etiketleri önce sıralar.</string>
-    <string name="debrid_picker_required_audio_tags_title">Zorunlu ses etiketleri</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Atmos, TrueHD, DTS, AAC ve benzeri etiketleri zorunlu tutar.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Hariç tutulan ses etiketleri</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Seçilen ses etiketlerini gizler.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Tercih edilen kanallar</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Önce tercih edilen kanal düzenlerini sıralar.</string>
-    <string name="debrid_picker_required_audio_channels_title">Zorunlu kanallar</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Yalnızca seçilen kanal düzenlerini gösterir.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Hariç tutulan kanallar</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Seçilen kanal düzenlerini gizler.</string>
-    <string name="debrid_picker_preferred_encodes_title">Tercih edilen kodlamalar</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">AV1, HEVC, AVC ve benzeri kodlamaları önce sıralar.</string>
-    <string name="debrid_picker_required_encodes_title">Zorunlu kodlamalar</string>
-    <string name="debrid_picker_required_encodes_subtitle">AV1, HEVC, AVC ve benzeri kodlamaları zorunlu tutar.</string>
-    <string name="debrid_picker_excluded_encodes_title">Hariç tutulan kodlamalar</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Seçilen kodlamaları gizler.</string>
-    <string name="debrid_picker_preferred_languages_title">Tercih edilen diller</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Önce tercih edilen ses dillerini sıralar.</string>
-    <string name="debrid_picker_required_languages_title">Zorunlu diller</string>
-    <string name="debrid_picker_required_languages_subtitle">Yalnızca seçilen dillerin bulunduğu yayınları gösterir.</string>
-    <string name="debrid_picker_excluded_languages_title">Hariç tutulan diller</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Tüm dillerin hariç tutulduğu yayınları gizler.</string>
-    <string name="debrid_picker_required_release_groups_title">Zorunlu paylaşım grupları</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Yalnızca seçilen paylaşım gruplarını gösterir.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Hariç tutulan paylaşım grupları</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Seçilen paylaşım gruplarını gizler.</string>
 
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Herhangi</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d seçildi</item>
-        <item quantity="other">%d seçildi</item>
-    </plurals>
-    <string name="debrid_size_range_any">Herhangi</string>
-    <string name="debrid_size_range_up_to">%1$d GB\'a kadar</string>
-    <string name="debrid_size_range_min_plus">%1$d GB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$d GB</string>
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Bilinmiyor</string>
@@ -2330,23 +2030,6 @@
     <string name="external_playback_channel_description">Harici oynatıcıda oynatılırken uygulamanın açık kalmasını sağlar</string>
 
     <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Doğrudan Debrid Ayarları</string>
-    <string name="web_debrid_intro_title">Debrid yayınlarını özelleştirin</string>
-    <string name="web_debrid_intro_copy">Doğrudan Debrid sonuçlarında kullanılan yayın etiketlerini, filtreleri ve sıralamayı ayarlayın.</string>
-    <string name="web_debrid_tab_formatter">Biçimlendirici</string>
-    <string name="web_debrid_tab_rules">Filtreler ve Sıralama</string>
-    <string name="web_debrid_template_fields">Şablon alanları</string>
-    <string name="web_debrid_name_template">İsim Şablonu</string>
-    <string name="web_debrid_description_template">Açıklama Şablonu</string>
-    <string name="web_debrid_error_templates_required">Her iki şablonun da doldurulması zorunludur</string>
-    <string name="web_debrid_stream_rules">Yayın kuralları</string>
-    <string name="web_debrid_per_resolution">Çözünürlük Başına</string>
-    <string name="web_debrid_per_quality">Kalite Başına</string>
-    <string name="web_debrid_min_size_gb">Min Boyut GB</string>
-    <string name="web_debrid_max_size_gb">Maks Boyut GB</string>
-    <string name="web_debrid_restore_default">Varsayılana Sıfırla</string>
-    <string name="web_debrid_save_settings">Ayarları Kaydet</string>
-    <string name="web_debrid_status_load_error">Debrid ayarları yüklenemedi</string>
 
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Kaydediliyor…</string>
@@ -2516,19 +2199,6 @@
     <string name="error_server_ports_unavailable">Sunucu başlatılamadı. Tüm portlar kullanımda.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Lütfen geçerli bir URL girin</string>
-    <string name="plugin_error_add_repo">Depo eklenemedi: %1$s</string>
-    <string name="plugin_error_refresh">Yenilenemedi: %1$s</string>
-    <string name="plugin_error_test">Test başarısız: %1$s</string>
-    <string name="plugin_test_no_results">Sonuç bulunamadı</string>
-    <string name="plugin_test_found_streams">%1$d yayın bulundu</string>
-    <string name="plugin_repo_added_with_providers">%1$s, %2$d sağlayıcı ile eklendi</string>
-    <string name="plugin_repo_removed">Uzantı deposu kaldırıldı</string>
-    <string name="plugin_repo_refreshed">Uzantı deposu yenilendi</string>
-    <string name="plugin_repo_delete_confirm_title">Depo silinsin mi?</string>
-    <string name="plugin_repo_delete_confirm_message">Silmek istediğinizden emin misiniz?</string>
-    <string name="plugin_repo_delete_no">Hayır</string>
-    <string name="plugin_repo_delete_yes">Evet</string>
 
 
     <!-- General errors -->
@@ -2549,7 +2219,6 @@
 
     <!-- Player errors -->
     <string name="player_error_no_stream_url">Yayın URL\'si yok</string>
-    <string name="player_error_failed_start_torrent">Torrent başlatılamadı: %1$s</string>
     <string name="player_stream_error_invalid_external_url">Geçersiz harici URL</string>
     <string name="player_stream_error_open_external_link_failed">Harici bağlantı açılamadı</string>
     <string name="player_stream_error_invalid_url">Geçersiz yayın URL\'si</string>
@@ -2559,7 +2228,6 @@
     <string name="subtitle_style_weight">Kalınlık</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">Sürüm %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d B%2$d</string>
@@ -2941,17 +2609,6 @@
     <string name="playback_player_internal_desc">NuvioTV\'nin dahili oynatıcısını kullan</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
-    <string name="player_torrent_buffered_status">%1$s önbellekte · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peer · %2$d seed · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Eşlere bağlanılıyor…</string>
-    <string name="player_torrent_fetching_metadata">Torrent meta verileri alınıyor…</string>
-    <string name="player_torrent_preparing_stream">Torrent yayını hazırlanıyor…</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s indirildi · %2$s · %3$s</string>
-    <string name="player_torrent_starting_engine">P2P motoru başlatılıyor…</string>
-    <string name="player_torrent_rebuffer_status">%1$s yüklendi</string>
     <string name="player_track_audio_fallback">Ses %1$d</string>
     <string name="player_track_subtitle_fallback">Altyazı %1$d</string>
 
@@ -2967,7 +2624,6 @@
     <string name="player_error_initialize_failed">Oynatıcı başlatılamadı</string>
     <string name="player_error_mpv_surface_failed">libmpv yüzeyi başlatılamadı</string>
     <string name="player_error_mpv_playback_failed">libmpv oynatması başlatılamadı</string>
-    <string name="player_error_torrent">Torrent hatası: %1$s</string>
     <string name="player_error_playback_fallback">Oynatma hatası</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">Bu dosyada altyazı satırı bulunamadı.</string>
@@ -3058,7 +2714,6 @@
     <string name="network_error_unknown">Bilinmeyen bir hata oluştu</string>
     <string name="network_fast_error_script_path_missing">fast.com: betik yolu bulunamadı</string>
     <string name="network_fast_error_token_missing">fast.com: pakette token bulunamadı</string>
-    <string name="torrent_error_start_timeout">Torrent yayını %1$d saniye içinde başlamadı</string>
 
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">İngilizce</string>
@@ -3143,7 +2798,6 @@
     <string name="rewatch_prompt_dismiss">Hayır</string>
     <string name="advanced_hardware_bitmaps">Donanım görüntü kod çözme</string>
     <string name="advanced_hardware_bitmaps_subtitle">Kod çözülmüş görüntüleri yalnızca grafik belleğinde tut. Daha az RAM kullanır ancak yeni görüntülerin yüklenmesi zayıf GPU\'larda takılabilir.</string>
-    <string name="settings_usenet_subtitle">Sağlayıcılar, indeksleyiciler, oynatma ve tanılama</string>
     <string name="layout_trailer_subtitles">Fragman Altyazıları</string>
     <string name="layout_trailer_subtitles_sub">Mevcut olduğunda fragmanlarda tercih ettiğiniz altyazı dilinde altyazı göster.</string>
     <string name="layout_trailer_continue_in_details">Fragmanı Detaylarda Sürdür</string>
@@ -3154,10 +2808,6 @@
     <string name="player_finding_next_stream">Sonraki yayın aranıyor…</string>
     <string name="player_trying_next_stream">Sonraki yayın deneniyor (deneme %1$d)…</string>
     <string name="player_stream_fallback_exhausted">Başka çalışan yayın kalmadı. Başka bir kaynak seçin veya yeniden deneyin.</string>
-    <string name="usenet_builtin_addon_title">Yerleşik Usenet</string>
-    <string name="usenet_builtin_addon_desc">Kendi NNTP sağlayıcılarınızdan ve Newznab indeksleyicilerinizden gelen sonuçlar. Listede nerede görüneceklerini seçmek için taşıyın.</string>
-    <string name="usenet_fallback">Otomatik Usenet yedeği</string>
-    <string name="usenet_fallback_description">Bir Usenet yayını başarısız olursa, ayarladığınız deneme sınırına kadar sonraki Usenet kaynaklarını deneyin. Torrent ve diğer yayınlar asla otomatik geçmez.</string>
     <string name="autosync_status_title">Otomatik Eşitleme Durumu</string>
     <string name="autosync_status_synced">Eşitlendi</string>
     <string name="autosync_status_not_needed">Gerekli değil</string>

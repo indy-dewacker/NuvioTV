@@ -83,19 +83,6 @@ class SettingsStructureTest {
     }
 
     @Test
-    fun `a saved plugins-only autoplay source shows as installed addons`() {
-        assertEquals(
-            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
-            effectiveAutoPlaySource(StreamAutoPlaySource.ENABLED_PLUGINS_ONLY)
-        )
-        assertEquals(StreamAutoPlaySource.ALL_SOURCES, effectiveAutoPlaySource(StreamAutoPlaySource.ALL_SOURCES))
-        assertEquals(
-            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
-            effectiveAutoPlaySource(StreamAutoPlaySource.INSTALLED_ADDONS_ONLY)
-        )
-    }
-
-    @Test
     fun `integration sections are the hub plus the remaining integrations`() {
         assertEquals(
             listOf("Hub", "Tmdb", "AnimeSkip"),

@@ -200,8 +200,6 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Oppsett</string>
-    <string name="settings_plugins">Programtillegg</string>
-    <string name="settings_plugins_subtitle">Arkiver og leverandører</string>
     <string name="settings_integration">Integrasjoner</string>
     <string name="settings_playback">Avspilling</string>
     <string name="settings_network">Nettverkshastighet</string>
@@ -222,10 +220,8 @@
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Frakoblet</string>
     <string name="settings_debug">Feilsøking</string>
-    <string name="settings_plugins_section_subtitle">Administrer lagrer, leverandører og programtilleggstilstander</string>
     <string name="settings_account_section_subtitle">Kontostatus og synkroniseringsstatus</string>
     <string name="account_stat_addons">tillegg</string>
-    <string name="account_stat_plugins">programtillegg</string>
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">progresjon</string>
     <string name="account_stat_watched">sett</string>
@@ -346,7 +342,6 @@
     <string name="autoplay_threshold_min_sub">Fall tilbake når ingen outrotidsmerke eksisterer.</string>
     <string name="autoplay_scope_all">Alle kilder</string>
     <string name="autoplay_scope_addons">Bare installerte tillegg</string>
-    <string name="autoplay_scope_plugins">Bare aktiverte programtillegg</string>
     <string name="autoplay_scope">Autoavspill kildeomfang</string>
     <string name="autoplay_timeout_title">Strømvalgtidsavbrudd</string>
     <string name="autoplay_timeout_sub">Ventetid for tillegg før valg.</string>
@@ -354,8 +349,6 @@
     <string name="autoplay_timeout_unlimited">Ubegrenset</string>
     <string name="autoplay_allowed_addons">Tillatte tillegg</string>
     <string name="autoplay_all_addons">Alle installerte tillegg</string>
-    <string name="autoplay_allowed_plugins">Tillatte programtillegg</string>
-    <string name="autoplay_all_plugins">Alle aktiverte programtillegg</string>
     <string name="autoplay_regex_placeholder">Ingen mønster angitt. Eksempel: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex-mønster</string>
     <string name="autoplay_no_items">Ingen elementer tilgjengelig</string>
@@ -364,7 +357,6 @@
     <string name="autoplay_mode_regex_desc">Spill første kilde hvis tekst samsvarer med ditt regex-mønster.</string>
     <string name="autoplay_scope_all_desc">Autoavspill kan bruke både installerte tillegg og aktiverte programtillegg.</string>
     <string name="autoplay_scope_addons_desc">Autoavspill vurderer bare strømmer som kommer fra installerte tillegg.</string>
-    <string name="autoplay_scope_plugins_desc">Autoavspill vurderer bare strømmer som kommer fra aktiverte programtillegg.</string>
     <string name="autoplay_threshold_pct_desc">Vis etter avspillingsprosent når ingen outro-tidsstempel er tilgjengelig.</string>
     <string name="autoplay_threshold_min_desc">Vis dette mange minutter før episodens slutt når ingen outro-tidsstempel er tilgjengelig.</string>
     <string name="autoplay_regex_matches">Matches mot strømnavn/tittel/beskrivelse/tillegg/url. Eksempel: 4K|2160p|Remux</string>
@@ -552,13 +544,11 @@
     <string name="profile_name_placeholder">Profilnavn</string>
     <string name="profile_avatar_color">Avatarfarge</string>
     <string name="profile_use_primary_addons">Bruk primær profilens tillegg</string>
-    <string name="profile_use_primary_plugins">Bruk primær profilens programtillegg</string>
     <string name="profile_creating">Oppretter\u2026</string>
     <string name="profile_create_btn">Opprett</string>
     <string name="profile_confirm">Bekreft</string>
     <string name="profile_delete">Slett</string>
     <string name="profile_addons">tillegg</string>
-    <string name="profile_plugins">programtillegg</string>
     <string name="profile_choose_avatar">Velg avatar</string>
     <string name="profile_avatar_none_selected">Ingen avatar valgt</string>
     <string name="profile_avatar_focus_hint">Fokuser en avatar for å vise dens navn</string>
@@ -648,7 +638,6 @@
     <string name="stream_no_streams">Ingen strømmer funnet</string>
     <string name="stream_no_streams_hint">Prøv å installer flere tillegg for å finne strømmer</string>
     <string name="stream_finding_source">Finner strømkilde</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Ekstern</string>
     <string name="stream_player_picker_title">Hvilken spiller skal brukes?</string>
@@ -858,28 +847,6 @@
     <string name="sync_claim_pin_placeholder">Skriv inn PIN</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Bruker primær profilens programtillegg og kan ikke endres</string>
-    <string name="plugin_repositories_section">Depoter (%1$d)</string>
-    <string name="plugin_providers_section">Leverandører (%1$d)</string>
-    <string name="plugin_title">Programtillegg</string>
-    <string name="plugin_subtitle">Administrer lokale skrapere og leverandører</string>
-    <string name="plugin_add_repository">Legg til depot</string>
-    <string name="plugin_add_btn">Legg til</string>
-    <string name="plugin_manage_from_phone_title">Administrer fra telefon</string>
-    <string name="plugin_manage_from_phone_subtitle">Skann en QR-kode for å legge til eller fjerne depoter fra telefonen din</string>
-    <string name="plugin_qr_instruction">Skann med telefonen din for å administrere depoter</string>
-    <string name="plugin_qr_close">Lukk</string>
-    <string name="plugin_confirm_title">Bekreft depotendringer</string>
-    <string name="plugin_confirm_subtitle">Følgende endringer ble gjort fra telefonen din:</string>
-    <string name="plugin_confirm_added">Lagt til:</string>
-    <string name="plugin_confirm_removed">Fjernet:</string>
-    <string name="plugin_confirm_no_changes">Ingen endringer oppdaget</string>
-    <string name="plugin_confirm_total">Totalt depoter: %1$d</string>
-    <string name="plugin_confirm_reject">Avvis</string>
-    <string name="plugin_confirm_confirm">Bekreft</string>
-    <string name="plugin_updated_format">Oppdatert: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Testresultater (%1$d strømmer)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Hvem er det som ser?</string>
@@ -946,11 +913,6 @@
     <string name="addon_catalogs_types">Kataloger: %1$d - Typer: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... og %1$d mer</string>
-    <string name="plugin_providers_count">%1$d leverandører</string>
-    <string name="plugin_enabled">Aktivert</string>
-    <string name="plugin_disabled">Deaktivert</string>
-    <string name="plugin_no_repos">Ingen depoter lagt til ennå.\nLegg til et depot for å komme i gang.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Rediger profil %1$d</string>

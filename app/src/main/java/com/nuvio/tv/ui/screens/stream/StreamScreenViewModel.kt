@@ -438,7 +438,7 @@ class StreamScreenViewModel @Inject constructor(
                     contentKey = streamCacheKey,
                     maxAgeMs = playerSettings.streamReuseLastLinkCacheHours * 60L * 60L * 1000L
                 )
-                if (cached != null && cached.nzbUrl == null && cached.url.isNotBlank()) {
+                if (cached != null && cached.url.isNotBlank()) {
                     autoPlayHandledForSession = true
                     resolvedAutoPlayTarget = true
                     val showOverlay = playerSettings.playerPreference == PlayerPreference.EXTERNAL
@@ -450,8 +450,6 @@ class StreamScreenViewModel @Inject constructor(
                                 streamName = cached.streamName,
                                 year = cached.year ?: year,
                                 isExternal = false,
-                                isTorrent = false,
-                                infoHash = null,
                                 ytId = null,
                                 headers = cached.headers,
                                 contentId = contentId ?: videoId.substringBefore(":"),
@@ -583,7 +581,6 @@ class StreamScreenViewModel @Inject constructor(
                         source = playerSettings.streamAutoPlaySource,
                         installedAddonNames = installedAddonOrder.toSet(),
                         selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
-                        selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
                         preferredBingeGroup = persistedBingeGroup,
                         preferBingeGroupInSelection = true,
                         bingeGroupOnly = true
@@ -607,7 +604,6 @@ class StreamScreenViewModel @Inject constructor(
                         source = playerSettings.streamAutoPlaySource,
                         installedAddonNames = installedAddonOrder.toSet(),
                         selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
-                        selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
                         preferredBingeGroup = persistedBingeGroup,
                         preferBingeGroupInSelection = persistedBingeGroup != null
                     )
@@ -749,7 +745,6 @@ class StreamScreenViewModel @Inject constructor(
                                     source = playerSettings.streamAutoPlaySource,
                                     installedAddonNames = installedAddonOrder.toSet(),
                                     selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
-                                    selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
                                     preferredBingeGroup = persistedBingeGroup,
                                     preferBingeGroupInSelection = true,
                                     bingeGroupOnly = true
@@ -1361,8 +1356,6 @@ class StreamScreenViewModel @Inject constructor(
             streamName = stream.name ?: stream.addonName,
             year = year,
             isExternal = stream.isExternal(),
-            isTorrent = false,
-            infoHash = null,
             ytId = stream.ytId,
             headers = stream.behaviorHints?.proxyHeaders?.request,
             contentId = contentId ?: videoId.substringBefore(":"),  // Use explicit contentId or extract from videoId
@@ -1402,8 +1395,6 @@ class StreamScreenViewModel @Inject constructor(
                     filename = playbackInfo.filename,
                     videoHash = playbackInfo.videoHash,
                     videoSize = playbackInfo.videoSize,
-                    infoHash = playbackInfo.infoHash,
-                    fileIdx = playbackInfo.fileIdx,
                     bingeGroup = playbackInfo.bingeGroup,
                     contentLanguage = contentLanguage,
                     year = year,
@@ -1756,8 +1747,6 @@ data class StreamPlaybackInfo(
     val streamName: String,
     val year: String?,
     val isExternal: Boolean,
-    val isTorrent: Boolean,
-    val infoHash: String?,
     val ytId: String?,
     val headers: Map<String, String>?,
     // Watch progress metadata
@@ -1779,7 +1768,6 @@ data class StreamPlaybackInfo(
     val addonName: String? = null,
     val addonLogo: String? = null,
     val streamDescription: String? = null,
-    val fileIdx: Int? = null,
     val sources: List<String>? = null,
     val contentLanguage: String? = null,
     val audioDelayMs: Int? = null,

@@ -896,11 +896,6 @@ private fun PlaybackNavHost(
                     nullable = true
                     defaultValue = null
                 },
-                navArgument("cloudSessionToken") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
                 navArgument("launchStartedAtMs") {
                     type = NavType.StringType
                     nullable = true

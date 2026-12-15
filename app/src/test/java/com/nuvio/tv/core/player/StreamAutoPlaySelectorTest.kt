@@ -49,7 +49,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA", "AddonB"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "same-group",
             preferBingeGroupInSelection = true
         )
@@ -79,7 +78,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA", "AddonB"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "missing-group",
             preferBingeGroupInSelection = true
         )
@@ -104,10 +102,9 @@ class StreamAutoPlaySelectorTest {
             streams = listOf(filteredOutAddonMatch, allowedPluginMatch),
             mode = StreamAutoPlayMode.FIRST_STREAM,
             regexPattern = "",
-            source = StreamAutoPlaySource.ENABLED_PLUGINS_ONLY,
+            source = StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
             installedAddonNames = setOf("AddonFilteredOut"),
             selectedAddons = emptySet(),
-            selectedPlugins = setOf("PluginAllowed"),
             preferredBingeGroup = "same-group",
             preferBingeGroupInSelection = true
         )
@@ -135,7 +132,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA", "AddonB"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "unmatched-group",
             preferBingeGroupInSelection = true
         )
@@ -163,7 +159,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA", "AddonB"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "   ",
             preferBingeGroupInSelection = true
         )
@@ -188,7 +183,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "same-group",
             preferBingeGroupInSelection = true
         )
@@ -212,7 +206,6 @@ class StreamAutoPlaySelectorTest {
             source = StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
             installedAddonNames = setOf("ExampleAddon"),
             selectedAddons = emptySet(),
-            selectedPlugins = emptySet(),
             preferredBingeGroup = "local-plugin-example-plugin|480",
             preferBingeGroupInSelection = true
         )
@@ -230,8 +223,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         assertEquals(link, selected)
@@ -247,8 +239,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         assertEquals(link, selected)
@@ -264,8 +255,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         assertNull(selected)
@@ -288,8 +278,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         if (AppFeaturePolicy.youTubeTrailerPlaybackEnabled) {
@@ -311,8 +300,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         assertEquals(direct, selected)
@@ -329,8 +317,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "youtube",
             source = StreamAutoPlaySource.ALL_SOURCES,
             installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
+            selectedAddons = emptySet()
         )
 
         if (AppFeaturePolicy.youTubeTrailerPlaybackEnabled) {
@@ -341,43 +328,7 @@ class StreamAutoPlaySelectorTest {
     }
 
     @Test
-    fun `first stream skips a torrent-only stream and picks the addon http stream`() {
-        val torrent = stream(addonName = "AddonA", name = "Torrent", infoHash = "abc123")
-        val http = stream(addonName = "AddonA", url = "https://cdn.example/a.mkv", name = "1080p")
-
-        val selected = StreamAutoPlaySelector.selectAutoPlayStream(
-            streams = listOf(torrent, http),
-            mode = StreamAutoPlayMode.FIRST_STREAM,
-            regexPattern = "",
-            source = StreamAutoPlaySource.ALL_SOURCES,
-            installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = emptySet()
-        )
-
-        assertEquals(http, selected)
-    }
-
-    @Test
-    fun `a saved plugins-only source picks as installed addons only`() {
-        val addon = stream(addonName = "AddonA", url = "https://cdn.example/a.mkv")
-        val other = stream(addonName = "Other", url = "https://cdn.example/b.mkv")
-
-        val selected = StreamAutoPlaySelector.selectAutoPlayStream(
-            streams = listOf(other, addon),
-            mode = StreamAutoPlayMode.FIRST_STREAM,
-            regexPattern = "",
-            source = StreamAutoPlaySource.ENABLED_PLUGINS_ONLY,
-            installedAddonNames = setOf("AddonA"),
-            selectedAddons = emptySet(),
-            selectedPlugins = setOf("Other")
-        )
-
-        assertEquals(addon, selected)
-    }
-
-    @Test
-    fun `selected addons still scope installed addon streams and ignore selected plugins`() {
+    fun `selected addons still scope installed addon streams`() {
         val a = stream(addonName = "AddonA", url = "https://cdn.example/a.mkv")
         val b = stream(addonName = "AddonB", url = "https://cdn.example/b.mkv")
 
@@ -387,8 +338,7 @@ class StreamAutoPlaySelectorTest {
             regexPattern = "",
             source = StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
             installedAddonNames = setOf("AddonA", "AddonB"),
-            selectedAddons = setOf("AddonB"),
-            selectedPlugins = setOf("AddonA")
+            selectedAddons = setOf("AddonB")
         )
 
         assertEquals(b, selected)
@@ -409,7 +359,6 @@ class StreamAutoPlaySelectorTest {
         url: String? = null,
         name: String? = null,
         bingeGroup: String? = null,
-        infoHash: String? = null,
         ytId: String? = null,
         externalUrl: String? = null,
         filename: String? = null
@@ -419,8 +368,6 @@ class StreamAutoPlaySelectorTest {
         description = null,
         url = url,
         ytId = ytId,
-        infoHash = infoHash,
-        fileIdx = null,
         externalUrl = externalUrl,
         behaviorHints = StreamBehaviorHints(
             notWebReady = null,

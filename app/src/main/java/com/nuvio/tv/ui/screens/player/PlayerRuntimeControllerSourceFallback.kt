@@ -104,9 +104,7 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
                 streams = sources.sourceAllStreams,
                 settings = settings,
                 installedAddonNames = installedAddonNames,
-                triedKeys = sourceFallbackTriedKeys,
-                failedAddonName = failedAddonName,
-                failedInfoHash = null
+                triedKeys = sourceFallbackTriedKeys
             )
             if (next == null) {
                 val searchDone = !sources.isLoadingSourceStreams &&
@@ -157,28 +155,20 @@ internal fun nextSourceFallbackCandidate(
     streams: List<Stream>,
     settings: PlayerSettings,
     installedAddonNames: Set<String>,
-    triedKeys: Set<String>,
-    failedAddonName: String?,
-    failedInfoHash: String?
+    triedKeys: Set<String>
 ): Stream? {
-    val untried = streams.filterNot { stream ->
-        stream.sourceFallbackKey() in triedKeys ||
-            (failedInfoHash != null && stream.addonName == failedAddonName &&
-                stream.getEffectiveInfoHash().equals(failedInfoHash, ignoreCase = true))
-    }
+    val untried = streams.filterNot { stream -> stream.sourceFallbackKey() in triedKeys }
     return StreamAutoPlaySelector.selectAutoPlayStream(
         streams = untried,
         mode = settings.streamAutoPlayMode,
         regexPattern = settings.streamAutoPlayRegex,
         source = settings.streamAutoPlaySource,
         installedAddonNames = installedAddonNames,
-        selectedAddons = settings.streamAutoPlaySelectedAddons,
-        selectedPlugins = settings.streamAutoPlaySelectedPlugins
+        selectedAddons = settings.streamAutoPlaySelectedAddons
     )
 }
 
 /** Identifies a source across fresh, prepared and resolved copies of the same stream. */
 internal fun Stream.sourceFallbackKey(): String =
-    getEffectiveInfoHash()?.lowercase()?.let { hash -> "torrent:$addonName:$hash:${getEffectiveFileIdx() ?: -1}" }
-        ?: getStreamUrl()?.let { url -> "url:$url" }
+    getStreamUrl()?.let { url -> "url:$url" }
         ?: "meta:$addonName:${name.orEmpty()}:${description.orEmpty()}"

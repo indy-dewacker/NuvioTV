@@ -56,7 +56,6 @@ class ServerPlaybackTest {
         assertEquals("Fake · Box", stream.addonName)
         assertEquals(ServerPlaybackTarget(ServerItemRef(harness.connection.id, "42"), "src-42"), stream.serverTarget)
         assertNull(stream.getStreamUrl())
-        assertFalse(stream.isTorrent())
         assertEquals("item-42.mkv", stream.behaviorHints?.filename)
     }
 
@@ -103,8 +102,7 @@ class ServerPlaybackTest {
             regexPattern = "",
             source = StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
             installedAddonNames = emptySet(),
-            selectedAddons = emptySet(),
-            selectedPlugins = setOf("Some plugin")
+            selectedAddons = emptySet()
         )
         assertEquals(stream, selected)
     }

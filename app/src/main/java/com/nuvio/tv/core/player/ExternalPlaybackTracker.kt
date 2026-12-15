@@ -390,8 +390,6 @@ class ExternalPlaybackTracker @Inject constructor(
         subtitles: List<SubtitleInput>? = null,
         autoLaunch: Boolean = false,
         nextEpisodeSnapshot: ExternalNextEpisodeSnapshot? = null,
-        // shortcut: ignored, kept so LibraryViewModel still compiles; remove with the final "Delete the source engines" ticket.
-        cloudSessionToken: String? = null,
         context: Context
     ): Boolean {
         if (shouldCancelPendingAutoLaunch(autoLaunch)) {

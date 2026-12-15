@@ -328,10 +328,6 @@
     <string name="licenses_attributions_nuvio_body">Kildekode og licensvilkår er tilgængelige i projektets repository. Licenseret under GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio bruger TMDB API til film- og TV-metadata, artwork, trailere, cast, produktionsdetaljer, samlinger og anbefalinger. Dette produkt bruger TMDB API, men er ikke godkendt eller certificeret af TMDB.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio forbinder til Premiumize til kontoautentificering, adgang til cloudbibliotek, cache-tjek og cloud-afspilningsfunktioner. Nuvio er ikke tilknyttet eller godkendt af Premiumize.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio forbinder til TorBox til kontoautentificering, adgang til cloudbibliotek, cache-tjek og cloud-afspilningsfunktioner. Nuvio er ikke tilknyttet eller godkendt af TorBox.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio bruger IntroDB API til fællesskabsleverede intro-, recap-, credits- og preview-tidsstempler brugt af spring-over-kontrolelementer. Nuvio er ikke tilknyttet eller godkendt af IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -349,9 +345,6 @@
     <string name="settings_content_discovery">Indhold &amp; Opdagelse</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, kataloger og opdagelseskilder</string>
     <string name="settings_content_discovery_addons_subtitle">Administrer add-ons, katalogrækkefølge og samlinger</string>
-    <string name="settings_content_discovery_plugins_subtitle">Administrer repositories og stream-udbydere</string>
-    <string name="settings_plugins">Plugins</string>
-    <string name="settings_plugins_subtitle">Repositories og udbydere</string>
     <string name="settings_integration">Integrationer</string>
     <string name="settings_playback">Afspilning</string>
     <string name="settings_network">Netværkshastighed</string>
@@ -380,8 +373,6 @@
     <string name="essential_autoplay_next_episode">Autoafspil næste afsnit</string>
     <string name="essential_autoplay_next_episode_subtitle">Fortsæt til næste afsnit, når en stream er færdig.</string>
     <string name="external_auto_next_loading">Indlæser næste afsnit…</string>
-    <string name="essential_p2p_streams">P2P-streams</string>
-    <string name="essential_p2p_streams_subtitle">Tillad peer-to-peer-streamkilder.</string>
     <string name="essential_subtitle_language_subtitle">Foretrukket undertekstsprog.</string>
     <string name="essential_audio_language_subtitle">Foretrukket lydsprog.</string>
     <!-- Account / sign-in error messages -->
@@ -453,17 +444,14 @@
     <string name="advanced_remember_last_profile">Husk seneste profil</string>
     <string name="advanced_remember_last_profile_subtitle">Husk senest valgte profil ved opstart</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_plugins_section_subtitle">Administrer repositories, udbydere og plugintilstande</string>
     <string name="settings_account_section_subtitle">Konto- og synkroniseringsstatus</string>
     <string name="account_stat_addons">addons</string>
-    <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">fremskridt</string>
     <string name="account_stat_watched">set</string>
     <string name="settings_integrations_section">Integrationer</string>
     <string name="settings_tmdb_subtitle">Kontrol af metadataberigelse</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro spring-over-tidsstempler</string>
-    <string name="settings_debrid_subtitle">Eksperimentelle cloud-kontokilder</string>
 
     <string name="playback_title">Afspilningsindstillinger</string>
     <string name="playback_subtitle">Konfigurer videoafspilning og undertekstindstillinger</string>
@@ -666,7 +654,6 @@
     <string name="autoplay_threshold_min_sub">Fallback når der ikke findes noget outro-tidsstempel.</string>
     <string name="autoplay_scope_all">Alle kilder</string>
     <string name="autoplay_scope_addons">Kun installerede addons</string>
-    <string name="autoplay_scope_plugins">Kun aktiverede plugins</string>
     <string name="autoplay_scope">Omfang for autoplay-kilder</string>
     <string name="autoplay_timeout_title">Timeout for streamvalg</string>
     <string name="autoplay_timeout_sub">Ventetid for addons før valg.</string>
@@ -674,8 +661,6 @@
     <string name="autoplay_timeout_unlimited">Ubegrænset</string>
     <string name="autoplay_allowed_addons">Tilladte addons</string>
     <string name="autoplay_all_addons">Alle installerede addons</string>
-    <string name="autoplay_allowed_plugins">Tilladte plugins</string>
-    <string name="autoplay_all_plugins">Alle aktiverede plugins</string>
     <string name="autoplay_regex_placeholder">Intet mønster angivet. Eksempel: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex-mønster</string>
     <string name="autoplay_no_items">Ingen elementer tilgængelige</string>
@@ -684,7 +669,6 @@
     <string name="autoplay_mode_regex_desc">Afspil første kilde hvis tekst matcher dit regex-mønster.</string>
     <string name="autoplay_scope_all_desc">Automatisk afspilning kan bruge både installerede addons og aktiverede plugins.</string>
     <string name="autoplay_scope_addons_desc">Automatisk afspilning tager kun streams fra dine installerede addons i betragtning.</string>
-    <string name="autoplay_scope_plugins_desc">Automatisk afspilning tager kun streams fra aktiverede plugins i betragtning.</string>
     <string name="autoplay_threshold_pct_desc">Vis efter afspilningsprocent når intet outro-tidsstempel er tilgængeligt.</string>
     <string name="autoplay_threshold_min_desc">Vis dette antal minutter før episodens afslutning når intet outro-tidsstempel er tilgængeligt.</string>
     <string name="autoplay_regex_matches">Matcher mod stream-navn/titel/beskrivelse/addon/url. Eksempel: 4K|2160p|Remux</string>
@@ -806,135 +790,10 @@
 
 
 
-    <string name="debrid_title">Tilknyttede tjenester</string>
-    <string name="debrid_subtitle">Tilknyt konti for links og adgang til bibliotek</string>
-    <string name="debrid_experimental_notice">Disse integrationer er eksperimentelle og kan blive bevaret, ændret eller fjernet senere.</string>
-    <string name="debrid_cloud_library">Cloudbibliotek</string>
-    <string name="debrid_cloud_library_description">Gennemse og afspil filer, der allerede findes i dine tilknyttede konti.</string>
-    <string name="debrid_enable_title">Aktivér afspilbare links</string>
-    <string name="debrid_enable_subtitle">Bed en tilknyttet tjeneste om afspilbare links, når et resultat kræver det. Dette kan tilføje elementet til den pågældende tjeneste.</string>
-    <string name="debrid_resolve_with">Brug tjeneste</string>
-    <string name="debrid_resolve_with_description">Vælg hvilken tilknyttet konto der håndterer afspilbare links.</string>
-    <string name="debrid_add_key_first">Tilknyt en konto først.</string>
-    <string name="debrid_section_account">Konti</string>
-    <string name="debrid_section_instant_playback">Linkforberedelse</string>
-    <string name="debrid_section_filters">Filtre &amp; Sortering</string>
-    <string name="debrid_section_formatting">Formatering</string>
-    <string name="debrid_provider_title">Udbyder</string>
-    <string name="debrid_provider_subtitle">Yderligere udbydere tilføjes senere</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Tilknyt din Torbox-konto.</string>
-    <string name="debrid_provider_description">Tilknyt din %1$s-konto.</string>
-    <string name="debrid_provider_device_description">Tilknyt din %1$s-konto i browseren.</string>
-    <string name="debrid_api_key_dialog_title">%1$s API-nøgle</string>
-    <string name="debrid_api_key_dialog_subtitle">Indtast din %1$s API-nøgle.</string>
-    <string name="debrid_api_key_dialog_placeholder">Indtast %1$s API-nøgle</string>
-    <string name="debrid_dialog_title">Torbox API-nøgle</string>
-    <string name="debrid_dialog_subtitle">Indtast din Torbox API-nøgle.</string>
-    <string name="debrid_dialog_placeholder">Indtast Torbox API-nøgle</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API-token</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Påkrævet for lokal Real-Debrid-linkopløsning</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API-token</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Indtast din Real-Debrid API-token til Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Indtast Real-Debrid API-token</string>
-    <string name="debrid_not_set">Ikke angivet</string>
-    <string name="debrid_connected">Tilknyttet</string>
-    <string name="debrid_connect_provider">Tilknyt %1$s</string>
-    <string name="debrid_disconnect_provider">Afbryd %1$s</string>
     <string name="debrid_disconnect">Afbryd</string>
-    <string name="debrid_device_auth_connected">%1$s er tilknyttet på denne enhed.</string>
-    <string name="debrid_device_auth_starting">Starter sikker login...</string>
-    <string name="debrid_device_auth_instructions">Scan QR-koden og indtast denne kode for at godkende Nuvio.</string>
-    <string name="debrid_device_auth_code_copied">Kode kopieret.</string>
-    <string name="debrid_device_auth_waiting">Venter på godkendelse...</string>
-    <string name="debrid_device_auth_failed">Kunne ikke starte login.</string>
-    <string name="debrid_device_auth_missing_configuration">Denne loginmetode er ikke konfigureret i dette build.</string>
-    <string name="debrid_device_auth_expired">Denne kode er udløbet. Prøv igen.</string>
-    <string name="debrid_key_invalid">Kunne ikke validere denne API-nøgle.</string>
-    <string name="debrid_invalid_torbox_api_key">Kunne ikke validere denne API-nøgle.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Kunne ikke validere denne API-nøgle.</string>
-    <string name="debrid_prepare_instant_playback">Forbered links</string>
-    <string name="debrid_prepare_instant_playback_description">Løs afspilbare links op, inden afspilningen starter.</string>
-    <string name="debrid_prepare_stream_count">Links der skal forberedes</string>
-    <string name="debrid_prepare_stream_count_warning">Brug et lavere antal, når det er muligt. Tilknyttede tjenester kan begrænse, hvor mange links der kan løses op i en given periode. Åbning af en film eller et afsnit kan tælle mod disse grænser, selv hvis du ikke trykker på Afspil, fordi links forberedes på forhånd.</string>
-    <string name="debrid_prepare_count_one">1 link</string>
-    <string name="debrid_prepare_count_many">%1$d links</string>
-    <string name="debrid_stream_max_results_title">Maks. resultater</string>
-    <string name="debrid_stream_max_results_subtitle">Begræns, hvor mange Direct Debrid-kilder der vises.</string>
-    <string name="debrid_stream_max_results_all">Alle streams</string>
-    <string name="debrid_stream_max_results_count">%1$d streams</string>
-    <string name="debrid_stream_sort_title">Sortér resultater</string>
-    <string name="debrid_stream_sort_subtitle">Vælg hvordan resultater sorteres.</string>
-    <string name="debrid_stream_sort_original">Oprindelig rækkefølge</string>
-    <string name="debrid_stream_sort_best_quality">Bedste kvalitet først</string>
-    <string name="debrid_stream_sort_largest">Størst først</string>
-    <string name="debrid_stream_sort_smallest">Mindst først</string>
-    <string name="debrid_stream_sort_best_audio">Bedste lyd først</string>
-    <string name="debrid_stream_sort_language">Sprog først</string>
-    <string name="debrid_stream_sort_default">Oprindelig rækkefølge</string>
-    <string name="debrid_stream_sort_quality">Bedste kvalitet først</string>
-    <string name="debrid_stream_sort_size_desc">Størst først</string>
-    <string name="debrid_stream_sort_size_asc">Mindst først</string>
-    <string name="debrid_stream_min_quality_title">Minimumskvalitet</string>
-    <string name="debrid_stream_min_quality_subtitle">Skjul kilder under den valgte opløsning.</string>
-    <string name="debrid_stream_min_quality_any">Enhver kvalitet</string>
-    <string name="debrid_stream_min_quality_720">720p og derover</string>
-    <string name="debrid_stream_min_quality_1080">1080p og derover</string>
-    <string name="debrid_stream_min_quality_2160">Kun 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Vis, skjul eller kræv Dolby Vision-kilder.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Vis, skjul eller kræv HDR-kilder.</string>
-    <string name="debrid_stream_feature_any">Alle</string>
-    <string name="debrid_stream_feature_exclude">Skjul</string>
-    <string name="debrid_stream_feature_only">Kun</string>
-    <string name="debrid_stream_codec_title">Codec</string>
-    <string name="debrid_stream_codec_subtitle">Filtrer kilder efter videocodec.</string>
-    <string name="debrid_stream_codec_any">Alle codecs</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Grænse pr. opløsning</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Begræns gentagne 2160p-, 1080p- og 720p-resultater efter sortering.</string>
-    <string name="debrid_stream_per_quality_limit_title">Grænse pr. kvalitet</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Begræns gentagne BluRay-, WEB-DL- og REMUX-resultater efter sortering.</string>
-    <string name="debrid_stream_size_range_title">Størrelsesinterval</string>
-    <string name="debrid_stream_size_range_subtitle">Filtrer streams efter filstørrelse.</string>
-    <string name="debrid_stream_resolutions_preferred">Foretrukne opløsninger</string>
-    <string name="debrid_stream_resolutions_required">Påkrævede opløsninger</string>
-    <string name="debrid_stream_resolutions_excluded">Udelukkede opløsninger</string>
-    <string name="debrid_stream_qualities_preferred">Foretrukne kvaliteter</string>
-    <string name="debrid_stream_qualities_required">Påkrævede kvaliteter</string>
-    <string name="debrid_stream_qualities_excluded">Udelukkede kvaliteter</string>
-    <string name="debrid_stream_visual_tags_preferred">Foretrukne visuelle tags</string>
-    <string name="debrid_stream_visual_tags_required">Påkrævede visuelle tags</string>
-    <string name="debrid_stream_visual_tags_excluded">Udelukkede visuelle tags</string>
-    <string name="debrid_stream_audio_tags_preferred">Foretrukne lydtags</string>
-    <string name="debrid_stream_audio_tags_required">Påkrævede lydtags</string>
-    <string name="debrid_stream_audio_tags_excluded">Udelukkede lydtags</string>
-    <string name="debrid_stream_channels_preferred">Foretrukne kanaler</string>
-    <string name="debrid_stream_channels_required">Påkrævede kanaler</string>
-    <string name="debrid_stream_channels_excluded">Udelukkede kanaler</string>
-    <string name="debrid_stream_encodes_preferred">Foretrukne encodes</string>
-    <string name="debrid_stream_encodes_required">Påkrævede encodes</string>
-    <string name="debrid_stream_encodes_excluded">Udelukkede encodes</string>
-    <string name="debrid_stream_languages_preferred">Foretrukne sprog</string>
-    <string name="debrid_stream_languages_required">Påkrævede sprog</string>
-    <string name="debrid_stream_languages_excluded">Udelukkede sprog</string>
-    <string name="debrid_stream_release_groups_required">Påkrævede udgivelsesgrupper</string>
-    <string name="debrid_stream_release_groups_excluded">Udelukkede udgivelsesgrupper</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Indtast én gruppe pr. linje.</string>
 
-    <string name="debrid_formatter_title">Webeditor</string>
-    <string name="debrid_formatter_subtitle">Konfigurér kildevisning, filtre og sortering fra en anden enhed.</string>
-    <string name="debrid_formatter_configure">Åbn webeditor</string>
-    <string name="debrid_formatter_reset_title">Nulstil formatering</string>
-    <string name="debrid_formatter_reset_subtitle">Gendan standardformatering af kilder.</string>
-    <string name="debrid_formatter_qr_instruction">Scan denne QR-kode på din telefon for at konfigurere Debrid-kildeindstillinger.</string>
     <string name="settings_stream_badges_section">Fusion Style</string>
     <string name="settings_stream_size_badges_title">Størrelsesbadges</string>
     <string name="settings_stream_size_badges_description">Vis størrelsesbadges i streamresultater og afspillerens kildevisning.</string>
@@ -1070,13 +929,11 @@
     <string name="profile_name_placeholder">Profilnavn</string>
     <string name="profile_avatar_color">Avatar-farve</string>
     <string name="profile_use_primary_addons">Brug primærprofilens addons</string>
-    <string name="profile_use_primary_plugins">Brug primærprofilens plugins</string>
     <string name="profile_creating">Opretter\u2026</string>
     <string name="profile_create_btn">Opret</string>
     <string name="profile_confirm">Bekræft</string>
     <string name="profile_delete">Slet</string>
     <string name="profile_addons">addons</string>
-    <string name="profile_plugins">plugins</string>
     <string name="profile_choose_avatar">Vælg avatar</string>
     <string name="profile_custom_avatar_web_panel_note">Brugerdefinerede avatar-URL\'er kan konfigureres fra Nuvio-webpanelet.</string>
     <string name="profile_avatar_none_selected">Ingen avatar valgt</string>
@@ -1189,23 +1046,11 @@
     <string name="stream_no_streams">Ingen streams fundet</string>
     <string name="stream_no_streams_hint">Prøv at installere flere addons for at finde streams</string>
     <string name="stream_finding_source">Finder stream-kilde</string>
-    <string name="debrid_resolving_stream">Løser debrid-stream op</string>
-    <string name="debrid_stale_stream">Dette Debrid-resultat er udløbet. Opdaterer streams.</string>
-    <string name="debrid_missing_api_key">Tilføj en Debrid API-nøgle i Indstillinger.</string>
-    <string name="debrid_not_cached">Ikke cachet på denne tjeneste.</string>
-    <string name="debrid_resolution_failed">Kunne ikke løse denne Debrid-stream op.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P-streaming</string>
     <string name="p2p_consent_body">Denne stream bruger peer-to-peer (P2P)-teknologi. Ved at aktivere P2P anerkender og accepterer du, at:\n\n\u2022 Din IP-adresse vil være synlig for andre peers i netværket\n\u2022 Du er eneansvarlig for det indhold, du tilgår\n\u2022 Du bekræfter, at du har den lovlige ret til at streame dette indhold i din jurisdiktion\n\u2022 Nuvio hoster, distribuerer eller kontrollerer ikke noget P2P-indhold\n\u2022 Nuvio er ikke ansvarlig for eventuelle juridiske konsekvenser som følge af din brug af P2P-streaming\n\nDu bruger denne funktion udelukkende på eget ansvar. P2P kan deaktiveres når som helst i Indstillinger.</string>
     <string name="p2p_consent_enable">Aktivér P2P</string>
     <string name="p2p_consent_cancel">Annullér</string>
-    <string name="settings_p2p_title">P2P-streaming</string>
-    <string name="settings_p2p_subtitle">Tillad peer-to-peer (torrent)-streams</string>
-    <string name="settings_p2p_hide_stats_title">Skjul torrent-statistik</string>
-    <string name="settings_p2p_hide_stats_subtitle">Skjul buffer, seeds, peers og downloadhastighed under indlæsning og afspilning</string>
-    <string name="p2p_download_title">Downloader P2P-motor</string>
-    <string name="p2p_download_subtitle">Dette er en engangsdownload, der kræves til P2P-streaming.</string>
     <string name="stream_type_external">Ekstern</string>
     <string name="stream_player_picker_title">Hvilken afspiller skal bruges?</string>
     <string name="stream_player_internal">Intern</string>
@@ -1475,38 +1320,8 @@
     <string name="library_list_edit_dialog_title">Rediger liste</string>
     <string name="library_sync_btn">Synkroniser</string>
     <string name="library_syncing_btn">Synkroniserer\u2026</string>
-    <string name="cloud_library_connect_action">Tilslut konto</string>
-    <string name="cloud_library_connect_message">Tilslut en konto i indstillingerne for Tilsluttede tjenester for at gennemse afspilbare filer fra dit cloud-bibliotek.</string>
-    <string name="cloud_library_connect_title">Ingen cloud-konto tilsluttet</string>
-    <string name="cloud_library_disabled_action">Åbn Tilsluttede tjenester</string>
-    <string name="cloud_library_disabled_message">Slå Cloud-bibliotek til i indstillingerne for Tilsluttede tjenester for at gennemse filer fra tilsluttede konti.</string>
-    <string name="cloud_library_disabled_title">Cloud-bibliotek er slået fra</string>
-    <string name="cloud_library_empty_message">Ingen afspilbare cloud-filer matcher de aktuelle filtre.</string>
-    <string name="cloud_library_empty_title">Intet her endnu</string>
-    <string name="cloud_library_file_picker_title">Vælg en fil at afspille</string>
-    <string name="cloud_library_load_failed">Kunne ikke indlæse %1$s cloud-bibliotek</string>
-    <string name="cloud_library_no_files_message">Dette element har ingen afspilbar videofil.</string>
-    <string name="cloud_library_no_files_title">Ingen afspilbare filer</string>
-    <string name="cloud_library_no_playable_files">Ingen afspilbare filer</string>
-    <string name="cloud_library_one_playable_file">1 afspilbar fil</string>
-    <string name="cloud_library_opening">Åbner\u2026</string>
-    <string name="cloud_library_play_failed">Kunne ikke afspille denne cloud-fil.</string>
-    <string name="cloud_library_play_file">Afspil fil</string>
-    <string name="cloud_library_playable_file_count">%1$d afspilbare filer</string>
-    <string name="cloud_library_provider_all">Alle</string>
-    <string name="cloud_library_refresh">Opdater cloud-bibliotek</string>
-    <string name="cloud_library_select_provider">Vælg udbyder</string>
-    <string name="cloud_library_select_type">Vælg type</string>
-    <string name="cloud_library_status_ready">Klar til afspilning</string>
-    <string name="cloud_library_type_all">Alle</string>
-    <string name="cloud_library_type_torrents">Torrents</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Filer</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">Cloud-bibliotek er ikke tilgængeligt for %1$s.</string>
-    <string name="cloud_library_error_disabled">Cloud-bibliotek er deaktiveret.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Indlæser\u2026</string>
@@ -1567,51 +1382,6 @@
     <string name="sync_claim_pin_placeholder">Indtast PIN-kode</string>
     <string name="sync_claim_linking">Tilknytter\u2026</string>
 
-    <string name="plugin_readonly_notice">Bruger primær profils plugins og kan ikke ændres</string>
-    <string name="plugin_repositories_section">Repositories (%1$d)</string>
-    <string name="plugin_providers_section">Udbydere (%1$d)</string>
-    <string name="plugin_title">Plugins</string>
-    <string name="plugin_subtitle">Administrer lokale scrapere og udbydere</string>
-    <string name="plugin_enable_plugins_title">Aktivér plugin-udbydere globalt</string>
-    <string name="plugin_enable_plugins_subtitle">Brug plugin-udbydere i streamsøgning</string>
-    <string name="plugin_group_by_repository_title">Gruppér plugin-udbydere efter repository</string>
-    <string name="plugin_group_by_repository_subtitle">I streams, vis én udbyder pr. repository i stedet for én pr. kilde</string>
-    <string name="plugin_add_repository">Tilføj repository</string>
-    <string name="plugin_add_btn">Tilføj</string>
-    <string name="plugin_manage_from_phone_title">Administrer fra telefon</string>
-    <string name="plugin_manage_from_phone_subtitle">Scan en QR-kode for at tilføje eller fjerne repositories fra din telefon</string>
-    <string name="plugin_qr_instruction">Scan med din telefon for at administrere repositories</string>
-    <string name="plugin_qr_close">Luk</string>
-    <string name="plugin_confirm_title">Bekræft ændringer i repository</string>
-    <string name="plugin_confirm_subtitle">Følgende ændringer blev foretaget fra din telefon:</string>
-    <string name="plugin_confirm_added">Tilføjet:</string>
-    <string name="plugin_confirm_removed">Fjernet:</string>
-    <string name="plugin_confirm_no_changes">Ingen ændringer registreret</string>
-    <string name="plugin_confirm_total">Antal repositories: %1$d</string>
-    <string name="plugin_confirm_reject">Afvis</string>
-    <string name="plugin_confirm_confirm">Bekræft</string>
-    <string name="plugin_url_or_short_code_placeholder">URL eller kortkode</string>
-    <string name="plugin_diagnostics_collapse">Diagnostik (tryk for at skjule)</string>
-    <string name="plugin_diagnostics_expand">Diagnostik (tryk for at udvide)</string>
-    <string name="plugin_risky_enable_title">Aktivér denne udbyder?</string>
-    <string name="plugin_risky_enable_message">%1$s er kendt for at forårsage nedbrud på noget indhold. Aktivér alligevel?</string>
-    <string name="plugin_risky_enable_cancel">Annuller</string>
-    <string name="plugin_risky_enable_confirm">Aktivér</string>
-    <string name="plugin_updated_format">Opdateret: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Testresultater (%1$d streams)</string>
-    <string name="plugin_and_more">... og %1$d mere</string>
-    <string name="plugin_providers_count">%1$d udbydere</string>
-    <string name="plugin_enabled">Aktiveret</string>
-    <string name="plugin_disabled">Deaktiveret</string>
-    <string name="plugin_no_repos">Ingen repositories tilføjet endnu.\nTilføj et repository for at komme i gang.</string>
-    <string name="plugin_error_invalid_url">Indtast venligst en gyldig URL</string>
-    <string name="plugin_error_add_repo">Kunne ikke tilføje repository: %1$s</string>
-    <string name="plugin_error_refresh">Opdatering mislykkedes: %1$s</string>
-    <string name="plugin_error_test">Test mislykkedes: %1$s</string>
-    <string name="plugin_test_no_results">Ingen resultater fundet</string>
-    <string name="plugin_test_found_streams">Fandt %1$d streams</string>
-    <string name="plugin_version">Version %1$s</string>
 
     <string name="profile_selection_title">Hvem ser med?</string>
     <string name="profile_selection_subtitle">Vælg en profil for at fortsætte</string>
@@ -1717,9 +1487,6 @@
     <string name="error_server_ports_unavailable">Kunne ikke starte server. Alle porte er i brug.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Tilføjede %1$s med %2$d udbydere</string>
-    <string name="plugin_repo_removed">Repository fjernet</string>
-    <string name="plugin_repo_refreshed">Repository opdateret</string>
 
 
 
@@ -1736,7 +1503,6 @@
     <string name="home_error_no_catalog_addons">Ingen katalog-addons installeret</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">Kunne ikke starte torrent: %1$s</string>
 
     <!-- Playback subtitle settings -->
 
@@ -2071,11 +1837,6 @@
     <string name="playback_player_internal_desc">Brug NuvioTV\'s indbyggede afspiller</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seeders · %2$d peers</string>
-    <string name="player_torrent_buffered_status">%1$s bufferet · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peers · %2$d seeders · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Opretter forbindelse til peers…</string>
     <string name="player_track_audio_fallback">Lyd %1$d</string>
     <string name="player_track_subtitle_fallback">Undertekst %1$d</string>
 
@@ -2091,7 +1852,6 @@
     <string name="player_error_initialize_failed">Kunne ikke initialisere afspiller</string>
     <string name="player_error_mpv_surface_failed">Kunne ikke initialisere libmpv-overflade</string>
     <string name="player_error_mpv_playback_failed">Kunne ikke initialisere libmpv-afspilning</string>
-    <string name="player_error_torrent">Torrent-fejl: %1$s</string>
     <string name="player_error_playback_fallback">Afspilningsfejl</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">Der blev ikke fundet undertekstlinjer i denne fil.</string>
@@ -2177,8 +1937,6 @@
     <!-- Torrent service / TorrServer binary errors -->
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">Starter P2P-motor…</string>
-    <string name="player_torrent_rebuffer_status">%1$s bufret</string>
     <string name="player_stream_error_invalid_external_url">Ugyldig ekstern URL</string>
     <string name="player_stream_error_open_external_link_failed">Kunne ikke åbne eksternt link</string>
     <string name="player_stream_error_invalid_url">Ugyldig stream-URL</string>
@@ -2215,63 +1973,8 @@
     <string name="watchlist_added">Tilføjet til watchliste</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Foretrukne opløsninger</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Sorter valgte opløsninger først, i standardrækkefølge.</string>
-    <string name="debrid_picker_required_resolutions_title">Påkrævede opløsninger</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Vis kun valgte opløsninger.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Ekskluderede opløsninger</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Skjul valgte opløsninger.</string>
-    <string name="debrid_picker_preferred_qualities_title">Foretrukne kvaliteter</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Sorter valgte kvaliteter først, i standardrækkefølge.</string>
-    <string name="debrid_picker_required_qualities_title">Påkrævede kvaliteter</string>
-    <string name="debrid_picker_required_qualities_subtitle">Vis kun valgte kildekvaliteter.</string>
-    <string name="debrid_picker_excluded_qualities_title">Ekskluderede kvaliteter</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Skjul valgte kildekvaliteter.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Foretrukne visuelle tags</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Sorter DV, HDR, 10bit, IMAX og lignende tags.</string>
-    <string name="debrid_picker_required_visual_tags_title">Påkrævede visuelle tags</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Kræv DV, HDR, 10bit, IMAX, SDR og lignende tags.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Ekskluderede visuelle tags</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Skjul DV, HDR, 10bit, 3D og lignende tags.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Foretrukne lydtags</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Sorter Atmos, TrueHD, DTS, AAC og lignende tags.</string>
-    <string name="debrid_picker_required_audio_tags_title">Påkrævede lydtags</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Kræv Atmos, TrueHD, DTS, AAC og lignende tags.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Ekskluderede lydtags</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Skjul valgte lydtags.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Foretrukne kanaler</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Sorter foretrukne kanallayout først.</string>
-    <string name="debrid_picker_required_audio_channels_title">Påkrævede kanaler</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Vis kun valgte kanallayout.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Ekskluderede kanaler</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Skjul valgte kanallayout.</string>
-    <string name="debrid_picker_preferred_encodes_title">Foretrukne encodes</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Sorter AV1, HEVC, AVC og lignende encodes.</string>
-    <string name="debrid_picker_required_encodes_title">Påkrævede encodes</string>
-    <string name="debrid_picker_required_encodes_subtitle">Kræv AV1, HEVC, AVC og lignende encodes.</string>
-    <string name="debrid_picker_excluded_encodes_title">Ekskluderede encodes</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Skjul valgte encodes.</string>
-    <string name="debrid_picker_preferred_languages_title">Foretrukne sprog</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Sorter foretrukne lydsprog først.</string>
-    <string name="debrid_picker_required_languages_title">Påkrævede sprog</string>
-    <string name="debrid_picker_required_languages_subtitle">Vis kun streams med valgte sprog.</string>
-    <string name="debrid_picker_excluded_languages_title">Ekskluderede sprog</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Skjul streams, hvor alle sprog er ekskluderede.</string>
-    <string name="debrid_picker_required_release_groups_title">Påkrævede udgivelsesgrupper</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Vis kun valgte udgivelsesgrupper.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Ekskluderede udgivelsesgrupper</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Skjul valgte udgivelsesgrupper.</string>
 
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Alle</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d valgt</item>
-        <item quantity="other">%d valgt</item>
-    </plurals>
-    <string name="debrid_size_range_any">Alle</string>
-    <string name="debrid_size_range_up_to">Op til %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Ukendt</string>
@@ -2281,23 +1984,6 @@
     <string name="external_playback_channel_description">Holder appen aktiv under afspilning i ekstern afspiller</string>
 
     <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Direkte Debrid-indstillinger</string>
-    <string name="web_debrid_intro_title">Tilpas Debrid-streams</string>
-    <string name="web_debrid_intro_copy">Juster streamlabels, filtre og sortering for direkte Debrid-resultater.</string>
-    <string name="web_debrid_tab_formatter">Formatter</string>
-    <string name="web_debrid_tab_rules">Filtre &amp; sortering</string>
-    <string name="web_debrid_template_fields">Skabelonfelter</string>
-    <string name="web_debrid_name_template">Navnskabelon</string>
-    <string name="web_debrid_description_template">Beskrivelsesskabelon</string>
-    <string name="web_debrid_error_templates_required">Begge skabeloner er påkrævet</string>
-    <string name="web_debrid_stream_rules">Streamregler</string>
-    <string name="web_debrid_per_resolution">Per opløsning</string>
-    <string name="web_debrid_per_quality">Per kvalitet</string>
-    <string name="web_debrid_min_size_gb">Min. størrelse GB</string>
-    <string name="web_debrid_max_size_gb">Maks. størrelse GB</string>
-    <string name="web_debrid_restore_default">Gendan standard</string>
-    <string name="web_debrid_save_settings">Gem indstillinger</string>
-    <string name="web_debrid_status_load_error">Kunne ikke indlæse Debrid-indstillinger</string>
 
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Gemmer…</string>

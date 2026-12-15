@@ -20,31 +20,18 @@ class SourceFallbackTest {
 
     private fun stream(
         name: String = "4K",
-        url: String? = null,
-        infoHash: String? = null,
-        debridResolved: Boolean = false
+        url: String? = null
     ) = Stream(
         name = name,
         title = null,
         description = null,
         url = url,
         ytId = null,
-        infoHash = infoHash,
-        fileIdx = null,
         externalUrl = null,
         behaviorHints = null,
         addonName = "Test",
-        addonLogo = null,
-        debridResolved = debridResolved
+        addonLogo = null
     )
-
-    @Test
-    fun resolvedDebridCopyHasTheSameKeyAsTheTorrent() {
-        val torrent = stream(infoHash = "ABC")
-        val resolved = stream(url = "https://cdn.example.com/dld/file?token=1", infoHash = "abc", debridResolved = true)
-
-        assertEquals(torrent.sourceFallbackKey(), resolved.sourceFallbackKey())
-    }
 
     @Test
     fun differentLinksHaveDifferentKeys() {
@@ -72,13 +59,6 @@ class SourceFallbackTest {
     }
 
     @Test
-    fun otherCopiesOfTheFailedTorrentAreSkipped() {
-        val sameTorrent = stream(name = "Same", url = "https://example.com/same.mkv", infoHash = HASH)
-
-        assertEquals(candidates[0], next(listOf(sameTorrent, candidates[0]), failedInfoHash = HASH))
-    }
-
-    @Test
     fun noCandidateWhenEverySourceWasTried() {
         assertNull(next(candidates, triedKeys = candidates.map { it.sourceFallbackKey() }.toSet()))
     }
@@ -93,18 +73,11 @@ class SourceFallbackTest {
     private fun next(
         streams: List<Stream>,
         settings: PlayerSettings = this.settings,
-        triedKeys: Set<String> = emptySet(),
-        failedInfoHash: String? = null
+        triedKeys: Set<String> = emptySet()
     ) = nextSourceFallbackCandidate(
         streams = streams,
         settings = settings,
         installedAddonNames = setOf("Test"),
-        triedKeys = triedKeys,
-        failedAddonName = "Test",
-        failedInfoHash = failedInfoHash
+        triedKeys = triedKeys
     )
-
-    private companion object {
-        const val HASH = "0123456789abcdef0123456789abcdef01234567"
-    }
 }

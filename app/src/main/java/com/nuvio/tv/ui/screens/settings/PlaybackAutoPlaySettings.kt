@@ -75,18 +75,12 @@ import java.util.Locale
 internal val AUTOPLAY_SOURCE_CHOICES =
     listOf(StreamAutoPlaySource.ALL_SOURCES, StreamAutoPlaySource.INSTALLED_ADDONS_ONLY)
 
-/** Plugins no longer exist, so a saved plugins-only choice shows as installed addons. */
-internal fun effectiveAutoPlaySource(saved: StreamAutoPlaySource): StreamAutoPlaySource =
-    if (saved == StreamAutoPlaySource.ENABLED_PLUGINS_ONLY) StreamAutoPlaySource.INSTALLED_ADDONS_ONLY else saved
-
 @Composable
 internal fun PlaybackStreamSelectionSection(
     settings: PlayerSettings,
     onUpdate: PlaybackSettingsUpdate,
     onOpenDialog: (PlaybackDialog) -> Unit
 ) {
-    val effectiveAutoPlaySource = effectiveAutoPlaySource(settings.streamAutoPlaySource)
-
     SettingsActionRow(
         title = stringResource(R.string.autoplay_stream_selection),
         subtitle = null,
@@ -156,10 +150,9 @@ internal fun PlaybackStreamSelectionSection(
         SettingsActionRow(
             title = stringResource(R.string.autoplay_scope),
             subtitle = null,
-            value = when (effectiveAutoPlaySource) {
+            value = when (settings.streamAutoPlaySource) {
                 StreamAutoPlaySource.ALL_SOURCES -> stringResource(R.string.autoplay_scope_all)
-                StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
-                StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> stringResource(R.string.autoplay_scope_addons)
+                StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> stringResource(R.string.autoplay_scope_addons)
             },
             onClick = { onOpenDialog(PlaybackDialog.STREAM_AUTO_PLAY_SOURCE) }
         )
@@ -363,7 +356,7 @@ internal fun AutoPlaySettingsDialogs(
             onDismiss = onDismiss
         )
         PlaybackDialog.STREAM_AUTO_PLAY_SOURCE -> StreamAutoPlaySourceDialog(
-            selectedSource = effectiveAutoPlaySource(settings.streamAutoPlaySource),
+            selectedSource = settings.streamAutoPlaySource,
             onSourceSelected = { source ->
                 onUpdate { setStreamAutoPlaySource(source) }
                 onDismiss()
