@@ -59,27 +59,7 @@ internal suspend fun PlayerRuntimeController.fetchAddonSubtitlesNow(
             val key = streamCacheKey
             if (key != null) {
                 val state = _uiState.value
-                val torrentInfoHash = currentInfoHash
-                if (isTorrentStream && torrentInfoHash != null) {
-                    streamLinkCacheDataStore.save(
-                        contentKey = key,
-                        url = "",
-                        streamName = state.currentStreamName ?: title,
-                        headers = emptyMap(),
-                        filename = currentFilename,
-                        videoHash = currentVideoHash,
-                        videoSize = currentVideoSize,
-                        infoHash = torrentInfoHash,
-                        fileIdx = currentFileIdx,
-                        sources = currentTorrentSources,
-                        bingeGroup = currentStreamBingeGroup,
-                        contentLanguage = contentLanguage,
-                        year = year,
-                        addonName = currentAddonName,
-                        addonLogo = currentAddonLogo,
-                        streamDescription = currentStreamDescription
-                    )
-                } else if (currentStreamUrl.isNotBlank() && !isServerStream) {
+                if (currentStreamUrl.isNotBlank() && !isServerStream) {
                     streamLinkCacheDataStore.save(
                         contentKey = key,
                         url = currentStreamUrl,
@@ -88,8 +68,6 @@ internal suspend fun PlayerRuntimeController.fetchAddonSubtitlesNow(
                         filename = currentFilename,
                         videoHash = currentVideoHash,
                         videoSize = currentVideoSize,
-                        infoHash = state.currentStreamInfoHash,
-                        fileIdx = state.currentStreamFileIdx,
                         bingeGroup = currentStreamBingeGroup,
                         contentLanguage = contentLanguage,
                         year = year,
@@ -542,15 +520,12 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
 }
 
 internal fun PlayerRuntimeController.loadSavedProgressFor(season: Int?, episode: Int?) {
-    val isCloudLibraryPlayback = contentType.equals("cloud", ignoreCase = true)
     val progressContentId = contentId
-    if (!isCloudLibraryPlayback && progressContentId == null) return
+    if (progressContentId == null) return
 
     scope.launch {
         pendingResumeProgress = null
-        val local = if (isCloudLibraryPlayback) {
-            loadCloudLibraryResumeProgress()
-        } else if (season != null && episode != null) {
+        val local = if (season != null && episode != null) {
             watchProgressRepository.getEpisodeProgress(
                 progressContentId!!,
                 season,
@@ -593,14 +568,11 @@ internal fun PlayerRuntimeController.loadSavedProgressFor(season: Int?, episode:
  * player lifecycle and can lose the resume position entirely.
  */
 internal suspend fun PlayerRuntimeController.loadSavedProgressSuspend(season: Int?, episode: Int?) {
-    val isCloudLibraryPlayback = contentType.equals("cloud", ignoreCase = true)
     val progressContentId = contentId
-    if (!isCloudLibraryPlayback && progressContentId == null) return
+    if (progressContentId == null) return
 
     pendingResumeProgress = null
-    val local = if (isCloudLibraryPlayback) {
-        loadCloudLibraryResumeProgress()
-    } else if (season != null && episode != null) {
+    val local = if (season != null && episode != null) {
         watchProgressRepository.getEpisodeProgress(
             progressContentId!!,
             season,
@@ -623,30 +595,6 @@ internal suspend fun PlayerRuntimeController.loadSavedProgressSuspend(season: In
             )
         }
     }
-}
-
-private fun PlayerRuntimeController.loadCloudLibraryResumeProgress(): WatchProgress? {
-    val playbackContext = cloudPlaybackContext ?: return null
-    val file = playbackContext.fileForVideoId(currentVideoId) ?: return null
-    val saved = cloudPlaybackProgressStore.load(playbackContext.item, file) ?: return null
-    if (!saved.isInProgress) return null
-
-    return WatchProgress(
-        contentId = playbackContext.item.stableKey,
-        contentType = "cloud",
-        name = playbackContext.item.name,
-        poster = null,
-        backdrop = null,
-        logo = null,
-        videoId = playbackContext.videoId(file),
-        season = 1,
-        episode = playbackContext.episodeNumber(file),
-        episodeTitle = file.name,
-        position = saved.positionMs,
-        duration = saved.durationMs,
-        lastWatched = saved.updatedAtMs,
-        progressPercent = if (saved.durationMs <= 0L) 5f else null
-    )
 }
 
 internal fun PlayerRuntimeController.fetchSkipIntervals(id: String?, season: Int?, episode: Int?) {
@@ -984,7 +932,6 @@ internal fun PlayerRuntimeController.handleVc1PlaybackFailure(errorMessage: Stri
         ?: _exoPlayer?.playerError?.toDisplayMessage(context)
         ?: return
     if (returnToFeatureAfterExtraFailure(displayMessage)) return
-    if (tryNextStream(displayMessage)) return
     cancelFirstFrameWatchdog()
     cancelStallWatchdog()
     cancelStableProgressReset()
@@ -1030,7 +977,7 @@ internal fun PlayerRuntimeController.scheduleDeferredPlayerReinitialize(
     scope.launch {
         yield()
         runCatching {
-            releasePlayer(flushPlaybackState = true, keepTorrentStream = true)
+            releasePlayer(flushPlaybackState = true)
             reinitializeCurrentStream()
         }.onFailure { e ->
             _uiState.update {

@@ -374,7 +374,7 @@ internal class AudioSubtitleSyncController(
     /**
      * The stream the player is reading for the source [forSourceKey], so short stretches of audio from across the film can be
      * sampled ahead of playback (see [AudioSpotSampler]). Not called for streams where random
-     * access would compete with playback (a local torrent engine).
+     * access would compete with playback (a local loopback engine).
      */
     fun setSpotSource(
         forSourceKey: String,
@@ -386,7 +386,7 @@ internal class AudioSubtitleSyncController(
         val uri = runCatching { Uri.parse(url) }.getOrNull()
         val path = uri?.path.orEmpty().lowercase()
         val unavailable = when {
-            localEngine -> "not used for torrent streams (would slow playback)"
+            localEngine -> "not used for local loopback streams (would slow playback)"
             uri == null || (uri.scheme != "http" && uri.scheme != "https") -> "not available for this stream"
             path.endsWith(".m3u8") || path.endsWith(".mpd") -> "not available for playlist streams"
             else -> null

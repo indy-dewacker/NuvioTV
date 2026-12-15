@@ -339,7 +339,7 @@ class UsenetSidecar private constructor(private val context: Context) {
             if (e !is CancellationException) runCatching {
                 Log.i("UsenetPrepare", "open failed source=\"${stream.name}\" release=\"${stream.title?.lineSequence()?.firstOrNull()}\" " +
                     "kind=${(e as? UsenetPreparationException)?.failure ?: "-"} error=${e.javaClass.simpleName}: " +
-                    com.nuvio.tv.core.player.redacted(e.message.orEmpty()))
+                    redactedMessage(e.message.orEmpty()))
             }
             if (previousId != null && sessionId == previousId && process?.let(::isRunning) == true) {
                 openedId?.let(::retireSessionLocked)
@@ -602,3 +602,7 @@ class UsenetSidecar private constructor(private val context: Context) {
         }
     }
 }
+
+/** Engine and network messages can carry URLs, whose queries hold API keys: keep only the host. */
+private fun redactedMessage(message: String): String =
+    message.replace(Regex("""(https?|nntps?)://(?:[^@\s/"]*@)?([^/\s"?]+)[^\s"]*"""), "$1://$2/…").take(240)

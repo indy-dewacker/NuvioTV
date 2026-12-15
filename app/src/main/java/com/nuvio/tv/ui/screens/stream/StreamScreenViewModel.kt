@@ -1386,7 +1386,6 @@ class StreamScreenViewModel @Inject constructor(
     private var streamResolutionJob: Job? = null
     private var usenetPlayerLaunchJob: Job? = null
     private val pendingUsenetPlayback = com.nuvio.tv.core.usenet.PendingUsenetPlayback { url ->
-        com.nuvio.tv.core.player.StreamFallbackHandoff.take(streamCacheKey, playbackProfileId, url)
         com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.release(url)
     }
 
@@ -1405,76 +1404,13 @@ class StreamScreenViewModel @Inject constructor(
         if (!stream.isExternal()) {
             preparePlaybackForStream(progressPercent)
         }
-        if (!stream.isUsenet()) {
-            // Normal HTTP/debrid/torrent selections never enter the Usenet fallback queue.
-            streamResolutionJob?.cancel()
-            streamResolutionJob = null
-            return resolveForPlayback(stream, saveLastLink) { failure ->
-                showDirectDebridPlaybackError(failure.message, failure.refreshStreams)
-            }
+        // The built-in Usenet fallback queue is gone with the player's fallback session (#63);
+        // the stream screen ticket removes the rest of the Usenet path here.
+        streamResolutionJob?.cancel()
+        streamResolutionJob = null
+        return resolveForPlayback(stream, saveLastLink) { failure ->
+            showDirectDebridPlaybackError(failure.message, failure.refreshStreams)
         }
-        val selectionJob = kotlinx.coroutines.currentCoroutineContext()[Job]
-        if (streamResolutionJob !== selectionJob) streamResolutionJob?.cancel()
-        streamResolutionJob = selectionJob
-        val session = com.nuvio.tv.core.player.StreamFallbackSession(
-            stream, _uiState.value.filteredStreams.ifEmpty { _uiState.value.allStreams },
-            maxAttempts = com.nuvio.tv.core.usenet.UsenetSettings.read(context).fallbackMaxAttempts,
-            isEnabled = { com.nuvio.tv.core.usenet.UsenetSettings.read(context).fallbackEnabled },
-            isUnplayable = { com.nuvio.tv.core.usenet.UnplayableReleases.get(context).contains(it) },
-            messages = com.nuvio.tv.core.player.streamFallbackMessages(context)
-        )
-        var candidate: Stream? = stream
-        var pendingResolutionError: String? = null
-        try {
-            while (candidate != null) {
-                val selectedCandidate = candidate
-                kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (session.attempts > 0) {
-                    updateUiStateIfChanged {
-                        it.copy(
-                            showDirectAutoPlayOverlay = true,
-                            directAutoPlayMessage = com.nuvio.tv.core.player.nextStreamMessage(
-                                context, session.attempts, session.lastFailureReason
-                            ),
-                            playbackErrorMessage = null
-                        )
-                    }
-                }
-                val result = try {
-                    session.prepareCandidate(selectedCandidate) {
-                        resolveForPlayback(
-                            selectedCandidate, saveLastLink, session.attempts, session.lastFailureReason,
-                            onUsenetFailure = { pendingResolutionError = it }
-                        ) { failure -> showDirectDebridPlaybackError(failure.message, failure.refreshStreams) }
-                    }
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: Exception) {
-                    pendingResolutionError = error.message
-                    null
-                }
-                if (result != null) {
-                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                    if (session.attempts > 0 && !session.enabled) break
-                    session.resolved(selectedCandidate.copy(url = result.url, nzbUrl = null, servers = null))
-                    com.nuvio.tv.core.player.StreamFallbackHandoff.put(
-                        streamCacheKey, playbackProfileId, playbackUrlFor(result), session
-                    )
-                    // Auto-play keeps its cover until the player opens: the list must not flash
-                    // while the link is saved.
-                    releaseResolveOverlay()
-                    return result
-                }
-                candidate = session.next()
-            }
-        } finally {
-            if (streamResolutionJob === selectionJob) streamResolutionJob = null
-        }
-        showDirectDebridPlaybackError(
-            session.failureMessage ?: pendingResolutionError ?: context.getString(R.string.player_stream_fallback_exhausted),
-            refreshStreams = false
-        )
-        return null
     }
 
     /**
@@ -1498,7 +1434,6 @@ class StreamScreenViewModel @Inject constructor(
                 it.copy(
                     showDirectAutoPlayOverlay = true,
                     directAutoPlayMessage = when {
-                        fallbackAttempt > 0 -> com.nuvio.tv.core.player.nextStreamMessage(context, fallbackAttempt, fallbackReason)
                         showLoadingStatus -> context.getString(R.string.usenet_opening)
                         else -> null
                     },

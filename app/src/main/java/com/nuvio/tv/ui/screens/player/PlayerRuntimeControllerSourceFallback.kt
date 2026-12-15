@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.player
 
 import android.util.Log
 import com.nuvio.tv.R
-import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.Stream
@@ -48,7 +47,7 @@ internal fun PlayerRuntimeController.restartSourceFallback(
 ) {
     sourceFallbackJob?.cancel()
     autoSelectedSourceUrl = playbackUrl.takeIf { url ->
-        autoSelection != null && url.isNotBlank() && !url.startsWith("torrent://")
+        autoSelection != null && url.isNotBlank()
     }
     sourceFallbackAttempts = autoSelection?.attempts ?: 0
     sourceFallbackTriedKeys.clear()
@@ -88,12 +87,8 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
     }
     val videoId = currentVideoId ?: contentId ?: return false
 
-    val state = _uiState.value
     val failedAddonName = currentAddonName
-    val failedInfoHash = state.currentStreamInfoHash ?: navigationArgs.infoHash
     sourceFallbackTriedKeys += "url:$failedUrl"
-    val season = currentSeason
-    val episode = currentEpisode
 
     sourceFallbackJob = scope.launch {
         showRecoveryOverlay()
@@ -111,7 +106,7 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
                 installedAddonNames = installedAddonNames,
                 triedKeys = sourceFallbackTriedKeys,
                 failedAddonName = failedAddonName,
-                failedInfoHash = failedInfoHash
+                failedInfoHash = null
             )
             if (next == null) {
                 val searchDone = !sources.isLoadingSourceStreams &&
@@ -124,10 +119,9 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
             sourceFallbackTriedKeys += next.sourceFallbackKey()
             sourceFallbackAttempts++
 
-            val playable = (directDebridResolver.resolveToPlayableStream(next, season, episode)
-                as? DirectDebridPlayableResult.Success)?.stream
-            val url = playable?.getStreamUrl()
-            if (playable == null || url.isNullOrBlank() || url == failedUrl) {
+            val playable = next
+            val url = playable.getStreamUrl()
+            if (url.isNullOrBlank() || url == failedUrl) {
                 Log.d(PlayerRuntimeController.TAG, "Fallback source from ${next.addonName} has no playable link, trying the next one")
                 continue
             }

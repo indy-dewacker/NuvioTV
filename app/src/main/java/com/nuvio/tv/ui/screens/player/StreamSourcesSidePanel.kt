@@ -117,8 +117,6 @@ internal fun StreamSourcesSidePanel(
     val firstStreamKey = streamKeys.firstOrNull()
     val currentStreamIndex = remember(
         uiState.sourceFilteredStreams,
-        uiState.currentStreamInfoHash,
-        uiState.currentStreamFileIdx,
         uiState.currentStreamAddonName,
         uiState.currentStreamUrl,
         uiState.currentStreamName,
@@ -127,8 +125,6 @@ internal fun StreamSourcesSidePanel(
     ) {
         findCurrentStreamIndex(
             streams = uiState.sourceFilteredStreams,
-            currentStreamInfoHash = uiState.currentStreamInfoHash,
-            currentStreamFileIdx = uiState.currentStreamFileIdx,
             currentStreamAddonName = uiState.currentStreamAddonName,
             currentStreamUrl = uiState.currentStreamUrl,
             currentStreamName = uiState.currentStreamName,
@@ -541,8 +537,6 @@ internal fun StreamSourcesSidePanel(
 
 internal fun findCurrentStreamIndex(
     streams: List<Stream>,
-    currentStreamInfoHash: String?,
-    currentStreamFileIdx: Int?,
     currentStreamAddonName: String?,
     currentStreamUrl: String?,
     currentStreamName: String?,
@@ -551,19 +545,7 @@ internal fun findCurrentStreamIndex(
 ): Int {
     if (streams.isEmpty()) return -1
 
-    // Strategy 1: match by infoHash + fileIdx + addonName (most precise for debrid streams)
-    if (!currentStreamInfoHash.isNullOrBlank()) {
-        val hashMatch = streams.indexOfFirst { stream ->
-            val streamInfoHash = stream.infoHash ?: stream.clientResolve?.infoHash
-            val streamFileIdx = stream.fileIdx ?: stream.clientResolve?.fileIdx
-            streamInfoHash.equals(currentStreamInfoHash, ignoreCase = true) &&
-                (currentStreamFileIdx == null || streamFileIdx == currentStreamFileIdx) &&
-                (currentStreamAddonName == null || stream.addonName == currentStreamAddonName)
-        }
-        if (hashMatch >= 0) return hashMatch
-    }
-
-    // Strategy 2: match by addon + URL (works for non-debrid HTTP streams)
+    // Strategy 1: match by addon + URL
     if (!currentStreamUrl.isNullOrBlank() && !currentStreamAddonName.isNullOrBlank()) {
         val urlMatch = streams.indexOfFirst { stream ->
             stream.addonName == currentStreamAddonName &&
@@ -585,7 +567,7 @@ internal fun findCurrentStreamIndex(
     if (!currentFilename.isNullOrBlank()) {
         val filenameMatches = streams.indices.filter { index ->
             val stream = streams[index]
-            (stream.behaviorHints?.filename ?: stream.clientResolve?.filename) == currentFilename &&
+            stream.behaviorHints?.filename == currentFilename &&
                 (currentStreamAddonName == null || stream.addonName == currentStreamAddonName)
         }
         filenameMatches.singleOrNull()?.let { return it }
