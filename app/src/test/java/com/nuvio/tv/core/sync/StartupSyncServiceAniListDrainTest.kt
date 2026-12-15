@@ -25,7 +25,6 @@ class StartupSyncServiceAniListDrainTest {
 
         StartupSyncService(
             authManager = authManager,
-            pluginSyncService = mockk(relaxed = true),
             addonSyncService = mockk(relaxed = true),
             collectionSyncService = mockk(relaxed = true),
             homeCatalogSettingsSyncService = mockk(relaxed = true),
@@ -35,7 +34,6 @@ class StartupSyncServiceAniListDrainTest {
             profileSettingsSyncService = mockk(relaxed = true),
             providerCredentialSyncService = mockk(relaxed = true),
             profileSyncService = mockk(relaxed = true),
-            pluginManager = mockk(relaxed = true),
             addonRepository = mockk(relaxed = true),
             watchProgressRepository = mockk(relaxed = true),
             libraryRepository = mockk(relaxed = true),

@@ -4,7 +4,6 @@ import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.plugin.cloudstream.ExternalExtensionLoader
 import com.nuvio.tv.core.plugin.cloudstream.ExternalExtensionRunner
 import com.nuvio.tv.core.plugin.cloudstream.ExternalRepoParser
-import com.nuvio.tv.core.sync.PluginSyncService
 import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.domain.model.PluginRepository
 import com.nuvio.tv.domain.model.ScraperInfo
@@ -129,8 +128,6 @@ class PluginManagerRefreshTest {
     private fun newManager(dataStore: PluginDataStore): PluginManager = PluginManager(
         dataStore = dataStore,
         runtime = mockk(relaxed = true),
-        pluginSyncService = mockk(relaxed = true),
-        authManager = mockk<AuthManager>(relaxed = true),
         externalRepoParser = mockk<ExternalRepoParser>(relaxed = true),
         externalExtensionLoader = mockk<ExternalExtensionLoader>(relaxed = true),
         externalExtensionRunner = mockk<ExternalExtensionRunner>(relaxed = true),

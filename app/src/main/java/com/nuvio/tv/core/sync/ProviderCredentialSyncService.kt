@@ -3,10 +3,8 @@ package com.nuvio.tv.core.sync
 import android.os.SystemClock
 import android.util.Log
 import com.nuvio.tv.core.auth.AuthManager
-import com.nuvio.tv.core.debrid.DebridProviders
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.AnimeSkipSettingsDataStore
-import com.nuvio.tv.data.local.DebridSettingsDataStore
 import com.nuvio.tv.data.remote.supabase.SupabaseProviderCredential
 import com.nuvio.tv.domain.model.AuthState
 import io.github.jan.supabase.postgrest.Postgrest
@@ -18,11 +16,11 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -38,7 +36,6 @@ private const val PROVIDER_CREDENTIAL_TAG = "ProviderCredentialSync"
 private const val PROVIDER_CREDENTIAL_PUSH_DEBOUNCE_MS = 500L
 private const val PROVIDER_CREDENTIAL_FOREGROUND_DELAY_MS = 2500L
 private const val PROVIDER_CREDENTIAL_FOREGROUND_MIN_INTERVAL_MS = 60_000L
-private const val API_KEY_FIELD = "api_key"
 private const val CLIENT_ID_FIELD = "client_id"
 
 private data class ProviderCredentialScope(
@@ -51,7 +48,6 @@ class ProviderCredentialSyncService @Inject constructor(
     private val postgrest: Postgrest,
     private val authManager: AuthManager,
     private val profileManager: ProfileManager,
-    private val debridSettingsDataStore: DebridSettingsDataStore,
     private val animeSkipSettingsDataStore: AnimeSkipSettingsDataStore,
     private val syncClientIdentity: SyncClientIdentity
 ) {
@@ -188,21 +184,11 @@ class ProviderCredentialSyncService @Inject constructor(
 
     private suspend fun currentSnapshot(profileId: Int): ProviderCredentialSnapshot {
         check(profileManager.activeProfileId.value == profileId)
-        val debrid = debridSettingsDataStore.settings.first()
         val animeSkipClientId = animeSkipSettingsDataStore.clientId.first()
         check(profileManager.activeProfileId.value == profileId)
         return ProviderCredentialSnapshot(
             profileId = profileId,
             values = buildList {
-                DebridProviders.all().forEach { provider ->
-                    add(
-                        ProviderCredentialValue(
-                            provider = ProviderCredentialIds.debrid(provider.id),
-                            field = API_KEY_FIELD,
-                            value = debrid.apiKeyFor(provider.id)
-                        )
-                    )
-                }
                 add(
                     ProviderCredentialValue(
                         provider = ProviderCredentialIds.ANIMESKIP,
@@ -218,10 +204,6 @@ class ProviderCredentialSyncService @Inject constructor(
         snapshot.values.forEach { credential ->
             check(profileManager.activeProfileId.value == snapshot.profileId)
             when {
-                credential.provider.startsWith("debrid:") -> {
-                    val providerId = credential.provider.substringAfter("debrid:")
-                    debridSettingsDataStore.setProviderApiKey(providerId, credential.value)
-                }
                 credential.provider == ProviderCredentialIds.ANIMESKIP -> {
                     animeSkipSettingsDataStore.setClientId(credential.value)
                 }
@@ -246,22 +228,10 @@ class ProviderCredentialSyncService @Inject constructor(
         scope.launch {
             profileManager.activeProfileId
                 .flatMapLatest { profileId ->
-                    combine(
-                        debridSettingsDataStore.settings,
-                        animeSkipSettingsDataStore.clientId
-                    ) { debrid, animeSkipClientId ->
+                    animeSkipSettingsDataStore.clientId.map { animeSkipClientId ->
                         ProviderCredentialSnapshot(
                             profileId = profileId,
                             values = buildList {
-                                DebridProviders.all().forEach { provider ->
-                                    add(
-                                        ProviderCredentialValue(
-                                            provider = ProviderCredentialIds.debrid(provider.id),
-                                            field = API_KEY_FIELD,
-                                            value = debrid.apiKeyFor(provider.id)
-                                        )
-                                    )
-                                }
                                 add(
                                     ProviderCredentialValue(
                                         provider = ProviderCredentialIds.ANIMESKIP,
