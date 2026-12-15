@@ -122,7 +122,6 @@ android {
         buildConfigField("boolean", "FEATURE_IN_APP_TRAILERS_ENABLED", "true")
         buildConfigField("boolean", "FEATURE_EXTERNAL_TRAILERS_ENABLED", "true")
         buildConfigField("boolean", "FEATURE_EXTERNAL_PLAYBACK_KEEP_ALIVE_ENABLED", "true")
-        buildConfigField("boolean", "FEATURE_CUSTOM_SERVER_CONNECTIONS_ENABLED", "true")
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
         buildConfigField("String", "INTRODB_API_URL", "\"${localProperties.getProperty("INTRODB_API_URL", "")}\"")

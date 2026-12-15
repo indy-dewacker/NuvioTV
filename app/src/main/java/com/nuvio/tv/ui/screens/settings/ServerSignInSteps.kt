@@ -35,7 +35,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.components.LoadingIndicator
-import com.nuvio.tv.ui.screens.account.InputField
+import com.nuvio.tv.ui.components.InputField
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 

@@ -17,7 +17,6 @@ class SettingsCatalogTest {
 
         assertEquals(
             listOf(
-                SettingsCategory.ACCOUNT,
                 SettingsCategory.PROFILES,
                 SettingsCategory.APPEARANCE,
                 SettingsCategory.LAYOUT,
@@ -34,14 +33,13 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `secondary profile does not see account or profiles`() {
+    fun `secondary profile does not see profiles`() {
         val categories = visibleSettingsCategories(
             isPrimaryProfile = false,
             isEssentialMode = false,
             isDebugBuild = false
         )
 
-        assertFalse(SettingsCategory.ACCOUNT in categories)
         assertFalse(SettingsCategory.PROFILES in categories)
         assertEquals(SettingsCategory.APPEARANCE, categories.first())
     }
@@ -119,8 +117,8 @@ class SettingsCatalogTest {
             assertFalse(SettingsCategory.WATCH_PARTY in unavailable)
         }
         assertEquals(
-            listOf(SettingsCategory.ACCOUNT, SettingsCategory.PROFILES, SettingsCategory.WATCH_PARTY),
-            visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true).take(3)
+            listOf(SettingsCategory.PROFILES, SettingsCategory.WATCH_PARTY),
+            visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true).take(2)
         )
     }
 
