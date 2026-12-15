@@ -25,8 +25,6 @@ data class Stream(
     val qualityValue: Int = -1,
     val badges: List<StreamBadge> = emptyList(),
     val subtitles: List<Subtitle> = emptyList(),
-    val servers: List<String>? = null,
-    val fileMustInclude: String? = null,
     val serverTarget: ServerPlaybackTarget? = null,
     val declaredType: String? = null,
     val addonGroupNameOverride: String? = null
@@ -88,7 +86,6 @@ data class Stream(
         append(addonName)
         append('\u0000')
         append(url ?: ytId ?: externalUrl ?: serverTarget?.key() ?: "")
-        append(fileMustInclude.orEmpty())
         append('\u0000')
         append(name ?: "")
         append('\u0000')

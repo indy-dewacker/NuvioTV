@@ -1,4 +1,3 @@
 <resources>
     <string name="stream_test_local_stream">The last stream was served from this device and closed with its playback, so there is no server to test.</string>
-    <!-- Error screen, after the HTTP status line, for a stream the Usenet engine gave up on. -->
 </resources>

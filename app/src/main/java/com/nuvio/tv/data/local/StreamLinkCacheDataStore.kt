@@ -23,7 +23,6 @@ data class CachedStreamLink(
     val bingeGroup: String? = null,
     val contentLanguage: String? = null,
     val year: String? = null,
-    val publishedAt: Long? = null,
     val audioDelayMs: Int? = null,
     val audioDelayLanguage: String? = null,
     val clearKeys: String? = null,
@@ -40,12 +39,21 @@ internal fun isPlayableCachedUrl(url: String): Boolean {
         !trimmed.startsWith("torrent:", ignoreCase = true)
 }
 
-/** Reads a stored link entry, or null when it is stale, malformed or not playable (see [isPlayableCachedUrl]). */
-internal fun parseCachedStreamLink(raw: String, maxAgeMs: Long, nowMs: Long): CachedStreamLink? = runCatching {
+/** A stored link is a hit only when it is fresh, named and playable (see [isPlayableCachedUrl]). */
+internal fun isUsableCachedLink(
+    url: String,
+    streamName: String,
+    cachedAtMs: Long,
+    maxAgeMs: Long,
+    nowMs: Long
+): Boolean =
+    cachedAtMs > 0L && nowMs - cachedAtMs <= maxAgeMs &&
+        streamName.isNotBlank() && isPlayableCachedUrl(url)
+
+/** Reads a stored link entry, or null when it is stale, malformed or not playable. */
+private fun parseCachedStreamLink(raw: String, maxAgeMs: Long, nowMs: Long): CachedStreamLink? = runCatching {
     val json = JSONObject(raw)
     val cachedAtMs = json.optLong("cachedAtMs", 0L)
-    val age = nowMs - cachedAtMs
-    if (cachedAtMs <= 0L || age > maxAgeMs) return@runCatching null
 
     val headersJson = json.optJSONObject("headers")
     val headers = buildMap {
@@ -58,7 +66,7 @@ internal fun parseCachedStreamLink(raw: String, maxAgeMs: Long, nowMs: Long): Ca
     val streamName = json.optString("streamName", "")
     // Only a playable URL is a hit. An entry written for a torrent or Usenet release (infoHash
     // or nzbUrl keys, blank url) has no engine left to open it, so it is a miss.
-    if (streamName.isBlank() || !isPlayableCachedUrl(url)) return@runCatching null
+    if (!isUsableCachedLink(url, streamName, cachedAtMs, maxAgeMs, nowMs)) return@runCatching null
 
     val sourcesJson = json.optJSONArray("sources")
     val sources = sourcesJson?.let { arr ->
@@ -79,7 +87,6 @@ internal fun parseCachedStreamLink(raw: String, maxAgeMs: Long, nowMs: Long): Ca
         bingeGroup = json.optString("bingeGroup", "").ifBlank { null },
         contentLanguage = json.optString("contentLanguage", "").ifBlank { null },
         year = json.optString("year", "").ifBlank { null },
-        publishedAt = json.optLong("publishedAt", 0L).takeIf { it > 0L },
         audioDelayMs = if (json.has("audioDelayMs")) json.optInt("audioDelayMs") else null,
         audioDelayLanguage = json.optString("audioDelayLanguage", "").ifBlank { null },
         clearKeys = json.optString("clearKeys", "").ifBlank { null },
@@ -114,7 +121,6 @@ class StreamLinkCacheDataStore @Inject constructor(
         bingeGroup: String? = null,
         contentLanguage: String? = null,
         year: String? = null,
-        publishedAt: Long? = null,
         audioDelayMs: Int? = null,
         audioDelayLanguage: String? = null,
         clearKeys: String? = null,
@@ -123,7 +129,6 @@ class StreamLinkCacheDataStore @Inject constructor(
         streamDescription: String? = null
     ) {
         val payload = JSONObject().apply {
-            publishedAt?.let { put("publishedAt", it) }
             put("url", url)
             put("streamName", streamName)
             put("cachedAtMs", System.currentTimeMillis())

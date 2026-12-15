@@ -17,8 +17,6 @@ data class StreamDto(
     // infoHash, nzbUrl and clientResolve are parsed only so the repository can drop streams only a
     // torrent, Usenet or debrid engine could play (ADR-0012). They never reach the domain Stream.
     @Json(name = "nzbUrl") val nzbUrl: String? = null,
-    @Json(name = "servers") val servers: List<String>? = null,
-    @Json(name = "fileMustInclude") val fileMustInclude: String? = null,
     @Json(name = "ytId") val ytId: String? = null,
     @Json(name = "infoHash") val infoHash: String? = null,
     @Json(name = "externalUrl") val externalUrl: String? = null,
