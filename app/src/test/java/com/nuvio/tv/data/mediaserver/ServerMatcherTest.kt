@@ -158,6 +158,21 @@ class ServerMatcherTest {
     }
 
     @Test
+    fun a2160pServerSourceKeepsItsServerNameAndDescription() = runBlocking {
+        val provider = FakeServerProvider().apply {
+            indexedIds["42"] = TrackingExternalIds(imdb = "tt0111161")
+            candidateTitle = "4K Remux"
+            candidateDescription = "Dolby Vision, Atmos"
+            candidateMedia = ServerMediaFacts(resolution = 2160, videoCodec = "hevc")
+        }
+        val (matcher, repository, _) = matcher(provider)
+
+        val stream = ServerStreams(repository, matcher).sources("movie", "tt0111161", null, null).single().load().single()
+        assertEquals("4K Remux", stream.name)
+        assertEquals("Dolby Vision, Atmos", stream.description)
+    }
+
+    @Test
     fun findsATitleWithOneIdLookupInsteadOfTheIndex() = runBlocking {
         val provider = FakeServerProvider().apply {
             indexedIds["42"] = TrackingExternalIds(imdb = "tt0078788")

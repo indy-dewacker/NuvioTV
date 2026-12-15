@@ -182,7 +182,7 @@ class ProviderCredentialSyncService @Inject constructor(
         putSyncOriginClientId(syncClientIdentity)
     }
 
-    private suspend fun currentSnapshot(profileId: Int): ProviderCredentialSnapshot {
+    internal suspend fun currentSnapshot(profileId: Int): ProviderCredentialSnapshot {
         check(profileManager.activeProfileId.value == profileId)
         val animeSkipClientId = animeSkipSettingsDataStore.clientId.first()
         check(profileManager.activeProfileId.value == profileId)
@@ -200,13 +200,11 @@ class ProviderCredentialSyncService @Inject constructor(
         )
     }
 
-    private suspend fun applySnapshot(snapshot: ProviderCredentialSnapshot) {
+    internal suspend fun applySnapshot(snapshot: ProviderCredentialSnapshot) {
         snapshot.values.forEach { credential ->
             check(profileManager.activeProfileId.value == snapshot.profileId)
-            when {
-                credential.provider == ProviderCredentialIds.ANIMESKIP -> {
-                    animeSkipSettingsDataStore.setClientId(credential.value)
-                }
+            if (credential.provider == ProviderCredentialIds.ANIMESKIP) {
+                animeSkipSettingsDataStore.setClientId(credential.value)
             }
         }
     }

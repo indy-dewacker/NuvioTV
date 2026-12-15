@@ -12,7 +12,6 @@ import com.nuvio.tv.domain.model.ExternalPluginEntry
 import com.nuvio.tv.domain.model.LocalScraperResult
 import com.nuvio.tv.domain.model.PluginManifest
 import com.nuvio.tv.domain.model.PluginRepository
-import com.nuvio.tv.domain.model.RemotePluginInfo
 import com.nuvio.tv.domain.model.RepositoryType
 import com.nuvio.tv.domain.model.ScraperInfo
 import com.nuvio.tv.domain.model.ScraperManifestInfo
@@ -441,80 +440,7 @@ class PluginManager @Inject constructor(
         dataStore.removeRepository(repoId)
     }
 
-    
-    /**
-     * Reconcile local plugin repos with the remote list from Supabase.
-     * @param remotePlugins list of remote plugin info (URL + optional type hint)
-     * @param removeMissingLocal if true, remove local repos not in the remote list
-     */
-    suspend fun reconcileWithRemoteRepoUrls(
-        remotePlugins: List<RemotePluginInfo>,
-        removeMissingLocal: Boolean = true
-    ) = reconcileMutex.withLock {
-        val normalizedRemote = remotePlugins
-            .map { it.copy(url = canonicalizeRepoUrl(it.url)) }
-            .filter { it.url.isNotEmpty() }
-            .distinctBy { normalizeUrl(it.url) }
-        val remoteUrlSet = normalizedRemote.map { normalizeUrl(it.url) }.toSet()
 
-        val initialLocalRepos = dataStore.repositories.first()
-        val initialLocalByNormalizedUrl = initialLocalRepos.associateBy { normalizeUrl(it.url) }
-        val shouldRemoveMissingLocal = if (removeMissingLocal && normalizedRemote.isEmpty() && initialLocalRepos.isNotEmpty()) {
-            Log.w(
-                TAG,
-                "reconcileWithRemoteRepoUrls: remote list empty while local has ${initialLocalRepos.size} repos; preserving local plugins"
-            )
-            false
-        } else {
-            removeMissingLocal
-        }
-
-        if (shouldRemoveMissingLocal) {
-            initialLocalRepos
-                .filter { normalizeUrl(it.url) !in remoteUrlSet }
-                .forEach { repo ->
-                    Log.d(TAG, "reconcile: removing local repo not in remote: ${repo.name} (${repo.url})")
-                    removeRepositoryLocked(repo.id)
-                }
-        }
-
-        normalizedRemote.forEach { remotePlugin ->
-            if (initialLocalByNormalizedUrl[normalizeUrl(remotePlugin.url)] == null) {
-                val typeHint = remotePlugin.repoType?.let {
-                    try { RepositoryType.valueOf(it) } catch (_: Exception) { null }
-                }
-                val result = addRepositoryWithTypeHint(remotePlugin.url, typeHint)
-                if (result.isFailure) {
-                    Log.e(TAG, "reconcile: failed to add repo ${remotePlugin.url}: ${result.exceptionOrNull()?.message}")
-                }
-            }
-        }
-
-        val currentRepos = dataStore.repositories.first()
-        val currentByNormalizedUrl = currentRepos.associateBy { normalizeUrl(it.url) }
-        val remoteOrderedRepos = normalizedRemote
-            .mapNotNull { currentByNormalizedUrl[normalizeUrl(it.url)] }
-        val extras = currentRepos
-            .filter { normalizeUrl(it.url) !in remoteUrlSet }
-
-        val reordered = if (shouldRemoveMissingLocal) remoteOrderedRepos else remoteOrderedRepos + extras
-        if (reordered.map { it.id } != currentRepos.map { it.id }) {
-            dataStore.saveRepositories(reordered)
-        }
-    }
-
-    /** Convenience overload for plain URL lists (no type hints) */
-    @JvmName("reconcileWithRemoteRepoUrlStrings")
-    suspend fun reconcileWithRemoteRepoUrls(
-        remoteUrls: List<String>,
-        removeMissingLocal: Boolean = true
-    ) {
-        reconcileWithRemoteRepoUrls(
-            remotePlugins = remoteUrls.map { RemotePluginInfo(url = it) },
-            removeMissingLocal = removeMissingLocal
-        )
-    }
-    
     /**
      * Refresh a repository - re-download manifest and scrapers
      */
