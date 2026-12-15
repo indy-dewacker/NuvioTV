@@ -40,6 +40,14 @@ data class CachedStreamLink(
     val usenetEpisode: Int? = null
 )
 
+/** A cached link is usable only when it holds a URL that is not a magnet or `torrent:` link. */
+internal fun isPlayableCachedUrl(url: String): Boolean {
+    val trimmed = url.trim()
+    return trimmed.isNotEmpty() &&
+        !trimmed.startsWith("magnet:", ignoreCase = true) &&
+        !trimmed.startsWith("torrent:", ignoreCase = true)
+}
+
 @Singleton
 class StreamLinkCacheDataStore @Inject constructor(
     private val factory: ProfileDataStoreFactory,
@@ -142,9 +150,9 @@ class StreamLinkCacheDataStore @Inject constructor(
             val streamName = json.optString("streamName", "")
             val infoHash = json.optString("infoHash", "").ifBlank { null }
             val nzbUrl = json.optString("nzbUrl", "").ifBlank { null }
-            // Accept entry if it has either a real URL (HTTP stream), an infoHash (torrent
-            // stream) or an NZB (Usenet release); the last two are opened again on each playback.
-            if (streamName.isBlank() || (url.isBlank() && infoHash == null && nzbUrl == null)) return@runCatching null
+            // Only a playable URL is a hit. A torrent or Usenet entry (infoHash, magnet, NZB) has no
+            // engine left to open it, so it is a miss and the normal stream lookup runs.
+            if (streamName.isBlank() || !isPlayableCachedUrl(url)) return@runCatching null
 
             val sourcesJson = json.optJSONArray("sources")
             val sources = sourcesJson?.let { arr ->
