@@ -1950,7 +1950,7 @@ class StreamScreenViewModel @Inject constructor(
         streamResolutionJob?.cancel()
         com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.cancelPrefetch(usenetPrefetchOwner)
         super.onCleared()
-        if (isTorrentStreamStarted && !externalPlaybackTracker.isOwningTorrentStream) {
+        if (isTorrentStreamStarted) {
             torrentService.stopStream()
             isTorrentStreamStarted = false
         }
@@ -2238,7 +2238,6 @@ class StreamScreenViewModel @Inject constructor(
                 nextEpisodeSnapshot = playbackMetaVideos?.let { videos ->
                     externalPlaybackTracker.resolveNextEpisodeSnapshot(metadata, videos)
                 },
-                ownsTorrentStream = isTorrentStreamStarted,
                 context = context
             )
             if (launched) {
@@ -2255,7 +2254,6 @@ class StreamScreenViewModel @Inject constructor(
     }
 
     private fun abortExternalHandoff() {
-        if (externalPlaybackTracker.isOwningTorrentStream) return
         streamRepository.setLocalPluginSearchPaused(false)
         externalPlayerLaunched = false
         externalPlayerLaunchTimeMs = 0L

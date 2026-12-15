@@ -263,9 +263,6 @@ class ExternalPlaybackTracker @Inject constructor(
     /** Where the credits start for the pending external playback, when the launcher resolved them. */
     private var pendingContentEndSeconds: Double? = null
 
-    // shortcut: kept only so the stream screen still compiles; always false. Removed with the final "Delete the source engines" ticket.
-    val isOwningTorrentStream: Boolean get() = false
-
     private val autoPlayNextNavigationEvents = ExternalAutoNextNavigationEvents(
         maxAgeMs = AUTO_NEXT_OVERLAY_TIMEOUT_MS
     )
@@ -393,9 +390,8 @@ class ExternalPlaybackTracker @Inject constructor(
         subtitles: List<SubtitleInput>? = null,
         autoLaunch: Boolean = false,
         nextEpisodeSnapshot: ExternalNextEpisodeSnapshot? = null,
-        // shortcut: ignored, kept so existing callers compile; remove with the final "Delete the source engines" ticket.
+        // shortcut: ignored, kept so LibraryViewModel still compiles; remove with the final "Delete the source engines" ticket.
         cloudSessionToken: String? = null,
-        ownsTorrentStream: Boolean = false,
         context: Context
     ): Boolean {
         if (shouldCancelPendingAutoLaunch(autoLaunch)) {
