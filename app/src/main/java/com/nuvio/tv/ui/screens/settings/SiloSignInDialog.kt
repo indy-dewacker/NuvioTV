@@ -34,7 +34,7 @@ import com.nuvio.tv.data.mediaserver.ServerFailure
 import com.nuvio.tv.data.mediaserver.silo.SiloProfile
 import com.nuvio.tv.data.mediaserver.silo.SiloSignInProblem
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.screens.account.InputField
+import com.nuvio.tv.ui.components.InputField
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Adding Silo: the server's address, then a code approved on another device (or the password), then a Silo profile. */

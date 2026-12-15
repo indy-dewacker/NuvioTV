@@ -10,7 +10,7 @@ import com.nuvio.tv.core.network.backendRetryDelayMillis
 import com.nuvio.tv.core.network.isRetryableBackendResponse
 import com.nuvio.tv.core.network.isSafeBackendRetryRequest
 import com.nuvio.tv.core.network.realtimeUrl
-import com.nuvio.tv.data.local.ServerConfigurationStore
+import com.nuvio.tv.domain.model.ServerCapabilities
 import com.nuvio.tv.domain.model.ServerConfiguration
 import dagger.Module
 import dagger.Provides
@@ -47,9 +47,20 @@ object SupabaseModule {
 
     @Provides
     @Singleton
-    fun provideActiveServerConfiguration(
-        configurationStore: ServerConfigurationStore
-    ): ServerConfiguration = configurationStore.loadActive()
+    fun provideActiveServerConfiguration(): ServerConfiguration = ServerConfiguration(
+        backendUrl = BuildConfig.SUPABASE_URL.trimEnd('/'),
+        publishableKey = BuildConfig.SUPABASE_ANON_KEY,
+        capabilities = ServerCapabilities(
+            emailPasswordAuth = false,
+            tvLogin = true,
+            watchParty = true
+        ),
+        isCustom = false,
+        fallbackBackendUrl = BuildConfig.SUPABASE_FALLBACK_URL.trim().trimEnd('/').takeIf { it.isNotBlank() },
+        tvLoginWebBaseUrl = BuildConfig.TV_LOGIN_WEB_BASE_URL,
+        deviceLoginWebBaseUrl = BuildConfig.DEVICE_LOGIN_WEB_BASE_URL,
+        avatarPublicBaseUrl = BuildConfig.AVATAR_PUBLIC_BASE_URL.trimEnd('/').takeIf { it.isNotBlank() }
+    )
 
     @Provides
     @Singleton
