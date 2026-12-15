@@ -5,9 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.sync.CollectionSyncService
-import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
-import com.nuvio.tv.core.sync.StartupSyncService
+import com.nuvio.tv.core.addon.AddonRefreshSignal
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.ExperienceModeDataStore
@@ -73,9 +71,7 @@ class AddonManagerViewModelReorderTest {
             layoutPreferenceDataStore = layoutPrefs,
             experienceModeDataStore = experiencePrefs,
             collectionsDataStore = collectionsStore,
-            collectionSyncService = mockk<CollectionSyncService>(relaxed = true),
-            homeCatalogSettingsSyncService = mockk<HomeCatalogSettingsSyncService>(relaxed = true),
-            startupSyncService = mockk<StartupSyncService>(relaxed = true),
+            addonRefreshSignal = AddonRefreshSignal(),
             profileManager = mockk<ProfileManager>(relaxed = true) {
                 every { activeProfile } returns null
                 every { activeProfileId } returns MutableStateFlow(1)

@@ -4,9 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
-import com.nuvio.tv.core.sync.CollectionSyncService
-import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
-import com.nuvio.tv.core.sync.StartupSyncService
+import com.nuvio.tv.core.addon.AddonRefreshSignal
 import com.nuvio.tv.core.sync.homeCatalogKey
 import com.nuvio.tv.core.sync.homeLegacyDisabledCatalogKey
 import com.nuvio.tv.core.network.NetworkResult
@@ -69,9 +67,7 @@ class AddonManagerViewModel @Inject constructor(
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val experienceModeDataStore: ExperienceModeDataStore,
     private val collectionsDataStore: CollectionsDataStore,
-    private val collectionSyncService: CollectionSyncService,
-    private val homeCatalogSettingsSyncService: HomeCatalogSettingsSyncService,
-    private val startupSyncService: StartupSyncService,
+    private val addonRefreshSignal: AddonRefreshSignal,
     private val profileManager: ProfileManager,
     private val tmdbCollectionSourceResolver: TmdbCollectionSourceResolver,
     private val trackingAddonConsentController: TrackingAddonConsentController,
@@ -112,8 +108,8 @@ class AddonManagerViewModel @Inject constructor(
         observeCollections()
     }
 
-    fun requestAddonSyncNow() {
-        startupSyncService.requestAddonSyncNow()
+    fun requestAddonRefresh() {
+        addonRefreshSignal.requestRefresh()
     }
 
     fun onInstallUrlChange(url: String) {
@@ -702,7 +698,6 @@ class AddonManagerViewModel @Inject constructor(
                 try {
                     val newCollections = parseCollectionsFromJson(pending.proposedCollectionsJson)
                     collectionsDataStore.setCollections(newCollections)
-                    collectionSyncService.triggerPush()
                 } catch (_: Exception) { }
             }
             // Apply disabled collection key changes
@@ -710,7 +705,6 @@ class AddonManagerViewModel @Inject constructor(
                 val nonCollectionDisabledKeys = disabledHomeCatalogKeys.filter { !it.startsWith("collection_") }
                 val mergedDisabledKeys = nonCollectionDisabledKeys + pending.proposedDisabledCollectionKeys
                 layoutPreferenceDataStore.setDisabledHomeCatalogKeys(mergedDisabledKeys)
-                homeCatalogSettingsSyncService.triggerPush()
             }
             // Apply follow addons order change
             if (pending.proposedFollowAddonsOrder != null) {
@@ -771,7 +765,6 @@ class AddonManagerViewModel @Inject constructor(
 
         layoutPreferenceDataStore.setHomeCatalogOrderKeys(validCatalogOrder)
         layoutPreferenceDataStore.setDisabledHomeCatalogKeys(validDisabledCatalogs)
-        homeCatalogSettingsSyncService.triggerPush()
     }
 
     private fun observeCatalogPreferences() {

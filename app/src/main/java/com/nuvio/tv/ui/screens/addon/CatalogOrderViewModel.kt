@@ -4,7 +4,6 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.core.sync.homeCatalogKey
 import com.nuvio.tv.core.sync.homeLegacyDisabledCatalogKey
 import com.nuvio.tv.data.local.CollectionsDataStore
@@ -38,7 +37,6 @@ class CatalogOrderViewModel @Inject constructor(
     private val addonRepository: AddonRepository,
     private val collectionsDataStore: CollectionsDataStore,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
-    private val homeCatalogSettingsSyncService: HomeCatalogSettingsSyncService,
     private val serverCatalog: ServerCatalog
 ) : ViewModel() {
 
@@ -110,9 +108,6 @@ class CatalogOrderViewModel @Inject constructor(
                         }
                         layoutPreferenceDataStore.setHomeCatalogOrderKeys(draft)
                         wrote = true
-                    }
-                    if (wrote && generation == persistGeneration) {
-                        homeCatalogSettingsSyncService.triggerPush()
                     }
                 }
             } catch (ce: CancellationException) {
@@ -313,7 +308,6 @@ class CatalogOrderViewModel @Inject constructor(
         viewModelScope.launch {
             withContext(NonCancellable) {
                 layoutPreferenceDataStore.setFollowAddonsOrder(enabled)
-                homeCatalogSettingsSyncService.triggerPush()
             }
         }
     }
@@ -351,7 +345,6 @@ class CatalogOrderViewModel @Inject constructor(
                 persistMutex.withLock {
                     layoutPreferenceDataStore.setDisabledHomeCatalogKeys(updatedDisabled.toList())
                 }
-                homeCatalogSettingsSyncService.triggerPush()
             }
         }
     }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.core.addon.AddonRefreshSignal
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.calendar.CalendarRepository
 import com.nuvio.tv.core.profile.ProfileManager
@@ -189,7 +190,7 @@ class HomeLibraryPremieresStartupTest {
             episodeShuffle = EpisodeShuffle(),
             appContext = mockk(relaxed = true),
             addonRepository = mockk(relaxed = true),
-            startupSyncService = mockk(relaxed = true),
+            addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
             libraryRepository = mockk(relaxed = true),

@@ -2,13 +2,11 @@ package com.nuvio.tv.core.calendar
 
 import com.nuvio.tv.data.local.CalendarRetry
 import com.nuvio.tv.data.local.CalendarSnapshot
-import com.nuvio.tv.data.remote.supabase.CalendarRemoteSeries
 import com.nuvio.tv.domain.model.CalendarEpisode
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.EpisodeSchedule
 import com.nuvio.tv.domain.model.EpisodeScheduleResult
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -80,34 +78,6 @@ class CalendarSnapshotsTest {
     }
 
     @Test
-    fun `remote rows win only when fetched later`() {
-        val snapshot = CalendarSnapshot(
-            series = listOf(row("tt1", fetchedAt = 200), row("tt2", fetchedAt = 500)),
-            pending = setOf("tt1", "tt2")
-        )
-
-        val merged = snapshot.withRemote(
-            listOf(
-                remote("tt1", fetchedAt = 300, updatedAt = "2026-11-30T10:00:00.123456+00:00"),
-                remote("tt2", fetchedAt = 400, updatedAt = "2026-11-30T11:00:00+00:00"),
-                remote("tt3", fetchedAt = 100, updatedAt = "2026-11-30T09:00:00+00:00")
-            )
-        )
-
-        assertEquals(mapOf("tt1" to 300L, "tt2" to 500L, "tt3" to 100L), merged.series.associate { it.contentId to it.fetchedAt })
-        assertEquals(setOf("tt2"), merged.pending)
-        assertEquals("2026-11-30T11:00:00+00:00", merged.cursor)
-    }
-
-    @Test
-    fun `cursor never moves backwards`() {
-        val merged = CalendarSnapshot(cursor = "2026-11-30T12:00:00+00:00")
-            .withRemote(listOf(remote("tt1", fetchedAt = 1, updatedAt = "2026-11-29T12:00:00+00:00")))
-
-        assertEquals("2026-11-30T12:00:00+00:00", merged.cursor)
-    }
-
-    @Test
     fun `prune drops stale untracked rows and their retries`() {
         val snapshot = CalendarSnapshot(
             series = listOf(
@@ -133,13 +103,6 @@ class CalendarSnapshotsTest {
         assertSame(snapshot, snapshot.pruned(setOf("tt1"), now))
     }
 
-    @Test
-    fun `pull since overlaps the cursor`() {
-        assertEquals("2026-11-30T09:58:00Z", calendarPullSince("2026-11-30T10:00:00+00:00"))
-        assertNull(calendarPullSince(null))
-        assertNull(calendarPullSince("garbage"))
-    }
-
     private fun episode(released: String) =
         CalendarEpisode(videoId = "tt1:1:1", season = 1, episode = 1, released = released)
 
@@ -154,13 +117,5 @@ class CalendarSnapshotsTest {
         episodes = episodes,
         fetchedAt = fetchedAt,
         nextRefreshAt = fetchedAt + 1
-    )
-
-    private fun remote(id: String, fetchedAt: Long, updatedAt: String) = CalendarRemoteSeries(
-        contentId = id,
-        name = id,
-        fetchedAt = fetchedAt,
-        nextRefreshAt = fetchedAt + 1,
-        updatedAt = updatedAt
     )
 }
