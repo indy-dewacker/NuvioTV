@@ -129,7 +129,7 @@ class StreamRepositoryImplTest {
         val servers = mockk<ServerStreams> {
             every { isNativeRequest(any()) } returns false
             every { revision } returns 0
-            every { sources(any(), any(), any(), any(), any(), any()) } returns serverSources
+            every { sources(any(), any(), any(), any(), any()) } returns serverSources
         }
         val repository = StreamRepositoryImpl(mockk<Context>(relaxed = true), api, addonRepository, profileManager, debridSettings, servers)
         return repository.getStreamsFromAllAddons("movie", "tt1341338").toList()

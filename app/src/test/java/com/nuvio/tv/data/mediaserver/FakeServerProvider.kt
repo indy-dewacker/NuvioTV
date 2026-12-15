@@ -89,13 +89,18 @@ internal class FakeServerProvider(
         )
     }
 
+    var candidateTitle = "Original"
+    var candidateDescription: String? = null
+    var candidateMedia = ServerMediaFacts()
+
     override suspend fun candidates(session: ServerSession, itemId: String): List<ServerCandidate> = listOf(
         ServerCandidate(
             target = ServerPlaybackTarget(ServerItemRef(session.connection.id, itemId), mediaSourceId = "src-$itemId"),
-            title = "Original",
-            description = null,
+            title = candidateTitle,
+            description = candidateDescription,
             filename = "item-$itemId.mkv",
-            sizeBytes = null
+            sizeBytes = null,
+            media = candidateMedia
         )
     )
 

@@ -40,31 +40,20 @@ class PluginDataStore @Inject constructor(
     }
 
     private fun effectiveProfileId(): Int {
-        PluginSyncProfile.current()?.let { return it }
         val active = profileManager.activeProfile
-        return effectivePluginProfileId(
-            usesPrimaryPlugins = active?.usesPrimaryPlugins == true,
-            activeProfileId = profileManager.activeProfileId.value
-        )
+        return if (active?.usesPrimaryPlugins == true) 1 else profileManager.activeProfileId.value
     }
 
     private fun store(profileId: Int = effectiveProfileId()) =
         factory.get(profileId, FEATURE)
 
-    /** A pinned sync writes the profile it started for, including after the active profile changes. */
     private fun sharedPluginWriteBlocked(): Boolean {
-        if (PluginSyncProfile.current() != null) return false
         val active = profileManager.activeProfile
         return active != null && !active.isPrimary && active.usesPrimaryPlugins
     }
 
     private fun <T> profileState(read: (Int) -> Flow<T>): Flow<T> = flow {
-        val pinned = PluginSyncProfile.current()
-        if (pinned != null) {
-            emitAll(read(pinned))
-        } else {
-            emitAll(effectiveProfileIdFlow.flatMapLatest(read))
-        }
+        emitAll(effectiveProfileIdFlow.flatMapLatest(read))
     }
 
     private val effectiveProfileIdFlow: Flow<Int> = combine(

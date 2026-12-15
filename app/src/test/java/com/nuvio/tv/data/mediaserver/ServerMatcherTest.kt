@@ -1,9 +1,6 @@
 package com.nuvio.tv.data.mediaserver
 
-import com.nuvio.tv.core.debrid.DebridStreamFormatter
-import com.nuvio.tv.core.debrid.DebridStreamTemplateEngine
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.domain.model.DebridSettings
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingExternalIds
 import com.nuvio.tv.domain.repository.MetaRepository
@@ -150,25 +147,29 @@ class ServerMatcherTest {
     }
 
     @Test
-    fun streamTemplatesNameServerSourcesOnlyWhenOnForServers() = runBlocking {
+    fun aServerSourceKeepsItsUsualNameAndDescription() = runBlocking {
         val provider = FakeServerProvider().apply { indexedIds["42"] = TrackingExternalIds(imdb = "tt0111161") }
         val (matcher, repository, _) = matcher(provider)
-        val streams = ServerStreams(repository, matcher, DebridStreamFormatter(DebridStreamTemplateEngine()))
-        val templates = DebridSettings(streamNameTemplate = "{service.shortName} {stream.type}",
-            streamDescriptionTemplate = "{stream.filename}")
+        val streams = ServerStreams(repository, matcher)
 
-        val off = streams.sources("movie", "tt0111161", null, null, debridSettings = templates).single().load().single()
-        assertEquals("Original", off.name)
+        val stream = streams.sources("movie", "tt0111161", null, null).single().load().single()
+        assertEquals("Original", stream.name)
+        assertNull(stream.description)
+    }
 
-        val on = streams.sources("movie", "tt0111161", null, null, debridSettings = templates.copy(formatServerResults = true))
-            .single().load().single()
-        assertEquals("Fake server", on.name)
-        assertEquals("item-42.mkv", on.description)
+    @Test
+    fun a2160pServerSourceKeepsItsServerNameAndDescription() = runBlocking {
+        val provider = FakeServerProvider().apply {
+            indexedIds["42"] = TrackingExternalIds(imdb = "tt0111161")
+            candidateTitle = "4K Remux"
+            candidateDescription = "Dolby Vision, Atmos"
+            candidateMedia = ServerMediaFacts(resolution = 2160, videoCodec = "hevc")
+        }
+        val (matcher, repository, _) = matcher(provider)
 
-        val blank = streams.sources("movie", "tt0111161", null, null,
-            debridSettings = DebridSettings(streamNameTemplate = "", streamDescriptionTemplate = "", formatServerResults = true))
-            .single().load().single()
-        assertEquals("Original", blank.name)
+        val stream = ServerStreams(repository, matcher).sources("movie", "tt0111161", null, null).single().load().single()
+        assertEquals("4K Remux", stream.name)
+        assertEquals("Dolby Vision, Atmos", stream.description)
     }
 
     @Test

@@ -101,8 +101,7 @@ class StreamRepositoryImpl @Inject constructor(
                     type = type,
                     videoId = videoId,
                     addons = if (isNativeServerRequest) emptyList() else sourceConfiguration.addons,
-                    serverSources = serverStreams.sources(type, videoId, season, episode, forceRefresh,
-                        sourceConfiguration.debridSettings)
+                    serverSources = serverStreams.sources(type, videoId, season, episode, forceRefresh)
                 )
             }
         )

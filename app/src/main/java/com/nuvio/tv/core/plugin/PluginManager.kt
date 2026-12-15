@@ -8,12 +8,10 @@ import com.nuvio.tv.core.plugin.cloudstream.ExternalExtensionLoader
 import com.nuvio.tv.core.plugin.cloudstream.ExternalExtensionRunner
 import com.nuvio.tv.core.plugin.cloudstream.ExternalRepoParser
 import com.nuvio.tv.data.local.PluginDataStore
-import com.nuvio.tv.data.local.PluginSyncProfile
 import com.nuvio.tv.domain.model.ExternalPluginEntry
 import com.nuvio.tv.domain.model.LocalScraperResult
 import com.nuvio.tv.domain.model.PluginManifest
 import com.nuvio.tv.domain.model.PluginRepository
-import com.nuvio.tv.domain.model.RemotePluginInfo
 import com.nuvio.tv.domain.model.RepositoryType
 import com.nuvio.tv.domain.model.ScraperInfo
 import com.nuvio.tv.domain.model.ScraperManifestInfo
@@ -70,8 +68,6 @@ private val pluginUserAgent = "Nuvio/${BuildConfig.VERSION_NAME.ifBlank { "dev" 
 class PluginManager @Inject constructor(
     private val dataStore: PluginDataStore,
     private val runtime: PluginRuntime,
-    private val pluginSyncService: com.nuvio.tv.core.sync.PluginSyncService,
-    private val authManager: com.nuvio.tv.core.auth.AuthManager,
     private val externalRepoParser: ExternalRepoParser,
     private val externalExtensionLoader: ExternalExtensionLoader,
     private val externalExtensionRunner: ExternalExtensionRunner
@@ -248,52 +244,8 @@ class PluginManager @Inject constructor(
         kotlinx.coroutines.SupervisorJob() + Dispatchers.IO
     )
 
-    var isSyncingFromRemote = false
-
     /** Prevents concurrent reconciliation from StartupSyncService and AccountViewModel */
     private val reconcileMutex = Mutex()
-
-    @Volatile
-    private var pendingPushAfterSync = false
-
-    /**
-     * Call after setting isSyncingFromRemote = false to push any changes
-     * that were made during reconciliation (e.g. repo removals).
-     */
-    fun flushPendingSync() {
-        if (pendingPushAfterSync) {
-            pendingPushAfterSync = false
-            Log.d(TAG, "flushPendingSync: firing deferred push")
-            triggerRemoteSync()
-        }
-    }
-
-    /** Drops a deferred push from a plugin pull that was cancelled before it finished. */
-    fun discardPendingSync() {
-        pendingPushAfterSync = false
-    }
-
-    private var syncJob: kotlinx.coroutines.Job? = null
-
-    private fun triggerRemoteSync() {
-        if (isSyncingFromRemote) {
-            Log.d(TAG, "triggerRemoteSync: skipped (syncing from remote), will push after sync")
-            pendingPushAfterSync = true
-            return
-        }
-        if (!authManager.isAuthenticated) {
-            Log.d(TAG, "triggerRemoteSync: skipped (not authenticated, state=${authManager.authState.value})")
-            return
-        }
-        Log.d(TAG, "triggerRemoteSync: scheduling push in 500ms")
-        syncJob?.cancel()
-        val pinnedProfileId = PluginSyncProfile.current()
-        syncJob = syncScope.launch(pinnedProfileId?.let(::PluginSyncProfile) ?: kotlin.coroutines.EmptyCoroutineContext) {
-            kotlinx.coroutines.delay(500)
-            val result = pluginSyncService.pushToRemote()
-            Log.d(TAG, "triggerRemoteSync: push result=${result.isSuccess} ${result.exceptionOrNull()?.message ?: ""}")
-        }
-    }
 
     // Combined flow of enabled scrapers
     val enabledScrapers: Flow<List<ScraperInfo>> = combine(
@@ -428,7 +380,6 @@ class PluginManager @Inject constructor(
         downloadJsScrapers(repo.id, canonicalManifestUrl, manifest.scrapers)
 
         Log.d(TAG, "NuvioTV repository added: ${repo.name} with ${manifest.scrapers.size} scrapers")
-        triggerRemoteSync()
         return Result.success(repo)
     }
 
@@ -459,7 +410,6 @@ class PluginManager @Inject constructor(
         downloadDexExtensions(repo.id, parseResult.plugins)
 
         Log.d(TAG, "External repository added: ${repo.name} with ${parseResult.plugins.size} extensions")
-        triggerRemoteSync()
         return Result.success(repo)
     }
     
@@ -488,91 +438,9 @@ class PluginManager @Inject constructor(
 
         // Remove repository
         dataStore.removeRepository(repoId)
-
-        // Push synchronously when user-initiated (not during reconciliation)
-        // to prevent the next sync pull from re-adding the removed repo
-        if (!isSyncingFromRemote && authManager.isAuthenticated) {
-            Log.d(TAG, "removeRepository: pushing removal to remote synchronously")
-            pluginSyncService.pushToRemote()
-        } else if (isSyncingFromRemote) {
-            pendingPushAfterSync = true
-        }
     }
 
-    
-    /**
-     * Reconcile local plugin repos with the remote list from Supabase.
-     * @param remotePlugins list of remote plugin info (URL + optional type hint)
-     * @param removeMissingLocal if true, remove local repos not in the remote list
-     */
-    suspend fun reconcileWithRemoteRepoUrls(
-        remotePlugins: List<RemotePluginInfo>,
-        removeMissingLocal: Boolean = true
-    ) = reconcileMutex.withLock {
-        val normalizedRemote = remotePlugins
-            .map { it.copy(url = canonicalizeRepoUrl(it.url)) }
-            .filter { it.url.isNotEmpty() }
-            .distinctBy { normalizeUrl(it.url) }
-        val remoteUrlSet = normalizedRemote.map { normalizeUrl(it.url) }.toSet()
 
-        val initialLocalRepos = dataStore.repositories.first()
-        val initialLocalByNormalizedUrl = initialLocalRepos.associateBy { normalizeUrl(it.url) }
-        val shouldRemoveMissingLocal = if (removeMissingLocal && normalizedRemote.isEmpty() && initialLocalRepos.isNotEmpty()) {
-            Log.w(
-                TAG,
-                "reconcileWithRemoteRepoUrls: remote list empty while local has ${initialLocalRepos.size} repos; preserving local plugins"
-            )
-            false
-        } else {
-            removeMissingLocal
-        }
-
-        if (shouldRemoveMissingLocal) {
-            initialLocalRepos
-                .filter { normalizeUrl(it.url) !in remoteUrlSet }
-                .forEach { repo ->
-                    Log.d(TAG, "reconcile: removing local repo not in remote: ${repo.name} (${repo.url})")
-                    removeRepositoryLocked(repo.id)
-                }
-        }
-
-        normalizedRemote.forEach { remotePlugin ->
-            if (initialLocalByNormalizedUrl[normalizeUrl(remotePlugin.url)] == null) {
-                val typeHint = remotePlugin.repoType?.let {
-                    try { RepositoryType.valueOf(it) } catch (_: Exception) { null }
-                }
-                val result = addRepositoryWithTypeHint(remotePlugin.url, typeHint)
-                if (result.isFailure) {
-                    Log.e(TAG, "reconcile: failed to add repo ${remotePlugin.url}: ${result.exceptionOrNull()?.message}")
-                }
-            }
-        }
-
-        val currentRepos = dataStore.repositories.first()
-        val currentByNormalizedUrl = currentRepos.associateBy { normalizeUrl(it.url) }
-        val remoteOrderedRepos = normalizedRemote
-            .mapNotNull { currentByNormalizedUrl[normalizeUrl(it.url)] }
-        val extras = currentRepos
-            .filter { normalizeUrl(it.url) !in remoteUrlSet }
-
-        val reordered = if (shouldRemoveMissingLocal) remoteOrderedRepos else remoteOrderedRepos + extras
-        if (reordered.map { it.id } != currentRepos.map { it.id }) {
-            dataStore.saveRepositories(reordered)
-        }
-    }
-
-    /** Convenience overload for plain URL lists (no type hints) */
-    @JvmName("reconcileWithRemoteRepoUrlStrings")
-    suspend fun reconcileWithRemoteRepoUrls(
-        remoteUrls: List<String>,
-        removeMissingLocal: Boolean = true
-    ) {
-        reconcileWithRemoteRepoUrls(
-            remotePlugins = remoteUrls.map { RemotePluginInfo(url = it) },
-            removeMissingLocal = removeMissingLocal
-        )
-    }
-    
     /**
      * Refresh a repository - re-download manifest and scrapers
      */

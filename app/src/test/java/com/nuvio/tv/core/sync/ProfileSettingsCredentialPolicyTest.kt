@@ -7,16 +7,19 @@ import org.junit.Test
 class ProfileSettingsCredentialPolicyTest {
     @Test
     fun `non tracker credentials are excluded from profile settings blobs`() {
-        assertTrue(shouldExcludePreferenceFromProfileSettingsSync("debrid_settings", "torbox_api_key"))
-        assertTrue(shouldExcludePreferenceFromProfileSettingsSync("debrid_settings", "premiumize_api_key"))
-        assertTrue(shouldExcludePreferenceFromProfileSettingsSync("debrid_settings", "real_debrid_api_key"))
         assertTrue(shouldExcludePreferenceFromProfileSettingsSync("animeskip_settings", "animeskip_client_id"))
     }
 
     @Test
     fun `non credential settings remain in their existing sync surfaces`() {
-        assertFalse(shouldExcludePreferenceFromProfileSettingsSync("debrid_settings", "debrid_enabled"))
         assertFalse(shouldExcludePreferenceFromProfileSettingsSync("animeskip_settings", "animeskip_enabled"))
+    }
+
+    @Test
+    fun `profile settings sync carries no plugin or debrid settings`() {
+        assertFalse("plugin_settings" in profileSettingsSyncedFeatures)
+        assertFalse("debrid_settings" in profileSettingsSyncedFeatures)
+        assertTrue("animeskip_settings" in profileSettingsSyncedFeatures)
     }
 
     @Test
