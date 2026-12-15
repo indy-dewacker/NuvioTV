@@ -1380,10 +1380,6 @@
     <string name="youtube_resolving_stream">Зареждане на YouTube видео</string>
     <string name="youtube_resolution_failed">Не можа да се зареди това видео в YouTube.</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P стрийминг</string>
-    <string name="p2p_consent_body">Този източник използва технология peer-to-peer (P2P). С активирането на P2P, вие потвърждавате и се съгласявате, че:\n\n\u2022 Вашият IP адрес ще бъде видим за други потребители в мрежата\n\u2022 Вие носите пълна отговорност за съдържанието, до което осъществявате достъп\n\u2022 Вие потвърждавате, че имате законното право да стриймвате това съдържание във вашата юрисдикция\n\u2022 Nuvio не хоства, не разпространява и не контролира никакво P2P съдържание\n\u2022 Nuvio не носи отговорност за каквито и да е правни последици, произтичащи от използването на P2P стрийминг от ваша страна\n\nВие използвате тази функция изцяло на ваш собствен риск. P2P може да бъде деактивиран по всяко време в Настройки.</string>
-    <string name="p2p_consent_enable">Активиране на P2P</string>
-    <string name="p2p_consent_cancel">Отказ</string>
     <string name="stream_type_external">Външен</string>
     <string name="stream_player_picker_title">Какъв плейър трябва да се използва?</string>
     <string name="stream_player_internal">Вътрешен</string>

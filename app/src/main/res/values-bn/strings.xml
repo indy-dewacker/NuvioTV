@@ -1281,18 +1281,6 @@
     <string name="youtube_resolving_stream">YouTube ভিডিও লোড করা হচ্ছে</string>
     <string name="youtube_resolution_failed">এই YouTube ভিডিওটি লোড করা যায়নি।</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P স্ট্রিমিং</string>
-    <string name="p2p_consent_body">এই স্ট্রিম পিয়ার-টু-পিয়ার (P2P) প্রযুক্তি ব্যবহার করে। P2P চালু করার মাধ্যমে আপনি স্বীকার করছেন ও সম্মত হচ্ছেন যে:
-
-• আপনার IP অ্যাড্রেস নেটওয়ার্কের অন্যান্য পিয়ারদের কাছে দৃশ্যমান হবে
-• আপনি যে কন্টেন্ট অ্যাক্সেস করছেন তার জন্য আপনি সম্পূর্ণভাবে দায়ী
-• আপনার অঞ্চলে এই কন্টেন্ট স্ট্রিম করার আইনগত অধিকার আপনার রয়েছে
-• Nuvio কোনো P2P কন্টেন্ট হোস্ট, বিতরণ বা নিয়ন্ত্রণ করে না
-• P2P স্ট্রিমিং ব্যবহারের ফলে সৃষ্ট কোনো আইনি পরিণতির দায় Nuvio বহন করে না
-
-আপনি সম্পূর্ণ নিজ ঝুঁকিতে এই ফিচারটি ব্যবহার করছেন। সেটিংস থেকে যেকোনো সময় P2P বন্ধ করা যাবে।</string>
-    <string name="p2p_consent_enable">P2P চালু করুন</string>
-    <string name="p2p_consent_cancel">বাতিল</string>
     <string name="stream_type_external">এক্সটার্নাল</string>
     <string name="stream_player_picker_title">কোন প্লেয়ার ব্যবহার করা উচিত?</string>
     <string name="stream_player_internal">ইন্টারনাল</string>

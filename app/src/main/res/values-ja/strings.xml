@@ -1402,10 +1402,6 @@
     <string name="youtube_resolving_stream">YouTube動画を読み込み中</string>
     <string name="youtube_resolution_failed">このYouTube動画を読み込めませんでした。</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2Pストリーミング</string>
-    <string name="p2p_consent_body">このストリームはピアツーピア(P2P)技術を使用します。P2Pを有効にすると、以下を了承したものとみなされます:\n\n\u2022 あなたのIPアドレスはネットワーク上の他のピアに公開されます\n\u2022 アクセスするコンテンツに対する責任はすべてあなた自身にあります\n\u2022 あなたの管轄区域でこのコンテンツをストリーミングする法的権利を有することを確認します\n\u2022 NuvioはP2Pコンテンツをホスト、配布、または制御しません\n\u2022 NuvioはP2Pストリーミングの使用に起因する法的結果に対して一切の責任を負いません\n\nこの機能は完全に自己責任で使用してください。P2Pはいつでも設定で無効にできます。</string>
-    <string name="p2p_consent_enable">P2Pを有効にする</string>
-    <string name="p2p_consent_cancel">キャンセル</string>
     <string name="stream_type_external">外部</string>
     <string name="stream_player_picker_title">使用するプレーヤーを選択してください</string>
     <string name="stream_player_internal">内部</string>

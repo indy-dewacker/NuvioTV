@@ -1477,10 +1477,6 @@
     <string name="youtube_resolving_stream">YouTube-video laden</string>
     <string name="youtube_resolution_failed">Kon deze YouTube-video niet laden.</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P-streaming</string>
-    <string name="p2p_consent_body">Deze stream gebruikt peer-to-peer-technologie (P2P). Door P2P in te schakelen erken je en ga je ermee akkoord dat:\n\n\u2022 Je IP-adres zichtbaar is voor andere peers in het netwerk\n\u2022 Jij als enige verantwoordelijk bent voor de inhoud die je opent\n\u2022 Je bevestigt dat je het wettelijke recht hebt om deze inhoud in jouw rechtsgebied te streamen\n\u2022 Nuvio geen P2P-inhoud host, verspreidt of beheert\n\u2022 Nuvio geen aansprakelijkheid draagt voor juridische gevolgen van jouw gebruik van P2P-streaming\n\nJe gebruikt deze functie volledig op eigen risico. P2P kan altijd worden uitgeschakeld in de instellingen.</string>
-    <string name="p2p_consent_enable">P2P inschakelen</string>
-    <string name="p2p_consent_cancel">Annuleren</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Welke speler moet worden gebruikt?</string>
     <string name="stream_player_internal">Intern</string>

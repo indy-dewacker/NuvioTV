@@ -1893,10 +1893,6 @@
     <string name="catalog_order_follow_addons">Следовать порядку аддонов</string>
     <string name="catalog_order_follow_addons_desc">Каталоги следуют порядку манифеста аддона. Коллекции всё ещё можно перемещать между аддонами.</string>
     <!-- Batch 7: debrid resolving, p2p, stream filter, subtitle timing, player items -->
-    <string name="p2p_consent_title">P2P Стриминг</string>
-    <string name="p2p_consent_body">Этот поток использует технологию P2P. Включая P2P, вы признаёте и соглашаетесь с тем, что:\n\n\u2022 Ваш IP-адрес будет виден другим участникам сети\n\u2022 Вы несёте полную ответственность за контент, к которому обращаетесь\n\u2022 Вы подтверждаете законность стриминга в вашей юрисдикции\n\u2022 Nuvio не размещает, не распространяет и не контролирует P2P-контент\n\u2022 Nuvio не несёт ответственности за юридические последствия\n\nВы используете эту функцию на свой риск. P2P можно отключить в Настройках.</string>
-    <string name="p2p_consent_enable">Включить P2P</string>
-    <string name="p2p_consent_cancel">Отмена</string>
     <string name="stream_filter_all">Все</string>
     <string name="player_sync_line">Строка синхронизации</string>
     <string name="subtitle_timing_press_sync">Нажмите Синхронизация, когда услышите реплику.</string>

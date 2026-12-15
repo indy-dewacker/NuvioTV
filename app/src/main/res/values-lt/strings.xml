@@ -1681,10 +1681,6 @@
     <string name="youtube_resolving_stream">Įkeliamas YouTube vaizdo įrašas</string>
     <string name="youtube_resolution_failed">Nepavyko įkelti šio YouTube vaizdo įrašo.</string>
 
-    <string name="p2p_consent_title">P2P srautai</string>
-    <string name="p2p_consent_body">Šis srautas naudoja lygiaverčių įrenginių (P2P) technologiją. Įjungdami P2P, patvirtinate ir sutinkate, kad:\n\n\u2022 Jūsų IP adresą matys kiti tinklo dalyviai\n\u2022 Už turinį, kurį pasiekiate, atsakote tik jūs\n\u2022 Patvirtinate, kad turite teisę žiūrėti šį turinį pagal jums taikomus įstatymus\n\u2022 Nuvio nesaugo, neplatina ir nekontroliuoja P2P turinio\n\u2022 Nuvio neatsako už teisines pasekmes, kylančias naudojant P2P srautus\n\nŠią funkciją naudojate savo rizika. P2P bet kada galite išjungti nustatymuose.</string>
-    <string name="p2p_consent_enable">Įjungti P2P</string>
-    <string name="p2p_consent_cancel">Atšaukti</string>
     <string name="stream_filter_all">Visi</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>
     <string name="player_loading_preparing">Ruošiamas srautas…</string>

@@ -1395,18 +1395,6 @@
     <string name="youtube_resolving_stream">Cargando vídeo de YouTube</string>
     <string name="youtube_resolution_failed">No se ha podido cargar este vídeo de YouTube.</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">Fuentes P2P</string>
-    <string name="p2p_consent_body">Esta fuente utiliza tecnología de redes P2P (torrent). Al activar P2P, reconoces y aceptas que:
-
-• Tu dirección IP será visible para otros nodos de la red
-• Eres el único responsable del contenido al que accedes
-• Confirmas que tienes el derecho legal de reproducir este contenido en tu jurisdicción
-• Nuvio no aloja, distribuye ni controla ningún contenido P2P
-• Nuvio no asume ninguna responsabilidad por las consecuencias legales derivadas del uso de fuentes P2P
-
-Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar en cualquier momento desde Ajustes.</string>
-    <string name="p2p_consent_enable">Activar P2P</string>
-    <string name="p2p_consent_cancel">Cancelar</string>
     <string name="stream_type_external">Externo</string>
     <string name="stream_player_picker_title">¿Qué reproductor debería usarse?</string>
     <string name="stream_player_internal">Interno</string>

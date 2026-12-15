@@ -2284,10 +2284,6 @@
     <string name="addon_qr_collections_scan_instruction">Skanna med din telefon för att hantera samlingar</string>
 
     <!-- StreamScreen / P2P -->
-    <string name="p2p_consent_title">P2P-streaming</string>
-    <string name="p2p_consent_body">Den här strömmen använder P2P-teknik (peer-to-peer). När du aktiverar P2P bekräftar och godkänner du följande:\n\n• Din IP-adress blir synlig för andra noder i nätverket.\n• Du ansvarar själv för vilket innehåll du tar del av.\n• Du bekräftar att du har rätt att strömma innehållet enligt den lagstiftning som gäller där du befinner dig.\n• Nuvio varken lagrar, distribuerar eller kontrollerar något P2P-innehåll.\n• Nuvio tar inget ansvar för eventuella rättsliga följder av din användning av P2P-strömning.\n\nDu använder funktionen helt på egen risk. Du kan stänga av P2P när som helst i inställningarna.</string>
-    <string name="p2p_consent_enable">Aktivera P2P</string>
-    <string name="p2p_consent_cancel">Avbryt</string>
 
     <!-- PlayerScreen -->
     <string name="player_loading_preparing">Förbereder ström…</string>
