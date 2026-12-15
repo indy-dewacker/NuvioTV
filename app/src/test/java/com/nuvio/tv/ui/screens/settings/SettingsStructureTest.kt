@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.PlayerSettings
+import com.nuvio.tv.data.local.StreamAutoPlaySource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -21,8 +22,7 @@ class SettingsStructureTest {
                 PlaybackSection.AUDIO,
                 PlaybackSection.SUBTITLES,
                 PlaybackSection.VIDEO,
-                PlaybackSection.BUFFER_NETWORK,
-                PlaybackSection.P2P
+                PlaybackSection.BUFFER_NETWORK
             ),
             visiblePlaybackSections(PlayerSettings(internalPlayerEngine = InternalPlayerEngine.EXOPLAYER))
         )
@@ -80,5 +80,32 @@ class SettingsStructureTest {
     fun `focused poster has no options on the grid layout`() {
         assertFalse(LayoutSettingsUiState(selectedLayout = com.nuvio.tv.domain.model.HomeLayout.GRID).focusedPosterHasOptions())
         assertTrue(LayoutSettingsUiState(selectedLayout = com.nuvio.tv.domain.model.HomeLayout.CLASSIC).focusedPosterHasOptions())
+    }
+
+    @Test
+    fun `a saved plugins-only autoplay source shows as installed addons`() {
+        assertEquals(
+            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
+            effectiveAutoPlaySource(StreamAutoPlaySource.ENABLED_PLUGINS_ONLY)
+        )
+        assertEquals(StreamAutoPlaySource.ALL_SOURCES, effectiveAutoPlaySource(StreamAutoPlaySource.ALL_SOURCES))
+        assertEquals(
+            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
+            effectiveAutoPlaySource(StreamAutoPlaySource.INSTALLED_ADDONS_ONLY)
+        )
+    }
+
+    @Test
+    fun `integration sections are the hub plus the remaining integrations`() {
+        assertEquals(
+            listOf("Hub", "Tmdb", "AnimeSkip"),
+            IntegrationSettingsSection.entries.map { it.name }
+        )
+    }
+
+    @Test
+    fun `hub focus lands on the first remaining integration when there is nothing to return to`() {
+        assertEquals(IntegrationSettingsSection.Tmdb, integrationHubEntryTarget(IntegrationSettingsSection.Hub))
+        assertEquals(IntegrationSettingsSection.AnimeSkip, integrationHubEntryTarget(IntegrationSettingsSection.AnimeSkip))
     }
 }

@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.media3.common.util.UnstableApi
-import com.nuvio.tv.core.plugin.PluginManager
 import com.nuvio.tv.data.local.DeviceLocalPlayerPreferences
 import com.nuvio.tv.data.local.LibassRenderScale
 import com.nuvio.tv.data.local.LibassRenderType
@@ -25,14 +24,6 @@ import com.nuvio.tv.data.local.MpvHardwareDecodeMode
 import com.nuvio.tv.data.local.SubtitleOrganizationMode
 import com.nuvio.tv.data.local.TrailerSettings
 import com.nuvio.tv.data.local.TrailerSettingsDataStore
-import com.nuvio.tv.core.torrent.TorrentCacheClearResult
-import com.nuvio.tv.core.torrent.TorrentCacheSize
-import com.nuvio.tv.core.torrent.TorrentCacheState
-import com.nuvio.tv.core.torrent.TorrentProfile
-import com.nuvio.tv.core.torrent.TorrentService
-import com.nuvio.tv.core.torrent.TorrentSettings
-import com.nuvio.tv.core.torrent.TorrentSettingsData
-import com.nuvio.tv.core.torrent.TorrentState
 import com.nuvio.tv.data.local.VodCacheSizeMode
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
@@ -49,11 +40,7 @@ class PlaybackSettingsViewModel @Inject constructor(
     private val playerSettingsDataStore: PlayerSettingsDataStore,
     private val deviceLocalPlayerPreferences: DeviceLocalPlayerPreferences,
     private val trailerSettingsDataStore: TrailerSettingsDataStore,
-    private val addonRepository: AddonRepository,
-    private val pluginManager: PluginManager,
-    private val torrentSettings: TorrentSettings,
-    private val torrentService: TorrentService,
-    private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings
+    private val addonRepository: AddonRepository
 ) : ViewModel() {
 
     val playerSettings: Flow<PlayerSettings> = playerSettingsDataStore.playerSettings
@@ -61,16 +48,6 @@ class PlaybackSettingsViewModel @Inject constructor(
     val zeroDoviLevel5: Flow<Boolean> = deviceLocalPlayerPreferences.zeroDoviLevel5
     val releaseDecoderOnBackground: Flow<Boolean> = deviceLocalPlayerPreferences.releaseDecoderOnBackground
     val trailerSettings: Flow<TrailerSettings> = trailerSettingsDataStore.settings
-    val torrentSettingsFlow: Flow<TorrentSettingsData> = torrentSettings.settings
-    val torrentCacheState: StateFlow<TorrentCacheState> = torrentService.cacheState
-    val torrentState: StateFlow<TorrentState> = torrentService.state
-
-    fun setP2pEnabled(enabled: Boolean) = torrentSettings.setP2pEnabled(enabled)
-    fun setHideTorrentStats(enabled: Boolean) = torrentSettings.setHideTorrentStats(enabled)
-    fun setTorrentProfile(profile: TorrentProfile) = torrentSettings.setTorrentProfile(profile)
-    fun setTorrentCacheSize(size: TorrentCacheSize) = torrentSettings.setCacheSize(size)
-    suspend fun clearTorrentCache(): TorrentCacheClearResult = torrentService.clearCache()
-
     val lastPlaybackDiagnostics: Flow<LastPlaybackDiagnostics> = playerSettingsDataStore.lastPlaybackDiagnostics
     val installedAddonNames: Flow<List<String>> = addonRepository.getInstalledAddons().map { addons ->
         addons
@@ -81,21 +58,8 @@ class PlaybackSettingsViewModel @Inject constructor(
                 }
             }
             .map { it.displayName }
-            // Auto-play counts built-in Usenet among the addons, so it can be allowed like one.
-            .plus(listOfNotNull(com.nuvio.tv.core.usenet.BuiltInUsenetService.GROUP_NAME
-                .takeIf { runCatching { usenetSourceSettings.read().enabled }.getOrDefault(false) }))
             .distinct()
             .sorted()
-    }
-    val enabledPluginNames: Flow<List<String>> = combine(
-        pluginManager.pluginsEnabled,
-        pluginManager.scrapers
-    ) { pluginsEnabled, scrapers ->
-        if (!pluginsEnabled) {
-            emptyList()
-        } else {
-            scrapers.filter { it.enabled }.map { it.name }.distinct().sorted()
-        }
     }
 
     suspend fun setPlayerPreference(preference: PlayerPreference) {
@@ -552,10 +516,6 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setStreamAutoPlaySelectedAddons(addons: Set<String>) {
         playerSettingsDataStore.setStreamAutoPlaySelectedAddons(addons)
-    }
-
-    suspend fun setStreamAutoPlaySelectedPlugins(plugins: Set<String>) {
-        playerSettingsDataStore.setStreamAutoPlaySelectedPlugins(plugins)
     }
 
     suspend fun setStreamAutoPlayRegex(regex: String) {

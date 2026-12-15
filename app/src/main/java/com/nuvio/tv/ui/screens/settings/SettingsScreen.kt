@@ -96,7 +96,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
-import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import kotlinx.coroutines.Job
@@ -105,13 +104,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.map
 import kotlin.math.roundToInt
 
-private enum class IntegrationSettingsSection {
+internal enum class IntegrationSettingsSection {
     Hub,
-    Debrid,
-    Usenet,
     Tmdb,
     AnimeSkip
 }
+
+/** The hub entry that takes focus: the section being returned from, else the first entry. */
+internal fun integrationHubEntryTarget(returnSection: IntegrationSettingsSection): IntegrationSettingsSection =
+    returnSection.takeIf { it != IntegrationSettingsSection.Hub } ?: IntegrationSettingsSection.Tmdb
 
 internal enum class SettingsSectionDestination {
     Inline,
@@ -175,7 +176,6 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
 fun SettingsScreen(
     showBuiltInHeader: Boolean = true,
     onNavigateToAddons: () -> Unit = {},
-    onNavigateToPlugins: () -> Unit = {},
     onNavigateToAuthQrSignIn: () -> Unit = {},
     onNavigateToManageProfiles: () -> Unit = {},
     onNavigateToLicensesAttributions: () -> Unit = {},
@@ -243,8 +243,6 @@ fun SettingsScreen(
     }
     val railContainerFocusRequester = remember { FocusRequester() }
     val integrationHubFocusRequester = remember { FocusRequester() }
-    val integrationDebridFocusRequester = remember { FocusRequester() }
-    val integrationUsenetFocusRequester = remember { FocusRequester() }
     val integrationTmdbFocusRequester = remember { FocusRequester() }
     val integrationAnimeSkipFocusRequester = remember { FocusRequester() }
     var integrationSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
@@ -659,13 +657,10 @@ fun SettingsScreen(
                                 },
                                 integrationHubReturnSection = integrationHubReturnSection,
                                 integrationHubFocusRequester = integrationHubFocusRequester,
-                                integrationDebridFocusRequester = integrationDebridFocusRequester,
-                                integrationUsenetFocusRequester = integrationUsenetFocusRequester,
                                 integrationTmdbFocusRequester = integrationTmdbFocusRequester,
                                 integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
                                 onNavigateToManageProfiles = onNavigateToManageProfiles,
                                 onNavigateToAddons = onNavigateToAddons,
-                                onNavigateToPlugins = onNavigateToPlugins,
                                 onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                                 onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
                                 onNavigateToWatchParty = onNavigateToWatchParty
@@ -818,13 +813,10 @@ fun SettingsScreen(
                         },
                         integrationHubReturnSection = integrationHubReturnSection,
                         integrationHubFocusRequester = integrationHubFocusRequester,
-                        integrationDebridFocusRequester = integrationDebridFocusRequester,
-                        integrationUsenetFocusRequester = integrationUsenetFocusRequester,
                         integrationTmdbFocusRequester = integrationTmdbFocusRequester,
                         integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
                         onNavigateToManageProfiles = onNavigateToManageProfiles,
                         onNavigateToAddons = onNavigateToAddons,
-                        onNavigateToPlugins = onNavigateToPlugins,
                         onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                         onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
                         onNavigateToWatchParty = onNavigateToWatchParty
@@ -847,13 +839,10 @@ private fun SettingsDetailPane(
     onSelectIntegrationSection: (IntegrationSettingsSection) -> Unit,
     integrationHubReturnSection: IntegrationSettingsSection,
     integrationHubFocusRequester: FocusRequester,
-    integrationDebridFocusRequester: FocusRequester,
-    integrationUsenetFocusRequester: FocusRequester,
     integrationTmdbFocusRequester: FocusRequester,
     integrationAnimeSkipFocusRequester: FocusRequester,
     onNavigateToManageProfiles: () -> Unit,
     onNavigateToAddons: () -> Unit,
-    onNavigateToPlugins: () -> Unit,
     onNavigateToAuthQrSignIn: () -> Unit,
     onNavigateToLicensesAttributions: () -> Unit,
     onNavigateToWatchParty: () -> Unit
@@ -944,8 +933,6 @@ private fun SettingsDetailPane(
                 null
             },
             hubFocusRequester = integrationHubFocusRequester,
-            debridFocusRequester = integrationDebridFocusRequester,
-            usenetFocusRequester = integrationUsenetFocusRequester,
             tmdbFocusRequester = integrationTmdbFocusRequester,
             animeSkipFocusRequester = integrationAnimeSkipFocusRequester,
             autoFocusEnabled = allowDetailAutofocus
@@ -960,8 +947,6 @@ private fun SettingsDetailPane(
         )
         SettingsCategory.CONTENT_DISCOVERY -> ContentDiscoverySettingsContent(
             onNavigateToAddons = onNavigateToAddons,
-            onNavigateToPlugins = onNavigateToPlugins,
-            showPlugins = AppFeaturePolicy.pluginsEnabled && !isEssentialMode,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.CONTENT_DISCOVERY]
             } else {
@@ -1064,8 +1049,6 @@ private fun IntegrationSettingsContent(
     hubReturnSection: IntegrationSettingsSection,
     initialFocusRequester: FocusRequester?,
     hubFocusRequester: FocusRequester,
-    debridFocusRequester: FocusRequester,
-    usenetFocusRequester: FocusRequester,
     tmdbFocusRequester: FocusRequester,
     animeSkipFocusRequester: FocusRequester,
     autoFocusEnabled: Boolean
@@ -1076,21 +1059,15 @@ private fun IntegrationSettingsContent(
     val hubEntryFocusRequester = when (hubReturnSection) {
         IntegrationSettingsSection.Hub ->
             initialFocusRequester ?: hubFocusRequester
-        IntegrationSettingsSection.Debrid -> debridFocusRequester
-        IntegrationSettingsSection.Usenet -> usenetFocusRequester
         IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
         IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
     }
-    val hubEntryTargetSection = hubReturnSection.takeIf {
-        it != IntegrationSettingsSection.Hub
-    } ?: IntegrationSettingsSection.Debrid
+    val hubEntryTargetSection = integrationHubEntryTarget(hubReturnSection)
 
     LaunchedEffect(selectedSection, autoFocusEnabled) {
         if (!autoFocusEnabled) return@LaunchedEffect
         val requester = when (selectedSection) {
             IntegrationSettingsSection.Hub -> hubEntryFocusRequester
-            IntegrationSettingsSection.Debrid -> debridFocusRequester
-            IntegrationSettingsSection.Usenet -> usenetFocusRequester
             IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
             IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
         }
@@ -1119,32 +1096,6 @@ private fun IntegrationSettingsContent(
                             state = integrationHubState,
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            item(key = "integration_hub_debrid") {
-                                SettingsActionRow(
-                                    title = stringResource(R.string.debrid_title),
-                                    subtitle = stringResource(R.string.settings_debrid_subtitle),
-                                    leadingIcon = Icons.Default.CloudDownload,
-                                    onClick = { onSelectSection(IntegrationSettingsSection.Debrid) },
-                                    modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Debrid) {
-                                        Modifier.focusRequester(hubEntryFocusRequester)
-                                    } else {
-                                        Modifier
-                                    }
-                                )
-                            }
-                            item(key = "integration_hub_usenet") {
-                                SettingsActionRow(
-                                    title = stringResource(R.string.usenet_title),
-                                    subtitle = stringResource(R.string.settings_usenet_subtitle),
-                                    leadingIcon = Icons.Default.Dns,
-                                    onClick = { onSelectSection(IntegrationSettingsSection.Usenet) },
-                                    modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Usenet) {
-                                        Modifier.focusRequester(hubEntryFocusRequester)
-                                    } else {
-                                        Modifier
-                                    }
-                                )
-                            }
                             item(key = "integration_hub_tmdb") {
                                 SettingsActionRow(
                                     title = "TMDB",
@@ -1176,16 +1127,6 @@ private fun IntegrationSettingsContent(
                     }
                 }
             }
-        }
-
-        IntegrationSettingsSection.Debrid -> {
-            DebridSettingsContent(
-                initialFocusRequester = debridFocusRequester
-            )
-        }
-
-        IntegrationSettingsSection.Usenet -> {
-            UsenetSettingsContent(initialFocusRequester = usenetFocusRequester)
         }
 
         IntegrationSettingsSection.Tmdb -> {

@@ -62,7 +62,6 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.NextEpisodeThresholdMode
@@ -72,20 +71,17 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import kotlin.math.roundToInt
 import java.util.Locale
 
+/** Plugins no longer exist, so a saved plugins-only choice shows as installed addons. */
+internal fun effectiveAutoPlaySource(saved: StreamAutoPlaySource): StreamAutoPlaySource =
+    if (saved == StreamAutoPlaySource.ENABLED_PLUGINS_ONLY) StreamAutoPlaySource.INSTALLED_ADDONS_ONLY else saved
+
 @Composable
 internal fun PlaybackStreamSelectionSection(
     settings: PlayerSettings,
     onUpdate: PlaybackSettingsUpdate,
     onOpenDialog: (PlaybackDialog) -> Unit
 ) {
-    val effectiveAutoPlaySource = if (
-        !AppFeaturePolicy.pluginsEnabled &&
-        settings.streamAutoPlaySource == StreamAutoPlaySource.ENABLED_PLUGINS_ONLY
-    ) {
-        StreamAutoPlaySource.INSTALLED_ADDONS_ONLY
-    } else {
-        settings.streamAutoPlaySource
-    }
+    val effectiveAutoPlaySource = effectiveAutoPlaySource(settings.streamAutoPlaySource)
 
     SettingsActionRow(
         title = stringResource(R.string.autoplay_stream_selection),
@@ -158,38 +154,21 @@ internal fun PlaybackStreamSelectionSection(
             subtitle = null,
             value = when (effectiveAutoPlaySource) {
                 StreamAutoPlaySource.ALL_SOURCES -> stringResource(R.string.autoplay_scope_all)
-                StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> stringResource(R.string.autoplay_scope_addons)
-                StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> stringResource(R.string.autoplay_scope_plugins)
+                StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
+                StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> stringResource(R.string.autoplay_scope_addons)
             },
             onClick = { onOpenDialog(PlaybackDialog.STREAM_AUTO_PLAY_SOURCE) }
         )
 
-        if (effectiveAutoPlaySource != StreamAutoPlaySource.ENABLED_PLUGINS_ONLY) {
-            SettingsActionRow(
-                title = stringResource(R.string.autoplay_allowed_addons),
-                subtitle = null,
-                value = selectionSummary(
-                    selectedCount = settings.streamAutoPlaySelectedAddons.size,
-                    allLabel = stringResource(R.string.autoplay_all_addons)
-                ),
-                onClick = { onOpenDialog(PlaybackDialog.STREAM_AUTO_PLAY_ADDONS) }
-            )
-        }
-
-        if (
-            AppFeaturePolicy.pluginsEnabled &&
-            effectiveAutoPlaySource != StreamAutoPlaySource.INSTALLED_ADDONS_ONLY
-        ) {
-            SettingsActionRow(
-                title = stringResource(R.string.autoplay_allowed_plugins),
-                subtitle = null,
-                value = selectionSummary(
-                    selectedCount = settings.streamAutoPlaySelectedPlugins.size,
-                    allLabel = stringResource(R.string.autoplay_all_plugins)
-                ),
-                onClick = { onOpenDialog(PlaybackDialog.STREAM_AUTO_PLAY_PLUGINS) }
-            )
-        }
+        SettingsActionRow(
+            title = stringResource(R.string.autoplay_allowed_addons),
+            subtitle = null,
+            value = selectionSummary(
+                selectedCount = settings.streamAutoPlaySelectedAddons.size,
+                allLabel = stringResource(R.string.autoplay_all_addons)
+            ),
+            onClick = { onOpenDialog(PlaybackDialog.STREAM_AUTO_PLAY_ADDONS) }
+        )
     }
 
     val timeoutSeconds = settings.streamAutoPlayTimeoutSeconds
@@ -367,7 +346,6 @@ internal fun AutoPlaySettingsDialogs(
     dialog: PlaybackDialog?,
     settings: PlayerSettings,
     installedAddonNames: List<String>,
-    enabledPluginNames: List<String>,
     onUpdate: PlaybackSettingsUpdate,
     onDismiss: () -> Unit
 ) {
@@ -381,7 +359,7 @@ internal fun AutoPlaySettingsDialogs(
             onDismiss = onDismiss
         )
         PlaybackDialog.STREAM_AUTO_PLAY_SOURCE -> StreamAutoPlaySourceDialog(
-            selectedSource = settings.streamAutoPlaySource,
+            selectedSource = effectiveAutoPlaySource(settings.streamAutoPlaySource),
             onSourceSelected = { source ->
                 onUpdate { setStreamAutoPlaySource(source) }
                 onDismiss()
@@ -410,14 +388,6 @@ internal fun AutoPlaySettingsDialogs(
             items = installedAddonNames,
             selectedItems = settings.streamAutoPlaySelectedAddons,
             onSelectionSaved = { selected -> onUpdate { setStreamAutoPlaySelectedAddons(selected) } },
-            onDismiss = onDismiss
-        )
-        PlaybackDialog.STREAM_AUTO_PLAY_PLUGINS -> StreamAutoPlayProviderSelectionDialog(
-            title = stringResource(R.string.autoplay_allowed_plugins),
-            allLabel = stringResource(R.string.autoplay_all_plugins),
-            items = enabledPluginNames,
-            selectedItems = settings.streamAutoPlaySelectedPlugins,
-            onSelectionSaved = { selected -> onUpdate { setStreamAutoPlaySelectedPlugins(selected) } },
             onDismiss = onDismiss
         )
         PlaybackDialog.REUSE_LAST_LINK_CACHE -> StreamReuseLastLinkCacheDurationDialog(
@@ -554,15 +524,8 @@ private fun StreamAutoPlaySourceDialog(
             StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
             stringResource(R.string.autoplay_scope_addons),
             stringResource(R.string.autoplay_scope_addons_desc)
-        ),
-        SettingsPickerOption(
-            StreamAutoPlaySource.ENABLED_PLUGINS_ONLY,
-            stringResource(R.string.autoplay_scope_plugins),
-            stringResource(R.string.autoplay_scope_plugins_desc)
         )
-    ).filter { option ->
-        AppFeaturePolicy.pluginsEnabled || option.value != StreamAutoPlaySource.ENABLED_PLUGINS_ONLY
-    }
+    )
 
     SettingsSingleChoiceDialog(
         title = stringResource(R.string.autoplay_scope),

@@ -611,7 +611,7 @@ fun AdvancedSettingsContent(
                 )
                 val isStreamRunning = streamTestState != "Idle" && streamTestState != "Done" && streamTestState != "Error"
                 val hasStream = !lastStreamUrl.isNullOrBlank()
-                // A link served from this device, such as a built-in Usenet
+                // A link served from this device
                 // session, closes with its playback: there is no server to test.
                 val localStream = hasStream && android.net.Uri.parse(lastStreamUrl).host in
                     setOf("127.0.0.1", "localhost", "::1", "[::1]")
