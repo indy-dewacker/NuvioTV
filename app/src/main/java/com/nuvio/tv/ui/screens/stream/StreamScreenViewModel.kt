@@ -1182,9 +1182,6 @@ class StreamScreenViewModel @Inject constructor(
         return getStreamForPlayback(stream, saveLastLink)
     }
 
-    suspend fun resolveAutoPlayStreamForPlayback(stream: Stream, progressPercent: Double = 0.0): StreamPlaybackInfo? =
-        resolveStreamForPlayback(stream, progressPercent = progressPercent)
-
     private suspend fun prepareServerStream(stream: Stream, target: ServerPlaybackTarget): StreamPlaybackInfo? {
         val session = try {
             serverPlayback.prepare(target)
@@ -1487,17 +1484,6 @@ class StreamScreenViewModel @Inject constructor(
         autoLaunch: Boolean = false,
         context: android.content.Context
     ) {
-        launchExternalPlayerPrepared(playbackInfo, url, resumePositionMs, startFromBeginning, autoLaunch, context)
-    }
-
-    private suspend fun launchExternalPlayerPrepared(
-        playbackInfo: StreamPlaybackInfo,
-        url: String,
-        resumePositionMs: Long,
-        startFromBeginning: Boolean,
-        autoLaunch: Boolean,
-        context: android.content.Context
-    ) {
         /*
          * The question is asked from the selected source before resolve; this path only launches
          * the player after that answer. Do not ask again here.
@@ -1514,8 +1500,6 @@ class StreamScreenViewModel @Inject constructor(
 
         // Persist only the stream that actually launches. A missing group clears stale reuse state.
         persistBingeGroupForPlayback(playbackInfo)
-
-        val playUrl = url
 
         externalPlayerLaunched = true
         // Block stopExternalPlayerTracking during subtitle fetch and player launch.
@@ -1565,7 +1549,7 @@ class StreamScreenViewModel @Inject constructor(
 
             launched = externalPlaybackTracker.launchPlayer(
                 metadata = metadata,
-                url = playUrl,
+                url = url,
                 title = metadata.buildPlayerTitle(),
                 headers = playbackInfo.headers,
                 resumePositionMs = resumePositionMs,
@@ -1759,10 +1743,9 @@ private fun Stream.badgeMergeKey(): String {
     // Use the playable URL as primary key - but for streams without a playable URL
     // (e.g. statistic/informational entries that only have externalUrl), fall back
     // to name+title+description to avoid all such streams collapsing to one key.
-    val playableUrl = url
-    if (playableUrl != null) {
+    if (url != null) {
         val nameSuffix = name?.takeIf { it.isNotBlank() }?.let { "|$it" } ?: ""
-        return "$addonName|$playableUrl$nameSuffix"
+        return "$addonName|$url$nameSuffix"
     }
     return "$addonName|${name}:${title}:${description?.hashCode() ?: 0}"
 }

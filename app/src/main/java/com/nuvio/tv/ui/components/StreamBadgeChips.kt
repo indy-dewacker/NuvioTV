@@ -184,7 +184,6 @@ private fun StreamLabelBadgeChip(badge: StreamBadge) {
     val background = remember(badge.tagColor) { badge.tagColor.toBadgeColorOrNull() ?: Color(0xFF0A0C0C) }
     val text = remember(badge.textColor) { badge.textColor.toBadgeColorOrNull() ?: Color.White }
     val border = remember(badge.borderColor) { badge.borderColor.toBadgeColorOrNull() ?: background }
-    val label = badge.name
     Box(
         modifier = Modifier
             .height(20.dp)
@@ -195,7 +194,7 @@ private fun StreamLabelBadgeChip(badge: StreamBadge) {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = label,
+            text = badge.name,
             style = MaterialTheme.typography.labelSmall,
             color = text
         )

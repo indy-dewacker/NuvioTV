@@ -235,6 +235,34 @@ class StreamBadgeRulesTest {
         )
     }
 
+    @Test
+    fun `badges come from the stream's own text, not a debrid cache status`() {
+        val stream = Stream(
+            name = "Movie 2160p DV", title = null, description = "10 GB", url = "https://example.com/movie.mkv",
+            ytId = null, infoHash = null, fileIdx = null, externalUrl = null, behaviorHints = null,
+            addonName = "Addon", addonLogo = null,
+            debridCacheStatus = com.nuvio.tv.domain.model.StreamDebridCacheStatus(
+                "rd", "Real-Debrid", com.nuvio.tv.domain.model.StreamDebridCacheState.CACHED, cachedName = "Movie Atmos"
+            )
+        )
+        val rules = StreamBadgeRules(
+            imports = listOf(
+                StreamBadgeImport(
+                    sourceUrl = "https://example.com/badges.json",
+                    filters = listOf(
+                        StreamBadgeFilter(name = "Dolby Vision", pattern = "DV"),
+                        StreamBadgeFilter(name = "Atmos", pattern = "Atmos"),
+                        StreamBadgeFilter(name = "Cached", pattern = "cached")
+                    )
+                )
+            )
+        )
+
+        val badges = StreamBadgeMatcher.matchedBadges(stream, StreamBadgeMatcher.compile(rules))
+
+        assertEquals(listOf("Dolby Vision"), badges.map { it.name })
+    }
+
     private fun badgeImport(
         sourceUrl: String,
         active: Boolean,

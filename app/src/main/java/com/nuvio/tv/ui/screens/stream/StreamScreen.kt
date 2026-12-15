@@ -287,7 +287,7 @@ fun StreamScreen(
             viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
             return@LaunchedEffect
         }
-        val playbackInfo = viewModel.resolveAutoPlayStreamForPlayback(
+        val playbackInfo = viewModel.resolveStreamForPlayback(
             stream = stream,
             progressPercent = (resumePercent?.toDouble() ?: 0.0) * 100.0
         )
