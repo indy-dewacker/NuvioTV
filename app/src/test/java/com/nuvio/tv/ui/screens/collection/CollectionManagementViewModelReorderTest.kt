@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.domain.model.Collection
 import io.mockk.coEvery
@@ -38,21 +37,19 @@ class CollectionManagementViewModelReorderTest {
     private fun createViewModel(
         collectionsFlow: MutableStateFlow<List<Collection>>,
         dataStore: CollectionsDataStore = mockk(relaxed = true),
-        syncService: CollectionSyncService = mockk(relaxed = true),
-    ): Triple<CollectionManagementViewModel, CollectionsDataStore, CollectionSyncService> {
+    ): Pair<CollectionManagementViewModel, CollectionsDataStore> {
         every { dataStore.collections } returns collectionsFlow
         val vm = CollectionManagementViewModel(
             collectionsDataStore = dataStore,
-            collectionSyncService = syncService,
             context = mockk<Context>(relaxed = true)
         )
-        return Triple(vm, dataStore, syncService)
+        return Pair(vm, dataStore)
     }
 
     @Test
     fun `enterCollectionMoveMode ignores single-collection list`() = runTest {
         val flow = MutableStateFlow(listOf(testCollection("c1")))
-        val (vm, _, _) = createViewModel(flow)
+        val (vm, _) = createViewModel(flow)
         runCurrent()
 
         vm.enterCollectionMoveMode("c1")
@@ -61,9 +58,9 @@ class CollectionManagementViewModelReorderTest {
     }
 
     @Test
-    fun `confirmCollectionMove skips persisting and push when order did not change`() = runTest {
+    fun `confirmCollectionMove skips persisting when order did not change`() = runTest {
         val flow = MutableStateFlow(listOf(testCollection("c1"), testCollection("c2")))
-        val (vm, store, sync) = createViewModel(flow)
+        val (vm, store) = createViewModel(flow)
         runCurrent()
 
         vm.enterCollectionMoveMode("c1")
@@ -72,7 +69,6 @@ class CollectionManagementViewModelReorderTest {
 
         assertNull(vm.uiState.value.movingCollectionKey)
         coVerify(exactly = 0) { store.setCollections(any()) }
-        coVerify(exactly = 0) { sync.triggerPush() }
     }
 
     @Test
@@ -84,7 +80,7 @@ class CollectionManagementViewModelReorderTest {
         val writeGate = CompletableDeferred<Unit>()
         val store = mockk<CollectionsDataStore>(relaxed = true)
         coEvery { store.setCollections(any()) } coAnswers { writeGate.await() }
-        val (vm, _, _) = createViewModel(flow, dataStore = store)
+        val (vm, _) = createViewModel(flow, dataStore = store)
         runCurrent()
 
         vm.enterCollectionMoveMode("c1")
@@ -106,15 +102,16 @@ class CollectionManagementViewModelReorderTest {
     }
 
     @Test
-    fun `confirmCollectionMove finishes write and push even when viewModel is cleared immediately`() = runTest {
+    fun `confirmCollectionMove finishes write even when viewModel is cleared immediately`() = runTest {
         val flow = MutableStateFlow(listOf(testCollection("c1"), testCollection("c2")))
         val writeGate = CompletableDeferred<Unit>()
-        var pushCalled = false
+        var writeFinished = false
         val store = mockk<CollectionsDataStore>(relaxed = true)
-        val sync = mockk<CollectionSyncService>(relaxed = true)
-        coEvery { store.setCollections(any()) } coAnswers { writeGate.await() }
-        every { sync.triggerPush() } answers { pushCalled = true }
-        val (vm, _, _) = createViewModel(flow, dataStore = store, syncService = sync)
+        coEvery { store.setCollections(any()) } coAnswers {
+            writeGate.await()
+            writeFinished = true
+        }
+        val (vm, _) = createViewModel(flow, dataStore = store)
 
         val vmStore = ViewModelStore()
         ViewModelProvider(vmStore, object : ViewModelProvider.Factory {
@@ -132,13 +129,13 @@ class CollectionManagementViewModelReorderTest {
         writeGate.complete(Unit)
         runCurrent()
 
-        assertTrue("triggerPush should run uncancellably after ViewModel clear", pushCalled)
+        assertTrue("the order write should finish uncancellably after ViewModel clear", writeFinished)
     }
 
     @Test
     fun `cancelCollectionMove restores baseline order without persisting`() = runTest {
         val flow = MutableStateFlow(listOf(testCollection("c1"), testCollection("c2"), testCollection("c3")))
-        val (vm, store, sync) = createViewModel(flow)
+        val (vm, store) = createViewModel(flow)
         runCurrent()
 
         vm.enterCollectionMoveMode("c1")
@@ -151,6 +148,5 @@ class CollectionManagementViewModelReorderTest {
         assertNull(vm.uiState.value.movingCollectionKey)
         assertEquals(listOf("c1", "c2", "c3"), vm.uiState.value.collections.map { it.id })
         coVerify(exactly = 0) { store.setCollections(any()) }
-        coVerify(exactly = 0) { sync.triggerPush() }
     }
 }

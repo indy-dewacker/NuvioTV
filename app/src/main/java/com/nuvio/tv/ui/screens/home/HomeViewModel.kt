@@ -60,7 +60,7 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     @ApplicationContext internal val appContext: Context,
     internal val addonRepository: AddonRepository,
-    internal val startupSyncService: com.nuvio.tv.core.sync.StartupSyncService,
+    internal val addonRefreshSignal: com.nuvio.tv.core.addon.AddonRefreshSignal,
     internal val catalogRepository: CatalogRepository,
     internal val watchProgressRepository: WatchProgressRepository,
     internal val libraryRepository: LibraryRepository,
@@ -373,6 +373,8 @@ class HomeViewModel @Inject constructor(
         }
 
         observeStartupAuthNotice()
+        // Not gated on the profile: until addons load, addonsCache is empty and a refresh does nothing.
+        observeManualAddonRefresh()
         viewModelScope.launch {
             profileManager.activeProfileReady.first { it }
             observeLayoutPreferences()
@@ -391,7 +393,6 @@ class HomeViewModel @Inject constructor(
             observeBlurUnwatchedEpisodes()
             observeCollections()
             observeInstalledAddons()
-            observeManualAddonRefresh()
 
             // Clear CW state when profile changes so items don't leak between profiles.
             var previousProfileId = profileManager.activeProfileId.value
@@ -842,7 +843,7 @@ class HomeViewModel @Inject constructor(
      */
     private fun observeManualAddonRefresh() {
         viewModelScope.launch {
-            startupSyncService.manualAddonRefreshes.collect {
+            addonRefreshSignal.refreshes.collect {
                 if (addonsCache.isEmpty()) return@collect
                 lastHomeCatalogRefreshAtMs = android.os.SystemClock.elapsedRealtime()
                 refreshVisibleCatalogsPipeline(requestedByUser = true)

@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.addon
 
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.core.sync.homeCatalogKey
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -68,7 +67,6 @@ class CatalogOrderViewModelTest {
     private data class Harness(
         val vm: CatalogOrderViewModel,
         val layoutPrefs: LayoutPreferenceDataStore,
-        val syncService: HomeCatalogSettingsSyncService,
         val diskOrderFlow: MutableStateFlow<List<String>>,
         val followFlow: MutableStateFlow<Boolean>,
     )
@@ -96,15 +94,13 @@ class CatalogOrderViewModelTest {
         every { layoutPrefs.customCatalogTitles } returns flowOf(emptyMap())
         every { layoutPrefs.followAddonsOrder } returns followFlow
 
-        val syncService = mockk<HomeCatalogSettingsSyncService>(relaxed = true)
         val vm = CatalogOrderViewModel(
             addonRepository = addonRepo,
             collectionsDataStore = collectionsStore,
             layoutPreferenceDataStore = layoutPrefs,
-            homeCatalogSettingsSyncService = syncService,
             serverCatalog = serverCatalog
         )
-        return Harness(vm, layoutPrefs, syncService, diskOrderFlow, followFlow)
+        return Harness(vm, layoutPrefs, diskOrderFlow, followFlow)
     }
 
     @Test
@@ -199,7 +195,6 @@ class CatalogOrderViewModelTest {
 
         assertNull(h.vm.uiState.value.movingKey)
         coVerify(exactly = 0) { h.layoutPrefs.setHomeCatalogOrderKeys(any()) }
-        coVerify(exactly = 0) { h.syncService.triggerPush() }
     }
 
     @Test
@@ -220,7 +215,6 @@ class CatalogOrderViewModelTest {
 
         assertNull(h.vm.uiState.value.movingKey)
         assertEquals(listOf(keyA1, keyA2), h.vm.uiState.value.items.map { it.key })
-        coVerify(exactly = 0) { h.syncService.triggerPush() }
     }
 
     @Test

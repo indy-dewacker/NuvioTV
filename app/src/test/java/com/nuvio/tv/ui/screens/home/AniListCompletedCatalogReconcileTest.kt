@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.core.addon.AddonRefreshSignal
 import android.content.Context
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ProfileManager
@@ -114,7 +115,7 @@ class AniListCompletedCatalogReconcileTest {
             episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
             appContext = mockk(relaxed = true),
             addonRepository = mockk(relaxed = true),
-            startupSyncService = mockk(relaxed = true),
+            addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = repository,
             libraryRepository = mockk(relaxed = true),
