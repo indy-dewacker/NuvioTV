@@ -80,25 +80,24 @@ class PartyStreamTest {
     }
 
     @Test
-    fun partySourceMatchesTorrentFileOrFilename() {
-        val torrent = stream(infoHash = "ABCDEF", fileIdx = 2)
-        assertTrue(PartySource(infoHash = "abcdef", fileIdx = 2).matches(torrent))
-        assertFalse(PartySource(infoHash = "abcdef", fileIdx = 3).matches(torrent))
-        assertTrue(PartySource(infoHash = "abcdef").matches(torrent))
+    fun partySourceMatchesByFilename() {
         val direct = stream(filename = "Movie.2017.1080p.mkv")
         assertTrue(PartySource(filename = "movie.2017.1080p.mkv").matches(direct))
         assertFalse(PartySource(filename = "other.mkv").matches(direct))
         assertFalse(PartySource(name = "TB HD").matches(direct))
+        // An info hash no longer identifies a source: only the file name does.
+        assertFalse(PartySource(infoHash = "abcdef").matches(direct))
+        assertFalse(PartySource(filename = "movie.2017.1080p.mkv").matches(stream()))
     }
 
-    private fun stream(infoHash: String? = null, fileIdx: Int? = null, filename: String? = null) = Stream(
+    private fun stream(filename: String? = null) = Stream(
         name = "TB HD",
         title = null,
         description = null,
-        url = if (infoHash == null) "https://cdn.example.com/a.mkv" else null,
+        url = "https://cdn.example.com/a.mkv",
         ytId = null,
-        infoHash = infoHash,
-        fileIdx = fileIdx,
+        infoHash = null,
+        fileIdx = null,
         externalUrl = null,
         behaviorHints = StreamBehaviorHints(
             notWebReady = null,
