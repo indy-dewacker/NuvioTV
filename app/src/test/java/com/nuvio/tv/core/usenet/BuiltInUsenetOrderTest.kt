@@ -83,27 +83,6 @@ class BuiltInUsenetOrderTest {
             StreamAutoPlaySelector.orderAddonStreams(groups, order).map { it.addonName })
     }
 
-    @Test
-    fun `formatted indexer groups share the built-in Usenet position and search order`() {
-        fun release(name: String, rank: Int) = Stream(
-            name = name, title = "Release $rank", description = null, url = null, ytId = null,
-            infoHash = null, fileIdx = null, externalUrl = null, behaviorHints = null,
-            addonName = name, addonLogo = null, nzbUrl = "https://example.test/$rank",
-            builtInUsenetRank = rank
-        )
-        val addons = urls.mapIndexed { i, url -> addon("Addon $i", url) }
-        val groups = listOf(
-            AddonStreams("Addon 0", null, emptyList()),
-            AddonStreams("Addon 1", null, emptyList()),
-            AddonStreams("altHUB", null, listOf(release("altHUB", 0), release("altHUB", 2))),
-            AddonStreams("Another Indexer", null, listOf(release("Another Indexer", 1)))
-        )
-        val order = BuiltInUsenetOrder.sourceOrder(addons, listOf(urls.first()))
-        val ordered = StreamAutoPlaySelector.orderAddonStreams(groups, order)
-        assertEquals(listOf("Addon 0", "altHUB", "Another Indexer", "Addon 1"), ordered.map { it.addonName })
-        assertEquals(listOf("Release 0", "Release 1", "Release 2"), ordered.flattenInSearchOrder().map { it.title })
-    }
-
     private fun addon(name: String, url: String) = Addon(
         id = name, name = name, version = "1", description = null, logo = null, baseUrl = url,
         catalogs = emptyList(), types = emptyList(), resources = emptyList()

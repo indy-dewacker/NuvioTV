@@ -98,7 +98,6 @@ import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.ui.components.SourceChipItem
 import com.nuvio.tv.ui.components.SourceChipStatus
-import com.nuvio.tv.ui.components.P2pConsentDialog
 import com.nuvio.tv.ui.components.StreamBadgeChips
 import com.nuvio.tv.ui.components.StreamsSkeletonList
 import com.nuvio.tv.ui.screens.player.LoadingOverlay
@@ -159,9 +158,6 @@ fun StreamScreen(
     var pendingRestoreOnResume by rememberSaveable { mutableStateOf(false) }
     var showPlayerChoiceDialog by remember { mutableStateOf(false) }
     var pendingPlaybackInfo by remember { mutableStateOf<StreamPlaybackInfo?>(null) }
-    var showP2pConsentDialog by remember { mutableStateOf(false) }
-    var pendingTorrentPlaybackInfo by remember { mutableStateOf<StreamPlaybackInfo?>(null) }
-    val p2pEnabled by viewModel.p2pEnabled.collectAsStateWithLifecycle(initialValue = false)
     val streamBadgeSettings by viewModel.streamBadgeSettings.collectAsStateWithLifecycle(
         initialValue = StreamBadgeSettings()
     )
@@ -179,7 +175,7 @@ fun StreamScreen(
     }
 
     fun launchExternalPlayer(playbackInfo: StreamPlaybackInfo) {
-        val url = playbackInfo.url ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else return
+        val url = playbackInfo.url ?: return
         scope.coroutineLaunch {
             viewModel.launchExternalPlayer(
                 playbackInfo = playbackInfo,
@@ -199,17 +195,15 @@ fun StreamScreen(
             context.startActivity(browserIntent)
         }.isSuccess
         if (!openedInBrowser) {
-            // The external player records the provider after its own launch succeeds.
             launchExternalPlayer(playbackInfo)
             return true
         }
-        viewModel.rememberPlayedPlugin(playbackInfo.bingeGroup)
         return true
     }
 
     fun launchInternalPlayer(playbackInfo: StreamPlaybackInfo) {
         scope.coroutineLaunch {
-            viewModel.onInternalPlayerLaunching(playbackInfo)
+            viewModel.onInternalPlayerLaunching()
             onStreamSelected(playbackInfo)
         }
     }
@@ -219,17 +213,12 @@ fun StreamScreen(
             return
         }
         val preference = if (playbackInfo.forcesInternalPlayer) PlayerPreference.INTERNAL else playerPreference ?: return
-        if (playbackInfo.isTorrent && !p2pEnabled) {
-            pendingTorrentPlaybackInfo = playbackInfo
-            showP2pConsentDialog = true
-            return
-        }
         when (preference) {
             PlayerPreference.INTERNAL -> {
                 launchInternalPlayer(playbackInfo = playbackInfo)
             }
             PlayerPreference.EXTERNAL -> {
-                if (playbackInfo.url != null || playbackInfo.isTorrent) {
+                if (playbackInfo.url != null) {
                     launchExternalPlayer(playbackInfo)
                 }
             }
@@ -245,19 +234,12 @@ fun StreamScreen(
             viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
             return
         }
-        // Always check P2P consent for torrents, even in direct auto-play flow
-        if (playbackInfo.isTorrent && !p2pEnabled) {
-            pendingTorrentPlaybackInfo = playbackInfo
-            showP2pConsentDialog = true
-            return
-        }
         val preference = if (playbackInfo.forcesInternalPlayer) PlayerPreference.INTERNAL else playerPreference ?: return
         if (uiState.isDirectAutoPlayFlow) {
             // Respect player preference even in direct autoplay flow
             when (preference) {
                 PlayerPreference.EXTERNAL -> {
-                    val url = playbackInfo.url ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
-                    url?.let { urlString ->
+                    playbackInfo.url?.let { urlString ->
                         scope.coroutineLaunch {
                             viewModel.launchExternalPlayer(
                                 playbackInfo = playbackInfo,
@@ -280,7 +262,7 @@ fun StreamScreen(
                 }
                 else -> {
                     scope.coroutineLaunch {
-                        viewModel.onInternalPlayerLaunching(playbackInfo)
+                        viewModel.onInternalPlayerLaunching()
                         onAutoPlayResolved(playbackInfo)
                     }
                 }
@@ -305,7 +287,7 @@ fun StreamScreen(
             viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
             return@LaunchedEffect
         }
-        val playbackInfo = viewModel.resolveAutoPlayStreamForPlayback(
+        val playbackInfo = viewModel.resolveStreamForPlayback(
             stream = stream,
             progressPercent = (resumePercent?.toDouble() ?: 0.0) * 100.0
         )
@@ -313,9 +295,7 @@ fun StreamScreen(
             viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
             return@LaunchedEffect
         }
-        // Torrent streams have url == null but carry an infoHash; navigation
-        // builds a torrent:// sentinel URL downstream.
-        if (playbackInfo.url != null || (playbackInfo.isTorrent && playbackInfo.infoHash != null)) {
+        if (playbackInfo.url != null) {
             viewModel.awaitStreamLinkCacheSave()
             routeAutoPlay(playbackInfo)
         }
@@ -346,13 +326,7 @@ fun StreamScreen(
             viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
             return@LaunchedEffect
         }
-        if (playbackInfo.url != null || (playbackInfo.isTorrent && playbackInfo.infoHash != null)) {
-            // Torrent cached links still need P2P consent
-            if (playbackInfo.isTorrent && !p2pEnabled) {
-                pendingTorrentPlaybackInfo = playbackInfo
-                showP2pConsentDialog = true
-                return@LaunchedEffect
-            }
+        if (playbackInfo.url != null) {
             // Cached last links do not pass through resolveStreamForPlayback, so ask here too.
             viewModel.preparePlayback(
                 playbackInfo,
@@ -361,8 +335,7 @@ fun StreamScreen(
             // Respect player preference for cached links too
             when (if (playbackInfo.forcesInternalPlayer) PlayerPreference.INTERNAL else playerPreference ?: return@LaunchedEffect) {
                 PlayerPreference.EXTERNAL -> {
-                    val url = playbackInfo.url ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
-                    url?.let { urlString ->
+                    playbackInfo.url?.let { urlString ->
                         Log.d("StreamScreen", "autoPlayPlaybackInfo EXTERNAL: launching player, will pop after 800ms")
                         viewModel.launchExternalPlayer(
                             playbackInfo = playbackInfo,
@@ -384,7 +357,7 @@ fun StreamScreen(
                     viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
                 }
                 else -> {
-                    viewModel.onInternalPlayerLaunching(playbackInfo)
+                    viewModel.onInternalPlayerLaunching()
                     onAutoPlayResolved(playbackInfo)
                     viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
                 }
@@ -412,7 +385,6 @@ fun StreamScreen(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
-            viewModel.abandonPendingUsenetPlayback()
         }
     }
 
@@ -510,7 +482,6 @@ fun StreamScreen(
                     onStreamSelected = { stream ->
                         val currentIndex = uiState.filteredStreams.indexOfFirst {
                             it.url == stream.url &&
-                                it.infoHash == stream.infoHash &&
                                 it.ytId == stream.ytId &&
                                 it.serverTarget == stream.serverTarget &&
                                 it.addonName == stream.addonName
@@ -560,34 +531,15 @@ fun StreamScreen(
                 onExternalSelected = {
                     showPlayerChoiceDialog = false
                     pendingPlaybackInfo?.let { info ->
-                        if (info.url != null || info.isTorrent) {
+                        if (info.url != null) {
                             launchExternalPlayer(info)
                         }
                     }
                     pendingPlaybackInfo = null
                 },
                 onDismiss = {
-                    viewModel.abandonPendingUsenetPlayback()
                     showPlayerChoiceDialog = false
                     pendingPlaybackInfo = null
-                }
-            )
-        }
-
-        if (showP2pConsentDialog && pendingTorrentPlaybackInfo != null) {
-            P2pConsentDialog(
-                onEnableP2p = {
-                    viewModel.enableP2p()
-                    showP2pConsentDialog = false
-                    val info = pendingTorrentPlaybackInfo!!
-                    pendingTorrentPlaybackInfo = null
-                    routePlayback(info)
-                },
-                onDismiss = {
-                    showP2pConsentDialog = false
-                    pendingTorrentPlaybackInfo = null
-                    // Cancelled P2P consent — fall back to manual stream selection
-                    viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
                 }
             )
         }
@@ -1307,7 +1259,6 @@ private fun StreamsList(
                         color = NuvioTheme.colors.TextSecondary,
                         modifier = Modifier.padding(start = NuvioTheme.spacing.xs)
                     )
-                    StreamProviderHeader(streamProviderHeader(shared.stream))
                     StreamCard(
                         stream = shared.stream,
                         showFileSizeBadges = showFileSizeBadges,
@@ -1333,7 +1284,6 @@ private fun StreamsList(
                 modifier = Modifier.padding(vertical = NuvioTheme.spacing.xs),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
-                StreamProviderHeader(streamProviderHeader(stream, streams.getOrNull(index - 1)))
                 val isPartySource = partySource?.matches(stream) == true
                 StreamCard(
                     stream = stream,
@@ -1364,20 +1314,6 @@ private fun StreamsList(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun StreamProviderHeader(sourceName: String?) {
-    sourceName?.let { sourceName ->
-        Text(
-            text = sourceName,
-            modifier = Modifier.padding(start = NuvioTheme.spacing.lg),
-            style = MaterialTheme.typography.labelSmall.copy(
-                textDirection = sourceName.contentTextDirection()
-            ),
-            color = NuvioTheme.extendedColors.textSecondary
-        )
     }
 }
 

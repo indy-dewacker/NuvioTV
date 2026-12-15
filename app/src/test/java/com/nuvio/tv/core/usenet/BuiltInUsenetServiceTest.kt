@@ -162,19 +162,6 @@ class BuiltInUsenetServiceTest {
         // A season pack plays every episode: it is its own group. An episode-less series release has none.
         assertEquals(group("Silo.S01.2160p.ATVp.WEB-DL-NTb"), group("silo.s01.2160p.atvp.web-dl-ntb"))
         assertNull(group("Movie.2020.1080p.WEB-DL-GRP"))
-
-        fun stream(title: String) = with(BuiltInUsenetService) {
-            com.nuvio.tv.domain.model.Stream(name = "4K • Usenet • A", title = title, description = null, url = null,
-                ytId = null, infoHash = null, fileIdx = null, externalUrl = null,
-                behaviorHints = com.nuvio.tv.domain.model.StreamBehaviorHints(null, bingeGroup(title), null, null),
-                addonName = GROUP_NAME, addonLogo = null, nzbUrl = "https://a.test/$title", servers = listOf(provider.serverUrl()))
-        }
-        val next = listOf(stream("Silo.S01E02.Holstons.Pick.2160p.ATVp.WEB-DL.DDP5.1.HDR.H.265-FLUX"),
-            stream("Silo.S01E02.Holstons.Pick.2160p.ATVp.WEB-DL.DDP5.1.HDR.H.265-NTb"))
-        val picked = com.nuvio.tv.core.player.StreamAutoPlaySelector.selectAutoPlayStream(next,
-            com.nuvio.tv.data.local.StreamAutoPlayMode.MANUAL, "", com.nuvio.tv.data.local.StreamAutoPlaySource.ALL_SOURCES,
-            emptySet(), emptySet(), emptySet(), preferredBingeGroup = e01, preferBingeGroupInSelection = true, bingeGroupOnly = true)
-        assertEquals(next[1], picked)
     }
 
     private val provider = UsenetProvider(name = "News", host = "news.test")
@@ -937,12 +924,6 @@ class BuiltInUsenetServiceTest {
             .search(config, "movie", "tt1", null, null).toList().mapNotNull { it.groups }.last().flattenInSearchOrder()
         val played = streams.single { it.title == "Movie.2020.1080p.BluRay-OTHER" }
         assertEquals("${BuiltInUsenetService.GROUP_NAME}|movie.2020.1080p.bluray-other", played.behaviorHints?.bingeGroup)
-        // Opened again with the binge group reused, the release that played is picked, not the first listed.
-        val picked = com.nuvio.tv.core.player.StreamAutoPlaySelector.selectAutoPlayStream(streams,
-            com.nuvio.tv.data.local.StreamAutoPlayMode.MANUAL, "", com.nuvio.tv.data.local.StreamAutoPlaySource.ALL_SOURCES,
-            emptySet(), emptySet(), emptySet(), preferredBingeGroup = played.behaviorHints?.bingeGroup,
-            preferBingeGroupInSelection = true, bingeGroupOnly = true)
-        assertEquals(played.title, picked?.title)
         // A kept link opened again carries the same group.
         assertEquals(played.behaviorHints?.bingeGroup, BuiltInUsenetService.restoredStream("https://a.test/nzb/1", "A",
             played.title, null, null, config, series = false)?.behaviorHints?.bingeGroup)
