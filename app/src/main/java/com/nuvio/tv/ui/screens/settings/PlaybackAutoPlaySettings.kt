@@ -71,6 +71,10 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import kotlin.math.roundToInt
 import java.util.Locale
 
+/** The sources the autoplay scope picker offers. */
+internal val AUTOPLAY_SOURCE_CHOICES =
+    listOf(StreamAutoPlaySource.ALL_SOURCES, StreamAutoPlaySource.INSTALLED_ADDONS_ONLY)
+
 /** Plugins no longer exist, so a saved plugins-only choice shows as installed addons. */
 internal fun effectiveAutoPlaySource(saved: StreamAutoPlaySource): StreamAutoPlaySource =
     if (saved == StreamAutoPlaySource.ENABLED_PLUGINS_ONLY) StreamAutoPlaySource.INSTALLED_ADDONS_ONLY else saved
@@ -514,18 +518,20 @@ private fun StreamAutoPlaySourceDialog(
     onSourceSelected: (StreamAutoPlaySource) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val options = listOf(
-        SettingsPickerOption(
-            StreamAutoPlaySource.ALL_SOURCES,
-            stringResource(R.string.autoplay_scope_all),
-            stringResource(R.string.autoplay_scope_all_desc)
-        ),
-        SettingsPickerOption(
-            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY,
-            stringResource(R.string.autoplay_scope_addons),
-            stringResource(R.string.autoplay_scope_addons_desc)
-        )
-    )
+    val options = AUTOPLAY_SOURCE_CHOICES.map { source ->
+        when (source) {
+            StreamAutoPlaySource.ALL_SOURCES -> SettingsPickerOption(
+                source,
+                stringResource(R.string.autoplay_scope_all),
+                stringResource(R.string.autoplay_scope_all_desc)
+            )
+            else -> SettingsPickerOption(
+                source,
+                stringResource(R.string.autoplay_scope_addons),
+                stringResource(R.string.autoplay_scope_addons_desc)
+            )
+        }
+    }
 
     SettingsSingleChoiceDialog(
         title = stringResource(R.string.autoplay_scope),

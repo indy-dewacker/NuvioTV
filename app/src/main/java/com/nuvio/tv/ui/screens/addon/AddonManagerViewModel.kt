@@ -53,8 +53,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -263,16 +261,15 @@ class AddonManagerViewModel @Inject constructor(
         val baseline = addonMoveBaseline ?: return
         clearAddonMove()
 
-        val addonUrls = draft
-        if (addonUrls == baseline) return
+        if (draft == baseline) return
 
         val generation = ++addonPersistGeneration
-        pendingAddonOrder = addonUrls
+        pendingAddonOrder = draft
         viewModelScope.launch {
             var wrote = false
             try {
                 withContext(NonCancellable) {
-                    addonRepository.setAddonOrder(addonUrls)
+                    addonRepository.setAddonOrder(draft)
                     wrote = true
                 }
             } catch (ce: CancellationException) {
@@ -281,7 +278,7 @@ class AddonManagerViewModel @Inject constructor(
                 wrote = false
             }
             if (!wrote && generation == addonPersistGeneration) {
-                if (pendingAddonOrder == addonUrls) {
+                if (pendingAddonOrder == draft) {
                     pendingAddonOrder = null
                 }
                 if (_uiState.value.movingAddonKey == null) {
@@ -291,7 +288,7 @@ class AddonManagerViewModel @Inject constructor(
         }
         viewModelScope.launch {
             delay(2_500L)
-            if (generation == addonPersistGeneration && pendingAddonOrder == addonUrls) {
+            if (generation == addonPersistGeneration && pendingAddonOrder == draft) {
                 pendingAddonOrder = null
             }
         }

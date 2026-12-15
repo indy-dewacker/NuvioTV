@@ -108,4 +108,18 @@ class SettingsStructureTest {
         assertEquals(IntegrationSettingsSection.Tmdb, integrationHubEntryTarget(IntegrationSettingsSection.Hub))
         assertEquals(IntegrationSettingsSection.AnimeSkip, integrationHubEntryTarget(IntegrationSettingsSection.AnimeSkip))
     }
+
+    @Test
+    fun `the autoplay source picker offers only all sources and installed addons`() {
+        assertEquals(
+            listOf(StreamAutoPlaySource.ALL_SOURCES, StreamAutoPlaySource.INSTALLED_ADDONS_ONLY),
+            AUTOPLAY_SOURCE_CHOICES
+        )
+    }
+
+    @Test
+    fun `no plugins route exists in the screen list`() {
+        val names = com.nuvio.tv.ui.navigation.Screen::class.java.classes.map { it.simpleName }
+        assertFalse("Plugins" in names)
+    }
 }
