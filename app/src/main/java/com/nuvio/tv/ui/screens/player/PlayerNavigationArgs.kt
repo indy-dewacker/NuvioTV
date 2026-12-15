@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.player
 
 import androidx.lifecycle.SavedStateHandle
 import com.nuvio.tv.domain.model.toStreamClearKeys
-import org.json.JSONArray
 import java.net.URLDecoder
 
 internal data class PlayerNavigationArgs(
@@ -29,11 +28,8 @@ internal data class PlayerNavigationArgs(
     val addonName: String?,
     val addonLogo: String?,
     val streamDescription: String?,
-    val infoHash: String?,
-    val fileIdx: Int?,
     val sourcesJson: String?,
     val contentLanguage: String?,
-    val cloudSessionToken: String?,
     val rememberedAudioLanguage: String?,
     val rememberedAudioName: String?,
     val launchStartedAtMs: Long?,
@@ -46,20 +42,6 @@ internal data class PlayerNavigationArgs(
     val streamType: String? = null,
     val clearKeys: String? = null
 ) {
-    val torrentTrackers: List<String>
-        get() {
-            val json = sourcesJson ?: return emptyList()
-            return try {
-                val arr = JSONArray(json)
-                (0 until arr.length())
-                    .mapNotNull { arr.optString(it) }
-                    .filter { it.startsWith("tracker:") }
-                    .map { it.removePrefix("tracker:") }
-            } catch (_: Exception) {
-                emptyList()
-            }
-        }
-
     companion object {
         fun from(savedStateHandle: SavedStateHandle): PlayerNavigationArgs {
             fun decodedOrNull(key: String): String? {
@@ -96,11 +78,8 @@ internal data class PlayerNavigationArgs(
                 addonName = decodedOrNull("addonName"),
                 addonLogo = decodedOrNull("addonLogo"),
                 streamDescription = decodedOrNull("streamDescription"),
-                infoHash = savedStateHandle.get<String>("infoHash")?.takeIf { it.isNotEmpty() },
-                fileIdx = savedStateHandle.get<String>("fileIdx")?.toIntOrNull(),
                 sourcesJson = decodedOrNull("sources"),
                 contentLanguage = decodedOrNull("contentLanguage"),
-                cloudSessionToken = decodedOrNull("cloudSessionToken"),
                 rememberedAudioLanguage = decodedOrNull("rememberedAudioLanguage"),
                 rememberedAudioName = decodedOrNull("rememberedAudioName"),
                 launchStartedAtMs = savedStateHandle.get<String>("launchStartedAtMs")?.toLongOrNull(),

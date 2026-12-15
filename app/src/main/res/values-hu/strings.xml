@@ -416,10 +416,6 @@
     <string name="licenses_attributions_nuvio_body">A forráskód és a licencfeltételek elérhetők a projekt tárolójában. Licenc: GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">A Nuvio a TMDB API-t használja a filmek és TV-műsorok metaadataihoz, borítóképeihez, előzeteseihez, stáblistáihoz, gyártási adataihoz, gyűjteményeihez és ajánlásaihoz. Ez a termék a TMDB API-t használja, de a TMDB nem hagyta jóvá és nem tanúsította.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">A Nuvio a Premiumize szolgáltatáshoz kapcsolódik a fiók hitelesítése, a felhőkönyvtár elérése, a gyorsítótár ellenőrzése és a felhőalapú lejátszási funkciók érdekében. A Nuvio nem áll kapcsolatban a Premiumize-zal, és a Premiumize nem hagyta jóvá.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">A Nuvio a TorBox szolgáltatáshoz kapcsolódik a fiók hitelesítése, a felhőkönyvtár elérése, a gyorsítótár ellenőrzése és a felhőalapú lejátszási funkciók érdekében. A Nuvio nem áll kapcsolatban a TorBox-szal, és a TorBox nem hagyta jóvá.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">A Nuvio az IntroDB API-t használja a közösség által beküldött intró-, összefoglaló-, stáblista- és előzetes-időbélyegekhez, amelyeket az átugrási vezérlők használnak. A Nuvio nem áll kapcsolatban az IntroDB-vel, és az IntroDB nem hagyta jóvá.</string>
     <string name="licenses_attributions_imdb_title">IMDb nem kereskedelmi adatkészletek</string>
@@ -437,9 +433,6 @@
     <string name="settings_content_discovery">Tartalom és felfedezés</string>
     <string name="settings_content_discovery_subtitle">Kiegészítők, bővítmények, katalógusok és felfedezési források</string>
     <string name="settings_content_discovery_addons_subtitle">Kiegészítők, katalógussorrend és gyűjtemények kezelése</string>
-    <string name="settings_content_discovery_plugins_subtitle">Tárolók és streamszolgáltatók kezelése</string>
-    <string name="settings_plugins">Bővítmények</string>
-    <string name="settings_plugins_subtitle">Tárolók és szolgáltatók</string>
     <string name="settings_integration">Integrációk</string>
     <string name="settings_playback">Lejátszás</string>
     <string name="settings_tracking_title">Aktivitáskövetés</string>
@@ -497,8 +490,6 @@
     <string name="essential_autoplay_next_episode">Következő epizód automatikus lejátszása</string>
     <string name="essential_autoplay_next_episode_subtitle">Továbblépés a következő epizódra, ha a stream véget ér.</string>
     <string name="external_auto_next_loading">Következő epizód betöltése...</string>
-    <string name="essential_p2p_streams">P2P streamek</string>
-    <string name="essential_p2p_streams_subtitle">Peer-to-peer stream források engedélyezése.</string>
     <string name="essential_subtitle_language_subtitle">Előnyben részesített felirat nyelv.</string>
     <string name="essential_audio_language_subtitle">Előnyben részesített hang nyelv.</string>
     <!-- Account / sign-in error messages -->
@@ -590,18 +581,14 @@
     <string name="advanced_confirm_exit_subtitle">Kilépéskor az alkalmazás teljes leállítása és a memória felszabadítása. A megerősítéshez kétszer kell megnyomni a Vissza gombot.</string>
     <string name="confirm_exit_toast">A kilépéshez nyomd meg újra a Vissza gombot</string>
     <string name="settings_debug">Hibakeresés</string>
-    <string name="settings_plugins_section_subtitle">Tárolók, szolgáltatók és bővítményállapotok kezelése</string>
     <string name="settings_account_section_subtitle">Fiók- és szinkronizálási állapot</string>
     <string name="account_stat_addons">kiegészítő</string>
-    <string name="account_stat_plugins">bővítmény</string>
     <string name="account_stat_library">könyvtár</string>
     <string name="account_stat_progress">folyamatban</string>
     <string name="account_stat_watched">megtekintett</string>
     <string name="settings_integrations_section">Integrációk</string>
     <string name="settings_tmdb_subtitle">Metaadat-bővítés beállításai</string>
     <string name="settings_animeskip_subtitle">Anime intró/outró átugrási időbélyegek</string>
-    <string name="settings_debrid_subtitle">Kísérleti felhőfiók források</string>
-    <string name="settings_usenet_subtitle">Szolgáltatók, indexelők, lejátszás és diagnosztika</string>
 
     <string name="playback_title">Lejátszási beállítások</string>
     <string name="playback_subtitle">Videólejátszás és feliratok konfigurálása</string>
@@ -937,7 +924,6 @@
     <string name="autoplay_threshold_min_sub">Tartalék megoldás, ha nincs outró időbélyeg.</string>
     <string name="autoplay_scope_all">Minden forrás</string>
     <string name="autoplay_scope_addons">Csak telepített kiegészítők</string>
-    <string name="autoplay_scope_plugins">Csak engedélyezett bővítmények</string>
     <string name="autoplay_scope">Automatikus lejátszás forrásköre</string>
     <string name="autoplay_timeout_title">Stream-választás várakozási ideje</string>
     <string name="autoplay_timeout_sub">Ennyi ideig vár a kiegészítőkre a kiválasztás előtt.</string>
@@ -945,8 +931,6 @@
     <string name="autoplay_timeout_unlimited">Korlátlan</string>
     <string name="autoplay_allowed_addons">Engedélyezett kiegészítők</string>
     <string name="autoplay_all_addons">Minden telepített kiegészítő</string>
-    <string name="autoplay_allowed_plugins">Engedélyezett bővítmények</string>
-    <string name="autoplay_all_plugins">Minden engedélyezett bővítmény</string>
     <string name="autoplay_regex_placeholder">Nincs minta beállítva. Például: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex-minta</string>
     <string name="autoplay_no_items">Nincsenek elérhető elemek</string>
@@ -955,7 +939,6 @@
     <string name="autoplay_mode_regex_desc">Az első olyan forrás lejátszása, amelynek szövege illeszkedik a regex-mintára.</string>
     <string name="autoplay_scope_all_desc">Az automatikus lejátszás a telepített kiegészítőket és az engedélyezett bővítményeket is használhatja.</string>
     <string name="autoplay_scope_addons_desc">Az automatikus lejátszás csak a telepített kiegészítőkből származó streameket veszi figyelembe.</string>
-    <string name="autoplay_scope_plugins_desc">Az automatikus lejátszás csak az engedélyezett bővítményekből származó streameket veszi figyelembe.</string>
     <string name="autoplay_threshold_pct_desc">Megjelenítés a lejátszási százalék alapján, ha nincs outró jelző.</string>
     <string name="autoplay_threshold_min_desc">Megjelenítés ennyi perccel az epizód vége előtt, ha nincs outró jelző.</string>
     <string name="autoplay_regex_matches">A stream nevére, címére, leírására, kiegészítőjére vagy URL-jére illeszkedik. Például: 4K|2160p|Remux</string>
@@ -1210,137 +1193,10 @@
 
 
 
-    <string name="debrid_title">Csatlakoztatott szolgáltatások</string>
-    <string name="debrid_subtitle">Fiókok csatlakoztatása linkekhez és könyvtár-hozzáféréshez</string>
-    <string name="debrid_experimental_notice">Ezek az integrációk kísérleti jellegűek; a későbbiekben megmaradhatnak, módosulhatnak vagy megszűnhetnek.</string>
-    <string name="debrid_cloud_library">Felhőkönyvtár</string>
-    <string name="debrid_cloud_library_description">A csatlakoztatott fiókjaidban már meglévő fájlok böngészése és lejátszása.</string>
-    <string name="debrid_enable_title">Lejátszható linkek feloldása</string>
-    <string name="debrid_enable_subtitle">Lejátszható linket kér a csatlakoztatott szolgáltatástól, ha egy találathoz szükséges. Ez hozzáadhatja az elemet az adott szolgáltatáshoz.</string>
-    <string name="debrid_resolve_with">Feloldás ezzel</string>
-    <string name="debrid_resolve_with_description">Válaszd ki, melyik csatlakoztatott fiók kezelje a lejátszható linkeket.</string>
-    <string name="debrid_add_key_first">Először csatlakoztass egy fiókot.</string>
-    <string name="debrid_section_account">Fiókok</string>
-    <string name="debrid_section_instant_playback">Linkek előkészítése</string>
-    <string name="debrid_section_filters">Szűrők és rendezés</string>
-    <string name="debrid_section_formatting">Formázás</string>
-    <string name="debrid_provider_title">Szolgáltató</string>
-    <string name="debrid_provider_subtitle">További szolgáltatók később kerülnek hozzáadásra</string>
-    <string name="debrid_provider_torbox">TorBox</string>
-    <string name="debrid_provider_available">TorBox</string>
-    <string name="debrid_api_key_title">TorBox</string>
-    <string name="debrid_api_key_subtitle">Csatlakoztasd a Torbox-fiókodat.</string>
-    <string name="debrid_provider_description">Csatlakoztasd a(z) %1$s-fiókodat.</string>
-    <string name="debrid_provider_device_description">Kapcsold össze a(z) %1$s-fiókodat a böngészőben.</string>
-    <string name="debrid_api_key_dialog_title">%1$s API-kulcs</string>
-    <string name="debrid_api_key_dialog_subtitle">Add meg a(z) %1$s API-kulcsodat.</string>
-    <string name="debrid_api_key_dialog_placeholder">Írd be a(z) %1$s API-kulcsot</string>
-    <string name="debrid_dialog_title">Torbox API-kulcs</string>
-    <string name="debrid_dialog_subtitle">Add meg a Torbox API-kulcsodat.</string>
-    <string name="debrid_dialog_placeholder">Add meg a Torbox API-kulcsot</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API Token</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Szükséges a helyi Real-Debrid link feloldáshoz</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API Token</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Add meg a Real-Debrid API tokened a Direct Debrid-hez</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Add meg a Real-Debrid API tokent</string>
-    <string name="debrid_not_set">Nincs beállítva</string>
-    <string name="debrid_connected">Csatlakozva</string>
-    <string name="debrid_connect_provider">%1$s csatlakoztatása</string>
-    <string name="debrid_disconnect_provider">%1$s leválasztása</string>
     <string name="debrid_disconnect">Leválasztás</string>
-    <string name="debrid_device_auth_connected">A(z) %1$s csatlakoztatva van ezen az eszközön.</string>
-    <string name="debrid_device_auth_starting">Biztonságos bejelentkezés indítása...</string>
-    <string name="debrid_device_auth_instructions">Olvasd be a QR-kódot, és írd be ezt a kódot a Nuvio jóváhagyásához.</string>
-    <string name="debrid_device_auth_code_copied">Kód másolva.</string>
-    <string name="debrid_device_auth_waiting">Várakozás a jóváhagyásra...</string>
-    <string name="debrid_device_auth_failed">Nem sikerült elindítani a bejelentkezést.</string>
-    <string name="debrid_device_auth_missing_configuration">Ez a bejelentkezési mód nincs konfigurálva ebben a verzióban.</string>
-    <string name="debrid_device_auth_expired">Ez a kód lejárt. Próbáld újra.</string>
-    <string name="debrid_key_invalid">Az API-kulcs ellenőrzése sikertelen.</string>
-    <string name="debrid_invalid_torbox_api_key">Az API-kulcs ellenőrzése sikertelen.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Az API-kulcs ellenőrzése sikertelen.</string>
-    <string name="debrid_prepare_instant_playback">Linkek előkészítése</string>
-    <string name="debrid_prepare_instant_playback_description">Lejátszható linkek feloldása a lejátszás indítása előtt.</string>
-    <string name="debrid_prepare_stream_count">Előkészítendő linkek száma</string>
-    <string name="debrid_prepare_stream_count_warning">Lehetőleg alacsony értéket használj. A csatlakoztatott szolgáltatások korlátozhatják (rate-limit), hogy egy adott időszakon belül hány link oldható fel. Egy film vagy epizód adatlapjának megnyitása is beleszámíthat ezekbe a korlátokba – még akkor is, ha nem nyomsz a Lejátszás gombra –, mert a Nuvio előre előkészíti a linkeket.</string>
-    <string name="debrid_prepare_count_one">1 link</string>
-    <string name="debrid_prepare_count_many">%1$d link</string>
-    <string name="debrid_stream_max_results_title">Maximális találatszám</string>
-    <string name="debrid_stream_max_results_subtitle">A megjelenő Direct Debrid források számának korlátozása.</string>
-    <string name="debrid_stream_max_results_all">Összes stream</string>
-    <string name="debrid_stream_max_results_count">%1$d stream</string>
-    <string name="debrid_stream_sort_title">Találatok rendezése</string>
-    <string name="debrid_stream_sort_subtitle">Válaszd ki a találatok sorrendjét.</string>
-    <string name="debrid_stream_sort_original">Eredeti sorrend</string>
-    <string name="debrid_stream_sort_best_quality">Legjobb minőség elöl</string>
-    <string name="debrid_stream_sort_largest">Legnagyobb elöl</string>
-    <string name="debrid_stream_sort_smallest">Legkisebb elöl</string>
-    <string name="debrid_stream_sort_best_audio">Legjobb hang elöl</string>
-    <string name="debrid_stream_sort_language">Nyelv elöl</string>
-    <string name="debrid_stream_sort_default">Eredeti sorrend</string>
-    <string name="debrid_stream_sort_quality">Legjobb minőség elöl</string>
-    <string name="debrid_stream_sort_size_desc">Legnagyobb elöl</string>
-    <string name="debrid_stream_sort_size_asc">Legkisebb elöl</string>
-    <string name="debrid_stream_min_quality_title">Minimális minőség</string>
-    <string name="debrid_stream_min_quality_subtitle">A kiválasztott felbontás alatti források elrejtése.</string>
-    <string name="debrid_stream_min_quality_any">Bármilyen minőség</string>
-    <string name="debrid_stream_min_quality_720">720p és afelett</string>
-    <string name="debrid_stream_min_quality_1080">1080p és afelett</string>
-    <string name="debrid_stream_min_quality_2160">Csak 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Dolby Vision források megjelenítése, elrejtése vagy megkövetelése.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">HDR források megjelenítése, elrejtése vagy megkövetelése.</string>
-    <string name="debrid_stream_feature_any">Bármelyik</string>
-    <string name="debrid_stream_feature_exclude">Elrejtés</string>
-    <string name="debrid_stream_feature_only">Csak</string>
-    <string name="debrid_stream_codec_title">Kódek</string>
-    <string name="debrid_stream_codec_subtitle">Források szűrése videokodek szerint.</string>
-    <string name="debrid_stream_codec_any">Bármilyen kodek</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Felbontásonkénti korlát</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Korlátozza az ismétlődő 2160p, 1080p, 720p találatok számát a rendezés után.</string>
-    <string name="debrid_stream_per_quality_limit_title">Minőségenkénti korlát</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Korlátozza az ismétlődő BluRay, WEB-DL, REMUX találatok számát a rendezés után.</string>
-    <string name="debrid_stream_size_range_title">Mérettartomány</string>
-    <string name="debrid_stream_size_range_subtitle">Streamek szűrése fájlméret alapján.</string>
-    <string name="debrid_stream_resolutions_preferred">Preferált felbontások</string>
-    <string name="debrid_stream_resolutions_required">Kötelező felbontások</string>
-    <string name="debrid_stream_resolutions_excluded">Kizárt felbontások</string>
-    <string name="debrid_stream_qualities_preferred">Preferált minőségek</string>
-    <string name="debrid_stream_qualities_required">Kötelező minőségek</string>
-    <string name="debrid_stream_qualities_excluded">Kizárt minőségek</string>
-    <string name="debrid_stream_visual_tags_preferred">Preferált videócímkék</string>
-    <string name="debrid_stream_visual_tags_required">Kötelező videócímkék</string>
-    <string name="debrid_stream_visual_tags_excluded">Kizárt videócímkék</string>
-    <string name="debrid_stream_audio_tags_preferred">Preferált hangcímkék</string>
-    <string name="debrid_stream_audio_tags_required">Kötelező hangcímkék</string>
-    <string name="debrid_stream_audio_tags_excluded">Kizárt hangcímkék</string>
-    <string name="debrid_stream_channels_preferred">Preferált csatornakiosztások</string>
-    <string name="debrid_stream_channels_required">Kötelező csatornakiosztások</string>
-    <string name="debrid_stream_channels_excluded">Kizárt csatornakiosztások</string>
-    <string name="debrid_stream_encodes_preferred">Preferált kódekek</string>
-    <string name="debrid_stream_encodes_required">Kötelező kódekek</string>
-    <string name="debrid_stream_encodes_excluded">Kizárt kódekek</string>
-    <string name="debrid_stream_languages_preferred">Preferált nyelvek</string>
-    <string name="debrid_stream_languages_required">Kötelező nyelvek</string>
-    <string name="debrid_stream_languages_excluded">Kizárt nyelvek</string>
-    <string name="debrid_stream_release_groups_required">Kötelező kiadói csoportok (Release groups)</string>
-    <string name="debrid_stream_release_groups_excluded">Kizárt kiadói csoportok (Release groups)</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Soronként egy csoportot adj meg.</string>
 
-    <string name="debrid_formatter_title">Webes szerkesztő</string>
-    <string name="debrid_formatter_subtitle">Konfiguráld a forrás megjelenítését, a szűrőket és a rendezést egy másik eszközről.</string>
-    <string name="debrid_formatter_configure">Webes szerkesztő megnyitása</string>
-    <string name="debrid_formatter_reset_title">Formázás visszaállítása</string>
-    <string name="debrid_formatter_reset_subtitle">Alapértelmezett forrásformázás visszaállítása.</string>
-    <string name="debrid_format_server_results">Használat médiakiszolgálóknál</string>
-    <string name="debrid_format_server_results_description">A médiakiszolgálók találatait ezekkel a sablonokkal jeleníti meg a szokásos adatok helyett.</string>
-    <string name="debrid_formatter_qr_instruction">Olvasd be ezt a QR-kódot a telefonodon a Debrid forrás beállításainak konfigurálásához.</string>
     <string name="settings_stream_badges_section">Fusion stílus</string>
     <string name="settings_stream_size_badges_title">Méretjelvények</string>
     <string name="settings_stream_size_badges_description">Fájlméret-jelvények megjelenítése a streamtalálatoknál és a lejátszó forráspaneljein.</string>
@@ -1494,13 +1350,11 @@
     <string name="profile_name_placeholder">Profil neve</string>
     <string name="profile_avatar_color">Avatar színe</string>
     <string name="profile_use_primary_addons">Elsődleges profil kiegészítőinek használata</string>
-    <string name="profile_use_primary_plugins">Elsődleges profil bővítményeinek használata</string>
     <string name="profile_creating">Létrehozás...</string>
     <string name="profile_create_btn">Létrehozás</string>
     <string name="profile_confirm">Megerősítés</string>
     <string name="profile_delete">Törlés</string>
     <string name="profile_addons">kiegészítők</string>
-    <string name="profile_plugins">bővítmények</string>
     <string name="profile_choose_avatar">Avatar választása</string>
     <string name="profile_custom_avatar_web_panel_note">Az egyedi avatar URL-ek a Nuvio webes felületén konfigurálhatók.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
@@ -1656,47 +1510,9 @@
     <string name="stream_no_streams">Nem találhatók streamek</string>
     <string name="stream_no_streams_hint">Próbálj meg több kiegészítőt telepíteni a források kereséséhez</string>
     <string name="stream_finding_source">Forrás keresése...</string>
-    <string name="debrid_resolving_stream">Debrid-stream feloldása</string>
-    <string name="debrid_stale_stream">Ez a Debrid eredmény lejárt. Streamek frissítése.</string>
-    <string name="debrid_missing_api_key">Adj hozzá egy Debrid API-kulcsot a Beállításokban.</string>
-    <string name="debrid_not_cached">Nincs gyorsítótárazva ezen a szolgáltatáson.</string>
-    <string name="debrid_resolution_failed">Nem sikerült feloldani ezt a Debrid streamet.</string>
     <string name="youtube_resolving_stream">YouTube-videó betöltése</string>
     <string name="youtube_resolution_failed">Nem sikerült betölteni ezt a YouTube-videót.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P-streamelés</string>
-    <string name="p2p_consent_body">Ez a stream peer-to-peer (P2P) technológiát használ. A P2P engedélyezésével tudomásul veszed és elfogadod, hogy:\n\n\u2022 Az IP címed látható lesz a hálózat más résztvevői számára\n\u2022 Kizárólag te vagy a felelős a megtekintett tartalomért\n\u2022 Megerősíted, hogy jogod van streamelni ezt a tartalmat a te joghatóságodban\n\u2022 A Nuvio nem tárol, terjeszt és nem is felügyel semmilyen P2P tartalmat\n\u2022 A Nuvio nem vállal felelősséget a P2P streamelésből eredő jogi következményekért\n\nEzt a funkciót kizárólag a saját felelősségedre használod. A P2P bármikor kikapcsolható a Beállításokban.</string>
-    <string name="p2p_consent_enable">P2P engedélyezése</string>
-    <string name="p2p_consent_cancel">Mégse</string>
-    <string name="settings_p2p_title">P2P-streamelés</string>
-    <string name="settings_p2p_subtitle">Peer-to-peer (torrent) streamek engedélyezése</string>
-    <string name="settings_p2p_hide_stats_title">Torrentstatisztikák elrejtése</string>
-    <string name="settings_p2p_hide_stats_subtitle">Pufferelés, seederek, peerek és letöltési sebesség elrejtése a betöltés és lejátszás alatt</string>
-    <string name="settings_p2p_profile_title">Torrentprofil</string>
-    <string name="settings_p2p_profile_soft">Kíméletes</string>
-    <string name="settings_p2p_profile_balanced">Kiegyensúlyozott</string>
-    <string name="settings_p2p_profile_fast">Gyors</string>
-    <string name="settings_p2p_profile_soft_description">Kevesebb peer-kapcsolatot használ az akkumulátor és a hálózat terhelésének csökkentése érdekében</string>
-    <string name="settings_p2p_profile_balanced_description">Ajánlott egyensúly az indítási sebesség és a kapcsolat stabilitása között</string>
-    <string name="settings_p2p_profile_fast_description">Több peer-kapcsolatot használ a nehéz vagy magas bitrátájú torrentekhez</string>
-    <string name="settings_p2p_cache_size_title">Torrent-gyorsítótár mérete</string>
-    <string name="settings_p2p_cache_size_description">Az eszközön tárolt torrentadatok, amelyek gyorsítják az ismételt lejátszást</string>
-    <string name="settings_p2p_cache_memory_only">Csak memória</string>
-    <string name="settings_p2p_cache_memory_only_description">A torrentadatok a RAM-ban maradnak, és sosem kerülnek a tárhelyre. Visszatekeréskor újra le kell tölteni őket.</string>
-    <string name="settings_p2p_cache_none">Nincs tartós gyorsítótár</string>
-    <string name="settings_p2p_cache_2_gb">2 GB</string>
-    <string name="settings_p2p_cache_5_gb">5 GB</string>
-    <string name="settings_p2p_cache_10_gb">10 GB</string>
-    <string name="settings_p2p_clear_cache_title">Torrent-gyorsítótár törlése</string>
-    <string name="settings_p2p_clear_cache_usage">Használt tárhely: %1$s</string>
-    <string name="settings_p2p_clear_cache_usage_pending">A foglalt tárhelyet a P2P indítása után mérjük. Válaszd ki a gyorsítótár törléséhez</string>
-    <string name="settings_p2p_clear_cache_clearing">Inaktív torrentadatok törlése...</string>
-    <string name="settings_p2p_clear_cache_playback_active">A gyorsítótár törlése előtt állítsd le a P2P-lejátszást</string>
-    <string name="settings_p2p_clear_cache_done">%1$s inaktív torrentadat törölve</string>
-    <string name="settings_p2p_clear_cache_failed">Nem sikerült törölni a torrent-gyorsítótárat</string>
-    <string name="p2p_download_title">A P2P motor letöltése</string>
-    <string name="p2p_download_subtitle">Ez egy egyszeri letöltés, amely a P2P streameléshez szükséges.</string>
     <string name="stream_type_external">Külső</string>
     <string name="stream_player_picker_title">Melyik lejátszót használjuk?</string>
     <string name="stream_player_internal">Belső</string>
@@ -2059,40 +1875,8 @@
     <string name="library_list_edit_dialog_title">Lista szerkesztése</string>
     <string name="library_sync_btn">Szinkronizálás</string>
     <string name="library_syncing_btn">Szinkronizálás...</string>
-    <string name="cloud_library_connect_action">Fiók csatlakoztatása</string>
-    <string name="cloud_library_connect_message">Csatlakoztass egy fiókot a Csatlakoztatott szolgáltatások beállításainál, hogy böngészhesd a felhőkönyvtáradban lévő lejátszható fájlokat.</string>
-    <string name="cloud_library_connect_title">Nincs csatlakoztatott felhőtárhely-fiók</string>
-    <string name="cloud_library_disabled_action">Csatlakoztatott szolgáltatások megnyitása</string>
-    <string name="cloud_library_disabled_message">Kapcsold be a Felhőkönyvtárat a Csatlakoztatott szolgáltatások beállításainál a fájlok böngészéséhez.</string>
-    <string name="cloud_library_disabled_title">A Felhőkönyvtár ki van kapcsolva</string>
-    <string name="cloud_library_empty_message">Egyetlen lejátszható felhőfájl sem felel meg a jelenlegi szűrőknek.</string>
-    <string name="cloud_library_empty_title">Még nincs itt semmi</string>
-    <string name="cloud_library_file_picker_title">Válassz ki egy fájlt a lejátszáshoz</string>
-    <string name="cloud_library_load_failed">Nem sikerült betölteni a(z) %1$s felhőkönyvtárat</string>
-    <string name="cloud_library_no_files_message">Ez az elem nem tartalmaz lejátszható videofájlt.</string>
-    <string name="cloud_library_no_files_title">Nincsenek lejátszható fájlok</string>
-    <string name="cloud_library_no_playable_files">Nincsenek lejátszható fájlok</string>
-    <string name="cloud_library_one_playable_file">1 lejátszható fájl</string>
-    <string name="cloud_library_opening">Megnyitás...</string>
-    <string name="cloud_library_play_failed">Nem sikerült lejátszani ezt a felhőfájlt.</string>
-    <string name="cloud_library_play_file">Fájl lejátszása</string>
-    <string name="cloud_library_playable_file_count">%1$d lejátszható fájl</string>
-    <string name="cloud_library_provider_all">Összes</string>
-    <string name="cloud_library_refresh">Felhőkönyvtár frissítése</string>
-    <string name="cloud_library_search_clear">Keresés törlése</string>
-    <string name="cloud_library_search_label">Keresés a felhőkönyvtárban</string>
-    <string name="cloud_library_select_provider">Szolgáltató kiválasztása</string>
-    <string name="cloud_library_select_type">Típus kiválasztása</string>
-    <string name="cloud_library_status_ready">Lejátszásra kész</string>
-    <string name="cloud_library_type_all">Összes</string>
-    <string name="cloud_library_type_torrents">Torrentek</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Fájlok</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">A felhőkönyvtár nem érhető el a(z) %1$s szolgáltatóhoz.</string>
-    <string name="cloud_library_error_disabled">A Felhőkönyvtár le van tiltva.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Betöltés...</string>
@@ -2207,51 +1991,6 @@
     <string name="sync_claim_pin_placeholder">PIN-kód megadása</string>
     <string name="sync_claim_linking">Összekapcsolás...</string>
 
-    <string name="plugin_readonly_notice">Az elsődleges profil bővítményeit használod – ezek nem módosíthatók</string>
-    <string name="plugin_repositories_section">Tárolók (%1$d)</string>
-    <string name="plugin_providers_section">Szolgáltatók (%1$d)</string>
-    <string name="plugin_title">Bővítmények</string>
-    <string name="plugin_subtitle">Helyi adatgyűjtők (scrapers) és szolgáltatók kezelése</string>
-    <string name="plugin_enable_plugins_title">Szolgáltatói bővítmények globális engedélyezése</string>
-    <string name="plugin_enable_plugins_subtitle">Szolgáltatói bővítmények használata a streamek felfedezése során</string>
-    <string name="plugin_group_by_repository_title">Bővítmények csoportosítása tároló szerint</string>
-    <string name="plugin_group_by_repository_subtitle">A Streamekben tárolónként egy szolgáltató megjelenítése forrásonként egy helyett</string>
-    <string name="plugin_add_repository">Tároló hozzáadása</string>
-    <string name="plugin_add_btn">Hozzáadás</string>
-    <string name="plugin_manage_from_phone_title">Kezelés telefonról</string>
-    <string name="plugin_manage_from_phone_subtitle">Olvasd be a QR-kódot tárolók hozzáadásához vagy törléséhez a telefonodról</string>
-    <string name="plugin_qr_instruction">Olvasd be a telefonoddal a tárolók kezeléséhez</string>
-    <string name="plugin_qr_close">Bezárás</string>
-    <string name="plugin_confirm_title">Tárolómódosítások megerősítése</string>
-    <string name="plugin_confirm_subtitle">A következő módosítások történtek a telefonról:</string>
-    <string name="plugin_confirm_added">Hozzáadva:</string>
-    <string name="plugin_confirm_removed">Eltávolítva:</string>
-    <string name="plugin_confirm_no_changes">Nem történt változás</string>
-    <string name="plugin_confirm_total">Összes tároló: %1$d</string>
-    <string name="plugin_confirm_reject">Elvetés</string>
-    <string name="plugin_confirm_confirm">Megerősítés</string>
-    <string name="plugin_url_or_short_code_placeholder">URL vagy rövid kód</string>
-    <string name="plugin_diagnostics_collapse">Diagnosztika (kattints az összecsukáshoz)</string>
-    <string name="plugin_diagnostics_expand">Diagnosztika (kattints a kibontáshoz)</string>
-    <string name="plugin_risky_enable_title">Engedélyezed a szolgáltatót?</string>
-    <string name="plugin_risky_enable_message">A(z) %1$s egyes tartalmaknál ismerten összeomlást okoz. Mégis engedélyezed?</string>
-    <string name="plugin_risky_enable_cancel">Mégse</string>
-    <string name="plugin_risky_enable_confirm">Engedélyezés</string>
-    <string name="plugin_updated_format">Frissítve: %1$s</string>
-    <string name="plugin_test_btn">Teszt</string>
-    <string name="plugin_test_results">Teszteredmények (%1$d forrás)</string>
-    <string name="plugin_and_more">... és még %1$d</string>
-    <string name="plugin_providers_count">%1$d szolgáltató</string>
-    <string name="plugin_enabled">Engedélyezve</string>
-    <string name="plugin_disabled">Letiltva</string>
-    <string name="plugin_no_repos">Nincsenek hozzáadott tárolók.\nAdj hozzá egyet a kezdéshez.</string>
-    <string name="plugin_error_invalid_url">Kérlek, adj meg egy érvényes URL-t</string>
-    <string name="plugin_error_add_repo">Nem sikerült hozzáadni a tárolót: %1$s</string>
-    <string name="plugin_error_refresh">Nem sikerült a frissítés: %1$s</string>
-    <string name="plugin_error_test">A teszt sikertelen: %1$s</string>
-    <string name="plugin_test_no_results">Nincs találat</string>
-    <string name="plugin_test_found_streams">Találat: %1$d forrás</string>
-    <string name="plugin_version">Verzió: %1$s</string>
 
     <string name="profile_selection_title">Ki nézi?</string>
     <string name="profile_selection_subtitle">Válassz egy profilt a folytatáshoz</string>
@@ -2359,13 +2098,6 @@
     <string name="error_server_ports_unavailable">Nem sikerült elindítani a szervert. Minden port foglalt.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Hozzáadva: %1$s, %2$d szolgáltatóval</string>
-    <string name="plugin_repo_removed">Tároló eltávolítva</string>
-    <string name="plugin_repo_refreshed">Tároló frissítve</string>
-    <string name="plugin_repo_delete_confirm_title">Törlöd a tárolót?</string>
-    <string name="plugin_repo_delete_confirm_message">Biztosan törölni szeretnéd?</string>
-    <string name="plugin_repo_delete_no">Nem</string>
-    <string name="plugin_repo_delete_yes">Igen</string>
 
 
 
@@ -2382,7 +2114,6 @@
     <string name="home_error_no_catalog_addons">Nincsenek telepített katalóguskiegészítők</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">Nem sikerült elindítani a torrentet: %1$s</string>
 
     <!-- Playback subtitle settings -->
 
@@ -2750,15 +2481,6 @@
     <string name="playback_player_internal_desc">A NuvioTV beépített lejátszójának használata</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seeder · %2$d peer</string>
-    <string name="player_torrent_buffered_status">%1$s pufferelve · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peer · %2$d seeder · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Kapcsolódás a peerekhez...</string>
-    <string name="player_torrent_fetching_metadata">Torrent-metaadatok lekérése...</string>
-    <string name="player_torrent_preparing_stream">Torrentstream előkészítése...</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s letöltve · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">Hang %1$d</string>
     <string name="player_track_subtitle_fallback">Felirat %1$d</string>
 
@@ -2774,7 +2496,6 @@
     <string name="player_error_initialize_failed">A lejátszó inicializálása sikertelen</string>
     <string name="player_error_mpv_surface_failed">A libmpv felület inicializálása sikertelen</string>
     <string name="player_error_mpv_playback_failed">A libmpv lejátszás inicializálása sikertelen</string>
-    <string name="player_error_torrent">Torrenthiba: %1$s</string>
     <string name="player_error_playback_fallback">Lejátszási hiba</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">Nem találhatók feliratsorok ebben a fájlban.</string>
@@ -2863,13 +2584,10 @@
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: szkript elérési útja nem található</string>
     <string name="network_fast_error_token_missing">fast.com: token nem található a csomagban</string>
-    <string name="torrent_error_start_timeout">A torrent stream nem indult el %1$d másodpercen belül</string>
 
     <!-- Torrent service / TorrServer binary errors -->
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">P2P-motor indítása...</string>
-    <string name="player_torrent_rebuffer_status">%1$s pufferelve</string>
     <string name="player_stream_error_invalid_external_url">Érvénytelen külső URL</string>
     <string name="player_stream_error_open_external_link_failed">Nem sikerült megnyitni a külső linket</string>
     <string name="player_stream_error_invalid_url">Érvénytelen stream URL</string>
@@ -2906,86 +2624,13 @@
     <string name="watchlist_added">Hozzáadva a megnézendőkhöz</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Preferált felbontások</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">A kiválasztott felbontásokat sorolja előre, az alapértelmezett sorrendben.</string>
-    <string name="debrid_picker_required_resolutions_title">Kötelező felbontások</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Csak a kiválasztott felbontásokat jeleníti meg.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Kizárt felbontások</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Elrejti a kiválasztott felbontásokat.</string>
-    <string name="debrid_picker_preferred_qualities_title">Preferált minőségek</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">A kiválasztott minőségeket sorolja előre, az alapértelmezett sorrendben.</string>
-    <string name="debrid_picker_required_qualities_title">Kötelező minőségek</string>
-    <string name="debrid_picker_required_qualities_subtitle">Csak a kiválasztott forrásminőségek megjelenítése.</string>
-    <string name="debrid_picker_excluded_qualities_title">Kizárt minőségek</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Kiválasztott forrásminőségek elrejtése.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Preferált videócímkék</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Előre sorolja a DV, HDR, 10bit, IMAX és hasonló címkéket.</string>
-    <string name="debrid_picker_required_visual_tags_title">Kötelező videócímkék</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Megköveteli a DV, HDR, 10bit, IMAX, SDR és hasonló címkéket.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Kizárt videócímkék</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Elrejti a DV, HDR, 10bit, 3D és hasonló címkéket.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Preferált hangcímkék</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Előre sorolja az Atmos, TrueHD, DTS, AAC és hasonló címkéket.</string>
-    <string name="debrid_picker_required_audio_tags_title">Kötelező hangcímkék</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Megköveteli az Atmos, TrueHD, DTS, AAC és hasonló címkéket.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Kizárt hangcímkék</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Elrejti a kiválasztott hangcímkéket.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Preferált csatornakiosztások</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Előre sorolja a preferált hangcsatorna-kiosztásokat.</string>
-    <string name="debrid_picker_required_audio_channels_title">Kötelező csatornakiosztások</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Csak a kiválasztott csatornakiosztásokat jeleníti meg.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Kizárt csatornakiosztások</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Elrejti a kiválasztott csatornakiosztásokat.</string>
-    <string name="debrid_picker_preferred_encodes_title">Preferált kódekek</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Előre sorolja az AV1, HEVC, AVC és hasonló kódekeket.</string>
-    <string name="debrid_picker_required_encodes_title">Kötelező kódekek</string>
-    <string name="debrid_picker_required_encodes_subtitle">Megköveteli az AV1, HEVC, AVC és hasonló kódekeket.</string>
-    <string name="debrid_picker_excluded_encodes_title">Kizárt kódekek</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Elrejti a kiválasztott kódekeket.</string>
-    <string name="debrid_picker_preferred_languages_title">Preferált nyelvek</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Előre sorolja a preferált hangnyelveket.</string>
-    <string name="debrid_picker_required_languages_title">Kötelező nyelvek</string>
-    <string name="debrid_picker_required_languages_subtitle">Csak a kiválasztott nyelveket tartalmazó streamek megjelenítése.</string>
-    <string name="debrid_picker_excluded_languages_title">Kizárt nyelvek</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Olyan streamek elrejtése, ahol minden nyelv kizárt.</string>
-    <string name="debrid_picker_required_release_groups_title">Kötelező kiadói csoportok (Release groups)</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Csak a kiválasztott kiadói csoportokat jeleníti meg.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Kizárt kiadói csoportok (Release groups)</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Elrejti a kiválasztott kiadói csoportokat.</string>
 
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Bármelyik</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d kiválasztva</item>
-        <item quantity="other">%d kiválasztva</item>
-    </plurals>
-    <string name="debrid_size_range_any">Bármelyik</string>
-    <string name="debrid_size_range_up_to">Legfeljebb %1$d GB</string>
-    <string name="debrid_size_range_min_plus">Legalább %1$d GB</string>
-    <string name="debrid_size_range_min_max">%1$d–%2$d GB</string>
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Ismeretlen</string>
     <string name="external_playback_notification_text">Lejátszás külső lejátszóban</string>
     <string name="external_playback_channel_description">Az alkalmazás futtatása a háttérben a külső lejátszó használata közben</string>
-    <string name="web_debrid_title">Direct Debrid beállításai</string>
-    <string name="web_debrid_intro_title">Debrid streamek testreszabása</string>
-    <string name="web_debrid_intro_copy">Állítsd be a Direct Debrid találatainál megjelenő forrásfeliratokat, a szűrőket és a rendezést.</string>
-    <string name="web_debrid_tab_formatter">Formázó</string>
-    <string name="web_debrid_tab_rules">Szűrők és rendezés</string>
-    <string name="web_debrid_template_fields">Sablonmezők</string>
-    <string name="web_debrid_name_template">Névsablon</string>
-    <string name="web_debrid_description_template">Leírássablon</string>
-    <string name="web_debrid_error_templates_required">Mindkét sablon megadása kötelező</string>
-    <string name="web_debrid_stream_rules">Stream szabályok</string>
-    <string name="web_debrid_per_resolution">Felbontásonként</string>
-    <string name="web_debrid_per_quality">Minőségenként</string>
-    <string name="web_debrid_min_size_gb">Min. méret (GB)</string>
-    <string name="web_debrid_max_size_gb">Max. méret (GB)</string>
-    <string name="web_debrid_restore_default">Alapértelmezett visszaállítása</string>
-    <string name="web_debrid_preset_detailed">Részletes előbeállítás</string>
-    <string name="web_debrid_save_settings">Beállítások mentése</string>
-    <string name="web_debrid_status_load_error">A Debrid beállítások betöltése nem sikerült</string>
     <string name="web_status_saving">Mentés...</string>
     <string name="web_status_saved_streams">Mentve. Az új streamek ezeket a beállításokat használják.</string>
     <string name="web_status_could_not_save">A mentés nem sikerült</string>
@@ -3131,10 +2776,6 @@
     <string name="player_finding_next_stream">Következő stream keresése...</string>
     <string name="player_trying_next_stream">Következő stream kipróbálása (%1$d. próbálkozás)...</string>
     <string name="player_stream_fallback_exhausted">Nincs több működő stream. Válassz másik forrást, vagy próbáld újra.</string>
-    <string name="usenet_builtin_addon_title">Beépített Usenet</string>
-    <string name="usenet_builtin_addon_desc">Találatok a saját NNTP-szolgáltatóidtól és Newznab-indexelőidtől. Áthelyezéssel megadhatod, hol jelenjenek meg a listában.</string>
-    <string name="usenet_fallback">Automatikus Usenet-tartalék</string>
-    <string name="usenet_fallback_description">Ha egy Usenet-stream hibát ad, a következő Usenet-források kipróbálása a beállított próbálkozási korlátig. A torrent- és egyéb streamek soha nem váltanak automatikusan.</string>
     <string name="random_episode_title">Véletlen lejátszás</string>
     <string name="layout_random_episode_sub">Véletlen epizódok bármelyik sorozatból. Kikapcsolásával a véletlen lejátszás szünetel.</string>
     <string name="random_episode_unwatched">Még nem látott epizódok</string>

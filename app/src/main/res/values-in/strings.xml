@@ -355,8 +355,6 @@
     <string name="settings_account">Akun</string>
     <string name="settings_profiles">Profil</string>
     <string name="settings_layout">Tata Letak</string>
-    <string name="settings_plugins">Plugin</string>
-    <string name="settings_plugins_subtitle">Repositori dan penyedia</string>
     <string name="settings_integration">Integrasi</string>
     <string name="settings_playback">Pemutaran</string>
     <string name="settings_network">Kecepatan jaringan</string>
@@ -384,8 +382,6 @@
     <string name="essential_stream_selection_subtitle">Pilih secara manual atau putar otomatis stream yang pertama tersedia.</string>
     <string name="essential_autoplay_next_episode">Putar otomatis episode berikutnya</string>
     <string name="essential_autoplay_next_episode_subtitle">Lanjutkan ke episode berikutnya setelah stream selesai.</string>
-    <string name="essential_p2p_streams">Stream P2P</string>
-    <string name="essential_p2p_streams_subtitle">Izinkan sumber stream peer-to-peer.</string>
     <string name="essential_subtitle_language_subtitle">Bahasa subtitle yang diutamakan.</string>
     <string name="essential_audio_language_subtitle">Bahasa audio yang diutamakan.</string>
     <!-- Account / sign-in error messages -->
@@ -456,17 +452,14 @@
     <string name="advanced_remember_last_profile">Ingat Profil Terakhir</string>
     <string name="advanced_remember_last_profile_subtitle">Ingat profil terakhir yang dipilih saat startup</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_plugins_section_subtitle">Kelola repositori, penyedia, dan status plugin</string>
     <string name="settings_account_section_subtitle">Status akun dan sinkronisasi</string>
     <string name="account_stat_addons">addon</string>
-    <string name="account_stat_plugins">plugin</string>
     <string name="account_stat_library">pustaka</string>
     <string name="account_stat_progress">progres</string>
     <string name="account_stat_watched">ditonton</string>
     <string name="settings_integrations_section">Integrasi</string>
     <string name="settings_tmdb_subtitle">Kontrol pengayaan metadata</string>
     <string name="settings_animeskip_subtitle">Cap waktu lewati intro/outro anime</string>
-    <string name="settings_debrid_subtitle">Sumber akun cloud eksperimental</string>
 
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">Pengaturan Pemutaran</string>
@@ -636,7 +629,6 @@
     <string name="autoplay_threshold_min_sub">Fallback saat tidak ada cap waktu outro.</string>
     <string name="autoplay_scope_all">Semua sumber</string>
     <string name="autoplay_scope_addons">Hanya addon terpasang</string>
-    <string name="autoplay_scope_plugins">Hanya plugin yang diaktifkan</string>
     <string name="autoplay_scope">Cakupan Sumber Putar Otomatis</string>
     <string name="autoplay_timeout_title">Batas Waktu Pemilihan Stream</string>
     <string name="autoplay_timeout_sub">Waktu tunggu addon sebelum memilih.</string>
@@ -644,8 +636,6 @@
     <string name="autoplay_timeout_unlimited">Tidak terbatas</string>
     <string name="autoplay_allowed_addons">Addon yang Diizinkan</string>
     <string name="autoplay_all_addons">Semua addon terpasang</string>
-    <string name="autoplay_allowed_plugins">Plugin yang Diizinkan</string>
-    <string name="autoplay_all_plugins">Semua plugin yang diaktifkan</string>
     <string name="autoplay_regex_placeholder">Pola belum diatur. Contoh: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Pola Regex</string>
     <string name="autoplay_no_items">Tidak ada item tersedia</string>
@@ -654,7 +644,6 @@
     <string name="autoplay_mode_regex_desc">Putar sumber pertama yang teksnya cocok dengan pola regex Anda.</string>
     <string name="autoplay_scope_all_desc">Putar otomatis bisa menggunakan addon terpasang dan plugin yang diaktifkan.</string>
     <string name="autoplay_scope_addons_desc">Putar otomatis hanya mempertimbangkan stream dari addon terpasang Anda.</string>
-    <string name="autoplay_scope_plugins_desc">Putar otomatis hanya mempertimbangkan stream dari plugin yang diaktifkan.</string>
     <string name="autoplay_threshold_pct_desc">Tampilkan berdasarkan persentase pemutaran saat tidak ada cap waktu outro.</string>
     <string name="autoplay_threshold_min_desc">Tampilkan beberapa menit sebelum episode berakhir saat tidak ada cap waktu outro.</string>
     <string name="autoplay_regex_matches">Dicocokkan dengan nama/judul/deskripsi/addon/url stream. Contoh: 4K|2160p|Remux</string>
@@ -775,129 +764,10 @@
 
 
 
-    <string name="debrid_title">Layanan Debrid</string>
-    <string name="debrid_subtitle">Hubungkan akun untuk akses link dan pustaka cloud</string>
-    <string name="debrid_experimental_notice">Integrasi ini masih bersifat eksperimental dan dapat dipertahankan, diubah, atau dihapus di sewaktu-waktu.</string>
-    <string name="debrid_cloud_library">Pustaka Cloud</string>
-    <string name="debrid_cloud_library_description">Telusuri dan mainkan file yang tersedia di akun Anda.</string>
-    <string name="debrid_enable_title">Uraikan link yang dapat diputar</string>
-    <string name="debrid_enable_subtitle">Minta layanan debrid menyediakan link ketika dibutuhkan. Hal ini dapat menambahkan item ke layanan itu.</string>
-    <string name="debrid_resolve_with">Uraikan dengan</string>
-    <string name="debrid_resolve_with_description">Pilih akun layanan debrid mana untuk menangani link yang dapat dimainkan.</string>
-    <string name="debrid_add_key_first">Hubungkan akun terlebih dahulu.</string>
-    <string name="debrid_section_account">Akun</string>
-    <string name="debrid_section_instant_playback">Preparasi sumber</string>
-    <string name="debrid_section_filters">Filter &amp; Pengurutan</string>
-    <string name="debrid_section_formatting">Format</string>
-    <string name="debrid_provider_title">Penyedia Layanan</string>
-    <string name="debrid_provider_subtitle">Penyedia layanan lain akan ditambahkan kemudian</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Hubungkan akun Torbox Anda.</string>
-    <string name="debrid_provider_description">Hubungkan akun %1$s Anda.</string>
-    <string name="debrid_provider_device_description">Hubungkan akun Anda %1$s melalui browser.</string>
-    <string name="debrid_api_key_dialog_title">%1$s API Key</string>
-    <string name="debrid_api_key_dialog_subtitle">Masukkan %1$s API key Anda.</string>
-    <string name="debrid_api_key_dialog_placeholder">Masukkan %1$s API key</string>
-    <string name="debrid_dialog_title">Torbox API Key</string>
-    <string name="debrid_dialog_subtitle">Masukkan Torbox API Key Anda.</string>
-    <string name="debrid_dialog_placeholder">Masukkan Torbox API Key</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API Token</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Diperlukan untuk mengurai tautan Real-Debrid lokal</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API Token</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Masukkan Real-Debrid API token untuk Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Masukkan Real-Debrid API token</string>
-    <string name="debrid_not_set">Belum diatur</string>
-    <string name="debrid_connected">Terhubung</string>
-    <string name="debrid_connect_provider">Hubungkan %1$s</string>
-    <string name="debrid_disconnect_provider">Putuskan %1$s</string>
     <string name="debrid_disconnect">Terputus</string>
-    <string name="debrid_device_auth_connected">%1$s telah terhubung di perangkat ini.</string>
-    <string name="debrid_device_auth_starting">Memulai sign-in dengan aman...</string>
-    <string name="debrid_device_auth_instructions">Scan QR dan masukkan kode ini untuk mengizinkan Nuvio.</string>
-    <string name="debrid_device_auth_code_copied">Kode tersalin.</string>
-    <string name="debrid_device_auth_waiting">Menunggu persetujuan...</string>
-    <string name="debrid_device_auth_failed">Tidak dapat memulai sign-in.</string>
-    <string name="debrid_device_auth_missing_configuration">Metode sign-in ini tidak dikonfigurasi dalam rilis ini.</string>
-    <string name="debrid_device_auth_expired">Kode ini telah kedaluwarsa. Coba lagi.</string>
-    <string name="debrid_key_invalid">Tidak dapat memvalidasi API key ini.</string>
-    <string name="debrid_invalid_torbox_api_key">Tidak dapat memvalidasi API key ini.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Tidak dapat memvalidasi token API ini.</string>
-    <string name="debrid_prepare_instant_playback">Menyiapkan tautan</string>
-    <string name="debrid_prepare_instant_playback_description">Siapkan sumber video sebelum mulai pemutaran dimulai.</string>
-    <string name="debrid_prepare_stream_count">Jumlah sumber yang disiapkan</string>
-    <string name="debrid_prepare_stream_count_warning">Gunakan jumlah sekecil mungkin. Penyedia layanan Debrid bisa saja membatasi seberapa banyak tautan yang dapat diurai dalam jangka waktu tertentu. Membuka film atau episode serial dihitung dalam batas tersebut meskipun Anda tidak menonton, karena tautan tetap disiapkan terlebih dahulu.</string>
-    <string name="debrid_prepare_count_one">1 sumber</string>
-    <string name="debrid_prepare_count_many">%1$d sumber</string>
-    <string name="debrid_stream_max_results_title">Hasil maksimal</string>
-    <string name="debrid_stream_max_results_subtitle">Batasi jumlah sumber Direct Debrid yang muncul.</string>
-    <string name="debrid_stream_max_results_all">Semua stream</string>
-    <string name="debrid_stream_max_results_count">%1$d stream</string>
-    <string name="debrid_stream_sort_title">Urutkan stream</string>
-    <string name="debrid_stream_sort_subtitle">Pilih bagaimana sumber Direct Debrid diurutkan.</string>
-    <string name="debrid_stream_sort_default">Setelan Bawaan</string>
-    <string name="debrid_stream_sort_quality">Kualitas, dari yang tertinggi</string>
-    <string name="debrid_stream_sort_size_desc">Ukuran, dari yang terbesar</string>
-    <string name="debrid_stream_sort_size_asc">Ukuran, dari yang terkecil</string>
-    <string name="debrid_stream_min_quality_title">Kualitas minimal</string>
-    <string name="debrid_stream_min_quality_subtitle">Sembunyikan hasil di bawah resolusi yang dipilih.</string>
-    <string name="debrid_stream_min_quality_any">Semua kualitas</string>
-    <string name="debrid_stream_min_quality_720">720p dan ke atas</string>
-    <string name="debrid_stream_min_quality_1080">1080p dan ke atas</string>
-    <string name="debrid_stream_min_quality_2160">Hanya 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Tampilkan, sembunyikan, atau wajibkan hasil dengan Dolby Vision.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Tampilkan, sembunyikan, atau wajibkan hasil dengan HDR.</string>
-    <string name="debrid_stream_feature_any">Semuanya</string>
-    <string name="debrid_stream_feature_exclude">Sembunyikan</string>
-    <string name="debrid_stream_feature_only">Hanya</string>
-    <string name="debrid_stream_codec_title">Codec</string>
-    <string name="debrid_stream_codec_subtitle">Filter hasil berdasarkan codec video.</string>
-    <string name="debrid_stream_codec_any">Semua codec</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Limit per resolusi</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Batasi hasil 2160p, 1080p, 720p yang berulang setelah diurutkan.</string>
-    <string name="debrid_stream_per_quality_limit_title">Limit per kualitas</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Batas hasil BluRay, WEB-DL, REMUX yang berulang setelah diurutkan.</string>
-    <string name="debrid_stream_size_range_title">Rentang ukuran file</string>
-    <string name="debrid_stream_size_range_subtitle">Filter berdasarkan ukuran file</string>
-    <string name="debrid_stream_resolutions_preferred">Preferensi Resolusi</string>
-    <string name="debrid_stream_resolutions_required">Resolusi wajib</string>
-    <string name="debrid_stream_resolutions_excluded">Resolusi dikecualikan</string>
-    <string name="debrid_stream_qualities_preferred">Preferensi kualitas</string>
-    <string name="debrid_stream_qualities_required">Kualitas wajib</string>
-    <string name="debrid_stream_qualities_excluded">Kualitas dikecualikan</string>
-    <string name="debrid_stream_visual_tags_preferred">Preferensi label visual</string>
-    <string name="debrid_stream_visual_tags_required">Label visual wajib</string>
-    <string name="debrid_stream_visual_tags_excluded">Label visual dikecualikan</string>
-    <string name="debrid_stream_audio_tags_preferred">Preferensi label audio</string>
-    <string name="debrid_stream_audio_tags_required">Label auido wajib</string>
-    <string name="debrid_stream_audio_tags_excluded">Label audio dikecualikan</string>
-    <string name="debrid_stream_channels_preferred">Preferensi saluran audio</string>
-    <string name="debrid_stream_channels_required">Saluran audio wajib</string>
-    <string name="debrid_stream_channels_excluded">Saluran audio dikecualikan</string>
-    <string name="debrid_stream_encodes_preferred">Preferensi video codec</string>
-    <string name="debrid_stream_encodes_required">Codec wajib</string>
-    <string name="debrid_stream_encodes_excluded">Codec dikecualikan</string>
-    <string name="debrid_stream_languages_preferred">Preferensi bahasa</string>
-    <string name="debrid_stream_languages_required">Bahasa wajib</string>
-    <string name="debrid_stream_languages_excluded">Bahasa dikecualikan</string>
-    <string name="debrid_stream_release_groups_required">Grup rilis wajib</string>
-    <string name="debrid_stream_release_groups_excluded">Grup rilis dikeciualikan</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Masukkan satu grup per baris.</string>
 
-    <string name="debrid_formatter_title">Editor Web</string>
-    <string name="debrid_formatter_subtitle">Konfigurasikan tampilan sumber, filter, dan pengurutan dari perangkat lain.</string>
-    <string name="debrid_formatter_configure">Buka editor web</string>
-    <string name="debrid_formatter_reset_title">Atur ulang format</string>
-    <string name="debrid_formatter_reset_subtitle">Kembalikan format ke setelan bawaan.</string>
-    <string name="debrid_formatter_qr_instruction">Pindai kode QR ini di ponsel Anda untuk mengonfigurasi pengaturan sumber Debrid.</string>
 
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
@@ -1002,13 +872,11 @@
     <string name="profile_name_placeholder">Nama profil</string>
     <string name="profile_avatar_color">Warna Avatar</string>
     <string name="profile_use_primary_addons">Gunakan addon profil utama</string>
-    <string name="profile_use_primary_plugins">Gunakan plugin profil utama</string>
     <string name="profile_creating">Membuat\u2026</string>
     <string name="profile_create_btn">Buat</string>
     <string name="profile_confirm">Konfirmasi</string>
     <string name="profile_delete">Hapus</string>
     <string name="profile_addons">addon</string>
-    <string name="profile_plugins">plugin</string>
     <string name="profile_choose_avatar">Pilih Avatar</string>
     <string name="profile_custom_avatar_web_panel_note">URL avatar kustom dapat dikonfigurasi dari panel web Nuvio.</string>
     <string name="profile_avatar_none_selected">Tidak ada avatar dipilih</string>
@@ -1120,23 +988,7 @@
     <string name="stream_no_streams">Tidak ada stream ditemukan</string>
     <string name="stream_no_streams_hint">Coba pasang lebih banyak addon untuk menemukan stream</string>
     <string name="stream_finding_source">Mencari sumber stream</string>
-    <string name="debrid_resolving_stream">Mengurai stream debrid</string>
-    <string name="debrid_stale_stream">Hasil Debrid ini telah kedaluwarsa. Muat ulang stream.</string>
-    <string name="debrid_missing_api_key">Tambahkan kunci API Debrid di Pengaturan.</string>
-    <string name="debrid_not_cached">Belum cached di Layanan Debrid ini.</string>
-    <string name="debrid_resolution_failed">Tidak dapat mengurai stream Debrid ini.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">Streaming P2P</string>
-    <string name="p2p_consent_body">Stream ini menggunakan teknologi peer-to-peer (P2P). Dengan mengaktifkan P2P, Anda mengakui dan menyetujui bahwa:\n\n\u2022 Alamat IP Anda akan terlihat oleh peer lain di jaringan\n\u2022 Anda sepenuhnya bertanggung jawab atas konten yang Anda akses\n\u2022 Anda mengonfirmasi bahwa Anda memiliki hak hukum untuk streaming konten ini di yurisdiksi Anda\n\u2022 Nuvio tidak menyelenggarakan, mendistribusikan, atau mengontrol konten P2P apa pun\n\u2022 Nuvio tidak bertanggung jawab atas konsekuensi hukum apa pun yang timbul dari penggunaan streaming P2P Anda\n\nAnda menggunakan fitur ini sepenuhnya atas risiko Anda sendiri. P2P dapat dinonaktifkan kapan saja di Pengaturan.</string>
-    <string name="p2p_consent_enable">Aktifkan P2P</string>
-    <string name="p2p_consent_cancel">Batal</string>
-    <string name="settings_p2p_title">Streaming P2P</string>
-    <string name="settings_p2p_subtitle">Izinkan stream peer-to-peer (torrent)</string>
-    <string name="settings_p2p_hide_stats_title">Sembunyikan statistik torrent</string>
-    <string name="settings_p2p_hide_stats_subtitle">Sembunyikan buffer, seed, peer, dan kecepatan unduhan selama pemuatan dan pemutaran</string>
-    <string name="p2p_download_title">Mengunduh Mesin P2P</string>
-    <string name="p2p_download_subtitle">Ini unduhan satu kali yang diperlukan untuk streaming P2P.</string>
     <string name="stream_type_external">Eksternal</string>
     <string name="stream_player_picker_title">Pemutar apa yang harus digunakan?</string>
     <string name="stream_player_internal">Internal</string>
@@ -1406,34 +1258,6 @@
     <string name="library_watchlist">Daftar Tonton</string>
     <string name="library_syncing_library">Menyinkronkan pustaka\u2026</string>
     <string name="library_type_all">Semua</string>
-    <string name="cloud_library_connect_action">Hubungkan akun</string>
-    <string name="cloud_library_connect_message">Hubungkan akun di pengaturan Layanan Debrid untuk menelusuri file yang dapat diputar dari pustaka cloud Anda.</string>
-    <string name="cloud_library_connect_title">Tidak ada akun cloud yang terhubung</string>
-    <string name="cloud_library_disabled_action">Buka Layanan Debrid</string>
-    <string name="cloud_library_disabled_message">Aktifkan pustaka cloud di pengaturan Layanan Debrid untuk menelusuri file dari akun yang terhubung.</string>
-    <string name="cloud_library_disabled_title">Pustaka cloud tidak aktif</string>
-    <string name="cloud_library_empty_message">Tidak ada file yang dapat diputar sesuai dengan filter saat ini.</string>
-    <string name="cloud_library_empty_title">Belum ada apapun di sini</string>
-    <string name="cloud_library_file_picker_title">Pilih file untuk diputar</string>
-    <string name="cloud_library_load_failed">Tidak dapat memuat pustaka cloud %1$s </string>
-    <string name="cloud_library_no_files_message">Item ini tidak terlihat seperti file video yang dapat diputar.</string>
-    <string name="cloud_library_no_files_title">Tidak ada file yang dapat diputar</string>
-    <string name="cloud_library_no_playable_files">Tidak ada file yang dapat diputar</string>
-    <string name="cloud_library_one_playable_file">1 file dapat diputar</string>
-    <string name="cloud_library_opening">Membuka\u2026</string>
-    <string name="cloud_library_play_failed">Tidak dapat memutar file ini.</string>
-    <string name="cloud_library_play_file">Memutar file</string>
-    <string name="cloud_library_playable_file_count">%1$d file dapat diputar</string>
-    <string name="cloud_library_provider_all">Semua</string>
-    <string name="cloud_library_refresh">Perbarui pustaka cloud</string>
-    <string name="cloud_library_select_provider">Pilih provider</string>
-    <string name="cloud_library_select_type">Pilih tipe</string>
-    <string name="cloud_library_status_ready">Siap diputar</string>
-    <string name="cloud_library_type_all">Semua</string>
-    <string name="cloud_library_type_torrents">Torrents</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Files</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Memuat\u2026</string>
@@ -1488,39 +1312,6 @@
     <string name="sync_claim_pin_placeholder">Masukkan PIN</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Menggunakan plugin profil utama dan tidak dapat diubah</string>
-    <string name="plugin_repositories_section">Repositori (%1$d)</string>
-    <string name="plugin_providers_section">Penyedia (%1$d)</string>
-    <string name="plugin_title">Plugin</string>
-    <string name="plugin_subtitle">Kelola scraper dan penyedia lokal</string>
-    <string name="plugin_enable_plugins_title">Aktifkan penyedia plugin secara global</string>
-    <string name="plugin_enable_plugins_subtitle">Gunakan penyedia plugin selama pencarian stream</string>
-    <string name="plugin_group_by_repository_title">Kelompokkan penyedia plugin per repositori</string>
-    <string name="plugin_group_by_repository_subtitle">Di Stream, tampilkan satu penyedia per repositori alih-alih satu per sumber</string>
-    <string name="plugin_add_repository">Tambah repositori</string>
-    <string name="plugin_add_btn">Tambah</string>
-    <string name="plugin_manage_from_phone_title">Kelola dari ponsel</string>
-    <string name="plugin_manage_from_phone_subtitle">Pindai kode QR untuk menambah atau menghapus repositori dari ponsel Anda</string>
-    <string name="plugin_qr_instruction">Pindai dengan ponsel Anda untuk mengelola repositori</string>
-    <string name="plugin_qr_close">Tutup</string>
-    <string name="plugin_confirm_title">Konfirmasi perubahan repositori</string>
-    <string name="plugin_confirm_subtitle">Perubahan berikut dibuat dari ponsel Anda:</string>
-    <string name="plugin_confirm_added">Ditambahkan:</string>
-    <string name="plugin_confirm_removed">Dihapus:</string>
-    <string name="plugin_confirm_no_changes">Tidak ada perubahan terdeteksi</string>
-    <string name="plugin_confirm_total">Total repositori: %1$d</string>
-    <string name="plugin_confirm_reject">Tolak</string>
-    <string name="plugin_confirm_confirm">Konfirmasi</string>
-    <string name="plugin_url_or_short_code_placeholder">URL atau kode singkat</string>
-    <string name="plugin_diagnostics_collapse">Diagnostik (ketuk untuk menciutkan)</string>
-    <string name="plugin_diagnostics_expand">Diagnostik (ketuk untuk meluaskan)</string>
-    <string name="plugin_risky_enable_title">Aktifkan penyedia?</string>
-    <string name="plugin_risky_enable_message">%1$s diketahui menyebabkan crash pada beberapa konten. Aktifkan tetap?</string>
-    <string name="plugin_risky_enable_cancel">Batal</string>
-    <string name="plugin_risky_enable_confirm">Aktifkan</string>
-    <string name="plugin_updated_format">Diperbarui: %1$s</string>
-    <string name="plugin_test_btn">Uji</string>
-    <string name="plugin_test_results">Hasil Uji (%1$d stream)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Siapa yang menonton?</string>
@@ -1587,11 +1378,6 @@
     <string name="addon_catalogs_types">Katalog: %1$d - Tipe: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... dan %1$d lainnya</string>
-    <string name="plugin_providers_count">%1$d penyedia</string>
-    <string name="plugin_enabled">Diaktifkan</string>
-    <string name="plugin_disabled">Dinonaktifkan</string>
-    <string name="plugin_no_repos">Belum ada repositori ditambahkan.\nTambahkan repositori untuk memulai.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Edit Profil %1$d</string>
@@ -1655,15 +1441,6 @@
     <string name="error_server_ports_unavailable">Tidak dapat memulai server. Semua port digunakan.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Masukkan URL yang valid</string>
-    <string name="plugin_error_add_repo">Gagal menambahkan repositori: %1$s</string>
-    <string name="plugin_error_refresh">Gagal memperbarui: %1$s</string>
-    <string name="plugin_error_test">Tes gagal: %1$s</string>
-    <string name="plugin_test_no_results">Tidak ada hasil ditemukan</string>
-    <string name="plugin_test_found_streams">Ditemukan %1$d stream</string>
-    <string name="plugin_repo_added_with_providers">Menambahkan %1$s dengan %2$d penyedia</string>
-    <string name="plugin_repo_removed">Repositori dihapus</string>
-    <string name="plugin_repo_refreshed">Repositori diperbarui</string>
 
 
     <!-- General errors -->
@@ -1682,13 +1459,11 @@
 
     <!-- Player errors -->
     <string name="player_error_no_stream_url">Tidak ada URL stream yang diberikan</string>
-    <string name="player_error_failed_start_torrent">Gagal memulai torrent: %1$s</string>
 
     <!-- Playback subtitle settings -->
     <string name="subtitle_style_weight">Bobot</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">Versi %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">M%1$d E%2$d</string>
@@ -2027,11 +1802,6 @@
     <string name="playback_player_internal_desc">Gunakan pemutar bawaan NuvioTV</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
-    <string name="player_torrent_buffered_status">%1$s dibuffer · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peer · %2$d seed · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Menghubungkan ke peer…</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Subtitle %1$d</string>
 
@@ -2047,7 +1817,6 @@
     <string name="player_error_initialize_failed">Gagal menginisialisasi pemutar</string>
     <string name="player_error_mpv_surface_failed">Gagal menginisialisasi permukaan libmpv</string>
     <string name="player_error_mpv_playback_failed">Gagal menginisialisasi pemutaran libmpv</string>
-    <string name="player_error_torrent">Error torrent: %1$s</string>
     <string name="player_error_playback_fallback">Error pemutaran</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">Tidak ada baris subtitle ditemukan dalam file ini.</string>
@@ -2133,8 +1902,6 @@
     <!-- Torrent service / TorrServer binary errors -->
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">Memulai mesin P2P…</string>
-    <string name="player_torrent_rebuffer_status">%1$s dibuffer</string>
     <string name="player_stream_error_invalid_external_url">URL eksternal tidak valid</string>
     <string name="player_stream_error_open_external_link_failed">Tidak dapat membuka tautan eksternal</string>
     <string name="player_stream_error_invalid_url">URL stream tidak valid</string>
@@ -2238,14 +2005,9 @@
     <string name="licenses_attributions_section_ui">PUSTAKA UI</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Digunakan untuk efek buram latar belakang. Dibuat oleh Chris Banes. Dilindungi Apache License, Version 2.0.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio terhubung ke Premiumize untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh Premiumize.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio terhubung ke TorBox untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh TorBox.</string>
     <string name="settings_content_discovery">Konten &amp; Penemuan</string>
     <string name="settings_content_discovery_subtitle">Add-on, plugin, katalog, dan sumber penemuan</string>
     <string name="settings_content_discovery_addons_subtitle">Kelola add-on, urutan katalog, dan koleksi</string>
-    <string name="settings_content_discovery_plugins_subtitle">Kelola repositori dan penyedia stream</string>
     <string name="settings_tracking_title">Pelacakan</string>
     <string name="settings_tracking_description">Hubungkan penyedia pelacakan dan pilih yang menggerakkan Pustaka dan Lanjutkan Menonton Anda.</string>
     <string name="tracking_accounts_title">Akun</string>
@@ -2542,12 +2304,6 @@
     <string name="web_subtitle_font_added">Ditambahkan ke TV Anda</string>
     <string name="web_subtitle_font_error">Tidak dapat mengimpor font ini. Pilih file .ttf atau .otf yang valid di bawah 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Error koneksi</string>
-    <string name="debrid_stream_sort_original">Urutan asli</string>
-    <string name="debrid_stream_sort_best_quality">Kualitas terbaik lebih dulu</string>
-    <string name="debrid_stream_sort_largest">Terbesar lebih dulu</string>
-    <string name="debrid_stream_sort_smallest">Terkecil lebih dulu</string>
-    <string name="debrid_stream_sort_best_audio">Audio terbaik lebih dulu</string>
-    <string name="debrid_stream_sort_language">Bahasa lebih dulu</string>
     <string name="settings_stream_badges_section">Gaya Fusion</string>
     <string name="settings_stream_size_badges_title">Badge ukuran</string>
     <string name="settings_stream_size_badges_description">Tampilkan badge ukuran file pada hasil stream dan panel sumber pemutar.</string>
@@ -2633,26 +2389,6 @@
     <string name="addon_delete_yes">Ya</string>
     <string name="youtube_resolving_stream">Memuat video YouTube</string>
     <string name="youtube_resolution_failed">Tidak dapat memuat video YouTube ini.</string>
-    <string name="settings_p2p_profile_title">Profil torrent</string>
-    <string name="settings_p2p_profile_soft">Lembut</string>
-    <string name="settings_p2p_profile_balanced">Seimbang</string>
-    <string name="settings_p2p_profile_fast">Cepat</string>
-    <string name="settings_p2p_profile_soft_description">Menggunakan lebih sedikit koneksi peer untuk mengurangi beban baterai dan jaringan</string>
-    <string name="settings_p2p_profile_balanced_description">Keseimbangan yang disarankan antara kecepatan mulai dan stabilitas koneksi</string>
-    <string name="settings_p2p_profile_fast_description">Menggunakan lebih banyak koneksi peer untuk torrent yang sulit atau berbitrate tinggi</string>
-    <string name="settings_p2p_cache_size_title">Ukuran cache torrent</string>
-    <string name="settings_p2p_cache_size_description">Data torrent yang diunduh disimpan di perangkat ini agar pemutaran ulang lebih cepat</string>
-    <string name="settings_p2p_cache_none">Tanpa cache permanen</string>
-    <string name="settings_p2p_cache_2_gb">2 GB</string>
-    <string name="settings_p2p_cache_5_gb">5 GB</string>
-    <string name="settings_p2p_cache_10_gb">10 GB</string>
-    <string name="settings_p2p_clear_cache_title">Kosongkan cache torrent</string>
-    <string name="settings_p2p_clear_cache_usage">Saat ini menggunakan %1$s</string>
-    <string name="settings_p2p_clear_cache_usage_pending">Penggunaan diukur setelah P2P dimulai; pilih untuk mengosongkan data torrent yang di-cache</string>
-    <string name="settings_p2p_clear_cache_clearing">Mengosongkan data torrent yang tidak aktif…</string>
-    <string name="settings_p2p_clear_cache_playback_active">Hentikan pemutaran P2P sebelum mengosongkan cache</string>
-    <string name="settings_p2p_clear_cache_done">Mengosongkan %1$s data torrent yang tidak aktif</string>
-    <string name="settings_p2p_clear_cache_failed">Tidak dapat mengosongkan cache torrent</string>
     <string name="external_player_loading_skip_segments">Memuat segmen intro/outro…</string>
     <string name="player_engine_switch_title">Ganti ke %1$s?</string>
     <string name="player_engine_switch_message">Video akan dimuat ulang dari posisi Anda saat ini.</string>
@@ -2715,10 +2451,6 @@
     <string name="library_status_on_hold">Ditunda</string>
     <string name="library_status_completed">Selesai</string>
     <string name="library_status_dropped">Dihentikan</string>
-    <string name="cloud_library_search_clear">Kosongkan pencarian</string>
-    <string name="cloud_library_search_label">Cari di pustaka cloud</string>
-    <string name="cloud_library_error_provider_unavailable">Pustaka cloud tidak tersedia untuk %1$s.</string>
-    <string name="cloud_library_error_disabled">Pustaka cloud dinonaktifkan.</string>
     <string name="account_signin_email_title">Masuk</string>
     <string name="account_signin_email_subtitle">Masukkan email dan kata sandi akun self-hosted Anda</string>
     <string name="account_sign_out_confirm_title">Keluar?</string>
@@ -2795,10 +2527,6 @@
     <string name="collections_editor_tmdb_without_genres_placeholder">16 untuk Animasi</string>
     <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
     <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="player_torrent_fetching_metadata">Mengambil metadata torrent…</string>
-    <string name="player_torrent_preparing_stream">Menyiapkan stream torrent…</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s terunduh · %2$s · %3$s</string>
     <string name="error_open_browser_failed">Gagal membuka browser</string>
     <string name="tracking_removal_title">Hapus dari %1$s?</string>
     <string name="tracking_removal_message">Menghapus “%1$s” dari %2$s juga akan mengosongkan %3$s di sana. Tindakan ini tidak dapat dibatalkan.</string>
@@ -2806,78 +2534,9 @@
     <string name="tracking_removal_impact_rating">rating</string>
     <string name="tracking_removal_impact_history_rating">riwayat tontonan dan rating</string>
     <string name="action_remove_anyway">Tetap hapus</string>
-    <string name="torrent_error_start_timeout">Stream torrent tidak dimulai dalam %1$ds</string>
-    <string name="debrid_picker_preferred_resolutions_title">Resolusi yang diutamakan</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Urutkan resolusi terpilih lebih dulu, sesuai urutan default.</string>
-    <string name="debrid_picker_required_resolutions_title">Resolusi yang diperlukan</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Hanya tampilkan resolusi terpilih.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Resolusi yang dikecualikan</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Sembunyikan resolusi terpilih.</string>
-    <string name="debrid_picker_preferred_qualities_title">Kualitas yang diutamakan</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Urutkan kualitas terpilih lebih dulu, sesuai urutan default.</string>
-    <string name="debrid_picker_required_qualities_title">Kualitas yang diperlukan</string>
-    <string name="debrid_picker_required_qualities_subtitle">Hanya tampilkan kualitas sumber terpilih.</string>
-    <string name="debrid_picker_excluded_qualities_title">Kualitas yang dikecualikan</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Sembunyikan kualitas sumber terpilih.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Tag visual yang diutamakan</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Urutkan tag DV, HDR, 10bit, IMAX, dan sejenisnya.</string>
-    <string name="debrid_picker_required_visual_tags_title">Tag visual yang diperlukan</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Wajibkan tag DV, HDR, 10bit, IMAX, SDR, dan sejenisnya.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Tag visual yang dikecualikan</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Sembunyikan tag DV, HDR, 10bit, 3D, dan sejenisnya.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Tag audio yang diutamakan</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Urutkan tag Atmos, TrueHD, DTS, AAC, dan sejenisnya.</string>
-    <string name="debrid_picker_required_audio_tags_title">Tag audio yang diperlukan</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Wajibkan tag Atmos, TrueHD, DTS, AAC, dan sejenisnya.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Tag audio yang dikecualikan</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Sembunyikan tag audio terpilih.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Saluran yang diutamakan</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Urutkan tata letak saluran yang diutamakan lebih dulu.</string>
-    <string name="debrid_picker_required_audio_channels_title">Saluran yang diperlukan</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Hanya tampilkan tata letak saluran terpilih.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Saluran yang dikecualikan</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Sembunyikan tata letak saluran terpilih.</string>
-    <string name="debrid_picker_preferred_encodes_title">Encode yang diutamakan</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Urutkan encode AV1, HEVC, AVC, dan sejenisnya.</string>
-    <string name="debrid_picker_required_encodes_title">Encode yang diperlukan</string>
-    <string name="debrid_picker_required_encodes_subtitle">Wajibkan encode AV1, HEVC, AVC, dan sejenisnya.</string>
-    <string name="debrid_picker_excluded_encodes_title">Encode yang dikecualikan</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Sembunyikan encode terpilih.</string>
-    <string name="debrid_picker_preferred_languages_title">Bahasa yang diutamakan</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Urutkan bahasa audio yang diutamakan lebih dulu.</string>
-    <string name="debrid_picker_required_languages_title">Bahasa yang diperlukan</string>
-    <string name="debrid_picker_required_languages_subtitle">Hanya tampilkan stream dengan bahasa terpilih.</string>
-    <string name="debrid_picker_excluded_languages_title">Bahasa yang dikecualikan</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Sembunyikan stream yang seluruh bahasanya dikecualikan.</string>
-    <string name="debrid_picker_required_release_groups_title">Release group yang diperlukan</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Hanya tampilkan release group terpilih.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Release group yang dikecualikan</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Sembunyikan release group terpilih.</string>
-    <string name="debrid_selection_count_any">Berapa pun</string>
-    <string name="debrid_size_range_any">Berapa pun</string>
-    <string name="debrid_size_range_up_to">Hingga %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
     <string name="subtitle_language_unknown">Tidak diketahui</string>
     <string name="external_playback_notification_text">Memutar di pemutar eksternal</string>
     <string name="external_playback_channel_description">Menjaga aplikasi tetap aktif selama pemutaran di pemutar eksternal</string>
-    <string name="web_debrid_title">Pengaturan Direct Debrid</string>
-    <string name="web_debrid_intro_title">Sesuaikan stream Debrid</string>
-    <string name="web_debrid_intro_copy">Sesuaikan label, filter, dan pengurutan stream yang digunakan untuk hasil Direct Debrid.</string>
-    <string name="web_debrid_tab_formatter">Formatter</string>
-    <string name="web_debrid_tab_rules">Filter &amp; Urutkan</string>
-    <string name="web_debrid_template_fields">Kolom template</string>
-    <string name="web_debrid_name_template">Template Nama</string>
-    <string name="web_debrid_description_template">Template Deskripsi</string>
-    <string name="web_debrid_error_templates_required">Kedua template wajib diisi</string>
-    <string name="web_debrid_stream_rules">Aturan stream</string>
-    <string name="web_debrid_per_resolution">Per Resolusi</string>
-    <string name="web_debrid_per_quality">Per Kualitas</string>
-    <string name="web_debrid_min_size_gb">Ukuran Min GB</string>
-    <string name="web_debrid_max_size_gb">Ukuran Maks GB</string>
-    <string name="web_debrid_restore_default">Pulihkan Default</string>
-    <string name="web_debrid_save_settings">Simpan Pengaturan</string>
-    <string name="web_debrid_status_load_error">Tidak dapat memuat pengaturan Debrid</string>
     <string name="web_status_saving">Menyimpan…</string>
     <string name="web_status_saved_streams">Tersimpan. Stream baru akan menggunakan pengaturan ini.</string>
     <string name="web_status_could_not_save">Tidak dapat menyimpan</string>
@@ -3054,10 +2713,6 @@
     <plurals name="ambient_mode_timeout_minutes">
         <item quantity="one">%1$d menit</item>
         <item quantity="other">%1$d menit</item>
-    </plurals>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d dipilih</item>
-        <item quantity="other">%d dipilih</item>
     </plurals>
     <plurals name="player_report_loading_issue_prompt">
         <item quantity="one">Masih memuat setelah %1$d detik</item>

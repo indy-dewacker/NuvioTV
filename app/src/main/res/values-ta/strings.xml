@@ -339,8 +339,6 @@
     <string name="settings_account">அக்கவுண்ட்</string>
     <string name="settings_profiles">புரொஃபைல்கள்</string>
     <string name="settings_layout">அமைப்பு வடிவம்</string>
-    <string name="settings_plugins">பிளகின்கள்</string>
-    <string name="settings_plugins_subtitle">களஞ்சியங்கள் மற்றும் வழங்குநர்கள்</string>
     <string name="settings_integration">ஒருங்கிணைப்புகள்</string>
     <string name="settings_playback">இயக்கம்</string>
     <string name="settings_network">இணைய வேகம்</string>
@@ -368,8 +366,6 @@
     <string name="essential_stream_selection_subtitle">கைமுறையாக தேர்வு செய்யவும் அல்லது முதல் ஸ்ட்ரீமை தானாக இயக்கவும்.</string>
     <string name="essential_autoplay_next_episode">அடுத்த அத்தியாயம் தானியங்கு இயக்கம்</string>
     <string name="essential_autoplay_next_episode_subtitle">ஒரு ஸ்ட்ரீம் முடிந்ததும் அடுத்த அத்தியாயத்தை தொடர்க.</string>
-    <string name="essential_p2p_streams">P2P ஸ்ட்ரீம்கள்</string>
-    <string name="essential_p2p_streams_subtitle">பயனர்-பயனர் ஸ்ட்ரீம் மூலங்களை அனுமதி.</string>
     <string name="essential_subtitle_language_subtitle">விருப்பமான வசனவரி மொழி.</string>
     <string name="essential_audio_language_subtitle">விருப்பமான ஒலி மொழி.</string>
     <!-- Account / sign-in error messages -->
@@ -440,10 +436,8 @@
     <string name="advanced_remember_last_profile">கடைசி புரொஃபைலை நினைவில் வை</string>
     <string name="advanced_remember_last_profile_subtitle">தொடக்கத்தில் கடைசியாக தேர்ந்தெடுத்த புரொஃபைலை நினைவில் வைத்திரு</string>
     <string name="settings_debug">பிழைத்திருத்தம்</string>
-    <string name="settings_plugins_section_subtitle">களஞ்சியங்கள், வழங்குநர்கள் மற்றும் பிளகின் நிலைகளை நிர்வகி</string>
     <string name="settings_account_section_subtitle">அக்கவுண்ட் மற்றும் ஒத்திசைவு நிலை</string>
     <string name="account_stat_addons">ஆட்-ஆன்கள்</string>
-    <string name="account_stat_plugins">பிளகின்கள்</string>
     <string name="account_stat_library">நூலகம்</string>
     <string name="account_stat_progress">முன்னேற்றம்</string>
     <string name="account_stat_watched">பார்த்தவை</string>
@@ -614,7 +608,6 @@
     <string name="autoplay_threshold_min_sub">அவுட்ரோ நேரமுத்திரை இல்லாதபோது மாற்று வழி.</string>
     <string name="autoplay_scope_all">அனைத்து மூலங்களும்</string>
     <string name="autoplay_scope_addons">நிறுவப்பட்ட ஆட்ஒன்கள் மட்டும்</string>
-    <string name="autoplay_scope_plugins">இயக்கப்பட்ட பிளகின்கள் மட்டும்</string>
     <string name="autoplay_scope">தானியங்கு இயக்க மூல வரம்பு</string>
     <string name="autoplay_timeout_title">ஸ்ட்ரீம் தேர்வு நேரவரம்பு</string>
     <string name="autoplay_timeout_sub">தேர்வு செய்வதற்கு முன் ஆட்ஒன்களுக்காக காத்திருக்கும் நேரம்.</string>
@@ -622,8 +615,6 @@
     <string name="autoplay_timeout_unlimited">வரம்பற்றது</string>
     <string name="autoplay_allowed_addons">அனுமதிக்கப்பட்ட ஆட்ஒன்கள்</string>
     <string name="autoplay_all_addons">அனைத்து நிறுவப்பட்ட ஆட்ஒன்கள்</string>
-    <string name="autoplay_allowed_plugins">அனுமதிக்கப்பட்ட பிளகின்கள்</string>
-    <string name="autoplay_all_plugins">அனைத்து இயக்கப்பட்ட பிளகின்கள்</string>
     <string name="autoplay_regex_placeholder">மாதிரி அமைக்கப்படவில்லை. உதாரணம்: 4K|2160p|ரீமக்ஸ்</string>
     <string name="autoplay_regex_title">ரெஜெக்ஸ் மாதிரி</string>
     <string name="autoplay_no_items">உருப்படிகள் இல்லை</string>
@@ -632,7 +623,6 @@
     <string name="autoplay_mode_regex_desc">உங்கள் ரெஜெக்ஸ் மாதிரியுடன் பொருந்தும் முதல் மூலத்தை இயக்கு.</string>
     <string name="autoplay_scope_all_desc">தானியங்கு இயக்கம் நிறுவப்பட்ட ஆட்ஒன்களையும் இயக்கப்பட்ட பிளகின்களையும் பயன்படுத்தலாம்.</string>
     <string name="autoplay_scope_addons_desc">தானியங்கு இயக்கம் உங்கள் நிறுவப்பட்ட ஆட்ஒன்களிலிருந்து வரும் ஸ்ட்ரீம்களை மட்டும் கருதும்.</string>
-    <string name="autoplay_scope_plugins_desc">தானியங்கு இயக்கம் இயக்கப்பட்ட பிளகின்களிலிருந்து வரும் ஸ்ட்ரீம்களை மட்டும் கருதும்.</string>
     <string name="autoplay_threshold_pct_desc">அவுட்ரோ நேரமுத்திரை இல்லாதபோது இயக்க சதவீதத்தின் அடிப்படையில் காட்டு.</string>
     <string name="autoplay_threshold_min_desc">அவுட்ரோ நேரமுத்திரை இல்லாதபோது எபிசோடு முடிவிற்கு முன் இத்தனை நிமிடங்களில் காட்டு.</string>
     <string name="autoplay_regex_matches">ஸ்ட்ரீம் பெயர்/தலைப்பு/விளக்கம்/ஆட்ஒன்/யுஆர்எல் மீது பொருந்தும். உதாரணம்: 4K|2160p|ரீமக்ஸ்</string>
@@ -856,13 +846,11 @@
     <string name="profile_name_placeholder">சுயவிவரப் பெயர்</string>
     <string name="profile_avatar_color">அவதார் நிறம்</string>
     <string name="profile_use_primary_addons">முதன்மை சுயவிவரத்தின் அட்ஆன்களை பயன்படுத்து</string>
-    <string name="profile_use_primary_plugins">முதன்மை சுயவிவரத்தின் பிளகின்களை பயன்படுத்து</string>
     <string name="profile_creating">உருவாக்கப்படுகிறது…</string>
     <string name="profile_create_btn">உருவாக்கு</string>
     <string name="profile_confirm">உறுதிப்படுத்து</string>
     <string name="profile_delete">நீக்கு</string>
     <string name="profile_addons">அட்ஆன்கள்</string>
-    <string name="profile_plugins">பிளகின்கள்</string>
     <string name="profile_choose_avatar">அவதாரை தேர்ந்தெடுக்கவும்</string>
     <string name="profile_custom_avatar_web_panel_note">தனிப்பயன் அவதார் யூஆர்எல்கள் நுவியோ வலைப் பலகையில் அமைக்கப்படலாம்.</string>
     <string name="profile_avatar_none_selected">அவதார் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
@@ -973,18 +961,7 @@
     <string name="stream_no_streams">ஸ்ட்ரீம்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="stream_no_streams_hint">ஸ்ட்ரீம்களை கண்டுபிடிக்க மேலும் ஆடான்களை நிறுவ முயற்சிக்கவும்</string>
     <string name="stream_finding_source">ஸ்ட்ரீம் மூலத்தை கண்டுபிடிக்கிறது</string>
-    <string name="stream_type_torrent">டோரண்ட்</string>
     <string name="stream_type_youtube">யூடியூப்</string>
-    <string name="p2p_consent_title">பீடூபீ ஸ்ட்ரீமிங்</string>
-    <string name="p2p_consent_body">இந்த ஸ்ட்ரீம் பியர்-டு-பியர் (பீடூபீ) தொழில்நுட்பத்தை பயன்படுத்துகிறது. பீடூபீயை இயக்குவதன் மூலம், நீங்கள் பின்வருவனவற்றை ஒப்புக்கொள்கிறீர்கள்:\n\n\u2022 உங்கள் ஐபி முகவரி பிணையத்தில் உள்ள பிற பியர்களுக்கு தெரியும்\n\u2022 நீங்கள் அணுகும் உள்ளடக்கத்திற்கு முழுப் பொறுப்பு உங்களுக்கே\n\u2022 உங்கள் சட்டப்பரப்பில் இந்த உள்ளடக்கத்தை ஸ்ட்ரீம் செய்ய சட்டப்பூர்வ உரிமை உங்களிடம் உள்ளது என்பதை உறுதிப்படுத்துகிறீர்கள்\n\u2022 நுவியோ எந்த பீடூபீ உள்ளடக்கத்தையும் ஹோஸ்ட் செய்யாது, பகிராது அல்லது கட்டுப்படுத்தாது\n\u2022 பீடூபீ ஸ்ட்ரீமிங்கைப் பயன்படுத்துவதால் ஏற்படும் எந்த சட்ட விளைவுகளுக்கும் நுவியோ பொறுப்பேற்காது\n\nஇந்த அம்சத்தை முழுமையாக உங்கள் சொந்த ஆபத்தில் பயன்படுத்துகிறீர்கள். அமைப்புகளில் எப்போது வேண்டுமானாலும் பீடூபீயை முடக்கலாம்.</string>
-    <string name="p2p_consent_enable">பீடூபீயை இயக்கு</string>
-    <string name="p2p_consent_cancel">ரத்து செய்</string>
-    <string name="settings_p2p_title">பீடூபீ ஸ்ட்ரீமிங்</string>
-    <string name="settings_p2p_subtitle">பியர்-டு-பியர் (டோரண்ட்) ஸ்ட்ரீம்களை அனுமதி</string>
-    <string name="settings_p2p_hide_stats_title">டோரண்ட் புள்ளிவிவரங்களை மறை</string>
-    <string name="settings_p2p_hide_stats_subtitle">ஏற்றுதல் மற்றும் இயக்கத்தின் போது பஃபர், சீட்ஸ், பியர்ஸ் மற்றும் பதிவிறக்க வேகத்தை மறை</string>
-    <string name="p2p_download_title">பீடூபீ என்ஜின் பதிவிறக்கம் செய்யப்படுகிறது</string>
-    <string name="p2p_download_subtitle">இது பீடூபீ ஸ்ட்ரீமிங்கிற்கு தேவையான ஒருமுறை பதிவிறக்கம்.</string>
     <string name="stream_type_external">வெளிப்புறம்</string>
     <string name="stream_player_picker_title">எந்த பிளேயர் பயன்படுத்தப்பட வேண்டும்?</string>
     <string name="stream_player_internal">உள்ளமைவு</string>
@@ -1300,39 +1277,6 @@
     <string name="sync_claim_pin_placeholder">பின் உள்ளிடவும்</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">முதன்மை சுயவிவரத்தின் பிளகின்கள் பயன்படுத்தப்படுகின்றன, மாற்ற முடியாது</string>
-    <string name="plugin_repositories_section">களஞ்சியங்கள் (%1$d)</string>
-    <string name="plugin_providers_section">வழங்கிகள் (%1$d)</string>
-    <string name="plugin_title">பிளகின்கள்</string>
-    <string name="plugin_subtitle">உள்ளூர் ஸ்கிரேப்பர்கள் மற்றும் வழங்கிகளை நிர்வகிக்கவும்</string>
-    <string name="plugin_enable_plugins_title">பிளகின் வழங்கிகளை உலகளவில் இயக்கு</string>
-    <string name="plugin_enable_plugins_subtitle">ஸ்ட்ரீம் கண்டறிதலின் போது பிளகின் வழங்கிகளை பயன்படுத்தவும்</string>
-    <string name="plugin_group_by_repository_title">பிளகின் வழங்கிகளை களஞ்சியப்படி குழுவாக்கு</string>
-    <string name="plugin_group_by_repository_subtitle">ஸ்ட்ரீம்களில், ஒவ்வொரு மூலத்திற்கும் பதிலாக ஒவ்வொரு களஞ்சியத்திற்கும் ஒரு வழங்கியை மட்டும் காட்டு</string>
-    <string name="plugin_add_repository">களஞ்சியம் சேர்</string>
-    <string name="plugin_add_btn">சேர்</string>
-    <string name="plugin_manage_from_phone_title">கைபேசியில் இருந்து நிர்வகிக்கவும்</string>
-    <string name="plugin_manage_from_phone_subtitle">உங்கள் கைபேசியில் இருந்து களஞ்சியங்களை சேர்க்க அல்லது அகற்ற க்யூஆர் குறியீட்டை ஸ்கேன் செய்யவும்</string>
-    <string name="plugin_qr_instruction">களஞ்சியங்களை நிர்வகிக்க உங்கள் கைபேசியில் ஸ்கேன் செய்யவும்</string>
-    <string name="plugin_qr_close">மூடு</string>
-    <string name="plugin_confirm_title">களஞ்சிய மாற்றங்களை உறுதிப்படுத்து</string>
-    <string name="plugin_confirm_subtitle">பின்வரும் மாற்றங்கள் உங்கள் கைபேசியில் இருந்து செய்யப்பட்டன:</string>
-    <string name="plugin_confirm_added">சேர்க்கப்பட்டது:</string>
-    <string name="plugin_confirm_removed">அகற்றப்பட்டது:</string>
-    <string name="plugin_confirm_no_changes">மாற்றங்கள் எதுவும் கண்டறியப்படவில்லை</string>
-    <string name="plugin_confirm_total">மொத்த களஞ்சியங்கள்: %1$d</string>
-    <string name="plugin_confirm_reject">நிராகரி</string>
-    <string name="plugin_confirm_confirm">உறுதிப்படுத்து</string>
-    <string name="plugin_url_or_short_code_placeholder">யுஆர்எல் அல்லது குறு குறியீடு</string>
-    <string name="plugin_diagnostics_collapse">கண்டறிதல் தகவல் (தொட்டு சுருக்கு)</string>
-    <string name="plugin_diagnostics_expand">கண்டறிதல் தகவல் (தொட்டு விரிவு)</string>
-    <string name="plugin_risky_enable_title">வழங்கியை இயக்கு?</string>
-    <string name="plugin_risky_enable_message">%1$s சில உள்ளடக்கங்களில் செயலிழப்பை ஏற்படுத்தும் என்று அறியப்படுகிறது. இருந்தும் இயக்கவா?</string>
-    <string name="plugin_risky_enable_cancel">ரத்து செய்</string>
-    <string name="plugin_risky_enable_confirm">இயக்கு</string>
-    <string name="plugin_updated_format">புதுப்பிக்கப்பட்டது: %1$s</string>
-    <string name="plugin_test_btn">சோதனை</string>
-    <string name="plugin_test_results">சோதனை முடிவுகள் (%1$d ஸ்ட்ரீம்கள்)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">யார் பார்க்கிறார்கள்?</string>
@@ -1399,11 +1343,6 @@
     <string name="addon_catalogs_types">கேட்டலாக்கள்: %1$d - வகைகள்: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... மேலும் %1$d</string>
-    <string name="plugin_providers_count">%1$d வழங்கிகள்</string>
-    <string name="plugin_enabled">இயக்கப்பட்டது</string>
-    <string name="plugin_disabled">முடக்கப்பட்டது</string>
-    <string name="plugin_no_repos">இதுவரை களஞ்சியங்கள் எதுவும் சேர்க்கப்படவில்லை.\nதொடங்க ஒரு களஞ்சியம் சேர்க்கவும்.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">சுயவிவரம் %1$d திருத்து</string>
@@ -1467,15 +1406,6 @@
     <string name="error_server_ports_unavailable">சர்வரை தொடங்க முடியவில்லை. எல்லா போர்ட்களும் பயன்பாட்டில் உள்ளன.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">சரியான யுஆர்எல் உள்ளிடவும்</string>
-    <string name="plugin_error_add_repo">களஞ்சியம் சேர்க்க முடியவில்லை: %1$s</string>
-    <string name="plugin_error_refresh">புதுப்பிக்க முடியவில்லை: %1$s</string>
-    <string name="plugin_error_test">சோதனை தோல்வியடைந்தது: %1$s</string>
-    <string name="plugin_test_no_results">முடிவுகள் இல்லை</string>
-    <string name="plugin_test_found_streams">%1$d ஸ்ட்ரீம்கள் கண்டுபிடிக்கப்பட்டன</string>
-    <string name="plugin_repo_added_with_providers">%1$s %2$d வழங்கிகளுடன் சேர்க்கப்பட்டது</string>
-    <string name="plugin_repo_removed">களஞ்சியம் அகற்றப்பட்டது</string>
-    <string name="plugin_repo_refreshed">களஞ்சியம் புதுப்பிக்கப்பட்டது</string>
 
 
         <!-- General errors -->
@@ -1494,13 +1424,11 @@
 
     <!-- Player errors -->
     <string name="player_error_no_stream_url">ஸ்ட்ரீம் யுஆர்எல் வழங்கப்படவில்லை</string>
-    <string name="player_error_failed_start_torrent">டோரண்டை தொடங்க முடியவில்லை: %1$s</string>
 
     <!-- Playback subtitle settings -->
     <string name="subtitle_style_weight">எடை</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">பதிப்பு %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d E%2$d</string>
@@ -1839,11 +1767,6 @@
     <string name="playback_player_internal_desc">நுவியோடிவியின் உள்ளமைந்த பிளேயரை பயன்படுத்து</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d விதைகள் · %2$d இணைகள்</string>
-    <string name="player_torrent_buffered_status">%1$s சேமிக்கப்பட்டது · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d இணைகள் · %2$d விதைகள் · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">இணைகளுடன் இணைக்கப்படுகிறது…</string>
     <string name="player_track_audio_fallback">ஒலி %1$d</string>
     <string name="player_track_subtitle_fallback">வசனம் %1$d</string>
 
@@ -1859,7 +1782,6 @@
     <string name="player_error_initialize_failed">பிளேயரை தொடங்க முடியவில்லை</string>
     <string name="player_error_mpv_surface_failed">libmpv மேற்பரப்பை தொடங்க முடியவில்லை</string>
     <string name="player_error_mpv_playback_failed">libmpv இயக்கத்தை தொடங்க முடியவில்லை</string>
-    <string name="player_error_torrent">டாரண்ட் பிழை: %1$s</string>
     <string name="player_error_playback_fallback">இயக்கப் பிழை</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">இந்த கோப்பில் வசன வரிகள் எதுவும் கிடைக்கவில்லை.</string>
@@ -1945,8 +1867,6 @@
     <!-- Torrent service / TorrServer binary errors -->
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">பி2பி இயந்திரம் தொடங்குகிறது…</string>
-    <string name="player_torrent_rebuffer_status">%1$s இடைநினைவில் சேமிக்கப்பட்டது</string>
     <string name="player_stream_error_invalid_external_url">தவறான வெளிப்புற யுஆர்எல்</string>
     <string name="player_stream_error_open_external_link_failed">வெளிப்புற இணைப்பைத் திறக்க முடியவில்லை</string>
     <string name="player_stream_error_invalid_url">தவறான ஸ்ட்ரீம் யுஆர்எல்</string>

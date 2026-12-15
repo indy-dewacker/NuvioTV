@@ -362,20 +362,7 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
             if (isUsingMpvEngine()) {
                 val view = mpvView
                 if (view != null) {
-                    val failure = view.consumePlaybackFailure()
-                    if (failure != null && streamFallbackSession?.ownsPlayback(currentStreamUrl) == true) {
-                        if (tryMpvFallbackUserAgentRetry()) {
-                            delay(150L)
-                            continue
-                        }
-                        if (!maybeAutoSwitchInternalPlayerOnStartupError(failure, allowEngineFailover = true) &&
-                            !tryNextStream(failure)
-                        ) {
-                            cancelNextEpisodeAutoPlayOnFatalError()
-                            _uiState.update { it.copy(error = failure, isBuffering = false, showLoadingOverlay = false) }
-                        }
-                        return@launch
-                    }
+                    view.consumePlaybackFailure()
                     val pos = view.currentPositionMs().coerceAtLeast(0L)
                     val playerDuration = view.durationMs().coerceAtLeast(0L)
                     applyPendingMpvSeekIfNeeded(
@@ -396,7 +383,6 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                                     PlayerPlaybackNetworking.rememberFallbackUserAgentHost(currentStreamUrl)
                                 }
                                 markMpvChaptersStale()
-                                recordPlayedRelease()
                                 resetMpvStartupWatchdog()
                                 scheduleMpvStableProgressReset()
                                 val clickToFirstFrameMs = launchStartedAtElapsedMs
@@ -507,36 +493,6 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                     rebufferCount = rebufferCount,
                     rebufferTotalMs = rebufferTotalMs
                 )
-                // Update torrent rebuffer progress from ExoPlayer's buffer state
-                if (isTorrentStream && _uiState.value.isBuffering && hasRenderedFirstFrame) {
-                    val bufferedAheadMs = (player.bufferedPosition - pos).coerceAtLeast(0)
-                    val bufferedSec = bufferedAheadMs / 1000f
-                    val statsHidden = _uiState.value.hideTorrentStats
-                    val message = if (statsHidden) {
-                        null
-                    } else {
-                        val speed = formatTorrentSpeed(context, _uiState.value.torrentDownloadSpeed)
-                        val peerInfo = context.getString(
-                            R.string.player_torrent_peer_info,
-                            _uiState.value.torrentSeeds,
-                            _uiState.value.torrentPeers
-                        )
-                        val bufLabel = String.format("%.0fs", bufferedSec)
-                        context.getString(
-                            R.string.player_torrent_buffered_status,
-                            bufLabel,
-                            peerInfo,
-                            speed
-                        )
-                    }
-                    val progress = (bufferedSec / 10f).coerceIn(0f, 1f)
-                    _uiState.update {
-                        it.copy(
-                            torrentBufferingMessage = message,
-                            torrentBufferingProgress = progress
-                        )
-                    }
-                }
                 recomputeChapterSkipIntervalsIfNeeded()
                 updateActiveSkipInterval(pos)
                 if (!_playbackTimeline.value.isLive) {
@@ -720,7 +676,7 @@ internal fun PlayerRuntimeController.submitPlaybackIssueReport() {
         bufferedPositionMs = timeline.bufferedPosition.takeIf { it > 0L },
         selectedAudioTrack = audioTrack,
         selectedSubtitleTrack = subtitleTrack,
-        isTorrentStream = isTorrentStream,
+        isTorrentStream = false,
         playbackSettings = buildPlaybackIssuePlaybackSettingsInput(),
         playbackAnalytics = playbackAnalyticsInput
     )
@@ -946,11 +902,7 @@ internal fun PlayerRuntimeController.handleNaturalPlaybackEnded() {
 
     emitAddonPlayerEvent(AddonPlayerAction.STOP)
     emitCompletionScrobbleStop(progressPercent = 100f)
-    if (contentType.equals("cloud", ignoreCase = true)) {
-        saveCloudLibraryProgress(position, duration, completed = true)
-    } else {
-        saveWatchProgress(naturalEnd = true)
-    }
+    saveWatchProgress(naturalEnd = true)
     resetPostPlayStateAfterPlaybackEnded()
 }
 
@@ -1000,10 +952,6 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
 ) {
     // Another title of the disc, an extra, is not the item's progress.
     if (isPlayingDiscExtra()) return
-    if (contentType.equals("cloud", ignoreCase = true)) {
-        saveCloudLibraryProgress(position, duration, completed = false)
-        return
-    }
     val parentContentId = contentId?.takeIf { it.isNotEmpty() } ?: return
     val parentContentType = contentType?.takeIf { it.isNotEmpty() } ?: return
 
@@ -1065,23 +1013,6 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
             Log.w(PlayerRuntimeController.TAG, "Watch progress could not be saved", error)
         }
     }
-}
-
-private fun PlayerRuntimeController.saveCloudLibraryProgress(
-    position: Long,
-    duration: Long,
-    completed: Boolean
-) {
-    if (!completed && position < 1_000L) return
-    val playbackContext = cloudPlaybackContext ?: return
-    val file = playbackContext.fileForVideoId(currentVideoId) ?: return
-    cloudPlaybackProgressStore.save(
-        item = playbackContext.item,
-        file = file,
-        positionMs = position,
-        durationMs = duration,
-        completed = completed
-    )
 }
 
 internal fun PlayerRuntimeController.currentPlaybackProgressPercent(): Float {
@@ -2149,7 +2080,6 @@ fun PlayerRuntimeController.onEvent(
             filterSourceStreamsByAddon(event.addonName)
         }
         is PlayerEvent.OnSourceStreamSelected -> {
-            beginStreamFallbackSession(event.stream, _uiState.value.sourceFilteredStreams.ifEmpty { _uiState.value.sourceAllStreams })
             switchToSourceStream(event.stream)
         }
         PlayerEvent.OnDismissTransientOverlay -> {
@@ -2180,7 +2110,6 @@ fun PlayerRuntimeController.onEvent(
         }
         is PlayerEvent.OnSelectDiscTitle -> selectDiscTitle(event.name)
         PlayerEvent.OnRetry -> {
-            cancelStreamFallback()
             hasRenderedFirstFrame = false
             endDetectionArmed = false
             mpvEofSeenClear = false
@@ -2204,39 +2133,14 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleDelayOverlay = false
                 )
             }
-            if (isTorrentStream && currentInfoHash != null) {
-                releasePlayer()
-                stopTorrentStream()
-                launchTorrentSourceStream(
-                    stream = com.nuvio.tv.domain.model.Stream(
-                        name = _uiState.value.currentStreamName,
-                        title = null,
-                        description = null,
-                        url = null,
-                        ytId = null,
-                        infoHash = currentInfoHash,
-                        fileIdx = currentFileIdx,
-                        externalUrl = null,
-                        behaviorHints = null,
-                        addonName = currentAddonName ?: "",
-                        addonLogo = currentAddonLogo
-                    ),
-                    infoHash = currentInfoHash!!,
-                    loadSavedProgress = true
-                )
-            } else {
-                releasePlayer()
-                reinitializeCurrentStream()
-            }
+            releasePlayer()
+            reinitializeCurrentStream()
         }
         PlayerEvent.OnReportPlaybackIssue -> {
             submitPlaybackIssueReport()
         }
         PlayerEvent.OnParentalGuideHide -> {
             _uiState.update { it.copy(showParentalGuide = false) }
-        }
-        PlayerEvent.OnToggleTorrentStats -> {
-            _uiState.update { it.copy(showTorrentStats = !it.showTorrentStats) }
         }
         is PlayerEvent.OnShowDisplayModeInfo -> {
             _uiState.update {
@@ -2539,12 +2443,4 @@ private fun String.safePlaybackEventsHost(): String {
     return runCatching {
         Uri.parse(this).host ?: substringBefore("://").takeIf { it.isNotBlank() } ?: "unknown"
     }.getOrDefault("unknown")
-}
-
-private fun formatTorrentSpeed(context: android.content.Context, bytesPerSec: Long): String {
-    return when {
-        bytesPerSec >= 1_048_576 -> context.getString(R.string.unit_speed_mb_s, String.format("%.1f", bytesPerSec / 1_048_576.0))
-        bytesPerSec >= 1_024 -> context.getString(R.string.unit_speed_kb_s, String.format("%.0f", bytesPerSec / 1_024.0))
-        else -> context.getString(R.string.unit_speed_b_s, bytesPerSec)
-    }
 }

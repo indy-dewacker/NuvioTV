@@ -18,7 +18,6 @@ import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.local.ExperienceModeDataStore
 import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
-import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
@@ -155,11 +154,6 @@ private val localOnlyTrailerProfileSettingsKeys = setOf(
 )
 
 private val credentialProfileSettingsKeys = mapOf(
-    "debrid_settings" to setOf(
-        "torbox_api_key",
-        "premiumize_api_key",
-        "real_debrid_api_key"
-    ),
     "animeskip_settings" to setOf("animeskip_client_id")
 )
 
@@ -170,11 +164,24 @@ internal fun shouldExcludePreferenceFromProfileSettingsSync(feature: String, key
         feature == "layout_settings" && keyName == "search_discover_enabled" -> true
         feature == PLAYER_SETTINGS_FEATURE && keyName in localOnlyPlayerProfileSettingsKeys -> true
         feature == "trailer_settings" && keyName in localOnlyTrailerProfileSettingsKeys -> true
-        feature == PluginDataStore.FEATURE && keyName != PluginDataStore.GROUP_STREAMS_BY_REPOSITORY -> true
         keyName in credentialProfileSettingsKeys[feature].orEmpty() -> true
         else -> false
     }
 }
+
+internal val profileSettingsSyncedFeatures = listOf(
+    "theme_settings",
+    "layout_settings",
+    ExperienceModeDataStore.FEATURE,
+    PLAYER_SETTINGS_FEATURE,
+    StreamBadgeSettingsDataStore.FEATURE,
+    "trailer_settings",
+    "tmdb_settings",
+    WatchProgressSettingsDataStore.FEATURE,
+    "animeskip_settings",
+    "track_preference",
+    AmbientModeDataStore.FEATURE
+)
 
 @Singleton
 class ProfileSettingsSyncService @Inject constructor(
@@ -199,22 +206,6 @@ class ProfileSettingsSyncService @Inject constructor(
     private var skipNextPushSignature: String? = null
     private var foregroundPullJob: Job? = null
     private var lastForegroundPullAtMs: Long = 0L
-
-    private val syncedFeatures = listOf(
-        "theme_settings",
-        "layout_settings",
-        ExperienceModeDataStore.FEATURE,
-        PLAYER_SETTINGS_FEATURE,
-        StreamBadgeSettingsDataStore.FEATURE,
-        PluginDataStore.FEATURE,
-        "trailer_settings",
-        "tmdb_settings",
-        WatchProgressSettingsDataStore.FEATURE,
-        "debrid_settings",
-        "animeskip_settings",
-        "track_preference",
-        AmbientModeDataStore.FEATURE
-    )
 
     init {
         observeLocalSettingsChangesAndSync()
@@ -249,21 +240,20 @@ class ProfileSettingsSyncService @Inject constructor(
         syncMutex.withLock {
             try {
                 val profileId = profileManager.activeProfileId.value
-                val inheritedPluginSettingsApplied = pullInheritedPluginSettings(profileId)
                 val blob = pullProfileFromRemote(profileId)
                 lastForegroundPullAtMs = SystemClock.elapsedRealtime()
                 if (blob == null) {
                     Log.d(TAG, "No remote profile settings blob for profile $profileId; keeping local settings")
-                    return@withLock Result.success(inheritedPluginSettingsApplied)
+                    return@withLock Result.success(false)
                 }
 
                 val featuresJson = blob["features"]?.jsonObject
-                    ?: return@withLock Result.success(inheritedPluginSettingsApplied)
+                    ?: return@withLock Result.success(false)
                 val remoteSignature = buildSettingsSignature(featuresJson)
                 val localSignature = buildSettingsSignature(profileId)
                 if (remoteSignature == localSignature) {
                     Log.d(TAG, "Remote profile settings already match local for profile $profileId")
-                    return@withLock Result.success(inheritedPluginSettingsApplied)
+                    return@withLock Result.success(false)
                 }
 
                 applySettingsBlob(profileId, featuresJson, remoteSignature)
@@ -429,29 +419,6 @@ class ProfileSettingsSyncService @Inject constructor(
         }
     }
 
-    private suspend fun pullInheritedPluginSettings(profileId: Int): Boolean {
-        val profile = profileManager.profiles.value.firstOrNull { it.id == profileId }
-        if (profileId == 1 || profile?.usesPrimaryPlugins != true) return false
-        val features = pullProfileFromRemote(1)?.get("features") as? JsonObject ?: return false
-        val pluginSettings = features[PluginDataStore.FEATURE] as? JsonObject ?: return false
-        return importPluginSettings(1, pluginSettings)
-    }
-
-    private suspend fun importPluginSettings(profileId: Int, featureJson: JsonObject): Boolean {
-        val keyName = PluginDataStore.GROUP_STREAMS_BY_REPOSITORY
-        val encoded = featureJson[keyName] as? JsonObject ?: return false
-        if ((encoded["type"] as? JsonPrimitive)?.contentOrNull != "boolean") return false
-        val enabled = (encoded["value"] as? JsonPrimitive)?.contentOrNull?.toBooleanStrictOrNull()
-            ?: return false
-        var changed = false
-        profileDataStoreFactory.get(profileId, PluginDataStore.FEATURE).edit { prefs ->
-            val key = booleanPreferencesKey(keyName)
-            changed = prefs[key] != enabled
-            prefs[key] = enabled
-        }
-        return changed
-    }
-
     private suspend fun copyProviderCredentialsLocally(sourceProfileId: Int, targetProfileId: Int) {
         credentialProfileSettingsKeys.forEach { (feature, keyNames) ->
             val sourcePreferences = profileDataStoreFactory.get(sourceProfileId, feature).data.first()
@@ -470,7 +437,7 @@ class ProfileSettingsSyncService @Inject constructor(
 
     private suspend fun exportSettingsBlob(profileId: Int): JsonObject {
         val features = buildJsonObject {
-            syncedFeatures.forEach { feature ->
+            profileSettingsSyncedFeatures.forEach { feature ->
                 val prefs = profileDataStoreFactory.get(profileId, feature).data.first()
                 val serialized = buildJsonObject {
                     prefs.asMap().forEach { (key, rawValue) ->
@@ -492,12 +459,8 @@ class ProfileSettingsSyncService @Inject constructor(
     private suspend fun importSettingsBlob(profileId: Int, featuresJson: JsonObject) {
         applyingRemoteBlob = true
         try {
-            syncedFeatures.forEach { feature ->
+            profileSettingsSyncedFeatures.forEach { feature ->
                 val featureJson = featuresJson[feature]?.jsonObject ?: return@forEach
-                if (feature == PluginDataStore.FEATURE) {
-                    importPluginSettings(profileId, featureJson)
-                    return@forEach
-                }
                 profileDataStoreFactory.get(profileId, feature).edit { mutablePrefs ->
                     val preservedEntries = captureLocalOnlyPreferenceEntries(feature, mutablePrefs)
                     val priorDiscoverLocation = if (feature == "layout_settings") {
@@ -569,7 +532,7 @@ class ProfileSettingsSyncService @Inject constructor(
         scope.launch {
             profileManager.activeProfileId
                 .flatMapLatest { profileId ->
-                    val featureFlows = syncedFeatures.map { feature ->
+                    val featureFlows = profileSettingsSyncedFeatures.map { feature ->
                         profileDataStoreFactory.get(profileId, feature).data
                             .map { prefs ->
                                 "$feature={${buildFeatureSignature(prefs, feature)}}"
@@ -605,8 +568,8 @@ class ProfileSettingsSyncService @Inject constructor(
     }
 
     private suspend fun buildSettingsSignature(profileId: Int): String {
-        val signatures = ArrayList<String>(syncedFeatures.size)
-        syncedFeatures.forEach { feature ->
+        val signatures = ArrayList<String>(profileSettingsSyncedFeatures.size)
+        profileSettingsSyncedFeatures.forEach { feature ->
             val prefs = profileDataStoreFactory.get(profileId, feature).data.first()
             signatures += "$feature={${buildFeatureSignature(prefs, feature)}}"
         }
@@ -657,7 +620,7 @@ class ProfileSettingsSyncService @Inject constructor(
     }
 
     private fun buildSettingsSignature(featuresJson: JsonObject): String {
-        return syncedFeatures.joinToString(separator = "||") { feature ->
+        return profileSettingsSyncedFeatures.joinToString(separator = "||") { feature ->
             val featureJson = featuresJson[feature]?.jsonObject ?: JsonObject(emptyMap())
             val normalized = if (feature == "layout_settings") {
                 normalizeLayoutSettingsForSignature(featureJson)

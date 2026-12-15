@@ -130,14 +130,12 @@ class PlaybackSettingsOrganizationTest {
                 Box(modifier = Modifier.requiredHeight(6000.dp)) {
                     PlaybackSettingsSections(
                         playerSettings = settings,
-                        p2p = P2pSettingsUi(),
                         transparentLetterbox = false,
                         zeroDoviLevel5 = false,
                         releaseDecoderOnBackground = false,
                         onUpdate = {},
                         onOpenDialog = {},
-                        onMemorySettingChanged = {},
-                        onClearTorrentCache = {}
+                        onMemorySettingChanged = {}
                     )
                 }
             }

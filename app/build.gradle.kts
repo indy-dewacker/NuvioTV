@@ -119,7 +119,6 @@ android {
         targetSdk = 36
         versionCode = 1085
         versionName = "1.2.0-beta.6"
-        buildConfigField("boolean", "FEATURE_PLUGINS_ENABLED", "true")
         buildConfigField("boolean", "FEATURE_IN_APP_TRAILERS_ENABLED", "true")
         buildConfigField("boolean", "FEATURE_EXTERNAL_TRAILERS_ENABLED", "true")
         buildConfigField("boolean", "FEATURE_EXTERNAL_PLAYBACK_KEEP_ALIVE_ENABLED", "true")
@@ -285,15 +284,12 @@ android {
     sourceSets {
         getByName("main") {
             jniLibs.srcDirs("src/main/jniLibs")
-            jniLibs.srcDir(layout.buildDirectory.dir("generated/usenet/jniLibs"))
-            assets.srcDir(rootProject.file("native/usenet/licenses"))
         }
     }
 
     packaging {
         jniLibs {
             useLegacyPackaging = true
-            keepDebugSymbols += "**/libnuvio_usenet.so"
             // Audio Sync uses the JNI API; these unused native APIs duplicate runtime code.
             excludes += listOf("lib/*/libsherpa-onnx-c-api.so", "lib/*/libsherpa-onnx-cxx-api.so")
             // Keep one consistent native set across dependencies.
@@ -484,7 +480,6 @@ dependencies {
         "libs/lib-decoder-mpegh-release.aar"
     ))
     implementation(files("libs/lib-decoder-iamf-release.aar"))
-    implementation(files("libs/lib-nuvio-engine-android-0.1.7.aar"))
     if (useLocalFfmpegDecoder) {
         implementation(project(":ffmpeg-decoder-downmix"))
     } else {
@@ -503,7 +498,6 @@ dependencies {
 
     implementation(libs.gson)
 
-    implementation(files("libs/quickjs-kt-android-1.0.5-nuvio.aar"))
     implementation(libs.jsoup)
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.0")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.17.0")
@@ -556,10 +550,6 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
-
-extra["usenetSdkDirectory"] = android.sdkDirectory.absolutePath
-extra["usenetNdkVersion"] = android.ndkVersion
-apply(from = rootProject.file("native/usenet/android.gradle.kts"))
 
 // Fail early (before any task runs), naming the missing keys, when a task that signs with the
 // "release" config is scheduled. The debug variant always uses it; the release variant only when

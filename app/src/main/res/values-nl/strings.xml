@@ -408,10 +408,6 @@
     <string name="licenses_attributions_nuvio_body">De broncode en licentievoorwaarden zijn beschikbaar in de projectrepository. Gelicentieerd onder de GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio gebruikt de TMDB-API voor metadata, illustraties, trailers, cast, productiedetails, collecties en aanbevelingen van films en series. Dit product gebruikt de TMDB-API, maar wordt niet onderschreven of gecertificeerd door TMDB.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio maakt verbinding met Premiumize voor accountverificatie, toegang tot de cloudbibliotheek, cachecontroles en cloudafspeelfuncties. Nuvio is niet verbonden aan of onderschreven door Premiumize.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio maakt verbinding met TorBox voor accountverificatie, toegang tot de cloudbibliotheek, cachecontroles en cloudafspeelfuncties. Nuvio is niet verbonden aan of onderschreven door TorBox.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio gebruikt de IntroDB-API voor door de community aangeleverde tijdstempels van intro\'s, samenvattingen, aftitelingen en previews die worden gebruikt door de overslaanknoppen. Nuvio is niet verbonden aan of onderschreven door IntroDB.</string>
     <string name="licenses_attributions_imdb_title">Niet-commerciële IMDb-datasets</string>
@@ -429,9 +425,6 @@
     <string name="settings_content_discovery">Inhoud &amp; ontdekken</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plug-ins, catalogi en ontdekkingsbronnen</string>
     <string name="settings_content_discovery_addons_subtitle">Beheer add-ons, catalogusvolgorde en collecties</string>
-    <string name="settings_content_discovery_plugins_subtitle">Beheer repositories en streamproviders</string>
-    <string name="settings_plugins">Plug-ins</string>
-    <string name="settings_plugins_subtitle">Repositories en providers</string>
     <string name="settings_integration">Integraties</string>
     <string name="settings_playback">Afspelen</string>
     <string name="settings_tracking_title">Tracking</string>
@@ -489,8 +482,6 @@
     <string name="essential_autoplay_next_episode">Volgende aflevering automatisch afspelen</string>
     <string name="essential_autoplay_next_episode_subtitle">Ga verder met de volgende aflevering nadat een stream is afgelopen.</string>
     <string name="external_auto_next_loading">Volgende aflevering laden…</string>
-    <string name="essential_p2p_streams">P2P-streams</string>
-    <string name="essential_p2p_streams_subtitle">Peer-to-peer-streambronnen toestaan.</string>
     <string name="essential_subtitle_language_subtitle">Voorkeurstaal voor ondertiteling.</string>
     <string name="essential_audio_language_subtitle">Voorkeurstaal voor audio.</string>
     <!-- Account / sign-in error messages -->
@@ -581,18 +572,14 @@
     <string name="advanced_confirm_exit_subtitle">Sluit de app volledig af en maak geheugen vrij bij het afsluiten. Vereist tweemaal op terug drukken ter bevestiging.</string>
     <string name="confirm_exit_toast">Druk nogmaals op terug om af te sluiten</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_plugins_section_subtitle">Beheer repositories, providers en pluginstatussen</string>
     <string name="settings_account_section_subtitle">Account- en synchronisatiestatus</string>
     <string name="account_stat_addons">add-ons</string>
-    <string name="account_stat_plugins">plug-ins</string>
     <string name="account_stat_library">bibliotheek</string>
     <string name="account_stat_progress">voortgang</string>
     <string name="account_stat_watched">bekeken</string>
     <string name="settings_integrations_section">Integraties</string>
     <string name="settings_tmdb_subtitle">Instellingen voor metadata-verrijking</string>
     <string name="settings_animeskip_subtitle">Tijdstempels voor intro-/outro-overslaan bij anime</string>
-    <string name="settings_debrid_subtitle">Experimentele cloudaccountbronnen</string>
-    <string name="settings_usenet_subtitle">Providers, indexers, afspelen en diagnostiek</string>
 
     <string name="playback_title">Afspeelinstellingen</string>
     <string name="playback_subtitle">Configureer videoweergave en ondertitelopties</string>
@@ -913,7 +900,6 @@
     <string name="autoplay_threshold_min_sub">Terugval wanneer geen outro-tijdstempel beschikbaar is.</string>
     <string name="autoplay_scope_all">Alle bronnen</string>
     <string name="autoplay_scope_addons">Alleen geïnstalleerde add-ons</string>
-    <string name="autoplay_scope_plugins">Alleen ingeschakelde plug-ins</string>
     <string name="autoplay_scope">Bereik automatische bronselectie</string>
     <string name="autoplay_timeout_title">Time-out voor streamselectie</string>
     <string name="autoplay_timeout_sub">Wachttijd voor add-ons voordat er wordt geselecteerd.</string>
@@ -921,8 +907,6 @@
     <string name="autoplay_timeout_unlimited">Onbeperkt</string>
     <string name="autoplay_allowed_addons">Toegestane add-ons</string>
     <string name="autoplay_all_addons">Alle geïnstalleerde add-ons</string>
-    <string name="autoplay_allowed_plugins">Toegestane plug-ins</string>
-    <string name="autoplay_all_plugins">Alle ingeschakelde plug-ins</string>
     <string name="autoplay_regex_placeholder">Geen patroon ingesteld. Voorbeeld: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex-patroon</string>
     <string name="autoplay_no_items">Geen items beschikbaar</string>
@@ -931,7 +915,6 @@
     <string name="autoplay_mode_regex_desc">Speel de eerste bron af waarvan de tekst overeenkomt met je regex-patroon.</string>
     <string name="autoplay_scope_all_desc">Automatisch afspelen kan zowel geïnstalleerde add-ons als ingeschakelde plug-ins gebruiken.</string>
     <string name="autoplay_scope_addons_desc">Automatisch afspelen gebruikt alleen streams van geïnstalleerde add-ons.</string>
-    <string name="autoplay_scope_plugins_desc">Automatisch afspelen gebruikt alleen streams van ingeschakelde plug-ins.</string>
     <string name="autoplay_threshold_pct_desc">Toon op basis van afspeelpercentage wanneer geen outro-tijdstempel beschikbaar is.</string>
     <string name="autoplay_threshold_min_desc">Toon dit aantal minuten vóór het einde wanneer geen outro-tijdstempel beschikbaar is.</string>
     <string name="autoplay_regex_matches">Matcht op streamnaam/titel/beschrijving/add-on/url. Voorbeeld: 4K|2160p|Remux</string>
@@ -1174,135 +1157,10 @@
 
 
 
-    <string name="debrid_title">Verbonden services</string>
-    <string name="debrid_subtitle">Verbind accounts voor links en bibliotheektoegang</string>
-    <string name="debrid_experimental_notice">Deze integraties zijn experimenteel en kunnen later worden behouden, gewijzigd of verwijderd.</string>
-    <string name="debrid_cloud_library">Cloudbibliotheek</string>
-    <string name="debrid_cloud_library_description">Blader door en speel bestanden af die al in je verbonden accounts staan.</string>
-    <string name="debrid_enable_title">Afspeelbare links ophalen</string>
-    <string name="debrid_enable_subtitle">Vraag een verbonden service om afspeelbare links wanneer een resultaat dat nodig heeft. Hierdoor kan het item aan die service worden toegevoegd.</string>
-    <string name="debrid_resolve_with">Ophalen via</string>
-    <string name="debrid_resolve_with_description">Kies welk verbonden account afspeelbare links afhandelt.</string>
-    <string name="debrid_add_key_first">Verbind eerst een account.</string>
-    <string name="debrid_section_account">Accounts</string>
-    <string name="debrid_section_instant_playback">Linkvoorbereiding</string>
-    <string name="debrid_section_filters">Filters &amp; sortering</string>
-    <string name="debrid_section_formatting">Opmaak</string>
-    <string name="debrid_provider_title">Provider</string>
-    <string name="debrid_provider_subtitle">Er worden later meer providers toegevoegd</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Verbind je Torbox-account.</string>
-    <string name="debrid_provider_description">Verbind je %1$s-account.</string>
-    <string name="debrid_provider_device_description">Koppel je %1$s-account in de browser.</string>
-    <string name="debrid_api_key_dialog_title">%1$s-API-sleutel</string>
-    <string name="debrid_api_key_dialog_subtitle">Voer je %1$s-API-sleutel in.</string>
-    <string name="debrid_api_key_dialog_placeholder">Voer de %1$s-API-sleutel in</string>
-    <string name="debrid_dialog_title">Torbox-API-sleutel</string>
-    <string name="debrid_dialog_subtitle">Voer je Torbox-API-sleutel in.</string>
-    <string name="debrid_dialog_placeholder">Voer de Torbox-API-sleutel in</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid-API-token</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Vereist voor lokale linkresolutie van Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid-API-token</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Voer je Real-Debrid-API-token in voor Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Voer het Real-Debrid-API-token in</string>
-    <string name="debrid_not_set">Niet ingesteld</string>
-    <string name="debrid_connected">Verbonden</string>
-    <string name="debrid_connect_provider">%1$s verbinden</string>
-    <string name="debrid_disconnect_provider">%1$s loskoppelen</string>
     <string name="debrid_disconnect">Loskoppelen</string>
-    <string name="debrid_device_auth_connected">%1$s is verbonden op dit apparaat.</string>
-    <string name="debrid_device_auth_starting">Beveiligde aanmelding starten...</string>
-    <string name="debrid_device_auth_instructions">Scan de QR-code en voer deze code in om Nuvio goed te keuren.</string>
-    <string name="debrid_device_auth_code_copied">Code gekopieerd.</string>
-    <string name="debrid_device_auth_waiting">Wachten op goedkeuring...</string>
-    <string name="debrid_device_auth_failed">Kon de aanmelding niet starten.</string>
-    <string name="debrid_device_auth_missing_configuration">Deze aanmeldmethode is niet geconfigureerd in deze build.</string>
-    <string name="debrid_device_auth_expired">Deze code is verlopen. Probeer het opnieuw.</string>
-    <string name="debrid_key_invalid">Kon deze API-sleutel niet valideren.</string>
-    <string name="debrid_invalid_torbox_api_key">Kon deze API-sleutel niet valideren.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Kon deze API-sleutel niet valideren.</string>
-    <string name="debrid_prepare_instant_playback">Links voorbereiden</string>
-    <string name="debrid_prepare_instant_playback_description">Haal afspeelbare links op voordat het afspelen start.</string>
-    <string name="debrid_prepare_stream_count">Voor te bereiden links</string>
-    <string name="debrid_prepare_stream_count_warning">Gebruik indien mogelijk een lager aantal. Verbonden services kunnen beperken hoeveel links binnen een bepaalde periode kunnen worden opgehaald. Het openen van een film of aflevering kan meetellen voor die limieten, ook als je niet op Kijken drukt, omdat de links vooraf worden voorbereid.</string>
-    <string name="debrid_prepare_count_one">1 link</string>
-    <string name="debrid_prepare_count_many">%1$d links</string>
-    <string name="debrid_stream_max_results_title">Maximaal aantal resultaten</string>
-    <string name="debrid_stream_max_results_subtitle">Beperk hoeveel Direct Debrid-bronnen worden getoond.</string>
-    <string name="debrid_stream_max_results_all">Alle streams</string>
-    <string name="debrid_stream_max_results_count">%1$d streams</string>
-    <string name="debrid_stream_sort_title">Resultaten sorteren</string>
-    <string name="debrid_stream_sort_subtitle">Kies hoe resultaten worden gerangschikt.</string>
-    <string name="debrid_stream_sort_original">Oorspronkelijke volgorde</string>
-    <string name="debrid_stream_sort_best_quality">Beste kwaliteit eerst</string>
-    <string name="debrid_stream_sort_largest">Grootste eerst</string>
-    <string name="debrid_stream_sort_smallest">Kleinste eerst</string>
-    <string name="debrid_stream_sort_best_audio">Beste audio eerst</string>
-    <string name="debrid_stream_sort_language">Taal eerst</string>
-    <string name="debrid_stream_sort_default">Oorspronkelijke volgorde</string>
-    <string name="debrid_stream_sort_quality">Beste kwaliteit eerst</string>
-    <string name="debrid_stream_sort_size_desc">Grootste eerst</string>
-    <string name="debrid_stream_sort_size_asc">Kleinste eerst</string>
-    <string name="debrid_stream_min_quality_title">Minimale kwaliteit</string>
-    <string name="debrid_stream_min_quality_subtitle">Verberg bronnen onder de gekozen resolutie.</string>
-    <string name="debrid_stream_min_quality_any">Elke kwaliteit</string>
-    <string name="debrid_stream_min_quality_720">720p en hoger</string>
-    <string name="debrid_stream_min_quality_1080">1080p en hoger</string>
-    <string name="debrid_stream_min_quality_2160">Alleen 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Toon, verberg of vereis Dolby Vision-bronnen.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Toon, verberg of vereis HDR-bronnen.</string>
-    <string name="debrid_stream_feature_any">Alle</string>
-    <string name="debrid_stream_feature_exclude">Verbergen</string>
-    <string name="debrid_stream_feature_only">Alleen</string>
-    <string name="debrid_stream_codec_title">Codec</string>
-    <string name="debrid_stream_codec_subtitle">Filter bronnen op videocodec.</string>
-    <string name="debrid_stream_codec_any">Elke codec</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Limiet per resolutie</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Beperk herhaalde 2160p-, 1080p- en 720p-resultaten na het sorteren.</string>
-    <string name="debrid_stream_per_quality_limit_title">Limiet per kwaliteit</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Beperk herhaalde BluRay-, WEB-DL- en REMUX-resultaten na het sorteren.</string>
-    <string name="debrid_stream_size_range_title">Groottebereik</string>
-    <string name="debrid_stream_size_range_subtitle">Filter streams op bestandsgrootte.</string>
-    <string name="debrid_stream_resolutions_preferred">Voorkeursresoluties</string>
-    <string name="debrid_stream_resolutions_required">Vereiste resoluties</string>
-    <string name="debrid_stream_resolutions_excluded">Uitgesloten resoluties</string>
-    <string name="debrid_stream_qualities_preferred">Voorkeurskwaliteiten</string>
-    <string name="debrid_stream_qualities_required">Vereiste kwaliteiten</string>
-    <string name="debrid_stream_qualities_excluded">Uitgesloten kwaliteiten</string>
-    <string name="debrid_stream_visual_tags_preferred">Voorkeurstags voor beeld</string>
-    <string name="debrid_stream_visual_tags_required">Vereiste tags voor beeld</string>
-    <string name="debrid_stream_visual_tags_excluded">Uitgesloten tags voor beeld</string>
-    <string name="debrid_stream_audio_tags_preferred">Voorkeurstags voor audio</string>
-    <string name="debrid_stream_audio_tags_required">Vereiste tags voor audio</string>
-    <string name="debrid_stream_audio_tags_excluded">Uitgesloten tags voor audio</string>
-    <string name="debrid_stream_channels_preferred">Voorkeurskanalen</string>
-    <string name="debrid_stream_channels_required">Vereiste kanalen</string>
-    <string name="debrid_stream_channels_excluded">Uitgesloten kanalen</string>
-    <string name="debrid_stream_encodes_preferred">Voorkeursencodes</string>
-    <string name="debrid_stream_encodes_required">Vereiste encodes</string>
-    <string name="debrid_stream_encodes_excluded">Uitgesloten encodes</string>
-    <string name="debrid_stream_languages_preferred">Voorkeurstalen</string>
-    <string name="debrid_stream_languages_required">Vereiste talen</string>
-    <string name="debrid_stream_languages_excluded">Uitgesloten talen</string>
-    <string name="debrid_stream_release_groups_required">Vereiste releasegroepen</string>
-    <string name="debrid_stream_release_groups_excluded">Uitgesloten releasegroepen</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Voer één groep per regel in.</string>
 
-    <string name="debrid_formatter_title">Web-editor</string>
-    <string name="debrid_formatter_subtitle">Configureer bronweergave, filters en sortering vanaf een ander apparaat.</string>
-    <string name="debrid_formatter_configure">Web-editor openen</string>
-    <string name="debrid_formatter_reset_title">Opmaak herstellen</string>
-    <string name="debrid_formatter_reset_subtitle">Herstel de standaardopmaak van bronnen.</string>
-    <string name="debrid_formatter_qr_instruction">Scan deze QR-code met je telefoon om de instellingen van Debrid-bronnen te configureren.</string>
     <string name="settings_stream_badges_section">Fusion-stijl</string>
     <string name="settings_stream_size_badges_title">Groottelabels</string>
     <string name="settings_stream_size_badges_description">Toon labels met bestandsgrootte in streamresultaten en bronpanelen van de speler.</string>
@@ -1456,13 +1314,11 @@
     <string name="profile_name_placeholder">Profielnaam</string>
     <string name="profile_avatar_color">Avatarkleur</string>
     <string name="profile_use_primary_addons">Add-ons van het primaire profiel gebruiken</string>
-    <string name="profile_use_primary_plugins">Plug-ins van het primaire profiel gebruiken</string>
     <string name="profile_creating">Maken\u2026</string>
     <string name="profile_create_btn">Maken</string>
     <string name="profile_confirm">Bevestigen</string>
     <string name="profile_delete">Verwijderen</string>
     <string name="profile_addons">add-ons</string>
-    <string name="profile_plugins">plug-ins</string>
     <string name="profile_choose_avatar">Avatar kiezen</string>
     <string name="profile_custom_avatar_web_panel_note">Eigen avatar-URL\'s kunnen worden ingesteld via het Nuvio-webpaneel.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
@@ -1618,47 +1474,9 @@
     <string name="stream_no_streams">Geen streams gevonden</string>
     <string name="stream_no_streams_hint">Probeer meer add-ons te installeren om streams te vinden</string>
     <string name="stream_finding_source">Streambron zoeken</string>
-    <string name="debrid_resolving_stream">Debrid-stream ophalen</string>
-    <string name="debrid_stale_stream">Dit Debrid-resultaat is verlopen. Streams worden vernieuwd.</string>
-    <string name="debrid_missing_api_key">Voeg een Debrid-API-sleutel toe in de instellingen.</string>
-    <string name="debrid_not_cached">Niet in de cache van deze service.</string>
-    <string name="debrid_resolution_failed">Kon deze Debrid-stream niet ophalen.</string>
     <string name="youtube_resolving_stream">YouTube-video laden</string>
     <string name="youtube_resolution_failed">Kon deze YouTube-video niet laden.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P-streaming</string>
-    <string name="p2p_consent_body">Deze stream gebruikt peer-to-peer-technologie (P2P). Door P2P in te schakelen erken je en ga je ermee akkoord dat:\n\n\u2022 Je IP-adres zichtbaar is voor andere peers in het netwerk\n\u2022 Jij als enige verantwoordelijk bent voor de inhoud die je opent\n\u2022 Je bevestigt dat je het wettelijke recht hebt om deze inhoud in jouw rechtsgebied te streamen\n\u2022 Nuvio geen P2P-inhoud host, verspreidt of beheert\n\u2022 Nuvio geen aansprakelijkheid draagt voor juridische gevolgen van jouw gebruik van P2P-streaming\n\nJe gebruikt deze functie volledig op eigen risico. P2P kan altijd worden uitgeschakeld in de instellingen.</string>
-    <string name="p2p_consent_enable">P2P inschakelen</string>
-    <string name="p2p_consent_cancel">Annuleren</string>
-    <string name="settings_p2p_title">P2P-streaming</string>
-    <string name="settings_p2p_subtitle">Peer-to-peer-streams (torrent) toestaan</string>
-    <string name="settings_p2p_hide_stats_title">Torrentstatistieken verbergen</string>
-    <string name="settings_p2p_hide_stats_subtitle">Verberg buffer, seeds, peers en downloadsnelheid tijdens het laden en afspelen</string>
-    <string name="settings_p2p_profile_title">Torrentprofiel</string>
-    <string name="settings_p2p_profile_soft">Zuinig</string>
-    <string name="settings_p2p_profile_balanced">Gebalanceerd</string>
-    <string name="settings_p2p_profile_fast">Snel</string>
-    <string name="settings_p2p_profile_soft_description">Gebruikt minder peerverbindingen om batterij en netwerk te ontlasten</string>
-    <string name="settings_p2p_profile_balanced_description">Aanbevolen balans tussen opstartsnelheid en stabiele verbindingen</string>
-    <string name="settings_p2p_profile_fast_description">Gebruikt meer peerverbindingen voor lastige torrents of torrents met een hoge bitrate</string>
-    <string name="settings_p2p_cache_size_title">Grootte torrentcache</string>
-    <string name="settings_p2p_cache_size_description">Gedownloade torrentgegevens die op dit apparaat worden bewaard om sneller opnieuw af te spelen</string>
-    <string name="settings_p2p_cache_memory_only">Alleen geheugen</string>
-    <string name="settings_p2p_cache_memory_only_description">Torrentgegevens blijven in het RAM en worden nooit naar de opslag geschreven. Bij terugspoelen worden ze opnieuw gedownload.</string>
-    <string name="settings_p2p_cache_none">Geen blijvende cache</string>
-    <string name="settings_p2p_cache_2_gb">2 GB</string>
-    <string name="settings_p2p_cache_5_gb">5 GB</string>
-    <string name="settings_p2p_cache_10_gb">10 GB</string>
-    <string name="settings_p2p_clear_cache_title">Torrentcache wissen</string>
-    <string name="settings_p2p_clear_cache_usage">Momenteel %1$s in gebruik</string>
-    <string name="settings_p2p_clear_cache_usage_pending">Het gebruik wordt gemeten nadat P2P is gestart; selecteer om gecachete torrentgegevens te wissen</string>
-    <string name="settings_p2p_clear_cache_clearing">Inactieve torrentgegevens wissen…</string>
-    <string name="settings_p2p_clear_cache_playback_active">Stop P2P-afspelen voordat je de cache wist</string>
-    <string name="settings_p2p_clear_cache_done">%1$s aan inactieve torrentgegevens gewist</string>
-    <string name="settings_p2p_clear_cache_failed">Kon de torrentcache niet wissen</string>
-    <string name="p2p_download_title">P2P-engine downloaden</string>
-    <string name="p2p_download_subtitle">Dit is een eenmalige download die nodig is voor P2P-streaming.</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Welke speler moet worden gebruikt?</string>
     <string name="stream_player_internal">Intern</string>
@@ -1998,40 +1816,8 @@
     <string name="library_list_edit_dialog_title">Lijst bewerken</string>
     <string name="library_sync_btn">Synchroniseren</string>
     <string name="library_syncing_btn">Synchroniseren\u2026</string>
-    <string name="cloud_library_connect_action">Account verbinden</string>
-    <string name="cloud_library_connect_message">Verbind een account bij de instellingen voor Verbonden services om afspeelbare bestanden uit je cloudbibliotheek te bekijken.</string>
-    <string name="cloud_library_connect_title">Geen cloudaccount verbonden</string>
-    <string name="cloud_library_disabled_action">Verbonden services openen</string>
-    <string name="cloud_library_disabled_message">Schakel Cloudbibliotheek in bij de instellingen voor Verbonden services om bestanden van verbonden accounts te bekijken.</string>
-    <string name="cloud_library_disabled_title">Cloudbibliotheek staat uit</string>
-    <string name="cloud_library_empty_message">Geen afspeelbare cloudbestanden komen overeen met de huidige filters.</string>
-    <string name="cloud_library_empty_title">Hier staat nog niets</string>
-    <string name="cloud_library_file_picker_title">Kies een bestand om af te spelen</string>
-    <string name="cloud_library_load_failed">Kon de cloudbibliotheek van %1$s niet laden</string>
-    <string name="cloud_library_no_files_message">Dit item bevat geen afspeelbaar videobestand.</string>
-    <string name="cloud_library_no_files_title">Geen afspeelbare bestanden</string>
-    <string name="cloud_library_no_playable_files">Geen afspeelbare bestanden</string>
-    <string name="cloud_library_one_playable_file">1 afspeelbaar bestand</string>
-    <string name="cloud_library_opening">Openen\u2026</string>
-    <string name="cloud_library_play_failed">Kon dit cloudbestand niet afspelen.</string>
-    <string name="cloud_library_play_file">Bestand afspelen</string>
-    <string name="cloud_library_playable_file_count">%1$d afspeelbare bestanden</string>
-    <string name="cloud_library_provider_all">Alle</string>
-    <string name="cloud_library_refresh">Cloudbibliotheek vernieuwen</string>
-    <string name="cloud_library_search_clear">Zoekopdracht wissen</string>
-    <string name="cloud_library_search_label">Cloudbibliotheek doorzoeken</string>
-    <string name="cloud_library_select_provider">Provider kiezen</string>
-    <string name="cloud_library_select_type">Type kiezen</string>
-    <string name="cloud_library_status_ready">Klaar om af te spelen</string>
-    <string name="cloud_library_type_all">Alle</string>
-    <string name="cloud_library_type_torrents">Torrents</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Bestanden</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">De cloudbibliotheek is niet beschikbaar voor %1$s.</string>
-    <string name="cloud_library_error_disabled">De cloudbibliotheek is uitgeschakeld.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Laden\u2026</string>
@@ -2146,51 +1932,6 @@
     <string name="sync_claim_pin_placeholder">Voer pincode in</string>
     <string name="sync_claim_linking">Koppelen\u2026</string>
 
-    <string name="plugin_readonly_notice">Gebruikt plug-ins van het primaire profiel en kan niet worden gewijzigd</string>
-    <string name="plugin_repositories_section">Repositories (%1$d)</string>
-    <string name="plugin_providers_section">Providers (%1$d)</string>
-    <string name="plugin_title">Plug-ins</string>
-    <string name="plugin_subtitle">Beheer lokale scrapers en providers</string>
-    <string name="plugin_enable_plugins_title">Plug-inproviders overal inschakelen</string>
-    <string name="plugin_enable_plugins_subtitle">Gebruik plug-inproviders tijdens het zoeken naar streams</string>
-    <string name="plugin_group_by_repository_title">Plug-inproviders groeperen per repository</string>
-    <string name="plugin_group_by_repository_subtitle">Toon bij Streams één provider per repository in plaats van één per bron</string>
-    <string name="plugin_add_repository">Repository toevoegen</string>
-    <string name="plugin_add_btn">Toevoegen</string>
-    <string name="plugin_manage_from_phone_title">Beheren via telefoon</string>
-    <string name="plugin_manage_from_phone_subtitle">Scan een QR-code om repositories vanaf je telefoon toe te voegen of te verwijderen</string>
-    <string name="plugin_qr_instruction">Scan met je telefoon om repositories te beheren</string>
-    <string name="plugin_qr_close">Sluiten</string>
-    <string name="plugin_confirm_title">Wijzigingen in repositories bevestigen</string>
-    <string name="plugin_confirm_subtitle">De volgende wijzigingen zijn via je telefoon aangebracht:</string>
-    <string name="plugin_confirm_added">Toegevoegd:</string>
-    <string name="plugin_confirm_removed">Verwijderd:</string>
-    <string name="plugin_confirm_no_changes">Geen wijzigingen gedetecteerd</string>
-    <string name="plugin_confirm_total">Totaal repositories: %1$d</string>
-    <string name="plugin_confirm_reject">Weigeren</string>
-    <string name="plugin_confirm_confirm">Bevestigen</string>
-    <string name="plugin_url_or_short_code_placeholder">URL of korte code</string>
-    <string name="plugin_diagnostics_collapse">Diagnostiek (tik om samen te vouwen)</string>
-    <string name="plugin_diagnostics_expand">Diagnostiek (tik om uit te vouwen)</string>
-    <string name="plugin_risky_enable_title">Provider inschakelen?</string>
-    <string name="plugin_risky_enable_message">Het is bekend dat %1$s bij bepaalde inhoud crashes veroorzaakt. Toch inschakelen?</string>
-    <string name="plugin_risky_enable_cancel">Annuleren</string>
-    <string name="plugin_risky_enable_confirm">Inschakelen</string>
-    <string name="plugin_updated_format">Bijgewerkt: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Testresultaten (%1$d streams)</string>
-    <string name="plugin_and_more">... en %1$d meer</string>
-    <string name="plugin_providers_count">%1$d providers</string>
-    <string name="plugin_enabled">Ingeschakeld</string>
-    <string name="plugin_disabled">Uitgeschakeld</string>
-    <string name="plugin_no_repos">Nog geen repositories toegevoegd.\nVoeg een repository toe om te beginnen.</string>
-    <string name="plugin_error_invalid_url">Voer een geldige URL in</string>
-    <string name="plugin_error_add_repo">Kon de repository niet toevoegen: %1$s</string>
-    <string name="plugin_error_refresh">Vernieuwen mislukt: %1$s</string>
-    <string name="plugin_error_test">Test mislukt: %1$s</string>
-    <string name="plugin_test_no_results">Geen resultaten gevonden</string>
-    <string name="plugin_test_found_streams">%1$d streams gevonden</string>
-    <string name="plugin_version">Versie %1$s</string>
 
     <string name="profile_selection_title">Wie kijkt er?</string>
     <string name="profile_selection_subtitle">Selecteer een profiel om verder te gaan</string>
@@ -2297,13 +2038,6 @@
     <string name="error_server_ports_unavailable">Kon de server niet starten. Alle poorten zijn in gebruik.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">%1$s toegevoegd met %2$d providers</string>
-    <string name="plugin_repo_removed">Repository verwijderd</string>
-    <string name="plugin_repo_refreshed">Repository vernieuwd</string>
-    <string name="plugin_repo_delete_confirm_title">Repository verwijderen?</string>
-    <string name="plugin_repo_delete_confirm_message">Weet je zeker dat je deze wilt verwijderen?</string>
-    <string name="plugin_repo_delete_no">Nee</string>
-    <string name="plugin_repo_delete_yes">Ja</string>
 
 
 
@@ -2320,7 +2054,6 @@
     <string name="home_error_no_catalog_addons">Geen catalogus-add-ons geïnstalleerd</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">Kon de torrent niet starten: %1$s</string>
 
     <!-- Playback subtitle settings -->
 
@@ -2688,15 +2421,6 @@
     <string name="playback_player_internal_desc">Gebruik de ingebouwde speler van NuvioTV</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
-    <string name="player_torrent_buffered_status">%1$s gebufferd · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peers · %2$d seeds · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Verbinden met peers…</string>
-    <string name="player_torrent_fetching_metadata">Torrentmetadata ophalen…</string>
-    <string name="player_torrent_preparing_stream">Torrentstream voorbereiden…</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s gedownload · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Ondertiteling %1$d</string>
 
@@ -2712,7 +2436,6 @@
     <string name="player_error_initialize_failed">Kon de speler niet initialiseren</string>
     <string name="player_error_mpv_surface_failed">Kon het libmpv-oppervlak niet initialiseren</string>
     <string name="player_error_mpv_playback_failed">Kon het afspelen via libmpv niet initialiseren</string>
-    <string name="player_error_torrent">Torrentfout: %1$s</string>
     <string name="player_error_playback_fallback">Afspeelfout</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">Er zijn geen ondertitelregels in dit bestand gevonden.</string>
@@ -2801,13 +2524,10 @@
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: scriptpad niet gevonden</string>
     <string name="network_fast_error_token_missing">fast.com: token niet gevonden in de bundel</string>
-    <string name="torrent_error_start_timeout">Torrentstream is niet binnen %1$ds gestart</string>
 
     <!-- Torrent service / TorrServer binary errors -->
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">P2P-engine starten…</string>
-    <string name="player_torrent_rebuffer_status">%1$s gebufferd</string>
     <string name="player_stream_error_invalid_external_url">Ongeldige externe URL</string>
     <string name="player_stream_error_open_external_link_failed">Kan de externe link niet openen</string>
     <string name="player_stream_error_invalid_url">Ongeldige stream-URL</string>
@@ -2844,63 +2564,8 @@
     <string name="watchlist_added">Toegevoegd aan de kijklijst</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Voorkeursresoluties</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Zet geselecteerde resoluties vooraan, in de standaardvolgorde.</string>
-    <string name="debrid_picker_required_resolutions_title">Vereiste resoluties</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Toon alleen geselecteerde resoluties.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Uitgesloten resoluties</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Verberg geselecteerde resoluties.</string>
-    <string name="debrid_picker_preferred_qualities_title">Voorkeurskwaliteiten</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Zet geselecteerde kwaliteiten vooraan, in de standaardvolgorde.</string>
-    <string name="debrid_picker_required_qualities_title">Vereiste kwaliteiten</string>
-    <string name="debrid_picker_required_qualities_subtitle">Toon alleen geselecteerde bronkwaliteiten.</string>
-    <string name="debrid_picker_excluded_qualities_title">Uitgesloten kwaliteiten</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Verberg geselecteerde bronkwaliteiten.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Voorkeurstags voor beeld</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Sorteer op DV, HDR, 10bit, IMAX en vergelijkbare tags.</string>
-    <string name="debrid_picker_required_visual_tags_title">Vereiste tags voor beeld</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Vereis DV, HDR, 10bit, IMAX, SDR en vergelijkbare tags.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Uitgesloten tags voor beeld</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Verberg DV, HDR, 10bit, 3D en vergelijkbare tags.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Voorkeurstags voor audio</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Sorteer op Atmos, TrueHD, DTS, AAC en vergelijkbare tags.</string>
-    <string name="debrid_picker_required_audio_tags_title">Vereiste tags voor audio</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Vereis Atmos, TrueHD, DTS, AAC en vergelijkbare tags.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Uitgesloten tags voor audio</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Verberg geselecteerde audiotags.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Voorkeurskanalen</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Zet gewenste kanaalindelingen vooraan.</string>
-    <string name="debrid_picker_required_audio_channels_title">Vereiste kanalen</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Toon alleen geselecteerde kanaalindelingen.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Uitgesloten kanalen</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Verberg geselecteerde kanaalindelingen.</string>
-    <string name="debrid_picker_preferred_encodes_title">Voorkeurscodecs</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Sorteer op AV1, HEVC, AVC en vergelijkbare codecs.</string>
-    <string name="debrid_picker_required_encodes_title">Vereiste codecs</string>
-    <string name="debrid_picker_required_encodes_subtitle">Vereis AV1, HEVC, AVC en vergelijkbare codecs.</string>
-    <string name="debrid_picker_excluded_encodes_title">Uitgesloten codecs</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Verberg geselecteerde codecs.</string>
-    <string name="debrid_picker_preferred_languages_title">Voorkeurstalen</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Zet gewenste audiotalen vooraan.</string>
-    <string name="debrid_picker_required_languages_title">Vereiste talen</string>
-    <string name="debrid_picker_required_languages_subtitle">Toon alleen streams met geselecteerde talen.</string>
-    <string name="debrid_picker_excluded_languages_title">Uitgesloten talen</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Verberg streams waarvan elke taal is uitgesloten.</string>
-    <string name="debrid_picker_required_release_groups_title">Vereiste releasegroepen</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Toon alleen geselecteerde releasegroepen.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Uitgesloten releasegroepen</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Verberg geselecteerde releasegroepen.</string>
 
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Alle</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d geselecteerd</item>
-        <item quantity="other">%d geselecteerd</item>
-    </plurals>
-    <string name="debrid_size_range_any">Alle</string>
-    <string name="debrid_size_range_up_to">Tot %1$d GB</string>
-    <string name="debrid_size_range_min_plus">%1$d GB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$d GB</string>
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Onbekend</string>
@@ -2910,23 +2575,6 @@
     <string name="external_playback_channel_description">Houdt de app actief tijdens afspelen in een externe speler</string>
 
     <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Instellingen voor Direct Debrid</string>
-    <string name="web_debrid_intro_title">Debrid-streams aanpassen</string>
-    <string name="web_debrid_intro_copy">Pas de streamlabels, filters en sortering aan die voor Direct Debrid-resultaten worden gebruikt.</string>
-    <string name="web_debrid_tab_formatter">Opmaak</string>
-    <string name="web_debrid_tab_rules">Filters &amp; sortering</string>
-    <string name="web_debrid_template_fields">Sjabloonvelden</string>
-    <string name="web_debrid_name_template">Naamsjabloon</string>
-    <string name="web_debrid_description_template">Beschrijvingssjabloon</string>
-    <string name="web_debrid_error_templates_required">Beide sjablonen zijn vereist</string>
-    <string name="web_debrid_stream_rules">Streamregels</string>
-    <string name="web_debrid_per_resolution">Per resolutie</string>
-    <string name="web_debrid_per_quality">Per kwaliteit</string>
-    <string name="web_debrid_min_size_gb">Min. grootte in GB</string>
-    <string name="web_debrid_max_size_gb">Max. grootte in GB</string>
-    <string name="web_debrid_restore_default">Standaard herstellen</string>
-    <string name="web_debrid_save_settings">Instellingen opslaan</string>
-    <string name="web_debrid_status_load_error">Kon de Debrid-instellingen niet laden</string>
 
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Opslaan…</string>
@@ -3086,10 +2734,6 @@
     <string name="player_finding_next_stream">Volgende stream zoeken…</string>
     <string name="player_trying_next_stream">Volgende stream proberen (poging %1$d)…</string>
     <string name="player_stream_fallback_exhausted">Geen werkende streams meer. Kies een andere bron of probeer het opnieuw.</string>
-    <string name="usenet_builtin_addon_title">Ingebouwde Usenet</string>
-    <string name="usenet_builtin_addon_desc">Resultaten van je eigen NNTP-providers en Newznab-indexers. Verplaats dit item om te kiezen waar ze worden weergegeven.</string>
-    <string name="usenet_fallback">Automatische Usenet-terugval</string>
-    <string name="usenet_fallback_description">Als een Usenet-stream mislukt, worden de volgende Usenet-bronnen geprobeerd tot aan je ingestelde maximum aantal pogingen. Torrent- en andere streams wisselen nooit automatisch.</string>
     <string name="random_episode_title">Willekeurige aflevering</string>
     <string name="layout_random_episode_sub">Speel willekeurige afleveringen van elke serie af. Als je dit uitschakelt, wordt willekeurig afspelen gepauzeerd.</string>
     <string name="random_episode_unwatched">Onbekeken afleveringen</string>

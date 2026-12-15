@@ -1,7 +1,5 @@
 package com.nuvio.tv.data.mediaserver
 
-import com.nuvio.tv.core.debrid.DebridStreamFormatter
-import com.nuvio.tv.domain.model.DebridSettings
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBehaviorHints
 import javax.inject.Inject
@@ -18,9 +16,7 @@ class ServerStreamSource(
 @Singleton
 class ServerStreams @Inject constructor(
     private val repository: ServerRepository,
-    private val matcher: ServerMatcher,
-    /** Names and describes results with the stream templates when [DebridSettings.formatServerResults] is on. */
-    private val formatter: DebridStreamFormatter? = null
+    private val matcher: ServerMatcher
 ) {
     val revision: Int
         get() = repository.uiState.value.revision
@@ -34,19 +30,16 @@ class ServerStreams @Inject constructor(
         return connections.any { matcher.supports(it, request.kind) }
     }
 
-    /** [debridSettings] holds the stream templates; without it, or with them off for servers, results keep their usual text. */
     fun sources(
         type: String,
         videoId: String,
         season: Int?,
         episode: Int?,
-        forceRefresh: Boolean = false,
-        debridSettings: DebridSettings? = null
+        forceRefresh: Boolean = false
     ): List<ServerStreamSource> {
-        val templates = debridSettings?.takeIf { it.formatServerResults }
         ServerItemRef.parse(videoId)?.let { ref ->
             val connection = repository.connection(ref.connectionId) ?: return emptyList()
-            return listOf(source(connection, preferred = true) { candidates(ref, templates) })
+            return listOf(source(connection, preferred = true) { candidates(ref) })
         }
         val connections = repository.enabledConnections().ifEmpty { return emptyList() }
         val request = matcher.request(type, videoId, season, episode) ?: return emptyList()
@@ -54,7 +47,7 @@ class ServerStreams @Inject constructor(
             .filter { matcher.supports(it, request.kind) }
             .map { connection ->
                 source(connection, preferred = connection.useCatalogMetadata) {
-                    matcher.match(connection, request, forceRefresh).flatMap { candidates(it, templates) }
+                    matcher.match(connection, request, forceRefresh).flatMap { candidates(it) }
                 }
             }
     }
@@ -70,25 +63,17 @@ class ServerStreams @Inject constructor(
         loader: suspend () -> List<Stream>
     ): ServerStreamSource = ServerStreamSource(repository.sourceLabel(connection), preferred, loader)
 
-    suspend fun candidates(ref: ServerItemRef, templates: DebridSettings? = null): List<Stream> {
+    suspend fun candidates(ref: ServerItemRef): List<Stream> {
         val connection = repository.connection(ref.connectionId) ?: throw ServerException(ServerFailure.NOT_FOUND)
         val label = repository.sourceLabel(connection)
-        val service = repository.provider(connection)?.displayName ?: connection.providerId
         return repository.call(ref.connectionId) { provider, session -> provider.candidates(session, ref.itemId) }
             .map { candidate ->
-                // With templates, they name and describe the result; either keeps the usual text when its
-                // template renders nothing.
-                val formatted = if (templates == null) null else formatter?.let {
-                    it.render(templates, ServerResultValues.of(candidate, service, connection.name, label, it::languageEmoji))
-                }
                 Stream(
-                    name = formatted?.first?.ifBlank { null } ?: candidate.title,
+                    name = candidate.title,
                     title = null,
-                    description = formatted?.second?.ifBlank { null } ?: candidate.description,
+                    description = candidate.description,
                     url = null,
                     ytId = null,
-                    infoHash = null,
-                    fileIdx = null,
                     externalUrl = null,
                     behaviorHints = StreamBehaviorHints(
                         notWebReady = null,

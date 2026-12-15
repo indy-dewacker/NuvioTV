@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Extension
-import androidx.compose.material.icons.filled.Power
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,12 +28,9 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 @Composable
 internal fun ContentDiscoverySettingsContent(
     onNavigateToAddons: () -> Unit,
-    onNavigateToPlugins: () -> Unit,
-    showPlugins: Boolean,
     initialFocusRequester: FocusRequester?
 ) {
     var serverPage by rememberSaveable { mutableStateOf<String?>(null) }
-    var focusPluginsOnReturn by rememberSaveable { mutableStateOf(false) }
     val hubServersRequester = remember { FocusRequester() }
     val serversRequester = remember { FocusRequester() }
     val serverRequester = remember { FocusRequester() }
@@ -57,18 +53,9 @@ internal fun ContentDiscoverySettingsContent(
 
     when (val page = serverPage) {
         null -> ContentDiscoveryHub(
-            onNavigateToAddons = {
-                focusPluginsOnReturn = false
-                onNavigateToAddons()
-            },
-            onNavigateToPlugins = {
-                focusPluginsOnReturn = true
-                onNavigateToPlugins()
-            },
+            onNavigateToAddons = onNavigateToAddons,
             onNavigateToServers = { serverPage = SERVERS_PAGE },
-            showPlugins = showPlugins,
             initialFocusRequester = initialFocusRequester,
-            focusPluginsOnReturn = focusPluginsOnReturn && showPlugins,
             serversFocusRequester = hubServersRequester
         )
         SERVERS_PAGE -> MediaServersSettingsContent(
@@ -87,11 +74,8 @@ internal fun ContentDiscoverySettingsContent(
 @Composable
 private fun ContentDiscoveryHub(
     onNavigateToAddons: () -> Unit,
-    onNavigateToPlugins: () -> Unit,
     onNavigateToServers: () -> Unit,
-    showPlugins: Boolean,
     initialFocusRequester: FocusRequester?,
-    focusPluginsOnReturn: Boolean,
     serversFocusRequester: FocusRequester
 ) {
     Column(
@@ -108,7 +92,7 @@ private fun ContentDiscoveryHub(
                 subtitle = stringResource(R.string.settings_content_discovery_addons_subtitle),
                 onClick = onNavigateToAddons,
                 leadingIcon = Icons.Default.Extension,
-                modifier = if (initialFocusRequester != null && !focusPluginsOnReturn) {
+                modifier = if (initialFocusRequester != null) {
                     Modifier.focusRequester(initialFocusRequester)
                 } else {
                     Modifier
@@ -121,19 +105,6 @@ private fun ContentDiscoveryHub(
                 leadingIcon = Icons.Default.Dns,
                 modifier = Modifier.focusRequester(serversFocusRequester)
             )
-            if (showPlugins) {
-                SettingsActionRow(
-                    title = stringResource(R.string.plugin_title),
-                    subtitle = stringResource(R.string.settings_content_discovery_plugins_subtitle),
-                    onClick = onNavigateToPlugins,
-                    leadingIcon = Icons.Default.Power,
-                    modifier = if (initialFocusRequester != null && focusPluginsOnReturn) {
-                        Modifier.focusRequester(initialFocusRequester)
-                    } else {
-                        Modifier
-                    }
-                )
-            }
         }
     }
 }

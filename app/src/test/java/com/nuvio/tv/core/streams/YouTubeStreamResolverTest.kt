@@ -97,8 +97,6 @@ class YouTubeStreamResolverTest {
         description = "Channel",
         url = null,
         ytId = "dQw4w9WgXcQ",
-        infoHash = null,
-        fileIdx = null,
         externalUrl = null,
         behaviorHints = null,
         addonName = "Addon",

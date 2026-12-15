@@ -6,11 +6,12 @@
 - Unit tests: `./gradlew :app:testDebugUnitTest --tests '<pattern>'`; CI subset is in `.github/workflows/pr-full-debug-build.yml`.
 - Needs the Android SDK: `sdk.dir` in `local.properties` (gitignored, copy from `local.example.properties`) or `ANDROID_HOME`.
 - Needs JDK 17: set `JAVA_HOME` to it.
+- Windows host: JDK 17 is at `C:/Program Files/Java/jdk-17`; a fresh worktree needs `local.properties` copied from the main checkout.
 - Needs the fork's release keystore even for debug builds (they use the release signing config): set the four `NUVIO_RELEASE_*` keys in `local.properties`. See Signing key below and `docs/solutions/debug-build-keystore-not-found.md`.
 - Parallel Gradle runs (one per worktree): add `-Pkotlin.compiler.execution.strategy=in-process`, or the Kotlin daemon runs out.
 - Build cache: Gradle user home (~/.gradle) is shared across worktrees; each worktree has its own `build/` and needs its own `local.properties`.
 - Dev build defaults (memory/time): `assembleDebug` builds one APK, `armeabi-v7a` only, no universal APK. Pick another ABI with `-Pnuvio.devAbi=x86_64` (emulator) or `-Pnuvio.devAbi=all` (every ABI plus universal). Unknown values fail the build. Tasks containing `release` or `bundle`, and CI, always build every ABI plus universal.
-- `gradle.properties`: heap stays `-Xmx6144m`, daemon idle timeout 60 s, build cache on, `org.gradle.workers.max=3`; `org.gradle.parallel` stays off on purpose. Run at most 3 concurrent builds across parallel worktrees.
+- `gradle.properties`: heap stays `-Xmx6144m`, daemon idle timeout 60 s, build cache on, `org.gradle.workers.max=3`; `org.gradle.parallel` stays off on purpose. Run at most 2 concurrent builds across parallel worktrees: 5 at once stalled for 2+ hours on the shared build-cache lock (spec #24), while one alone took 3 to 4 minutes.
 - Before sideloading the default APK, confirm `adb shell getprop ro.product.cpu.abilist` includes `armeabi-v7a`.
 
 ## Conventions
@@ -67,3 +68,5 @@ If the key is lost, the app cannot be updated in place: Android rejects an APK s
 2026-12-12 ServerMatcherTest > slowDetailsOnlyHoldTheMatchForAFewSeconds (timing-based; failed once in a full parallel suite run, passed alone; issue #15)
 2026-12-14 LibrarySortingTest (UncaughtExceptionsBeforeTest) and LocalhostZeroCopyDataSourceTest failed once in a full run, passed alone and in the rerun.
 2026-12-14 LocalhostZeroCopyDataSourceTest > testHttpError404 (failed in the full suite, passed when re-run alone)
+2026-12-15 AsrMatchingTest
+2026-12-15 DefaultDataSourceRoutingTest > testRoutingToLocalhostZeroCopyWhenEnabled

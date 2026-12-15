@@ -403,10 +403,6 @@
     <string name="licenses_attributions_nuvio_body">ソースコードとライセンス条項はプロジェクトリポジトリで入手可能です。GNU General Public License v3.0 の下でライセンスされています。</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvioは映画・TVのメタデータ、アートワーク、予告編、キャスト、制作詳細、コレクション、レコメンドにTMDB APIを使用しています。この製品はTMDB APIを使用していますが、TMDBによって承認または認定されていません。</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">NuvioはPremiumizeと接続し、アカウント認証、クラウドライブラリアクセス、キャッシュチェック、クラウド再生機能を利用します。NuvioはPremiumizeと提携または承認されていません。</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">NuvioはTorBoxと接続し、アカウント認証、クラウドライブラリアクセス、キャッシュチェック、クラウド再生機能を利用します。NuvioはTorBoxと提携または承認されていません。</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvioはコミュニティ提供のイントロ、リキャップ、クレジット、プレビューのタイムスタンプにIntroDB APIを使用します(スキップコントロール用)。NuvioはIntroDBと提携または承認されていません。</string>
     <string name="licenses_attributions_imdb_title">IMDb非商用データセット</string>
@@ -424,9 +420,6 @@
     <string name="settings_content_discovery">コンテンツ &amp; ディスカバー</string>
     <string name="settings_content_discovery_subtitle">アドオン、プラグイン、カタログ、発見ソース</string>
     <string name="settings_content_discovery_addons_subtitle">アドオン、カタログ順序、コレクションを管理</string>
-    <string name="settings_content_discovery_plugins_subtitle">リポジトリとストリームプロバイダーを管理</string>
-    <string name="settings_plugins">プラグイン</string>
-    <string name="settings_plugins_subtitle">リポジトリとプロバイダー</string>
     <string name="settings_integration">連携</string>
     <string name="settings_playback">再生</string>
     <string name="settings_tracking_title">トラッキング</string>
@@ -469,8 +462,6 @@
     <string name="essential_autoplay_next_episode">次のエピソードを自動再生</string>
     <string name="essential_autoplay_next_episode_subtitle">ストリーム終了後に次のエピソードへ続行。</string>
     <string name="external_auto_next_loading">次のエピソードを読み込み中…</string>
-    <string name="essential_p2p_streams">P2Pストリーム</string>
-    <string name="essential_p2p_streams_subtitle">ピアツーピアストリームソースを許可。</string>
     <string name="essential_subtitle_language_subtitle">優先字幕言語。</string>
     <string name="essential_audio_language_subtitle">優先音声言語。</string>
     <!-- Account / sign-in error messages -->
@@ -560,17 +551,14 @@
     <string name="advanced_confirm_exit_subtitle">終了時にアプリを完全に終了してメモリを解放します。確認には戻るボタンを2回押す必要があります。</string>
     <string name="confirm_exit_toast">もう一度戻るを押して終了</string>
     <string name="settings_debug">デバッグ</string>
-    <string name="settings_plugins_section_subtitle">リポジトリ、プロバイダー、プラグインの状態を管理</string>
     <string name="settings_account_section_subtitle">アカウントと同期の状態</string>
     <string name="account_stat_addons">アドオン</string>
-    <string name="account_stat_plugins">プラグイン</string>
     <string name="account_stat_library">ライブラリ</string>
     <string name="account_stat_progress">進行状況</string>
     <string name="account_stat_watched">視聴済み</string>
     <string name="settings_integrations_section">連携</string>
     <string name="settings_tmdb_subtitle">メタデータ補完の設定</string>
     <string name="settings_animeskip_subtitle">アニメのイントロ/アウトロスキップのタイムスタンプ</string>
-    <string name="settings_debrid_subtitle">実験的なクラウドアカウントソース</string>
 
     <string name="playback_title">再生設定</string>
     <string name="playback_subtitle">動画再生と字幕オプションを設定</string>
@@ -868,7 +856,6 @@
     <string name="autoplay_threshold_min_sub">アウトロのタイムスタンプがない場合のフォールバック</string>
     <string name="autoplay_scope_all">すべてのソース</string>
     <string name="autoplay_scope_addons">インストール済みアドオンのみ</string>
-    <string name="autoplay_scope_plugins">有効なプラグインのみ</string>
     <string name="autoplay_scope">自動再生ソースの範囲</string>
     <string name="autoplay_timeout_title">ストリーム選択タイムアウト</string>
     <string name="autoplay_timeout_sub">選択前のアドオン待機時間</string>
@@ -876,8 +863,6 @@
     <string name="autoplay_timeout_unlimited">無制限</string>
     <string name="autoplay_allowed_addons">許可するアドオン</string>
     <string name="autoplay_all_addons">インストール済みのすべてのアドオン</string>
-    <string name="autoplay_allowed_plugins">許可するプラグイン</string>
-    <string name="autoplay_all_plugins">有効なすべてのプラグイン</string>
     <string name="autoplay_regex_placeholder">パターンが設定されていません。例: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">正規表現パターン</string>
     <string name="autoplay_no_items">利用可能なアイテムがありません</string>
@@ -886,7 +871,6 @@
     <string name="autoplay_mode_regex_desc">正規表現パターンに一致する最初のソースを再生</string>
     <string name="autoplay_scope_all_desc">自動再生はインストール済みアドオンと有効なプラグインの両方を使用できます</string>
     <string name="autoplay_scope_addons_desc">自動再生はインストール済みアドオンのストリームのみを対象とします</string>
-    <string name="autoplay_scope_plugins_desc">自動再生は有効なプラグインのストリームのみを対象とします</string>
     <string name="autoplay_threshold_pct_desc">アウトロのタイムスタンプがない場合、再生パーセントで表示</string>
     <string name="autoplay_threshold_min_desc">アウトロのタイムスタンプがない場合、エピソード終了のこの分数前に表示</string>
     <string name="autoplay_regex_matches">ストリーム名/タイトル/説明/アドオン/URLに対してマッチング。例: 4K|2160p|Remux</string>
@@ -1110,135 +1094,10 @@
 
     
 
-    <string name="debrid_title">接続サービス</string>
-    <string name="debrid_subtitle">リンクとライブラリアクセスのためにアカウントを接続</string>
-    <string name="debrid_experimental_notice">これらの連携は実験的であり、今後保持・変更・削除される可能性があります。</string>
-    <string name="debrid_cloud_library">クラウドライブラリ</string>
-    <string name="debrid_cloud_library_description">接続済みアカウントのファイルを参照して再生</string>
-    <string name="debrid_enable_title">再生可能リンクを解決</string>
-    <string name="debrid_enable_subtitle">結果が必要な場合に接続サービスに再生可能リンクを要求します。これによりアイテムがそのサービスに追加される場合があります。</string>
-    <string name="debrid_resolve_with">解決に使用</string>
-    <string name="debrid_resolve_with_description">再生可能リンクを処理する接続アカウントを選択します。</string>
-    <string name="debrid_add_key_first">最初にアカウントを接続してください。</string>
-    <string name="debrid_section_account">アカウント</string>
-    <string name="debrid_section_instant_playback">リンク準備</string>
-    <string name="debrid_section_filters">フィルター &amp; 並べ替え</string>
-    <string name="debrid_section_formatting">フォーマット</string>
-    <string name="debrid_provider_title">プロバイダー</string>
-    <string name="debrid_provider_subtitle">追加のプロバイダーは後日追加されます</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Torboxアカウントを接続します。</string>
-    <string name="debrid_provider_description">%1$sアカウントを接続します。</string>
-    <string name="debrid_provider_device_description">ブラウザで%1$sアカウントをリンクします。</string>
-    <string name="debrid_api_key_dialog_title">%1$s APIキー</string>
-    <string name="debrid_api_key_dialog_subtitle">%1$sのAPIキーを入力してください。</string>
-    <string name="debrid_api_key_dialog_placeholder">%1$s APIキーを入力</string>
-    <string name="debrid_dialog_title">Torbox APIキー</string>
-    <string name="debrid_dialog_subtitle">Torbox APIキーを入力してください。</string>
-    <string name="debrid_dialog_placeholder">Torbox APIキーを入力</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid APIトークン</string>
-    <string name="debrid_real_debrid_api_key_subtitle">ローカルReal-Debridリンク解決に必要</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid APIトークン</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Direct Debrid用のReal-Debrid APIトークンを入力</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Real-Debrid APIトークンを入力</string>
-    <string name="debrid_not_set">未設定</string>
-    <string name="debrid_connected">接続済み</string>
-    <string name="debrid_connect_provider">%1$sを接続</string>
-    <string name="debrid_disconnect_provider">%1$sを切断</string>
     <string name="debrid_disconnect">切断</string>
-    <string name="debrid_device_auth_connected">%1$sがこのデバイスに接続されています。</string>
-    <string name="debrid_device_auth_starting">セキュアサインインを開始中...</string>
-    <string name="debrid_device_auth_instructions">QRをスキャンし、このコードを入力してNuvioを承認してください。</string>
-    <string name="debrid_device_auth_code_copied">コードをコピーしました。</string>
-    <string name="debrid_device_auth_waiting">承認待ち...</string>
-    <string name="debrid_device_auth_failed">サインインを開始できませんでした。</string>
-    <string name="debrid_device_auth_missing_configuration">このサインイン方法はこのビルドでは設定されていません。</string>
-    <string name="debrid_device_auth_expired">このコードの有効期限が切れました。もう一度お試しください。</string>
-    <string name="debrid_key_invalid">このAPIキーを検証できませんでした。</string>
-    <string name="debrid_invalid_torbox_api_key">このAPIキーを検証できませんでした。</string>
-    <string name="debrid_invalid_real_debrid_api_key">このAPIキーを検証できませんでした。</string>
-    <string name="debrid_prepare_instant_playback">リンクを準備</string>
-    <string name="debrid_prepare_instant_playback_description">再生開始前に再生可能リンクを解決します。</string>
-    <string name="debrid_prepare_stream_count">準備するリンク数</string>
-    <string name="debrid_prepare_stream_count_warning">可能な場合は少ない数を指定してください。接続サービスは時間あたりのリンク解決数を制限する場合があります。映画やエピソードを開くだけでも、視聴を押さなくてもリンクが事前に準備されるため、その制限にカウントされることがあります。</string>
-    <string name="debrid_prepare_count_one">1リンク</string>
-    <string name="debrid_prepare_count_many">%1$dリンク</string>
-    <string name="debrid_stream_max_results_title">最大結果数</string>
-    <string name="debrid_stream_max_results_subtitle">表示するDirect Debridソースの数を制限します。</string>
-    <string name="debrid_stream_max_results_all">すべてのストリーム</string>
-    <string name="debrid_stream_max_results_count">%1$dストリーム</string>
-    <string name="debrid_stream_sort_title">結果の並べ替え</string>
-    <string name="debrid_stream_sort_subtitle">結果の表示順を選択します。</string>
-    <string name="debrid_stream_sort_original">元の順序</string>
-    <string name="debrid_stream_sort_best_quality">高品質優先</string>
-    <string name="debrid_stream_sort_largest">大サイズ優先</string>
-    <string name="debrid_stream_sort_smallest">小サイズ優先</string>
-    <string name="debrid_stream_sort_best_audio">高音質優先</string>
-    <string name="debrid_stream_sort_language">言語優先</string>
-    <string name="debrid_stream_sort_default">元の順序</string>
-    <string name="debrid_stream_sort_quality">高品質優先</string>
-    <string name="debrid_stream_sort_size_desc">大サイズ優先</string>
-    <string name="debrid_stream_sort_size_asc">小サイズ優先</string>
-    <string name="debrid_stream_min_quality_title">最低品質</string>
-    <string name="debrid_stream_min_quality_subtitle">選択した解像度未満のソースを非表示にします。</string>
-    <string name="debrid_stream_min_quality_any">任意の品質</string>
-    <string name="debrid_stream_min_quality_720">720p以上</string>
-    <string name="debrid_stream_min_quality_1080">1080p以上</string>
-    <string name="debrid_stream_min_quality_2160">4Kのみ</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Dolby Visionソースを表示、非表示、または必須にします。</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">HDRソースを表示、非表示、または必須にします。</string>
-    <string name="debrid_stream_feature_any">任意</string>
-    <string name="debrid_stream_feature_exclude">非表示</string>
-    <string name="debrid_stream_feature_only">のみ</string>
-    <string name="debrid_stream_codec_title">コーデック</string>
-    <string name="debrid_stream_codec_subtitle">ビデオコーデックでソースをフィルターします。</string>
-    <string name="debrid_stream_codec_any">任意のコーデック</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">解像度ごとの制限</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">並べ替え後に2160p、1080p、720pの重複を制限します。</string>
-    <string name="debrid_stream_per_quality_limit_title">品質ごとの制限</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">並べ替え後にBluRay、WEB-DL、REMUXの重複を制限します。</string>
-    <string name="debrid_stream_size_range_title">サイズ範囲</string>
-    <string name="debrid_stream_size_range_subtitle">ファイルサイズでストリームをフィルターします。</string>
-    <string name="debrid_stream_resolutions_preferred">優先解像度</string>
-    <string name="debrid_stream_resolutions_required">必須解像度</string>
-    <string name="debrid_stream_resolutions_excluded">除外解像度</string>
-    <string name="debrid_stream_qualities_preferred">優先品質</string>
-    <string name="debrid_stream_qualities_required">必須品質</string>
-    <string name="debrid_stream_qualities_excluded">除外品質</string>
-    <string name="debrid_stream_visual_tags_preferred">優先ビジュアルタグ</string>
-    <string name="debrid_stream_visual_tags_required">必須ビジュアルタグ</string>
-    <string name="debrid_stream_visual_tags_excluded">除外ビジュアルタグ</string>
-    <string name="debrid_stream_audio_tags_preferred">優先音声タグ</string>
-    <string name="debrid_stream_audio_tags_required">必須音声タグ</string>
-    <string name="debrid_stream_audio_tags_excluded">除外音声タグ</string>
-    <string name="debrid_stream_channels_preferred">優先チャンネル</string>
-    <string name="debrid_stream_channels_required">必須チャンネル</string>
-    <string name="debrid_stream_channels_excluded">除外チャンネル</string>
-    <string name="debrid_stream_encodes_preferred">優先エンコード</string>
-    <string name="debrid_stream_encodes_required">必須エンコード</string>
-    <string name="debrid_stream_encodes_excluded">除外エンコード</string>
-    <string name="debrid_stream_languages_preferred">優先言語</string>
-    <string name="debrid_stream_languages_required">必須言語</string>
-    <string name="debrid_stream_languages_excluded">除外言語</string>
-    <string name="debrid_stream_release_groups_required">必須リリースグループ</string>
-    <string name="debrid_stream_release_groups_excluded">除外リリースグループ</string>
-    <string name="debrid_stream_release_groups_input_subtitle">1行に1グループずつ入力してください。</string>
 
-    <string name="debrid_formatter_title">Webエディター</string>
-    <string name="debrid_formatter_subtitle">別のデバイスからソース表示、フィルター、並べ替えを設定します。</string>
-    <string name="debrid_formatter_configure">Webエディターを開く</string>
-    <string name="debrid_formatter_reset_title">フォーマットをリセット</string>
-    <string name="debrid_formatter_reset_subtitle">デフォルトのソースフォーマットを復元します。</string>
-    <string name="debrid_formatter_qr_instruction">スマートフォンでこのQRコードをスキャンしてDebridソース設定を構成します。</string>
     <string name="settings_stream_badges_section">フュージョンスタイル</string>
     <string name="settings_stream_size_badges_title">サイズバッジ</string>
     <string name="settings_stream_size_badges_description">ストリーム結果とプレーヤーソースパネルにファイルサイズバッジを表示します。</string>
@@ -1390,13 +1249,11 @@
     <string name="profile_name_placeholder">プロフィール名</string>
     <string name="profile_avatar_color">アバターカラー</string>
     <string name="profile_use_primary_addons">プライマリプロフィールのアドオンを使用</string>
-    <string name="profile_use_primary_plugins">プライマリプロフィールのプラグインを使用</string>
     <string name="profile_creating">作成中\u2026</string>
     <string name="profile_create_btn">作成</string>
     <string name="profile_confirm">確認</string>
     <string name="profile_delete">削除</string>
     <string name="profile_addons">アドオン</string>
-    <string name="profile_plugins">プラグイン</string>
     <string name="profile_choose_avatar">アバターを選択</string>
     <string name="profile_custom_avatar_web_panel_note">カスタムアバターURLはNuvioウェブパネルから設定できます。</string>
     <string name="profile_editor_tab_avatar">アバター</string>
@@ -1542,45 +1399,9 @@
     <string name="stream_no_streams">ストリームが見つかりません</string>
     <string name="stream_no_streams_hint">より多くのアドオンをインストールしてストリームを見つけてみてください</string>
     <string name="stream_finding_source">ストリームソースを検索中</string>
-    <string name="debrid_resolving_stream">Debridストリームを解決中</string>
-    <string name="debrid_stale_stream">このDebrid結果の有効期限が切れました。ストリームを更新中です。</string>
-    <string name="debrid_missing_api_key">設定でDebrid APIキーを追加してください。</string>
-    <string name="debrid_not_cached">このサービスではキャッシュされていません。</string>
-    <string name="debrid_resolution_failed">このDebridストリームを解決できませんでした。</string>
     <string name="youtube_resolving_stream">YouTube動画を読み込み中</string>
     <string name="youtube_resolution_failed">このYouTube動画を読み込めませんでした。</string>
-    <string name="stream_type_torrent">トレント</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2Pストリーミング</string>
-    <string name="p2p_consent_body">このストリームはピアツーピア(P2P)技術を使用します。P2Pを有効にすると、以下を了承したものとみなされます:\n\n\u2022 あなたのIPアドレスはネットワーク上の他のピアに公開されます\n\u2022 アクセスするコンテンツに対する責任はすべてあなた自身にあります\n\u2022 あなたの管轄区域でこのコンテンツをストリーミングする法的権利を有することを確認します\n\u2022 NuvioはP2Pコンテンツをホスト、配布、または制御しません\n\u2022 NuvioはP2Pストリーミングの使用に起因する法的結果に対して一切の責任を負いません\n\nこの機能は完全に自己責任で使用してください。P2Pはいつでも設定で無効にできます。</string>
-    <string name="p2p_consent_enable">P2Pを有効にする</string>
-    <string name="p2p_consent_cancel">キャンセル</string>
-    <string name="settings_p2p_title">P2Pストリーミング</string>
-    <string name="settings_p2p_subtitle">ピアツーピア(トレント)ストリームを許可</string>
-    <string name="settings_p2p_hide_stats_title">トレント統計を非表示</string>
-    <string name="settings_p2p_hide_stats_subtitle">読み込み中と再生中にバッファ、シード、ピア、ダウンロード速度を非表示</string>
-    <string name="settings_p2p_profile_title">トレントプロファイル</string>
-    <string name="settings_p2p_profile_soft">ソフト</string>
-    <string name="settings_p2p_profile_balanced">バランス</string>
-    <string name="settings_p2p_profile_fast">高速</string>
-    <string name="settings_p2p_profile_soft_description">ピア接続を少なくしてバッテリーとネットワーク負荷を軽減</string>
-    <string name="settings_p2p_profile_balanced_description">起動速度と接続安定性の推奨バランス</string>
-    <string name="settings_p2p_profile_fast_description">困難または高ビットレートのトレント向けにピア接続を増加</string>
-    <string name="settings_p2p_cache_size_title">トレントキャッシュサイズ</string>
-    <string name="settings_p2p_cache_size_description">より高速な再生のためにこのデバイスに保持されるダウンロード済みトレントデータ</string>
-    <string name="settings_p2p_cache_none">永続キャッシュなし</string>
-    <string name="settings_p2p_cache_2_gb">2 GB</string>
-    <string name="settings_p2p_cache_5_gb">5 GB</string>
-    <string name="settings_p2p_cache_10_gb">10 GB</string>
-    <string name="settings_p2p_clear_cache_title">トレントキャッシュをクリア</string>
-    <string name="settings_p2p_clear_cache_usage">現在%1$s使用中</string>
-    <string name="settings_p2p_clear_cache_usage_pending">使用量はP2P開始後に計測されます。選択してキャッシュされたトレントデータをクリアします</string>
-    <string name="settings_p2p_clear_cache_clearing">非アクティブなトレントデータをクリア中…</string>
-    <string name="settings_p2p_clear_cache_playback_active">キャッシュをクリアする前にP2P再生を停止してください</string>
-    <string name="settings_p2p_clear_cache_done">非アクティブなトレントデータを%1$sクリアしました</string>
-    <string name="settings_p2p_clear_cache_failed">トレントキャッシュをクリアできませんでした</string>
-    <string name="p2p_download_title">P2Pエンジンをダウンロード中</string>
-    <string name="p2p_download_subtitle">P2Pストリーミングに必要な1回限りのダウンロードです。</string>
     <string name="stream_type_external">外部</string>
     <string name="stream_player_picker_title">使用するプレーヤーを選択してください</string>
     <string name="stream_player_internal">内部</string>
@@ -1916,40 +1737,8 @@
     <string name="library_list_edit_dialog_title">リストを編集</string>
     <string name="library_sync_btn">同期</string>
     <string name="library_syncing_btn">同期中\u2026</string>
-    <string name="cloud_library_connect_action">アカウントを接続</string>
-    <string name="cloud_library_connect_message">接続サービスの設定でアカウントを接続して、クラウドライブラリから再生可能ファイルを参照してください。</string>
-    <string name="cloud_library_connect_title">クラウドアカウントが接続されていません</string>
-    <string name="cloud_library_disabled_action">接続サービスを開く</string>
-    <string name="cloud_library_disabled_message">接続サービスの設定でクラウドライブラリをオンにして、接続済みアカウントからファイルを参照してください。</string>
-    <string name="cloud_library_disabled_title">クラウドライブラリがオフです</string>
-    <string name="cloud_library_empty_message">現在のフィルターに一致する再生可能なクラウドファイルはありません。</string>
-    <string name="cloud_library_empty_title">まだ何もありません</string>
-    <string name="cloud_library_file_picker_title">再生するファイルを選択</string>
-    <string name="cloud_library_load_failed">%1$sのクラウドライブラリを読み込めませんでした</string>
-    <string name="cloud_library_no_files_message">このアイテムは再生可能なビデオファイルを公開していません。</string>
-    <string name="cloud_library_no_files_title">再生可能ファイルがありません</string>
-    <string name="cloud_library_no_playable_files">再生可能ファイルがありません</string>
-    <string name="cloud_library_one_playable_file">1個の再生可能ファイル</string>
-    <string name="cloud_library_opening">開いています\u2026</string>
-    <string name="cloud_library_play_failed">このクラウドファイルを再生できませんでした。</string>
-    <string name="cloud_library_play_file">ファイルを再生</string>
-    <string name="cloud_library_playable_file_count">%1$d個の再生可能ファイル</string>
-    <string name="cloud_library_provider_all">すべて</string>
-    <string name="cloud_library_refresh">クラウドライブラリを更新</string>
-    <string name="cloud_library_search_clear">検索をクリア</string>
-    <string name="cloud_library_search_label">クラウドライブラリを検索</string>
-    <string name="cloud_library_select_provider">プロバイダーを選択</string>
-    <string name="cloud_library_select_type">タイプを選択</string>
-    <string name="cloud_library_status_ready">再生準備完了</string>
-    <string name="cloud_library_type_all">すべて</string>
-    <string name="cloud_library_type_torrents">トレント</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">ファイル</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">%1$sのクラウドライブラリは利用できません。</string>
-    <string name="cloud_library_error_disabled">クラウドライブラリは無効です。</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">読み込み中\u2026</string>
@@ -2064,51 +1853,6 @@
     <string name="sync_claim_pin_placeholder">PINを入力</string>
     <string name="sync_claim_linking">リンク中\u2026</string>
 
-    <string name="plugin_readonly_notice">プライマリプロフィールのプラグインを使用しており、変更できません</string>
-    <string name="plugin_repositories_section">リポジトリ (%1$d)</string>
-    <string name="plugin_providers_section">プロバイダー (%1$d)</string>
-    <string name="plugin_title">プラグイン</string>
-    <string name="plugin_subtitle">ローカルスクレイパーとプロバイダーを管理</string>
-    <string name="plugin_enable_plugins_title">プラグインプロバイダーをグローバルに有効にする</string>
-    <string name="plugin_enable_plugins_subtitle">ストリーム検出中にプラグインプロバイダーを使用</string>
-    <string name="plugin_group_by_repository_title">プラグインプロバイダーをリポジトリ別にグループ化</string>
-    <string name="plugin_group_by_repository_subtitle">ストリームで、ソースごとではなくリポジトリごとに1つのプロバイダーを表示</string>
-    <string name="plugin_add_repository">リポジトリを追加</string>
-    <string name="plugin_add_btn">追加</string>
-    <string name="plugin_manage_from_phone_title">スマートフォンから管理</string>
-    <string name="plugin_manage_from_phone_subtitle">QRコードをスキャンしてスマートフォンからリポジトリを追加・削除</string>
-    <string name="plugin_qr_instruction">スマートフォンでスキャンしてリポジトリを管理</string>
-    <string name="plugin_qr_close">閉じる</string>
-    <string name="plugin_confirm_title">リポジトリの変更を確認</string>
-    <string name="plugin_confirm_subtitle">スマートフォンから以下の変更が行われました:</string>
-    <string name="plugin_confirm_added">追加:</string>
-    <string name="plugin_confirm_removed">削除:</string>
-    <string name="plugin_confirm_no_changes">変更は検出されませんでした</string>
-    <string name="plugin_confirm_total">リポジトリの合計: %1$d</string>
-    <string name="plugin_confirm_reject">拒否</string>
-    <string name="plugin_confirm_confirm">確認</string>
-    <string name="plugin_url_or_short_code_placeholder">URLまたはショートコード</string>
-    <string name="plugin_diagnostics_collapse">診断(タップで折りたたむ)</string>
-    <string name="plugin_diagnostics_expand">診断(タップで展開)</string>
-    <string name="plugin_risky_enable_title">プロバイダーを有効にしますか？</string>
-    <string name="plugin_risky_enable_message">%1$sは一部のコンテンツでクラッシュを引き起こすことが知られています。それでも有効にしますか？</string>
-    <string name="plugin_risky_enable_cancel">キャンセル</string>
-    <string name="plugin_risky_enable_confirm">有効にする</string>
-    <string name="plugin_updated_format">更新: %1$s</string>
-    <string name="plugin_test_btn">テスト</string>
-    <string name="plugin_test_results">テスト結果 (%1$dストリーム)</string>
-    <string name="plugin_and_more">... あと%1$d件</string>
-    <string name="plugin_providers_count">%1$dプロバイダー</string>
-    <string name="plugin_enabled">有効</string>
-    <string name="plugin_disabled">無効</string>
-    <string name="plugin_no_repos">リポジトリはまだ追加されていません。\nリポジトリを追加して始めましょう</string>
-    <string name="plugin_error_invalid_url">有効なURLを入力してください</string>
-    <string name="plugin_error_add_repo">リポジトリの追加に失敗しました: %1$s</string>
-    <string name="plugin_error_refresh">更新に失敗しました: %1$s</string>
-    <string name="plugin_error_test">テストに失敗しました: %1$s</string>
-    <string name="plugin_test_no_results">結果が見つかりません</string>
-    <string name="plugin_test_found_streams">%1$d個のストリームが見つかりました</string>
-    <string name="plugin_version">バージョン %1$s</string>
 
     <string name="profile_selection_title">誰が視聴しますか？</string>
     <string name="profile_selection_subtitle">続けるプロフィールを選択</string>
@@ -2214,9 +1958,6 @@
     <string name="error_server_ports_unavailable">サーバーを起動できませんでした。すべてのポートが使用中です。</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">%1$s を %2$d 個のプロバイダーと共に追加しました</string>
-    <string name="plugin_repo_removed">リポジトリを削除しました</string>
-    <string name="plugin_repo_refreshed">リポジトリを更新しました</string>
 
 
 
@@ -2233,7 +1974,6 @@
     <string name="home_error_no_catalog_addons">カタログアドオンがインストールされていません</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">トレントの開始に失敗しました: %1$s</string>
 
     <!-- Playback subtitle settings -->
 
@@ -2589,15 +2329,6 @@
     <string name="playback_player_internal_desc">NuvioTVの内蔵プレーヤーを使用</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$dシード · %2$dピア</string>
-    <string name="player_torrent_buffered_status">%1$s バッファ済み · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$dピア · %2$dシード · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">ピアに接続中…</string>
-    <string name="player_torrent_fetching_metadata">トレントメタデータを取得中…</string>
-    <string name="player_torrent_preparing_stream">トレントストリームを準備中…</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s ダウンロード済み · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">音声%1$d</string>
     <string name="player_track_subtitle_fallback">字幕%1$d</string>
 
@@ -2613,7 +2344,6 @@
     <string name="player_error_initialize_failed">プレーヤーの初期化に失敗しました</string>
     <string name="player_error_mpv_surface_failed">libmpvサーフェスの初期化に失敗しました</string>
     <string name="player_error_mpv_playback_failed">libmpv再生の初期化に失敗しました</string>
-    <string name="player_error_torrent">トレントエラー: %1$s</string>
     <string name="player_error_playback_fallback">再生エラー</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">このファイルに字幕行が見つかりませんでした。</string>
@@ -2704,11 +2434,8 @@
     <string name="network_fast_error_token_missing">fast.com: トークンがバンドルに見つかりません</string>
 
     <!-- Torrent service errors -->
-    <string name="torrent_error_start_timeout">トレントストリームが%1$d秒以内に開始しませんでした</string>
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">P2Pエンジンを起動中…</string>
-    <string name="player_torrent_rebuffer_status">%1$s バッファ済み</string>
     <string name="player_stream_error_invalid_external_url">無効な外部URL</string>
     <string name="player_stream_error_open_external_link_failed">外部リンクを開けませんでした</string>
     <string name="player_stream_error_invalid_url">無効なストリームURL</string>
@@ -2745,63 +2472,8 @@
     <string name="watchlist_added">ウォッチリストに追加しました</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">優先解像度</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">選択した解像度をデフォルト順で最初に並べ替えます。</string>
-    <string name="debrid_picker_required_resolutions_title">必須解像度</string>
-    <string name="debrid_picker_required_resolutions_subtitle">選択した解像度のみ表示します。</string>
-    <string name="debrid_picker_excluded_resolutions_title">除外解像度</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">選択した解像度を非表示にします。</string>
-    <string name="debrid_picker_preferred_qualities_title">優先品質</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">選択した品質をデフォルト順で最初に並べ替えます。</string>
-    <string name="debrid_picker_required_qualities_title">必須品質</string>
-    <string name="debrid_picker_required_qualities_subtitle">選択したソース品質のみ表示します。</string>
-    <string name="debrid_picker_excluded_qualities_title">除外品質</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">選択したソース品質を非表示にします。</string>
-    <string name="debrid_picker_preferred_visual_tags_title">優先ビジュアルタグ</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">DV、HDR、10bit、IMAXなどのタグを並べ替えます。</string>
-    <string name="debrid_picker_required_visual_tags_title">必須ビジュアルタグ</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">DV、HDR、10bit、IMAX、SDRなどのタグを必須にします。</string>
-    <string name="debrid_picker_excluded_visual_tags_title">除外ビジュアルタグ</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">DV、HDR、10bit、3Dなどのタグを非表示にします。</string>
-    <string name="debrid_picker_preferred_audio_tags_title">優先音声タグ</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Atmos、TrueHD、DTS、AACなどのタグを並べ替えます。</string>
-    <string name="debrid_picker_required_audio_tags_title">必須音声タグ</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Atmos、TrueHD、DTS、AACなどのタグを必須にします。</string>
-    <string name="debrid_picker_excluded_audio_tags_title">除外音声タグ</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">選択した音声タグを非表示にします。</string>
-    <string name="debrid_picker_preferred_audio_channels_title">優先チャンネル</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">優先チャンネルレイアウトを最初に並べ替えます。</string>
-    <string name="debrid_picker_required_audio_channels_title">必須チャンネル</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">選択したチャンネルレイアウトのみ表示します。</string>
-    <string name="debrid_picker_excluded_audio_channels_title">除外チャンネル</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">選択したチャンネルレイアウトを非表示にします。</string>
-    <string name="debrid_picker_preferred_encodes_title">優先エンコード</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">AV1、HEVC、AVCなどのエンコードを並べ替えます。</string>
-    <string name="debrid_picker_required_encodes_title">必須エンコード</string>
-    <string name="debrid_picker_required_encodes_subtitle">AV1、HEVC、AVCなどのエンコードを必須にします。</string>
-    <string name="debrid_picker_excluded_encodes_title">除外エンコード</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">選択したエンコードを非表示にします。</string>
-    <string name="debrid_picker_preferred_languages_title">優先言語</string>
-    <string name="debrid_picker_preferred_languages_subtitle">優先音声言語を最初に並べ替えます。</string>
-    <string name="debrid_picker_required_languages_title">必須言語</string>
-    <string name="debrid_picker_required_languages_subtitle">選択した言語のストリームのみ表示します。</string>
-    <string name="debrid_picker_excluded_languages_title">除外言語</string>
-    <string name="debrid_picker_excluded_languages_subtitle">すべての言語が除外されているストリームを非表示にします。</string>
-    <string name="debrid_picker_required_release_groups_title">必須リリースグループ</string>
-    <string name="debrid_picker_required_release_groups_subtitle">選択したリリースグループのみ表示します。</string>
-    <string name="debrid_picker_excluded_release_groups_title">除外リリースグループ</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">選択したリリースグループを非表示にします。</string>
 
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">任意</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d個選択</item>
-        <item quantity="other">%d個選択</item>
-    </plurals>
-    <string name="debrid_size_range_any">任意</string>
-    <string name="debrid_size_range_up_to">最大%1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">不明</string>
@@ -2811,23 +2483,6 @@
     <string name="external_playback_channel_description">外部プレーヤー再生中にアプリをアクティブに保つ</string>
 
     <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Direct Debrid設定</string>
-    <string name="web_debrid_intro_title">Debridストリームをカスタマイズ</string>
-    <string name="web_debrid_intro_copy">Direct Debrid結果に使用するストリームラベル、フィルター、並べ替えを調整します。</string>
-    <string name="web_debrid_tab_formatter">フォーマッター</string>
-    <string name="web_debrid_tab_rules">フィルター &amp; 並べ替え</string>
-    <string name="web_debrid_template_fields">テンプレートフィールド</string>
-    <string name="web_debrid_name_template">名前テンプレート</string>
-    <string name="web_debrid_description_template">説明テンプレート</string>
-    <string name="web_debrid_error_templates_required">両方のテンプレートが必要です</string>
-    <string name="web_debrid_stream_rules">ストリームルール</string>
-    <string name="web_debrid_per_resolution">解像度ごと</string>
-    <string name="web_debrid_per_quality">品質ごと</string>
-    <string name="web_debrid_min_size_gb">最小サイズGB</string>
-    <string name="web_debrid_max_size_gb">最大サイズGB</string>
-    <string name="web_debrid_restore_default">デフォルトに復元</string>
-    <string name="web_debrid_save_settings">設定を保存</string>
-    <string name="web_debrid_status_load_error">Debrid設定を読み込めませんでした</string>
 
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">保存中…</string>

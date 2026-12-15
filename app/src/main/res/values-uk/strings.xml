@@ -333,10 +333,6 @@
     <string name="licenses_attributions_nuvio_body">Вихідний код та умови ліцензії доступні в репозиторії проєкту. Ліцензовано під GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio використовує API TMDB для метаданих фільмів та ТВ, ілюстрацій, трейлерів, акторів, виробничих деталей, колекцій та рекомендацій. Цей продукт використовує API TMDB, але не схвалений та не сертифікований TMDB.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio підключається до Premiumize для авторизації акаунту, доступу до хмарної бібліотеки, перевірки кешу та хмарного відтворення. Nuvio не афілійований з Premiumize та не схвалений ним.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio підключається до TorBox для авторизації акаунту, доступу до хмарної бібліотеки, перевірки кешу та хмарного відтворення. Nuvio не афілійований з TorBox та не схвалений ним.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio використовує API IntroDB для наданих спільнотою таймкодів вступів, рекапів, титрів та прев\'ю. Nuvio не афілійований з IntroDB та не схвалений ним.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -351,8 +347,6 @@
     <string name="settings_account">Акаунт</string>
     <string name="settings_profiles">Профілі</string>
     <string name="settings_layout">Інтерфейс</string>
-    <string name="settings_plugins">Плагіни</string>
-    <string name="settings_plugins_subtitle">Репозиторії та провайдери</string>
     <string name="settings_integration">Інтеграції</string>
     <string name="settings_playback">Відтворення</string>
     <string name="settings_network">Швидкість мережі</string>
@@ -381,8 +375,6 @@
     <string name="essential_autoplay_next_episode">Автовідтворення наступного епізоду</string>
     <string name="essential_autoplay_next_episode_subtitle">Продовжити з наступним епізодом після закінчення потоку.</string>
     <string name="external_auto_next_loading">Завантаження наступного епізоду…</string>
-    <string name="essential_p2p_streams">P2P потоки</string>
-    <string name="essential_p2p_streams_subtitle">Дозволити P2P-джерела потоків.</string>
     <string name="essential_subtitle_language_subtitle">Бажана мова субтитрів.</string>
     <string name="essential_audio_language_subtitle">Бажана мова аудіо.</string>
     <!-- Account / sign-in error messages -->
@@ -454,17 +446,14 @@
     <string name="advanced_remember_last_profile">Запам\'ятати останній профіль</string>
     <string name="advanced_remember_last_profile_subtitle">Запам\'ятовувати останній обраний профіль при запуску</string>
     <string name="settings_debug">Налагодження</string>
-    <string name="settings_plugins_section_subtitle">Керування репозиторіями, провайдерами та станом плагінів</string>
     <string name="settings_account_section_subtitle">Акаунт та статус синхронізації</string>
     <string name="account_stat_addons">адони</string>
-    <string name="account_stat_plugins">плагіни</string>
     <string name="account_stat_library">бібліотека</string>
     <string name="account_stat_progress">прогрес</string>
     <string name="account_stat_watched">переглянуто</string>
     <string name="settings_integrations_section">Інтеграції</string>
     <string name="settings_tmdb_subtitle">Налаштування збагачення метаданими</string>
     <string name="settings_animeskip_subtitle">Таймкоди пропуску інтро/аутро для аніме</string>
-    <string name="settings_debrid_subtitle">Експериментальні хмарні джерела акаунтів</string>
 
     <string name="playback_title">Налаштування відтворення</string>
     <string name="playback_subtitle">Налаштування параметрів відео та субтитрів</string>
@@ -663,7 +652,6 @@
     <string name="autoplay_threshold_min_sub">Резервний варіант, коли немає таймкоду закінчення (outro).</string>
     <string name="autoplay_scope_all">Всі джерела</string>
     <string name="autoplay_scope_addons">Тільки встановлені адони</string>
-    <string name="autoplay_scope_plugins">Тільки увімкнені плагіни</string>
     <string name="autoplay_scope">Область пошуку автовідтворення</string>
     <string name="autoplay_timeout_title">Таймаут вибору потоку</string>
     <string name="autoplay_timeout_sub">Час очікування адонів перед вибором.</string>
@@ -671,8 +659,6 @@
     <string name="autoplay_timeout_unlimited">Необмежено</string>
     <string name="autoplay_allowed_addons">Дозволені адони</string>
     <string name="autoplay_all_addons">Всі встановлені адони</string>
-    <string name="autoplay_allowed_plugins">Дозволені плагіни</string>
-    <string name="autoplay_all_plugins">Всі увімкнені плагіни</string>
     <string name="autoplay_regex_placeholder">Шаблон не задано. Приклад: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex шаблон</string>
     <string name="autoplay_no_items">Немає доступних елементів</string>
@@ -681,7 +667,6 @@
     <string name="autoplay_mode_regex_desc">Відтворювати перше джерело, текст якого збігається з вашим шаблоном Regex.</string>
     <string name="autoplay_scope_all_desc">Автовідтворення може використовувати як встановлені адони, так і увімкнені плагіни.</string>
     <string name="autoplay_scope_addons_desc">Автовідтворення враховує тільки потоки з ваших встановлених адонів.</string>
-    <string name="autoplay_scope_plugins_desc">Автовідтворення враховує тільки потоки з увімкнених плагінів.</string>
     <string name="autoplay_threshold_pct_desc">Показувати за відсотком відтворення, коли немає таймкоду закінчення.</string>
     <string name="autoplay_threshold_min_desc">Показувати за стільки хвилин до кінця епізоду, коли немає таймкоду закінчення.</string>
     <string name="autoplay_regex_matches">Співставляється з назвою потоку/описом/адоном/url. Приклад: 4K|2160p|Remux</string>
@@ -803,135 +788,10 @@
 
 
 
-    <string name="debrid_title">Підключені сервіси</string>
-    <string name="debrid_subtitle">Підключіть акаунти для доступу до посилань та бібліотеки</string>
-    <string name="debrid_experimental_notice">Ці інтеграції є експериментальними та можуть бути збережені, змінені або видалені пізніше.</string>
-    <string name="debrid_cloud_library">Хмарна бібліотека</string>
-    <string name="debrid_cloud_library_description">Переглядайте та відтворюйте файли, що вже знаходяться в підключених акаунтах.</string>
-    <string name="debrid_enable_title">Отримувати відтворювані посилання</string>
-    <string name="debrid_enable_subtitle">Запитувати відтворювані посилання у підключеного сервісу при необхідності. Це може додати елемент до цього сервісу.</string>
-    <string name="debrid_resolve_with">Отримувати через</string>
-    <string name="debrid_resolve_with_description">Оберіть, який підключений акаунт обробляє відтворювані посилання.</string>
-    <string name="debrid_add_key_first">Спочатку підключіть акаунт.</string>
-    <string name="debrid_section_account">Акаунти</string>
-    <string name="debrid_section_instant_playback">Підготовка посилань</string>
-    <string name="debrid_section_filters">Фільтри та сортування</string>
-    <string name="debrid_section_formatting">Форматування</string>
-    <string name="debrid_provider_title">Провайдер</string>
-    <string name="debrid_provider_subtitle">Додаткові провайдери будуть додані пізніше</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Підключіть свій акаунт Torbox.</string>
-    <string name="debrid_provider_description">Підключіть свій акаунт %1$s.</string>
-    <string name="debrid_provider_device_description">Прив\'яжіть акаунт %1$s через браузер.</string>
-    <string name="debrid_api_key_dialog_title">API-ключ %1$s</string>
-    <string name="debrid_api_key_dialog_subtitle">Введіть API-ключ %1$s.</string>
-    <string name="debrid_api_key_dialog_placeholder">Введіть API-ключ %1$s</string>
-    <string name="debrid_dialog_title">API-ключ Torbox</string>
-    <string name="debrid_dialog_subtitle">Введіть ваш API-ключ Torbox.</string>
-    <string name="debrid_dialog_placeholder">Введіть API-ключ Torbox</string>
-    <string name="debrid_real_debrid_api_key_title">API-токен Real-Debrid</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Потрібен для локального отримання посилань Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_title">API-токен Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Введіть API-токен Real-Debrid для Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Введіть API-токен Real-Debrid</string>
-    <string name="debrid_not_set">Не задано</string>
-    <string name="debrid_connected">Підключено</string>
-    <string name="debrid_connect_provider">Підключити %1$s</string>
-    <string name="debrid_disconnect_provider">Відключити %1$s</string>
     <string name="debrid_disconnect">Відключити</string>
-    <string name="debrid_device_auth_connected">%1$s підключено на цьому пристрої.</string>
-    <string name="debrid_device_auth_starting">Запуск безпечного входу...</string>
-    <string name="debrid_device_auth_instructions">Відскануйте QR та введіть цей код для підтвердження Nuvio.</string>
-    <string name="debrid_device_auth_code_copied">Код скопійовано.</string>
-    <string name="debrid_device_auth_waiting">Очікування підтвердження...</string>
-    <string name="debrid_device_auth_failed">Не вдалося запустити вхід.</string>
-    <string name="debrid_device_auth_missing_configuration">Цей метод входу не налаштовано в даній збірці.</string>
-    <string name="debrid_device_auth_expired">Код закінчився. Спробуйте ще раз.</string>
-    <string name="debrid_key_invalid">Не вдалося перевірити цей API-ключ.</string>
-    <string name="debrid_invalid_torbox_api_key">Не вдалося перевірити цей API-ключ.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Не вдалося перевірити цей API-ключ.</string>
-    <string name="debrid_prepare_instant_playback">Підготувати посилання</string>
-    <string name="debrid_prepare_instant_playback_description">Отримувати відтворювані посилання до початку відтворення.</string>
-    <string name="debrid_prepare_stream_count">Посилань для підготовки</string>
-    <string name="debrid_prepare_stream_count_warning">Використовуйте менший лічильник, коли можливо. Сервіси можуть обмежувати кількість запитів. Відкриття фільму або епізоду може враховуватися навіть без натискання «Дивитися».</string>
-    <string name="debrid_prepare_count_one">1 посилання</string>
-    <string name="debrid_prepare_count_many">%1$d посилань</string>
-    <string name="debrid_stream_max_results_title">Максимум результатів</string>
-    <string name="debrid_stream_max_results_subtitle">Обмежити кількість джерел Direct Debrid.</string>
-    <string name="debrid_stream_max_results_all">Всі потоки</string>
-    <string name="debrid_stream_max_results_count">%1$d потоків</string>
-    <string name="debrid_stream_sort_title">Сортувати результати</string>
-    <string name="debrid_stream_sort_subtitle">Оберіть порядок результатів.</string>
-    <string name="debrid_stream_sort_original">Вихідний порядок</string>
-    <string name="debrid_stream_sort_best_quality">Найкраща якість</string>
-    <string name="debrid_stream_sort_largest">Найбільший</string>
-    <string name="debrid_stream_sort_smallest">Найменший</string>
-    <string name="debrid_stream_sort_best_audio">Найкраще аудіо</string>
-    <string name="debrid_stream_sort_language">За мовою</string>
-    <string name="debrid_stream_sort_default">Вихідний порядок</string>
-    <string name="debrid_stream_sort_quality">Найкраща якість</string>
-    <string name="debrid_stream_sort_size_desc">Найбільший</string>
-    <string name="debrid_stream_sort_size_asc">Найменший</string>
-    <string name="debrid_stream_min_quality_title">Мінімальна якість</string>
-    <string name="debrid_stream_min_quality_subtitle">Приховати джерела нижче обраної роздільної здатності.</string>
-    <string name="debrid_stream_min_quality_any">Будь-яка якість</string>
-    <string name="debrid_stream_min_quality_720">720p і вище</string>
-    <string name="debrid_stream_min_quality_1080">1080p і вище</string>
-    <string name="debrid_stream_min_quality_2160">Тільки 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Показати, приховати або вимагати джерела Dolby Vision.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Показати, приховати або вимагати джерела HDR.</string>
-    <string name="debrid_stream_feature_any">Будь-який</string>
-    <string name="debrid_stream_feature_exclude">Приховати</string>
-    <string name="debrid_stream_feature_only">Тільки</string>
-    <string name="debrid_stream_codec_title">Кодек</string>
-    <string name="debrid_stream_codec_subtitle">Фільтрувати джерела за відеокодеком.</string>
-    <string name="debrid_stream_codec_any">Будь-який кодек</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Ліміт на роздільну здатність</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Обмежити повторювані результати 2160p, 1080p, 720p після сортування.</string>
-    <string name="debrid_stream_per_quality_limit_title">Ліміт на якість</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Обмежити повторювані результати BluRay, WEB-DL, REMUX після сортування.</string>
-    <string name="debrid_stream_size_range_title">Діапазон розмірів</string>
-    <string name="debrid_stream_size_range_subtitle">Фільтрувати потоки за розміром файлу.</string>
-    <string name="debrid_stream_resolutions_preferred">Бажані роздільні здатності</string>
-    <string name="debrid_stream_resolutions_required">Обов\'язкові роздільні здатності</string>
-    <string name="debrid_stream_resolutions_excluded">Виключені роздільні здатності</string>
-    <string name="debrid_stream_qualities_preferred">Бажані якості</string>
-    <string name="debrid_stream_qualities_required">Обов\'язкові якості</string>
-    <string name="debrid_stream_qualities_excluded">Виключені якості</string>
-    <string name="debrid_stream_visual_tags_preferred">Бажані візуальні теги</string>
-    <string name="debrid_stream_visual_tags_required">Обов\'язкові візуальні теги</string>
-    <string name="debrid_stream_visual_tags_excluded">Виключені візуальні теги</string>
-    <string name="debrid_stream_audio_tags_preferred">Бажані аудіотеги</string>
-    <string name="debrid_stream_audio_tags_required">Обов\'язкові аудіотеги</string>
-    <string name="debrid_stream_audio_tags_excluded">Виключені аудіотеги</string>
-    <string name="debrid_stream_channels_preferred">Бажані канали</string>
-    <string name="debrid_stream_channels_required">Обов\'язкові канали</string>
-    <string name="debrid_stream_channels_excluded">Виключені канали</string>
-    <string name="debrid_stream_encodes_preferred">Бажані кодування</string>
-    <string name="debrid_stream_encodes_required">Обов\'язкові кодування</string>
-    <string name="debrid_stream_encodes_excluded">Виключені кодування</string>
-    <string name="debrid_stream_languages_preferred">Бажані мови</string>
-    <string name="debrid_stream_languages_required">Обов\'язкові мови</string>
-    <string name="debrid_stream_languages_excluded">Виключені мови</string>
-    <string name="debrid_stream_release_groups_required">Обов\'язкові групи релізів</string>
-    <string name="debrid_stream_release_groups_excluded">Виключені групи релізів</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Введіть одну групу на рядок.</string>
 
-    <string name="debrid_formatter_title">Веб-редактор</string>
-    <string name="debrid_formatter_subtitle">Налаштуйте відображення, фільтри та сортування джерел з іншого пристрою.</string>
-    <string name="debrid_formatter_configure">Відкрити веб-редактор</string>
-    <string name="debrid_formatter_reset_title">Скинути форматування</string>
-    <string name="debrid_formatter_reset_subtitle">Відновити форматування джерел за замовчуванням.</string>
-    <string name="debrid_formatter_qr_instruction">Відскануйте цей QR-код на телефоні для налаштування джерел Debrid.</string>
     <string name="settings_stream_badges_section">Стиль Fusion</string>
     <string name="settings_stream_size_badges_title">Значки розміру</string>
     <string name="settings_stream_size_badges_description">Показувати значки розміру файлу в результатах потоків та панелях джерел плеєра.</string>
@@ -1064,13 +924,11 @@
     <string name="profile_name_placeholder">Ім\'я профілю</string>
     <string name="profile_avatar_color">Колір аватара</string>
     <string name="profile_use_primary_addons">Використовувати адони основного профілю</string>
-    <string name="profile_use_primary_plugins">Використовувати плагіни основного профілю</string>
     <string name="profile_creating">Створення\u2026</string>
     <string name="profile_create_btn">Створити</string>
     <string name="profile_confirm">Підтвердити</string>
     <string name="profile_delete">Видалити</string>
     <string name="profile_addons">адони</string>
-    <string name="profile_plugins">плагіни</string>
     <string name="profile_choose_avatar">Обрати аватар</string>
     <string name="profile_custom_avatar_web_panel_note">Користувацькі URL аватарів можна налаштувати у веб-панелі Nuvio.</string>
     <string name="profile_avatar_none_selected">Аватар не обрано</string>
@@ -1183,23 +1041,7 @@
     <string name="stream_no_streams">Потоки не знайдено</string>
     <string name="stream_no_streams_hint">Спробуйте встановити більше адонів для пошуку потоків</string>
     <string name="stream_finding_source">Пошук джерела потоку</string>
-    <string name="debrid_resolving_stream">Отримання debrid-потоку</string>
-    <string name="debrid_stale_stream">Цей результат Debrid застарів. Оновлення потоків.</string>
-    <string name="debrid_missing_api_key">Додайте API-ключ Debrid у Налаштуваннях.</string>
-    <string name="debrid_not_cached">Не кешовано в цьому сервісі.</string>
-    <string name="debrid_resolution_failed">Не вдалося отримати цей потік Debrid.</string>
-    <string name="stream_type_torrent">Торент</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P Стримінг</string>
-    <string name="p2p_consent_body">Цей потік використовує технологію P2P. Вмикаючи P2P, ви визнаєте та погоджуєтесь з тим, що:\n\n\u2022 Ваша IP-адреса буде видима іншим учасникам мережі\n\u2022 Ви несете повну відповідальність за контент, до якого звертаєтесь\n\u2022 Ви підтверджуєте законність стримінгу у вашій юрисдикції\n\u2022 Nuvio не розміщує, не розповсюджує та не контролює P2P-контент\n\u2022 Nuvio не несе відповідальності за юридичні наслідки\n\nВи використовуєте цю функцію на власний ризик. P2P можна вимкнути в Налаштуваннях.</string>
-    <string name="p2p_consent_enable">Увімкнути P2P</string>
-    <string name="p2p_consent_cancel">Скасувати</string>
-    <string name="settings_p2p_title">P2P Стримінг</string>
-    <string name="settings_p2p_subtitle">Дозволити P2P (торент) потоки</string>
-    <string name="settings_p2p_hide_stats_title">Приховати статистику торента</string>
-    <string name="settings_p2p_hide_stats_subtitle">Приховати буфер, сіди, піри та швидкість завантаження під час завантаження та відтворення</string>
-    <string name="p2p_download_title">Завантаження рушія P2P</string>
-    <string name="p2p_download_subtitle">Це одноразове завантаження, необхідне для P2P-стримінгу.</string>
     <string name="stream_type_external">Зовнішній</string>
     <string name="stream_player_picker_title">Який плеєр використовувати?</string>
     <string name="stream_player_internal">Вбудований</string>
@@ -1469,38 +1311,8 @@
     <string name="library_list_edit_dialog_title">Редагувати список</string>
     <string name="library_sync_btn">Синхронізувати</string>
     <string name="library_syncing_btn">Синхронізація\u2026</string>
-    <string name="cloud_library_connect_action">Підключити акаунт</string>
-    <string name="cloud_library_connect_message">Підключіть акаунт у налаштуваннях «Підключені сервіси» для перегляду файлів з хмарної бібліотеки.</string>
-    <string name="cloud_library_connect_title">Хмарний акаунт не підключено</string>
-    <string name="cloud_library_disabled_action">Відкрити підключені сервіси</string>
-    <string name="cloud_library_disabled_message">Увімкніть хмарну бібліотеку в налаштуваннях «Підключені сервіси» для перегляду файлів.</string>
-    <string name="cloud_library_disabled_title">Хмарна бібліотека вимкнена</string>
-    <string name="cloud_library_empty_message">Немає відтворюваних хмарних файлів, що відповідають поточним фільтрам.</string>
-    <string name="cloud_library_empty_title">Тут поки що нічого немає</string>
-    <string name="cloud_library_file_picker_title">Оберіть файл для відтворення</string>
-    <string name="cloud_library_load_failed">Не вдалося завантажити хмарну бібліотеку %1$s</string>
-    <string name="cloud_library_no_files_message">Цей елемент не містить відтворюваного відеофайлу.</string>
-    <string name="cloud_library_no_files_title">Немає відтворюваних файлів</string>
-    <string name="cloud_library_no_playable_files">Немає відтворюваних файлів</string>
-    <string name="cloud_library_one_playable_file">1 відтворюваний файл</string>
-    <string name="cloud_library_opening">Відкриття…</string>
-    <string name="cloud_library_play_failed">Не вдалося відтворити цей хмарний файл.</string>
-    <string name="cloud_library_play_file">Відтворити файл</string>
-    <string name="cloud_library_playable_file_count">%1$d відтворюваних файлів</string>
-    <string name="cloud_library_provider_all">Всі</string>
-    <string name="cloud_library_refresh">Оновити хмарну бібліотеку</string>
-    <string name="cloud_library_select_provider">Оберіть провайдера</string>
-    <string name="cloud_library_select_type">Оберіть тип</string>
-    <string name="cloud_library_status_ready">Готово до відтворення</string>
-    <string name="cloud_library_type_all">Всі</string>
-    <string name="cloud_library_type_torrents">Торенти</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Файли</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">Хмарна бібліотека недоступна для %1$s.</string>
-    <string name="cloud_library_error_disabled">Хмарну бібліотеку вимкнено.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Завантаження\u2026</string>
@@ -1561,51 +1373,6 @@
     <string name="sync_claim_pin_placeholder">Введіть PIN</string>
     <string name="sync_claim_linking">Зв\'язування\u2026</string>
 
-    <string name="plugin_readonly_notice">Використовуються плагіни основного профілю, їх не можна змінити</string>
-    <string name="plugin_repositories_section">Репозиторії (%1$d)</string>
-    <string name="plugin_providers_section">Провайдери (%1$d)</string>
-    <string name="plugin_title">Плагіни</string>
-    <string name="plugin_subtitle">Керування локальними скрейперами та провайдерами</string>
-    <string name="plugin_enable_plugins_title">Увімкнути плагіни глобально</string>
-    <string name="plugin_enable_plugins_subtitle">Використовувати плагіни при пошуку потоків</string>
-    <string name="plugin_group_by_repository_title">Групувати плагіни за репозиторієм</string>
-    <string name="plugin_group_by_repository_subtitle">У Потоках показувати одного провайдера на репозиторій, а не на джерело</string>
-    <string name="plugin_add_repository">Додати репозиторій</string>
-    <string name="plugin_add_btn">Додати</string>
-    <string name="plugin_manage_from_phone_title">Керувати з телефону</string>
-    <string name="plugin_manage_from_phone_subtitle">Відскануйте QR-код для додавання або видалення репозиторіїв з вашого телефону</string>
-    <string name="plugin_qr_instruction">Відскануйте з телефону для керування репозиторіями</string>
-    <string name="plugin_qr_close">Закрити</string>
-    <string name="plugin_confirm_title">Підтвердити зміни репозиторіїв</string>
-    <string name="plugin_confirm_subtitle">З вашого телефону було зроблено такі зміни:</string>
-    <string name="plugin_confirm_added">Додано:</string>
-    <string name="plugin_confirm_removed">Видалено:</string>
-    <string name="plugin_confirm_no_changes">Змін не виявлено</string>
-    <string name="plugin_confirm_total">Всього репозиторіїв: %1$d</string>
-    <string name="plugin_confirm_reject">Відхилити</string>
-    <string name="plugin_confirm_confirm">Підтвердити</string>
-    <string name="plugin_url_or_short_code_placeholder">URL або короткий код</string>
-    <string name="plugin_diagnostics_collapse">Діагностика (натисніть для згортання)</string>
-    <string name="plugin_diagnostics_expand">Діагностика (натисніть для розгортання)</string>
-    <string name="plugin_risky_enable_title">Увімкнути провайдер?</string>
-    <string name="plugin_risky_enable_message">%1$s відомий тим, що спричиняє збої на деякому контенті. Все одно увімкнути?</string>
-    <string name="plugin_risky_enable_cancel">Скасувати</string>
-    <string name="plugin_risky_enable_confirm">Увімкнути</string>
-    <string name="plugin_updated_format">Оновлено: %1$s</string>
-    <string name="plugin_test_btn">Тест</string>
-    <string name="plugin_test_results">Результати тесту (%1$d потоків)</string>
-    <string name="plugin_and_more">... і ще %1$d</string>
-    <string name="plugin_providers_count">%1$d провайдерів</string>
-    <string name="plugin_enabled">Увімкнено</string>
-    <string name="plugin_disabled">Вимкнено</string>
-    <string name="plugin_no_repos">Репозиторії ще не додано.\nДодайте репозиторій для початку роботи.</string>
-    <string name="plugin_error_invalid_url">Будь ласка, введіть дійсний URL</string>
-    <string name="plugin_error_add_repo">Не вдалося додати репозиторій: %1$s</string>
-    <string name="plugin_error_refresh">Не вдалося оновити: %1$s</string>
-    <string name="plugin_error_test">Тест не пройдено: %1$s</string>
-    <string name="plugin_test_no_results">Немає результатів</string>
-    <string name="plugin_test_found_streams">Знайдено %1$d потоків</string>
-    <string name="plugin_version">Версія %1$s</string>
 
     <string name="profile_selection_title">Хто дивиться?</string>
     <string name="profile_selection_subtitle">Оберіть профіль для продовження</string>
@@ -1711,9 +1478,6 @@
     <string name="error_server_ports_unavailable">Не вдалося запустити сервер. Всі порти зайняті.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Додано %1$s з %2$d провайдерами</string>
-    <string name="plugin_repo_removed">Репозиторій видалено</string>
-    <string name="plugin_repo_refreshed">Репозиторій оновлено</string>
 
 
 
@@ -1730,7 +1494,6 @@
     <string name="home_error_no_catalog_addons">Немає встановлених адонів каталогів</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">Не вдалося запустити торент: %1$s</string>
 
     <!-- Playback subtitle settings -->
 
@@ -2065,11 +1828,6 @@
     <string name="playback_player_internal_desc">Використовувати вбудований плеєр NuvioTV</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d сідів · %2$d пірів</string>
-    <string name="player_torrent_buffered_status">%1$s буфер · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d пірів · %2$d сідів · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Підключення до пірів…</string>
     <string name="player_track_audio_fallback">Аудіо %1$d</string>
     <string name="player_track_subtitle_fallback">Субтитри %1$d</string>
 
@@ -2085,7 +1843,6 @@
     <string name="player_error_initialize_failed">Не вдалося ініціалізувати плеєр</string>
     <string name="player_error_mpv_surface_failed">Не вдалося ініціалізувати поверхню libmpv</string>
     <string name="player_error_mpv_playback_failed">Не вдалося ініціалізувати відтворення libmpv</string>
-    <string name="player_error_torrent">Помилка торента: %1$s</string>
     <string name="player_error_playback_fallback">Помилка відтворення</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">У цьому файлі не знайдено рядків субтитрів.</string>
@@ -2171,8 +1928,6 @@
     <!-- Torrent service / TorrServer binary errors -->
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">Запуск рушія P2P…</string>
-    <string name="player_torrent_rebuffer_status">Повторна буферизація %1$s…</string>
     <string name="player_stream_error_invalid_external_url">Невірний зовнішній URL потоку</string>
     <string name="player_stream_error_open_external_link_failed">Не вдалося відкрити зовнішнє посилання</string>
     <string name="player_stream_error_invalid_url">Невірний URL потоку</string>
@@ -2209,65 +1964,8 @@
     <string name="watchlist_added">Додано до списку перегляду</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Бажані роздільні здатності</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Спочатку сортувати обрані роздільні здатності у порядку за замовчуванням.</string>
-    <string name="debrid_picker_required_resolutions_title">Обов\'язкові роздільні здатності</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Показувати тільки обрані роздільні здатності.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Виключені роздільні здатності</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Приховувати обрані роздільні здатності.</string>
-    <string name="debrid_picker_preferred_qualities_title">Бажані якості</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Спочатку сортувати обрані якості у порядку за замовчуванням.</string>
-    <string name="debrid_picker_required_qualities_title">Обов\'язкові якості</string>
-    <string name="debrid_picker_required_qualities_subtitle">Показувати тільки обрані якості джерела.</string>
-    <string name="debrid_picker_excluded_qualities_title">Виключені якості</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Приховувати обрані якості джерела.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Бажані візуальні теги</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Сортувати DV, HDR, 10bit, IMAX та подібні теги.</string>
-    <string name="debrid_picker_required_visual_tags_title">Обов\'язкові візуальні теги</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Вимагати DV, HDR, 10bit, IMAX, SDR та подібні теги.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Виключені візуальні теги</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Приховувати DV, HDR, 10bit, 3D та подібні теги.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Бажані аудіотеги</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Сортувати Atmos, TrueHD, DTS, AAC та подібні теги.</string>
-    <string name="debrid_picker_required_audio_tags_title">Обов\'язкові аудіотеги</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Вимагати Atmos, TrueHD, DTS, AAC та подібні теги.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Виключені аудіотеги</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Приховувати обрані аудіотеги.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Бажані канали</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Спочатку сортувати бажані конфігурації каналів.</string>
-    <string name="debrid_picker_required_audio_channels_title">Обов\'язкові канали</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Показувати тільки обрані конфігурації каналів.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Виключені канали</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Приховувати обрані конфігурації каналів.</string>
-    <string name="debrid_picker_preferred_encodes_title">Бажані кодеки</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Сортувати AV1, HEVC, AVC та подібні кодеки.</string>
-    <string name="debrid_picker_required_encodes_title">Обов\'язкові кодеки</string>
-    <string name="debrid_picker_required_encodes_subtitle">Вимагати AV1, HEVC, AVC та подібні кодеки.</string>
-    <string name="debrid_picker_excluded_encodes_title">Виключені кодеки</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Приховувати обрані кодеки.</string>
-    <string name="debrid_picker_preferred_languages_title">Бажані мови</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Спочатку сортувати бажані мови аудіо.</string>
-    <string name="debrid_picker_required_languages_title">Обов\'язкові мови</string>
-    <string name="debrid_picker_required_languages_subtitle">Показувати тільки потоки з обраними мовами.</string>
-    <string name="debrid_picker_excluded_languages_title">Виключені мови</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Приховувати потоки, де всі мови виключені.</string>
-    <string name="debrid_picker_required_release_groups_title">Обов\'язкові групи релізів</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Показувати тільки обрані групи релізів.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Виключені групи релізів</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Приховувати обрані групи релізів.</string>
 
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Будь-яка кількість</string>
-    <plurals name="debrid_selection_count_value">
-            <item quantity="one">%d вибрано</item>
-            <item quantity="few">%d вибрано</item>
-            <item quantity="many">%d вибрано</item>
-            <item quantity="other">%d вибрано</item>
-        </plurals>
-    <string name="debrid_size_range_any">Будь-який розмір</string>
-    <string name="debrid_size_range_up_to">До %1$d ГБ</string>
-    <string name="debrid_size_range_min_plus">%1$d ГБ+</string>
-    <string name="debrid_size_range_min_max">%1$d–%2$d ГБ</string>
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Невідома</string>
@@ -2277,22 +1975,6 @@
     <string name="external_playback_channel_description">Утримує застосунок активним під час відтворення у зовнішньому плеєрі</string>
 
     <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Налаштування Direct Debrid</string>
-    <string name="web_debrid_intro_title">Налаштування потоків Debrid</string>
-    <string name="web_debrid_intro_copy">Налаштуйте мітки потоків, фільтри та сортування для результатів Direct Debrid.</string>
-    <string name="web_debrid_tab_formatter">Форматування</string>
-    <string name="web_debrid_tab_rules">Фільтри та сортування</string>
-    <string name="web_debrid_template_fields">Поля шаблону</string>
-    <string name="web_debrid_name_template">Шаблон назви</string>
-    <string name="web_debrid_description_template">Шаблон опису</string>
-    <string name="web_debrid_stream_rules">Правила потоків</string>
-    <string name="web_debrid_per_resolution">За роздільною здатністю</string>
-    <string name="web_debrid_per_quality">За якістю</string>
-    <string name="web_debrid_min_size_gb">Мін. розмір ГБ</string>
-    <string name="web_debrid_max_size_gb">Макс. розмір ГБ</string>
-    <string name="web_debrid_restore_default">Відновити за замовчуванням</string>
-    <string name="web_debrid_save_settings">Зберегти налаштування</string>
-    <string name="web_debrid_status_load_error">Не вдалося завантажити налаштування Debrid</string>
 
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Збереження…</string>
@@ -2358,7 +2040,6 @@
     <string name="settings_content_discovery">Контент і пошук</string>
     <string name="settings_content_discovery_subtitle">Адони, плагіни, каталоги та джерела пошуку</string>
     <string name="settings_content_discovery_addons_subtitle">Керуйте адонами, порядком каталогів і колекціями</string>
-    <string name="settings_content_discovery_plugins_subtitle">Керуйте репозиторіями та постачальниками потоків</string>
     <string name="advanced_playback_issue_reports">Звіти про проблеми відтворення</string>
     <string name="advanced_playback_issue_reports_subtitle">Показувати кнопки звіту під час відтворення, тривалого завантаження та помилок відтворення</string>
     <string name="advanced_nuvio_performance_mode">Нативна пам’ять ExoPlayer</string>
@@ -2389,7 +2070,6 @@
         <item quantity="many">Все ще завантажується після %1$d секунд</item>
         <item quantity="other">Все ще завантажується після %1$d секунди</item>
     </plurals>
-    <string name="web_debrid_error_templates_required">Потрібні обидва шаблони</string>
     <string name="web_stream_badge_error_url_required">Введіть URL JSON значка.</string>
     <string name="web_stream_badge_error_url_scheme">URL значка має починатися з http:// або https://.</string>
     <string name="web_stream_badge_error_import_limit">Можна імпортувати до %1$d URL значків.</string>

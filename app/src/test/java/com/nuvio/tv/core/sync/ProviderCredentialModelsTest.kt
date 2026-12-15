@@ -14,17 +14,12 @@ class ProviderCredentialModelsTest {
         val snapshot = ProviderCredentialSnapshot(
             profileId = 1,
             values = listOf(
-                ProviderCredentialValue("debrid:torbox", "api_key", "local-torbox"),
                 ProviderCredentialValue("animeskip", "client_id", "local-anime")
             )
         )
         val rows = listOf(
             SupabaseProviderCredential(
-                provider = "DEBRID:TORBOX",
-                credentialJson = buildJsonObject { put("api_key", "remote") }
-            ),
-            SupabaseProviderCredential(
-                provider = "animeskip",
+                provider = "ANIMESKIP",
                 credentialJson = buildJsonObject { put("client_id", "remote") }
             )
         )
@@ -37,16 +32,10 @@ class ProviderCredentialModelsTest {
         val snapshot = ProviderCredentialSnapshot(
             profileId = 1,
             values = listOf(
-                ProviderCredentialValue("debrid:torbox", "api_key", "local-torbox"),
                 ProviderCredentialValue("animeskip", "client_id", "local-anime")
             )
         )
-        val rows = listOf(
-            SupabaseProviderCredential(
-                provider = "debrid:torbox",
-                credentialJson = buildJsonObject { put("api_key", "remote") }
-            )
-        )
+        val rows = emptyList<SupabaseProviderCredential>()
 
         assertTrue(shouldSeedProviderCredentials(snapshot, rows))
     }
@@ -56,14 +45,13 @@ class ProviderCredentialModelsTest {
         val local = ProviderCredentialSnapshot(
             profileId = 2,
             values = listOf(
-                ProviderCredentialValue("debrid:torbox", "api_key", "local-torbox"),
                 ProviderCredentialValue("animeskip", "client_id", "local-anime")
             )
         )
         val remote = listOf(
             SupabaseProviderCredential(
-                provider = "debrid:torbox",
-                credentialJson = buildJsonObject { put("api_key", "remote-torbox") }
+                provider = "debrid:realdebrid",
+                credentialJson = buildJsonObject { put("api_key", "abc") }
             ),
             SupabaseProviderCredential(
                 provider = "tmdb",
@@ -73,8 +61,8 @@ class ProviderCredentialModelsTest {
 
         val merged = local.mergeRemote(remote)
 
-        assertEquals("remote-torbox", merged.values[0].value)
-        assertEquals("local-anime", merged.values[1].value)
+        assertEquals(listOf("animeskip"), merged.values.map { it.provider })
+        assertEquals("local-anime", merged.values.single().value)
     }
 
     @Test

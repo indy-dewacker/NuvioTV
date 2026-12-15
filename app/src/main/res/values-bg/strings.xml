@@ -402,10 +402,6 @@
     <string name="licenses_attributions_nuvio_body">Изходният код и лицензионните условия са достъпни в хранилището на проекта. Лицензиран под GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">Базата данни за филми (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio използва TMDB API за метаданни за филми и телевизионни предавания, произведения на изкуството, трейлъри, актьорски състав, подробности за продукцията, колекции и препоръки. Този продукт използва TMDB API, но не е одобрен или сертифициран от TMDB.</string>
-    <string name="licenses_attributions_premiumize_title">Премиумизиране</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio се свързва с Premiumize за удостоверяване на акаунт, достъп до облачна библиотека, проверки на кеша и функции за възпроизвеждане в облака. Nuvio не е свързан с Premiumize или одобрен от него.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio се свързва с TorBox за удостоверяване на акаунт, достъп до облачна библиотека, проверки на кеша и функции за възпроизвеждане в облака. Nuvio не е свързан с TorBox или не е одобрен от него.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio използва IntroDB API за предоставяни от общността интро, резюме, надписи и времеви отпечатъци за предварителен преглед, използвани от контролите за пропускане. Nuvio не е свързан с или одобрен от IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb некомерсиални набори от данни</string>
@@ -423,9 +419,6 @@
     <string name="settings_content_discovery">Съдържание и откриване</string>
     <string name="settings_content_discovery_subtitle">Добавки, плъгини, каталози и източници за откриване</string>
     <string name="settings_content_discovery_addons_subtitle">Управление на добавки, подреждане в каталога и колекции</string>
-    <string name="settings_content_discovery_plugins_subtitle">Управление на хранилища и доставчици на стрийминг</string>
-    <string name="settings_plugins">Плъгини</string>
-    <string name="settings_plugins_subtitle">Хранилища и доставчици</string>
     <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Възпроизвеждане</string>
     <string name="settings_tracking_title">Проследяване</string>
@@ -468,8 +461,6 @@
     <string name="essential_autoplay_next_episode">Автоматично пускане на следващия епизод</string>
     <string name="essential_autoplay_next_episode_subtitle">Продължете към следващия епизод след края на стрийма.</string>
     <string name="external_auto_next_loading">Зареждане на следващия епизод…</string>
-    <string name="essential_p2p_streams">P2P потоци</string>
-    <string name="essential_p2p_streams_subtitle">Разрешаване на peer-to-peer източници на стрийминг.</string>
     <string name="essential_subtitle_language_subtitle">Предпочитан език на субтитрите.</string>
     <string name="essential_audio_language_subtitle">Предпочитан език за аудиото.</string>
     <!-- Account / sign-in error messages -->
@@ -559,17 +550,14 @@
     <string name="advanced_confirm_exit_subtitle">Напълно затваряне на приложението и освобождаване на памет при излизане. Изисква се двукратно натискане на бутона „Назад“ за потвърждение.</string>
     <string name="confirm_exit_toast">Натиснете отново бутона за изход</string>
     <string name="settings_debug">Отстраняване на грешки</string>
-    <string name="settings_plugins_section_subtitle">Управление на хранилища, доставчици и състояния на плъгини</string>
     <string name="settings_account_section_subtitle">Състояние на акаунта и синхронизацията</string>
     <string name="account_stat_addons">добавки</string>
-    <string name="account_stat_plugins">плъгини</string>
     <string name="account_stat_library">библиотека</string>
     <string name="account_stat_progress">напредък</string>
     <string name="account_stat_watched">гледано</string>
     <string name="settings_integrations_section">Интеграции</string>
     <string name="settings_tmdb_subtitle">Контроли за обогатяване на метаданни</string>
     <string name="settings_animeskip_subtitle">Времеви маркери за пропускане на интро/аутро на аниме</string>
-    <string name="settings_debrid_subtitle">Експериментални източници за облачни акаунти</string>
     
     <string name="playback_title">Настройки за възпроизвеждане</string>
     <string name="playback_subtitle">Конфигуриране на опциите за възпроизвеждане на видео и субтитри</string>
@@ -845,7 +833,6 @@
     <string name="autoplay_threshold_min_sub">Резервна функция, когато няма времеви печат за завършване.</string>
     <string name="autoplay_scope_all">Всички източници</string>
     <string name="autoplay_scope_addons">Само инсталирани добавки</string>
-    <string name="autoplay_scope_plugins">Само активирани плъгини</string>
     <string name="autoplay_scope">Обхват на източника за автоматично възпроизвеждане</string>
     <string name="autoplay_timeout_title">Време за изчакване при избор на източник</string>
     <string name="autoplay_timeout_sub">Изчакайте времето за добавяне на добавки, преди да изберете.</string>
@@ -853,8 +840,6 @@
     <string name="autoplay_timeout_unlimited">Неограничен</string>
     <string name="autoplay_allowed_addons">Разрешени добавки</string>
     <string name="autoplay_all_addons">Всички инсталирани добавки</string>
-    <string name="autoplay_allowed_plugins">Разрешени плъгини</string>
-    <string name="autoplay_all_plugins">Всички активирани плъгини</string>
     <string name="autoplay_regex_placeholder">Няма зададен шаблон. Пример: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Регулярен шаблон</string>
     <string name="autoplay_no_items">Няма налични артикули</string>
@@ -863,7 +848,6 @@
     <string name="autoplay_mode_regex_desc">Възпроизвеждане на първия източник, чийто текст съответства на вашия шаблон за регулярни изрази.</string>
     <string name="autoplay_scope_all_desc">Автоматичното възпроизвеждане може да използва както инсталирани добавки, така и активирани плъгини.</string>
     <string name="autoplay_scope_addons_desc">Автоматичното възпроизвеждане взема предвид само потоци, идващи от инсталираните ви добавки.</string>
-    <string name="autoplay_scope_plugins_desc">Автоматичното възпроизвеждане взема предвид само потоци, идващи от активирани плъгини.</string>
     <string name="autoplay_threshold_pct_desc">Показване по процент на възпроизвеждане, когато няма наличен времеви отпечатък за завършване.</string>
     <string name="autoplay_threshold_min_desc">Показване на този брой минути преди края на епизода, когато няма наличен времеви отпечатък за завършек.</string>
     <string name="autoplay_regex_matches">Съвпадения с името/заглавието/описанието/добавката/url адреса на източника. Пример: 4K|2160p|Remux</string>
@@ -1088,135 +1072,10 @@
     
 
     
-    <string name="debrid_title">Свързани услуги</string>
-    <string name="debrid_subtitle">Свързване на акаунти за достъп до връзки и библиотеки</string>
-    <string name="debrid_experimental_notice">Тези интеграции са експериментални и могат да бъдат запазени, променени или премахнати по-късно.</string>
-    <string name="debrid_cloud_library">Облачна библиотека</string>
-    <string name="debrid_cloud_library_description">Преглеждайте и възпроизвеждайте файлове, които вече са във вашите свързани акаунти.</string>
-    <string name="debrid_enable_title">Разрешаване на връзки за игра</string>
-    <string name="debrid_enable_subtitle">Поискайте от свързана услуга връзки за възпроизвеждане, когато резултатът се нуждае от тях. Това може да добави елемента към тази услуга.</string>
-    <string name="debrid_resolve_with">Решаване с</string>
-    <string name="debrid_resolve_with_description">Изберете кой свързан акаунт да обработва игралните връзки.</string>
-    <string name="debrid_add_key_first">Първо свържете акаунт.</string>
-    <string name="debrid_section_account">Акаунти</string>
-    <string name="debrid_section_instant_playback">Подготовка на линк</string>
-    <string name="debrid_section_filters">Филтри и сортиране</string>
-    <string name="debrid_section_formatting">Форматиране</string>
-    <string name="debrid_provider_title">Доставчик</string>
-    <string name="debrid_provider_subtitle">Допълнителни доставчици ще бъдат добавени по-късно</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Свържете вашия Torbox акаунт.</string>
-    <string name="debrid_provider_description">Свържете вашия %1$s акаунт.</string>
-    <string name="debrid_provider_device_description">Свържете вашия %1$s акаунт в браузъра.</string>
-    <string name="debrid_api_key_dialog_title">API ключ за %1$s</string>
-    <string name="debrid_api_key_dialog_subtitle">Въведете вашия %1$s API ключ.</string>
-    <string name="debrid_api_key_dialog_placeholder">Въведете API ключ %1$s</string>
-    <string name="debrid_dialog_title">API ключ на Torbox</string>
-    <string name="debrid_dialog_subtitle">Въведете вашия Torbox API ключ.</string>
-    <string name="debrid_dialog_placeholder">Въведете ключа за Torbox API</string>
-    <string name="debrid_real_debrid_api_key_title">API токен на Real-Debrid</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Изисква се за локално разрешаване на връзка Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_title">API токен на Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Въведете вашия Real-Debrid API токен за директно дебитиране</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Въведете токен за API на Real-Debrid</string>
-    <string name="debrid_not_set">Не е зададено</string>
-    <string name="debrid_connected">Свързан</string>
-    <string name="debrid_connect_provider">Свързване с %1$s</string>
-    <string name="debrid_disconnect_provider">Изключване на %1$s</string>
     <string name="debrid_disconnect">Изключване</string>
-    <string name="debrid_device_auth_connected">%1$s е свързано с това устройство.</string>
-    <string name="debrid_device_auth_starting">Стартиране на защитено влизане...</string>
-    <string name="debrid_device_auth_instructions">Сканирайте QR кода и въведете този код, за да одобрите Nuvio.</string>
-    <string name="debrid_device_auth_code_copied">Кодът е копиран.</string>
-    <string name="debrid_device_auth_waiting">Изчаква се одобрение...</string>
-    <string name="debrid_device_auth_failed">Не можа да започне влизането.</string>
-    <string name="debrid_device_auth_missing_configuration">Този метод за влизане не е конфигуриран в тази компилация.</string>
-    <string name="debrid_device_auth_expired">Този код е с изтекъл срок на валидност. Опитайте отново.</string>
-    <string name="debrid_key_invalid">Не можа да се валидира този API ключ.</string>
-    <string name="debrid_invalid_torbox_api_key">Не можа да се валидира този API ключ.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Не можа да се валидира този API ключ.</string>
-    <string name="debrid_prepare_instant_playback">Подготовка на връзки</string>
-    <string name="debrid_prepare_instant_playback_description">Разрешаване на възпроизводимите връзки преди започване на възпроизвеждането.</string>
-    <string name="debrid_prepare_stream_count">Връзки за подготовка</string>
-    <string name="debrid_prepare_stream_count_warning">Използвайте по-малък брой, когато е възможно. Свързаните услуги може да ограничават скоростта на броя връзки, които могат да бъдат разрешени за даден период от време. Отварянето на филм или епизод може да се брои към тези ограничения, дори ако не натиснете „Гледай“, защото връзките са подготвени предварително.</string>
-    <string name="debrid_prepare_count_one">1 връзка</string>
-    <string name="debrid_prepare_count_many">%1$d връзки</string>
-    <string name="debrid_stream_max_results_title">Максимален брой резултати</string>
-    <string name="debrid_stream_max_results_subtitle">Ограничете броя на показваните източници за директно дебитиране.</string>
-    <string name="debrid_stream_max_results_all">Всички потоци</string>
-    <string name="debrid_stream_max_results_count">%1$d източника</string>
-    <string name="debrid_stream_sort_title">Сортиране на резултатите</string>
-    <string name="debrid_stream_sort_subtitle">Изберете как да се подредят резултатите.</string>
-    <string name="debrid_stream_sort_original">Първоначален ред</string>
-    <string name="debrid_stream_sort_best_quality">Първо най-добро качество</string>
-    <string name="debrid_stream_sort_largest">Първо най-големите</string>
-    <string name="debrid_stream_sort_smallest">Първо най-малките</string>
-    <string name="debrid_stream_sort_best_audio">Първо най-доброто аудио</string>
-    <string name="debrid_stream_sort_language">Първо езикът</string>
-    <string name="debrid_stream_sort_default">Първоначален ред</string>
-    <string name="debrid_stream_sort_quality">Първо най-добро качество</string>
-    <string name="debrid_stream_sort_size_desc">Първо най-големите</string>
-    <string name="debrid_stream_sort_size_asc">Първо най-малките</string>
-    <string name="debrid_stream_min_quality_title">Минимално качество</string>
-    <string name="debrid_stream_min_quality_subtitle">Скриване на източниците под избраната резолюция.</string>
-    <string name="debrid_stream_min_quality_any">Всяко качество</string>
-    <string name="debrid_stream_min_quality_720">720p и по-високо</string>
-    <string name="debrid_stream_min_quality_1080">1080p и по-висока</string>
-    <string name="debrid_stream_min_quality_2160">Само 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Показване, скриване или изискване на източници на Dolby Vision.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Показване, скриване или изискване на HDR източници.</string>
-    <string name="debrid_stream_feature_any">Всеки</string>
-    <string name="debrid_stream_feature_exclude">Скриване</string>
-    <string name="debrid_stream_feature_only">Само</string>
-    <string name="debrid_stream_codec_title">Кодек</string>
-    <string name="debrid_stream_codec_subtitle">Филтриране на източници по видео кодек.</string>
-    <string name="debrid_stream_codec_any">Всеки кодек</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
     
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Ограничение на резолюция</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Капацитетът повтаря резултатите от 2160p, 1080p, 720p след сортиране.</string>
-    <string name="debrid_stream_per_quality_limit_title">Ограничение за качество</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Ограничаване на повтарящите се BluRay, WEB-DL, REMUX резултати след сортиране.</string>
-    <string name="debrid_stream_size_range_title">Диапазон на размерите</string>
-    <string name="debrid_stream_size_range_subtitle">Филтриране на потоци по размер на файла.</string>
-    <string name="debrid_stream_resolutions_preferred">Предпочитани резолюции</string>
-    <string name="debrid_stream_resolutions_required">Необходими резолюции</string>
-    <string name="debrid_stream_resolutions_excluded">Изключени резолюции</string>
-    <string name="debrid_stream_qualities_preferred">Предпочитани качества</string>
-    <string name="debrid_stream_qualities_required">Необходими качества</string>
-    <string name="debrid_stream_qualities_excluded">Изключени качества</string>
-    <string name="debrid_stream_visual_tags_preferred">Предпочитани визуални тагове</string>
-    <string name="debrid_stream_visual_tags_required">Задължителни визуални тагове</string>
-    <string name="debrid_stream_visual_tags_excluded">Изключени визуални тагове</string>
-    <string name="debrid_stream_audio_tags_preferred">Предпочитани аудио тагове</string>
-    <string name="debrid_stream_audio_tags_required">Задължителни аудио тагове</string>
-    <string name="debrid_stream_audio_tags_excluded">Изключени аудио тагове</string>
-    <string name="debrid_stream_channels_preferred">Предпочитани канали</string>
-    <string name="debrid_stream_channels_required">Задължителни канали</string>
-    <string name="debrid_stream_channels_excluded">Изключени канали</string>
-    <string name="debrid_stream_encodes_preferred">Предпочитани кодировки</string>
-    <string name="debrid_stream_encodes_required">Необходими кодировки</string>
-    <string name="debrid_stream_encodes_excluded">Изключени кодирания</string>
-    <string name="debrid_stream_languages_preferred">Предпочитани езици</string>
-    <string name="debrid_stream_languages_required">Необходими езици</string>
-    <string name="debrid_stream_languages_excluded">Изключени езици</string>
-    <string name="debrid_stream_release_groups_required">Задължителни групи за издания</string>
-    <string name="debrid_stream_release_groups_excluded">Изключени групи за издание</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Въвеждайте по една група на ред.</string>
     
-    <string name="debrid_formatter_title">Уеб редактор</string>
-    <string name="debrid_formatter_subtitle">Конфигуриране на показването на източника, филтрите и сортирането от друго устройство.</string>
-    <string name="debrid_formatter_configure">Отваряне на уеб редактора</string>
-    <string name="debrid_formatter_reset_title">Нулиране на форматирането</string>
-    <string name="debrid_formatter_reset_subtitle">Възстановяване на форматирането на източника по подразбиране.</string>
-    <string name="debrid_formatter_qr_instruction">Сканирайте този QR код на телефона си, за да конфигурирате настройките на източника на Debrid.</string>
     <string name="settings_stream_badges_section">Стил „Сливане“</string>
     <string name="settings_stream_size_badges_title">Размер на значките</string>
     <string name="settings_stream_size_badges_description">Показване на значките за размера на файловете в резултатите от стрийма и панелите с изходния код на плейъра.</string>
@@ -1368,13 +1227,11 @@
     <string name="profile_name_placeholder">Име на профила</string>
     <string name="profile_avatar_color">Цвят на аватара</string>
     <string name="profile_use_primary_addons">Използване на добавките на основния профил</string>
-    <string name="profile_use_primary_plugins">Използване на плъгините на основния профил</string>
     <string name="profile_creating">Създаване\u2026</string>
     <string name="profile_create_btn">Създаване</string>
     <string name="profile_confirm">Потвърди</string>
     <string name="profile_delete">Изтриване</string>
     <string name="profile_addons">добавки</string>
-    <string name="profile_plugins">плъгини</string>
     <string name="profile_choose_avatar">Избор на аватар</string>
     <string name="profile_custom_avatar_web_panel_note">URL адресите за персонализирани аватари могат да бъдат конфигурирани от уеб панела на Nuvio.</string>
     <string name="profile_editor_tab_avatar">Аватар</string>
@@ -1520,45 +1377,9 @@
     <string name="stream_no_streams">Няма намерени потоци</string>
     <string name="stream_no_streams_hint">Опитайте да инсталирате още добавки, за да намерите потоци</string>
     <string name="stream_finding_source">Търсене на източник на източник</string>
-    <string name="debrid_resolving_stream">Разрешаване на debrid източник</string>
-    <string name="debrid_stale_stream">Този резултат от Debrid е изтекъл. Освежаване на източниците.</string>
-    <string name="debrid_missing_api_key">Добавете ключ за Debrid API в Настройки.</string>
-    <string name="debrid_not_cached">Не е кеширано в тази услуга.</string>
-    <string name="debrid_resolution_failed">Не можа да се разреши този Debrid източник.</string>
     <string name="youtube_resolving_stream">Зареждане на YouTube видео</string>
     <string name="youtube_resolution_failed">Не можа да се зареди това видео в YouTube.</string>
-    <string name="stream_type_torrent">Торент</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P стрийминг</string>
-    <string name="p2p_consent_body">Този източник използва технология peer-to-peer (P2P). С активирането на P2P, вие потвърждавате и се съгласявате, че:\n\n\u2022 Вашият IP адрес ще бъде видим за други потребители в мрежата\n\u2022 Вие носите пълна отговорност за съдържанието, до което осъществявате достъп\n\u2022 Вие потвърждавате, че имате законното право да стриймвате това съдържание във вашата юрисдикция\n\u2022 Nuvio не хоства, не разпространява и не контролира никакво P2P съдържание\n\u2022 Nuvio не носи отговорност за каквито и да е правни последици, произтичащи от използването на P2P стрийминг от ваша страна\n\nВие използвате тази функция изцяло на ваш собствен риск. P2P може да бъде деактивиран по всяко време в Настройки.</string>
-    <string name="p2p_consent_enable">Активиране на P2P</string>
-    <string name="p2p_consent_cancel">Отказ</string>
-    <string name="settings_p2p_title">P2P стрийминг</string>
-    <string name="settings_p2p_subtitle">Разрешаване на peer-to-peer (торент) стрийминг</string>
-    <string name="settings_p2p_hide_stats_title">Скриване на статистиката за торентите</string>
-    <string name="settings_p2p_hide_stats_subtitle">Скриване на буфера, началните точки, пиърите и скоростта на изтегляне по време на зареждане и възпроизвеждане</string>
-    <string name="settings_p2p_profile_title">Торент профил</string>
-    <string name="settings_p2p_profile_soft">Мек</string>
-    <string name="settings_p2p_profile_balanced">Балансиран</string>
-    <string name="settings_p2p_profile_fast">Бърз</string>
-    <string name="settings_p2p_profile_soft_description">Използва по-малко peer връзки, за да намали натоварването на батерията и мрежата</string>
-    <string name="settings_p2p_profile_balanced_description">Препоръчителен баланс между скорост на стартиране и стабилност на връзката</string>
-    <string name="settings_p2p_profile_fast_description">Използва повече peer връзки за трудни или високоскоростни торенти</string>
-    <string name="settings_p2p_cache_size_title">Размер на кеша на торентите</string>
-    <string name="settings_p2p_cache_size_description">Изтеглените торент данни се съхраняват на това устройство за по-бързо възпроизвеждане</string>
-    <string name="settings_p2p_cache_none">Няма постоянен кеш</string>
-    <string name="settings_p2p_cache_2_gb">2 ГБ</string>
-    <string name="settings_p2p_cache_5_gb">5 ГБ</string>
-    <string name="settings_p2p_cache_10_gb">10 ГБ</string>
-    <string name="settings_p2p_clear_cache_title">Изчистване на кеша на торентите</string>
-    <string name="settings_p2p_clear_cache_usage">%1$s се използва в момента</string>
-    <string name="settings_p2p_clear_cache_usage_pending">Измерването на потреблението се извършва след стартиране на P2P; изберете, за да изчистите кешираните торент данни</string>
-    <string name="settings_p2p_clear_cache_clearing">Изчистване на неактивните торент данни…</string>
-    <string name="settings_p2p_clear_cache_playback_active">Спрете P2P възпроизвеждането преди изчистване на кеша</string>
-    <string name="settings_p2p_clear_cache_done">Изчистени са %1$s неактивни торент данни</string>
-    <string name="settings_p2p_clear_cache_failed">Не можа да се изчисти кешът на торентите</string>
-    <string name="p2p_download_title">Изтегляне на P2P Engine</string>
-    <string name="p2p_download_subtitle">Това е еднократно изтегляне, необходимо за P2P стрийминг.</string>
     <string name="stream_type_external">Външен</string>
     <string name="stream_player_picker_title">Какъв плейър трябва да се използва?</string>
     <string name="stream_player_internal">Вътрешен</string>
@@ -1888,40 +1709,8 @@
     <string name="library_list_edit_dialog_title">Редактиране на списък</string>
     <string name="library_sync_btn">Синхронизиране</string>
     <string name="library_syncing_btn">Синхронизиране\u2026</string>
-    <string name="cloud_library_connect_action">Свързване на акаунт</string>
-    <string name="cloud_library_connect_message">Свържете акаунт в настройките на „Свързани услуги“, за да преглеждате файлове, които могат да се възпроизвеждат, от вашата облачна библиотека.</string>
-    <string name="cloud_library_connect_title">Няма свързан облачен акаунт</string>
-    <string name="cloud_library_disabled_action">Отваряне на свързани услуги</string>
-    <string name="cloud_library_disabled_message">Включете облачната библиотека в настройките на „Свързани услуги“, за да преглеждате файлове от свързани акаунти.</string>
-    <string name="cloud_library_disabled_title">Облачната библиотека е изключена</string>
-    <string name="cloud_library_empty_message">Няма възпроизвеждаеми облачни файлове, които да съответстват на текущите филтри.</string>
-    <string name="cloud_library_empty_title">Тук все още няма нищо</string>
-    <string name="cloud_library_file_picker_title">Изберете файл за възпроизвеждане</string>
-    <string name="cloud_library_load_failed">Не можа да се зареди %1$s облачна библиотека</string>
-    <string name="cloud_library_no_files_message">Този елемент не предоставя видеофайл, който може да се възпроизвежда.</string>
-    <string name="cloud_library_no_files_title">Няма файлове за възпроизвеждане</string>
-    <string name="cloud_library_no_playable_files">Няма файлове за възпроизвеждане</string>
-    <string name="cloud_library_one_playable_file">1 файл за възпроизвеждане</string>
-    <string name="cloud_library_opening">Отваряне\u2026</string>
-    <string name="cloud_library_play_failed">Не можа да се възпроизведе този облачен файл.</string>
-    <string name="cloud_library_play_file">Възпроизвеждане на файл</string>
-    <string name="cloud_library_playable_file_count">%1$d файла, които могат да се възпроизвеждат</string>
-    <string name="cloud_library_provider_all">Всички</string>
-    <string name="cloud_library_refresh">Обновяване на облачната библиотека</string>
-    <string name="cloud_library_search_clear">Изчистване на търсенето</string>
-    <string name="cloud_library_search_label">Търсене в облачната библиотека</string>
-    <string name="cloud_library_select_provider">Избор на доставчик</string>
-    <string name="cloud_library_select_type">Изберете тип</string>
-    <string name="cloud_library_status_ready">Готово за игра</string>
-    <string name="cloud_library_type_all">Всички</string>
-    <string name="cloud_library_type_torrents">Торенти</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Уеб</string>
-    <string name="cloud_library_type_files">Файлове</string>
 
 <!-- Cloud library repository errors --> 
-    <string name="cloud_library_error_provider_unavailable">Облачната библиотека не е налична за %1$s.</string>
-    <string name="cloud_library_error_disabled">Облачната библиотека е деактивирана.</string>
 
 <!-- AccountSettingsContent --> 
     <string name="account_loading">Зареждане\u2026</string>
@@ -2036,51 +1825,6 @@
     <string name="sync_claim_pin_placeholder">Въведете ПИН код</string>
     <string name="sync_claim_linking">Свързване\u2026</string>
     
-    <string name="plugin_readonly_notice">Използват се плъгините на основния профил и не могат да бъдат променяни</string>
-    <string name="plugin_repositories_section">Хранилища (%1$d)</string>
-    <string name="plugin_providers_section">Доставчици (%1$d)</string>
-    <string name="plugin_title">Плъгини</string>
-    <string name="plugin_subtitle">Управление на локални скрепери и доставчици</string>
-    <string name="plugin_enable_plugins_title">Активиране на доставчиците на плъгини глобално</string>
-    <string name="plugin_enable_plugins_subtitle">Използване на доставчици на плъгини по време на откриване на поточно предаване</string>
-    <string name="plugin_group_by_repository_title">Групиране на доставчиците на плъгини по хранилище</string>
-    <string name="plugin_group_by_repository_subtitle">В „Източници“ се показва един доставчик на хранилище вместо един на източник</string>
-    <string name="plugin_add_repository">Добавяне на хранилище</string>
-    <string name="plugin_add_btn">Добавяне</string>
-    <string name="plugin_manage_from_phone_title">Управление от телефон</string>
-    <string name="plugin_manage_from_phone_subtitle">Сканирайте QR код, за да добавите или премахнете хранилища от телефона си</string>
-    <string name="plugin_qr_instruction">Сканирайте с телефона си, за да управлявате хранилища</string>
-    <string name="plugin_qr_close">Затвори</string>
-    <string name="plugin_confirm_title">Потвърждаване на промените в хранилището</string>
-    <string name="plugin_confirm_subtitle">Следните промени бяха направени от вашия телефон:</string>
-    <string name="plugin_confirm_added">Добавено:</string>
-    <string name="plugin_confirm_removed">Премахнато:</string>
-    <string name="plugin_confirm_no_changes">Не са открити промени</string>
-    <string name="plugin_confirm_total">Общо хранилища: %1$d</string>
-    <string name="plugin_confirm_reject">Отхвърляне</string>
-    <string name="plugin_confirm_confirm">Потвърди</string>
-    <string name="plugin_url_or_short_code_placeholder">URL адрес или кратък код</string>
-    <string name="plugin_diagnostics_collapse">Диагностика (докоснете, за да свиете)</string>
-    <string name="plugin_diagnostics_expand">Диагностика (докоснете, за да разгънете)</string>
-    <string name="plugin_risky_enable_title">Да се активира ли доставчикът?</string>
-    <string name="plugin_risky_enable_message">Известно е, че %1$s причинява сривове при някои видове съдържание. Да се активира ли въпреки това?</string>
-    <string name="plugin_risky_enable_cancel">Отказ</string>
-    <string name="plugin_risky_enable_confirm">Активиране</string>
-    <string name="plugin_updated_format">Актуализирано: %1$s</string>
-    <string name="plugin_test_btn">Тест</string>
-    <string name="plugin_test_results">Резултати от теста (%1$d източника)</string>
-    <string name="plugin_and_more">... и още %1$d</string>
-    <string name="plugin_providers_count">%1$d доставчици</string>
-    <string name="plugin_enabled">Активирано</string>
-    <string name="plugin_disabled">Деактивиран</string>
-    <string name="plugin_no_repos">Все още няма добавени хранилища.\nДобавете хранилище, за да започнете.</string>
-    <string name="plugin_error_invalid_url">Моля, въведете валиден URL адрес</string>
-    <string name="plugin_error_add_repo">Неуспешно добавяне на хранилище: %1$s</string>
-    <string name="plugin_error_refresh">Неуспешно обновяване: %1$s</string>
-    <string name="plugin_error_test">Тестът е неуспешен: %1$s</string>
-    <string name="plugin_test_no_results">Няма намерени резултати</string>
-    <string name="plugin_test_found_streams">Намерени са %1$d източника</string>
-    <string name="plugin_version">Версия %1$s</string>
     
     <string name="profile_selection_title">Кой гледа?</string>
     <string name="profile_selection_subtitle">Изберете профил, за да продължите</string>
@@ -2187,9 +1931,6 @@
     <string name="error_server_ports_unavailable">Сървърът не можа да се стартира. Всички портове са заети.</string>
 
 <!-- Plugin errors --> 
-    <string name="plugin_repo_added_with_providers">Добавен е %1$s с %2$d доставчици</string>
-    <string name="plugin_repo_removed">Хранилището е премахнато</string>
-    <string name="plugin_repo_refreshed">Хранилището е обновено</string>
 
     
 
@@ -2206,7 +1947,6 @@
     <string name="home_error_no_catalog_addons">Няма инсталирани добавки за каталог</string>
 
 <!-- Player errors --> 
-    <string name="player_error_failed_start_torrent">Неуспешно стартиране на торент: %1$s</string>
 
 <!-- Playback subtitle settings -->
 
@@ -2562,15 +2302,6 @@
     <string name="playback_player_internal_desc">Използване на вградения плейър на NuvioTV</string>
 
 <!-- Player runtime: torrent overlay + tracks --> 
-    <string name="player_torrent_peer_info">%1$d начални точки · %2$d пиъри</string>
-    <string name="player_torrent_buffered_status">%1$s буфериран · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d играчи · %2$d начални точки · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Свързване с пиъри…</string>
-    <string name="player_torrent_fetching_metadata">Извличане на метаданни за торент…</string>
-    <string name="player_torrent_preparing_stream">Подготовка на торент източник…</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s изтеглени · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">Аудио %1$d</string>
     <string name="player_track_subtitle_fallback">Субтитри %1$d</string>
 
@@ -2586,7 +2317,6 @@
     <string name="player_error_initialize_failed">Инициализирането на играча не бе успешно</string>
     <string name="player_error_mpv_surface_failed">Неуспешно инициализиране на libmpv повърхността</string>
     <string name="player_error_mpv_playback_failed">Неуспешно инициализиране на възпроизвеждането на libmpv</string>
-    <string name="player_error_torrent">Торентна грешка: %1$s</string>
     <string name="player_error_playback_fallback">Грешка при възпроизвеждане</string>
 <!-- Subtitle timing recovery --> 
     <string name="subtitle_timing_file_no_lines">В този файл не бяха намерени редове за субтитри.</string>
@@ -2678,11 +2408,8 @@
     <string name="network_fast_error_token_missing">fast.com: токенът не е намерен в пакета</string>
 
 <!-- Torrent service errors --> 
-    <string name="torrent_error_start_timeout">Торент източникът не стартира в рамките на %1$ds</string>
 
 <!-- Player runtime: stream / external link errors --> 
-    <string name="player_torrent_starting_engine">Стартиране на P2P двигателя…</string>
-    <string name="player_torrent_rebuffer_status">%1$s буфериран</string>
     <string name="player_stream_error_invalid_external_url">Невалиден външен URL адрес</string>
     <string name="player_stream_error_open_external_link_failed">Не може да се отвори външна връзка</string>
     <string name="player_stream_error_invalid_url">Невалиден URL адрес на източника</string>
@@ -2719,63 +2446,8 @@
     <string name="watchlist_added">Добавено към списъка за наблюдение</string>
 
 <!-- Debrid: filter rule rows (title + subtitle pairs) --> 
-    <string name="debrid_picker_preferred_resolutions_title">Предпочитани резолюции</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Сортиране на избраните резолюции първо, по подразбиращ се ред.</string>
-    <string name="debrid_picker_required_resolutions_title">Необходими резолюции</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Показване само на избраните резолюции.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Изключени резолюции</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Скриване на избраните резолюции.</string>
-    <string name="debrid_picker_preferred_qualities_title">Предпочитани качества</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Сортиране на избраните качества първо, по подразбиращ се ред.</string>
-    <string name="debrid_picker_required_qualities_title">Необходими качества</string>
-    <string name="debrid_picker_required_qualities_subtitle">Показване само на избрани качества на източника.</string>
-    <string name="debrid_picker_excluded_qualities_title">Изключени качества</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Скриване на избраните качества на източника.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Предпочитани визуални тагове</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Сортиране по DV, HDR, 10bit, IMAX и подобни тагове.</string>
-    <string name="debrid_picker_required_visual_tags_title">Задължителни визуални тагове</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Изискват се DV, HDR, 10bit, IMAX, SDR и подобни тагове.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Изключени визуални тагове</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Скриване на DV, HDR, 10bit, 3D и подобни тагове.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Предпочитани аудио тагове</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Сортиране по Atmos, TrueHD, DTS, AAC и подобни тагове.</string>
-    <string name="debrid_picker_required_audio_tags_title">Задължителни аудио тагове</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Изискват се Atmos, TrueHD, DTS, AAC и подобни тагове.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Изключени аудио тагове</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Скриване на избраните аудио тагове.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Предпочитани канали</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Първо сортирайте предпочитаните оформления на каналите.</string>
-    <string name="debrid_picker_required_audio_channels_title">Задължителни канали</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Показване само на избраните оформления на каналите.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Изключени канали</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Скриване на избраните оформления на каналите.</string>
-    <string name="debrid_picker_preferred_encodes_title">Предпочитани кодировки</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Сортиране на AV1, HEVC, AVC и подобни кодирания.</string>
-    <string name="debrid_picker_required_encodes_title">Необходими кодове</string>
-    <string name="debrid_picker_required_encodes_subtitle">Изискват се AV1, HEVC, AVC и подобни кодировки.</string>
-    <string name="debrid_picker_excluded_encodes_title">Изключени кодировки</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Скриване на избраните кодировки.</string>
-    <string name="debrid_picker_preferred_languages_title">Предпочитани езици</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Първо сортирайте предпочитаните езици за звука.</string>
-    <string name="debrid_picker_required_languages_title">Необходими езици</string>
-    <string name="debrid_picker_required_languages_subtitle">Показване само на потоци с избрани езици.</string>
-    <string name="debrid_picker_excluded_languages_title">Изключени езици</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Скриване на потоци, където всеки език е изключен.</string>
-    <string name="debrid_picker_required_release_groups_title">Задължителни групи за издания</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Показване само на избрани групи издания.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Изключени групи за издание</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Скриване на избраните групи издания.</string>
 
 <!-- Debrid: selection count + size range labels --> 
-    <string name="debrid_selection_count_any">Всеки</string>
-        <plurals name="debrid_selection_count_value">
-            <item quantity="one">%d избрани</item>
-            <item quantity="other">%d избрани</item>
-        </plurals>
-    <string name="debrid_size_range_any">Всеки</string>
-    <string name="debrid_size_range_up_to">До %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
 
 <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Неизвестен</string>
@@ -2785,23 +2457,6 @@
     <string name="external_playback_channel_description">Поддържа приложението активно по време на възпроизвеждане от външен плейър</string>
 
 <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Настройки за директен дебит</string>
-    <string name="web_debrid_intro_title">Персонализиране на Debrid потоци</string>
-    <string name="web_debrid_intro_copy">Настройте етикетите на източниците, филтрите и сортирането, използвани за резултатите от директния дебит.</string>
-    <string name="web_debrid_tab_formatter">Форматираща програма</string>
-    <string name="web_debrid_tab_rules">Филтри и сортиране</string>
-    <string name="web_debrid_template_fields">Полета на шаблона</string>
-    <string name="web_debrid_name_template">Шаблон за име</string>
-    <string name="web_debrid_description_template">Шаблон за описание</string>
-    <string name="web_debrid_error_templates_required">И двата шаблона са задължителни</string>
-    <string name="web_debrid_stream_rules">Правила за стрийминг</string>
-    <string name="web_debrid_per_resolution">На резолюция</string>
-    <string name="web_debrid_per_quality">По качество</string>
-    <string name="web_debrid_min_size_gb">Минимален размер GB</string>
-    <string name="web_debrid_max_size_gb">Максимален размер ГБ</string>
-    <string name="web_debrid_restore_default">Възстановяване на настройките по подразбиране</string>
-    <string name="web_debrid_save_settings">Запазване на настройките</string>
-    <string name="web_debrid_status_load_error">Не можаха да се заредят настройките на Debrid</string>
 
 <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Запазване…</string>

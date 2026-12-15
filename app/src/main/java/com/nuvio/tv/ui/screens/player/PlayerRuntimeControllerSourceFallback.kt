@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.player
 
 import android.util.Log
 import com.nuvio.tv.R
-import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.Stream
@@ -48,7 +47,7 @@ internal fun PlayerRuntimeController.restartSourceFallback(
 ) {
     sourceFallbackJob?.cancel()
     autoSelectedSourceUrl = playbackUrl.takeIf { url ->
-        autoSelection != null && url.isNotBlank() && !url.startsWith("torrent://")
+        autoSelection != null && url.isNotBlank()
     }
     sourceFallbackAttempts = autoSelection?.attempts ?: 0
     sourceFallbackTriedKeys.clear()
@@ -88,12 +87,8 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
     }
     val videoId = currentVideoId ?: contentId ?: return false
 
-    val state = _uiState.value
     val failedAddonName = currentAddonName
-    val failedInfoHash = state.currentStreamInfoHash ?: navigationArgs.infoHash
     sourceFallbackTriedKeys += "url:$failedUrl"
-    val season = currentSeason
-    val episode = currentEpisode
 
     sourceFallbackJob = scope.launch {
         showRecoveryOverlay()
@@ -109,9 +104,7 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
                 streams = sources.sourceAllStreams,
                 settings = settings,
                 installedAddonNames = installedAddonNames,
-                triedKeys = sourceFallbackTriedKeys,
-                failedAddonName = failedAddonName,
-                failedInfoHash = failedInfoHash
+                triedKeys = sourceFallbackTriedKeys
             )
             if (next == null) {
                 val searchDone = !sources.isLoadingSourceStreams &&
@@ -124,10 +117,9 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
             sourceFallbackTriedKeys += next.sourceFallbackKey()
             sourceFallbackAttempts++
 
-            val playable = (directDebridResolver.resolveToPlayableStream(next, season, episode)
-                as? DirectDebridPlayableResult.Success)?.stream
-            val url = playable?.getStreamUrl()
-            if (playable == null || url.isNullOrBlank() || url == failedUrl) {
+            val playable = next
+            val url = playable.getStreamUrl()
+            if (url.isNullOrBlank() || url == failedUrl) {
                 Log.d(PlayerRuntimeController.TAG, "Fallback source from ${next.addonName} has no playable link, trying the next one")
                 continue
             }
@@ -163,28 +155,20 @@ internal fun nextSourceFallbackCandidate(
     streams: List<Stream>,
     settings: PlayerSettings,
     installedAddonNames: Set<String>,
-    triedKeys: Set<String>,
-    failedAddonName: String?,
-    failedInfoHash: String?
+    triedKeys: Set<String>
 ): Stream? {
-    val untried = streams.filterNot { stream ->
-        stream.sourceFallbackKey() in triedKeys ||
-            (failedInfoHash != null && stream.addonName == failedAddonName &&
-                stream.getEffectiveInfoHash().equals(failedInfoHash, ignoreCase = true))
-    }
+    val untried = streams.filterNot { stream -> stream.sourceFallbackKey() in triedKeys }
     return StreamAutoPlaySelector.selectAutoPlayStream(
         streams = untried,
         mode = settings.streamAutoPlayMode,
         regexPattern = settings.streamAutoPlayRegex,
         source = settings.streamAutoPlaySource,
         installedAddonNames = installedAddonNames,
-        selectedAddons = settings.streamAutoPlaySelectedAddons,
-        selectedPlugins = settings.streamAutoPlaySelectedPlugins
+        selectedAddons = settings.streamAutoPlaySelectedAddons
     )
 }
 
 /** Identifies a source across fresh, prepared and resolved copies of the same stream. */
 internal fun Stream.sourceFallbackKey(): String =
-    getEffectiveInfoHash()?.lowercase()?.let { hash -> "torrent:$addonName:$hash:${getEffectiveFileIdx() ?: -1}" }
-        ?: getStreamUrl()?.let { url -> "url:$url" }
+    getStreamUrl()?.let { url -> "url:$url" }
         ?: "meta:$addonName:${name.orEmpty()}:${description.orEmpty()}"

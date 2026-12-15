@@ -131,7 +131,7 @@ internal class AudioSyncFallback private constructor(
             url = sourceUrl,
             dataSourceFactory = PlayerPlaybackNetworking.createDataSourceFactory(appContext, runtime.currentHeaders),
             extractorsFactory = DefaultExtractorsFactory(),
-            localEngine = runtime._uiState.value.isTorrentStream || isLoopback(sourceUrl),
+            localEngine = isLoopback(sourceUrl),
         )
         if (player != null) {
             player.addListener(trackListener)

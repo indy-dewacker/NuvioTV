@@ -31,7 +31,7 @@ internal val PlayerRuntimeController.partyKey: String
     get() = partyMediaKey(contentType.orEmpty(), contentId.orEmpty(), currentSeason, currentEpisode)
 
 internal val PlayerRuntimeController.canUseParty: Boolean
-    get() = !contentId.isNullOrBlank() && !contentType.isNullOrBlank() && !contentType.equals("cloud", ignoreCase = true)
+    get() = !contentId.isNullOrBlank() && !contentType.isNullOrBlank()
 
 internal val PlayerRuntimeController.isPartySynced: Boolean
     get() = party.state.value.party?.media?.key == partyKey
@@ -126,8 +126,6 @@ internal fun PlayerRuntimeController.currentPartyMedia(): PartyMedia = PartyMedi
     background = backdrop,
     logo = logo,
     source = PartySource(
-        infoHash = currentInfoHash,
-        fileIdx = currentFileIdx,
         filename = currentFilename,
         videoSize = currentVideoSize,
         bingeGroup = currentStreamBingeGroup,
@@ -136,7 +134,7 @@ internal fun PlayerRuntimeController.currentPartyMedia(): PartyMedia = PartyMedi
 )
 
 internal fun PlayerRuntimeController.currentPartyStream(): PartyStream? {
-    if (isTorrentStream || _uiState.value.isServerStream) return null
+    if (_uiState.value.isServerStream) return null
     val url = currentStreamUrl
     if (!isShareableStreamUrl(url)) return null
     return PartyStream(

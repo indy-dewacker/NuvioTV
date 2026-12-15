@@ -19,13 +19,13 @@ class TrackingBindingsTest {
 
     @Test
     fun `no tracking set binding mentions Simkl`() {
-        assertTrue(setBindings.size > 5)
+        assertTrue(setBindings.size >= 5)
         assertTrue(setBindings.none { it.contains("Simkl", ignoreCase = true) })
     }
 
     @Test
     fun `no tracking set binding mentions MDBList`() {
-        assertTrue(setBindings.size > 5)
+        assertTrue(setBindings.size >= 5)
         assertTrue(setBindings.none { it.contains("MdbList", ignoreCase = true) })
     }
 

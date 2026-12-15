@@ -403,30 +403,12 @@ internal object StreamBadgeMatcher {
     }
 
     private fun badgeMatchCandidates(stream: Stream): List<String> {
-        val resolve = stream.clientResolve
-        val raw = resolve?.stream?.raw
-        val parsed = raw?.parsed
         val candidates = listOfNotNull(
-            raw?.filename,
-            resolve?.filename,
             stream.behaviorHints?.filename,
             stream.behaviorHints?.bingeGroup?.takeIf { it.length <= MAX_BINGE_GROUP_LENGTH },
-            stream.debridCacheStatus?.cachedName,
-            raw?.torrentName,
-            resolve?.torrentName,
             stream.name,
             stream.title,
             stream.description,
-            parsed?.rawTitle,
-            parsed?.parsedTitle,
-            parsed?.resolution,
-            parsed?.quality,
-            parsed?.codec,
-            parsed?.edition,
-            parsed?.audio?.joinToString(" "),
-            parsed?.channels?.joinToString(" "),
-            parsed?.hdr?.joinToString(" "),
-            parsed?.group,
             stream.addonName
         )
             .map { it.replace(WHITESPACE_PATTERN, " ").trim() }

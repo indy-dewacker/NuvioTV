@@ -342,10 +342,6 @@
     <string name="licenses_attributions_nuvio_body">Zdrojový kód a licenční podmínky jsou dostupné v repozitáři projektu. Licencováno pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio používá API TMDB pro metadata filmů a seriálů, artwork, trailery, obsazení, produkční detaily, kolekce a doporučení. Tento produkt používá API TMDB, ale není schválen ani certifikován TMDB.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio se připojuje k Premiumize kvůli ověření účtu, přístupu ke cloudové knihovně, kontrole cache a funkcím cloudového přehrávání. Nuvio není s Premiumize spjaté ani jím podporované.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio se připojuje k TorBox kvůli ověření účtu, přístupu ke cloudové knihovně, kontrole cache a funkcím cloudového přehrávání. Nuvio není s TorBox spjaté ani jím podporované.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio používá API IntroDB pro komunitně poskytované časové značky intra, rekapitulace, titulků a náhledů používané ovládacími prvky přeskočení. Nuvio není spojen ani schválen IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb nekomerční datové sady</string>
@@ -363,9 +359,6 @@
     <string name="settings_content_discovery">Obsah a objevování</string>
     <string name="settings_content_discovery_subtitle">Doplňky, pluginy, katalogy a zdroje objevování</string>
     <string name="settings_content_discovery_addons_subtitle">Spravovat doplňky, pořadí katalogů a kolekce</string>
-    <string name="settings_content_discovery_plugins_subtitle">Spravovat repozitáře a poskytovatele streamů</string>
-    <string name="settings_plugins">Pluginy</string>
-    <string name="settings_plugins_subtitle">Repozitáře a poskytovatelé</string>
     <string name="settings_integration">Integrace</string>
     <string name="settings_playback">Přehrávání</string>
     <string name="settings_network">Rychlost sítě</string>
@@ -394,8 +387,6 @@
     <string name="essential_autoplay_next_episode">Automaticky přehrát další epizodu</string>
     <string name="essential_autoplay_next_episode_subtitle">Po skončení streamu pokračovat další epizodou.</string>
     <string name="external_auto_next_loading">Načítání další epizody…</string>
-    <string name="essential_p2p_streams">P2P streamy</string>
-    <string name="essential_p2p_streams_subtitle">Povolit zdroje streamů typu peer-to-peer.</string>
     <string name="essential_subtitle_language_subtitle">Preferovaný jazyk titulků.</string>
     <string name="essential_audio_language_subtitle">Preferovaný jazyk zvuku.</string>
     <!-- Account / sign-in error messages -->
@@ -476,17 +467,14 @@
     <string name="advanced_remember_last_profile">Pamatovat si poslední profil</string>
     <string name="advanced_remember_last_profile_subtitle">Pamatovat si poslední vybraný profil při spuštění</string>
     <string name="settings_debug">Ladění</string>
-    <string name="settings_plugins_section_subtitle">Spravovat repozitáře, poskytovatele a stavy pluginů</string>
     <string name="settings_account_section_subtitle">Stav účtu a synchronizace</string>
     <string name="account_stat_addons">doplňky</string>
-    <string name="account_stat_plugins">pluginy</string>
     <string name="account_stat_library">knihovna</string>
     <string name="account_stat_progress">postup</string>
     <string name="account_stat_watched">zhlédnuto</string>
     <string name="settings_integrations_section">Integrace</string>
     <string name="settings_tmdb_subtitle">Ovládací prvky obohacení metadat</string>
     <string name="settings_animeskip_subtitle">Časové značky přeskočení intra/outra anime</string>
-    <string name="settings_debrid_subtitle">Experimentální zdroje z cloudových účtů</string>
 
     <string name="playback_title">Nastavení přehrávání</string>
     <string name="playback_subtitle">Konfigurovat možnosti přehrávání videa a titulků</string>
@@ -692,7 +680,6 @@
     <string name="autoplay_threshold_min_sub">Náhradní řešení, když není k dispozici časová značka outra.</string>
     <string name="autoplay_scope_all">Všechny zdroje</string>
     <string name="autoplay_scope_addons">Pouze nainstalované doplňky</string>
-    <string name="autoplay_scope_plugins">Pouze povolené pluginy</string>
     <string name="autoplay_scope">Rozsah zdrojů pro automatické přehrávání</string>
     <string name="autoplay_timeout_title">Časový limit výběru streamu</string>
     <string name="autoplay_timeout_sub">Doba čekání na doplňky před výběrem.</string>
@@ -700,8 +687,6 @@
     <string name="autoplay_timeout_unlimited">Neomezeně</string>
     <string name="autoplay_allowed_addons">Povolené doplňky</string>
     <string name="autoplay_all_addons">Všechny nainstalované doplňky</string>
-    <string name="autoplay_allowed_plugins">Povolené pluginy</string>
-    <string name="autoplay_all_plugins">Všechny povolené pluginy</string>
     <string name="autoplay_regex_placeholder">Není nastaven žádný vzor. Příklad: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Vzor regex</string>
     <string name="autoplay_no_items">Žádné položky nejsou k dispozici</string>
@@ -710,7 +695,6 @@
     <string name="autoplay_mode_regex_desc">Přehrát první zdroj, jehož text odpovídá vašemu vzoru regex.</string>
     <string name="autoplay_scope_all_desc">Automatické přehrávání může používat jak nainstalované doplňky, tak povolené pluginy.</string>
     <string name="autoplay_scope_addons_desc">Automatické přehrávání bere v úvahu pouze streamy pocházející z vašich nainstalovaných doplňků.</string>
-    <string name="autoplay_scope_plugins_desc">Automatické přehrávání bere v úvahu pouze streamy pocházející z povolených pluginů.</string>
     <string name="autoplay_threshold_pct_desc">Zobrazit podle procenta přehrávání, když není k dispozici časová značka outra.</string>
     <string name="autoplay_threshold_min_desc">Zobrazit tolik minut před koncem epizody, když není k dispozici časová značka outra.</string>
     <string name="autoplay_regex_matches">Porovnává se s názvem streamu/titulkem/popisem/doplňkem/url. Příklad: 4K|2160p|Remux</string>
@@ -859,135 +843,10 @@
 
 
 
-    <string name="debrid_title">Připojené služby</string>
-    <string name="debrid_subtitle">Připojte účty pro odkazy a přístup ke knihovně</string>
-    <string name="debrid_experimental_notice">Tyto integrace jsou experimentální a mohou být později zachovány, změněny nebo odstraněny.</string>
-    <string name="debrid_cloud_library">Cloudová knihovna</string>
-    <string name="debrid_cloud_library_description">Procházejte a přehrávejte soubory, které již máte v připojených účtech.</string>
-    <string name="debrid_enable_title">Získávat přehratelné odkazy</string>
-    <string name="debrid_enable_subtitle">Požádat připojenou službu o přehratelné odkazy, pokud je výsledek potřebuje. Toto může položku přidat do dané služby.</string>
-    <string name="debrid_resolve_with">Získávat přes</string>
-    <string name="debrid_resolve_with_description">Vyberte, který připojený účet zpracovává přehratelné odkazy.</string>
-    <string name="debrid_add_key_first">Nejprve připojte účet.</string>
-    <string name="debrid_section_account">Účty</string>
-    <string name="debrid_section_instant_playback">Příprava odkazů</string>
-    <string name="debrid_section_filters">Filtry a řazení</string>
-    <string name="debrid_section_formatting">Formátování</string>
-    <string name="debrid_provider_title">Poskytovatel</string>
-    <string name="debrid_provider_subtitle">Další poskytovatelé budou přidáni později</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Připojte svůj účet Torbox.</string>
-    <string name="debrid_provider_description">Připojte svůj účet %1$s.</string>
-    <string name="debrid_provider_device_description">Propojte svůj účet %1$s v prohlížeči.</string>
-    <string name="debrid_api_key_dialog_title">API klíč %1$s</string>
-    <string name="debrid_api_key_dialog_subtitle">Zadejte svůj API klíč %1$s.</string>
-    <string name="debrid_api_key_dialog_placeholder">Zadejte API klíč %1$s</string>
-    <string name="debrid_dialog_title">API klíč Torbox</string>
-    <string name="debrid_dialog_subtitle">Zadejte svůj API klíč Torbox.</string>
-    <string name="debrid_dialog_placeholder">Zadejte API klíč Torbox</string>
-    <string name="debrid_real_debrid_api_key_title">API token Real-Debrid</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Vyžadováno pro lokální získávání odkazů Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_title">API token Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Zadejte svůj API token Real-Debrid pro Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Zadejte API token Real-Debrid</string>
-    <string name="debrid_not_set">Nenastaveno</string>
-    <string name="debrid_connected">Připojeno</string>
-    <string name="debrid_connect_provider">Připojit %1$s</string>
-    <string name="debrid_disconnect_provider">Odpojit %1$s</string>
     <string name="debrid_disconnect">Odpojit</string>
-    <string name="debrid_device_auth_connected">%1$s je na tomto zařízení připojeno.</string>
-    <string name="debrid_device_auth_starting">Spouštění bezpečného přihlášení...</string>
-    <string name="debrid_device_auth_instructions">Naskenujte QR kód a pro schválení Nuvio zadejte tento kód.</string>
-    <string name="debrid_device_auth_code_copied">Kód zkopírován.</string>
-    <string name="debrid_device_auth_waiting">Čekání na schválení...</string>
-    <string name="debrid_device_auth_failed">Nepodařilo se spustit přihlášení.</string>
-    <string name="debrid_device_auth_missing_configuration">Tento způsob přihlášení není v tomto buildu nastaven.</string>
-    <string name="debrid_device_auth_expired">Platnost tohoto kódu vypršela. Zkuste to znovu.</string>
-    <string name="debrid_key_invalid">Tento API klíč se nepodařilo ověřit.</string>
-    <string name="debrid_invalid_torbox_api_key">Tento API klíč se nepodařilo ověřit.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Tento API klíč se nepodařilo ověřit.</string>
-    <string name="debrid_prepare_instant_playback">Připravit odkazy</string>
-    <string name="debrid_prepare_instant_playback_description">Získat přehratelné odkazy ještě před začátkem přehrávání.</string>
-    <string name="debrid_prepare_stream_count">Počet odkazů k přípravě</string>
-    <string name="debrid_prepare_stream_count_warning">Pokud možno použijte nižší počet. Připojené služby mohou omezovat, kolik odkazů lze za časové období získat. Otevření filmu nebo epizody se může do těchto limitů započítat, i když nestisknete Sledovat, protože odkazy se připravují předem.</string>
-    <string name="debrid_prepare_count_one">1 odkaz</string>
-    <string name="debrid_prepare_count_many">%1$d odkazů</string>
-    <string name="debrid_stream_max_results_title">Max. počet výsledků</string>
-    <string name="debrid_stream_max_results_subtitle">Omezit, kolik zdrojů Direct Debrid se zobrazí.</string>
-    <string name="debrid_stream_max_results_all">Všechny streamy</string>
-    <string name="debrid_stream_max_results_count">%1$d streamů</string>
-    <string name="debrid_stream_sort_title">Řadit výsledky</string>
-    <string name="debrid_stream_sort_subtitle">Vyberte způsob řazení výsledků.</string>
-    <string name="debrid_stream_sort_original">Původní pořadí</string>
-    <string name="debrid_stream_sort_best_quality">Nejlepší kvalita první</string>
-    <string name="debrid_stream_sort_largest">Největší první</string>
-    <string name="debrid_stream_sort_smallest">Nejmenší první</string>
-    <string name="debrid_stream_sort_best_audio">Nejlepší zvuk první</string>
-    <string name="debrid_stream_sort_language">Jazyk první</string>
-    <string name="debrid_stream_sort_default">Původní pořadí</string>
-    <string name="debrid_stream_sort_quality">Nejlepší kvalita první</string>
-    <string name="debrid_stream_sort_size_desc">Největší první</string>
-    <string name="debrid_stream_sort_size_asc">Nejmenší první</string>
-    <string name="debrid_stream_min_quality_title">Minimální kvalita</string>
-    <string name="debrid_stream_min_quality_subtitle">Skrýt zdroje pod vybrané rozlišení.</string>
-    <string name="debrid_stream_min_quality_any">Jakákoli kvalita</string>
-    <string name="debrid_stream_min_quality_720">720p a vyšší</string>
-    <string name="debrid_stream_min_quality_1080">1080p a vyšší</string>
-    <string name="debrid_stream_min_quality_2160">Pouze 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Zobrazit, skrýt nebo vyžadovat zdroje Dolby Vision.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Zobrazit, skrýt nebo vyžadovat zdroje HDR.</string>
-    <string name="debrid_stream_feature_any">Jakékoli</string>
-    <string name="debrid_stream_feature_exclude">Skrýt</string>
-    <string name="debrid_stream_feature_only">Pouze</string>
-    <string name="debrid_stream_codec_title">Kodek</string>
-    <string name="debrid_stream_codec_subtitle">Filtrovat zdroje podle video kodeku.</string>
-    <string name="debrid_stream_codec_any">Jakýkoli kodek</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Limit na rozlišení</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Omezit opakující se výsledky 2160p, 1080p, 720p po seřazení.</string>
-    <string name="debrid_stream_per_quality_limit_title">Limit na kvalitu</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Omezit opakující se výsledky BluRay, WEB-DL, REMUX po seřazení.</string>
-    <string name="debrid_stream_size_range_title">Rozsah velikosti</string>
-    <string name="debrid_stream_size_range_subtitle">Filtrovat streamy podle velikosti souboru.</string>
-    <string name="debrid_stream_resolutions_preferred">Preferovaná rozlišení</string>
-    <string name="debrid_stream_resolutions_required">Vyžadovaná rozlišení</string>
-    <string name="debrid_stream_resolutions_excluded">Vyloučená rozlišení</string>
-    <string name="debrid_stream_qualities_preferred">Preferované kvality</string>
-    <string name="debrid_stream_qualities_required">Vyžadované kvality</string>
-    <string name="debrid_stream_qualities_excluded">Vyloučené kvality</string>
-    <string name="debrid_stream_visual_tags_preferred">Preferované vizuální štítky</string>
-    <string name="debrid_stream_visual_tags_required">Vyžadované vizuální štítky</string>
-    <string name="debrid_stream_visual_tags_excluded">Vyloučené vizuální štítky</string>
-    <string name="debrid_stream_audio_tags_preferred">Preferované zvukové štítky</string>
-    <string name="debrid_stream_audio_tags_required">Vyžadované zvukové štítky</string>
-    <string name="debrid_stream_audio_tags_excluded">Vyloučené zvukové štítky</string>
-    <string name="debrid_stream_channels_preferred">Preferované kanály</string>
-    <string name="debrid_stream_channels_required">Vyžadované kanály</string>
-    <string name="debrid_stream_channels_excluded">Vyloučené kanály</string>
-    <string name="debrid_stream_encodes_preferred">Preferovaná kódování</string>
-    <string name="debrid_stream_encodes_required">Vyžadovaná kódování</string>
-    <string name="debrid_stream_encodes_excluded">Vyloučená kódování</string>
-    <string name="debrid_stream_languages_preferred">Preferované jazyky</string>
-    <string name="debrid_stream_languages_required">Vyžadované jazyky</string>
-    <string name="debrid_stream_languages_excluded">Vyloučené jazyky</string>
-    <string name="debrid_stream_release_groups_required">Vyžadované release groups</string>
-    <string name="debrid_stream_release_groups_excluded">Vyloučené release groups</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Zadejte jednu skupinu na řádek.</string>
 
-    <string name="debrid_formatter_title">Webový editor</string>
-    <string name="debrid_formatter_subtitle">Nastavte zobrazení zdrojů, filtry a řazení z jiného zařízení.</string>
-    <string name="debrid_formatter_configure">Otevřít webový editor</string>
-    <string name="debrid_formatter_reset_title">Obnovit formátování</string>
-    <string name="debrid_formatter_reset_subtitle">Obnovit výchozí formátování zdrojů.</string>
-    <string name="debrid_formatter_qr_instruction">Naskenujte tento QR kód telefonem pro nastavení zdrojů Debrid.</string>
     <string name="settings_stream_badges_section">Styl Fusion</string>
     <string name="settings_stream_size_badges_title">Odznaky velikosti</string>
     <string name="settings_stream_size_badges_description">Zobrazit odznaky velikosti souboru ve výsledcích streamů a panelech zdrojů přehrávače.</string>
@@ -1129,13 +988,11 @@
     <string name="profile_name_placeholder">Název profilu</string>
     <string name="profile_avatar_color">Barva avataru</string>
     <string name="profile_use_primary_addons">Použít doplňky primárního profilu</string>
-    <string name="profile_use_primary_plugins">Použít pluginy primárního profilu</string>
     <string name="profile_creating">Vytváření…</string>
     <string name="profile_create_btn">Vytvořit</string>
     <string name="profile_confirm">Potvrdit</string>
     <string name="profile_delete">Smazat</string>
     <string name="profile_addons">doplňky</string>
-    <string name="profile_plugins">pluginy</string>
     <string name="profile_choose_avatar">Vybrat avatar</string>
     <string name="profile_custom_avatar_web_panel_note">Vlastní URL avatarů lze konfigurovat z webového panelu Nuvio.</string>
     <string name="profile_avatar_none_selected">Není vybrán žádný avatar</string>
@@ -1248,23 +1105,7 @@
     <string name="stream_no_streams">Nenalezeny žádné streamy</string>
     <string name="stream_no_streams_hint">Zkuste nainstalovat více doplňků pro nalezení streamů</string>
     <string name="stream_finding_source">Hledání zdroje streamu</string>
-    <string name="debrid_resolving_stream">Získávání debrid streamu</string>
-    <string name="debrid_stale_stream">Platnost tohoto výsledku Debrid vypršela. Obnovuji streamy.</string>
-    <string name="debrid_missing_api_key">Přidejte API klíč Debrid v Nastavení.</string>
-    <string name="debrid_not_cached">V této službě není uloženo v cache.</string>
-    <string name="debrid_resolution_failed">Tento stream Debrid se nepodařilo získat.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P streamování</string>
-    <string name="p2p_consent_body">Tento stream používá technologii peer-to-peer (P2P). Povolením P2P berete na vědomí a souhlasíte, že:\n\n\u2022 Vaše IP adresa bude viditelná pro ostatní peer v síti\n\u2022 Jste výhradně odpovědní za obsah, ke kterému přistupujete\n\u2022 Potvrzujete, že máte zákonné právo streamovat tento obsah ve vaší jurisdikci\n\u2022 Nuvio nehostuje, nedistribuuje ani nekontroluje žádný P2P obsah\n\u2022 Nuvio nenese žádnou odpovědnost za jakékoli právní důsledky vyplývající z vašeho použití P2P streamování\n\nTuto funkci používáte výhradně na vlastní riziko. P2P lze kdykoli zakázat v Nastavení.</string>
-    <string name="p2p_consent_enable">Povolit P2P</string>
-    <string name="p2p_consent_cancel">Zrušit</string>
-    <string name="settings_p2p_title">P2P streamování</string>
-    <string name="settings_p2p_subtitle">Povolit peer-to-peer (torrent) streamy</string>
-    <string name="settings_p2p_hide_stats_title">Skrýt statistiky torrentu</string>
-    <string name="settings_p2p_hide_stats_subtitle">Skrýt vyrovnávací paměť, seedy, peery a rychlost stahování během načítání a přehrávání</string>
-    <string name="p2p_download_title">Stahování P2P enginu</string>
-    <string name="p2p_download_subtitle">Toto je jednorázové stažení vyžadované pro P2P streamování.</string>
     <string name="stream_type_external">Externí</string>
     <string name="stream_player_picker_title">Jaký přehrávač by měl být použit?</string>
     <string name="stream_player_internal">Interní</string>
@@ -1548,38 +1389,8 @@
     <string name="library_list_edit_dialog_title">Upravit seznam</string>
     <string name="library_sync_btn">Synchronizovat</string>
     <string name="library_syncing_btn">Synchronizace…</string>
-    <string name="cloud_library_connect_action">Připojit účet</string>
-    <string name="cloud_library_connect_message">Připojte účet v nastavení Připojené služby, abyste mohli procházet přehratelné soubory z vaší cloudové knihovny.</string>
-    <string name="cloud_library_connect_title">Není připojen žádný cloudový účet</string>
-    <string name="cloud_library_disabled_action">Otevřít Připojené služby</string>
-    <string name="cloud_library_disabled_message">Zapněte Cloudovou knihovnu v nastavení Připojené služby pro procházení souborů z připojených účtů.</string>
-    <string name="cloud_library_disabled_title">Cloudová knihovna je vypnutá</string>
-    <string name="cloud_library_empty_message">Žádné přehratelné cloudové soubory neodpovídají aktuálním filtrům.</string>
-    <string name="cloud_library_empty_title">Zatím tu nic není</string>
-    <string name="cloud_library_file_picker_title">Vyberte soubor k přehrání</string>
-    <string name="cloud_library_load_failed">Cloudovou knihovnu %1$s se nepodařilo načíst</string>
-    <string name="cloud_library_no_files_message">Tato položka neobsahuje žádný přehratelný video soubor.</string>
-    <string name="cloud_library_no_files_title">Žádné přehratelné soubory</string>
-    <string name="cloud_library_no_playable_files">Žádné přehratelné soubory</string>
-    <string name="cloud_library_one_playable_file">1 přehratelný soubor</string>
-    <string name="cloud_library_opening">Otevírání\u2026</string>
-    <string name="cloud_library_play_failed">Tento cloudový soubor se nepodařilo přehrát.</string>
-    <string name="cloud_library_play_file">Přehrát soubor</string>
-    <string name="cloud_library_playable_file_count">%1$d přehratelných souborů</string>
-    <string name="cloud_library_provider_all">Vše</string>
-    <string name="cloud_library_refresh">Obnovit cloudovou knihovnu</string>
-    <string name="cloud_library_select_provider">Vybrat poskytovatele</string>
-    <string name="cloud_library_select_type">Vybrat typ</string>
-    <string name="cloud_library_status_ready">Připraveno k přehrání</string>
-    <string name="cloud_library_type_all">Vše</string>
-    <string name="cloud_library_type_torrents">Torrenty</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Soubory</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">Cloudová knihovna není pro %1$s dostupná.</string>
-    <string name="cloud_library_error_disabled">Cloudová knihovna je vypnutá.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Načítání…</string>
@@ -1653,51 +1464,6 @@
     <string name="sync_claim_pin_placeholder">Zadejte PIN</string>
     <string name="sync_claim_linking">Propojování…</string>
 
-    <string name="plugin_readonly_notice">Používá pluginy primárního profilu a nelze je změnit</string>
-    <string name="plugin_repositories_section">Repozitáře (%1$d)</string>
-    <string name="plugin_providers_section">Poskytovatelé (%1$d)</string>
-    <string name="plugin_title">Pluginy</string>
-    <string name="plugin_subtitle">Spravovat místní scrapers a poskytovatele</string>
-    <string name="plugin_enable_plugins_title">Globálně zapnout poskytovatele pluginů</string>
-    <string name="plugin_enable_plugins_subtitle">Používat poskytovatele pluginů při vyhledávání streamů</string>
-    <string name="plugin_group_by_repository_title">Seskupit poskytovatele pluginů podle repozitáře</string>
-    <string name="plugin_group_by_repository_subtitle">Ve Streamech zobrazit jednoho poskytovatele na repozitář místo jednoho na zdroj</string>
-    <string name="plugin_add_repository">Přidat repozitář</string>
-    <string name="plugin_add_btn">Přidat</string>
-    <string name="plugin_manage_from_phone_title">Spravovat z telefonu</string>
-    <string name="plugin_manage_from_phone_subtitle">Naskenujte QR kód pro přidání nebo odebrání repozitářů z telefonu</string>
-    <string name="plugin_qr_instruction">Naskenujte telefonem pro správu repozitářů</string>
-    <string name="plugin_qr_close">Zavřít</string>
-    <string name="plugin_confirm_title">Potvrdit změny repozitáře</string>
-    <string name="plugin_confirm_subtitle">Následující změny byly provedeny z vašeho telefonu:</string>
-    <string name="plugin_confirm_added">Přidáno:</string>
-    <string name="plugin_confirm_removed">Odebráno:</string>
-    <string name="plugin_confirm_no_changes">Nebyly zjištěny žádné změny</string>
-    <string name="plugin_confirm_total">Celkem repozitářů: %1$d</string>
-    <string name="plugin_confirm_reject">Odmítnout</string>
-    <string name="plugin_confirm_confirm">Potvrdit</string>
-    <string name="plugin_url_or_short_code_placeholder">URL nebo krátký kód</string>
-    <string name="plugin_diagnostics_collapse">Diagnostika (klepnutím sbalit)</string>
-    <string name="plugin_diagnostics_expand">Diagnostika (klepnutím rozbalit)</string>
-    <string name="plugin_risky_enable_title">Povolit poskytovatele?</string>
-    <string name="plugin_risky_enable_message">%1$s je známo, že způsobuje pády u některého obsahu. Přesto povolit?</string>
-    <string name="plugin_risky_enable_cancel">Zrušit</string>
-    <string name="plugin_risky_enable_confirm">Povolit</string>
-    <string name="plugin_updated_format">Aktualizováno: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Výsledky testu (%1$d streamů)</string>
-    <string name="plugin_and_more">... a %1$d dalších</string>
-    <string name="plugin_providers_count">%1$d poskytovatelů</string>
-    <string name="plugin_enabled">Povoleno</string>
-    <string name="plugin_disabled">Zakázáno</string>
-    <string name="plugin_no_repos">Zatím nebyly přidány žádné repozitáře.\nPro začátek přidejte repozitář.</string>
-    <string name="plugin_error_invalid_url">Zadejte prosím platnou URL</string>
-    <string name="plugin_error_add_repo">Nepodařilo se přidat repozitář: %1$s</string>
-    <string name="plugin_error_refresh">Nepodařilo se obnovit: %1$s</string>
-    <string name="plugin_error_test">Test selhal: %1$s</string>
-    <string name="plugin_test_no_results">Nebyly nalezeny žádné výsledky</string>
-    <string name="plugin_test_found_streams">Nalezeno %1$d streamů</string>
-    <string name="plugin_version">Verze %1$s</string>
 
     <string name="profile_selection_title">Kdo se dívá?</string>
     <string name="profile_selection_subtitle">Vyberte profil pro pokračování</string>
@@ -1803,9 +1569,6 @@
     <string name="error_server_ports_unavailable">Nepodařilo se spustit server. Všechny porty jsou obsazeny.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Přidáno %1$s s %2$d poskytovateli</string>
-    <string name="plugin_repo_removed">Repozitář odebrán</string>
-    <string name="plugin_repo_refreshed">Repozitář obnoven</string>
 
 
 
@@ -1822,7 +1585,6 @@
     <string name="home_error_no_catalog_addons">Nejsou nainstalovány žádné katalogové doplňky</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">Nepodařilo se spustit torrent: %1$s</string>
 
     <!-- Playback subtitle settings -->
 
@@ -2157,11 +1919,6 @@
     <string name="playback_player_internal_desc">Použít vestavěný přehrávač NuvioTV</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seedů · %2$d peerů</string>
-    <string name="player_torrent_buffered_status">%1$s načteno v bufferu · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peerů · %2$d seedů · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Připojování k peerům…</string>
     <string name="player_track_audio_fallback">Zvuk %1$d</string>
     <string name="player_track_subtitle_fallback">Titulky %1$d</string>
 
@@ -2177,7 +1934,6 @@
     <string name="player_error_initialize_failed">Nepodařilo se inicializovat přehrávač</string>
     <string name="player_error_mpv_surface_failed">Nepodařilo se inicializovat plochu libmpv</string>
     <string name="player_error_mpv_playback_failed">Nepodařilo se inicializovat přehrávání libmpv</string>
-    <string name="player_error_torrent">Chyba torrentu: %1$s</string>
     <string name="player_error_playback_fallback">Chyba přehrávání</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">V tomto souboru nebyly nalezeny žádné řádky titulků.</string>
@@ -2263,8 +2019,6 @@
     <!-- Torrent service / TorrServer binary errors -->
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">Spouštění P2P jádra…</string>
-    <string name="player_torrent_rebuffer_status">%1$s v bufferu</string>
     <string name="player_stream_error_invalid_external_url">Neplatná externí URL</string>
     <string name="player_stream_error_open_external_link_failed">Externí odkaz se nepodařilo otevřít</string>
     <string name="player_stream_error_invalid_url">Neplatná URL streamu</string>
@@ -2301,65 +2055,8 @@
     <string name="watchlist_added">Přidáno do watchlistu</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Preferovaná rozlišení</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Vybraná rozlišení seřadit první, ve výchozím pořadí.</string>
-    <string name="debrid_picker_required_resolutions_title">Vyžadovaná rozlišení</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Zobrazit pouze vybraná rozlišení.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Vyloučená rozlišení</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Skrýt vybraná rozlišení.</string>
-    <string name="debrid_picker_preferred_qualities_title">Preferované kvality</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Vybrané kvality seřadit první, ve výchozím pořadí.</string>
-    <string name="debrid_picker_required_qualities_title">Vyžadované kvality</string>
-    <string name="debrid_picker_required_qualities_subtitle">Zobrazit pouze vybrané kvality zdroje.</string>
-    <string name="debrid_picker_excluded_qualities_title">Vyloučené kvality</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Skrýt vybrané kvality zdroje.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Preferované vizuální štítky</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Seřadit štítky DV, HDR, 10bit, IMAX a podobné.</string>
-    <string name="debrid_picker_required_visual_tags_title">Vyžadované vizuální štítky</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Vyžadovat štítky DV, HDR, 10bit, IMAX, SDR a podobné.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Vyloučené vizuální štítky</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Skrýt štítky DV, HDR, 10bit, 3D a podobné.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Preferované zvukové štítky</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Seřadit štítky Atmos, TrueHD, DTS, AAC a podobné.</string>
-    <string name="debrid_picker_required_audio_tags_title">Vyžadované zvukové štítky</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Vyžadovat štítky Atmos, TrueHD, DTS, AAC a podobné.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Vyloučené zvukové štítky</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Skrýt vybrané zvukové štítky.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Preferované kanály</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Preferovaná uspořádání kanálů seřadit první.</string>
-    <string name="debrid_picker_required_audio_channels_title">Vyžadované kanály</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Zobrazit pouze vybraná uspořádání kanálů.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Vyloučené kanály</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Skrýt vybraná uspořádání kanálů.</string>
-    <string name="debrid_picker_preferred_encodes_title">Preferovaná kódování</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Seřadit kódování AV1, HEVC, AVC a podobná první.</string>
-    <string name="debrid_picker_required_encodes_title">Vyžadovaná kódování</string>
-    <string name="debrid_picker_required_encodes_subtitle">Vyžadovat kódování AV1, HEVC, AVC a podobná.</string>
-    <string name="debrid_picker_excluded_encodes_title">Vyloučená kódování</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Skrýt vybraná kódování.</string>
-    <string name="debrid_picker_preferred_languages_title">Preferované jazyky</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Preferované jazyky zvuku seřadit první.</string>
-    <string name="debrid_picker_required_languages_title">Vyžadované jazyky</string>
-    <string name="debrid_picker_required_languages_subtitle">Zobrazit pouze streamy s vybranými jazyky.</string>
-    <string name="debrid_picker_excluded_languages_title">Vyloučené jazyky</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Skrýt streamy, kde jsou vyloučeny všechny jazyky.</string>
-    <string name="debrid_picker_required_release_groups_title">Vyžadované release groups</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Zobrazit pouze vybrané release groups.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Vyloučené release groups</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Skrýt vybrané release groups.</string>
 
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Jakýkoli</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">Vybrán %d</item>
-        <item quantity="few">Vybrány %d</item>
-        <item quantity="many">Vybráno %d</item>
-        <item quantity="other">Vybráno %d</item>
-    </plurals>
-    <string name="debrid_size_range_any">Jakákoli</string>
-    <string name="debrid_size_range_up_to">Do %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Neznámý</string>
@@ -2369,23 +2066,6 @@
     <string name="external_playback_channel_description">Udržuje aplikaci aktivní během přehrávání v externím přehrávači</string>
 
     <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Nastavení Direct Debrid</string>
-    <string name="web_debrid_intro_title">Přizpůsobit streamy Debrid</string>
-    <string name="web_debrid_intro_copy">Upravte popisky streamů, filtry a řazení použité pro výsledky Direct Debrid.</string>
-    <string name="web_debrid_tab_formatter">Formátovač</string>
-    <string name="web_debrid_tab_rules">Filtry a řazení</string>
-    <string name="web_debrid_template_fields">Pole šablony</string>
-    <string name="web_debrid_name_template">Šablona názvu</string>
-    <string name="web_debrid_description_template">Šablona popisu</string>
-    <string name="web_debrid_error_templates_required">Obě šablony jsou povinné</string>
-    <string name="web_debrid_stream_rules">Pravidla streamu</string>
-    <string name="web_debrid_per_resolution">Na rozlišení</string>
-    <string name="web_debrid_per_quality">Na kvalitu</string>
-    <string name="web_debrid_min_size_gb">Min. velikost GB</string>
-    <string name="web_debrid_max_size_gb">Max. velikost GB</string>
-    <string name="web_debrid_restore_default">Obnovit výchozí</string>
-    <string name="web_debrid_save_settings">Uložit nastavení</string>
-    <string name="web_debrid_status_load_error">Nastavení Debrid se nepodařilo načíst</string>
 
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Ukládání…</string>

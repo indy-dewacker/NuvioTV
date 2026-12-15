@@ -10,7 +10,6 @@ class CurrentStreamIndexTest {
         name: String? = "1080P WEB-DL ★★★★★",
         description: String? = "Release A",
         url: String? = "https://addon.example/new-token",
-        infoHash: String? = null,
         addonName: String = "AIOStreams",
         filename: String? = null
     ) = Stream(
@@ -19,8 +18,6 @@ class CurrentStreamIndexTest {
         description = description,
         url = url,
         ytId = null,
-        infoHash = infoHash,
-        fileIdx = null,
         externalUrl = null,
         behaviorHints = filename?.let { hints(it) },
         addonName = addonName,
@@ -29,7 +26,6 @@ class CurrentStreamIndexTest {
 
     private fun find(
         streams: List<Stream>,
-        infoHash: String? = null,
         addonName: String? = "AIOStreams",
         url: String? = "https://addon.example/old-token",
         name: String? = "1080P WEB-DL ★★★★★",
@@ -37,8 +33,6 @@ class CurrentStreamIndexTest {
         filename: String? = null
     ) = findCurrentStreamIndex(
         streams = streams,
-        currentStreamInfoHash = infoHash,
-        currentStreamFileIdx = null,
         currentStreamAddonName = addonName,
         currentStreamUrl = url,
         currentStreamName = name,

@@ -107,7 +107,6 @@ import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.ui.components.TrackingAddonConsentDialog
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.screens.settings.BuiltInUsenetNoticeDialog
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.util.contentTextDirection
 import androidx.lifecycle.Lifecycle
@@ -133,10 +132,6 @@ private sealed interface AddonRow {
 
     data class Installed(val addon: Addon) : AddonRow {
         override val key: String get() = addon.baseUrl
-    }
-
-    data class BuiltInUsenet(val usenet: BuiltInUsenetRow) : AddonRow {
-        override val key: String get() = BUILT_IN_USENET_KEY
     }
 }
 
@@ -252,7 +247,6 @@ fun AddonManagerScreen(
     val deleteDialogFocusRequester = remember { FocusRequester() }
     var isEditing by remember { mutableStateOf(false) }
     var addonUrlPendingDeletion by remember { mutableStateOf<String?>(null) }
-    var usenetNotice by remember { mutableStateOf(false) }
     var pendingDeleteFocusRestore by remember { mutableStateOf<AddonDeleteFocusRestore?>(null) }
     var restoreManageFromPhoneFocus by remember { mutableStateOf(false) }
     var hasHandledInitialFocusState by remember { mutableStateOf(false) }
@@ -389,7 +383,6 @@ fun AddonManagerScreen(
                             preferredTargetUrl = restore.targetAddonUrl,
                             deletedIndex = restore.deletedIndex
                         )?.let(::toggleFocusRequesterFor)
-                            ?: currentState.builtInUsenet?.let { toggleFocusRequesterFor(BUILT_IN_USENET_KEY) }
                             ?: refreshAddonsFocusRequester
                     }
                 }
@@ -481,7 +474,6 @@ fun AddonManagerScreen(
                 preferredTargetUrl = restore.targetAddonUrl,
                 deletedIndex = restore.deletedIndex
             )?.let(::toggleFocusRequesterFor)
-                ?: uiState.builtInUsenet?.let { toggleFocusRequesterFor(BUILT_IN_USENET_KEY) }
                 ?: refreshAddonsFocusRequester
         null -> null
     }
@@ -489,13 +481,7 @@ fun AddonManagerScreen(
     val addonOrderScrollState = rememberScrollState()
     val addonOrderKeys = uiState.addonOrderKeys
     val addonsByUrl = remember(uiState.installedAddons) { uiState.installedAddons.associateBy { it.baseUrl } }
-    val addonRows = addonOrderKeys.mapNotNull { key ->
-        if (key == BUILT_IN_USENET_KEY) {
-            uiState.builtInUsenet?.let(AddonRow::BuiltInUsenet)
-        } else {
-            addonsByUrl[key]?.let(AddonRow::Installed)
-        }
-    }
+    val addonRows = addonOrderKeys.mapNotNull { key -> addonsByUrl[key]?.let(AddonRow::Installed) }
     val addonOrderMovingIndex = uiState.movingAddonKey?.let(addonOrderKeys::indexOf) ?: -1
     val canReorderAddons = !viewModel.isReadOnly && !isEssential && addonOrderKeys.size > 1
 
@@ -765,22 +751,6 @@ fun AddonManagerScreen(
             val actionsEnabled = uiState.movingAddonKey == null || isMoving
             val toggleFocusRequester = if (viewModel.isReadOnly) null else toggleFocusRequesterFor(key)
             when (row) {
-                is AddonRow.BuiltInUsenet -> BuiltInUsenetCard(
-                    enabled = row.usenet.enabled,
-                    customName = row.usenet.customName,
-                    isMoving = isMoving,
-                    canMove = canReorderAddons,
-                    actionsEnabled = actionsEnabled,
-                    onStartMove = onStartMove,
-                    onConfirmMove = onConfirmMove,
-                    onEnabledChange = { enabled ->
-                        if (enabled && !row.usenet.firstUseAccepted) usenetNotice = true
-                        else viewModel.setBuiltInUsenetEnabled(enabled)
-                    },
-                    isReadOnly = viewModel.isReadOnly,
-                    showReorder = !isEssential,
-                    toggleFocusRequester = toggleFocusRequester
-                )
                 is AddonRow.Installed -> AddonCard(
                     addon = row.addon,
                     isMoving = isMoving,
@@ -835,16 +805,6 @@ fun AddonManagerScreen(
                     )
                 }
             }
-        }
-
-        if (usenetNotice) {
-            BuiltInUsenetNoticeDialog(
-                onTurnOn = {
-                    viewModel.setBuiltInUsenetEnabled(true)
-                    usenetNotice = false
-                },
-                onDismiss = { usenetNotice = false }
-            )
         }
 
         addonUrlPendingDeletion?.let { addonUrl ->
@@ -1900,87 +1860,5 @@ private fun AddonReorderButton(
             imageVector = Icons.Default.Reorder,
             contentDescription = stringResource(R.string.cd_reorder)
         )
-    }
-}
-
-/** Built-in Usenet among the addons: its place sets where its results are listed. It has nothing to remove. */
-@OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
-@Composable
-private fun BuiltInUsenetCard(
-    modifier: Modifier = Modifier,
-    enabled: Boolean,
-    customName: String,
-    isMoving: Boolean,
-    canMove: Boolean,
-    actionsEnabled: Boolean,
-    onStartMove: () -> Unit,
-    onConfirmMove: () -> Unit,
-    onEnabledChange: (Boolean) -> Unit,
-    isReadOnly: Boolean,
-    showReorder: Boolean,
-    toggleFocusRequester: FocusRequester?
-) {
-    val title = customName.ifBlank { stringResource(R.string.usenet_builtin_addon_title) }
-    val cardColor by animateColorAsState(
-        targetValue = if (isMoving) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-        animationSpec = com.nuvio.tv.ui.theme.NuvioMotion.focusTween(),
-        label = "builtInUsenetCardColor",
-    )
-    val cardBorder = if (isMoving) BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.FocusRing) else null
-    val internalToggleFocusRequester = remember { FocusRequester() }
-    val effectiveToggleFocusRequester = toggleFocusRequester ?: internalToggleFocusRequester
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .animateContentSize()
-            .then(if (isReadOnly) Modifier else Modifier.focusProperties { enter = { effectiveToggleFocusRequester } }),
-        colors = CardDefaults.cardColors(containerColor = cardColor),
-        shape = RoundedCornerShape(NuvioTheme.radii.md),
-        border = cardBorder
-    ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = NuvioTheme.colors.TextPrimary
-                    )
-                    if (!enabled) {
-                        Text(
-                            text = stringResource(R.string.addons_badge_disabled),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = NuvioTheme.colors.TextSecondary
-                        )
-                    }
-                }
-                if (!isReadOnly) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        AddonEnabledToggle(
-                            enabled = enabled,
-                            label = stringResource(R.string.cd_enable_addon, title),
-                            focusRequester = effectiveToggleFocusRequester,
-                            onToggle = { if (actionsEnabled && !isMoving) onEnabledChange(!enabled) }
-                        )
-                        if (showReorder) {
-                            AddonReorderButton(isMoving, canMove && actionsEnabled, onStartMove, onConfirmMove)
-                        }
-                    }
-                }
-            }
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
-            Text(
-                text = stringResource(R.string.usenet_builtin_addon_desc),
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextSecondary
-            )
-        }
     }
 }

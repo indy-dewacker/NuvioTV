@@ -418,10 +418,6 @@
     <string name="licenses_attributions_nuvio_body">Source code and license terms are available in the project repository. Licensed under the GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio uses the TMDB API for movie and TV metadata, artwork, trailers, cast, production details, collections, and recommendations. This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio connects to Premiumize for account authentication, cloud library access, cache checks, and cloud playback features. Nuvio is not affiliated with or endorsed by Premiumize.</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio connects to TorBox for account authentication, cloud library access, cache checks, and cloud playback features. Nuvio is not affiliated with or endorsed by TorBox.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio uses the IntroDB API for community-provided intro, recap, credits, and preview timestamps used by skip controls. Nuvio is not affiliated with or endorsed by IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -439,9 +435,6 @@
     <string name="settings_content_discovery">Content &amp; Discovery</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, catalogs, and discovery sources</string>
     <string name="settings_content_discovery_addons_subtitle">Manage add-ons, catalog order, and collections</string>
-    <string name="settings_content_discovery_plugins_subtitle">Manage repositories and stream providers</string>
-    <string name="settings_plugins">Plugins</string>
-    <string name="settings_plugins_subtitle">Repositories and providers</string>
     <string name="settings_integration">Integrations</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_tracking_title">Tracking</string>
@@ -500,8 +493,6 @@
     <string name="essential_autoplay_next_episode">Auto-play next episode</string>
     <string name="essential_autoplay_next_episode_subtitle">Continue to the next episode after a stream finishes.</string>
     <string name="external_auto_next_loading">Loading next episode…</string>
-    <string name="essential_p2p_streams">P2P streams</string>
-    <string name="essential_p2p_streams_subtitle">Allow peer-to-peer stream sources.</string>
     <string name="essential_subtitle_language_subtitle">Preferred subtitle language.</string>
     <string name="essential_audio_language_subtitle">Preferred audio language.</string>
     <!-- Account / sign-in error messages -->
@@ -593,10 +584,8 @@
     <string name="advanced_confirm_exit_subtitle">Fully terminate the app and free memory when exiting. Requires pressing back twice to confirm.</string>
     <string name="confirm_exit_toast">Press back again to exit</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_plugins_section_subtitle">Manage repositories, providers, and plugin states</string>
     <string name="settings_account_section_subtitle">Account and sync status</string>
     <string name="account_stat_addons">addons</string>
-    <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">library</string>
     <string name="account_stat_progress">progress</string>
     <string name="account_stat_watched">watched</string>
@@ -604,8 +593,6 @@
     <string name="settings_integrations_section_subtitle">Manage available integrations</string>
     <string name="settings_tmdb_subtitle">Metadata enrichment controls</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro skip timestamps</string>
-    <string name="settings_debrid_subtitle">Experimental cloud account sources</string>
-    <string name="settings_usenet_subtitle">Providers, indexers, playback and diagnostics</string>
 
     <string name="playback_title">Playback Settings</string>
     <string name="playback_subtitle">Configure video playback and subtitle options</string>
@@ -942,7 +929,6 @@
     <string name="autoplay_threshold_min_sub">Fallback when no outro timestamp exists.</string>
     <string name="autoplay_scope_all">All sources</string>
     <string name="autoplay_scope_addons">Installed addons only</string>
-    <string name="autoplay_scope_plugins">Enabled plugins only</string>
     <string name="autoplay_scope">Auto-play Source Scope</string>
     <string name="autoplay_timeout_title">Stream Selection Timeout</string>
     <string name="autoplay_timeout_sub">Wait time for addons before selecting.</string>
@@ -950,8 +936,6 @@
     <string name="autoplay_timeout_unlimited">Unlimited</string>
     <string name="autoplay_allowed_addons">Allowed Addons</string>
     <string name="autoplay_all_addons">All installed addons</string>
-    <string name="autoplay_allowed_plugins">Allowed Plugins</string>
-    <string name="autoplay_all_plugins">All enabled plugins</string>
     <string name="autoplay_regex_placeholder">No pattern set. Example: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex Pattern</string>
     <string name="autoplay_no_items">No items available</string>
@@ -960,7 +944,6 @@
     <string name="autoplay_mode_regex_desc">Play first source whose text matches your regex pattern.</string>
     <string name="autoplay_scope_all_desc">Auto-play can use both installed addons and enabled plugins.</string>
     <string name="autoplay_scope_addons_desc">Auto-play only considers streams coming from your installed addons.</string>
-    <string name="autoplay_scope_plugins_desc">Auto-play only considers streams coming from enabled plugins.</string>
     <string name="autoplay_threshold_pct_desc">Show by playback percent when no outro timestamp is available.</string>
     <string name="autoplay_threshold_min_desc">Show this many minutes before episode end when no outro timestamp is available.</string>
     <string name="autoplay_regex_matches">Matches against stream name/title/description/addon/url. Example: 4K|2160p|Remux</string>
@@ -1222,137 +1205,10 @@
 
 
 
-    <string name="debrid_title">Connected Services</string>
-    <string name="debrid_subtitle">Connect accounts for links and library access</string>
-    <string name="debrid_experimental_notice">These integrations are experimental and may be kept, changed, or removed later.</string>
-    <string name="debrid_cloud_library">Cloud library</string>
-    <string name="debrid_cloud_library_description">Browse and play files already in your connected accounts.</string>
-    <string name="debrid_enable_title">Resolve playable links</string>
-    <string name="debrid_enable_subtitle">Ask a connected service for playable links when a result needs it. This may add the item to that service.</string>
-    <string name="debrid_resolve_with">Resolve with</string>
-    <string name="debrid_resolve_with_description">Choose which connected account handles playable links.</string>
-    <string name="debrid_add_key_first">Connect an account first.</string>
-    <string name="debrid_section_account">Accounts</string>
-    <string name="debrid_section_instant_playback">Link Preparation</string>
-    <string name="debrid_section_filters">Filters &amp; Sorting</string>
-    <string name="debrid_section_formatting">Formatting</string>
-    <string name="debrid_provider_title">Provider</string>
-    <string name="debrid_provider_subtitle">Additional providers will be added later</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Connect your Torbox account.</string>
-    <string name="debrid_provider_description">Connect your %1$s account.</string>
-    <string name="debrid_provider_device_description">Link your %1$s account in the browser.</string>
-    <string name="debrid_api_key_dialog_title">%1$s API Key</string>
-    <string name="debrid_api_key_dialog_subtitle">Enter your %1$s API key.</string>
-    <string name="debrid_api_key_dialog_placeholder">Enter %1$s API key</string>
-    <string name="debrid_dialog_title">Torbox API Key</string>
-    <string name="debrid_dialog_subtitle">Enter your Torbox API key.</string>
-    <string name="debrid_dialog_placeholder">Enter Torbox API key</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API Token</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Required for local Real-Debrid link resolution</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API Token</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Enter your Real-Debrid API token for Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Enter Real-Debrid API token</string>
-    <string name="debrid_not_set">Not set</string>
-    <string name="debrid_connected">Connected</string>
-    <string name="debrid_connect_provider">Connect %1$s</string>
-    <string name="debrid_disconnect_provider">Disconnect %1$s</string>
     <string name="debrid_disconnect">Disconnect</string>
-    <string name="debrid_device_auth_connected">%1$s is connected on this device.</string>
-    <string name="debrid_device_auth_starting">Starting secure sign-in...</string>
-    <string name="debrid_device_auth_instructions">Scan the QR and enter this code to approve Nuvio.</string>
-    <string name="debrid_device_auth_code_copied">Code copied.</string>
-    <string name="debrid_device_auth_waiting">Waiting for approval...</string>
-    <string name="debrid_device_auth_failed">Could not start sign-in.</string>
-    <string name="debrid_device_auth_missing_configuration">This sign-in method is not configured in this build.</string>
-    <string name="debrid_device_auth_expired">This code expired. Try again.</string>
-    <string name="debrid_key_invalid">Could not validate this API key.</string>
-    <string name="debrid_invalid_torbox_api_key">Could not validate this API key.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Could not validate this API key.</string>
-    <string name="debrid_prepare_instant_playback">Prepare links</string>
-    <string name="debrid_prepare_instant_playback_description">Resolve playable links before playback starts.</string>
-    <string name="debrid_prepare_stream_count">Links to prepare</string>
-    <string name="debrid_prepare_stream_count_warning">Use a lower count when possible. Connected services may rate-limit how many links can be resolved in a time period. Opening a movie or episode can count toward those limits even if you do not press Watch, because the links are prepared ahead of time.</string>
-    <string name="debrid_prepare_count_one">1 link</string>
-    <string name="debrid_prepare_count_many">%1$d links</string>
-    <string name="debrid_stream_max_results_title">Max results</string>
-    <string name="debrid_stream_max_results_subtitle">Limit how many Direct Debrid sources appear.</string>
-    <string name="debrid_stream_max_results_all">All streams</string>
-    <string name="debrid_stream_max_results_count">%1$d streams</string>
-    <string name="debrid_stream_sort_title">Sort results</string>
-    <string name="debrid_stream_sort_subtitle">Choose how results are ordered.</string>
-    <string name="debrid_stream_sort_original">Original order</string>
-    <string name="debrid_stream_sort_best_quality">Best quality first</string>
-    <string name="debrid_stream_sort_largest">Largest first</string>
-    <string name="debrid_stream_sort_smallest">Smallest first</string>
-    <string name="debrid_stream_sort_best_audio">Best audio first</string>
-    <string name="debrid_stream_sort_language">Language first</string>
-    <string name="debrid_stream_sort_default">Original order</string>
-    <string name="debrid_stream_sort_quality">Best quality first</string>
-    <string name="debrid_stream_sort_size_desc">Largest first</string>
-    <string name="debrid_stream_sort_size_asc">Smallest first</string>
-    <string name="debrid_stream_min_quality_title">Minimum quality</string>
-    <string name="debrid_stream_min_quality_subtitle">Hide sources below the selected resolution.</string>
-    <string name="debrid_stream_min_quality_any">Any quality</string>
-    <string name="debrid_stream_min_quality_720">720p and above</string>
-    <string name="debrid_stream_min_quality_1080">1080p and above</string>
-    <string name="debrid_stream_min_quality_2160">4K only</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Show, hide, or require Dolby Vision sources.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Show, hide, or require HDR sources.</string>
-    <string name="debrid_stream_feature_any">Any</string>
-    <string name="debrid_stream_feature_exclude">Hide</string>
-    <string name="debrid_stream_feature_only">Only</string>
-    <string name="debrid_stream_codec_title">Codec</string>
-    <string name="debrid_stream_codec_subtitle">Filter sources by video codec.</string>
-    <string name="debrid_stream_codec_any">Any codec</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
-    <string name="debrid_stream_per_resolution_limit_title">Per resolution limit</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">Cap repeated 2160p, 1080p, 720p results after sorting.</string>
-    <string name="debrid_stream_per_quality_limit_title">Per quality limit</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">Cap repeated BluRay, WEB-DL, REMUX results after sorting.</string>
-    <string name="debrid_stream_size_range_title">Size range</string>
-    <string name="debrid_stream_size_range_subtitle">Filter streams by file size.</string>
-    <string name="debrid_stream_resolutions_preferred">Preferred resolutions</string>
-    <string name="debrid_stream_resolutions_required">Required resolutions</string>
-    <string name="debrid_stream_resolutions_excluded">Excluded resolutions</string>
-    <string name="debrid_stream_qualities_preferred">Preferred qualities</string>
-    <string name="debrid_stream_qualities_required">Required qualities</string>
-    <string name="debrid_stream_qualities_excluded">Excluded qualities</string>
-    <string name="debrid_stream_visual_tags_preferred">Preferred visual tags</string>
-    <string name="debrid_stream_visual_tags_required">Required visual tags</string>
-    <string name="debrid_stream_visual_tags_excluded">Excluded visual tags</string>
-    <string name="debrid_stream_audio_tags_preferred">Preferred audio tags</string>
-    <string name="debrid_stream_audio_tags_required">Required audio tags</string>
-    <string name="debrid_stream_audio_tags_excluded">Excluded audio tags</string>
-    <string name="debrid_stream_channels_preferred">Preferred channels</string>
-    <string name="debrid_stream_channels_required">Required channels</string>
-    <string name="debrid_stream_channels_excluded">Excluded channels</string>
-    <string name="debrid_stream_encodes_preferred">Preferred encodes</string>
-    <string name="debrid_stream_encodes_required">Required encodes</string>
-    <string name="debrid_stream_encodes_excluded">Excluded encodes</string>
-    <string name="debrid_stream_languages_preferred">Preferred languages</string>
-    <string name="debrid_stream_languages_required">Required languages</string>
-    <string name="debrid_stream_languages_excluded">Excluded languages</string>
-    <string name="debrid_stream_release_groups_required">Required release groups</string>
-    <string name="debrid_stream_release_groups_excluded">Excluded release groups</string>
-    <string name="debrid_stream_release_groups_input_subtitle">Enter one group per line.</string>
 
-    <string name="debrid_formatter_title">Web editor</string>
-    <string name="debrid_formatter_subtitle">Configure source display, filters, and sorting from another device.</string>
-    <string name="debrid_formatter_configure">Open web editor</string>
-    <string name="debrid_formatter_reset_title">Reset formatting</string>
-    <string name="debrid_formatter_reset_subtitle">Restore default source formatting.</string>
-    <string name="debrid_format_server_results">Use for media servers</string>
-    <string name="debrid_format_server_results_description">Show media server results with these templates instead of their usual details.</string>
-    <string name="debrid_formatter_qr_instruction">Scan this QR code on your phone to configure Debrid source settings.</string>
     <string name="settings_stream_badges_section">Fusion Style</string>
     <string name="settings_stream_size_badges_title">Size badges</string>
     <string name="settings_stream_size_badges_description">Show file size badges in stream results and player source panels.</string>
@@ -1506,13 +1362,11 @@
     <string name="profile_name_placeholder">Profile name</string>
     <string name="profile_avatar_color">Avatar Color</string>
     <string name="profile_use_primary_addons">Use primary profile\'s addons</string>
-    <string name="profile_use_primary_plugins">Use primary profile\'s plugins</string>
     <string name="profile_creating">Creating\u2026</string>
     <string name="profile_create_btn">Create</string>
     <string name="profile_confirm">Confirm</string>
     <string name="profile_delete">Delete</string>
     <string name="profile_addons">addons</string>
-    <string name="profile_plugins">plugins</string>
     <string name="profile_choose_avatar">Choose Avatar</string>
     <string name="profile_custom_avatar_web_panel_note">Custom avatar URLs can be configured from the Nuvio web panel.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
@@ -1668,47 +1522,9 @@
     <string name="stream_no_streams">No streams found</string>
     <string name="stream_no_streams_hint">Try installing more addons to find streams</string>
     <string name="stream_finding_source">Finding stream source</string>
-    <string name="debrid_resolving_stream">Resolving debrid stream</string>
-    <string name="debrid_stale_stream">This Debrid result expired. Refreshing streams.</string>
-    <string name="debrid_missing_api_key">Add a Debrid API key in Settings.</string>
-    <string name="debrid_not_cached">Not cached on this service.</string>
-    <string name="debrid_resolution_failed">Could not resolve this Debrid stream.</string>
     <string name="youtube_resolving_stream">Loading YouTube video</string>
     <string name="youtube_resolution_failed">Could not load this YouTube video.</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
-    <string name="p2p_consent_title">P2P Streaming</string>
-    <string name="p2p_consent_body">This stream uses peer-to-peer (P2P) technology. By enabling P2P, you acknowledge and agree that:\n\n\u2022 Your IP address will be visible to other peers in the network\n\u2022 You are solely responsible for the content you access\n\u2022 You confirm you have the legal right to stream this content in your jurisdiction\n\u2022 Nuvio does not host, distribute, or control any P2P content\n\u2022 Nuvio bears no liability for any legal consequences arising from your use of P2P streaming\n\nYou use this feature entirely at your own risk. P2P can be disabled anytime in Settings.</string>
-    <string name="p2p_consent_enable">Enable P2P</string>
-    <string name="p2p_consent_cancel">Cancel</string>
-    <string name="settings_p2p_title">P2P Streaming</string>
-    <string name="settings_p2p_subtitle">Allow peer-to-peer (torrent) streams</string>
-    <string name="settings_p2p_hide_stats_title">Hide torrent stats</string>
-    <string name="settings_p2p_hide_stats_subtitle">Hide buffer, seeds, peers and download speed during loading and playback</string>
-    <string name="settings_p2p_profile_title">Torrent profile</string>
-    <string name="settings_p2p_profile_soft">Soft</string>
-    <string name="settings_p2p_profile_balanced">Balanced</string>
-    <string name="settings_p2p_profile_fast">Fast</string>
-    <string name="settings_p2p_profile_soft_description">Uses fewer peer connections to reduce battery and network load</string>
-    <string name="settings_p2p_profile_balanced_description">Recommended balance of startup speed and connection stability</string>
-    <string name="settings_p2p_profile_fast_description">Uses more peer connections for difficult or high-bitrate torrents</string>
-    <string name="settings_p2p_cache_size_title">Torrent cache size</string>
-    <string name="settings_p2p_cache_size_description">Downloaded torrent data kept on this device for faster replays</string>
-    <string name="settings_p2p_cache_memory_only">Memory only</string>
-    <string name="settings_p2p_cache_memory_only_description">Torrent data stays in RAM and is never written to storage. Seeking back downloads it again.</string>
-    <string name="settings_p2p_cache_none">No persistent cache</string>
-    <string name="settings_p2p_cache_2_gb">2 GB</string>
-    <string name="settings_p2p_cache_5_gb">5 GB</string>
-    <string name="settings_p2p_cache_10_gb">10 GB</string>
-    <string name="settings_p2p_clear_cache_title">Clear torrent cache</string>
-    <string name="settings_p2p_clear_cache_usage">%1$s currently used</string>
-    <string name="settings_p2p_clear_cache_usage_pending">Usage is measured after P2P starts; select to clear cached torrent data</string>
-    <string name="settings_p2p_clear_cache_clearing">Clearing inactive torrent data…</string>
-    <string name="settings_p2p_clear_cache_playback_active">Stop P2P playback before clearing the cache</string>
-    <string name="settings_p2p_clear_cache_done">Cleared %1$s of inactive torrent data</string>
-    <string name="settings_p2p_clear_cache_failed">Could not clear the torrent cache</string>
-    <string name="p2p_download_title">Downloading P2P Engine</string>
-    <string name="p2p_download_subtitle">This is a one-time download required for P2P streaming.</string>
     <string name="stream_type_external">External</string>
     <string name="stream_player_picker_title">What player should be used?</string>
     <string name="stream_player_internal">Internal</string>
@@ -2071,40 +1887,8 @@
     <string name="library_list_edit_dialog_title">Edit List</string>
     <string name="library_sync_btn">Sync</string>
     <string name="library_syncing_btn">Syncing\u2026</string>
-    <string name="cloud_library_connect_action">Connect account</string>
-    <string name="cloud_library_connect_message">Connect an account in Connected Services settings to browse playable files from your cloud library.</string>
-    <string name="cloud_library_connect_title">No cloud account connected</string>
-    <string name="cloud_library_disabled_action">Open Connected Services</string>
-    <string name="cloud_library_disabled_message">Turn on Cloud library in Connected Services settings to browse files from connected accounts.</string>
-    <string name="cloud_library_disabled_title">Cloud library is off</string>
-    <string name="cloud_library_empty_message">No playable cloud files match the current filters.</string>
-    <string name="cloud_library_empty_title">Nothing here yet</string>
-    <string name="cloud_library_file_picker_title">Choose a file to play</string>
-    <string name="cloud_library_load_failed">Couldn\'t load %1$s cloud library</string>
-    <string name="cloud_library_no_files_message">This item does not expose a playable video file.</string>
-    <string name="cloud_library_no_files_title">No playable files</string>
-    <string name="cloud_library_no_playable_files">No playable files</string>
-    <string name="cloud_library_one_playable_file">1 playable file</string>
-    <string name="cloud_library_opening">Opening\u2026</string>
-    <string name="cloud_library_play_failed">Couldn\'t play this cloud file.</string>
-    <string name="cloud_library_play_file">Play file</string>
-    <string name="cloud_library_playable_file_count">%1$d playable files</string>
-    <string name="cloud_library_provider_all">All</string>
-    <string name="cloud_library_refresh">Refresh cloud library</string>
-    <string name="cloud_library_search_clear">Clear search</string>
-    <string name="cloud_library_search_label">Search cloud library</string>
-    <string name="cloud_library_select_provider">Select provider</string>
-    <string name="cloud_library_select_type">Select type</string>
-    <string name="cloud_library_status_ready">Ready to play</string>
-    <string name="cloud_library_type_all">All</string>
-    <string name="cloud_library_type_torrents">Torrents</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">Web</string>
-    <string name="cloud_library_type_files">Files</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">Cloud library is not available for %1$s.</string>
-    <string name="cloud_library_error_disabled">Cloud library is disabled.</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">Loading\u2026</string>
@@ -2219,51 +2003,6 @@
     <string name="sync_claim_pin_placeholder">Enter PIN</string>
     <string name="sync_claim_linking">Linking\u2026</string>
 
-    <string name="plugin_readonly_notice">Using primary profile\'s plugins and can\'t be changed</string>
-    <string name="plugin_repositories_section">Repositories (%1$d)</string>
-    <string name="plugin_providers_section">Providers (%1$d)</string>
-    <string name="plugin_title">Plugins</string>
-    <string name="plugin_subtitle">Manage local scrapers and providers</string>
-    <string name="plugin_enable_plugins_title">Enable plugin providers globally</string>
-    <string name="plugin_enable_plugins_subtitle">Use plugin providers during stream discovery</string>
-    <string name="plugin_group_by_repository_title">Group plugin providers by repository</string>
-    <string name="plugin_group_by_repository_subtitle">In Streams, show one provider per repository instead of one per source</string>
-    <string name="plugin_add_repository">Add repository</string>
-    <string name="plugin_add_btn">Add</string>
-    <string name="plugin_manage_from_phone_title">Manage from phone</string>
-    <string name="plugin_manage_from_phone_subtitle">Scan a QR code to add or remove repositories from your phone</string>
-    <string name="plugin_qr_instruction">Scan with your phone to manage repositories</string>
-    <string name="plugin_qr_close">Close</string>
-    <string name="plugin_confirm_title">Confirm repository changes</string>
-    <string name="plugin_confirm_subtitle">The following changes were made from your phone:</string>
-    <string name="plugin_confirm_added">Added:</string>
-    <string name="plugin_confirm_removed">Removed:</string>
-    <string name="plugin_confirm_no_changes">No changes detected</string>
-    <string name="plugin_confirm_total">Total repositories: %1$d</string>
-    <string name="plugin_confirm_reject">Reject</string>
-    <string name="plugin_confirm_confirm">Confirm</string>
-    <string name="plugin_url_or_short_code_placeholder">URL or short code</string>
-    <string name="plugin_diagnostics_collapse">Diagnostics (tap to collapse)</string>
-    <string name="plugin_diagnostics_expand">Diagnostics (tap to expand)</string>
-    <string name="plugin_risky_enable_title">Enable provider?</string>
-    <string name="plugin_risky_enable_message">%1$s is known to cause crashes on some content. Enable anyway?</string>
-    <string name="plugin_risky_enable_cancel">Cancel</string>
-    <string name="plugin_risky_enable_confirm">Enable</string>
-    <string name="plugin_updated_format">Updated: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Test Results (%1$d streams)</string>
-    <string name="plugin_and_more">... and %1$d more</string>
-    <string name="plugin_providers_count">%1$d providers</string>
-    <string name="plugin_enabled">Enabled</string>
-    <string name="plugin_disabled">Disabled</string>
-    <string name="plugin_no_repos">No repositories added yet.\nAdd a repository to get started.</string>
-    <string name="plugin_error_invalid_url">Please enter a valid URL</string>
-    <string name="plugin_error_add_repo">Failed to add repository: %1$s</string>
-    <string name="plugin_error_refresh">Failed to refresh: %1$s</string>
-    <string name="plugin_error_test">Test failed: %1$s</string>
-    <string name="plugin_test_no_results">No results found</string>
-    <string name="plugin_test_found_streams">Found %1$d streams</string>
-    <string name="plugin_version">Version %1$s</string>
 
     <string name="profile_selection_title">Who\'s watching?</string>
     <string name="profile_selection_subtitle">Select a profile to continue</string>
@@ -2372,13 +2111,6 @@
     <string name="error_server_ports_unavailable">Could not start server. All ports in use.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Added %1$s with %2$d providers</string>
-    <string name="plugin_repo_removed">Repository removed</string>
-    <string name="plugin_repo_refreshed">Repository refreshed</string>
-    <string name="plugin_repo_delete_confirm_title">Delete repository?</string>
-    <string name="plugin_repo_delete_confirm_message">Are you sure you want to delete it?</string>
-    <string name="plugin_repo_delete_no">No</string>
-    <string name="plugin_repo_delete_yes">Yes</string>
 
 
 
@@ -2395,7 +2127,6 @@
     <string name="home_error_no_catalog_addons">No catalog addons installed</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">Failed to start torrent: %1$s</string>
 
     <!-- Playback subtitle settings -->
 
@@ -2763,15 +2494,6 @@
     <string name="playback_player_internal_desc">Use NuvioTV\'s built-in player</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
-    <string name="player_torrent_buffered_status">%1$s buffered · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peers · %2$d seeds · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Connecting to peers…</string>
-    <string name="player_torrent_fetching_metadata">Fetching torrent metadata…</string>
-    <string name="player_torrent_preparing_stream">Preparing torrent stream…</string>
-    <string name="player_torrent_connecting_status">%1$s · %2$s · %3$s</string>
-    <string name="player_torrent_loading_status">%1$s downloaded · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Subtitle %1$d</string>
 
@@ -2787,7 +2509,6 @@
     <string name="player_error_initialize_failed">Failed to initialize player</string>
     <string name="player_error_mpv_surface_failed">Failed to initialize libmpv surface</string>
     <string name="player_error_mpv_playback_failed">Failed to initialize libmpv playback</string>
-    <string name="player_error_torrent">Torrent error: %1$s</string>
     <string name="player_error_playback_fallback">Playback error</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">No subtitle lines were found in this file.</string>
@@ -2878,11 +2599,8 @@
     <string name="network_fast_error_token_missing">fast.com: token not found in bundle</string>
 
     <!-- Torrent service errors -->
-    <string name="torrent_error_start_timeout">Torrent stream did not start within %1$ds</string>
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">Starting P2P engine…</string>
-    <string name="player_torrent_rebuffer_status">%1$s buffered</string>
     <string name="player_stream_error_invalid_external_url">Invalid external URL</string>
     <string name="player_stream_error_open_external_link_failed">Unable to open external link</string>
     <string name="player_stream_error_invalid_url">Invalid stream URL</string>
@@ -2919,63 +2637,8 @@
     <string name="watchlist_added">Added to watchlist</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Preferred resolutions</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Sort selected resolutions first, in default order.</string>
-    <string name="debrid_picker_required_resolutions_title">Required resolutions</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Only show selected resolutions.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Excluded resolutions</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Hide selected resolutions.</string>
-    <string name="debrid_picker_preferred_qualities_title">Preferred qualities</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Sort selected qualities first, in default order.</string>
-    <string name="debrid_picker_required_qualities_title">Required qualities</string>
-    <string name="debrid_picker_required_qualities_subtitle">Only show selected source qualities.</string>
-    <string name="debrid_picker_excluded_qualities_title">Excluded qualities</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Hide selected source qualities.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Preferred visual tags</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Sort DV, HDR, 10bit, IMAX and similar tags.</string>
-    <string name="debrid_picker_required_visual_tags_title">Required visual tags</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Require DV, HDR, 10bit, IMAX, SDR and similar tags.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Excluded visual tags</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Hide DV, HDR, 10bit, 3D and similar tags.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Preferred audio tags</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Sort Atmos, TrueHD, DTS, AAC and similar tags.</string>
-    <string name="debrid_picker_required_audio_tags_title">Required audio tags</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Require Atmos, TrueHD, DTS, AAC and similar tags.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Excluded audio tags</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Hide selected audio tags.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Preferred channels</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Sort preferred channel layouts first.</string>
-    <string name="debrid_picker_required_audio_channels_title">Required channels</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Only show selected channel layouts.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Excluded channels</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Hide selected channel layouts.</string>
-    <string name="debrid_picker_preferred_encodes_title">Preferred encodes</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Sort AV1, HEVC, AVC and similar encodes.</string>
-    <string name="debrid_picker_required_encodes_title">Required encodes</string>
-    <string name="debrid_picker_required_encodes_subtitle">Require AV1, HEVC, AVC and similar encodes.</string>
-    <string name="debrid_picker_excluded_encodes_title">Excluded encodes</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Hide selected encodes.</string>
-    <string name="debrid_picker_preferred_languages_title">Preferred languages</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Sort preferred audio languages first.</string>
-    <string name="debrid_picker_required_languages_title">Required languages</string>
-    <string name="debrid_picker_required_languages_subtitle">Only show streams with selected languages.</string>
-    <string name="debrid_picker_excluded_languages_title">Excluded languages</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Hide streams where every language is excluded.</string>
-    <string name="debrid_picker_required_release_groups_title">Required release groups</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Only show selected release groups.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Excluded release groups</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Hide selected release groups.</string>
 
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Any</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">%d selected</item>
-        <item quantity="other">%d selected</item>
-    </plurals>
-    <string name="debrid_size_range_any">Any</string>
-    <string name="debrid_size_range_up_to">Up to %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Unknown</string>
@@ -2985,24 +2648,6 @@
     <string name="external_playback_channel_description">Keeps app alive during external player playback</string>
 
     <!-- Web config page: Direct Debrid formatter -->
-    <string name="web_debrid_title">Direct Debrid Settings</string>
-    <string name="web_debrid_intro_title">Customize Debrid streams</string>
-    <string name="web_debrid_intro_copy">Adjust stream labels, filters, and sorting used for Direct Debrid results.</string>
-    <string name="web_debrid_tab_formatter">Formatter</string>
-    <string name="web_debrid_tab_rules">Filters &amp; Sort</string>
-    <string name="web_debrid_template_fields">Template fields</string>
-    <string name="web_debrid_name_template">Name Template</string>
-    <string name="web_debrid_description_template">Description Template</string>
-    <string name="web_debrid_error_templates_required">Both templates are required</string>
-    <string name="web_debrid_stream_rules">Stream rules</string>
-    <string name="web_debrid_per_resolution">Per Resolution</string>
-    <string name="web_debrid_per_quality">Per Quality</string>
-    <string name="web_debrid_min_size_gb">Min Size GB</string>
-    <string name="web_debrid_max_size_gb">Max Size GB</string>
-    <string name="web_debrid_restore_default">Restore Default</string>
-    <string name="web_debrid_preset_detailed">Detailed Preset</string>
-    <string name="web_debrid_save_settings">Save Settings</string>
-    <string name="web_debrid_status_load_error">Could not load Debrid settings</string>
 
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Saving…</string>
@@ -3163,10 +2808,6 @@
     <string name="player_finding_next_stream">Finding the next stream…</string>
     <string name="player_trying_next_stream">Trying next stream (attempt %1$d)…</string>
     <string name="player_stream_fallback_exhausted">No more working streams. Choose another source or retry.</string>
-    <string name="usenet_builtin_addon_title">Built-in Usenet</string>
-    <string name="usenet_builtin_addon_desc">Results from your own NNTP providers and Newznab indexers. Move it to choose where they are listed.</string>
-    <string name="usenet_fallback">Automatic Usenet fallback</string>
-    <string name="usenet_fallback_description">If a Usenet stream fails, try following Usenet sources up to your configured attempt limit. Torrent and other streams never switch automatically.</string>
 
     <string name="random_episode_title">Shuffle</string>
     <string name="layout_random_episode_sub">Shuffle episodes from any series. Turning this off pauses shuffle.</string>

@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.NetworkCheck
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
@@ -32,8 +31,7 @@ internal enum class PlaybackSection(
     AUDIO(R.string.audio_section, R.string.playback_section_audio_only_desc, Icons.AutoMirrored.Filled.VolumeUp),
     SUBTITLES(R.string.playback_section_subtitles, R.string.playback_section_subtitles_desc, Icons.Default.Subtitles),
     VIDEO(R.string.video_section, R.string.playback_section_video_desc, Icons.Default.VideoSettings),
-    BUFFER_NETWORK(R.string.playback_section_buffer_network, R.string.playback_section_buffer_network_desc, Icons.Default.NetworkCheck),
-    P2P(R.string.settings_p2p_title, R.string.settings_p2p_subtitle, Icons.Default.Hub)
+    BUFFER_NETWORK(R.string.playback_section_buffer_network, R.string.playback_section_buffer_network_desc, Icons.Default.NetworkCheck)
 }
 
 internal fun visiblePlaybackSections(settings: PlayerSettings): List<PlaybackSection> =
@@ -55,7 +53,6 @@ internal enum class PlaybackDialog {
     STREAM_AUTO_PLAY_MODE,
     STREAM_AUTO_PLAY_SOURCE,
     STREAM_AUTO_PLAY_ADDONS,
-    STREAM_AUTO_PLAY_PLUGINS,
     STREAM_REGEX,
     REUSE_LAST_LINK_CACHE,
     NEXT_EPISODE_THRESHOLD_MODE,
@@ -74,8 +71,5 @@ internal enum class PlaybackDialog {
     LIBASS_RENDER_MODE,
     FRAME_RATE_MATCHING,
     DV7_HANDLING_MODE,
-    MPV_HARDWARE_DECODE_MODE,
-    P2P_CONSENT,
-    TORRENT_PROFILE,
-    TORRENT_CACHE_SIZE
+    MPV_HARDWARE_DECODE_MODE
 }
