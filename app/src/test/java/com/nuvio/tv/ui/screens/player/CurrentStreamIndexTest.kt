@@ -18,8 +18,6 @@ class CurrentStreamIndexTest {
         description = description,
         url = url,
         ytId = null,
-        infoHash = null,
-        fileIdx = null,
         externalUrl = null,
         behaviorHints = filename?.let { hints(it) },
         addonName = addonName,

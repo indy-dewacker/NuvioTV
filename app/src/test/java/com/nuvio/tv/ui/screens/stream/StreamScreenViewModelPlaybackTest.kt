@@ -56,7 +56,7 @@ class StreamScreenViewModelPlaybackTest {
     @Test fun `a selected stream's url, name and headers reach the player unchanged`() {
         val stream = Stream(
             name = "[RD+] Torrentio\n1080p", title = null, description = "Movie.2020.1080p", url = "https://cdn.example/a.mkv",
-            ytId = null, infoHash = "abc123", fileIdx = 4, externalUrl = null,
+            ytId = null, externalUrl = null,
             behaviorHints = StreamBehaviorHints(null, "bg", null, null, filename = "a.mkv"),
             addonName = "Torrentio", addonLogo = null
         )
@@ -64,7 +64,5 @@ class StreamScreenViewModelPlaybackTest {
         assertEquals("https://cdn.example/a.mkv", info.url)
         assertEquals("[RD+] Torrentio\n1080p", info.streamName)
         assertEquals("bg", info.bingeGroup)
-        assertFalse(info.isTorrent)
-        assertNull(info.infoHash)
     }
 }

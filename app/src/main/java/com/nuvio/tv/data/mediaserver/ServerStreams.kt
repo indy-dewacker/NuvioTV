@@ -74,8 +74,6 @@ class ServerStreams @Inject constructor(
                     description = candidate.description,
                     url = null,
                     ytId = null,
-                    infoHash = null,
-                    fileIdx = null,
                     externalUrl = null,
                     behaviorHints = StreamBehaviorHints(
                         notWebReady = null,

@@ -9,6 +9,14 @@ Measured with `./gradlew :app:assembleFullRelease` on the unchanged code, before
 - Universal APK (`app-full-universal-release.apk`): 216911320 bytes
 - `arm64-v8a` APK (`app-full-arm64-v8a-release.apk`): 77037358 bytes
 
+## R5: after deleting the source engines (#68)
+
+Measured with `./gradlew :app:assembleRelease` on the working tree built on top of `3d3cd174317ad3e9cc2e1b646ac83978584a8937`, with the #68 changes applied (the commit that lands them is the one that carries this section).
+
+- Date: 2026-12-15
+- Universal APK (`app-universal-release.apk`): 173584645 bytes, 43326675 bytes smaller than R1 (-19.97%)
+- `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 62443331 bytes, 14594027 bytes smaller than R1 (-18.94%)
+
 ## Smoke journey
 
 Every roadmap sub-project must keep this working:

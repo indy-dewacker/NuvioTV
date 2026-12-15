@@ -64,8 +64,6 @@ data class PartyStream(
         description = description,
         url = url,
         ytId = null,
-        infoHash = null,
-        fileIdx = null,
         externalUrl = null,
         behaviorHints = StreamBehaviorHints(
             notWebReady = null,

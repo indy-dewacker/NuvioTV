@@ -355,8 +355,6 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Layout</string>
-    <string name="settings_plugins">Plugins</string>
-    <string name="settings_plugins_subtitle">Repositorys und Anbieter</string>
     <string name="settings_integration">Integrationen</string>
     <string name="settings_playback">Wiedergabe</string>
 <string name="settings_network">Netzwerkgeschwindigkeit</string>
@@ -384,8 +382,6 @@
     <string name="essential_stream_selection_subtitle">Choose manually or autoplay the first available stream.</string>
     <string name="essential_autoplay_next_episode">Auto-play next episode</string>
     <string name="essential_autoplay_next_episode_subtitle">Continue to the next episode after a stream finishes.</string>
-    <string name="essential_p2p_streams">P2P streams</string>
-    <string name="essential_p2p_streams_subtitle">Allow peer-to-peer stream sources.</string>
     <string name="essential_subtitle_language_subtitle">Preferred subtitle language.</string>
     <string name="essential_audio_language_subtitle">Preferred audio language.</string>
     <!-- Account / sign-in error messages -->
@@ -456,10 +452,8 @@
     <string name="advanced_remember_last_profile">Remember Last Profile</string>
     <string name="advanced_remember_last_profile_subtitle">Remember last selected profile at startup</string>
     <string name="settings_debug">Debugging</string>
-    <string name="settings_plugins_section_subtitle">Repositorys, Anbieter und Plugin-Status verwalten</string>
     <string name="settings_account_section_subtitle">Konto und Synchronisierungsstatus</string>
     <string name="account_stat_addons">Add-ons</string>
-    <string name="account_stat_plugins">Plugins</string>
     <string name="account_stat_library">Bibliothek</string>
     <string name="account_stat_progress">Fortschritt</string>
     <string name="account_stat_watched">angesehen</string>
@@ -630,7 +624,6 @@
     <string name="autoplay_threshold_min_sub">Fallback, wenn kein Outro-Zeitstempel vorhanden ist.</string>
     <string name="autoplay_scope_all">Alle Quellen</string>
     <string name="autoplay_scope_addons">Nur installierte Add-ons</string>
-    <string name="autoplay_scope_plugins">Nur aktivierte Plugins</string>
     <string name="autoplay_scope">Bereich für automatische Wiedergabe</string>
     <string name="autoplay_timeout_title">Zeitlimit für die Stream-Auswahl</string>
     <string name="autoplay_timeout_sub">Wartezeit für Add-ons vor der Auswahl.</string>
@@ -638,8 +631,6 @@
     <string name="autoplay_timeout_unlimited">Unbegrenzt</string>
     <string name="autoplay_allowed_addons">Zulässige Add-ons</string>
     <string name="autoplay_all_addons">Alle installierten Add-ons</string>
-    <string name="autoplay_allowed_plugins">Zulässige Plugins</string>
-    <string name="autoplay_all_plugins">Alle aktivierten Plugins</string>
     <string name="autoplay_regex_placeholder">Kein Muster festgelegt. Beispiel: 4K|2160p|Remux</string>
     <string name="autoplay_regex_title">Regex-Muster</string>
     <string name="autoplay_no_items">Keine Elemente verfügbar</string>
@@ -648,7 +639,6 @@
     <string name="autoplay_mode_regex_desc">Die erste Quelle abspielen, deren Text mit Ihrem Regex-Muster übereinstimmt.</string>
     <string name="autoplay_scope_all_desc">Die automatische Wiedergabe kann sowohl installierte Add-ons als auch aktivierte Plugins verwenden.</string>
     <string name="autoplay_scope_addons_desc">Die automatische Wiedergabe berücksichtigt nur Streams, die von Ihren installierten Add-ons stammen.</string>
-    <string name="autoplay_scope_plugins_desc">Die automatische Wiedergabe berücksichtigt nur Streams, die von aktivierten Plugins stammen.</string>
     <string name="autoplay_threshold_pct_desc">Anzeige nach Wiedergabeanteil, wenn kein Outro-Zeitstempel verfügbar ist.</string>
     <string name="autoplay_threshold_min_desc">Zeige diese Anzahl Minuten vor Ende der Episode an, wenn kein Outro-Zeitstempel verfügbar ist.</string>
     <string name="autoplay_regex_matches">Übereinstimmungen mit Stream-Name/Titel/Beschreibung/Add-on/URL. Beispiel: 4K|2160p|Remux</string>
@@ -872,13 +862,11 @@
     <string name="profile_name_placeholder">Profilname</string>
     <string name="profile_avatar_color">Avatar-Farbe</string>
     <string name="profile_use_primary_addons">Add-ons des primären Profils verwenden</string>
-    <string name="profile_use_primary_plugins">Plugins des primären Profils verwenden</string>
     <string name="profile_creating">Erstellen\u2026</string>
     <string name="profile_create_btn">Erstellen</string>
     <string name="profile_confirm">Bestätigen</string>
     <string name="profile_delete">Löschen</string>
     <string name="profile_addons">Add-ons</string>
-    <string name="profile_plugins">Plugins</string>
     <string name="profile_choose_avatar">Avatar auswählen</string>
     <string name="profile_custom_avatar_web_panel_note">Eigene Avatar-URLs können in der Nuvio Web-Oberfläche konfiguriert werden.</string>
     <string name="profile_avatar_none_selected">Kein Avatar ausgewählt</string>
@@ -989,18 +977,11 @@
     <string name="stream_no_streams">Keine Streams gefunden</string>
     <string name="stream_no_streams_hint">Versuchen Sie, weitere Add-ons zu installieren, um Streams zu finden</string>
     <string name="stream_finding_source">Suche nach Stream-Quelle</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P Streaming</string>
     <string name="p2p_consent_body">This stream uses peer-to-peer (P2P) technology. By enabling P2P, you acknowledge and agree that:\n\n\u2022 Your IP address will be visible to other peers in the network\n\u2022 You are solely responsible for the content you access\n\u2022 You confirm you have the legal right to stream this content in your jurisdiction\n\u2022 Nuvio does not host, distribute, or control any P2P content\n\u2022 Nuvio bears no liability for any legal consequences arising from your use of P2P streaming\n\nYou use this feature entirely at your own risk. P2P can be disabled anytime in Settings.</string>
     <string name="p2p_consent_enable">P2P aktivieren</string>
     <string name="p2p_consent_cancel">Abbrechen</string>
-    <string name="settings_p2p_title">P2P Streaming</string>
-    <string name="settings_p2p_subtitle">Allow peer-to-peer (torrent) streams</string>
-    <string name="settings_p2p_hide_stats_title">Hide torrent stats</string>
-    <string name="settings_p2p_hide_stats_subtitle">Hide buffer, seeds, peers and download speed during loading and playback</string>
-    <string name="p2p_download_title">Downloading P2P Engine</string>
-    <string name="p2p_download_subtitle">This is a one-time download required for P2P streaming.</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Welcher Player soll verwendet werden?</string>
     <string name="stream_player_internal">Intern</string>
@@ -1316,39 +1297,6 @@
     <string name="sync_claim_pin_placeholder">PIN eingeben</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_readonly_notice">Verwendet Plugins des primären Profils und kann nicht geändert werden</string>
-    <string name="plugin_repositories_section">Repositorys (%1$d)</string>
-    <string name="plugin_providers_section">Anbieter (%1$d)</string>
-    <string name="plugin_title">Plugins</string>
-    <string name="plugin_subtitle">Lokale Scraper und Anbieter verwalten</string>
-    <string name="plugin_enable_plugins_title">Enable plugin providers globally</string>
-    <string name="plugin_enable_plugins_subtitle">Use plugin providers during stream discovery</string>
-    <string name="plugin_group_by_repository_title">Group plugin providers by repository</string>
-    <string name="plugin_group_by_repository_subtitle">In Streams, show one provider per repository instead of one per source</string>
-    <string name="plugin_add_repository">Repository hinzufügen</string>
-    <string name="plugin_add_btn">Hinzufügen</string>
-    <string name="plugin_manage_from_phone_title">Über das Smartphone verwalten</string>
-    <string name="plugin_manage_from_phone_subtitle">QR-Code scannen, um Repositorys über Ihr Smartphone hinzuzufügen oder zu entfernen</string>
-    <string name="plugin_qr_instruction">Mit Ihrem Smartphone scannen, um Repositorys zu verwalten</string>
-    <string name="plugin_qr_close">Schließen</string>
-    <string name="plugin_confirm_title">Änderungen am Repository bestätigen</string>
-    <string name="plugin_confirm_subtitle">Die folgenden Änderungen wurden von Ihrem Smartphone aus vorgenommen:</string>
-    <string name="plugin_confirm_added">Hinzugefügt:</string>
-    <string name="plugin_confirm_removed">Entfernt:</string>
-    <string name="plugin_confirm_no_changes">Keine Änderungen festgestellt</string>
-    <string name="plugin_confirm_total">Gesamtzahl der Repositorys: %1$d</string>
-    <string name="plugin_confirm_reject">Ablehnen</string>
-    <string name="plugin_confirm_confirm">Bestätigen</string>
-    <string name="plugin_url_or_short_code_placeholder">URL or short code</string>
-    <string name="plugin_diagnostics_collapse">Diagnostics (tap to collapse)</string>
-    <string name="plugin_diagnostics_expand">Diagnostics (tap to expand)</string>
-    <string name="plugin_risky_enable_title">Enable provider?</string>
-    <string name="plugin_risky_enable_message">%1$s is known to cause crashes on some content. Enable anyway?</string>
-    <string name="plugin_risky_enable_cancel">Abbrechen</string>
-    <string name="plugin_risky_enable_confirm">Aktivieren</string>
-    <string name="plugin_updated_format">Aktualisiert: %1$s</string>
-    <string name="plugin_test_btn">Test</string>
-    <string name="plugin_test_results">Testergebnisse (%1$d Streams)</string>
 
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Wer schaut?</string>
@@ -1415,11 +1363,6 @@
     <string name="addon_catalogs_types">Kataloge: %1$d – Typen: %2$s</string>
 
     <!-- PluginScreen -->
-    <string name="plugin_and_more">... und %1$d weitere</string>
-    <string name="plugin_providers_count">%1$d Anbieter</string>
-    <string name="plugin_enabled">Aktiviert</string>
-    <string name="plugin_disabled">Deaktiviert</string>
-    <string name="plugin_no_repos">Es wurden noch keine Repositorys hinzugefügt.\nFügen Sie ein Repository hinzu, um zu beginnen.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Profil bearbeiten %1$d</string>
@@ -1482,15 +1425,6 @@
     <string name="error_server_ports_unavailable">Server konnte nicht gestartet werden. Alle Ports sind in Benutzung.</string>
 
     <!-- Plugin errors -->
-    <string name="plugin_error_invalid_url">Bitte eine gültige URL eingeben</string>
-    <string name="plugin_error_add_repo">Failed to add repository: %1$s</string>
-    <string name="plugin_error_refresh">Failed to refresh: %1$s</string>
-    <string name="plugin_error_test">Test failed: %1$s</string>
-    <string name="plugin_test_no_results">No results found</string>
-    <string name="plugin_test_found_streams">Found %1$d streams</string>
-    <string name="plugin_repo_added_with_providers">Added %1$s with %2$d providers</string>
-    <string name="plugin_repo_removed">Repository removed</string>
-    <string name="plugin_repo_refreshed">Repository refreshed</string>
 
 
     <!-- General errors -->
@@ -1509,13 +1443,11 @@
 
     <!-- Player errors -->
     <string name="player_error_no_stream_url">No stream URL provided</string>
-    <string name="player_error_failed_start_torrent">Failed to start torrent: %1$s</string>
 
     <!-- Playback subtitle settings -->
     <string name="subtitle_style_weight">Weight</string>
 
     <!-- Plugin screen -->
-    <string name="plugin_version">Version %1$s</string>
 
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d E%2$d</string>
@@ -1852,11 +1784,6 @@
     <string name="playback_player_internal_desc">Use NuvioTV\'s built-in player</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
-    <string name="player_torrent_buffered_status">%1$s buffered · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peers · %2$d seeds · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Connecting to peers…</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Subtitle %1$d</string>
 
@@ -1872,7 +1799,6 @@
     <string name="player_error_initialize_failed">Failed to initialize player</string>
     <string name="player_error_mpv_surface_failed">Failed to initialize libmpv surface</string>
     <string name="player_error_mpv_playback_failed">Failed to initialize libmpv playback</string>
-    <string name="player_error_torrent">Torrent error: %1$s</string>
     <string name="player_error_playback_fallback">Playback error</string>
     <!-- Subtitle timing recovery -->
     <string name="subtitle_timing_file_no_lines">No subtitle lines were found in this file.</string>
@@ -1958,8 +1884,6 @@
     <!-- Torrent service / TorrServer binary errors -->
 
     <!-- Player runtime: stream / external link errors -->
-    <string name="player_torrent_starting_engine">Starting P2P engine…</string>
-    <string name="player_torrent_rebuffer_status">%1$s buffered</string>
     <string name="player_stream_error_invalid_external_url">Invalid external URL</string>
     <string name="player_stream_error_open_external_link_failed">Unable to open external link</string>
     <string name="player_stream_error_invalid_url">Invalid stream URL</string>

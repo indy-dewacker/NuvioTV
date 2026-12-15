@@ -3,17 +3,14 @@ package com.nuvio.tv.data.repository
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.local.DebridSettingsDataStore
 import com.nuvio.tv.data.mediaserver.ServerStreamSource
 import com.nuvio.tv.data.mediaserver.ServerStreams
 import com.nuvio.tv.data.remote.api.AddonApi
-import com.nuvio.tv.data.remote.dto.StreamClientResolveDto
 import com.nuvio.tv.data.remote.dto.StreamDto
 import com.nuvio.tv.data.remote.dto.StreamResponseDto
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AddonResource
 import com.nuvio.tv.domain.model.AddonStreams
-import com.nuvio.tv.domain.model.DebridSettings
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.repository.AddonRepository
 import io.mockk.coEvery
@@ -31,7 +28,7 @@ import retrofit2.Response
 
 class StreamRepositoryImplTest {
     private val hash = "0123456789abcdef0123456789abcdef01234567"
-    private val debridResolve = StreamClientResolveDto(type = "debrid", infoHash = hash, service = "realdebrid", isCached = true)
+    private val debridResolve = mapOf("type" to "debrid", "infoHash" to hash, "service" to "realdebrid", "isCached" to true)
 
     private fun mixedStreams() = listOf(
         StreamDto(name = "A", url = "https://cdn.example/a.mkv", infoHash = hash),
@@ -75,14 +72,13 @@ class StreamRepositoryImplTest {
         assertEquals("[RD+] Torrentio\n1080p", stream.name)
         assertEquals("Show.S01E01.1080p.mkv\n\uD83D\uDCBE 1.2 GB", stream.description)
         assertTrue(stream.badges.isEmpty())
-        assertEquals(null, stream.debridCacheStatus)
     }
 
     @Test
     fun `media server streams are returned unchanged`() = runBlocking {
         val serverStream = Stream(
             name = "Server 1080p", title = null, description = "from server", url = "https://server.example/v.mkv",
-            ytId = null, infoHash = null, fileIdx = null, externalUrl = null, behaviorHints = null,
+            ytId = null, externalUrl = null, behaviorHints = null,
             addonName = "My Server", addonLogo = null
         )
         val source = ServerStreamSource("My Server", true) { listOf(serverStream) }
@@ -98,10 +94,28 @@ class StreamRepositoryImplTest {
         assertFalse(stream().isUnplayableAddonStream())
     }
 
-    private fun stream(externalUrl: String? = null) = Stream(
-        name = "s", title = null, description = null, url = null, ytId = null, infoHash = null, fileIdx = null,
-        externalUrl = externalUrl, behaviorHints = null, addonName = "a", addonLogo = null
-    )
+    @Test
+    fun `an addon response keeps only the stream with a url`() = runBlocking {
+        val streams = listOf(
+            StreamDto(url = "https://cdn.example/a.mkv"),
+            StreamDto(infoHash = "0123456789abcdef0123456789abcdef01234567"),
+            StreamDto(nzbUrl = "https://indexer.example/get.nzb")
+        )
+
+        val result = fetch(streams)
+
+        assertEquals(listOf("https://cdn.example/a.mkv"), result.single().streams.map { it.url })
+    }
+
+    @Test
+    fun `a raw addon response with a debrid clientResolve parses and its stream is hidden`() = runBlocking {
+        val json = """{"streams":[{"url":"https://cdn.example/a.mkv"},{"name":"E","clientResolve":{"type":"debrid","infoHash":"$hash","isCached":true,"stream":{"raw":{"size":5}}}}]}"""
+        val parsed = com.squareup.moshi.Moshi.Builder().build().adapter(StreamResponseDto::class.java).fromJson(json)!!
+
+        assertEquals(listOf(false, true), parsed.streams!!.map { it.isUnplayableAddonStream() })
+    }
+
+    private fun stream(externalUrl: String? = null) = StreamDto(externalUrl = externalUrl)
 
     private suspend fun fetch(
         streams: List<StreamDto>,
@@ -124,14 +138,12 @@ class StreamRepositoryImplTest {
         every { addonRepository.getInstalledAddons() } returns flowOf(if (streams.isEmpty()) emptyList() else listOf(addon))
         val profileManager = mockk<ProfileManager>(relaxed = true)
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
-        val debridSettings = mockk<DebridSettingsDataStore>()
-        every { debridSettings.settings } returns flowOf(DebridSettings())
         val servers = mockk<ServerStreams> {
             every { isNativeRequest(any()) } returns false
             every { revision } returns 0
             every { sources(any(), any(), any(), any(), any()) } returns serverSources
         }
-        val repository = StreamRepositoryImpl(mockk<Context>(relaxed = true), api, addonRepository, profileManager, debridSettings, servers)
+        val repository = StreamRepositoryImpl(mockk<Context>(relaxed = true), api, addonRepository, profileManager, servers)
         return repository.getStreamsFromAllAddons("movie", "tt1341338").toList()
     }
 }

@@ -82,8 +82,6 @@ class AutoPlaySourceFallbackTest {
         description = null,
         url = "https://example.com/${name.replace(' ', '-')}.mkv",
         ytId = null,
-        infoHash = null,
-        fileIdx = null,
         externalUrl = null,
         behaviorHints = null,
         addonName = "Test",

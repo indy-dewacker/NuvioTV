@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ScreenPlayerRouteTest {
@@ -12,8 +11,12 @@ class ScreenPlayerRouteTest {
     }
 
     @Test
-    fun `the player route pattern keeps the cloud session token argument`() {
-        assertTrue(Screen.Player.route.contains("cloudSessionToken={cloudSessionToken}"))
+    fun `the player route has no cloud session token argument`() {
+        assertFalse(Screen.Player.route.contains("cloudSessionToken"))
+        assertFalse(
+            Screen.Player.createRoute(streamUrl = "https://cdn.example/ep1.mkv", title = "Show")
+                .contains("cloudSessionToken")
+        )
     }
 
     @Test

@@ -53,7 +53,6 @@ class PartyStreamTest {
         assertEquals("movie.mkv", item.behaviorHints?.filename)
         assertEquals(mapOf("Referer" to "https://example.com"), item.behaviorHints?.proxyHeaders?.request)
         assertEquals("HDR", item.badges.single().name)
-        assertFalse(item.isTorrent())
     }
 
     @Test
@@ -96,8 +95,6 @@ class PartyStreamTest {
         description = null,
         url = "https://cdn.example.com/a.mkv",
         ytId = null,
-        infoHash = null,
-        fileIdx = null,
         externalUrl = null,
         behaviorHints = StreamBehaviorHints(
             notWebReady = null,

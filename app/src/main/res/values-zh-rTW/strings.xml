@@ -389,10 +389,6 @@
     <string name="licenses_attributions_nuvio_body">原始碼和授權條款可在專案倉庫中取得。基於 GNU General Public License v3.0 授權。</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvio 使用 TMDB API 獲取電影和電視節目的中繼資料、美術圖、預告片、演員、製作細節、收藏和推薦內容。本產品使用 TMDB API，但未經 TMDB 認可或認證。</string>
-    <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio 連線至 Premiumize 以進行帳戶驗證、雲端媒體庫存取、快取檢查和雲端播放功能。Nuvio 與 Premiumize 無關聯或未經其認可。</string>
-    <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio 連線至 TorBox 以進行帳戶驗證、雲端媒體庫存取、快取檢查和雲端播放功能。Nuvio 與 TorBox 無關聯或未經其認可。</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio 使用 IntroDB API 獲取社群提供的片頭、前情提要、片尾和工作人員名單時間戳，用於跳過控制。Nuvio 與 IntroDB 無關聯或未經其認可。</string>
     <string name="licenses_attributions_imdb_title">IMDb 非商業資料集</string>
@@ -410,9 +406,6 @@
     <string name="settings_content_discovery">內容與探索</string>
     <string name="settings_content_discovery_subtitle">擴充套件、外掛、目錄與探索來源</string>
     <string name="settings_content_discovery_addons_subtitle">管理擴充套件、目錄順序和收藏</string>
-    <string name="settings_content_discovery_plugins_subtitle">管理倉庫和串流提供者</string>
-    <string name="settings_plugins">外掛</string>
-    <string name="settings_plugins_subtitle">倉庫與提供者</string>
     <string name="settings_integration">整合</string>
     <string name="settings_playback">播放</string>
     <string name="settings_tracking_title">追蹤</string>
@@ -455,8 +448,6 @@
     <string name="essential_autoplay_next_episode">自動播放下一集</string>
     <string name="essential_autoplay_next_episode_subtitle">在串流播放結束後繼續播放下一集。</string>
     <string name="external_auto_next_loading">正在載入下一集…</string>
-    <string name="essential_p2p_streams">P2P 串流</string>
-    <string name="essential_p2p_streams_subtitle">允許點對點串流來源。</string>
     <string name="essential_subtitle_language_subtitle">偏好的字幕語言。</string>
     <string name="essential_audio_language_subtitle">偏好的音訊語言。</string>
     <!-- 帳戶/登入錯誤訊息 -->
@@ -544,17 +535,14 @@
     <string name="advanced_confirm_exit_subtitle">退出時完全終止應用程式並釋放記憶體。需要按兩次返回鍵以確認。</string>
     <string name="confirm_exit_toast">再按一次返回鍵退出</string>
     <string name="settings_debug">除錯</string>
-    <string name="settings_plugins_section_subtitle">管理倉庫、提供者和外掛狀態</string>
     <string name="settings_account_section_subtitle">帳戶與同步狀態</string>
     <string name="account_stat_addons">擴充套件</string>
-    <string name="account_stat_plugins">外掛</string>
     <string name="account_stat_library">媒體庫</string>
     <string name="account_stat_progress">進度</string>
     <string name="account_stat_watched">已觀看</string>
     <string name="settings_integrations_section">整合</string>
     <string name="settings_tmdb_subtitle">中繼資料增強控制</string>
     <string name="settings_animeskip_subtitle">動畫片頭/片尾跳過時間戳</string>
-    <string name="settings_debrid_subtitle">實驗性雲端帳戶來源</string>
 
     <string name="playback_title">播放設定</string>
     <string name="playback_subtitle">配置影片播放和字幕選項</string>
@@ -796,7 +784,6 @@
     <string name="autoplay_threshold_min_sub">當沒有片尾時間戳時的備用方案。</string>
     <string name="autoplay_scope_all">所有來源</string>
     <string name="autoplay_scope_addons">僅已安裝的擴充套件</string>
-    <string name="autoplay_scope_plugins">僅已啟用的外掛</string>
     <string name="autoplay_scope">自動播放來源範圍</string>
     <string name="autoplay_timeout_title">串流選擇逾時</string>
     <string name="autoplay_timeout_sub">選擇前等待擴充套件的時間。</string>
@@ -804,8 +791,6 @@
     <string name="autoplay_timeout_unlimited">無限制</string>
     <string name="autoplay_allowed_addons">允許的擴充套件</string>
     <string name="autoplay_all_addons">所有已安裝的擴充套件</string>
-    <string name="autoplay_allowed_plugins">允許的外掛</string>
-    <string name="autoplay_all_plugins">所有已啟用的外掛</string>
     <string name="autoplay_regex_placeholder">未設定模式。例如：4K|2160p|Remux</string>
     <string name="autoplay_regex_title">正規表示式模式</string>
     <string name="autoplay_no_items">沒有可用的項目</string>
@@ -814,7 +799,6 @@
     <string name="autoplay_mode_regex_desc">播放文字符合您正規表示式模式的第一個來源。</string>
     <string name="autoplay_scope_all_desc">自動播放可以使用已安裝的擴充套件和已啟用的外掛。</string>
     <string name="autoplay_scope_addons_desc">自動播放僅考慮來自已安裝擴充套件的串流。</string>
-    <string name="autoplay_scope_plugins_desc">自動播放僅考慮來自已啟用外掛的串流。</string>
     <string name="autoplay_threshold_pct_desc">當沒有片尾時間戳時，依播放百分比觸發。</string>
     <string name="autoplay_threshold_min_desc">當沒有片尾時間戳時，在集數結束前此分鐘數觸發。</string>
     <string name="autoplay_regex_matches">匹配串流名稱/標題/描述/擴充套件/網址。例如：4K|2160p|Remux</string>
@@ -1014,135 +998,10 @@
 
 
 
-    <string name="debrid_title">已連線的服務</string>
-    <string name="debrid_subtitle">連線帳戶以獲取連結和媒體庫存取</string>
-    <string name="debrid_experimental_notice">這些整合為實驗性功能，可能會被保留、變更或移除。</string>
-    <string name="debrid_cloud_library">雲端媒體庫</string>
-    <string name="debrid_cloud_library_description">瀏覽並播放已連線帳戶中的檔案。</string>
-    <string name="debrid_enable_title">解析可播放連結</string>
-    <string name="debrid_enable_subtitle">當結果需要時，向已連線的服務請求可播放連結。這可能會將該項目新增至該服務。</string>
-    <string name="debrid_resolve_with">使用以下服務解析</string>
-    <string name="debrid_resolve_with_description">選擇哪個已連線帳戶處理可播放連結。</string>
-    <string name="debrid_add_key_first">請先連線帳戶。</string>
-    <string name="debrid_section_account">帳戶</string>
-    <string name="debrid_section_instant_playback">連結準備</string>
-    <string name="debrid_section_filters">過濾器與排序</string>
-    <string name="debrid_section_formatting">格式設定</string>
-    <string name="debrid_provider_title">提供者</string>
-    <string name="debrid_provider_subtitle">其他提供者將在之後新增</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">連線您的 Torbox 帳戶。</string>
-    <string name="debrid_provider_description">連線您的 %1$s 帳戶。</string>
-    <string name="debrid_provider_device_description">在瀏覽器中連結您的 %1$s 帳戶。</string>
-    <string name="debrid_api_key_dialog_title">%1$s API 金鑰</string>
-    <string name="debrid_api_key_dialog_subtitle">輸入您的 %1$s API 金鑰。</string>
-    <string name="debrid_api_key_dialog_placeholder">輸入 %1$s API 金鑰</string>
-    <string name="debrid_dialog_title">Torbox API 金鑰</string>
-    <string name="debrid_dialog_subtitle">輸入您的 Torbox API 金鑰。</string>
-    <string name="debrid_dialog_placeholder">輸入 Torbox API 金鑰</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API 權杖</string>
-    <string name="debrid_real_debrid_api_key_subtitle">本地 Real-Debrid 連結解析所需</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API 權杖</string>
-    <string name="debrid_real_debrid_dialog_subtitle">為 Direct Debrid 輸入您的 Real-Debrid API 權杖</string>
-    <string name="debrid_real_debrid_dialog_placeholder">輸入 Real-Debrid API 權杖</string>
-    <string name="debrid_not_set">未設定</string>
-    <string name="debrid_connected">已連線</string>
-    <string name="debrid_connect_provider">連線 %1$s</string>
-    <string name="debrid_disconnect_provider">中斷 %1$s 連線</string>
     <string name="debrid_disconnect">中斷連線</string>
-    <string name="debrid_device_auth_connected">%1$s 已在此裝置上連線。</string>
-    <string name="debrid_device_auth_starting">正在啟動安全登入…</string>
-    <string name="debrid_device_auth_instructions">掃描 QR 碼並輸入此代碼以批准 Nuvio。</string>
-    <string name="debrid_device_auth_code_copied">代碼已複製。</string>
-    <string name="debrid_device_auth_waiting">正在等待批准…</string>
-    <string name="debrid_device_auth_failed">無法啟動登入。</string>
-    <string name="debrid_device_auth_missing_configuration">此登入方式未在此版本中配置。</string>
-    <string name="debrid_device_auth_expired">此代碼已過期。請重試。</string>
-    <string name="debrid_key_invalid">無法驗證此 API 金鑰。</string>
-    <string name="debrid_invalid_torbox_api_key">無法驗證此 API 金鑰。</string>
-    <string name="debrid_invalid_real_debrid_api_key">無法驗證此 API 金鑰。</string>
-    <string name="debrid_prepare_instant_playback">準備連結</string>
-    <string name="debrid_prepare_instant_playback_description">在播放開始前解析可播放連結。</string>
-    <string name="debrid_prepare_stream_count">要準備的連結數</string>
-    <string name="debrid_prepare_stream_count_warning">盡可能使用較低的數量。已連線的服務可能會限制在特定時間內可解析的連結數量。即使您不按下「觀看」，打開電影或集數也可能計入這些限制，因為連結是提前準備好的。</string>
-    <string name="debrid_prepare_count_one">1 個連結</string>
-    <string name="debrid_prepare_count_many">%1$d 個連結</string>
-    <string name="debrid_stream_max_results_title">最大結果數</string>
-    <string name="debrid_stream_max_results_subtitle">限制 Direct Debrid 來源的顯示數量。</string>
-    <string name="debrid_stream_max_results_all">所有串流</string>
-    <string name="debrid_stream_max_results_count">%1$d 個串流</string>
-    <string name="debrid_stream_sort_title">排序結果</string>
-    <string name="debrid_stream_sort_subtitle">選擇結果的排序方式。</string>
-    <string name="debrid_stream_sort_original">原始順序</string>
-    <string name="debrid_stream_sort_best_quality">最佳品質優先</string>
-    <string name="debrid_stream_sort_largest">最大優先</string>
-    <string name="debrid_stream_sort_smallest">最小優先</string>
-    <string name="debrid_stream_sort_best_audio">最佳音訊優先</string>
-    <string name="debrid_stream_sort_language">語言優先</string>
-    <string name="debrid_stream_sort_default">原始順序</string>
-    <string name="debrid_stream_sort_quality">最佳品質優先</string>
-    <string name="debrid_stream_sort_size_desc">最大優先</string>
-    <string name="debrid_stream_sort_size_asc">最小優先</string>
-    <string name="debrid_stream_min_quality_title">最低品質</string>
-    <string name="debrid_stream_min_quality_subtitle">隱藏低於所選解析度的來源。</string>
-    <string name="debrid_stream_min_quality_any">任何品質</string>
-    <string name="debrid_stream_min_quality_720">720p 及以上</string>
-    <string name="debrid_stream_min_quality_1080">1080p 及以上</string>
-    <string name="debrid_stream_min_quality_2160">僅 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">顯示、隱藏或要求 Dolby Vision 來源。</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">顯示、隱藏或要求 HDR 來源。</string>
-    <string name="debrid_stream_feature_any">任何</string>
-    <string name="debrid_stream_feature_exclude">隱藏</string>
-    <string name="debrid_stream_feature_only">僅限</string>
-    <string name="debrid_stream_codec_title">編解碼器</string>
-    <string name="debrid_stream_codec_subtitle">依影片編解碼器過濾來源。</string>
-    <string name="debrid_stream_codec_any">任何編解碼器</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
 
     <!-- Debrid 串流過濾對話框 -->
-    <string name="debrid_stream_per_resolution_limit_title">依解析度限制</string>
-    <string name="debrid_stream_per_resolution_limit_subtitle">排序後限制重複的 2160p、1080p、720p 結果。</string>
-    <string name="debrid_stream_per_quality_limit_title">依品質限制</string>
-    <string name="debrid_stream_per_quality_limit_subtitle">排序後限制重複的 BluRay、WEB-DL、REMUX 結果。</string>
-    <string name="debrid_stream_size_range_title">大小範圍</string>
-    <string name="debrid_stream_size_range_subtitle">依檔案大小過濾串流。</string>
-    <string name="debrid_stream_resolutions_preferred">偏好的解析度</string>
-    <string name="debrid_stream_resolutions_required">必需的解析度</string>
-    <string name="debrid_stream_resolutions_excluded">排除的解析度</string>
-    <string name="debrid_stream_qualities_preferred">偏好的品質</string>
-    <string name="debrid_stream_qualities_required">必需的品質</string>
-    <string name="debrid_stream_qualities_excluded">排除的品質</string>
-    <string name="debrid_stream_visual_tags_preferred">偏好的視覺標籤</string>
-    <string name="debrid_stream_visual_tags_required">必需的視覺標籤</string>
-    <string name="debrid_stream_visual_tags_excluded">排除的視覺標籤</string>
-    <string name="debrid_stream_audio_tags_preferred">偏好的音訊標籤</string>
-    <string name="debrid_stream_audio_tags_required">必需的音訊標籤</string>
-    <string name="debrid_stream_audio_tags_excluded">排除的音訊標籤</string>
-    <string name="debrid_stream_channels_preferred">偏好的聲道</string>
-    <string name="debrid_stream_channels_required">必需的聲道</string>
-    <string name="debrid_stream_channels_excluded">排除的聲道</string>
-    <string name="debrid_stream_encodes_preferred">偏好的編碼</string>
-    <string name="debrid_stream_encodes_required">必需的編碼</string>
-    <string name="debrid_stream_encodes_excluded">排除的編碼</string>
-    <string name="debrid_stream_languages_preferred">偏好的語言</string>
-    <string name="debrid_stream_languages_required">必需的語言</string>
-    <string name="debrid_stream_languages_excluded">排除的語言</string>
-    <string name="debrid_stream_release_groups_required">必需的發行組</string>
-    <string name="debrid_stream_release_groups_excluded">排除的發行組</string>
-    <string name="debrid_stream_release_groups_input_subtitle">每行輸入一個組名。</string>
 
-    <string name="debrid_formatter_title">網頁編輯器</string>
-    <string name="debrid_formatter_subtitle">從其他裝置配置來源顯示、過濾器和排序。</string>
-    <string name="debrid_formatter_configure">開啟網頁編輯器</string>
-    <string name="debrid_formatter_reset_title">重設格式設定</string>
-    <string name="debrid_formatter_reset_subtitle">還原預設來源格式。</string>
-    <string name="debrid_formatter_qr_instruction">在手機上掃描此 QR 碼以配置 Debrid 來源設定。</string>
     <string name="settings_stream_badges_section">Fusion 樣式</string>
     <string name="settings_stream_size_badges_title">大小標章</string>
     <string name="settings_stream_size_badges_description">在串流結果和播放器來源面板中顯示檔案大小標章。</string>
@@ -1289,13 +1148,11 @@
     <string name="profile_name_placeholder">個人資料名稱</string>
     <string name="profile_avatar_color">頭像顏色</string>
     <string name="profile_use_primary_addons">使用主要使用者的擴充套件</string>
-    <string name="profile_use_primary_plugins">使用主要使用者的外掛</string>
     <string name="profile_creating">建立中…</string>
     <string name="profile_create_btn">建立</string>
     <string name="profile_confirm">確認</string>
     <string name="profile_delete">刪除</string>
     <string name="profile_addons">擴充套件</string>
-    <string name="profile_plugins">外掛</string>
     <string name="profile_choose_avatar">選擇頭像</string>
     <string name="profile_custom_avatar_web_panel_note">自訂頭像網址可從 Nuvio 網頁面板配置。</string>
     <string name="profile_editor_tab_avatar">頭像</string>
@@ -1441,23 +1298,11 @@
     <string name="stream_no_streams">找不到串流</string>
     <string name="stream_no_streams_hint">嘗試安裝更多擴充套件以尋找串流</string>
     <string name="stream_finding_source">正在尋找串流來源</string>
-    <string name="debrid_resolving_stream">正在解析 Debrid 串流</string>
-    <string name="debrid_stale_stream">此 Debrid 結果已過期。正在重新整理串流。</string>
-    <string name="debrid_missing_api_key">請在設定中新增 Debrid API 金鑰。</string>
-    <string name="debrid_not_cached">未在此服務上快取。</string>
-    <string name="debrid_resolution_failed">無法解析此 Debrid 串流。</string>
-    <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P 串流</string>
     <string name="p2p_consent_body">此串流使用點對點 (P2P) 技術。啟用 P2P 即表示您知悉並同意：\n\n\u2022 您的 IP 位址將對網路中的其他對等節點可見\n\u2022 您對所存取的內容負全部責任\n\u2022 您確認在您的司法管轄區內擁有串流此內容的合法權利\n\u2022 Nuvio 不託管、散佈或控制任何 P2P 內容\n\u2022 Nuvio 對您因使用 P2P 串流而產生的任何法律後果不承擔任何責任\n\n您完全自行承擔使用此功能的風險。P2P 可隨時在設定中停用。</string>
     <string name="p2p_consent_enable">啟用 P2P</string>
     <string name="p2p_consent_cancel">取消</string>
-    <string name="settings_p2p_title">P2P 串流</string>
-    <string name="settings_p2p_subtitle">允許點對點 (torrent) 串流</string>
-    <string name="settings_p2p_hide_stats_title">隱藏 torrent 統計資料</string>
-    <string name="settings_p2p_hide_stats_subtitle">在載入和播放期間隱藏緩衝、種子、對等節點和下載速度</string>
-    <string name="p2p_download_title">正在下載 P2P 引擎</string>
-    <string name="p2p_download_subtitle">這是 P2P 串流所需的一次性下載。</string>
     <string name="stream_type_external">外部</string>
     <string name="stream_player_picker_title">應使用哪個播放器？</string>
     <string name="stream_player_internal">內建</string>
@@ -1779,40 +1624,8 @@
     <string name="library_list_edit_dialog_title">編輯清單</string>
     <string name="library_sync_btn">同步</string>
     <string name="library_syncing_btn">同步中…</string>
-    <string name="cloud_library_connect_action">連線帳戶</string>
-    <string name="cloud_library_connect_message">在「已連線的服務」設定中連線帳戶，以從您的雲端媒體庫瀏覽可播放的檔案。</string>
-    <string name="cloud_library_connect_title">未連線雲端帳戶</string>
-    <string name="cloud_library_disabled_action">開啟已連線的服務</string>
-    <string name="cloud_library_disabled_message">在「已連線的服務」設定中開啟雲端媒體庫，以從已連線帳戶瀏覽檔案。</string>
-    <string name="cloud_library_disabled_title">雲端媒體庫已關閉</string>
-    <string name="cloud_library_empty_message">沒有可播放的雲端檔案符合目前的過濾條件。</string>
-    <string name="cloud_library_empty_title">這裡還沒有內容</string>
-    <string name="cloud_library_file_picker_title">選擇要播放的檔案</string>
-    <string name="cloud_library_load_failed">無法載入 %1$s 雲端媒體庫</string>
-    <string name="cloud_library_no_files_message">此項目未暴露可播放的影片檔案。</string>
-    <string name="cloud_library_no_files_title">沒有可播放的檔案</string>
-    <string name="cloud_library_no_playable_files">沒有可播放的檔案</string>
-    <string name="cloud_library_one_playable_file">1 個可播放的檔案</string>
-    <string name="cloud_library_opening">開啟中…</string>
-    <string name="cloud_library_play_failed">無法播放此雲端檔案。</string>
-    <string name="cloud_library_play_file">播放檔案</string>
-    <string name="cloud_library_playable_file_count">%1$d 個可播放的檔案</string>
-    <string name="cloud_library_provider_all">全部</string>
-    <string name="cloud_library_refresh">重新整理雲端媒體庫</string>
-    <string name="cloud_library_search_clear">清除搜尋</string>
-    <string name="cloud_library_search_label">搜尋雲端媒體庫</string>
-    <string name="cloud_library_select_provider">選擇提供者</string>
-    <string name="cloud_library_select_type">選擇類型</string>
-    <string name="cloud_library_status_ready">準備好播放</string>
-    <string name="cloud_library_type_all">全部</string>
-    <string name="cloud_library_type_torrents">Torrent</string>
-    <string name="cloud_library_type_usenet">Usenet</string>
-    <string name="cloud_library_type_web">網頁</string>
-    <string name="cloud_library_type_files">檔案</string>
 
     <!-- 雲端媒體庫倉庫錯誤 -->
-    <string name="cloud_library_error_provider_unavailable">%1$s 的雲端媒體庫無法使用。</string>
-    <string name="cloud_library_error_disabled">雲端媒體庫已停用。</string>
 
     <!-- AccountSettingsContent -->
     <string name="account_loading">載入中…</string>
@@ -1927,51 +1740,6 @@
     <string name="sync_claim_pin_placeholder">輸入 PIN</string>
     <string name="sync_claim_linking">連結中…</string>
 
-    <string name="plugin_readonly_notice">使用主要使用者的外掛，無法變更</string>
-    <string name="plugin_repositories_section">倉庫 (%1$d)</string>
-    <string name="plugin_providers_section">提供者 (%1$d)</string>
-    <string name="plugin_title">外掛</string>
-    <string name="plugin_subtitle">管理本地爬蟲和提供者</string>
-    <string name="plugin_enable_plugins_title">全域啟用外掛提供者</string>
-    <string name="plugin_enable_plugins_subtitle">在串流探索期間使用外掛提供者</string>
-    <string name="plugin_group_by_repository_title">依倉庫分組外掛提供者</string>
-    <string name="plugin_group_by_repository_subtitle">在串流中，每個倉庫顯示一個提供者，而非每個來源一個</string>
-    <string name="plugin_add_repository">新增倉庫</string>
-    <string name="plugin_add_btn">新增</string>
-    <string name="plugin_manage_from_phone_title">從手機管理</string>
-    <string name="plugin_manage_from_phone_subtitle">掃描 QR 碼以從手機新增或移除倉庫</string>
-    <string name="plugin_qr_instruction">用手機掃描以管理倉庫</string>
-    <string name="plugin_qr_close">關閉</string>
-    <string name="plugin_confirm_title">確認倉庫變更</string>
-    <string name="plugin_confirm_subtitle">已從您的手機進行以下變更：</string>
-    <string name="plugin_confirm_added">已新增：</string>
-    <string name="plugin_confirm_removed">已移除：</string>
-    <string name="plugin_confirm_no_changes">未偵測到變更</string>
-    <string name="plugin_confirm_total">倉庫總數：%1$d</string>
-    <string name="plugin_confirm_reject">拒絕</string>
-    <string name="plugin_confirm_confirm">確認</string>
-    <string name="plugin_url_or_short_code_placeholder">網址或短代碼</string>
-    <string name="plugin_diagnostics_collapse">診斷 (點擊摺疊)</string>
-    <string name="plugin_diagnostics_expand">診斷 (點擊展開)</string>
-    <string name="plugin_risky_enable_title">啟用提供者？</string>
-    <string name="plugin_risky_enable_message">已知 %1$s 會在某些內容上導致當機。仍要啟用嗎？</string>
-    <string name="plugin_risky_enable_cancel">取消</string>
-    <string name="plugin_risky_enable_confirm">啟用</string>
-    <string name="plugin_updated_format">更新時間：%1$s</string>
-    <string name="plugin_test_btn">測試</string>
-    <string name="plugin_test_results">測試結果 (%1$d 個串流)</string>
-    <string name="plugin_and_more">... 還有 %1$d 個</string>
-    <string name="plugin_providers_count">%1$d 個提供者</string>
-    <string name="plugin_enabled">已啟用</string>
-    <string name="plugin_disabled">已停用</string>
-    <string name="plugin_no_repos">尚未新增倉庫。\n新增倉庫以開始使用。</string>
-    <string name="plugin_error_invalid_url">請輸入有效的網址</string>
-    <string name="plugin_error_add_repo">新增倉庫失敗：%1$s</string>
-    <string name="plugin_error_refresh">重新整理失敗：%1$s</string>
-    <string name="plugin_error_test">測試失敗：%1$s</string>
-    <string name="plugin_test_no_results">找不到結果</string>
-    <string name="plugin_test_found_streams">找到 %1$d 個串流</string>
-    <string name="plugin_version">版本 %1$s</string>
 
     <string name="profile_selection_title">誰在觀看？</string>
     <string name="profile_selection_subtitle">選擇個人資料以繼續</string>
@@ -2078,9 +1846,6 @@
     <string name="error_server_ports_unavailable">無法啟動伺服器。所有連接埠皆被佔用。</string>
 
     <!-- 外掛錯誤 -->
-    <string name="plugin_repo_added_with_providers">已新增 %1$s，包含 %2$d 個提供者</string>
-    <string name="plugin_repo_removed">倉庫已移除</string>
-    <string name="plugin_repo_refreshed">倉庫已重新整理</string>
 
 
 
@@ -2097,7 +1862,6 @@
     <string name="home_error_no_catalog_addons">未安裝目錄擴充套件</string>
 
     <!-- 播放器錯誤 -->
-    <string name="player_error_failed_start_torrent">啟動 torrent 失敗：%1$s</string>
 
     <!-- 播放字幕設定 -->
 
@@ -2442,11 +2206,6 @@
     <string name="playback_player_internal_desc">使用 NuvioTV 的內建播放器</string>
 
     <!-- 播放器執行時期：torrent 覆蓋層 + 音軌 -->
-    <string name="player_torrent_peer_info">%1$d 個種子 · %2$d 個對等節點</string>
-    <string name="player_torrent_buffered_status">%1$s 已緩衝 · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d 個對等節點 · %2$d 個種子 · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">正在連線至對等節點…</string>
     <string name="player_track_audio_fallback">音訊 %1$d</string>
     <string name="player_track_subtitle_fallback">字幕 %1$d</string>
 
@@ -2462,7 +2221,6 @@
     <string name="player_error_initialize_failed">初始化播放器失敗</string>
     <string name="player_error_mpv_surface_failed">初始化 libmpv 表面失敗</string>
     <string name="player_error_mpv_playback_failed">初始化 libmpv 播放失敗</string>
-    <string name="player_error_torrent">Torrent 錯誤：%1$s</string>
     <string name="player_error_playback_fallback">播放錯誤</string>
     <!-- 字幕時間同步復原 -->
     <string name="subtitle_timing_file_no_lines">在此檔案中找不到字幕行。</string>
@@ -2555,8 +2313,6 @@
     <!-- Torrent 服務 / TorrServer 二進位錯誤 -->
 
     <!-- 播放器執行時期：串流 / 外部連結錯誤 -->
-    <string name="player_torrent_starting_engine">正在啟動 P2P 引擎…</string>
-    <string name="player_torrent_rebuffer_status">%1$s 已緩衝</string>
     <string name="player_stream_error_invalid_external_url">無效的外部網址</string>
     <string name="player_stream_error_open_external_link_failed">無法開啟外部連結</string>
     <string name="player_stream_error_invalid_url">無效的串流網址</string>
@@ -2593,63 +2349,8 @@
     <string name="watchlist_added">已新增至觀看清單</string>
 
     <!-- Debrid：過濾規則列 -->
-    <string name="debrid_picker_preferred_resolutions_title">偏好的解析度</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">將所選解析度依預設順序排在前面。</string>
-    <string name="debrid_picker_required_resolutions_title">必需的解析度</string>
-    <string name="debrid_picker_required_resolutions_subtitle">僅顯示所選的解析度。</string>
-    <string name="debrid_picker_excluded_resolutions_title">排除的解析度</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">隱藏所選的解析度。</string>
-    <string name="debrid_picker_preferred_qualities_title">偏好的品質</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">將所選品質依預設順序排在前面。</string>
-    <string name="debrid_picker_required_qualities_title">必需的品質</string>
-    <string name="debrid_picker_required_qualities_subtitle">僅顯示所選的來源品質。</string>
-    <string name="debrid_picker_excluded_qualities_title">排除的品質</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">隱藏所選的來源品質。</string>
-    <string name="debrid_picker_preferred_visual_tags_title">偏好的視覺標籤</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">將 DV、HDR、10bit、IMAX 等標籤排在前面。</string>
-    <string name="debrid_picker_required_visual_tags_title">必需的視覺標籤</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">要求 DV、HDR、10bit、IMAX、SDR 等標籤。</string>
-    <string name="debrid_picker_excluded_visual_tags_title">排除的視覺標籤</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">隱藏 DV、HDR、10bit、3D 等標籤。</string>
-    <string name="debrid_picker_preferred_audio_tags_title">偏好的音訊標籤</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">將 Atmos、TrueHD、DTS、AAC 等標籤排在前面。</string>
-    <string name="debrid_picker_required_audio_tags_title">必需的音訊標籤</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">要求 Atmos、TrueHD、DTS、AAC 等標籤。</string>
-    <string name="debrid_picker_excluded_audio_tags_title">排除的音訊標籤</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">隱藏所選的音訊標籤。</string>
-    <string name="debrid_picker_preferred_audio_channels_title">偏好的聲道</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">將偏好的聲道佈局排在前面。</string>
-    <string name="debrid_picker_required_audio_channels_title">必需的聲道</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">僅顯示所選的聲道佈局。</string>
-    <string name="debrid_picker_excluded_audio_channels_title">排除的聲道</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">隱藏所選的聲道佈局。</string>
-    <string name="debrid_picker_preferred_encodes_title">偏好的編碼</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">將 AV1、HEVC、AVC 等編碼排在前面。</string>
-    <string name="debrid_picker_required_encodes_title">必需的編碼</string>
-    <string name="debrid_picker_required_encodes_subtitle">要求 AV1、HEVC、AVC 等編碼。</string>
-    <string name="debrid_picker_excluded_encodes_title">排除的編碼</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">隱藏所選的編碼。</string>
-    <string name="debrid_picker_preferred_languages_title">偏好的語言</string>
-    <string name="debrid_picker_preferred_languages_subtitle">將偏好的音訊語言排在前面。</string>
-    <string name="debrid_picker_required_languages_title">必需的語言</string>
-    <string name="debrid_picker_required_languages_subtitle">僅顯示有所選語言的串流。</string>
-    <string name="debrid_picker_excluded_languages_title">排除的語言</string>
-    <string name="debrid_picker_excluded_languages_subtitle">隱藏所有語言都被排除的串流。</string>
-    <string name="debrid_picker_required_release_groups_title">必需的發行組</string>
-    <string name="debrid_picker_required_release_groups_subtitle">僅顯示所選的發行組。</string>
-    <string name="debrid_picker_excluded_release_groups_title">排除的發行組</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">隱藏所選的發行組。</string>
 
     <!-- Debrid：選擇計數 + 大小範圍標籤 -->
-    <string name="debrid_selection_count_any">任何</string>
-    <plurals name="debrid_selection_count_value">
-        <item quantity="one">已選 %d 個</item>
-        <item quantity="other">已選 %d 個</item>
-    </plurals>
-    <string name="debrid_size_range_any">任何</string>
-    <string name="debrid_size_range_up_to">最多 %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$dGB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
 
     <!-- 字幕選擇：未知語言備用文字 -->
     <string name="subtitle_language_unknown">未知</string>
@@ -2659,23 +2360,6 @@
     <string name="external_playback_channel_description">在外部播放器播放期間保持應用程式活動</string>
 
     <!-- 網頁配置頁面：Direct Debrid 格式化器 -->
-    <string name="web_debrid_title">Direct Debrid 設定</string>
-    <string name="web_debrid_intro_title">自訂 Debrid 串流</string>
-    <string name="web_debrid_intro_copy">調整 Direct Debrid 結果使用的串流標籤、過濾器和排序。</string>
-    <string name="web_debrid_tab_formatter">格式化器</string>
-    <string name="web_debrid_tab_rules">過濾器與排序</string>
-    <string name="web_debrid_template_fields">範本欄位</string>
-    <string name="web_debrid_name_template">名稱範本</string>
-    <string name="web_debrid_description_template">描述範本</string>
-    <string name="web_debrid_error_templates_required">兩個範本都是必填的</string>
-    <string name="web_debrid_stream_rules">串流規則</string>
-    <string name="web_debrid_per_resolution">依解析度</string>
-    <string name="web_debrid_per_quality">依品質</string>
-    <string name="web_debrid_min_size_gb">最小大小 GB</string>
-    <string name="web_debrid_max_size_gb">最大大小 GB</string>
-    <string name="web_debrid_restore_default">還原預設值</string>
-    <string name="web_debrid_save_settings">儲存設定</string>
-    <string name="web_debrid_status_load_error">無法載入 Debrid 設定</string>
 
     <!-- 網頁配置頁面：共用儲存狀態 -->
     <string name="web_status_saving">儲存中…</string>

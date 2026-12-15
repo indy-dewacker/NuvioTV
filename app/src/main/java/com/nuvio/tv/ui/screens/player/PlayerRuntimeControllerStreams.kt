@@ -510,12 +510,6 @@ private fun PlayerRuntimeController.applySelectedStreamState(
         responseHeaders = currentStreamResponseHeaders,
         declaredType = stream.declaredType
     )
-    // A source switch mints a new debrid link for the same file, and without a file index a
-    // multi-file torrent could hand one file's bytes to another, so that case keys on the url.
-    val fileIdx = stream.getEffectiveFileIdx()
-    currentStreamCacheKey = stream.getEffectiveInfoHash()?.lowercase()?.takeIf { fileIdx != null }?.let { hash ->
-        "$hash:$fileIdx"
-    }
     parsingErrorProbeAttempted = false
     currentStreamBluray = null
     clipPlaylistProbedUrl = null
@@ -1150,8 +1144,7 @@ private suspend fun PlayerRuntimeController.selectEpisodeAutoPlayStream(
         regexPattern = settings.streamAutoPlayRegex,
         source = settings.streamAutoPlaySource,
         installedAddonNames = installedAddonNames,
-        selectedAddons = settings.streamAutoPlaySelectedAddons,
-        selectedPlugins = settings.streamAutoPlaySelectedPlugins
+        selectedAddons = settings.streamAutoPlaySelectedAddons
     )
 }
 
@@ -1525,11 +1518,6 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             } else {
                 playerSettings.streamAutoPlaySelectedAddons
             }
-            val effectiveSelectedPlugins = if (shouldAutoSelectInManualMode) {
-                emptySet()
-            } else {
-                playerSettings.streamAutoPlaySelectedPlugins
-            }
             val effectiveRegex = if (shouldAutoSelectInManualMode) {
                 ""
             } else {
@@ -1558,7 +1546,6 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                     source = effectiveSource,
                     installedAddonNames = installedAddonOrder.toSet(),
                     selectedAddons = effectiveSelectedAddons,
-                    selectedPlugins = effectiveSelectedPlugins,
                     preferredBingeGroup = if (playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode) {
                         currentStreamBingeGroup
                     } else {
@@ -1605,7 +1592,6 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                     source = effectiveSource,
                     installedAddonNames = installedAddonOrder.toSet(),
                     selectedAddons = effectiveSelectedAddons,
-                    selectedPlugins = effectiveSelectedPlugins,
                     preferredBingeGroup = currentStreamBingeGroup,
                     preferBingeGroupInSelection = true,
                     bingeGroupOnly = true
@@ -1824,9 +1810,7 @@ private suspend fun PlayerRuntimeController.resolveNextEpisodeStream(
                 streams = streams,
                 settings = settings,
                 installedAddonNames = installedAddonNames,
-                triedKeys = triedKeys,
-                failedAddonName = failed.addonName,
-                failedInfoHash = null
+                triedKeys = triedKeys
             )?.also { next ->
                 Log.i(
                     PlayerRuntimeController.TAG,
