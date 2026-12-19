@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.components.posteroptions
 
 import android.content.Context
 import android.util.Log
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
@@ -92,68 +91,47 @@ class PosterOptionsControllerShowTest {
 
     @Test
     fun `successive show calls leave state with the latest item only`() = runTest {
-        val context = mockk<Context>(relaxed = true)
         val libraryRepository = mockk<LibraryRepository>(relaxed = true) {
             every { isInLibrary(any(), any()) } returns flowOf(false)
         }
         val watchProgressRepository = mockk<WatchProgressRepository>(relaxed = true) {
             every { isWatched(any(), any(), any(), any()) } returns flowOf(false)
         }
-        val tmdbService = mockk<TmdbService>(relaxed = true) {
-            coEvery { tmdbToImdb(111, "movie") } coAnswers {
-                kotlinx.coroutines.delay(50)
-                "tt0000001"
-            }
-            coEvery { tmdbToImdb(222, "movie") } returns "tt0000002"
-        }
-        val metaRepository = mockk<MetaRepository>(relaxed = true)
         val watchedSeriesStateHolder = mockk<WatchedSeriesStateHolder>(relaxed = true) {
             every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet())
         }
         val controller = PosterOptionsController(
             libraryRepository = libraryRepository,
             watchProgressRepository = watchProgressRepository,
-            metaRepository = metaRepository,
-            watchedSeriesStateHolder = watchedSeriesStateHolder,
-            tmdbService = tmdbService
+            metaRepository = mockk<MetaRepository>(relaxed = true),
+            watchedSeriesStateHolder = watchedSeriesStateHolder
         )
         controller.bind(backgroundScope)
 
-        controller.show(samplePreview(id = "tmdb:111"), addonBaseUrl = null)
-        controller.show(samplePreview(id = "tmdb:222"), addonBaseUrl = null)
+        controller.show(samplePreview(id = "tt0000001"), addonBaseUrl = null)
+        controller.show(samplePreview(id = "tt0000002"), addonBaseUrl = null)
         runCurrent()
 
-        val state = controller.state.value
-        assertEquals("tt0000002", state.target?.id)
+        assertEquals("tt0000002", controller.state.value.target?.id)
     }
 
     @Test
-    fun `show with TMDB-rooted item resolves library state against canonical IMDB id`() = runTest {
-        val context = mockk<Context>(relaxed = true)
+    fun `show with a tmdb-prefixed item keeps its id and resolves library state against it`() = runTest {
         val tmdbId = "tmdb:12345"
-        val imdbId = "tt0987654"
         val libraryRepository = mockk<LibraryRepository>(relaxed = true) {
-            // The item is stored under the canonical IMDB id; a query under the
-            // raw TMDB id would miss.
-            every { isInLibrary(tmdbId, any()) } returns flowOf(false)
-            every { isInLibrary(imdbId, any()) } returns flowOf(true)
+            every { isInLibrary(tmdbId, any()) } returns flowOf(true)
         }
         val watchProgressRepository = mockk<WatchProgressRepository>(relaxed = true) {
             every { isWatched(any(), any(), any(), any()) } returns flowOf(false)
         }
-        val tmdbService = mockk<TmdbService>(relaxed = true) {
-            coEvery { tmdbToImdb(12345, "movie") } returns imdbId
-        }
-        val metaRepository = mockk<MetaRepository>(relaxed = true)
         val watchedSeriesStateHolder = mockk<WatchedSeriesStateHolder>(relaxed = true) {
             every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet())
         }
         val controller = PosterOptionsController(
             libraryRepository = libraryRepository,
             watchProgressRepository = watchProgressRepository,
-            metaRepository = metaRepository,
-            watchedSeriesStateHolder = watchedSeriesStateHolder,
-            tmdbService = tmdbService
+            metaRepository = mockk<MetaRepository>(relaxed = true),
+            watchedSeriesStateHolder = watchedSeriesStateHolder
         )
         controller.bind(backgroundScope)
 
@@ -162,7 +140,7 @@ class PosterOptionsControllerShowTest {
 
         val state = controller.state.value
         assertEquals(true, state.isInLibrary)
-        assertEquals(imdbId, state.target?.id)
+        assertEquals(tmdbId, state.target?.id)
     }
 
     private fun newController(isInLibrary: Boolean, isWatched: Boolean): PosterOptionsController {
@@ -173,7 +151,6 @@ class PosterOptionsControllerShowTest {
         val watchProgressRepository = mockk<WatchProgressRepository>(relaxed = true) {
             every { isWatched(any(), any(), any(), any()) } returns flowOf(isWatched)
         }
-        val tmdbService = mockk<TmdbService>(relaxed = true)
         val metaRepository = mockk<MetaRepository>(relaxed = true)
         val watchedSeriesStateHolder = mockk<WatchedSeriesStateHolder>(relaxed = true) {
             every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet())
@@ -182,8 +159,7 @@ class PosterOptionsControllerShowTest {
             libraryRepository = libraryRepository,
             watchProgressRepository = watchProgressRepository,
             metaRepository = metaRepository,
-            watchedSeriesStateHolder = watchedSeriesStateHolder,
-            tmdbService = tmdbService
+            watchedSeriesStateHolder = watchedSeriesStateHolder
         )
     }
 
