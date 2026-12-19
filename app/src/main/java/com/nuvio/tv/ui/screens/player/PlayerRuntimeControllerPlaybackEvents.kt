@@ -838,7 +838,7 @@ internal fun PlayerRuntimeController.saveWatchProgressIfNeeded() {
 
     if (kotlin.math.abs(currentPosition - lastSavedPosition) >= saveThresholdMs) {
         lastSavedPosition = currentPosition
-        saveWatchProgressInternal(currentPosition, duration, syncRemote = false)
+        saveWatchProgressInternal(currentPosition, duration, announce = false)
     }
 }
 
@@ -947,7 +947,7 @@ internal fun PlayerRuntimeController.currentWatchProgress(
 internal fun PlayerRuntimeController.saveWatchProgressInternal(
     position: Long,
     duration: Long,
-    syncRemote: Boolean = true,
+    announce: Boolean = true,
     naturalEnd: Boolean = false
 ) {
     // Another title of the disc, an extra, is not the item's progress.
@@ -1005,7 +1005,7 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
                 watchProgressRepository.saveProgress(
                     normalizedProgress,
                     profileId = profileId,
-                    syncRemote = syncRemote
+                    announce = announce
                 )
                 runCatching { tvRecommendationManager.updateSingleWatchNextProgram(normalizedProgress) }
             }

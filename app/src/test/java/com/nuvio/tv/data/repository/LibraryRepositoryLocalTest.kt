@@ -1,9 +1,7 @@
 package com.nuvio.tv.data.repository
 
 import android.content.Context
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.sync.LibrarySyncService
 import com.nuvio.tv.data.local.LibraryPreferences
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.SavedLibraryItem
@@ -28,8 +26,6 @@ class LibraryRepositoryLocalTest {
         val repository = LibraryRepositoryImpl(
             appContext = mockk<Context>(relaxed = true),
             libraryPreferences = preferences,
-            librarySyncService = mockk<LibrarySyncService>(relaxed = true),
-            authManager = mockk<AuthManager>(relaxed = true),
             metaRepository = mockk<MetaRepository>(relaxed = true),
             profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
             addonEventDispatcher = mockk(relaxed = true)
