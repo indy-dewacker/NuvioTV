@@ -98,7 +98,6 @@
     <!-- HomeScreen -->
     <string name="home_no_addons">ஆடான்கள் எதுவும் நிறுவப்படவில்லை. தொடங்க ஒன்றை சேர்க்கவும்.</string>
     <string name="home_no_catalog_addons">பட்டியல் ஆடான்கள் எதுவும் நிறுவப்படவில்லை. உள்ளடக்கத்தை பார்க்க ஒரு பட்டியல் ஆடானை நிறுவவும்.</string>
-    <string name="auth_notice_nuvio_logged_out">நீங்கள் நுவியோவில் இருந்து வெளியேற்றப்பட்டுள்ளீர்கள். மீண்டும் உள்நுழையவும்.</string>
     <string name="error_generic">ஒரு பிழை ஏற்பட்டது</string>
 
     <!-- ErrorState -->

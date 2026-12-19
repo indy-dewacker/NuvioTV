@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">未安装扩展。请添加一个以开始使用。</string>
     <string name="home_no_catalog_addons">未安装目录扩展。请安装目录扩展以浏览内容。</string>
-    <string name="auth_notice_nuvio_logged_out">您已登出 Nuvio。请重新登录。</string>
     <string name="error_generic">出错了</string>
 
     <string name="action_retry">重试</string>

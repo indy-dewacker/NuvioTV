@@ -97,7 +97,6 @@
 
     <string name="home_no_addons">Nema instaliranih dodataka. Dodaj jedan za početak.</string>
     <string name="home_no_catalog_addons">Nema instaliranih dodataka s katalozima. Instaliraj dodatak s katalogom za prikaz sadržaja.</string>
-    <string name="auth_notice_nuvio_logged_out">Sesija u Nuviju je završila. Prijavi se ponovno.</string>
     <string name="error_generic">Došlo je do pogreške</string>
 
     <string name="action_retry">Pokušaj ponovno</string>

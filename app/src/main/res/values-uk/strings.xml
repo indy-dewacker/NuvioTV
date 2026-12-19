@@ -97,7 +97,6 @@
 
     <string name="home_no_addons">Немає встановлених адонів. Додайте один для початку.</string>
     <string name="home_no_catalog_addons">Немає встановлених адонів каталогу. Встановіть адон каталогу, щоб побачити контент.</string>
-    <string name="auth_notice_nuvio_logged_out">Ви вийшли з системи Nuvio. Будь ласка, увійдіть знову.</string>
     <string name="error_generic">Сталася помилка</string>
 
     <string name="action_retry">Повторити</string>

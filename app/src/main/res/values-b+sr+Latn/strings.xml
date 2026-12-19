@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">Nema instaliranih dodataka. Dodajte jedan da biste započeli.</string>
     <string name="home_no_catalog_addons">Nema instaliranih dodataka za kataloge. Instalirajte dodatak za katalog da biste videli sadržaj.</string>
-    <string name="auth_notice_nuvio_logged_out">Odjavljeni ste sa Nuvio naloga. Molimo prijavite se ponovo.</string>
     <string name="error_generic">Došlo je do greške</string>
 
     <string name="action_retry">Pokušaj ponovo</string>

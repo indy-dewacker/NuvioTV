@@ -96,7 +96,6 @@
 
 <string name="home_no_addons">Nessun addon installato. Aggiungine uno per iniziare.</string>
 <string name="home_no_catalog_addons">Nessun catalogo installato. Installane uno per vedere i contenuti.</string>
-<string name="auth_notice_nuvio_logged_out">Sei stato disconnesso da Nuvio. Accedi di nuovo.</string>
 <string name="error_generic">Si è verificato un errore</string>
 
 <string name="action_retry">Riprova</string>

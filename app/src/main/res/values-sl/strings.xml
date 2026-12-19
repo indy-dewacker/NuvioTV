@@ -97,7 +97,6 @@
 	<!-- HomeScreen -->
     <string name="home_no_addons">Ni nameščenih dodatkov. Dodajte enega za začetek.</string>
     <string name="home_no_catalog_addons">Nameščen ni noben dodatek za katalog. Namestite dodatek za katalog, da vidite vsebino.</string>
-    <string name="auth_notice_nuvio_logged_out">Odjavljeni ste bili iz storitve Nuvio. Prosimo, prijavite se znova.</string>
     <string name="error_generic">Prišlo je do napake</string>
 	<!-- ErrorState -->
 	<string name="action_retry">Poskusi znova</string>

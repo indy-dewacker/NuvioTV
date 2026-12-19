@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">Nincsenek telepített kiegészítők. A kezdéshez adj hozzá egyet.</string>
     <string name="home_no_catalog_addons">Nincsenek katalóguskiegészítők. Telepíts egyet a tartalom megtekintéséhez.</string>
-    <string name="auth_notice_nuvio_logged_out">A Nuvio kijelentkeztetett. Kérjük, jelentkezz be újra.</string>
     <string name="error_generic">Hiba történt</string>
 
     <string name="action_retry">Újra</string>

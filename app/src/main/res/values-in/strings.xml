@@ -98,7 +98,6 @@
     <!-- HomeScreen -->
     <string name="home_no_addons">Tidak ada addon terpasang. Tambahkan satu untuk memulai.</string>
     <string name="home_no_catalog_addons">Tidak ada addon katalog terpasang. Pasang addon katalog untuk melihat konten.</string>
-    <string name="auth_notice_nuvio_logged_out">Anda telah keluar dari Nuvio. Silakan masuk kembali.</string>
     <string name="error_generic">Terjadi kesalahan</string>
 
     <!-- ErrorState -->

@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">Nenhuma extensão instalada. Adiciona uma para começar.</string>
     <string name="home_no_catalog_addons">Nenhuma extensão de catálogo instalada. Instala uma para veres conteúdos.</string>
-    <string name="auth_notice_nuvio_logged_out">A tua sessão no Nuvio terminou. Inicia sessão novamente.</string>
     <string name="error_generic">Ocorreu um erro</string>
 
     <string name="action_retry">Tentar novamente</string>
