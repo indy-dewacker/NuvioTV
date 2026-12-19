@@ -1000,78 +1000,6 @@ ${tabButtons}
     margin-bottom: 0.25rem;
   }
   .source-search-input:focus { border-color: rgba(255,255,255,0.25); outline: none; }
-  .tmdb-source-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-  .tmdb-source-grid input,
-  .tmdb-source-grid select {
-    width: 100%;
-    min-width: 0;
-  }
-  .tmdb-source-wide {
-    grid-column: 1 / -1;
-  }
-  .tmdb-mode-picker {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 0.65rem;
-  }
-  .tmdb-mode-btn {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 100px;
-    color: rgba(255,255,255,0.5);
-    padding: 0.45rem 0.7rem;
-    font-family: inherit;
-    font-size: 0.74rem;
-    font-weight: 600;
-  }
-  .tmdb-mode-btn.active {
-    color: #fff;
-    border-color: rgba(130,170,255,0.5);
-    background: rgba(130,170,255,0.16);
-  }
-  .tmdb-helper {
-    grid-column: 1 / -1;
-    color: rgba(255,255,255,0.28);
-    font-size: 0.74rem;
-    line-height: 1.45;
-  }
-  .tmdb-preset-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-  .tmdb-preset-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 8px;
-    padding: 0.6rem 0.7rem;
-    background: rgba(255,255,255,0.035);
-    color: rgba(255,255,255,0.82);
-    font-family: inherit;
-    text-align: start;
-  }
-  .tmdb-preset-card span:first-child {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .tmdb-checkbox {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: rgba(255,255,255,0.55);
-    font-size: 0.78rem;
-  }
   .source-provider {
     font-size: 0.62rem;
     font-weight: 700;
@@ -1232,61 +1160,10 @@ var i18n = {
   hideTitle: '${context.getString(R.string.collections_editor_hide_title).replace("'", "\\'")}',
   catalogs: '${context.getString(R.string.collections_editor_catalogs).replace("'", "\\'")}',
   addCatalog: '${context.getString(R.string.collections_editor_add_catalog).replace("'", "\\'")}',
-  addTmdb: '${context.getString(R.string.collections_editor_add_source).replace("'", "\\'")}',
-  tmdbSearch: '${context.getString(R.string.collections_editor_tmdb_search).replace("'", "\\'")}',
-  tmdbSources: '${context.getString(R.string.collections_editor_tmdb_sources).replace("'", "\\'")}',
-  tmdbIdOrUrl: '${context.getString(R.string.collections_editor_tmdb_id_or_url).replace("'", "\\'")}',
-  tmdbPublicList: '${context.getString(R.string.collections_editor_tmdb_public_list).replace("'", "\\'")}',
-  tmdbNetworkId: '${context.getString(R.string.collections_editor_tmdb_network_id).replace("'", "\\'")}',
-  tmdbCollectionId: '${context.getString(R.string.collections_editor_tmdb_collection_id).replace("'", "\\'")}',
-  tmdbCompanySearch: '${context.getString(R.string.collections_editor_tmdb_company_search).replace("'", "\\'")}',
-  tmdbPersonId: '${context.getString(R.string.collections_editor_tmdb_person_id).replace("'", "\\'")}',
-  tmdbDisplayTitle: '${context.getString(R.string.collections_editor_tmdb_display_title).replace("'", "\\'")}',
-  tmdbTitleHelper: '${context.getString(R.string.collections_editor_tmdb_title_helper).replace("'", "\\'")}',
-  tmdbHelpPresets: '${context.getString(R.string.collections_editor_tmdb_help_presets).replace("'", "\\'")}',
-  tmdbHelpList: '${context.getString(R.string.collections_editor_tmdb_help_list).replace("'", "\\'")}',
-  tmdbHelpProduction: '${context.getString(R.string.collections_editor_tmdb_help_production).replace("'", "\\'")}',
-  tmdbHelpNetwork: '${context.getString(R.string.collections_editor_tmdb_help_network).replace("'", "\\'")}',
-  tmdbHelpCollection: '${context.getString(R.string.collections_editor_tmdb_help_collection).replace("'", "\\'")}',
-  tmdbHelpPerson: '${context.getString(R.string.collections_editor_tmdb_help_person).replace("'", "\\'")}',
-  tmdbHelpDirector: '${context.getString(R.string.collections_editor_tmdb_help_director).replace("'", "\\'")}',
-  tmdbHelpDiscover: '${context.getString(R.string.collections_editor_tmdb_help_discover).replace("'", "\\'")}',
-  tmdbSearchHelper: '${context.getString(R.string.collections_editor_tmdb_search_helper).replace("'", "\\'")}',
-  tmdbCollectionHelper: '${context.getString(R.string.collections_editor_tmdb_collection_helper).replace("'", "\\'")}',
-  tmdbNetworkHelper: '${context.getString(R.string.collections_editor_tmdb_network_helper).replace("'", "\\'")}',
-  tmdbListHelper: '${context.getString(R.string.collections_editor_tmdb_list_helper).replace("'", "\\'")}',
-  tmdbPersonHelper: '${context.getString(R.string.collections_editor_tmdb_person_helper).replace("'", "\\'")}',
-  tmdbCollection: '${context.getString(R.string.collections_editor_tmdb_collection).replace("'", "\\'")}',
   filterType: '${context.getString(R.string.library_filter_type).replace("'", "\\'")}',
   filterSort: '${context.getString(R.string.library_filter_sort).replace("'", "\\'")}',
   movie: '${context.getString(R.string.type_movie).replace("'", "\\'")}',
   series: '${context.getString(R.string.type_series).replace("'", "\\'")}',
-  popular: '${context.getString(R.string.tmdb_entity_rail_popular).replace("'", "\\'")}',
-  topRated: '${context.getString(R.string.tmdb_entity_rail_top_rated).replace("'", "\\'")}',
-  mostVoted: '${context.getString(R.string.tmdb_entity_rail_most_voted).replace("'", "\\'")}',
-  recent: '${context.getString(R.string.tmdb_entity_rail_recent).replace("'", "\\'")}',
-  tmdbQuickGenres: '${context.getString(R.string.collections_editor_tmdb_quick_genres).replace("'", "\\'")}',
-  tmdbQuickLanguages: '${context.getString(R.string.collections_editor_tmdb_quick_languages).replace("'", "\\'")}',
-  tmdbQuickCountries: '${context.getString(R.string.collections_editor_tmdb_quick_countries).replace("'", "\\'")}',
-  tmdbQuickKeywords: '${context.getString(R.string.collections_editor_tmdb_quick_keywords).replace("'", "\\'")}',
-  tmdbQuickCompanies: '${context.getString(R.string.collections_editor_tmdb_quick_companies).replace("'", "\\'")}',
-  tmdbQuickNetworks: '${context.getString(R.string.collections_editor_tmdb_quick_networks).replace("'", "\\'")}',
-  tmdbGenres: '${context.getString(R.string.collections_editor_tmdb_genres).replace("'", "\\'")}',
-  tmdbDateFrom: '${context.getString(R.string.collections_editor_tmdb_date_from).replace("'", "\\'")}',
-  tmdbDateTo: '${context.getString(R.string.collections_editor_tmdb_date_to).replace("'", "\\'")}',
-  tmdbRatingMin: '${context.getString(R.string.collections_editor_tmdb_rating_min).replace("'", "\\'")}',
-  tmdbRatingMax: '${context.getString(R.string.collections_editor_tmdb_rating_max).replace("'", "\\'")}',
-  tmdbVotesMin: '${context.getString(R.string.collections_editor_tmdb_votes_min).replace("'", "\\'")}',
-  tmdbLanguage: '${context.getString(R.string.collections_editor_tmdb_language).replace("'", "\\'")}',
-  tmdbCountry: '${context.getString(R.string.collections_editor_tmdb_country).replace("'", "\\'")}',
-  tmdbKeywords: '${context.getString(R.string.collections_editor_tmdb_keywords).replace("'", "\\'")}',
-  tmdbCompanies: '${context.getString(R.string.collections_editor_tmdb_companies).replace("'", "\\'")}',
-  tmdbNetworks: '${context.getString(R.string.collections_editor_tmdb_networks).replace("'", "\\'")}',
-  tmdbYear: '${context.getString(R.string.collections_editor_tmdb_year).replace("'", "\\'")}',
-  tmdbWatchProviders: '${context.getString(R.string.collections_editor_tmdb_watch_providers).replace("'", "\\'")}',
-  tmdbWatchRegion: '${context.getString(R.string.collections_editor_tmdb_watch_region).replace("'", "\\'")}',
-  tmdbQuickWatchProviders: '${context.getString(R.string.collections_editor_tmdb_quick_watch_providers).replace("'", "\\'")}',
-  tmdbQuickWatchRegions: '${context.getString(R.string.collections_editor_tmdb_quick_watch_regions).replace("'", "\\'")}',
   addFolder: '${context.getString(R.string.collections_editor_add_folder).replace("'", "\\'")}',
   newFolder: '${jsString(R.string.collections_editor_new_folder)}',
   folders: '${context.getString(R.string.collections_editor_folders).replace("'", "\\'")}',
@@ -1312,25 +1189,6 @@ var i18n = {
   titleLogoPlaceholder: '${jsString(R.string.collections_editor_placeholder_title_logo)}',
   filterActiveSourcesPlaceholder: '${jsString(R.string.collections_editor_filter_active_sources_placeholder)}',
   searchCatalogsPlaceholder: '${jsString(R.string.collections_editor_search_catalogs_placeholder)}',
-  tmdbDefaultList: '${jsString(R.string.collections_editor_tmdb_default_list)}',
-  tmdbDefaultProduction: '${jsString(R.string.collections_editor_tmdb_default_production)}',
-  tmdbDefaultNetwork: '${jsString(R.string.collections_editor_tmdb_default_network)}',
-  tmdbDefaultDiscover: '${jsString(R.string.collections_editor_tmdb_default_discover)}',
-  tmdbMovieCollection: '${jsString(R.string.collections_editor_tmdb_movie_collection)}',
-  tmdbModePresets: '${jsString(R.string.collections_editor_tmdb_mode_presets)}',
-  tmdbModePublicList: '${jsString(R.string.collections_editor_tmdb_mode_public_list)}',
-  tmdbModeProduction: '${jsString(R.string.collections_editor_tmdb_mode_production)}',
-  tmdbModeNetwork: '${jsString(R.string.collections_editor_tmdb_mode_network)}',
-  tmdbModePerson: '${jsString(R.string.collections_editor_tmdb_mode_person)}',
-  tmdbModeDirector: '${jsString(R.string.collections_editor_tmdb_mode_director)}',
-  tmdbModeCustom: '${jsString(R.string.collections_editor_tmdb_mode_custom)}',
-  tmdbPersonCredits: '${jsString(R.string.collections_editor_tmdb_person_credits)}',
-  tmdbDirectorCredits: '${jsString(R.string.collections_editor_tmdb_director_credits)}',
-  tmdbPlaceholderList: '${jsString(R.string.collections_editor_tmdb_placeholder_list)}',
-  tmdbPlaceholderCollection: '${jsString(R.string.collections_editor_tmdb_placeholder_collection)}',
-  tmdbPlaceholderCompany: '${jsString(R.string.collections_editor_tmdb_placeholder_company)}',
-  tmdbPlaceholderNetwork: '${jsString(R.string.collections_editor_tmdb_placeholder_network)}',
-  tmdbPlaceholderPerson: '${jsString(R.string.collections_editor_tmdb_person_placeholder)}',
   sortOriginal: '${jsString(R.string.collections_editor_sort_original)}',
   sortListOrder: '${jsString(R.string.collections_editor_sort_list_order)}',
   sortRecentlyAdded: '${jsString(R.string.collections_editor_sort_recently_added)}',
@@ -1368,9 +1226,6 @@ var i18n = {
   importInvalidTileShape: '${jsString(R.string.web_import_error_invalid_tile_shape)}',
   importSourceInvalidFormat: '${jsString(R.string.web_import_error_source_invalid_format)}',
   importSourceMissingAddonFields: '${jsString(R.string.web_import_error_source_missing_addon_fields)}',
-  importSourceMissingTmdbType: '${jsString(R.string.web_import_error_source_missing_tmdb_type)}',
-  errorValidTmdbId: '${jsString(R.string.collections_editor_error_valid_tmdb_id_or_url)}',
-  errorLoadTmdbSource: '${jsString(R.string.collections_editor_error_load_tmdb_source)}',
   };
 var connectionLost = false;
 var consecutiveErrors = 0;
@@ -1450,83 +1305,6 @@ function normalizeCollectionsForEditing(items) {
     });
   });
   return items || [];
-}
-
-function tmdbDefaultTitle(type) {
-  if (type === 'LIST') return i18n.tmdbDefaultList;
-  if (type === 'COLLECTION') return i18n.tmdbCollection;
-  if (type === 'COMPANY') return i18n.tmdbDefaultProduction;
-  if (type === 'NETWORK') return i18n.tmdbDefaultNetwork;
-  if (type === 'PERSON') return i18n.tmdbPersonCredits;
-  if (type === 'DIRECTOR') return i18n.tmdbDirectorCredits;
-  return i18n.tmdbDefaultDiscover;
-}
-
-var TMDB_PRESETS = [
-  { title: 'Marvel Studios', source: { provider: 'tmdb', tmdbSourceType: 'COMPANY', title: 'Marvel Studios', tmdbId: 420, mediaType: 'MOVIE', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Walt Disney Pictures', source: { provider: 'tmdb', tmdbSourceType: 'COMPANY', title: 'Walt Disney Pictures', tmdbId: 2, mediaType: 'MOVIE', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Pixar', source: { provider: 'tmdb', tmdbSourceType: 'COMPANY', title: 'Pixar', tmdbId: 3, mediaType: 'MOVIE', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Lucasfilm', source: { provider: 'tmdb', tmdbSourceType: 'COMPANY', title: 'Lucasfilm', tmdbId: 1, mediaType: 'MOVIE', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Warner Bros.', source: { provider: 'tmdb', tmdbSourceType: 'COMPANY', title: 'Warner Bros.', tmdbId: 174, mediaType: 'MOVIE', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Netflix', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'Netflix', tmdbId: 213, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'HBO', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'HBO', tmdbId: 49, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Disney+', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'Disney+', tmdbId: 2739, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Prime Video', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'Prime Video', tmdbId: 1024, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Hulu', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'Hulu', tmdbId: 453, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Apple TV+', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'Apple TV+', tmdbId: 2552, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } }
-];
-
-function tmdbModeLabel(mode) {
-  if (mode === 'PRESETS') return i18n.tmdbModePresets;
-  if (mode === 'LIST') return i18n.tmdbModePublicList;
-  if (mode === 'COLLECTION') return i18n.tmdbCollection;
-  if (mode === 'COMPANY') return i18n.tmdbModeProduction;
-  if (mode === 'NETWORK') return i18n.tmdbModeNetwork;
-  if (mode === 'PERSON') return i18n.tmdbModePerson;
-  if (mode === 'DIRECTOR') return i18n.tmdbModeDirector;
-  return i18n.tmdbModeCustom;
-}
-
-function tmdbModeHelp(mode) {
-  if (mode === 'PRESETS') return i18n.tmdbHelpPresets;
-  if (mode === 'LIST') return i18n.tmdbHelpList;
-  if (mode === 'COLLECTION') return i18n.tmdbHelpCollection;
-  if (mode === 'COMPANY') return i18n.tmdbHelpProduction;
-  if (mode === 'NETWORK') return i18n.tmdbHelpNetwork;
-  if (mode === 'PERSON') return i18n.tmdbHelpPerson;
-  if (mode === 'DIRECTOR') return i18n.tmdbHelpDirector;
-  return i18n.tmdbHelpDiscover;
-}
-
-function setTmdbBuilderMode(ci, fi, mode) {
-  collections[ci].folders[fi]._tmdbBuilderMode = mode;
-  renderCollections();
-}
-
-function cloneTmdbSource(source) {
-  return JSON.parse(JSON.stringify(source));
-}
-
-async function addTmdbPreset(ci, fi, presetIndex) {
-  var folder = collections[ci].folders[fi];
-  var preset = TMDB_PRESETS[presetIndex];
-  if (!preset) return;
-  var metadata = await loadTmdbMetadata(preset.source.tmdbSourceType, preset.source.tmdbId);
-  applyTmdbMetadataToFolder(ci, fi, metadata, false);
-  getFolderSources(folder).push(cloneTmdbSource(preset.source));
-  getFolderSources(folder);
-  renderCollections();
-}
-
-function tmdbSourceSubtitle(src) {
-  var media = src.mediaType === 'TV' ? i18n.seriesPlural : i18n.movies;
-  if (src.tmdbSourceType === 'NETWORK') return [i18n.tmdbModeNetwork, i18n.seriesPlural].join(' • ');
-  if (src.tmdbSourceType === 'COMPANY') return [i18n.tmdbModeProduction, media, sortLabel(src.sortBy || 'popularity.desc')].join(' • ');
-  if (src.tmdbSourceType === 'COLLECTION') return i18n.tmdbCollection;
-  if (src.tmdbSourceType === 'LIST') return i18n.tmdbDefaultList;
-  if (src.tmdbSourceType === 'PERSON') return [i18n.tmdbPersonCredits, media, sortLabel(src.sortBy || 'popularity.desc')].join(' • ');
-  if (src.tmdbSourceType === 'DIRECTOR') return [i18n.tmdbDirectorCredits, media, sortLabel(src.sortBy || 'popularity.desc')].join(' • ');
-  return [i18n.tmdbDefaultDiscover, media, sortLabel(src.sortBy || 'popularity.desc')].join(' • ');
 }
 
 var EMOJI_CATEGORIES = [
@@ -2431,141 +2209,6 @@ function addCatalogSourceByVal(ci, fi, val) {
   renderCollections();
 }
 
-async function addTmdbSource(ci, fi) {
-  var folder = collections[ci].folders[fi];
-  var type = folder._tmdbBuilderMode || 'DISCOVER';
-  if (type === 'PRESETS') type = 'DISCOVER';
-  var titleEl = document.getElementById('tmdb-title-' + ci + '-' + fi);
-  var idEl = document.getElementById('tmdb-id-' + ci + '-' + fi);
-  var mediaEl = document.getElementById('tmdb-media-' + ci + '-' + fi);
-  var bothEl = document.getElementById('tmdb-both-' + ci + '-' + fi);
-  var title = (titleEl && titleEl.value.trim()) || tmdbDefaultTitle(type);
-  var idRaw = idEl ? idEl.value.trim() : '';
-  var mediaType = mediaEl ? mediaEl.value : 'MOVIE';
-  var sortBy = document.getElementById('tmdb-sort-' + ci + '-' + fi).value;
-  var errorEl = document.getElementById('tmdb-error-' + ci + '-' + fi);
-  var tmdbId = parseTmdbIdFromInput(idRaw);
-  if (!tmdbId && (type === 'COMPANY' || type === 'COLLECTION') && idRaw) {
-    var searchMatch = await firstTmdbSearchResult(type, idRaw);
-    if (searchMatch) {
-      tmdbId = searchMatch.id;
-      if (titleEl && !titleEl.value.trim()) {
-        title = searchMatch.title;
-        titleEl.value = searchMatch.title;
-      }
-    }
-  }
-  if (type !== 'DISCOVER' && (!tmdbId || tmdbId < 1)) {
-    errorEl.textContent = i18n.errorValidTmdbId;
-    errorEl.style.display = 'block';
-    return;
-  }
-  errorEl.style.display = 'none';
-  if (type === 'NETWORK') mediaType = 'TV';
-  if (type === 'LIST' || type === 'COLLECTION') mediaType = 'MOVIE';
-  var metadata = tmdbId ? await loadTmdbMetadata(type, tmdbId) : null;
-  if (metadata && titleEl && !titleEl.value.trim() && metadata.title) {
-    title = metadata.title;
-  }
-  applyTmdbMetadataToFolder(ci, fi, metadata, false);
-  var mediaTypes = bothEl && bothEl.checked && (type === 'COMPANY' || type === 'PERSON' || type === 'DIRECTOR' || type === 'DISCOVER') ? ['MOVIE', 'TV'] : [mediaType];
-  mediaTypes.forEach(function(selectedMediaType) {
-    getFolderSources(folder).push({
-      provider: 'tmdb',
-      tmdbSourceType: type,
-      title: mediaTypes.length > 1 ? title + ' ' + (selectedMediaType === 'TV' ? i18n.seriesPlural : i18n.movies) : title,
-      tmdbId: tmdbId,
-      mediaType: selectedMediaType,
-      sortBy: sortBy,
-      filters: type === 'DISCOVER' ? tmdbFiltersFromInputs(ci, fi) : {}
-    });
-  });
-  getFolderSources(folder);
-  renderCollections();
-}
-
-async function firstTmdbSearchResult(sourceType, query) {
-  var results = await searchTmdbSources(sourceType, query);
-  return results.length > 0 ? results[0] : null;
-}
-
-async function loadTmdbMetadata(sourceType, tmdbId) {
-  if (!tmdbId || sourceType === 'DISCOVER') return null;
-  try {
-    var res = await fetchWithTimeout('/api/tmdb/metadata?sourceType=' + encodeURIComponent(sourceType) + '&id=' + encodeURIComponent(tmdbId), {}, 8000);
-    if (!res.ok) return null;
-    return await res.json();
-  } catch (e) {
-    return null;
-  }
-}
-
-async function searchTmdbSources(sourceType, query) {
-  if (!query || (sourceType !== 'COMPANY' && sourceType !== 'COLLECTION')) return [];
-  try {
-    var res = await fetchWithTimeout('/api/tmdb/search?sourceType=' + encodeURIComponent(sourceType) + '&query=' + encodeURIComponent(query), {}, 8000);
-    if (!res.ok) return [];
-    var data = await res.json();
-    return Array.isArray(data) ? data : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-async function autoFillTmdbSource(ci, fi) {
-  var folder = collections[ci].folders[fi];
-  var type = folder._tmdbBuilderMode || 'DISCOVER';
-  if (type === 'PRESETS' || type === 'DISCOVER') return;
-  var idEl = document.getElementById('tmdb-id-' + ci + '-' + fi);
-  var titleEl = document.getElementById('tmdb-title-' + ci + '-' + fi);
-  var errorEl = document.getElementById('tmdb-error-' + ci + '-' + fi);
-  var input = idEl ? idEl.value.trim() : '';
-  var tmdbId = parseTmdbIdFromInput(input);
-  if (!tmdbId && (type === 'COMPANY' || type === 'COLLECTION') && input) {
-    var searchMatch = await firstTmdbSearchResult(type, input);
-    if (searchMatch) {
-      tmdbId = searchMatch.id;
-      if (idEl) idEl.value = String(searchMatch.id);
-      if (titleEl && !titleEl.value.trim()) titleEl.value = searchMatch.title;
-    }
-  }
-  if (!tmdbId) return;
-  var metadata = await loadTmdbMetadata(type, tmdbId);
-  if (!metadata) {
-    if (errorEl) {
-      errorEl.textContent = i18n.errorLoadTmdbSource;
-      errorEl.style.display = 'block';
-    }
-    return;
-  }
-  if (titleEl && !titleEl.value.trim() && metadata.title) titleEl.value = metadata.title;
-  applyTmdbMetadataToFolder(ci, fi, metadata, false);
-}
-
-function applyTmdbMetadataToFolder(ci, fi, metadata, render) {
-  if (!metadata || !metadata.coverImageUrl) return;
-  var folder = collections[ci].folders[fi];
-  if (folder.coverImageUrl) return;
-  folder.coverImageUrl = metadata.coverImageUrl;
-  folder.coverEmoji = null;
-  folder._coverMode = 'image';
-  var img = document.getElementById('cover-preview-' + ci + '-' + fi);
-  if (img) {
-    img.src = metadata.coverImageUrl;
-    img.style.display = '';
-  }
-  var coverInput = document.querySelector('input[oninput="updateFolderCoverImage(' + ci + ',' + fi + ',this.value)"]');
-  if (coverInput) coverInput.value = metadata.coverImageUrl;
-  if (render) renderCollections();
-}
-
-function parseTmdbIdFromInput(value) {
-  if (!value) return null;
-  var matches = String(value).match(/\d+/g);
-  if (!matches || matches.length === 0) return null;
-  return parseInt(matches[matches.length - 1], 10);
-}
-
 function removeCatalogSource(ci, fi, si) {
   var folder = collections[ci].folders[fi];
   getFolderSources(folder).splice(si, 1);
@@ -2585,253 +2228,12 @@ function moveCatalogSource(ci, fi, si, dir) {
 }
 
 function catalogSourceLabel(src) {
-  if (String(src.provider || 'addon').toLowerCase() === 'tmdb') return tmdbSourceLabel(src);
+  if (!isAddonSource(src)) return src.title || src.catalogId || '';
   var match = availableCatalogs.find(function(c) {
     return c.key === src.addonId + '_' + src.type + '_' + src.catalogId;
   });
   if (match) return match.catalogName + ' - ' + localizedCatalogType(match.type) + ' (' + match.addonName + ')';
   return src.catalogId + ' - ' + localizedCatalogType(src.type) + ' (' + src.addonId + ')';
-}
-
-function tmdbSourceLabel(src) {
-  var media = src.mediaType === 'TV' ? i18n.seriesPlural : i18n.movies;
-  var type = src.tmdbSourceType || 'DISCOVER';
-  var title = src.title || tmdbDefaultTitle(type);
-  return title + ' - ' + typeLabel(type) + ' (' + media + ')';
-}
-
-function typeLabel(value) {
-  var type = String(value || '').toUpperCase();
-  if (type === 'LIST') return i18n.tmdbDefaultList;
-  if (type === 'COLLECTION') return i18n.tmdbCollection;
-  if (type === 'COMPANY') return i18n.tmdbModeProduction;
-  if (type === 'NETWORK') return i18n.tmdbModeNetwork;
-  if (type === 'PERSON') return i18n.tmdbPersonCredits;
-  if (type === 'DIRECTOR') return i18n.tmdbDirectorCredits;
-  if (type === 'DISCOVER') return i18n.tmdbDefaultDiscover;
-  return (value || '').toLowerCase().replace(/_/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-}
-
-function sortLabel(value) {
-  if (value === 'original') return i18n.sortOriginal;
-  if (value === 'vote_average.desc') return i18n.topRated;
-  if (value === 'vote_count.desc') return i18n.mostVoted;
-  if (value === 'primary_release_date.desc' || value === 'first_air_date.desc') return i18n.recent;
-  return i18n.popular;
-}
-
-function tmdbFiltersFromInputs(ci, fi) {
-  function value(id) {
-    var el = document.getElementById(id + '-' + ci + '-' + fi);
-    return el && el.value.trim() ? el.value.trim() : null;
-  }
-  function numberValue(id) {
-    var raw = value(id);
-    return raw ? Number(raw) : null;
-  }
-  return {
-    withGenres: value('tmdb-genres'),
-    releaseDateGte: value('tmdb-release-gte'),
-    releaseDateLte: value('tmdb-release-lte'),
-    voteAverageGte: numberValue('tmdb-vote-gte'),
-    voteAverageLte: numberValue('tmdb-vote-lte'),
-    voteCountGte: numberValue('tmdb-vote-count-gte'),
-    withOriginalLanguage: value('tmdb-language'),
-    withOriginCountry: value('tmdb-country'),
-    withKeywords: value('tmdb-keywords'),
-    withCompanies: value('tmdb-companies'),
-    withNetworks: value('tmdb-networks'),
-    year: numberValue('tmdb-year'),
-    watchRegion: value('tmdb-watch-region'),
-    withWatchProviders: value('tmdb-watch-providers')
-  };
-}
-
-function tmdbBuilderHtml(ci, fi, folder) {
-  var mode = folder._tmdbBuilderMode || 'PRESETS';
-  var modes = ['PRESETS', 'LIST', 'COMPANY', 'NETWORK', 'COLLECTION', 'PERSON', 'DIRECTOR', 'DISCOVER'];
-  var html = '<div class="tmdb-mode-picker">';
-  modes.forEach(function(item) {
-    html += '<button class="tmdb-mode-btn' + (mode === item ? ' active' : '') + '" onclick="setTmdbBuilderMode(' + ci + ',' + fi + ',\'' + item + '\')">' + tmdbModeLabel(item) + '</button>';
-  });
-  html += '</div><div class="tmdb-helper">' + escapeHtml(tmdbModeHelp(mode)) + '</div>';
-  if (mode === 'PRESETS') {
-    html += '<div class="tmdb-preset-grid" style="margin-top:0.65rem">';
-    TMDB_PRESETS.forEach(function(preset, index) {
-      html += '<button class="tmdb-preset-card" onclick="addTmdbPreset(' + ci + ',' + fi + ',' + index + ')">' +
-        '<span>' + escapeHtml(preset.title) + '<br><small style="color:rgba(255,255,255,0.35);font-weight:400">' + escapeHtml(tmdbSourceSubtitle(preset.source)) + '</small></span>' +
-        '<span style="color:rgba(130,200,130,0.9);font-size:0.72rem;flex-shrink:0">' + escapeHtml(i18n.add) + '</span>' +
-      '</button>';
-    });
-    html += '</div>';
-    return html;
-  }
-  var needsId = mode !== 'DISCOVER';
-  var showMedia = mode === 'COMPANY' || mode === 'PERSON' || mode === 'DIRECTOR' || mode === 'DISCOVER';
-  var defaultSort = mode === 'LIST' || mode === 'COLLECTION' ? 'original' : 'popularity.desc';
-  var idLabel = mode === 'LIST' ? i18n.tmdbPublicList :
-    mode === 'COLLECTION' ? i18n.tmdbCollectionId :
-    mode === 'COMPANY' ? i18n.tmdbCompanySearch :
-    (mode === 'PERSON' || mode === 'DIRECTOR') ? i18n.tmdbPersonId : i18n.tmdbNetworkId;
-  var idPlaceholder = mode === 'LIST' ? i18n.tmdbPlaceholderList :
-    mode === 'COLLECTION' ? i18n.tmdbPlaceholderCollection :
-    mode === 'COMPANY' ? i18n.tmdbPlaceholderCompany :
-    (mode === 'PERSON' || mode === 'DIRECTOR') ? i18n.tmdbPlaceholderPerson : i18n.tmdbPlaceholderNetwork;
-  var idHelper = mode === 'LIST' ? i18n.tmdbListHelper :
-    mode === 'COLLECTION' ? i18n.tmdbCollectionHelper :
-    mode === 'COMPANY' ? i18n.tmdbSearchHelper :
-    (mode === 'PERSON' || mode === 'DIRECTOR') ? i18n.tmdbPersonHelper : i18n.tmdbNetworkHelper;
-  html += '<div class="tmdb-source-grid" style="margin-top:0.65rem">';
-  if (needsId) {
-    html += '<label class="tmdb-helper">' + escapeHtml(idLabel) + '</label>' +
-      '<input id="tmdb-id-' + ci + '-' + fi + '" class="tmdb-source-wide" type="text" inputmode="numeric" placeholder="' + escapeAttr(idPlaceholder) + '" onblur="autoFillTmdbSource(' + ci + ',' + fi + ')">' +
-      '<div class="tmdb-helper">' + escapeHtml(idHelper) + '</div>';
-  }
-  html += '<label class="tmdb-helper">' + escapeHtml(i18n.tmdbDisplayTitle) + '</label>' +
-    '<input id="tmdb-title-' + ci + '-' + fi + '" class="tmdb-source-wide" placeholder="' + escapeAttr(tmdbDefaultTitle(mode)) + '">' +
-    '<div class="tmdb-helper">' + escapeHtml(i18n.tmdbTitleHelper) + '</div>';
-  if (showMedia) {
-    html += '<label class="tmdb-helper">' + escapeHtml(i18n.filterType) + '</label>' +
-      '<select id="tmdb-media-' + ci + '-' + fi + '" onchange="refreshTmdbGenreChipLabels(' + ci + ',' + fi + ')">' +
-      '<option value="MOVIE">' + escapeHtml(i18n.movie) + '</option>' +
-      '<option value="TV">' + escapeHtml(i18n.series) + '</option>' +
-    '</select>' +
-      '<label class="tmdb-checkbox"><input id="tmdb-both-' + ci + '-' + fi + '" type="checkbox"> ' + escapeHtml(i18n.choiceBoth) + '</label>';
-  } else {
-    html += '<input id="tmdb-media-' + ci + '-' + fi + '" type="hidden" value="' + (mode === 'NETWORK' ? 'TV' : 'MOVIE') + '">';
-  }
-  html += '<label class="tmdb-helper">' + escapeHtml(i18n.filterSort) + '</label>' +
-    '<select id="tmdb-sort-' + ci + '-' + fi + '">' +
-    ((mode === 'LIST' || mode === 'COLLECTION') ? '<option value="original" selected>' + escapeHtml(i18n.sortOriginal) + '</option>' : '') +
-    (mode === 'COLLECTION' ? '' : '<option value="popularity.desc"' + (defaultSort === 'popularity.desc' ? ' selected' : '') + '>' + escapeHtml(i18n.popular) + '</option>') +
-    '<option value="vote_average.desc">' + escapeHtml(i18n.topRated) + '</option>' +
-    '<option value="vote_count.desc">' + escapeHtml(i18n.mostVoted) + '</option>' +
-    '<option value="' + (mode === 'NETWORK' ? 'first_air_date.desc' : 'primary_release_date.desc') + '">' + escapeHtml(i18n.recent) + '</option>' +
-  '</select>';
-  if (mode === 'DISCOVER') {
-    html += tmdbQuickChipsHtml(ci, fi) +
-      '<input id="tmdb-genres-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbGenres) + '">' +
-      '<input id="tmdb-release-gte-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbDateFrom) + '">' +
-      '<input id="tmdb-release-lte-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbDateTo) + '">' +
-      '<input id="tmdb-vote-gte-' + ci + '-' + fi + '" type="number" step="0.1" min="0" max="10" placeholder="' + escapeAttr(i18n.tmdbRatingMin) + '">' +
-      '<input id="tmdb-vote-lte-' + ci + '-' + fi + '" type="number" step="0.1" min="0" max="10" placeholder="' + escapeAttr(i18n.tmdbRatingMax) + '">' +
-      '<input id="tmdb-vote-count-gte-' + ci + '-' + fi + '" type="number" min="0" inputmode="numeric" placeholder="' + escapeAttr(i18n.tmdbVotesMin) + '">' +
-      '<input id="tmdb-language-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbLanguage) + '">' +
-      '<input id="tmdb-country-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbCountry) + '">' +
-      '<input id="tmdb-keywords-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbKeywords) + '">' +
-      '<input id="tmdb-companies-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbCompanies) + '">' +
-      '<input id="tmdb-networks-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbNetworks) + '">' +
-      '<input id="tmdb-year-' + ci + '-' + fi + '" type="number" min="1900" max="2100" inputmode="numeric" placeholder="' + escapeAttr(i18n.tmdbYear) + '">' +
-      '<input id="tmdb-watch-providers-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbWatchProviders) + '">' +
-      '<input id="tmdb-watch-region-' + ci + '-' + fi + '" placeholder="' + escapeAttr(i18n.tmdbWatchRegion) + '">';
-  }
-  html += '<button class="btn tmdb-source-wide" onclick="addTmdbSource(' + ci + ',' + fi + ')" style="padding:0.6rem;font-size:0.8rem">' + i18n.addTmdb + '</button>' +
-    '</div>' +
-    '<div id="tmdb-error-' + ci + '-' + fi + '" style="display:none;color:rgba(207,102,121,0.9);font-size:0.75rem;margin-top:0.5rem"></div>';
-  return html;
-}
-
-function tmdbQuickChipsHtml(ci, fi) {
-  return tmdbGenreChipGroupHtml(ci, fi) +
-  tmdbChipGroupHtml(i18n.tmdbQuickLanguages, [
-    ['English', 'tmdb-language', 'en'],
-    ['Korean', 'tmdb-language', 'ko'],
-    ['Japanese', 'tmdb-language', 'ja'],
-    ['Hindi', 'tmdb-language', 'hi'],
-    ['Spanish', 'tmdb-language', 'es']
-  ], ci, fi) +
-  tmdbChipGroupHtml(i18n.tmdbQuickCountries, [
-    ['United States', 'tmdb-country', 'US'],
-    ['Korea', 'tmdb-country', 'KR'],
-    ['Japan', 'tmdb-country', 'JP'],
-    ['India', 'tmdb-country', 'IN'],
-    ['United Kingdom', 'tmdb-country', 'GB']
-  ], ci, fi) +
-  tmdbChipGroupHtml(i18n.tmdbQuickKeywords, [
-    ['Superhero', 'tmdb-keywords', '9715'],
-    ['Based on Novel', 'tmdb-keywords', '818'],
-    ['Time Travel', 'tmdb-keywords', '4379'],
-    ['Space', 'tmdb-keywords', '9882']
-  ], ci, fi) +
-  tmdbChipGroupHtml(i18n.tmdbQuickCompanies, [
-    ['Marvel', 'tmdb-companies', '420'],
-    ['Disney', 'tmdb-companies', '2'],
-    ['Pixar', 'tmdb-companies', '3'],
-    ['Lucasfilm', 'tmdb-companies', '1'],
-    ['Warner Bros.', 'tmdb-companies', '174']
-  ], ci, fi) +
-  tmdbChipGroupHtml(i18n.tmdbQuickNetworks, [
-    ['Netflix', 'tmdb-networks', '213'],
-    ['HBO', 'tmdb-networks', '49'],
-    ['Disney+', 'tmdb-networks', '2739'],
-    ['Prime Video', 'tmdb-networks', '1024'],
-    ['Hulu', 'tmdb-networks', '453']
-  ], ci, fi) +
-  tmdbChipGroupHtml(i18n.tmdbQuickWatchProviders, [
-    ['Netflix', 'tmdb-watch-providers', '8'],
-    ['Prime Video', 'tmdb-watch-providers', '119'],
-    ['Disney+', 'tmdb-watch-providers', '337'],
-    ['Apple TV+', 'tmdb-watch-providers', '350'],
-    ['Hulu', 'tmdb-watch-providers', '15']
-  ], ci, fi) +
-  tmdbChipGroupHtml(i18n.tmdbQuickWatchRegions, [
-    ['US', 'tmdb-watch-region', 'US'],
-    ['UK', 'tmdb-watch-region', 'GB'],
-    ['Canada', 'tmdb-watch-region', 'CA'],
-    ['Australia', 'tmdb-watch-region', 'AU'],
-    ['Germany', 'tmdb-watch-region', 'DE']
-  ], ci, fi);
-}
-
-function tmdbGenreChipGroupHtml(ci, fi) {
-  var chips = [
-    ['Action', 'Drama', '28', '18'],
-    ['Adventure', 'Comedy', '12', '35'],
-    ['Animation', 'Animation', '16', '16'],
-    ['Comedy', 'Crime', '35', '80'],
-    ['Horror', 'Sci-Fi', '27', '10765'],
-    ['Sci-Fi', 'Reality', '878', '10764']
-  ];
-  var html = '<div class="tmdb-helper">' + escapeHtml(i18n.tmdbQuickGenres) + '</div><div class="tmdb-mode-picker tmdb-source-wide">';
-  chips.forEach(function(chip) {
-    html += '<button class="tmdb-mode-btn" data-movie-label="' + escapeAttr(chip[0]) + '" data-tv-label="' + escapeAttr(chip[1]) + '" onclick="setTmdbGenreValue(' + ci + ',' + fi + ',\'' + escapeAttr(chip[2]) + '\',\'' + escapeAttr(chip[3]) + '\',this)">' + escapeHtml(chip[0]) + '</button>';
-  });
-  html += '</div>';
-  return html;
-}
-
-function tmdbChipGroupHtml(label, chips, ci, fi) {
-  var html = '<div class="tmdb-helper">' + escapeHtml(label) + '</div><div class="tmdb-mode-picker tmdb-source-wide">';
-  chips.forEach(function(chip) {
-    html += '<button class="tmdb-mode-btn" onclick="setTmdbFilterValue(\'' + chip[1] + '\',' + ci + ',' + fi + ',\'' + escapeAttr(chip[2]) + '\')">' + escapeHtml(chip[0]) + '</button>';
-  });
-  html += '</div>';
-  return html;
-}
-
-function setTmdbFilterValue(prefix, ci, fi, value) {
-  var el = document.getElementById(prefix + '-' + ci + '-' + fi);
-  if (el) el.value = value;
-}
-
-function setTmdbGenreValue(ci, fi, movieValue, tvValue, button) {
-  var mediaEl = document.getElementById('tmdb-media-' + ci + '-' + fi);
-  var value = mediaEl && mediaEl.value === 'TV' ? tvValue : movieValue;
-  var el = document.getElementById('tmdb-genres-' + ci + '-' + fi);
-  if (el) el.value = value;
-  if (button && mediaEl && mediaEl.value === 'TV' && button.dataset.tvLabel) {
-    button.textContent = button.dataset.tvLabel;
-  }
-}
-
-function refreshTmdbGenreChipLabels(ci, fi) {
-  var mediaEl = document.getElementById('tmdb-media-' + ci + '-' + fi);
-  var useTv = mediaEl && mediaEl.value === 'TV';
-  var container = mediaEl ? mediaEl.closest('.tmdb-source-grid') : null;
-  if (!container) return;
-  container.querySelectorAll('[data-movie-label][data-tv-label]').forEach(function(button) {
-    button.textContent = useTv ? button.dataset.tvLabel : button.dataset.movieLabel;
-  });
 }
 
 function getCollectionErrors(col) {
@@ -2954,8 +2356,6 @@ function renderCollections() {
       activeSources.forEach(function(src, si) {
         var isFirstSrc = (si === 0);
         var isLastSrc = (si === activeSources.length - 1);
-        var provider = String(src.provider || 'addon').toLowerCase();
-        var providerLabel = provider === 'tmdb' ? '<span class="source-provider">TMDB</span>' : '';
         sourcesHtml +=
           '<div class="source-item">' +
             '<button class="btn-icon" onclick="moveCatalogSource(' + ci + ',' + fi + ',' + si + ',-1)"' + (isFirstSrc ? ' disabled' : '') + '>' +
@@ -2965,7 +2365,6 @@ function renderCollections() {
               '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>' +
             '</button>' +
             '<span class="source-label">' + escapeHtml(catalogSourceLabel(src)) + '</span>' +
-            providerLabel +
             '<button class="btn-icon danger" onclick="removeCatalogSource(' + ci + ',' + fi + ',' + si + ')">' +
               '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>' +
             '</button>' +
@@ -3114,12 +2513,6 @@ function renderCollections() {
                 '<div id="src-list-' + ci + '-' + fi + '" style="max-height:200px;overflow-y:auto;border:1px solid rgba(255,255,255,0.05);border-radius:8px;margin-top:0.25rem">' + sourceListHtml + '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="folder-settings-group" style="margin-top:0.5rem">' +
-              '<div class="folder-settings-group-label">' + i18n.addTmdb + '</div>' +
-              '<div style="padding:0.5rem 0.75rem">' +
-                tmdbBuilderHtml(ci, fi, folder) +
-              '</div>' +
-            '</div>' +
             '</div>'
           : '') +
         '</div>';
@@ -3244,7 +2637,6 @@ async function doImport() {
 	          if (!s || typeof s !== 'object') { errEl.textContent = formatTemplate(i18n.importSourceInvalidFormat, { collection: c.title, folder: f.title, index: k + 1 }); errEl.style.display = 'block'; return; }
 	          var provider = (s.provider || 'addon').toLowerCase();
 	          if (provider === 'addon' && (typeof s.addonId !== 'string' || typeof s.type !== 'string' || typeof s.catalogId !== 'string')) { errEl.textContent = formatTemplate(i18n.importSourceMissingAddonFields, { collection: c.title, folder: f.title, index: k + 1 }); errEl.style.display = 'block'; return; }
-	          if (provider === 'tmdb' && typeof s.tmdbSourceType !== 'string') { errEl.textContent = formatTemplate(i18n.importSourceMissingTmdbType, { collection: c.title, folder: f.title, index: k + 1 }); errEl.style.display = 'block'; return; }
         }
       }
     }

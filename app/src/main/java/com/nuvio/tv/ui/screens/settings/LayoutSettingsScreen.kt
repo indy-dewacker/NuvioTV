@@ -56,7 +56,6 @@ fun LayoutSettingsContent(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val streamBadgeUiState by viewModel.streamBadgeUiState.collectAsStateWithLifecycle()
-    val customPosterQrState by viewModel.customPosterQrState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val sections = visibleLayoutSections(
         essentialMode = essentialMode,
@@ -65,7 +64,6 @@ fun LayoutSettingsContent(
     var expandedSections by rememberSaveable(essentialMode) {
         mutableStateOf(if (essentialMode) listOf(LayoutSection.HOME_LAYOUT.name) else emptyList())
     }
-    val customPosterQrFocusRequester = remember { FocusRequester() }
     val streamBadgeQrFocusRequester = remember { FocusRequester() }
 
     LaunchedEffect(streamBadgeUiState.serverError) {
@@ -120,7 +118,6 @@ fun LayoutSettingsContent(
                                     uiState = uiState,
                                     streamBadgeUiState = streamBadgeUiState,
                                     viewModel = viewModel,
-                                    customPosterQrFocusRequester = customPosterQrFocusRequester,
                                     streamBadgeQrFocusRequester = streamBadgeQrFocusRequester
                                 )
                             }
@@ -143,20 +140,6 @@ fun LayoutSettingsContent(
                 modifier = Modifier.clip(settingsGroupShape())
             )
         }
-
-        if (customPosterQrState.isActive) {
-            QrCodeOverlay(
-                qrBitmap = customPosterQrState.qrCodeBitmap,
-                serverUrl = customPosterQrState.serverUrl,
-                instruction = stringResource(R.string.custom_poster_qr_instruction),
-                onClose = {
-                    customPosterQrFocusRequester.requestFocus()
-                    viewModel.stopCustomPosterQrMode()
-                },
-                qrSize = 168.dp,
-                modifier = Modifier.clip(settingsGroupShape())
-            )
-        }
         }
     }
 }
@@ -167,7 +150,6 @@ private fun LayoutSectionContent(
     uiState: LayoutSettingsUiState,
     streamBadgeUiState: StreamBadgeSettingsUiState,
     viewModel: LayoutSettingsViewModel,
-    customPosterQrFocusRequester: FocusRequester,
     streamBadgeQrFocusRequester: FocusRequester
 ) {
     val onEvent: (LayoutSettingsEvent) -> Unit = viewModel::onEvent
@@ -179,12 +161,6 @@ private fun LayoutSectionContent(
         LayoutSection.FOCUSED_POSTER -> LayoutFocusedPosterSection(uiState, onEvent)
         LayoutSection.POSTER_CARD -> LayoutPosterCardSection(uiState, onEvent)
         LayoutSection.CARD_DEPTH -> LayoutCardDepthSection(uiState, onEvent)
-        LayoutSection.CUSTOM_POSTERS -> LayoutCustomPosterSection(
-            uiState = uiState,
-            onEvent = onEvent,
-            onConfigureViaPhone = viewModel::startCustomPosterQrMode,
-            focusRequester = customPosterQrFocusRequester
-        )
         LayoutSection.DETAIL_PAGE -> LayoutDetailPageSection(uiState, onEvent)
         LayoutSection.STREAMS -> LayoutStreamsSection(
             streamBadgeUiState = streamBadgeUiState,

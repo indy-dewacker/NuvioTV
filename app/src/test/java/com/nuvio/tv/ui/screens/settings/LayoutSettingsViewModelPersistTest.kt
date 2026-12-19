@@ -26,7 +26,6 @@ class LayoutSettingsViewModelPersistTest {
             layoutPreferenceDataStore = layoutPrefs,
             streamBadgeSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = mockk(relaxed = true),
-            trailerSettingsDataStore = mockk(relaxed = true),
             addonRepository = mockk(relaxed = true),
             metaRepository = mockk(relaxed = true)
         )
