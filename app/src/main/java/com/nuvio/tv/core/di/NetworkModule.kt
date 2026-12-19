@@ -6,7 +6,6 @@ import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.api.AniSkipApi
 import com.nuvio.tv.data.remote.api.AnimeSkipApi
-import com.nuvio.tv.data.remote.api.TrailerApi
 import com.nuvio.tv.data.remote.api.IntroDbApi
 import com.nuvio.tv.data.remote.api.ParentalGuideApi
 import com.nuvio.tv.data.remote.api.PlaybackIssueReportApi
@@ -285,23 +284,6 @@ object NetworkModule {
     @Singleton
     fun providePlaybackIssueReportApi(@Named("playbackReports") retrofit: Retrofit): PlaybackIssueReportApi =
         retrofit.create(PlaybackIssueReportApi::class.java)
-
-    // --- Trailer API ---
-
-    @Provides
-    @Singleton
-    @Named("trailer")
-    fun provideTrailerRetrofit(okHttpClient: OkHttpClient, moshi: Moshi): Retrofit =
-        Retrofit.Builder()
-            .baseUrl(BuildConfig.TRAILER_API_URL.ifEmpty { "https://localhost/" })
-            .client(okHttpClient)
-            .addConverterFactory(MoshiConverterFactory.create(moshi))
-            .build()
-
-    @Provides
-    @Singleton
-    fun provideTrailerApi(@Named("trailer") retrofit: Retrofit): TrailerApi =
-        retrofit.create(TrailerApi::class.java)
 
     // --- SeriesGraph API ---
 
