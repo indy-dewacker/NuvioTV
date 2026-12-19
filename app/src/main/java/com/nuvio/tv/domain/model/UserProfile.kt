@@ -5,11 +5,7 @@ data class UserProfile(
     val name: String,
     val avatarColorHex: String,
     val usesPrimaryAddons: Boolean = false,
-    val usesPrimaryPlugins: Boolean = false,
-    val avatarId: String? = null,
-    val avatarUrl: String? = null,
-    val profileBackgroundId: String? = null,
-    val profileBackgroundUrl: String? = null
+    val usesPrimaryPlugins: Boolean = false
 ) {
     val isPrimary: Boolean get() = id == 1
 }

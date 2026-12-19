@@ -140,7 +140,7 @@ class ProfileEditorFocusTest {
 
     @Test
     fun profileWithAStoredAvatarShowsItsColourCircleAndInitial() {
-        val mika = UserProfile(id = 2, name = "Mika", avatarColorHex = "#E91E63", avatarId = "anime_07")
+        val mika = UserProfile(id = 2, name = "Mika", avatarColorHex = "#E91E63")
         composeRule.setContent {
             NuvioTheme {
                 ProfileGrid(

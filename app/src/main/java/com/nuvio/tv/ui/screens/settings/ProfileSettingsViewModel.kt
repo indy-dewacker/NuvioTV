@@ -35,16 +35,14 @@ class ProfileSettingsViewModel @Inject constructor(
         name: String,
         avatarColorHex: String,
         usesPrimaryAddons: Boolean,
-        usesPrimaryPlugins: Boolean,
-        avatarId: String? = null
+        usesPrimaryPlugins: Boolean
     ) {
         if (_isCreating.value) return
         viewModelScope.launch {
             _isCreating.value = true
             val newProfile = profileManager.createProfile(
                 name = name,
-                avatarColorHex = avatarColorHex,
-                avatarId = avatarId
+                avatarColorHex = avatarColorHex
             )
             if (newProfile != null) {
                 if (usesPrimaryAddons || usesPrimaryPlugins) {
