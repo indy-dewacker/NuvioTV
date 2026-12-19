@@ -2,7 +2,6 @@ package com.nuvio.tv.data.repository
 
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
@@ -67,7 +66,6 @@ class WatchProgressMetadataRetryTest {
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
             metaRepository = metaRepository,
-            tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
@@ -141,7 +139,6 @@ class WatchProgressMetadataRetryTest {
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
             metaRepository = metaRepository,
-            tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
@@ -175,11 +172,68 @@ class WatchProgressMetadataRetryTest {
         }
     }
 
-    private fun watchProgress(contentId: String) = WatchProgress(
+    @Test
+    fun `an entry with no artwork anywhere is saved without a poster or backdrop`() = runBlocking {
+        val saved = hydrate(
+            progress = watchProgress("tt-bare"),
+            meta = meta("tt-bare", poster = null)
+        )
+
+        assertNull(saved.poster)
+        assertNull(saved.backdrop)
+    }
+
+    @Test
+    fun `a stored poster is kept unchanged when hydrating`() = runBlocking {
+        val saved = hydrate(
+            progress = watchProgress("tt-stored", poster = "stored.jpg"),
+            meta = meta("tt-stored", poster = "addon.jpg")
+        )
+
+        assertEquals("stored.jpg", saved.poster)
+    }
+
+    private suspend fun hydrate(progress: WatchProgress, meta: Meta): WatchProgress {
+        val localProgress = MutableStateFlow(listOf(progress))
+        val profileManager = mockk<ProfileManager> {
+            every { activeProfileId } returns MutableStateFlow(1)
+        }
+        val savedProgress = Channel<WatchProgress>(Channel.UNLIMITED)
+        val progressPreferences = mockk<WatchProgressPreferences>(relaxed = true) {
+            every { observeAllProgress(1) } returns localProgress
+            coEvery { saveProgress(any(), any()) } answers { savedProgress.trySend(firstArg()) }
+        }
+        val metaRepository = mockk<MetaRepository>(relaxed = true) {
+            every { getMetaFromPrimaryAddon(any(), progress.contentId) } returns
+                flowOf(NetworkResult.Success(meta))
+        }
+        val repository = WatchProgressRepositoryImpl(
+            watchProgressPreferences = progressPreferences,
+            watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
+            watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
+            metaRepository = metaRepository,
+            profileManager = profileManager,
+            trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
+            trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
+            serverWatched = mockk(relaxed = true),
+            addonEventDispatcher = mockk(relaxed = true),
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()
+        )
+        return kotlinx.coroutines.coroutineScope {
+            val collection = launch(Dispatchers.Default) { repository.allProgress.collect { } }
+            try {
+                withTimeout(5_000) { savedProgress.receive() }
+            } finally {
+                collection.cancel()
+            }
+        }
+    }
+
+    private fun watchProgress(contentId: String, poster: String? = null) = WatchProgress(
         contentId = contentId,
         contentType = "movie",
         name = contentId,
-        poster = null,
+        poster = poster,
         backdrop = null,
         logo = null,
         videoId = contentId,
@@ -191,11 +245,11 @@ class WatchProgressMetadataRetryTest {
         lastWatched = 100L
     )
 
-    private fun meta(contentId: String) = Meta(
+    private fun meta(contentId: String, poster: String? = "poster.jpg") = Meta(
         id = contentId,
         type = ContentType.MOVIE,
         name = "Retried Movie",
-        poster = "poster.jpg",
+        poster = poster,
         posterShape = PosterShape.POSTER,
         background = null,
         logo = null,
