@@ -648,7 +648,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
     override suspend fun saveProgressBatch(progressList: List<WatchProgress>, announce: Boolean) {
         if (progressList.isEmpty()) return
         val profileId = profileManager.activeProfileId.value
-        if (announce && profileManager.activeProfileId.value == profileId) {
+        if (announce) {
             progressList.forEach { progress ->
                 aniListOwner(progress.contentId)?.applyOptimisticProgress(progress, quiet = false)
             }
