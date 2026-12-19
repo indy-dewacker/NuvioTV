@@ -91,24 +91,23 @@ class PosterOptionsController @Inject constructor(
         val launchScope = this.scope ?: return
         showJob?.cancel()
         showJob = launchScope.launch {
-            val canonical = item
-            val isSeries = canonical.apiType.equals("series", ignoreCase = true) ||
-                canonical.apiType.equals("tv", ignoreCase = true) ||
-                canonical.apiType.equals("anime", ignoreCase = true)
+            val isSeries = item.apiType.equals("series", ignoreCase = true) ||
+                item.apiType.equals("tv", ignoreCase = true) ||
+                item.apiType.equals("anime", ignoreCase = true)
             val initialIsInLibrary = runCatching {
-                libraryRepository.isInLibrary(canonical.id, canonical.apiType).first()
+                libraryRepository.isInLibrary(item.id, item.apiType).first()
             }.getOrDefault(false)
             val initialIsWatched = if (isSeries) {
-                canonical.id in watchedSeriesStateHolder.fullyWatchedSeriesIds.value
+                item.id in watchedSeriesStateHolder.fullyWatchedSeriesIds.value
             } else {
                 runCatching {
-                    watchProgressRepository.isWatched(canonical.id, videoId = canonical.imdbId).first()
+                    watchProgressRepository.isWatched(item.id, videoId = item.imdbId).first()
                 }.getOrDefault(false)
             }
 
             _state.update { current ->
                 current.copy(
-                    target = canonical,
+                    target = item,
                     originalItemId = item.id,
                     addonBaseUrl = addonBaseUrl.orEmpty(),
                     isInLibrary = initialIsInLibrary,
@@ -117,7 +116,7 @@ class PosterOptionsController @Inject constructor(
                     isWatchedPending = false
                 )
             }
-            targetFlow.value = canonical
+            targetFlow.value = item
         }
     }
 
