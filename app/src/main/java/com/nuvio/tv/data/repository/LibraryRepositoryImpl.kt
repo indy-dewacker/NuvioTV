@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
@@ -34,16 +34,7 @@ class LibraryRepositoryImpl @Inject constructor(
 ) : LibraryRepository {
 
     private val hydratedLogoIds = mutableSetOf<String>()
-    private val _isSyncingFromRemote = MutableStateFlow(false)
-    var isSyncingFromRemote: Boolean
-        get() = _isSyncingFromRemote.value
-        set(value) { _isSyncingFromRemote.value = value }
-    // Inert, like isSyncingFromRemote's setter: StartupSyncService and AccountViewModel still set them
-    // until the sync services go.
-    @Volatile
-    var hasCompletedInitialPull = false
-
-    override val isSyncing: Flow<Boolean> = _isSyncingFromRemote
+    override val isSyncing: Flow<Boolean> = flowOf(false)
 
     override val libraryItems: Flow<List<LibraryEntry>> = libraryPreferences.libraryItems
         .map { items ->

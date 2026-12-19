@@ -1,7 +1,7 @@
 package com.nuvio.tv.ui.screens.addon
 
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.sync.homeCatalogKey
+import com.nuvio.tv.data.local.homeCatalogKey
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.mediaserver.ServerCatalog
