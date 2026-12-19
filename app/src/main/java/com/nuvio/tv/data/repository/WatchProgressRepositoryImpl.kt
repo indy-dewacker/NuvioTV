@@ -120,10 +120,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
     internal var metadataRetryWindowMs = 2_000L
     internal var metadataClock: () -> Long = System::currentTimeMillis
     private var lastHydratedProfileId: Int? = null
-    // Inert: StartupSyncService and AccountViewModel still set these until the sync services go.
-    var isSyncingFromRemote = false
-    var hasCompletedInitialPull = false
-    var hasCompletedInitialWatchedItemsPull = false
 
     private val metadataState = MutableStateFlow<Map<String, ContentMetadata>>(emptyMap())
     private val optimisticContinueWatchingUpdates = MutableSharedFlow<WatchProgress>(

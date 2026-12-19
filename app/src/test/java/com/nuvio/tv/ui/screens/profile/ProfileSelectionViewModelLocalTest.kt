@@ -3,8 +3,6 @@ package com.nuvio.tv.ui.screens.profile
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.profile.ProfileSettingsCopier
-import com.nuvio.tv.core.sync.ProfileSettingsSyncService
-import com.nuvio.tv.core.sync.ProfileSyncService
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.screens.settings.ProfileSettingsViewModel
@@ -18,7 +16,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -111,18 +108,5 @@ class ProfileSelectionViewModelLocalTest {
 
         assertTrue((created as CreateProfileResult.Created).settingsCopyResult!!.isSuccess)
         coVerify(exactly = 1) { copier.copy(1, 2, true) }
-    }
-
-    @Test
-    fun `profile view models take no sync service`() {
-        val forbidden = setOf(ProfileSyncService::class.java, ProfileSettingsSyncService::class.java)
-        listOf(ProfileSelectionViewModel::class.java, ProfileSettingsViewModel::class.java).forEach { type ->
-            val parameterTypes = type.constructors.flatMap { it.parameterTypes.toList() }
-            assertTrue("${type.simpleName} has no constructor", type.constructors.isNotEmpty())
-            assertFalse(
-                "${type.simpleName} depends on a sync service: $parameterTypes",
-                parameterTypes.any { it in forbidden }
-            )
-        }
     }
 }
