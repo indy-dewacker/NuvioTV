@@ -10,7 +10,6 @@ import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.layout.boundsInWindow
 import android.graphics.RectF
-import com.nuvio.tv.ui.screens.detail.formatPlaybackTime
 import com.nuvio.tv.ui.theme.NuvioMotion
 import kotlinx.coroutines.delay
 
@@ -77,7 +76,6 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -150,13 +148,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.BuildConfig
-import com.nuvio.tv.core.party.PartyAction
-import com.nuvio.tv.core.party.PartyMedia
-import com.nuvio.tv.core.party.PartyNotice
-import com.nuvio.tv.core.party.PartySync
-import com.nuvio.tv.ui.screens.party.ConfirmDialog
-import com.nuvio.tv.ui.screens.party.PartyPanel
-import com.nuvio.tv.ui.screens.party.PartyStatusPill
+import com.nuvio.tv.ui.components.ConfirmDialog
 import com.nuvio.tv.core.player.PlayerWindowBackdrop
 import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
@@ -182,7 +174,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.media3.exoplayer.ExoPlayer
 import com.nuvio.tv.libass.media.widget.AssSubtitleSurfaceView
 import kotlin.math.abs
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 
 private const val PLAYER_CONTROLS_FADE_DURATION_MS = 200
@@ -215,24 +206,10 @@ fun PlayerScreen(
     onPlaybackErrorBack: () -> Unit = { onBackPress(null, null, null, false, false) },
     onPlaybackEnded: ((nextVideoId: String?, nextSeason: Int?, nextEpisode: Int?, exitReason: PlayerExitReason?) -> Unit)? = null,
     onPlayRecommendation: (PostPlayRecommendation, manualSelection: Boolean) -> Unit = { _, _ -> },
-    onOpenRecommendationDetails: (PostPlayRecommendation) -> Unit = {},
-    onOpenPartyMedia: (PartyMedia) -> Unit = {}
+    onOpenRecommendationDetails: (PostPlayRecommendation) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val playerBadges = rememberPlayerBadges(viewModel, uiState)
-    val partyState by viewModel.party.state.collectAsState()
-    val partyPlayback by viewModel.party.playback.collectAsState()
-    val partyAvailable by viewModel.party.available.collectAsState()
-    val partyCanUse by viewModel.party.canUse.collectAsState()
-    val partyProfile by viewModel.party.profile.collectAsState()
-    var partyNotice by remember { mutableStateOf<PartyNotice?>(null) }
-    LaunchedEffect(Unit) {
-        viewModel.party.notices.collectLatest { next ->
-            partyNotice = next
-            kotlinx.coroutines.delay(3000)
-            partyNotice = null
-        }
-    }
     val postPlayRecommendationState by viewModel.postPlayRecommendationUiState.collectAsState()
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsState(initial = false)
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -392,8 +369,6 @@ fun PlayerScreen(
             viewModel.onEvent(PlayerEvent.OnHideSubtitleDelayOverlay)
         } else if (uiState.showSubtitleStylePanel) {
             viewModel.onEvent(PlayerEvent.OnDismissSubtitleStylePanel)
-        } else if (uiState.showPartyPanel) {
-            viewModel.onEvent(PlayerEvent.OnDismissPartyPanel)
         } else if (uiState.showSourcesPanel) {
             if (uiState.currentStreamUrl.isNullOrBlank()) {
                 exitPlayer()
@@ -579,7 +554,6 @@ fun PlayerScreen(
         uiState.showEpisodesPanel,
         uiState.showSourcesPanel,
         uiState.showChaptersPanel,
-        uiState.showPartyPanel,
         uiState.showSubtitleStylePanel,
         uiState.showSubtitleDelayOverlay,
         uiState.showSubtitleTimingDialog,
@@ -591,7 +565,6 @@ fun PlayerScreen(
     ) {
         if (shouldConfirmNextEpisodeOnEnd || postPlayRecommendationState.isVisible) return@LaunchedEffect
         if (uiState.error != null) return@LaunchedEffect
-        if (uiState.showPartyPanel) return@LaunchedEffect
         if (uiState.showControls && !uiState.showEpisodesPanel && !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
             !uiState.showAudioOverlay && !uiState.showSubtitleOverlay &&
             !uiState.showSubtitleStylePanel && !uiState.showSubtitleDelayOverlay &&
@@ -719,7 +692,6 @@ fun PlayerScreen(
                         !uiState.showSubtitleDelayOverlay &&
                         !uiState.showEpisodesPanel &&
                         !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                        !uiState.showPartyPanel &&
                         !uiState.showAudioOverlay &&
                         !uiState.showSubtitleOverlay &&
                         !uiState.showSubtitleStylePanel &&
@@ -736,7 +708,6 @@ fun PlayerScreen(
                 } else if (
                     !uiState.showEpisodesPanel &&
                     !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                    !uiState.showPartyPanel &&
                     !uiState.showAudioOverlay &&
                     !uiState.showSubtitleOverlay &&
                     !uiState.showSubtitleStylePanel &&
@@ -859,7 +830,7 @@ fun PlayerScreen(
                 }
 
                 // When a side panel or dialog is open, let it handle all keys
-                val panelOrDialogOpen = uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showPartyPanel ||
+                val panelOrDialogOpen = uiState.showEpisodesPanel || uiState.showSourcesPanel ||
                         uiState.showChaptersPanel ||
                         uiState.showAudioOverlay || uiState.showSubtitleOverlay ||
                         uiState.showSubtitleStylePanel || (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) ||
@@ -1080,7 +1051,6 @@ fun PlayerScreen(
                 !uiState.showStreamInfoOverlay &&
                 !uiState.showEpisodesPanel &&
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                !uiState.showPartyPanel &&
                 !uiState.showAudioOverlay &&
                 !uiState.showSubtitleOverlay &&
                 !uiState.showSubtitleStylePanel &&
@@ -1101,7 +1071,6 @@ fun PlayerScreen(
             !uiState.showSubtitleDelayOverlay &&
             !uiState.showEpisodesPanel &&
             !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-            !uiState.showPartyPanel &&
             !uiState.showAudioOverlay &&
             !uiState.showSubtitleOverlay &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) &&
@@ -1591,7 +1560,6 @@ fun PlayerScreen(
             !uiState.showPauseOverlay &&
             !uiState.showEpisodesPanel &&
             !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-            !uiState.showPartyPanel &&
             !uiState.showAudioOverlay &&
             !uiState.showSubtitleOverlay &&
             !uiState.showSubtitleStylePanel &&
@@ -1655,12 +1623,6 @@ fun PlayerScreen(
                 onShowChaptersPanel = { viewModel.onEvent(PlayerEvent.OnShowChaptersPanel) },
                 onShowEpisodesPanel = { viewModel.onEvent(PlayerEvent.OnShowEpisodesPanel) },
                 onShowSourcesPanel = { viewModel.onEvent(PlayerEvent.OnShowSourcesPanel) },
-                onShowPartyPanel = if (partyAvailable && viewModel.canUseParty) {
-                    { viewModel.onEvent(PlayerEvent.OnShowPartyPanel) }
-                } else {
-                    null
-                },
-                partyActive = partyState.party != null,
                 onShowAudioDialog = { viewModel.onEvent(PlayerEvent.OnShowAudioOverlay) },
                 onShowSubtitleDialog = { viewModel.onEvent(PlayerEvent.OnShowSubtitleOverlay) },
                 onToggleSubtitles = { viewModel.onEvent(PlayerEvent.OnToggleSubtitles) },
@@ -1741,36 +1703,6 @@ fun PlayerScreen(
             StreamSourceIndicator(text = uiState.streamSourceIndicatorText)
         }
 
-        partyState.party?.let { party ->
-            val waitingNames = if (partyPlayback?.paused == true && partyPlayback?.waiting == true) {
-                PartySync.waitingMemberIds(party, emptySet())
-                    .filter { it != party.memberId }
-                    .mapNotNull { id -> party.member(id)?.displayName }
-            } else {
-                emptyList()
-            }
-            val noticeText = partyNotice?.let { notice -> partyNoticeText(notice) }
-            val partyPausedBehind = uiState.partyBehind && !uiState.isPlaying && !uiState.isBuffering
-            PartyStatusPill(
-                visible = (uiState.showControls || waitingNames.isNotEmpty() || !party.connected || noticeText != null || partyPausedBehind) &&
-                    !uiState.showPartyPanel && uiState.error == null,
-                members = party.members,
-                message = when {
-                    !party.connected -> stringResource(R.string.party_reconnecting)
-                    waitingNames.isNotEmpty() -> stringResource(R.string.party_waiting_for, waitingNames.joinToString())
-                    partyPlayback?.waiting == true -> stringResource(R.string.party_waiting)
-                    noticeText != null -> noticeText
-                    partyPausedBehind -> stringResource(R.string.party_paused_for_you)
-                    uiState.partyBehind -> uiState.partyBehindMs?.let { stringResource(R.string.party_behind, formatPlaybackTime(it)) }
-                    else -> null
-                },
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 28.dp)
-                    .then(playerControlsDim)
-            )
-        }
-
         AnimatedVisibility(
             visible = uiState.showPlayerEngineSwitchInfo && uiState.error == null,
             enter = fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.fast)),
@@ -1796,7 +1728,6 @@ fun PlayerScreen(
                 !uiState.showSubtitleStylePanel &&
                 !uiState.showEpisodesPanel &&
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                !uiState.showPartyPanel &&
                 !uiState.showAudioOverlay &&
                 !uiState.showSubtitleOverlay &&
                 !uiState.showSubtitleTimingDialog &&
@@ -1975,69 +1906,6 @@ fun PlayerScreen(
             }
         }
 
-        AnimatedVisibility(
-            visible = uiState.showPartyPanel && uiState.error == null,
-            enter = fadeIn(animationSpec = tween(120)),
-            exit = fadeOut(animationSpec = tween(120))
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.45f))
-            )
-        }
-
-        AnimatedVisibility(
-            visible = uiState.showPartyPanel && uiState.error == null,
-            enter = slideInHorizontally(
-                animationSpec = tween(220),
-                initialOffsetX = { it.towardEnd(isRtl) }
-            ),
-            exit = slideOutHorizontally(
-                animationSpec = tween(220),
-                targetOffsetX = { it.towardEnd(isRtl) }
-            ),
-            modifier = playerControlsDim
-        ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                PartyPanel(
-                    state = partyState,
-                    profile = partyProfile,
-                    playerMedia = viewModel.partyMedia,
-                    isSupported = partyAvailable,
-                    canStart = partyCanUse,
-                    canShareStream = viewModel.currentPartyStream() != null,
-                    onStart = { viewModel.startParty() },
-                    onSwitchParty = { viewModel.switchParty() },
-                    onWatchWithParty = {
-                        partyState.party?.media?.let { media ->
-                            viewModel.onEvent(PlayerEvent.OnDismissPartyPanel)
-                            viewModel.stopAndRelease()
-                            onOpenPartyMedia(media)
-                        }
-                    },
-                    onLeave = {
-                        viewModel.onEvent(PlayerEvent.OnDismissPartyPanel)
-                        viewModel.party.leave()
-                    },
-                    onEnd = {
-                        viewModel.onEvent(PlayerEvent.OnDismissPartyPanel)
-                        viewModel.party.end()
-                    },
-                    onRemove = { member -> viewModel.party.removeMember(member.id) },
-                    onHostOnlyChange = { enabled -> viewModel.party.setHostOnly(enabled) },
-                    onSharingChange = { enabled -> viewModel.party.setSharing(enabled) },
-                    behindMs = if (uiState.partyBehind) uiState.partyBehindMs ?: 0L else null,
-                    onCatchUp = {
-                        viewModel.catchUpParty()
-                        viewModel.onEvent(PlayerEvent.OnDismissPartyPanel)
-                    },
-                    onClose = { viewModel.onEvent(PlayerEvent.OnDismissPartyPanel) },
-                    modifier = Modifier.align(Alignment.CenterEnd)
-                )
-            }
-        }
-
         // Subtitle style panel scrim
         AnimatedVisibility(
             visible = uiState.showSubtitleStylePanel && uiState.error == null,
@@ -2183,7 +2051,6 @@ fun PlayerScreen(
                 !uiState.showPauseOverlay &&
                 !uiState.showEpisodesPanel &&
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                !uiState.showPartyPanel &&
                 !uiState.showAudioOverlay &&
                 !uiState.showSubtitleOverlay &&
                 !uiState.showSubtitleStylePanel &&
@@ -2836,8 +2703,6 @@ private fun PlayerControlsOverlay(
     onShowChaptersPanel: () -> Unit,
     onShowEpisodesPanel: () -> Unit,
     onShowSourcesPanel: () -> Unit,
-    onShowPartyPanel: (() -> Unit)?,
-    partyActive: Boolean,
     onShowAudioDialog: () -> Unit,
     onShowSubtitleDialog: () -> Unit,
     onToggleSubtitles: () -> Unit,
@@ -3151,18 +3016,6 @@ private fun PlayerControlsOverlay(
                             upFocusRequester = progressUpTarget,
                             onDownKey = onHideControls,
                             onFocused = onResetHideTimer
-                        )
-                    }
-
-                    if (onShowPartyPanel != null) {
-                        ControlButton(
-                            icon = Icons.Rounded.Groups,
-                            contentDescription = stringResource(R.string.party_title),
-                            onClick = onShowPartyPanel,
-                            upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
-                            onFocused = onResetHideTimer,
-                            contentColor = if (partyActive) NuvioTheme.colors.Secondary else Color.White
                         )
                     }
 
@@ -4721,17 +4574,6 @@ internal fun DialogButton(
         )
     }
 }
-
-@Composable
-private fun partyNoticeText(notice: PartyNotice): String = when (notice.action) {
-    PartyAction.Paused -> stringResource(R.string.party_action_paused, notice.name)
-    PartyAction.Resumed -> stringResource(R.string.party_action_resumed, notice.name)
-    PartyAction.Seeked -> stringResource(R.string.party_action_seeked, notice.name, formatTime(notice.positionMs))
-    PartyAction.Speed -> stringResource(R.string.party_action_speed, notice.name, formatSpeedLabel(notice.rate))
-}
-
-private fun formatSpeedLabel(rate: Float): String =
-    if (rate % 1f == 0f) "${rate.toInt()}x" else "${rate}x"
 
 internal fun formatTime(millis: Long): String {
     if (millis <= 0) return "0:00"

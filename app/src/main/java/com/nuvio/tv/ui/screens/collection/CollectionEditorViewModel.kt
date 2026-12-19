@@ -5,7 +5,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
-import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.nuvio.tv.data.remote.api.TmdbCollectionSearchResult
@@ -157,8 +156,7 @@ class CollectionEditorViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val collectionsDataStore: CollectionsDataStore,
     private val addonRepository: AddonRepository,
-    private val tmdbCollectionSourceResolver: TmdbCollectionSourceResolver,
-    private val collectionSyncService: CollectionSyncService
+    private val tmdbCollectionSourceResolver: TmdbCollectionSourceResolver
 ) : ViewModel() {
 
     private val collectionIdArg: String = savedStateHandle["collectionId"] ?: ""
@@ -1072,7 +1070,6 @@ class CollectionEditorViewModel @Inject constructor(
                     } else {
                         collectionsDataStore.updateCollection(collection)
                     }
-                    collectionSyncService.triggerPush()
                     saved = true
                 }
             } finally {

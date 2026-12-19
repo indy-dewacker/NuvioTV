@@ -3,15 +3,8 @@ package com.nuvio.tv.core.calendar
 import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
 import com.nuvio.tv.data.local.CalendarRetry
 import com.nuvio.tv.data.local.CalendarSnapshot
-import com.nuvio.tv.data.remote.supabase.CalendarRemoteSeries
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.EpisodeScheduleResult
-import java.time.Instant
-import java.time.OffsetDateTime
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-
-internal const val CALENDAR_PULL_OVERLAP_SECONDS = 120L
 
 internal fun CalendarSnapshot.withResults(
     results: List<Pair<CalendarTarget, EpisodeScheduleResult>>,
@@ -71,26 +64,6 @@ internal fun CalendarSnapshot.withResults(
     return copy(series = byId.values.toList(), pending = nextPending, retries = nextRetries)
 }
 
-internal fun CalendarSnapshot.withRemote(rows: List<CalendarRemoteSeries>): CalendarSnapshot {
-    if (rows.isEmpty()) return this
-    val byId = series.associateByTo(LinkedHashMap()) { it.contentId }
-    val superseded = HashSet<String>()
-    for (row in rows) {
-        val local = byId[row.contentId]
-        if (local == null || row.fetchedAt > local.fetchedAt) {
-            byId[row.contentId] = row.toCalendarSeries()
-            superseded += row.contentId
-        }
-    }
-    val newestCursor = (rows.map { it.updatedAt } + listOfNotNull(cursor))
-        .maxByOrNull { parseCalendarCursor(it) ?: Instant.MIN }
-    return copy(
-        series = byId.values.toList(),
-        cursor = newestCursor,
-        pending = pending.filterTo(LinkedHashSet()) { it !in superseded }
-    )
-}
-
 internal fun CalendarSnapshot.pruned(trackedIds: Set<String>, nowMs: Long): CalendarSnapshot {
     val kept = series.filter { it.contentId in trackedIds || !isCalendarStale(it, nowMs) }
     if (kept.size == series.size && retries.keys.all { it in trackedIds }) return this
@@ -101,14 +74,3 @@ internal fun CalendarSnapshot.pruned(trackedIds: Set<String>, nowMs: Long): Cale
         retries = retries.filterKeys { it in trackedIds }
     )
 }
-
-internal fun calendarPullSince(cursor: String?): String? {
-    val instant = cursor?.let(::parseCalendarCursor) ?: return null
-    return DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(
-        instant.minusSeconds(CALENDAR_PULL_OVERLAP_SECONDS).atOffset(ZoneOffset.UTC)
-    )
-}
-
-private fun parseCalendarCursor(value: String): Instant? =
-    runCatching { OffsetDateTime.parse(value).toInstant() }.getOrNull()
-        ?: runCatching { Instant.parse(value) }.getOrNull()

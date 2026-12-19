@@ -17,7 +17,7 @@ Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack C
 ```
 
 - Local build setup (JDK 17 via `JAVA_HOME`, `sdk.dir`, a release keystore even for debug builds, the in-process Kotlin flag for parallel runs): see `docs/project-notes.md`.
-- Copy `local.example.properties` to `local.properties` and fill in what you need (Supabase, `SIMKL_CLIENT_ID` for the Skip Intro mapper, etc.). Placeholders let it build, but backend features will not work.
+- Copy `local.example.properties` to `local.properties` and fill in what you need (`SIMKL_CLIENT_ID` for the Skip Intro mapper, etc.). Placeholders let it build, but backend features will not work.
 - Single build flavor. ApplicationIds are `be.ondie.nuvioanime` (release) and `be.ondie.nuvioanime.debug` (debug). The deep-link scheme is `nuvioanime://` (the `stremio` scheme is kept).
 - Deploy is by sideloading the APK onto the TV (ADR-0007). There is no store release and no in-app updater.
 - Every build, debug included, is signed with the fork's dedicated release key (ADR-0005), kept outside the repo and in GitHub Actions secrets. Setup, backup and restore: `docs/project-notes.md` (Signing key). Losing it means uninstalling the app to update.
@@ -33,7 +33,8 @@ Layered under `app/src/main/java/com/nuvio/tv/`:
 - `core/`: cross-cutting engines that do not fit a single repository. Notable ones:
   - `player/`: Media3 setup, Dolby Vision RPU/HDR10+ handling, load control, auto-play policy (`StreamAutoPlaySelector`), external-player launching.
   - `streams/`: stream ranking, badges and release-name parsing.
-  - `sync/`, `tracking/`, `profile/`, `auth/`, `cloud/`: account-scoped sync via Supabase and the AniList tracker. State is scoped per profile and account.
+  - `tracking/`, `profile/`: the AniList tracker and local profiles. State is scoped per profile.
+  - `sync/androidtv`: Android TV home channels.
   - `di/`: Hilt modules, one per area (`NetworkModule`, `RepositoryModule`, `TrackingModule`, ...). New repositories and services are wired there. `NuvioApplication` is the `@HiltAndroidApp`.
 - `ui/`: Compose TV UI. `navigation/` (`Screen`, `NuvioNavHost`), `screens/<feature>/` (screen + ViewModel per feature), shared `components/` and `theme/`.
 

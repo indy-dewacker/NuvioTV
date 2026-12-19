@@ -6,7 +6,6 @@
     <!-- HomeScreen -->
     <string name="home_no_addons">Ingen tillegg installert. Legg til et for å komme i gang.</string>
     <string name="home_no_catalog_addons">Ingen katalogtillegg installert. Installer et katalogtillegg for å se innhold.</string>
-    <string name="auth_notice_nuvio_logged_out">Du har blitt logget ut av Nuvio. Logg inn igjen.</string>
     <string name="error_generic">En feil har oppstått</string>
 
     <!-- ErrorState -->
@@ -197,7 +196,6 @@
     <string name="about_privacy_policy_subtitle">Se vår personvernerklæring</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Oppsett</string>
     <string name="settings_integration">Integrasjoner</string>
@@ -220,11 +218,6 @@
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Frakoblet</string>
     <string name="settings_debug">Feilsøking</string>
-    <string name="settings_account_section_subtitle">Kontostatus og synkroniseringsstatus</string>
-    <string name="account_stat_addons">tillegg</string>
-    <string name="account_stat_library">bibliotek</string>
-    <string name="account_stat_progress">progresjon</string>
-    <string name="account_stat_watched">sett</string>
     <string name="settings_integrations_section">Integrasjoner</string>
     <string name="settings_tmdb_subtitle">Kontroller for metadataberikelse</string>
     <string name="settings_animeskip_subtitle">Tidsmerker for anime intro/outro</string>
@@ -237,8 +230,6 @@
     <string name="action_cancel">Avbryt</string>
     <string name="action_none">Ingen</string>
     <string name="action_close">Lukk</string>
-
-    <string name="supporters_contributors_back_button">Tilbake til detaljer</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Lastingoverlegg</string>
@@ -449,8 +440,6 @@
     <string name="layout_reset_default">Tilbakestill til standardverdier</string>
     <string name="layout_custom">Egendefinert</string>
 
-
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime hopp</string>
     <string name="animeskip_subtitle">Konfigurer Anime Skip-klient-ID-en for animasjons-intro/outro-hopp</string>
@@ -496,10 +485,6 @@
 
     <string name="tmdb_language_dialog_title">TMDB-språk</string>
 
-    <string name="qr_login_approved">Login godkjent. Avslutter pålogging…</string>
-    <string name="qr_login_pending">Venter på godkjenning på telefonen din…</string>
-    <string name="qr_login_expired">QR-login utløpt. Generer en ny kode.</string>
-
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Feilsøking</string>
     <string name="debug_subtitle">Utviklerverktøy og funksjonsflagg (bare feilsøkingsutgaver)</string>
@@ -511,13 +496,6 @@
     <string name="debug_account_tab_subtitle">Vis kontofanen i innstillingsnavigasjonen</string>
     <string name="debug_sync_code_title">Synkroniser kodefunksjoner</string>
     <string name="debug_sync_code_subtitle">Vis generer/skriv inn synkkodeknapper i kontoinnstillinger</string>
-    <string name="debug_section_account">Konto</string>
-    <string name="debug_manual_signin_title">Manuell pålogging</string>
-    <string name="debug_manual_signin_subtitle">Logg inn med e-post og passord (Supabase-godkjenning)</string>
-    <string name="debug_email_placeholder">E-post</string>
-    <string name="debug_password_placeholder">Passord</string>
-    <string name="debug_signing_in">Logger inn\u2026</string>
-    <string name="debug_sign_in">Logg inn</string>
     <string name="debug_error_dialog_title">Avspillingsfeil</string>
     <string name="debug_error_dialog_subtitle">En feil oppstod under avspilling.\n\nFeil: Testsimulert feil - dette er ikke en virkelig feil. Kildereturnert HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Avvis</string>
@@ -549,50 +527,22 @@
     <string name="profile_confirm">Bekreft</string>
     <string name="profile_delete">Slett</string>
     <string name="profile_addons">tillegg</string>
-    <string name="profile_choose_avatar">Velg avatar</string>
     <string name="profile_avatar_none_selected">Ingen avatar valgt</string>
-    <string name="profile_avatar_focus_hint">Fokuser en avatar for å vise dens navn</string>
-    <string name="profile_avatar_category_all">Alle</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Animasjon</string>
-    <string name="profile_avatar_category_movie">Film</string>
-    <string name="profile_avatar_category_tv">TV</string>
-    <string name="profile_avatar_category_gaming">Spill</string>
     <string name="profile_add_new">Legg til profil</string>
     <string name="profile_cancel">Avbryt</string>
     <string name="profile_save">Lagre</string>
     <string name="profile_pin_title">Profilens PIN-lås</string>
     <string name="profile_pin_enabled_subtitle">Denne profilen krever en 4-sifret PIN før bytte.</string>
     <string name="profile_pin_disabled_subtitle">Angi en 4-sifret PIN for å låse denne profilen.</string>
-    <string name="profile_pin_set">Angi PIN</string>
-    <string name="profile_pin_change">Endre PIN</string>
-    <string name="profile_pin_remove">Fjern PIN</string>
     <string name="profile_pin_set_title">Angi profilens PIN</string>
     <string name="profile_pin_set_subtitle">Skriv inn en 4-sifret PIN og bekreft den.</string>
-    <string name="profile_pin_enter">Skriv inn 4-sifret PIN</string>
     <string name="profile_pin_confirm">Bekreft 4-sifret PIN</string>
     <string name="profile_pin_mismatch">PIN-verdiene samsvarer ikke.</string>
     <string name="profile_pin_save">Lagre PIN</string>
     <string name="profile_pin_unlock_title">Lås opp %1$s</string>
     <string name="profile_pin_unlock_subtitle">Skriv inn 4-sifret PIN for å fortsette.</string>
-    <string name="profile_pin_verifying">Verifiserer…</string>
-    <string name="profile_pin_unlock_action">Lås opp</string>
-    <string name="profile_pin_overlay_unlock_heading">Skriv inn PIN-en din for å få tilgang til %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Opprett en 4-sifret PIN for %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Bekreft din nye PIN.</string>
-    <string name="profile_pin_overlay_unlock_support">Bruk fjernkontroll eller tastatur for å angi 4 siffer.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Sikkerhetskontroll nødvendig.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Skriv inn gjeldende PIN for å endre PIN for %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">Skriv inn gjeldende 4-sifret PIN før du angir en ny.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Sikkerhetskontroll nødvendig.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Skriv inn gjeldende PIN for å fjerne låsen for %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Skriv inn gjeldende 4-sifret PIN for å fjerne denne låsen.</string>
-    <string name="profile_pin_overlay_set_support">Denne PIN-en blir nødvendig før åpning av denne profilen.</string>
-    <string name="profile_pin_overlay_confirm_support">Angi samme 4 siffer på nytt for å avslutte oppsettet.</string>
-    <string name="profile_pin_overlay_mismatch">PIN-ene matchet ikke. Skriv inn en ny PIN på nytt.</string>
-    <string name="profile_pin_overlay_forgot_hint">Glemt PIN? Tilbakestill det fra Nuvio-kontoen din på Nuvio-nettstedet.</string>
-    <string name="profile_pin_overlay_back_hint">Trykk tilbake for å avbryte</string>
-
 
     <!-- AddonManagerScreen -->
     <string name="addon_title">Tillegg</string>
@@ -631,7 +581,6 @@
     <string name="catalog_order_disabled_on_home">Deaktivert på hjemmet</string>
     <string name="catalog_order_enable">Aktiver</string>
     <string name="catalog_order_disable">Deaktiver</string>
-
 
     <!-- StreamScreen -->
     <string name="stream_retry">Prøv igjen</string>
@@ -757,7 +706,6 @@
     <string name="display_mode_refresh">Oppfrisk</string>
     <string name="display_mode_resolution">Oppløsning</string>
 
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">Trykk Ferdig på tastaturet for å søke</string>
     <string name="search_placeholder">Søk i filmer &amp; serier</string>
@@ -795,56 +743,17 @@
     <string name="library_type_all">Alle</string>
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Laster\u2026</string>
-    <string name="account_sync_description">Synkroniser biblioteket, seeframgang, tillegg og programtillegg på tvers av enheter.</string>
-    <string name="account_sync_restart_note">Sync er ikke sanntid på tvers av aktive enheter. Start denne enheten på nytt etter pålogging eller for å hente endringer gjort andre steder.</string>
-    <string name="account_signin_qr_title">Logg inn med QR</string>
-    <string name="account_signin_qr_subtitle">Skann en QR-kode og fullfør e-postlogging på telefonen din</string>
-    <string name="account_signed_in_label">Logget inn</string>
-    <string name="account_total_label">Totalt</string>
-    <string name="account_loading_sync">Laster synkdata\u2026</string>
-    <string name="account_sign_out">Logg ut</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Logg inn</string>
-    <string name="auth_signin_tv_disabled">E-post/passordoppføring på TV er deaktivert. Fortsett med QR-innlogging.</string>
-    <string name="auth_signin_qr_btn">Fortsett med QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_title">Logg inn med QR</string>
-    <string name="auth_qr_finishing">Avslutter pålogging\u2026</string>
     <string name="auth_qr_code_label">Kode: %1$s</string>
-    <string name="auth_qr_expires">Utløper om %1$s</string>
-    <string name="auth_qr_scan_instruction">Skann QR, godkjenn i nettleser, og kom deretter tilbake hit.</string>
     <string name="auth_qr_code_display">Kode: %1$s</string>
-    <string name="auth_qr_refresh">Oppfrisk QR</string>
-    <string name="auth_qr_continue_without_account">Fortsett uten konto</string>
-    <string name="auth_qr_connected">Kontoen din er tilkoblet på denne TV-en.</string>
-    <string name="auth_qr_synced_data">De synkroniserte dataene dine</string>
-    <string name="auth_qr_generating">Genererer QR\u2026</string>
-    <string name="auth_qr_unavailable">QR utilgjengelig. Oppfrisk for å prøve på nytt.</string>
-    <string name="auth_qr_please_wait">Vennligst vent\u2026</string>
-    <string name="auth_qr_continue">Fortsett</string>
-    <string name="auth_qr_back">Tilbake</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Generer synkkode</string>
-    <string name="sync_generate_subtitle">Opprett en PIN for å beskytte synkkoden. Del koden med de andre enhetene dine.</string>
-    <string name="sync_generate_code_label">Din synkkode</string>
-    <string name="sync_generate_instruction">Skriv inn denne koden og PIN-en din på den andre enheten for å koble dem.</string>
-    <string name="sync_generate_done">Ferdig</string>
-    <string name="sync_generate_pin_label">Velg en PIN (4-8 tegn)</string>
-    <string name="sync_generate_pin_placeholder">Skriv inn PIN</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Kobling av enhet</string>
-    <string name="sync_claim_subtitle">Skriv inn synkkoden og PIN-en fra den andre enheten din for å koble denne enheten.</string>
-    <string name="sync_claim_success">Enhet koblet sammen! Tillegg og programtillegg vil nå synkroniseres.</string>
-    <string name="sync_claim_done">Ferdig</string>
-    <string name="sync_claim_code_label">Synkkode</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Skriv inn PIN</string>
 
     <!-- PluginScreen -->
 
@@ -879,13 +788,6 @@
     <string name="layout_selection_continue">Fortsett</string>
 
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
-    <string name="account_title">Konto</string>
-    <string name="account_sync_code_title">Synkkode</string>
-    <string name="account_sync_code_description">Synkroniser på tvers av enheter uten å opprette en konto.</string>
-    <string name="account_linked_devices">Koblede enheter (%1$d)</string>
-    <string name="account_no_linked_devices">Ingen koblede enheter</string>
-    <string name="account_unlink">Koble fra</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Laster episodevurderinger...</string>

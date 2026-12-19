@@ -54,7 +54,7 @@ class ServerUserStateProjection @Inject constructor(
             .filter { !it.played && it.positionMs > 0L && it.durationMs > 0L && it.lastPlayedEpochMs != null }
             .map { it.toProgress(meta, isSeries, ServerCatalog.baseUrl(connection.id)) }
             .filter { isNewer(it, isSeries, profileId) }
-        watchProgressRepository.saveProgressBatch(progress, syncRemote = false)
+        watchProgressRepository.saveProgressBatch(progress, announce = false)
 
         val states = details.userStates.filter { !isSeries || (it.season != null && it.episode != null) }
         val watchedEpisodes = if (isSeries) watchedItemsPreferences.getWatchedEpisodesForContent(meta.id, profileId).first() else emptySet()

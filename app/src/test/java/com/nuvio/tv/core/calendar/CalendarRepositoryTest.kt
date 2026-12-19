@@ -1,13 +1,10 @@
 package com.nuvio.tv.core.calendar
 
 import android.content.Context
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.player.PlayerSessionTracker
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.CalendarStore
-import com.nuvio.tv.data.remote.supabase.CalendarRemoteSeries
-import com.nuvio.tv.data.remote.supabase.SupabaseCalendarRemoteDataSource
-import com.nuvio.tv.domain.model.AuthState
+import com.nuvio.tv.data.local.CalendarSnapshot
 import com.nuvio.tv.domain.model.CalendarEpisode
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.EpisodeSchedule
@@ -17,7 +14,6 @@ import com.nuvio.tv.domain.repository.LibraryRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coEvery
-import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.delay
@@ -40,24 +36,9 @@ class CalendarRepositoryTest {
     @get:Rule
     val folder = TemporaryFolder()
 
-    private val authState = MutableStateFlow<AuthState>(AuthState.FullAccount("user", "user@example.com"))
     private val fetched: MutableList<String> = Collections.synchronizedList(mutableListOf())
-    private val pushed: MutableList<List<CalendarSeries>> = Collections.synchronizedList(mutableListOf())
-    private val remoteRows = mutableListOf<CalendarRemoteSeries>()
     private val concurrent = AtomicInteger()
     private val peakConcurrency = AtomicInteger()
-    private var pushFailures = 0
-
-    private val remote = mockk<SupabaseCalendarRemoteDataSource> {
-        coEvery { pull(any(), any()) } answers { remoteRows.toList() }
-        coEvery { push(any(), any()) } answers {
-            if (pushFailures > 0) {
-                pushFailures--
-                error("offline")
-            }
-            pushed += secondArg<List<CalendarSeries>>()
-        }
-    }
 
     private val metaRepository = mockk<MetaRepository> {
         coEvery { getEpisodeSchedule(any(), any()) } coAnswers {
@@ -79,36 +60,15 @@ class CalendarRepositoryTest {
     }
 
     @Test
-    fun `first refresh fetches every series, saves them and pushes one batch`() = runBlocking {
+    fun `first refresh fetches every series and saves them locally`() = runBlocking {
         val repository = newRepository(libraryIds = (1..8).map { "tt$it" })
 
         refreshAndWait(repository, 1)
 
         assertEquals((1..8).map { "tt$it" }.toSet(), fetched.toSet())
         assertTrue(peakConcurrency.get() <= CALENDAR_FETCH_CONCURRENCY)
-        assertEquals(1, pushed.size)
-        assertEquals(8, pushed.single().size)
         assertEquals(8, repository.series.first().size)
-        assertEquals(8, newStore().read("user_p1").series.size)
-    }
-
-    @Test
-    fun `rows refreshed by another device are not fetched again`() = runBlocking {
-        val now = System.currentTimeMillis()
-        remoteRows += CalendarRemoteSeries(
-            contentId = "tt1",
-            name = "From another device",
-            fetchedAt = now,
-            nextRefreshAt = now + 86_400_000L,
-            updatedAt = "2026-11-30T10:00:00+00:00"
-        )
-        val repository = newRepository(libraryIds = listOf("tt1", "tt2"))
-
-        refreshAndWait(repository, 1)
-
-        assertEquals(listOf("tt2"), fetched.toList())
-        assertEquals(listOf("tt2"), pushed.single().map { it.contentId })
-        assertEquals("From another device", repository.series.first().first { it.contentId == "tt1" }.name)
+        assertEquals(8, newStore().read("local_p1").series.size)
     }
 
     @Test
@@ -116,12 +76,10 @@ class CalendarRepositoryTest {
         val repository = newRepository(libraryIds = listOf("tt1", "tt2"))
         refreshAndWait(repository, 1)
         fetched.clear()
-        pushed.clear()
 
         refreshAndWait(repository, 2)
 
         assertTrue(fetched.isEmpty())
-        assertTrue(pushed.isEmpty())
     }
 
     @Test
@@ -137,30 +95,22 @@ class CalendarRepositoryTest {
     }
 
     @Test
-    fun `signed out profiles refresh locally without the server`() = runBlocking {
-        authState.value = AuthState.SignedOut
-        val repository = newRepository(libraryIds = listOf("tt1"))
+    fun `the snapshot lives under local_p2 for profile 2 whatever account data is stored`() = runBlocking {
+        val store = newStore()
+        val now = System.currentTimeMillis()
+        // A snapshot a signed-in session saved under its account key is left alone, not migrated.
+        store.write("user_p2", CalendarSnapshot(series = listOf(storedSeries("tt9", "From the account", now))))
+        store.write("local_p2", CalendarSnapshot(series = listOf(storedSeries("tt1", "Stored locally", now))))
+        val repository = newRepository(libraryIds = listOf("tt1", "tt2"), profileId = 2)
+
+        assertEquals("Stored locally", repository.series.first().single { it.contentId == "tt1" }.name)
 
         refreshAndWait(repository, 1)
 
-        assertEquals(listOf("tt1"), fetched.toList())
-        coVerify(exactly = 0) { remote.pull(any(), any()) }
-        coVerify(exactly = 0) { remote.push(any(), any()) }
-        assertEquals(1, newStore().read("local_p1").series.size)
-    }
-
-    @Test
-    fun `a failed push is retried on the next refresh`() = runBlocking {
-        pushFailures = 1
-        val repository = newRepository(libraryIds = listOf("tt1"))
-
-        refreshAndWait(repository, 1)
-        assertEquals(setOf("tt1"), newStore().read("user_p1").pending)
-
-        refreshAndWait(repository, 2)
-        assertEquals(listOf("tt1"), pushed.single().map { it.contentId })
-        assertTrue(newStore().read("user_p1").pending.isEmpty())
-        assertEquals(1, fetched.size)
+        assertEquals(listOf("tt2"), fetched.toList())
+        assertEquals(setOf("tt1", "tt2"), newStore().read("local_p2").series.map { it.contentId }.toSet())
+        assertEquals(listOf("tt9"), newStore().read("user_p2").series.map { it.contentId })
+        assertTrue(newStore().read("local_p1").series.isEmpty())
     }
 
     @Test
@@ -189,9 +139,8 @@ class CalendarRepositoryTest {
         return CalendarStore(context)
     }
 
-    private fun newRepository(libraryIds: List<String>): CalendarRepository {
-        val authManager = mockk<AuthManager> { every { authState } returns this@CalendarRepositoryTest.authState }
-        val profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
+    private fun newRepository(libraryIds: List<String>, profileId: Int = 1): CalendarRepository {
+        val profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(profileId) }
         val libraryRepository = mockk<LibraryRepository> {
             every { libraryItems } returns flowOf(libraryIds.mapIndexed { index, id -> libraryEntry(id, index.toLong()) })
         }
@@ -205,9 +154,7 @@ class CalendarRepositoryTest {
         }
         return CalendarRepository(
             store = newStore(),
-            remote = remote,
             metaRepository = metaRepository,
-            authManager = authManager,
             profileManager = profileManager,
             libraryRepository = libraryRepository,
             watchProgressRepository = watchProgressRepository,
@@ -217,6 +164,15 @@ class CalendarRepositoryTest {
             }
         )
     }
+
+    private fun storedSeries(id: String, name: String, fetchedAt: Long) = CalendarSeries(
+        contentId = id,
+        contentType = "series",
+        name = name,
+        episodes = listOf(CalendarEpisode("$id:1:1", 1, 1, "Pilot", upcomingRelease())),
+        fetchedAt = fetchedAt,
+        nextRefreshAt = fetchedAt + 86_400_000L
+    )
 
     private fun upcomingRelease(): String = Instant.now().plusSeconds(3 * 86_400L).toString()
 

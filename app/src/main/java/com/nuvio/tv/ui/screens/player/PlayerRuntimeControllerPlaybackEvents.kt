@@ -222,11 +222,9 @@ internal fun PlayerRuntimeController.skipInterval(interval: SkipInterval): Boole
     val seekParameters = if (postCredits != null || interval.type == "movie-credits") {
         SeekParameters.EXACT
     } else SeekParameters.NEXT_SYNC
-    val requested = seekMs.coerceAtMost(duration)
-    val target = if (isPartyControlLocked) ownSeekTarget(requested) ?: return false else requested
+    val target = seekMs.coerceAtMost(duration)
     seekPlaybackTo(target, seekParameters)
     scheduleProgressSyncAfterSeek()
-    publishPartyPlayback(positionMs = target)
     _uiState.update { it.copy(activeSkipInterval = null, skipIntervalDismissed = true) }
     return true
 }
@@ -838,7 +836,7 @@ internal fun PlayerRuntimeController.saveWatchProgressIfNeeded() {
 
     if (kotlin.math.abs(currentPosition - lastSavedPosition) >= saveThresholdMs) {
         lastSavedPosition = currentPosition
-        saveWatchProgressInternal(currentPosition, duration, syncRemote = false)
+        saveWatchProgressInternal(currentPosition, duration, announce = false)
     }
 }
 
@@ -947,7 +945,7 @@ internal fun PlayerRuntimeController.currentWatchProgress(
 internal fun PlayerRuntimeController.saveWatchProgressInternal(
     position: Long,
     duration: Long,
-    syncRemote: Boolean = true,
+    announce: Boolean = true,
     naturalEnd: Boolean = false
 ) {
     // Another title of the disc, an extra, is not the item's progress.
@@ -1005,7 +1003,7 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
                 watchProgressRepository.saveProgress(
                     normalizedProgress,
                     profileId = profileId,
-                    syncRemote = syncRemote
+                    announce = announce
                 )
                 runCatching { tvRecommendationManager.updateSingleWatchNextProgram(normalizedProgress) }
             }
@@ -1448,7 +1446,6 @@ fun PlayerRuntimeController.scheduleHideControls() {
             !_uiState.value.showSubtitleTimingDialog &&
             !_uiState.value.showEpisodesPanel && !_uiState.value.showSourcesPanel &&
             !_uiState.value.showChaptersPanel &&
-            !_uiState.value.showPartyPanel &&
             !_uiState.value.showStreamInfoOverlay) {
             _uiState.update { it.copy(showControls = false) }
         }
@@ -1558,7 +1555,7 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
         val anyPanelOpen = s.showSubtitleOverlay || s.showSubtitleStylePanel ||
             s.showSpeedDialog || s.showMoreDialog || s.showDiscTitlesDialog || s.showEpisodesPanel ||
             s.showSourcesPanel || s.showChaptersPanel || s.showAudioOverlay || s.showStreamInfoOverlay ||
-            s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay || s.showPartyPanel
+            s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay
         if (!s.isPlaying && s.pauseOverlayEnabled && s.error == null && !anyPanelOpen) {
             _uiState.update { it.copy(showPauseOverlay = true, showControls = false) }
         }
@@ -1597,21 +1594,15 @@ fun PlayerRuntimeController.onEvent(
     }
     when (event) {
         PlayerEvent.OnPlayPause, is PlayerEvent.OnSetPlaybackPaused -> {
-            val partyControlsLocked = isPartyControlLocked
             val usingMpv = isUsingMpvEngine()
             val player = _exoPlayer
             val bufferingWithPlayIntent = player?.isBufferingWithPlayIntent() == true
             val canPause = when {
-                partyControlsLocked -> hasActivePlayIntent()
                 usingMpv -> isPlaybackCurrentlyPlaying()
                 else -> player?.isPlaying == true || bufferingWithPlayIntent
             }
             if (event is PlayerEvent.OnSetPlaybackPaused && event.paused != canPause) return
 
-            if (partyControlsLocked) {
-                toggleOwnPlayback()
-                return
-            }
             if (usingMpv) {
                 if (canPause) {
                     userPausedManually = true
@@ -1631,7 +1622,6 @@ fun PlayerRuntimeController.onEvent(
                     scheduleHideControls()
                     emitScrobbleStart()
                 }
-                publishPartyPlayback(paused = canPause)
             } else if (player != null) {
                 if (canPause) {
                     userPausedManually = true
@@ -1646,7 +1636,6 @@ fun PlayerRuntimeController.onEvent(
                     cancelPauseOverlay()
                     player.play()
                 }
-                publishPartyPlayback(paused = !player.playWhenReady)
             }
             if (showPlaybackControls) showControlsTemporarily()
         }
@@ -1663,10 +1652,9 @@ fun PlayerRuntimeController.onEvent(
             pendingPreviewSeekPosition = null
             val current = currentPlaybackPositionMs() ?: 0L
             val maxDuration = currentPlaybackDurationMs().takeIf { it >= 0 } ?: Long.MAX_VALUE
-            val requested = (current + event.deltaMs)
+            val target = (current + event.deltaMs)
                 .coerceAtLeast(0L)
                 .coerceAtMost(maxDuration)
-            val target = if (isPartyControlLocked) ownSeekTarget(requested) ?: return else requested
             val seekParameters = if (event.deltaMs < 0L) {
                 SeekParameters.PREVIOUS_SYNC
             } else {
@@ -1675,7 +1663,6 @@ fun PlayerRuntimeController.onEvent(
             seekPlaybackTo(target, seekParameters)
             updatePlaybackTimeline(currentPosition = target)
             scheduleProgressSyncAfterSeek()
-            publishPartyPlayback(positionMs = target)
             if (_uiState.value.showControls) {
                 showControlsTemporarily()
             } else {
@@ -1699,19 +1686,12 @@ fun PlayerRuntimeController.onEvent(
         }
         PlayerEvent.OnCommitPreviewSeek -> {
             if (_playbackTimeline.value.isLive) return
-            val requested = pendingPreviewSeekPosition
-            if (requested != null) {
-                val target = if (isPartyControlLocked) ownSeekTarget(requested) else requested
-                if (target == null) {
-                    pendingPreviewSeekPosition = null
-                    updatePlaybackTimeline(currentPosition = currentPlaybackPositionMs() ?: 0L)
-                    return
-                }
+            val target = pendingPreviewSeekPosition
+            if (target != null) {
                 seekPlaybackTo(target, SeekParameters.CLOSEST_SYNC)
                 updatePlaybackTimeline(currentPosition = target)
                 pendingPreviewSeekPosition = null
                 scheduleProgressSyncAfterSeek()
-                publishPartyPlayback(positionMs = target)
                 if (_uiState.value.showControls) {
                     showControlsTemporarily()
                 } else {
@@ -1722,11 +1702,10 @@ fun PlayerRuntimeController.onEvent(
         is PlayerEvent.OnSeekTo -> {
             if (_playbackTimeline.value.isLive) return
             pendingPreviewSeekPosition = null
-            val target = if (isPartyControlLocked) ownSeekTarget(event.position) ?: return else event.position
+            val target = event.position
             seekPlaybackTo(target, SeekParameters.CLOSEST_SYNC)
             updatePlaybackTimeline(currentPosition = target)
             scheduleProgressSyncAfterSeek()
-            publishPartyPlayback(positionMs = target)
             if (showPlaybackControls) {
                 if (_uiState.value.showControls) {
                     showControlsTemporarily()
@@ -1863,8 +1842,6 @@ fun PlayerRuntimeController.onEvent(
             }
         }
         is PlayerEvent.OnSetPlaybackSpeed -> {
-            if (partyBlocksControl()) return
-            partyRateNudge = null
             if (isUsingMpvEngine()) {
                 setPlaybackSpeedInternal(event.speed)
             } else {
@@ -1886,7 +1863,6 @@ fun PlayerRuntimeController.onEvent(
             contentId?.takeIf { it.isNotBlank() }?.let { id ->
                 scope.launch { trackPreferenceDataStore.savePlaybackSpeed(id, event.speed) }
             }
-            publishPartyPlayback(rate = event.speed)
         }
         PlayerEvent.OnToggleControls -> {
             if (_uiState.value.showSubtitleTimingDialog) {
@@ -2066,12 +2042,6 @@ fun PlayerRuntimeController.onEvent(
         }
         PlayerEvent.OnDismissSourcesPanel -> {
             dismissSourcesPanel()
-        }
-        PlayerEvent.OnShowPartyPanel -> {
-            showPartyPanel()
-        }
-        PlayerEvent.OnDismissPartyPanel -> {
-            dismissPartyPanel()
         }
         PlayerEvent.OnReloadSourceStreams -> {
             loadSourceStreams(forceRefresh = true)

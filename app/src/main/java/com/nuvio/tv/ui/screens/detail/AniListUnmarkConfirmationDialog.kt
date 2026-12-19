@@ -3,7 +3,7 @@ package com.nuvio.tv.ui.screens.detail
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.screens.party.ConfirmDialog
+import com.nuvio.tv.ui.components.ConfirmDialog
 
 /** Asks before an unmark that lowers the AniList progress. Cancel has focus first. */
 @Composable

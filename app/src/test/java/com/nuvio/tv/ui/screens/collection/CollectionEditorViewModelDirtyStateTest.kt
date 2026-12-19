@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
@@ -21,7 +20,6 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.verify
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
@@ -60,7 +58,6 @@ class CollectionEditorViewModelDirtyStateTest {
     private data class Harness(
         val vm: CollectionEditorViewModel,
         val store: CollectionsDataStore,
-        val sync: CollectionSyncService,
         val viewModelStore: ViewModelStore
     )
 
@@ -76,7 +73,6 @@ class CollectionEditorViewModelDirtyStateTest {
         val addonRepository = mockk<AddonRepository>(relaxed = true) {
             every { getInstalledAddons() } returns flowOf(emptyList())
         }
-        val sync = mockk<CollectionSyncService>(relaxed = true)
         val viewModelStore = ViewModelStore()
         val vm = ViewModelProvider(viewModelStore, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
@@ -88,12 +84,11 @@ class CollectionEditorViewModelDirtyStateTest {
                     ),
                     collectionsDataStore = store,
                     addonRepository = addonRepository,
-                    tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true),
-                    collectionSyncService = sync
+                    tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true)
                 ) as T
             }
         })[CollectionEditorViewModel::class.java]
-        return Harness(vm, store, sync, viewModelStore)
+        return Harness(vm, store, viewModelStore)
     }
 
     @Test
@@ -305,7 +300,7 @@ class CollectionEditorViewModelDirtyStateTest {
         harness.vm.save { completed = true }
         runCurrent()
 
-        // Even if ViewModel is cleared mid-write, NonCancellable finishes the write + sync push.
+        // Even if ViewModel is cleared mid-write, NonCancellable finishes the write.
         harness.viewModelStore.clear()
         writeGate.complete(Unit)
         runCurrent()
@@ -313,7 +308,6 @@ class CollectionEditorViewModelDirtyStateTest {
         coVerify(exactly = 1) {
             store.updateCollection(match { it.id == "c1" && !it.pinToTop })
         }
-        verify(exactly = 1) { harness.sync.triggerPush() }
     }
 
     @Test

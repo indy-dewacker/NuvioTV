@@ -5,7 +5,6 @@ import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.domain.model.UserProfile
 import io.mockk.coEvery
-import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -43,7 +42,6 @@ class ProfileManagerRemovedProfileDataTest {
             every { confirmExitEnabled } returns flowOf(false)
             every { startupSplashEnabled } returns flowOf(true)
         }
-        coEvery { profileDataStore.replaceAllProfiles(any()) } answers { storedProfiles.value = firstArg() }
         coEvery { profileDataStore.deleteProfile(any()) } answers {
             storedProfiles.value = storedProfiles.value.filterNot { it.id == firstArg<Int>() }
         }
@@ -55,29 +53,6 @@ class ProfileManagerRemovedProfileDataTest {
     @After
     fun tearDown() {
         tempDir.deleteRecursively()
-    }
-
-    @Test
-    fun `profiles removed on another device lose their local data`() = runTest {
-        val removed = profileFiles(2)
-        val kept = profileFiles(3) + file("datastore/library_preferences.preferences_pb")
-
-        manager.replaceAllProfiles(listOf(profile(1), profile(3)))
-
-        removed.forEach { assertFalse("${it.path} should be deleted", it.exists()) }
-        kept.forEach { assertTrue("${it.path} should be kept", it.exists()) }
-        verify(exactly = 1) { credentialStore.removeProfile(2) }
-        verify(exactly = 0) { credentialStore.removeProfile(3) }
-        coVerify(exactly = 1) { factory.clearProfile(2) }
-    }
-
-    @Test
-    fun `profiles added on another device are not treated as deleted`() = runTest {
-        manager.replaceAllProfiles(listOf(profile(1), profile(2), profile(3), profile(4)))
-
-        verify(exactly = 1) { factory.markProfileCreated(4) }
-        verify(exactly = 0) { credentialStore.removeProfile(any()) }
-        coVerify(exactly = 0) { factory.clearProfile(any()) }
     }
 
     @Test

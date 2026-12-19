@@ -1,13 +1,14 @@
 package com.nuvio.tv.data.repository
 
 import android.content.Context
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.sync.LibrarySyncService
 import com.nuvio.tv.data.local.LibraryPreferences
+import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.SavedLibraryItem
 import com.nuvio.tv.domain.repository.MetaRepository
+import io.mockk.coEvery
+import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,8 +29,6 @@ class LibraryRepositoryLocalTest {
         val repository = LibraryRepositoryImpl(
             appContext = mockk<Context>(relaxed = true),
             libraryPreferences = preferences,
-            librarySyncService = mockk<LibrarySyncService>(relaxed = true),
-            authManager = mockk<AuthManager>(relaxed = true),
             metaRepository = mockk<MetaRepository>(relaxed = true),
             profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
             addonEventDispatcher = mockk(relaxed = true)
@@ -39,6 +38,29 @@ class LibraryRepositoryLocalTest {
         val lookup = repository.membershipLookup.first()
         assertEquals(true, lookup.contains("mal:1535", "series"))
         assertEquals(false, lookup.contains("tt0000001", "series"))
+    }
+
+    @Test
+    fun `toggling adds an absent item and removes a present one in the local library`() = runTest {
+        val preferences = mockk<LibraryPreferences>(relaxed = true)
+        coEvery { preferences.containsItem("tt0944947", "series", 1) } returnsMany listOf(false, true)
+
+        val repository = LibraryRepositoryImpl(
+            appContext = mockk<Context>(relaxed = true),
+            libraryPreferences = preferences,
+            metaRepository = mockk<MetaRepository>(relaxed = true),
+            profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
+            addonEventDispatcher = mockk(relaxed = true)
+        )
+        val input = LibraryEntryInput(itemId = "tt0944947", itemType = "series", title = "Game of Thrones")
+
+        repository.toggleDefault(input)
+        repository.toggleDefault(input)
+
+        coVerifyOrder {
+            preferences.addItem(match { it.id == "tt0944947" && it.type == "series" }, 1)
+            preferences.removeItem("tt0944947", "series", 1)
+        }
     }
 
     private fun saved(id: String) = SavedLibraryItem(

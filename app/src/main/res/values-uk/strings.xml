@@ -97,7 +97,6 @@
 
     <string name="home_no_addons">Немає встановлених адонів. Додайте один для початку.</string>
     <string name="home_no_catalog_addons">Немає встановлених адонів каталогу. Встановіть адон каталогу, щоб побачити контент.</string>
-    <string name="auth_notice_nuvio_logged_out">Ви вийшли з системи Nuvio. Будь ласка, увійдіть знову.</string>
     <string name="error_generic">Сталася помилка</string>
 
     <string name="action_retry">Повторити</string>
@@ -344,7 +343,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Режим роботи</string>
-    <string name="settings_account">Акаунт</string>
     <string name="settings_profiles">Профілі</string>
     <string name="settings_layout">Інтерфейс</string>
     <string name="settings_integration">Інтеграції</string>
@@ -378,34 +376,7 @@
     <string name="essential_subtitle_language_subtitle">Бажана мова субтитрів.</string>
     <string name="essential_audio_language_subtitle">Бажана мова аудіо.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Невірний PIN.</string>
-    <string name="account_error_sync_code_expired">Код синхронізації закінчився.</string>
-    <string name="account_error_invalid_sync_code">Невірний код синхронізації.</string>
-    <string name="account_error_sync_code_not_found">Код синхронізації не знайдено.</string>
-    <string name="account_error_device_already_linked">Пристрій вже прив\'язано.</string>
     <string name="account_error_generic_retry">Щось пішло не так. Будь ласка, спробуйте ще раз.</string>
-    <string name="account_error_invalid_credentials">Невірний email або пароль.</string>
-    <string name="account_error_email_not_confirmed">Будь ласка, спочатку підтвердіть email.</string>
-    <string name="account_error_email_already_registered">Акаунт з таким email вже існує.</string>
-    <string name="account_error_invalid_email">Будь ласка, введіть коректний email.</string>
-    <string name="account_error_password_too_short">Пароль занадто короткий.</string>
-    <string name="account_error_password_too_weak">Пароль занадто слабкий.</string>
-    <string name="account_error_signup_disabled">Реєстрація зараз недоступна.</string>
-    <string name="account_error_rate_limited">Забагато спроб. Повторіть пізніше.</string>
-    <string name="account_error_qr_login_expired">QR-вхід закінчився. Спробуйте ще раз.</string>
-    <string name="account_error_invalid_qr_login">Невірний код QR-входу.</string>
-    <string name="account_error_qr_login_other_device">Цей QR-вхід було запрошено з іншого пристрою.</string>
-    <string name="account_error_qr_login_outdated">Сервіс QR-входу застарів. Оновіть налаштування SQL TV-входу.</string>
-    <string name="account_error_qr_login_missing_setup">Бекенд QR-входу не налаштовано. Оновіть налаштування SQL TV-входу.</string>
-    <string name="account_error_qr_login_misconfigured">URL QR-входу налаштовано невірно.</string>
-    <string name="account_error_qr_login_invalid_request">Запит QR-входу був невірним. Спробуйте ще раз.</string>
-    <string name="account_error_no_internet">Немає підключення до інтернету.</string>
-    <string name="account_error_connection_timeout">Час очікування підключення вичерпано. Спробуйте ще раз.</string>
-    <string name="account_error_connection_refused">Не вдалося підключитися до сервера.</string>
-    <string name="account_error_not_authenticated">Будь ласка, спочатку увійдіть.</string>
-    <string name="account_error_service_unavailable">Сервіс недоступний. Спробуйте пізніше.</string>
-    <string name="account_error_invalid_request">Невірний запит. Перевірте введені дані.</string>
-    <string name="account_error_unexpected">Сталася непередбачена помилка.</string>
     <string name="experience_mode_switch_to_essential">Перейти на Базовий</string>
     <string name="experience_mode_switch_to_essential_subtitle">Приховати розширені налаштування без зміни збережених значень.</string>
     <string name="experience_mode_switch_to_advanced">Перейти на Розширений</string>
@@ -446,11 +417,6 @@
     <string name="advanced_remember_last_profile">Запам\'ятати останній профіль</string>
     <string name="advanced_remember_last_profile_subtitle">Запам\'ятовувати останній обраний профіль при запуску</string>
     <string name="settings_debug">Налагодження</string>
-    <string name="settings_account_section_subtitle">Акаунт та статус синхронізації</string>
-    <string name="account_stat_addons">адони</string>
-    <string name="account_stat_library">бібліотека</string>
-    <string name="account_stat_progress">прогрес</string>
-    <string name="account_stat_watched">переглянуто</string>
     <string name="settings_integrations_section">Інтеграції</string>
     <string name="settings_tmdb_subtitle">Налаштування збагачення метаданими</string>
     <string name="settings_animeskip_subtitle">Таймкоди пропуску інтро/аутро для аніме</string>
@@ -464,8 +430,6 @@
     <string name="sub_opacity">Прозорість</string>
     <string name="action_none">Нічого</string>
     <string name="action_close">Закрити</string>
-
-    <string name="supporters_contributors_back_button">Назад до деталей</string>
 
     <string name="playback_loading_overlay">Екран завантаження</string>
     <string name="playback_loading_overlay_sub">Показувати екран завантаження до появи першого кадру відео.</string>
@@ -786,8 +750,6 @@
     <string name="layout_reset_default">Скинути за замовчуванням</string>
     <string name="layout_custom">Користувацький</string>
 
-
-
     <string name="debrid_disconnect">Відключити</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -868,16 +830,7 @@
 
     <string name="tmdb_language_dialog_title">Мова TMDB</string>
 
-    <string name="qr_login_approved">Вхід підтверджено. Завершення…</string>
-    <string name="qr_login_pending">Очікування підтвердження на вашому телефоні…</string>
-    <string name="qr_login_expired">QR-код застарів. Згенеруйте новий код.</string>
-    <string name="qr_login_preparing">Підготовка QR-входу...</string>
     <string name="qr_login_device_auth_failed">Не вдалося аутентифікувати пристрій</string>
-    <string name="qr_login_scan_prompt">Відскануйте QR та увійдіть на телефоні</string>
-    <string name="qr_login_start_failed">Не вдалося запустити QR-вхід</string>
-    <string name="qr_login_signing_in">Виконується вхід…</string>
-    <string name="qr_login_success">Вхід виконано успішно</string>
-    <string name="qr_login_exchange_failed">Не вдалося завершити QR-вхід</string>
 
     <string name="debug_title">Налагодження</string>
     <string name="debug_subtitle">Інструменти розробника (тільки для debug збірок)</string>
@@ -891,13 +844,6 @@
     <string name="debug_sync_code_subtitle">Показувати кнопки генерації/введення коду синхронізації в налаштуваннях акаунту</string>
     <string name="debug_buffer_logs_title">Увімкнути журнали BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Періодично виводити діагностику буфера плеєра в logcat (за замовчуванням вимкнено)</string>
-    <string name="debug_section_account">Акаунт</string>
-    <string name="debug_manual_signin_title">Ручний вхід</string>
-    <string name="debug_manual_signin_subtitle">Вхід з Email та паролем (Supabase auth)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Пароль</string>
-    <string name="debug_signing_in">Вхід до системи\u2026</string>
-    <string name="debug_sign_in">Увійти</string>
     <string name="debug_error_dialog_title">Помилка відтворення</string>
     <string name="debug_error_dialog_subtitle">Сталася помилка під час відтворення.\n\nПомилка: Тестова симуляція помилки — це не справжній збій. Джерело повернуло HTTP 503 (Сервіс недоступний).</string>
     <string name="debug_dismiss">Закрити</string>
@@ -929,53 +875,22 @@
     <string name="profile_confirm">Підтвердити</string>
     <string name="profile_delete">Видалити</string>
     <string name="profile_addons">адони</string>
-    <string name="profile_choose_avatar">Обрати аватар</string>
-    <string name="profile_custom_avatar_web_panel_note">Користувацькі URL аватарів можна налаштувати у веб-панелі Nuvio.</string>
     <string name="profile_avatar_none_selected">Аватар не обрано</string>
-    <string name="profile_avatar_focus_hint">Сфокусуйтесь на аватарі, щоб побачити його назву</string>
-    <string name="profile_avatar_category_all">Всі</string>
-    <string name="profile_avatar_category_anime">Аніме</string>
-    <string name="profile_avatar_category_animation">Анімація</string>
-    <string name="profile_avatar_category_movie">Фільми</string>
-    <string name="profile_avatar_category_tv">ТВ</string>
-    <string name="profile_avatar_category_gaming">Ігри</string>
     <string name="profile_add_new">Додати профіль</string>
     <string name="profile_cancel">Скасувати</string>
     <string name="profile_save">Зберегти</string>
     <string name="profile_pin_title">Блокування профілю PIN-кодом</string>
     <string name="profile_pin_enabled_subtitle">Цей профіль вимагає 4-значний PIN-код перед перемиканням.</string>
     <string name="profile_pin_disabled_subtitle">Встановіть 4-значний PIN-код, щоб заблокувати цей профіль.</string>
-    <string name="profile_pin_set">Встановити PIN</string>
-    <string name="profile_pin_change">Змінити PIN</string>
-    <string name="profile_pin_remove">Видалити PIN</string>
     <string name="profile_pin_set_title">Встановлення PIN-коду профілю</string>
     <string name="profile_pin_set_subtitle">Введіть 4-значний PIN-код та підтвердіть його.</string>
-    <string name="profile_pin_enter">Введіть 4-значний PIN</string>
     <string name="profile_pin_confirm">Підтвердіть 4-значний PIN</string>
     <string name="profile_pin_mismatch">PIN-коди не збігаються.</string>
     <string name="profile_pin_save">Зберегти PIN</string>
     <string name="profile_pin_unlock_title">Розблокувати %1$s</string>
     <string name="profile_pin_unlock_subtitle">Введіть 4-значний PIN-код для продовження.</string>
-    <string name="profile_pin_verifying">Перевірка…</string>
-    <string name="profile_pin_unlock_action">Розблокувати</string>
-    <string name="profile_pin_overlay_unlock_heading">Введіть ваш PIN для доступу до %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Створіть 4-значний PIN для %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Підтвердіть ваш новий PIN.</string>
-    <string name="profile_pin_overlay_unlock_support">Використовуйте пульт або клавіатуру для введення 4 цифр.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Потрібна перевірка безпеки.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Введіть поточний PIN для зміни PIN-коду %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">Введіть поточний 4-значний PIN-код перед встановленням нового.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Потрібна перевірка безпеки.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Введіть поточний PIN для видалення блокування %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Введіть поточний 4-значний PIN-код, щоб зняти це блокування.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Введіть PIN для видалення %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Введіть поточний 4-значний PIN перед видаленням профілю.</string>
-    <string name="profile_pin_overlay_set_support">Цей PIN-код запитуватиметься перед відкриттям цього профілю.</string>
-    <string name="profile_pin_overlay_confirm_support">Введіть ті самі 4 цифри ще раз для завершення налаштування.</string>
-    <string name="profile_pin_overlay_mismatch">PIN-коди не збіглися. Введіть новий PIN-код ще раз.</string>
-    <string name="profile_pin_overlay_forgot_hint">Забули PIN? Скиньте його у вашому акаунті Nuvio на веб-сайті Nuvio.</string>
-    <string name="profile_pin_overlay_back_hint">Натисніть «Назад» для скасування</string>
-
 
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Налаштуйте адони</string>
@@ -1035,7 +950,6 @@
     <string name="catalog_order_disabled_on_home">Вимкнено на головному екрані</string>
     <string name="catalog_order_enable">Увімкнути</string>
     <string name="catalog_order_disable">Вимкнути</string>
-
 
     <string name="stream_retry">Повторити</string>
     <string name="stream_no_streams">Потоки не знайдено</string>
@@ -1099,7 +1013,6 @@
     <string name="player_more_aspect_ratio">Співвідношення сторін</string>
     <string name="player_more_open_external">Відкрити у зовнішньому плеєрі</string>
     <string name="player_error_no_stream_url">URL потоку не надано</string>
-
 
     <string name="stream_info_section_source">ДЖЕРЕЛО</string>
     <string name="stream_info_section_file">ФАЙЛ</string>
@@ -1233,7 +1146,6 @@
     <string name="display_mode_refresh">Оновлення</string>
     <string name="display_mode_resolution">Роздільна здатність</string>
 
-
     <string name="search_keyboard_hint">Натисніть «Готово» на клавіатурі для пошуку</string>
     <string name="search_placeholder">Пошук фільмів та серіалів</string>
     <string name="search_start_title">Почніть пошук</string>
@@ -1315,64 +1227,10 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Завантаження\u2026</string>
-    <string name="account_sync_description">Синхронізуйте вашу бібліотеку, прогрес перегляду, адони та плагіни між пристроями.</string>
-    <string name="account_sync_restart_note">Синхронізація не відбувається в реальному часі на активних пристроях. Перезавантажте цей пристрій після входу або щоб отримати зміни, зроблені в іншому місці.</string>
-    <string name="account_signin_qr_title">Вхід за QR</string>
-    <string name="account_signin_qr_subtitle">Відскануйте QR-код та завершіть вхід через email на вашому телефоні</string>
-    <string name="account_signed_in_label">Виконано вхід</string>
-    <string name="account_total_label">Всього</string>
-    <string name="account_loading_sync">Завантаження даних синхронізації\u2026</string>
-    <string name="account_sign_out">Вийти</string>
-    <string name="account_error_signin_required">Спочатку увійдіть до акаунту.</string>
-    <string name="account_signin_create_title">Вхід / Створити акаунт</string>
-    <string name="account_signin_create_desc">Використайте email та пароль для створення акаунту або входу.</string>
-    <string name="account_generate_sync_desc">Створіть код на цьому пристрої, щоб інші пристрої могли прив\'язатися до нього.</string>
-    <string name="account_enter_sync_desc">Прив\'яжіть цей пристрій до іншого пристрою за допомогою коду синхронізації.</string>
-    <string name="account_signed_in_as">Ви увійшли як</string>
-    <string name="account_generate_sync_signed_in_desc">Створіть код, щоб інші пристрої могли синхронізуватися з цим акаунтом.</string>
-    <string name="account_unknown_device">Невідомий пристрій</string>
-
-    <string name="auth_signin_title">Увійти</string>
-    <string name="auth_signin_tv_disabled">Введення Email/пароля на ТВ вимкнено. Продовжіть за допомогою QR-коду.</string>
-    <string name="auth_signin_qr_btn">Продовжити за QR</string>
 
     <string name="auth_qr_title">Вхід за QR</string>
-    <string name="auth_qr_finishing">Завершення входу\u2026</string>
     <string name="auth_qr_code_label">Код: %1$s</string>
-    <string name="auth_qr_expires">Закінчується через %1$s</string>
-    <string name="auth_qr_scan_instruction">Відскануйте QR, підтвердіть у браузері, потім поверніться сюди.</string>
     <string name="auth_qr_code_display">Код: %1$s</string>
-    <string name="auth_qr_refresh">Оновити QR</string>
-    <string name="auth_qr_continue_without_account">Продовжити без акаунту</string>
-    <string name="auth_qr_connected">Ваш акаунт підключено на цьому ТВ.</string>
-    <string name="auth_qr_synced_data">Ваші синхронізовані дані</string>
-    <string name="auth_qr_generating">Генерація QR\u2026</string>
-    <string name="auth_qr_unavailable">QR недоступний. Оновіть для повтору.</string>
-    <string name="auth_qr_please_wait">Будь ласка, зачекайте\u2026</string>
-    <string name="auth_qr_continue">Продовжити</string>
-    <string name="auth_qr_back">Назад</string>
-
-    <string name="sync_generate_title">Генерація коду синхронізації</string>
-    <string name="sync_generate_subtitle">Створіть PIN-код для захисту вашого коду синхронізації. Поділіться кодом з іншими вашими пристроями.</string>
-    <string name="sync_generate_code_label">Ваш код синхронізації</string>
-    <string name="sync_generate_instruction">Введіть цей код та ваш PIN-код на іншому пристрої для їх зв\'язування.</string>
-    <string name="sync_generate_done">Готово</string>
-    <string name="sync_generate_pin_label">Оберіть PIN (4-8 символів)</string>
-    <string name="sync_generate_pin_placeholder">Введіть PIN</string>
-    <string name="sync_generate_generating">Генерація\u2026</string>
-    <string name="sync_generate_code_btn">Згенерувати код</string>
-
-    <string name="sync_claim_title">Зв\'язати пристрій</string>
-    <string name="sync_claim_subtitle">Введіть код синхронізації та PIN-код з іншого пристрою, щоб прив\'язати цей пристрій.</string>
-    <string name="sync_claim_success">Пристрій успішно зв\'язано! Ваші адони та плагіни тепер синхронізуватимуться.</string>
-    <string name="sync_claim_done">Готово</string>
-    <string name="sync_claim_code_label">Код синхронізації</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Введіть PIN</string>
-    <string name="sync_claim_linking">Зв\'язування\u2026</string>
-
 
     <string name="profile_selection_title">Хто дивиться?</string>
     <string name="profile_selection_subtitle">Оберіть профіль для продовження</string>
@@ -1399,14 +1257,6 @@
     <string name="layout_selection_welcome">Ласкаво просимо до Nuvio</string>
     <string name="layout_selection_subtitle">Оберіть макет вашого головного екрана</string>
     <string name="layout_selection_continue">Продовжити</string>
-
-    <!-- AccountScreen -->
-    <string name="account_title">Акаунт</string>
-    <string name="account_sync_code_title">Код синхронізації</string>
-    <string name="account_sync_code_description">Синхронізуйтеся між пристроями без створення акаунту.</string>
-    <string name="account_linked_devices">Зв\'язані пристрої (%1$d)</string>
-    <string name="account_no_linked_devices">Немає зв\'язаних пристроїв</string>
-    <string name="account_unlink">Від\'єднати</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Завантаження рейтингів епізоду...</string>
@@ -1453,16 +1303,6 @@
     <string name="settings_rounded_ui">Заокруглений інтерфейс</string>
     <string name="cd_expand_sidebar">Розгорнути бічну панель</string>
 
-
-
-    <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">Не вдалося зберегти PIN. Спробуйте знову.</string>
-    <string name="profile_pin_locked">Профіль заблоковано. Спробуйте через %1$d с.</string>
-    <string name="profile_pin_invalid">Невірний PIN. Спробуйте знову.</string>
-    <string name="profile_pin_verify_error">Не вдалося перевірити PIN. Спробуйте знову.</string>
-    <string name="profile_pin_incorrect">Поточний PIN невірний.</string>
-    <string name="profile_pin_current_required">Цей профіль вже має PIN. Введіть поточний PIN для зміни.</string>
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1478,8 +1318,6 @@
     <string name="error_server_ports_unavailable">Не вдалося запустити сервер. Всі порти зайняті.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Невідома помилка</string>
@@ -1528,7 +1366,6 @@
     <string name="cd_remove">Видалити</string>
     <string name="cd_preview">Попередній перегляд</string>
     <string name="cd_test">Тест</string>
-    <string name="cd_unlink">Від\'єднати</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Відкрити Навігатор</string>
@@ -1536,10 +1373,7 @@
     <string name="cd_donation_qr">QR-код для донату</string>
     <string name="cd_expand">Розгорнути %1$s</string>
     <string name="cd_collapse">Згорнути %1$s</string>
-    <string name="cd_qr_login">QR-код входу</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">Вхід успішно виконано</string>
     <string name="debug_generate_description">Згенерований налагодженням елемент %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Помилка: %1$s</string>
     <string name="debug_generate_library_result_added">Додано %1$d елементів до бібліотеки</string>
@@ -1885,7 +1719,6 @@
     <string name="library_privacy_friends">Для друзів</string>
     <string name="library_privacy_public">Публічний</string>
 
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Не вдалося оновити бібліотеку</string>
     <string name="detail_error_load_lists_failed">Не вдалося завантажити списки</string>
@@ -1950,15 +1783,11 @@
     <string name="stream_error_detail_addon_request_failed">запит до адона не виконано</string>
     <string name="stream_error_fetch_failed">Не вдалося завантажити потоки</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Не вдалося завантажити списки</string>
     <string name="home_poster_lists_error_update_failed">Не вдалося оновити списки</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">PIN збережено для профілю \"%1$s\"</string>
-    <string name="profile_pin_lock_removed_for_profile">Блокування PIN знято з профілю \"%1$s\"</string>
-
 
     <string name="watchlist_removed">Видалено зі списку перегляду</string>
     <string name="watchlist_added">Додано до списку перегляду</string>

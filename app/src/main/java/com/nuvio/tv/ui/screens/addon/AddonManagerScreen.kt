@@ -705,7 +705,7 @@ fun AddonManagerScreen(
                     RefreshAddonsEntryCard(
                         subtitle = refreshAddonsSubtitle,
                         onClick = {
-                            viewModel.requestAddonSyncNow()
+                            viewModel.requestAddonRefresh()
                             refreshAddonsSubtitle = refreshedAddonsSubtitle
                         },
                         modifier = Modifier

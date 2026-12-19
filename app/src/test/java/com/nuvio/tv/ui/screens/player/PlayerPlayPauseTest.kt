@@ -2,8 +2,6 @@ package com.nuvio.tv.ui.screens.player
 
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
-import com.nuvio.tv.core.party.PartyRepository
-import com.nuvio.tv.core.party.PartyUiState
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.repository.AddonEventDispatcher
 import com.nuvio.tv.data.repository.AddonPlayerAction
@@ -103,14 +101,10 @@ class PlayerPlayPauseTest {
         every { player.pause() } answers { playIntent = false }
         every { player.play() } answers { playIntent = true }
 
-        val party = mockk<PartyRepository>()
-        every { party.state } returns MutableStateFlow(PartyUiState())
-        every { party.playback } returns MutableStateFlow(null)
         val controller = mockk<PlayerRuntimeController>(relaxed = true)
         every { controller.currentInternalPlayerEngine } returns InternalPlayerEngine.EXOPLAYER
         every { controller._exoPlayer } returns player
         every { controller._uiState } returns MutableStateFlow(PlayerUiState())
-        every { controller.party } returns party
 
         return controller
     }

@@ -1,8 +1,6 @@
 package com.nuvio.tv.data.repository
 
 import android.content.Context
-import com.nuvio.tv.core.auth.AuthManager
-import com.nuvio.tv.core.sync.AddonSyncService
 import com.nuvio.tv.data.local.AddonPreferences
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.dto.AddonManifestDto
@@ -87,6 +85,29 @@ class AddonManifestPlaceholderTest {
         harness.repository.removeAddon(addon.baseUrl)
 
         coVerify(exactly = 1) { harness.preferences.removeAddon(addonUrl) }
+    }
+
+    /** Addon changes are local-only (spec #22): install and reorder still reach preferences. */
+    @Test
+    fun `installing an addon persists its canonical url locally`() = runBlocking {
+        val harness = newRepository()
+        coEvery { harness.preferences.addAddon(any()) } returns true
+
+        harness.repository.addAddon("https://new.example/manifest.json")
+
+        coVerify(exactly = 1) { harness.preferences.addAddon("https://new.example") }
+    }
+
+    @Test
+    fun `reordering addons persists the order locally`() = runBlocking {
+        val harness = newRepository()
+        coEvery { harness.preferences.setAddonOrder(any()) } returns true
+
+        harness.repository.setAddonOrder(listOf("https://b.example", "https://a.example"))
+
+        coVerify(exactly = 1) {
+            harness.preferences.setAddonOrder(listOf("https://b.example", "https://a.example"))
+        }
     }
 
     /**
@@ -261,8 +282,6 @@ class AddonManifestPlaceholderTest {
             repository = AddonRepositoryImpl(
                 api = api,
                 preferences = preferences,
-                addonSyncService = mockk<AddonSyncService>(relaxed = true),
-                authManager = mockk<AuthManager>(relaxed = true),
                 context = newContext(),
                 dispatcher = dispatcher,
                 clock = clock

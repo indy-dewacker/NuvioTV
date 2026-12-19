@@ -123,17 +123,6 @@ class ProfileDataStore @Inject constructor(
         }
     }
 
-    suspend fun replaceAllProfiles(profiles: List<UserProfile>) {
-        dataStore.edit { prefs ->
-            val normalizedProfiles = normalizeProfiles(profiles)
-            prefs[profilesJsonKey] = serializeProfiles(normalizedProfiles)
-            val activeId = prefs[activeProfileIdKey] ?: 1
-            if (normalizedProfiles.none { it.id == activeId }) {
-                prefs[activeProfileIdKey] = 1
-            }
-        }
-    }
-
     suspend fun clearAll() {
         dataStore.edit { prefs ->
             prefs.clear()
@@ -175,22 +164,14 @@ internal data class ProfileJson(
     val name: String,
     val avatarColorHex: String,
     val usesPrimaryAddons: Boolean = false,
-    val usesPrimaryPlugins: Boolean = false,
-    val avatarId: String? = null,
-    val avatarUrl: String? = null,
-    val profileBackgroundId: String? = null,
-    val profileBackgroundUrl: String? = null
+    val usesPrimaryPlugins: Boolean = false
 ) {
     fun toDomain() = UserProfile(
         id = id,
         name = name,
         avatarColorHex = avatarColorHex,
         usesPrimaryAddons = usesPrimaryAddons,
-        usesPrimaryPlugins = usesPrimaryPlugins,
-        avatarId = avatarId,
-        avatarUrl = avatarUrl,
-        profileBackgroundId = profileBackgroundId,
-        profileBackgroundUrl = profileBackgroundUrl
+        usesPrimaryPlugins = usesPrimaryPlugins
     )
 
     companion object {
@@ -199,11 +180,7 @@ internal data class ProfileJson(
             name = profile.name,
             avatarColorHex = profile.avatarColorHex,
             usesPrimaryAddons = profile.usesPrimaryAddons,
-            usesPrimaryPlugins = profile.usesPrimaryPlugins,
-            avatarId = profile.avatarId,
-            avatarUrl = profile.avatarUrl,
-            profileBackgroundId = profile.profileBackgroundId,
-            profileBackgroundUrl = profile.profileBackgroundUrl
+            usesPrimaryPlugins = profile.usesPrimaryPlugins
         )
     }
 }

@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">אין עדיין תוספים מותקנים. יש להוסיף תוסף כדי להתחיל לצפות.</string>
     <string name="home_no_catalog_addons">אין תוספי קטלוג מותקנים עדיין. יש להתקין תוסף קטלוג כדי להתחיל לראות תוכן.</string>
-    <string name="auth_notice_nuvio_logged_out">יצאת מחשבון Nuvio. נדרשת התחברות מחדש.</string>
     <string name="error_generic">אירעה שגיאה</string>
 
     <string name="action_retry">ניסיון נוסף</string>
@@ -319,11 +318,6 @@
     <string name="appearance_subtitle">בחירת ערכת הצבעים, הגופן והשפה</string>
     <string name="appearance_color_theme">ערכת צבעים</string>
     <string name="appearance_color_theme_subtitle">בחירת צבע ההדגשה שישמש בכל האפליקציה</string>
-    <string name="theme_color_gold">זהב</string>
-    <string name="theme_color_jade">ירקן</string>
-    <string name="theme_color_rose_gold">רוז גולד</string>
-    <string name="theme_color_arctic_blue">כחול ארקטי</string>
-    <string name="theme_color_graphite">גרפיט</string>
     <string name="theme_color_crimson">ארגמן</string>
     <string name="theme_color_ocean">אוקיינוס</string>
     <string name="theme_color_violet">סגול</string>
@@ -331,27 +325,6 @@
     <string name="theme_color_amber">ענבר</string>
     <string name="theme_color_rose">ורוד שושנה</string>
     <string name="theme_color_white">לבן</string>
-    <string name="theme_color_custom">מותאם אישית</string>
-    <string name="custom_theme_title">מעבר הצבעים המותאם אישית שלך</string>
-    <string name="custom_theme_subtitle">יש לבחור שלושה צבעים לערכת הנושא. לחיצה על צבע פותחת אותו לעריכה.</string>
-    <string name="custom_theme_solid_title">הצבע המותאם אישית שלך</string>
-    <string name="custom_theme_solid_subtitle">יש לבחור צבע לערכת הנושא.</string>
-    <string name="custom_theme_mode_gradient">מעבר צבעים</string>
-    <string name="custom_theme_mode_solid">צבע אחיד</string>
-    <string name="custom_theme_color_number">צבע %1$d</string>
-    <string name="custom_theme_hue">גוון</string>
-    <string name="custom_theme_saturation">רוויה</string>
-    <string name="custom_theme_brightness">בהירות</string>
-    <string name="custom_theme_enter_hex">הזנת קוד הקסדצימלי</string>
-    <string name="custom_theme_hex_title">צבע הקסדצימלי</string>
-    <string name="custom_theme_hex_hint">יש לבחור שישה תווים (0–9, A–F).</string>
-    <string name="custom_theme_hex_clear">ניקוי</string>
-    <string name="custom_theme_hex_delete">מחיקה</string>
-    <string name="custom_theme_use_color">שימוש בצבע</string>
-    <string name="custom_theme_save">שמירת ערכת נושא</string>
-    <string name="custom_theme_remote_hint">← → כיוון   ·   ↑ ↓ תזוזה   ·   החזקה לכיוון מהיר יותר</string>
-    <string name="custom_theme_preview">תצוגה מקדימה</string>
-    <string name="custom_theme_preview_ring">פריט ממוקד</string>
     <string name="appearance_amoled_mode">מצב AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">שימוש בשחור מוחלט כרקע האפליקציה</string>
     <string name="appearance_amoled_surfaces_mode">משטחים בשחור מוחלט</string>
@@ -431,7 +404,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">חווית שימוש</string>
-    <string name="settings_account">חשבון</string>
     <string name="settings_profiles">פרופילים</string>
     <string name="settings_layout">תצוגה</string>
     <string name="settings_content_discovery">תוכן וגילוי</string>
@@ -497,34 +469,7 @@
     <string name="essential_subtitle_language_subtitle">שפת הכתוביות המועדפת.</string>
     <string name="essential_audio_language_subtitle">שפת האודיו המועדפת.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">סיסמה שגויה.</string>
-    <string name="account_error_sync_code_expired">קוד הסנכרון פג תוקף.</string>
-    <string name="account_error_invalid_sync_code">קוד סנכרון שגוי.</string>
-    <string name="account_error_sync_code_not_found">קוד סנכרון לא נמצא.</string>
-    <string name="account_error_device_already_linked">המכשיר כבר מקושר.</string>
     <string name="account_error_generic_retry">משהו השתבש. כדאי לנסות שוב.</string>
-    <string name="account_error_invalid_credentials">אימייל או סיסמה שגויים.</string>
-    <string name="account_error_email_not_confirmed">יש לאשר תחילה את כתובת האימייל.</string>
-    <string name="account_error_email_already_registered">כבר קיים חשבון עם כתובת האימייל הזו.</string>
-    <string name="account_error_invalid_email">יש להזין כתובת אימייל תקינה.</string>
-    <string name="account_error_password_too_short">הסיסמה קצרה מדי.</string>
-    <string name="account_error_password_too_weak">הסיסמה חלשה מדי.</string>
-    <string name="account_error_signup_disabled">ההרשמה כרגע מושבתת.</string>
-    <string name="account_error_rate_limited">יותר מדי ניסיונות. כדאי לנסות שוב מאוחר יותר.</string>
-    <string name="account_error_qr_login_expired">התחברות ה-QR פגה. כדאי לנסות שוב.</string>
-    <string name="account_error_invalid_qr_login">קוד התחברות QR שגוי.</string>
-    <string name="account_error_qr_login_other_device">התחברות QR זו התבקשה ממכשיר אחר.</string>
-    <string name="account_error_qr_login_outdated">שירות התחברות ה-QR מיושן. יש להחיל מחדש את הגדרת ה-SQL להתחברות בטלוויזיה.</string>
-    <string name="account_error_qr_login_missing_setup">חסרה הגדרה בשרת ההתחברות ב-QR. יש לעדכן את הגדרת ה-SQL להתחברות בטלוויזיה.</string>
-    <string name="account_error_qr_login_misconfigured">כתובת ה-URL להתחברות ב-QR מוגדרת בצורה שגויה.</string>
-    <string name="account_error_qr_login_invalid_request">בקשת התחברות ב-QR הייתה שגויה. כדאי לנסות שוב.</string>
-    <string name="account_error_no_internet">אין חיבור לאינטרנט.</string>
-    <string name="account_error_connection_timeout">הזמן הקצוב לחיבור פג. כדאי לנסות שוב.</string>
-    <string name="account_error_connection_refused">לא ניתן להתחבר לשרת.</string>
-    <string name="account_error_not_authenticated">תחילה יש להתחבר.</string>
-    <string name="account_error_service_unavailable">השירות אינו זמין. כדאי לנסות שוב מאוחר יותר.</string>
-    <string name="account_error_invalid_request">בקשה שגויה. יש לבדוק את הפרטים שהוזנו.</string>
-    <string name="account_error_unexpected">אירעה שגיאה בלתי צפויה.</string>
     <string name="experience_mode_switch_to_essential">מעבר למצב בסיסי</string>
     <string name="experience_mode_switch_to_essential_subtitle">הסתרת משטחי הגדרה מתקדמים, מבלי לשנות את הערכים השמורים שלך.</string>
     <string name="experience_mode_switch_to_advanced">מעבר למצב מתקדם</string>
@@ -585,11 +530,6 @@
     <string name="advanced_confirm_exit_subtitle">יציאה מהאפליקציה לחלוטין ושחרור זיכרון ביציאה. דורש לחיצה כפולה על חזרה כדי לאשר.</string>
     <string name="confirm_exit_toast">יש ללחוץ שוב על חזרה כדי לצאת</string>
     <string name="settings_debug">ניפוי שגיאות</string>
-    <string name="settings_account_section_subtitle">חשבון וסטטוס סנכרון</string>
-    <string name="account_stat_addons">תוספים</string>
-    <string name="account_stat_library">נשמרו בספרייה</string>
-    <string name="account_stat_progress">התקדמות צפייה</string>
-    <string name="account_stat_watched">נצפה</string>
     <string name="settings_integrations_section">אינטגרציות</string>
     <string name="settings_tmdb_subtitle">בקרות העשרת מטא-דאטה</string>
     <string name="settings_animeskip_subtitle">חותמות זמן לדילוג על פתיחים וסיומים באנימה</string>
@@ -605,28 +545,6 @@
     <string name="action_none">ללא</string>
     <string name="action_back">חזרה</string>
     <string name="action_close">סגירה</string>
-
-    <string name="supporters_contributors_back_button">חזרה לפרטים</string>
-    <string name="supporter_membership_title">מנויים תומכי Nuvio</string>
-    <string name="supporter_membership_description">תמיכה ב-Nuvio מסייעת לכסות תשתית ופיתוח מתמשך, תוך שמירה על החוויה המרכזית חינמית לכולם.</string>
-    <string name="supporter_membership_view">צפייה במנויים</string>
-    <string name="supporter_membership_manage">ניהול מנויים</string>
-    <string name="supporter_membership_refresh">ריענון</string>
-    <string name="supporter_membership_refreshing">מרענן</string>
-    <string name="supporter_membership_loading">טוען מנויים…</string>
-    <string name="supporter_membership_unable_load">לא ניתן לטעון את סטטוס המנויים. כדאי לנסות שוב.</string>
-    <string name="supporter_membership_you_are">הדרגה שלך:</string>
-    <string name="supporter_membership_thank_you">תודה.</string>
-    <string name="supporter_membership_supporter_since">תומך מאז %1$s.</string>
-    <string name="supporter_membership_tier_supporter">תומך</string>
-    <string name="supporter_membership_tier_supporter_plus">תומך פלוס</string>
-    <string name="supporter_membership_connected_title">Patreon מחובר</string>
-    <string name="supporter_membership_connected_description">לא נמצאה דרגת Nuvio פעילה בחשבון ה-Patreon הזה. אפשר לצפות באפשרויות הזמינות או לרענן לאחר שינוי מנוי ה-Patreon.</string>
-    <string name="supporter_membership_scan_support">סריקה כדי לצפות במנויים</string>
-    <string name="supporter_membership_scan_support_description">יש לפתוח את עמוד המנויים התומכים בטלפון.</string>
-    <string name="supporter_membership_scan_manage">סריקה כדי לנהל את המנוי</string>
-    <string name="supporter_membership_scan_manage_description">יש לפתוח את הגדרות מנוי ה-Patreon בטלפון.</string>
-    <string name="cd_membership_qr">קוד QR לעמוד המנוי</string>
 
     <string name="playback_section_player_title">נגן</string>
     <string name="playback_section_player_title_desc">נגן ברירת מחדל, מנוע פנימי וחלופה במקרה שגיאה.</string>
@@ -1193,7 +1111,6 @@
     <string name="web_subtitle_font_error">לא ניתן היה לייבא את הגופן הזה. יש לבחור קובץ TTF או OTF תקין בגודל של עד 10 MB.</string>
     <string name="web_subtitle_font_connection_error">שגיאת חיבור</string>
 
-
     <string name="debrid_disconnect">ניתוק</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1284,16 +1201,7 @@
 
     <string name="tmdb_language_dialog_title">שפת TMDB</string>
 
-    <string name="qr_login_approved">ההתחברות אושרה. מסיים כניסה…</string>
-    <string name="qr_login_pending">ממתין לאישור בטלפון שלך…</string>
-    <string name="qr_login_expired">פג תוקף קוד ה-QR. יש ללחוץ על \"רענון קוד QR\".</string>
-    <string name="qr_login_preparing">מכין כניסה עם קוד QR…</string>
     <string name="qr_login_device_auth_failed">אימות המכשיר נכשל</string>
-    <string name="qr_login_scan_prompt">יש לסרוק קוד QR ולהתחבר בטלפון</string>
-    <string name="qr_login_start_failed">לא ניתן היה להתחיל התחברות באמצעות קוד QR</string>
-    <string name="qr_login_signing_in">מחבר אותך…</string>
-    <string name="qr_login_success">ההתחברות הצליחה</string>
-    <string name="qr_login_exchange_failed">לא ניתן היה להשלים כניסה באמצעות QR</string>
 
     <string name="debug_title">ניפוי שגיאות</string>
     <string name="debug_subtitle">כלי מפתחים ודגלי פיצ׳רים (גרסאות debug בלבד)</string>
@@ -1311,20 +1219,8 @@
     <string name="debug_account_tab_subtitle">הצגת לשונית החשבון בניווט הגדרות</string>
     <string name="debug_sync_code_title">פיצ׳רי קוד סנכרון</string>
     <string name="debug_sync_code_subtitle">הצגת כפתורי יצירה/הזנת קוד סנכרון בהגדרות חשבון</string>
-    <string name="debug_member_tier_title">הדמיית דרגת תומך</string>
-    <string name="debug_member_tier_subtitle">בחירת דרגת התומך המאומתת שתוחזר בגרסת הדיבאג הזו</string>
-    <string name="debug_member_tier_none">ללא</string>
-    <string name="debug_member_tier_one">תומך</string>
-    <string name="debug_member_tier_two">תומך+</string>
     <string name="debug_buffer_logs_title">הפעלת לוגים של BUFFER</string>
     <string name="debug_buffer_logs_subtitle">שליחת אבחוני מאגר נגן תקופתיים ל-logcat (כבוי כברירת מחדל)</string>
-    <string name="debug_section_account">חשבון</string>
-    <string name="debug_manual_signin_title">כניסה ידנית</string>
-    <string name="debug_manual_signin_subtitle">התחברות עם אימייל וסיסמה (Supabase auth)</string>
-    <string name="debug_email_placeholder">אימייל</string>
-    <string name="debug_password_placeholder">סיסמה</string>
-    <string name="debug_signing_in">מתחבר…</string>
-    <string name="debug_sign_in">התחברות</string>
     <string name="debug_error_dialog_title">שגיאת הפעלה</string>
     <string name="debug_error_dialog_subtitle">אירעה שגיאה במהלך ההפעלה.\n\nשגיאה: שגיאה מדומה לבדיקה - זו אינה כשל אמיתי. המקור החזיר HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">סגירה</string>
@@ -1356,23 +1252,9 @@
     <string name="profile_confirm">אישור</string>
     <string name="profile_delete">מחיקה</string>
     <string name="profile_addons">תוספים</string>
-    <string name="profile_choose_avatar">בחירת אווטאר</string>
-    <string name="profile_custom_avatar_web_panel_note">ניתן להגדיר כתובות אווטאר מותאמות אישית מלוח הבקרה המקוון של Nuvio.</string>
     <string name="profile_editor_tab_avatar">אווטאר</string>
     <string name="profile_editor_tab_background">רקע</string>
-    <string name="profile_choose_background">בחירת רקע פרופיל</string>
-    <string name="profile_background_member_note">ניתן להגדיר כתובות רקע מותאמות אישית מלוח הבקרה המקוון של Nuvio.</string>
-    <string name="profile_background_normal">רגיל</string>
-    <string name="profile_background_custom">מותאם אישית</string>
     <string name="profile_avatar_none_selected">לא נבחר אווטאר</string>
-    <string name="profile_avatar_focus_hint">התמקדות באווטאר מציגה את שמו.</string>
-    <string name="profile_avatar_category_all">הכול</string>
-    <string name="profile_avatar_category_supporter">תומך</string>
-    <string name="profile_avatar_category_anime">אנימה</string>
-    <string name="profile_avatar_category_animation">אנימציה</string>
-    <string name="profile_avatar_category_movie">סרט</string>
-    <string name="profile_avatar_category_tv">טלוויזיה</string>
-    <string name="profile_avatar_category_gaming">גיימינג</string>
     <string name="profile_add_new">הוספת פרופיל</string>
     <string name="profile_cancel">ביטול</string>
     <string name="profile_save">שמירה</string>
@@ -1401,36 +1283,15 @@
     <string name="profile_pin_title">נעילת סיסמה לפרופיל</string>
     <string name="profile_pin_enabled_subtitle">פרופיל זה דורש סיסמה בת 4 ספרות לפני החלפה.</string>
     <string name="profile_pin_disabled_subtitle">הגדרת סיסמה בת 4 ספרות כדי לנעול פרופיל זה.</string>
-    <string name="profile_pin_set">הגדרת סיסמה</string>
-    <string name="profile_pin_change">שינוי סיסמה</string>
-    <string name="profile_pin_remove">הסרת סיסמה</string>
     <string name="profile_pin_set_title">הגדרת סיסמה לפרופיל</string>
     <string name="profile_pin_set_subtitle">יש להזין סיסמה בת 4 ספרות ולאשר אותה</string>
-    <string name="profile_pin_enter">הזנת סיסמה בת 4 ספרות</string>
     <string name="profile_pin_confirm">אישור סיסמה בת 4 ספרות</string>
     <string name="profile_pin_mismatch">ערכי הסיסמה אינם תואמים.</string>
     <string name="profile_pin_save">שמירת סיסמה</string>
     <string name="profile_pin_unlock_title">ביטול נעילה של %1$s</string>
     <string name="profile_pin_unlock_subtitle">יש להזין את הסיסמה בת 4 הספרות כדי להמשיך.</string>
-    <string name="profile_pin_verifying">מאמת…</string>
-    <string name="profile_pin_unlock_action">ביטול נעילה</string>
-    <string name="profile_pin_overlay_unlock_heading">יש להזין את הסיסמה כדי לגשת אל %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">יצירת סיסמה בת 4 ספרות עבור %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">יש לאשר את הסיסמה החדשה.</string>
-    <string name="profile_pin_overlay_unlock_support">יש להשתמש בשלט או במקלדת כדי להזין 4 ספרות.</string>
     <string name="profile_pin_overlay_change_verify_kicker">נדרשת בדיקת אבטחה.</string>
-    <string name="profile_pin_overlay_change_verify_heading">יש להזין סיסמה נוכחית כדי לשנות סיסמה עבור %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">יש להזין את הסיסמה הנוכחית בת 4 הספרות לפני הגדרת סיסמה חדשה.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">נדרשת בדיקת אבטחה.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">יש להזין סיסמה נוכחית כדי להסיר נעילה עבור %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">יש להזין את הסיסמה הנוכחית בת 4 הספרות כדי להסיר נעילה זו.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">יש להזין סיסמה כדי למחוק את %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">יש להזין את הסיסמה הנוכחית בת 4 הספרות לפני מחיקת פרופיל זה.</string>
-    <string name="profile_pin_overlay_set_support">סיסמה זו תידרש לפני פתיחת פרופיל זה.</string>
-    <string name="profile_pin_overlay_confirm_support">יש להזין שוב את אותן 4 ספרות כדי לסיים את ההגדרה.</string>
-    <string name="profile_pin_overlay_mismatch">הסיסמות אינן תואמות. יש להזין סיסמה חדשה שוב.</string>
-    <string name="profile_pin_overlay_forgot_hint">שכחת את הסיסמה? אפשר לאפס אותה באתר של Nuvio.</string>
-    <string name="profile_pin_overlay_back_hint">יש ללחוץ חזרה כדי לבטל</string>
 
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">הגדרת תוספים</string>
@@ -1875,118 +1736,10 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">טוען…</string>
-    <string name="account_sync_description">סנכרון הספרייה, התקדמות הצפייה, התוספים והפלאגינים שלך בין מכשירים.</string>
-    <string name="account_sync_restart_note">הסנכרון אינו בזמן אמת בין מכשירים פעילים. יש להפעיל מחדש את המכשיר הזה לאחר הכניסה כדי לקבל שינויים שנעשו במקום אחר.</string>
-    <string name="account_signin_qr_title">התחברות עם קוד QR</string>
-    <string name="account_signin_qr_subtitle">יש לסרוק קוד QR ולהשלים כניסה באמצעות אימייל וסיסמה בטלפון</string>
-    <string name="account_signin_email_title">התחברות</string>
-    <string name="account_signin_email_subtitle">יש להזין את כתובת האימייל והסיסמה של החשבון</string>
-    <string name="account_signed_in_label">מחובר</string>
-    <string name="account_total_label">סה״כ</string>
-    <string name="account_loading_sync">טוען נתוני סנכרון…</string>
-    <string name="account_sign_out">התנתקות</string>
-    <string name="account_sign_out_confirm_title">להתנתק?</string>
-    <string name="account_sign_out_confirm_subtitle">יהיה צורך להתחבר מחדש כדי לסנכרן את הספרייה, התקדמות הצפייה, התוספים והפלאגינים במכשיר זה.</string>
-    <string name="account_error_signin_required">יש להתחבר עם חשבון תחילה.</string>
-    <string name="account_signin_create_title">התחברות / יצירת חשבון</string>
-    <string name="account_signin_create_desc">יש להשתמש באימייל וסיסמה כדי ליצור חשבון או להתחבר אליו.</string>
-    <string name="account_generate_sync_desc">יש ליצור קוד במכשיר זה כדי שמכשירים אחרים יוכלו להתחבר אליו.</string>
-    <string name="account_enter_sync_desc">יש לחבר מכשיר זה למכשיר אחר באמצעות קוד סנכרון.</string>
-    <string name="account_signed_in_as">מחוברים בתור</string>
-    <string name="account_generate_sync_signed_in_desc">יצירת קוד כדי שמכשירים אחרים יוכלו להסתנכרן עם החשבון הזה.</string>
-    <string name="account_unknown_device">מכשיר לא ידוע</string>
-
-    <string name="auth_signin_title">התחברות</string>
-    <string name="auth_signin_tv_disabled">הזנת אימייל/סיסמה בטלוויזיה מושבתת. יש להמשיך עם כניסת קוד QR.</string>
-    <string name="auth_signin_qr_btn">המשך עם קוד QR</string>
-    <string name="auth_email_hint">יש להתחבר ישירות עם החשבון בשרת שלך.</string>
-    <string name="auth_email_instruction">יש להזין את האימייל והסיסמה שלך כדי להמשיך.</string>
-    <string name="auth_email_placeholder">כתובת אימייל</string>
-    <string name="auth_password_placeholder">סיסמה</string>
-    <string name="auth_email_sign_in">התחברות</string>
-    <string name="auth_email_signing_in">מתחבר…</string>
-    <string name="server_options_content_description">אפשרויות שרת</string>
-    <string name="server_options_connect_custom">התחברות לשרת מותאם אישית</string>
-    <string name="server_options_change_custom">התחברות לשרת אחר</string>
-    <string name="server_options_use_official">שימוש בשרת הרשמי</string>
-    <string name="custom_server_title">התחברות לשרת מותאם אישית</string>
-    <string name="custom_server_description">יש להזין את כתובת ה-Backend שסופקה על ידי מנהל השרת.</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">בדיקת שרת</string>
-    <string name="custom_server_checking">בודק…</string>
-    <string name="custom_server_review_title">בדיקת שרת מותאם אישית</string>
-    <string name="custom_server_review_description">מסמך ה-Discovery תקין. ההתחברות תנתק אותך מהשרת הנוכחי ותפעיל מחדש את האפליקציה. חשוב לוודא שמדובר בשרת מהימן, בבעלותך או כזה שניתן לסמוך עליו.</string>
-    <string name="custom_server_verified_label">שרת Backend שהתגלה</string>
-    <string name="custom_server_key_label">הגדרות לקוח</string>
-    <string name="custom_server_key_discovered">המפתח הציבורי (Publishable) התגלה אוטומטית</string>
-    <string name="custom_server_warning_title">מומלץ להתחבר רק לשרת מהימן</string>
-    <string name="custom_server_warning_public">שרת זה משתמש בשם מארח ציבורי. האפליקציה אינה יכולה לאמת מי הבעלים או המפעיל שלו.</string>
-    <string name="custom_server_warning_http">שרת זה נמצא ברשת פרטית, אך תעבורת HTTP אינה מוצפנת. ייתכן שמכשירים אחרים ברשת יוכלו לקרוא את המידע.</string>
-    <string name="custom_server_warning_public_http">שרת זה משתמש בשם מארח ציבורי וב-HTTP לא מוצפן. פרטי התחברות ונתונים המסונכרנים עשויים להיחשף במהלך ההעברה.</string>
-    <string name="custom_server_warning_private">נראה שזהו שרת ברשת פרטית, אך האפליקציה עדיין אינה יכולה לאמת מי שולט בו.</string>
-    <string name="custom_server_warning_credentials">מפעיל השרת יכול לקבל את פרטי החשבון ולגשת לנתונים המסונכרנים דרך שרת זה.</string>
-    <string name="custom_server_trust_action">השרת הזה מהימן בעיניי</string>
-    <string name="custom_server_switching">מחליף…</string>
-    <string name="official_server_title">להשתמש בשרת הרשמי?</string>
-    <string name="official_server_description">תנותק מהשרת המותאם אישית והאפליקציה תופעל מחדש עם השירות הרשמי.</string>
-    <string name="official_server_action">שימוש בשרת הרשמי</string>
-    <string name="custom_server_error_invalid_url">יש להזין כתובת Backend חוקית מסוג HTTP או HTTPS.</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv הוא השרת הרשמי והוא כבר נבחר.</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv הוא השרת הרשמי. יש לסגור את החלון ולבחור באפשרות \"שימוש בשרת הרשמי\" כדי לחזור אליו.</string>
-    <string name="custom_server_error_connection">לא ניתן להגיע לנקודת הקצה של ה-Discovery. יש לבדוק את הכתובת ואת זמינות השרת.</string>
-    <string name="custom_server_error_http">נקודת הקצה של ה-Discovery החזירה HTTP %1$d.</string>
-    <string name="custom_server_error_response_too_large">מסמך ה-Discovery גדול מהמותר.</string>
-    <string name="custom_server_error_invalid_document">השרת החזיר מסמך Discovery לא תקין.</string>
-    <string name="custom_server_error_version">גרסת מסמך ה-Discovery אינה נתמכת.</string>
-    <string name="custom_server_error_service">מסמך ה-Discovery אינו מיועד לאפליקציה זו.</string>
-    <string name="custom_server_error_not_self_hosted">מסמך ה-Discovery אינו מזהה שרת באירוח עצמי.</string>
-    <string name="custom_server_error_missing_configuration">במסמך ה-Discovery חסרים כתובת Backend תקינה או מפתח פרסום.</string>
-    <string name="custom_server_error_no_auth">השרת אינו מציע שיטת התחברות נתמכת.</string>
-    <string name="custom_server_save_failed">לא ניתן לשמור את הגדרות השרת.</string>
-    <string name="custom_server_session_clear_failed">לא ניתן לנקות בבטחה את ההתחברות הנוכחית. השרת לא שונה.</string>
-    <string name="custom_server_restart_failed">השרת נשמר, אך לא ניתן היה להפעיל מחדש את האפליקציה באופן אוטומטי. יש להפעיל אותה מחדש באופן ידני.</string>
 
     <string name="auth_qr_title">התחברות עם קוד QR</string>
-    <string name="auth_qr_tagline">צפייה בספרייה שלך, בכל מקום</string>
-    <string name="auth_qr_finishing">מסיים כניסה…</string>
     <string name="auth_qr_code_label">קוד: %1$s</string>
-    <string name="auth_qr_expires">יפוג בעוד %1$s</string>
-    <string name="auth_qr_scan_instruction">יש לסרוק את קוד ה-QR או להזין את הקוד הקצר בדפדפן.</string>
     <string name="auth_qr_code_display">קוד: %1$s</string>
-    <string name="auth_qr_manual_instruction">אפשר גם לגשת אל %1$s ולהזין</string>
-    <string name="auth_qr_refresh">רענון קוד QR</string>
-    <string name="auth_qr_continue_without_account">המשך ללא חשבון</string>
-    <string name="auth_qr_connected">החשבון שלך מחובר בטלוויזיה זו.</string>
-    <string name="auth_qr_synced_data">הנתונים שלך</string>
-    <string name="auth_qr_generating">יוצר קוד QR…</string>
-    <string name="auth_qr_unavailable">קוד ה-QR לא זמין. יש לרענן כדי לנסות שוב.</string>
-    <string name="auth_qr_please_wait">בהמתנה…</string>
-    <string name="auth_qr_continue">המשך</string>
-    <string name="auth_qr_back">חזרה</string>
-    <string name="auth_qr_terms_prefix">בהרשמה / התחברות, ניתנת הסכמה ל</string>
-    <string name="auth_qr_terms_link">תנאי השימוש</string>
-
-    <string name="sync_generate_title">יצירת קוד סנכרון</string>
-    <string name="sync_generate_subtitle">יש ליצור סיסמה להגנה על קוד הסנכרון. ניתן לשתף את הקוד עם המכשירים האחרים.</string>
-    <string name="sync_generate_code_label">קוד הסנכרון שלך</string>
-    <string name="sync_generate_instruction">יש להזין קוד זה ואת הסיסמה שלך במכשיר האחר כדי לקשר אותם.</string>
-    <string name="sync_generate_done">סיום</string>
-    <string name="sync_generate_pin_label">בחירת סיסמה (4-8 תווים)</string>
-    <string name="sync_generate_pin_placeholder">סיסמה</string>
-    <string name="sync_generate_generating">יוצר…</string>
-    <string name="sync_generate_code_btn">יצירת קוד</string>
-
-    <string name="sync_claim_title">קישור מכשיר</string>
-    <string name="sync_claim_subtitle">הזנת קוד הסנכרון והסיסמה מהמכשיר האחר שלך, לקישור מכשיר זה.</string>
-    <string name="sync_claim_success">המכשיר קושר בהצלחה! התוספים והפלאגינים שלך יסונכרנו עכשיו.</string>
-    <string name="sync_claim_done">סיום</string>
-    <string name="sync_claim_code_label">קוד סנכרון</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">סיסמה</string>
-    <string name="sync_claim_pin_placeholder">סיסמה</string>
-    <string name="sync_claim_linking">מקשר…</string>
-
 
     <string name="profile_selection_title">מי צופה?</string>
     <string name="profile_selection_subtitle">בחירת פרופיל להמשך</string>
@@ -2014,14 +1767,6 @@
     <string name="layout_selection_welcome">ברוכים הבאים ל-Nuvio</string>
     <string name="layout_selection_subtitle">בחירת פריסת מסך הבית</string>
     <string name="layout_selection_continue">המשך</string>
-
-    <!-- AccountScreen -->
-    <string name="account_title">חשבון</string>
-    <string name="account_sync_code_title">קוד סנכרון</string>
-    <string name="account_sync_code_description">סנכרון בין מכשירים ללא יצירת חשבון.</string>
-    <string name="account_linked_devices">מכשירים מקושרים (%1$d)</string>
-    <string name="account_no_linked_devices">אין מכשירים מקושרים</string>
-    <string name="account_unlink">ביטול קישור</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">טוען דירוגי פרקים…</string>
@@ -2069,16 +1814,6 @@
     <string name="settings_rounded_ui">ממשק מעוגל</string>
     <string name="cd_expand_sidebar">הרחבת סרגל צד</string>
 
-
-
-    <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">לא ניתן היה לשמור את הסיסמה. כדאי לנסות שוב.</string>
-    <string name="profile_pin_locked">הפרופיל נעול. כדאי לנסות שוב בעוד %1$d שנ׳.</string>
-    <string name="profile_pin_invalid">סיסמה שגויה. כדאי לנסות שוב.</string>
-    <string name="profile_pin_verify_error">לא ניתן היה לאמת את הסיסמה. כדאי לנסות שוב.</string>
-    <string name="profile_pin_incorrect">הסיסמה הנוכחית שגויה.</string>
-    <string name="profile_pin_current_required">לפרופיל זה יש כבר סיסמה. יש להזין את הסיסמה הנוכחית כדי לשנות אותה.</string>
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -2094,8 +1829,6 @@
     <string name="error_server_ports_unavailable">לא ניתן היה להפעיל את השרת. כל היציאות בשימוש.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">שגיאה לא ידועה</string>
@@ -2155,7 +1888,6 @@
     <string name="cd_emoji_option">אימוג׳י %1$s</string>
     <string name="cd_trailer_controls">פקדי טריילר</string>
     <string name="cd_seek_bar">סרגל הדילוג</string>
-    <string name="cd_unlink">ביטול קישור</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">פתיחת גילוי</string>
@@ -2164,10 +1896,7 @@
     <string name="cd_donation_qr">קוד QR לתרומה</string>
     <string name="cd_expand">הרחבת %1$s</string>
     <string name="cd_collapse">כיווץ %1$s</string>
-    <string name="cd_qr_login">קוד התחברות QR</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">ההתחברות הצליחה</string>
     <string name="debug_generate_description">פריט %1$s שנוצר לצורכי דיבאג #%2$d</string>
     <string name="debug_generate_result_failed">נכשל: %1$s</string>
     <string name="debug_generate_library_result_added">נוספו %1$d פריטים לספרייה</string>
@@ -2606,15 +2335,11 @@
     <string name="stream_error_detail_addon_request_failed">בקשת התוסף נכשלה</string>
     <string name="stream_error_fetch_failed">משיכת המקורות נכשלה</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">טעינת הרשימות נכשלה</string>
     <string name="home_poster_lists_error_update_failed">עדכון הרשימות נכשל</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">הסיסמה נשמרה עבור %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">נעילת הסיסמה הוסרה עבור %1$s.</string>
-
 
     <string name="watchlist_removed">הוסר מרשימת צפייה</string>
     <string name="watchlist_added">התווסף לרשימת צפייה</string>

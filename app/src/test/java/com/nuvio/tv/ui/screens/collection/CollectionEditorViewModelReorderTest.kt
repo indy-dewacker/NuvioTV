@@ -3,7 +3,6 @@ package com.nuvio.tv.ui.screens.collection
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
@@ -59,8 +58,7 @@ class CollectionEditorViewModelReorderTest {
             savedStateHandle = SavedStateHandle(mapOf("collectionId" to existing.id)),
             collectionsDataStore = collectionsDataStore,
             addonRepository = addonRepository,
-            tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true),
-            collectionSyncService = mockk<CollectionSyncService>(relaxed = true)
+            tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true)
         )
     }
 

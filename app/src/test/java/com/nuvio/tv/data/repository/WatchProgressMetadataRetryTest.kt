@@ -1,11 +1,7 @@
 package com.nuvio.tv.data.repository
 
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.sync.WatchProgressSyncService
-import com.nuvio.tv.core.sync.WatchStateMutationStore
-import com.nuvio.tv.core.sync.WatchedItemsSyncService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
@@ -69,16 +65,12 @@ class WatchProgressMetadataRetryTest {
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
-            watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
-            watchedItemsSyncService = mockk<WatchedItemsSyncService>(relaxed = true),
-            authManager = mockk<AuthManager>(relaxed = true) { every { isAuthenticated } returns false },
             metaRepository = metaRepository,
             tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-            mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
             addonEventDispatcher = mockk(relaxed = true),
             aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()
@@ -147,16 +139,12 @@ class WatchProgressMetadataRetryTest {
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
-            watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
-            watchedItemsSyncService = mockk<WatchedItemsSyncService>(relaxed = true),
-            authManager = mockk<AuthManager>(relaxed = true) { every { isAuthenticated } returns false },
             metaRepository = metaRepository,
             tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-            mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
             addonEventDispatcher = mockk(relaxed = true),
             aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()

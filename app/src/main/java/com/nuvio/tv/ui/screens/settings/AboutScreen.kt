@@ -45,7 +45,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.ui.components.MemberBrandWordmark
+import com.nuvio.tv.ui.components.BrandWordmark
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 
 @Composable
@@ -117,8 +117,8 @@ fun AboutSettingsContent(
                         CompositionLocalProvider(LocalBringIntoViewSpec provides defaultBringIntoViewSpec) {
                             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
 
-                            MemberBrandWordmark(
-                                height = 40.dp,
+                            BrandWordmark(
+                                modifier = Modifier.height(40.dp),
                                 contentDescription = stringResource(R.string.cd_nuvio_logo)
                             )
 

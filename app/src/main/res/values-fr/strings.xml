@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">Aucun addon installé. Ajoutez-en un pour commencer.</string>
     <string name="home_no_catalog_addons">Aucun addon de catalogue installé. Installez-en un pour afficher du contenu.</string>
-    <string name="auth_notice_nuvio_logged_out">Vous avez été déconnecté de Nuvio. Veuillez vous reconnecter.</string>
     <string name="error_generic">Une erreur est survenue.</string>
 
     <string name="action_retry">Réessayer</string>
@@ -317,11 +316,6 @@
     <string name="appearance_subtitle">Choisissez votre thème de couleurs, votre police et votre langue.</string>
     <string name="appearance_color_theme">Thème de couleurs</string>
     <string name="appearance_color_theme_subtitle">Choisissez la couleur d’accentuation utilisée dans toute l’application.</string>
-    <string name="theme_color_gold">Or</string>
-    <string name="theme_color_jade">Jade</string>
-    <string name="theme_color_rose_gold">Or rose</string>
-    <string name="theme_color_arctic_blue">Bleu arctique</string>
-    <string name="theme_color_graphite">Graphite</string>
     <string name="theme_color_crimson">Cramoisi</string>
     <string name="theme_color_ocean">Océan</string>
     <string name="theme_color_violet">Violet</string>
@@ -329,27 +323,6 @@
     <string name="theme_color_amber">Ambre</string>
     <string name="theme_color_rose">Rose</string>
     <string name="theme_color_white">Blanc</string>
-    <string name="theme_color_custom">Personnalisé</string>
-    <string name="custom_theme_title">Votre dégradé personnalisé</string>
-    <string name="custom_theme_subtitle">Choisissez trois couleurs pour votre thème. Sélectionnez une couleur pour la modifier.</string>
-    <string name="custom_theme_solid_title">Votre couleur personnalisée</string>
-    <string name="custom_theme_solid_subtitle">Choisissez une couleur pour votre thème.</string>
-    <string name="custom_theme_mode_gradient">Dégradé</string>
-    <string name="custom_theme_mode_solid">Couleur unie</string>
-    <string name="custom_theme_color_number">Couleur %1$d</string>
-    <string name="custom_theme_hue">Teinte</string>
-    <string name="custom_theme_saturation">Saturation</string>
-    <string name="custom_theme_brightness">Luminosité</string>
-    <string name="custom_theme_enter_hex">Saisir un code hexadécimal</string>
-    <string name="custom_theme_hex_title">Couleur hexadécimale</string>
-    <string name="custom_theme_hex_hint">Saisissez six caractères (0–9, A–F). La première touche remplace le code actuel.</string>
-    <string name="custom_theme_hex_clear">Effacer</string>
-    <string name="custom_theme_hex_delete">Supprimer</string>
-    <string name="custom_theme_use_color">Utiliser cette couleur</string>
-    <string name="custom_theme_save">Enregistrer le thème</string>
-    <string name="custom_theme_remote_hint">← → Ajuster   ·   ↑ ↓ Déplacer   ·   Maintenir pour ajuster plus vite</string>
-    <string name="custom_theme_preview">APERÇU</string>
-    <string name="custom_theme_preview_ring">Élément sélectionné</string>
     <string name="appearance_amoled_mode">Mode AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Utiliser un noir pur pour les arrière-plans de l’application.</string>
     <string name="appearance_amoled_surfaces_mode">Surfaces en noir pur</string>
@@ -428,7 +401,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Expérience</string>
-    <string name="settings_account">Compte</string>
     <string name="settings_profiles">Profils</string>
     <string name="settings_layout">Disposition</string>
     <string name="settings_content_discovery">Contenu et découverte</string>
@@ -494,34 +466,7 @@
     <string name="essential_subtitle_language_subtitle">Langue préférée des sous-titres</string>
     <string name="essential_audio_language_subtitle">Langue audio préférée</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Code PIN incorrect.</string>
-    <string name="account_error_sync_code_expired">Le code de synchronisation a expiré.</string>
-    <string name="account_error_invalid_sync_code">Code de synchronisation invalide.</string>
-    <string name="account_error_sync_code_not_found">Code de synchronisation introuvable.</string>
-    <string name="account_error_device_already_linked">Cet appareil est déjà associé.</string>
     <string name="account_error_generic_retry">Une erreur est survenue. Veuillez réessayer.</string>
-    <string name="account_error_invalid_credentials">Adresse e-mail ou mot de passe incorrect.</string>
-    <string name="account_error_email_not_confirmed">Veuillez d’abord confirmer votre adresse e-mail.</string>
-    <string name="account_error_email_already_registered">Un compte existe déjà avec cette adresse e-mail.</string>
-    <string name="account_error_invalid_email">Veuillez saisir une adresse e-mail valide.</string>
-    <string name="account_error_password_too_short">Le mot de passe est trop court.</string>
-    <string name="account_error_password_too_weak">Le mot de passe est trop faible.</string>
-    <string name="account_error_signup_disabled">Les inscriptions sont actuellement désactivées.</string>
-    <string name="account_error_rate_limited">Trop de tentatives. Veuillez réessayer plus tard.</string>
-    <string name="account_error_qr_login_expired">La connexion par code QR a expiré. Veuillez réessayer.</string>
-    <string name="account_error_invalid_qr_login">Code de connexion QR invalide.</string>
-    <string name="account_error_qr_login_other_device">Cette connexion par code QR a été demandée depuis un autre appareil.</string>
-    <string name="account_error_qr_login_outdated">Le service de connexion par code QR est obsolète. Réappliquez la configuration SQL de la connexion TV.</string>
-    <string name="account_error_qr_login_missing_setup">Le backend de connexion par code QR n’est pas configuré. Mettez à jour la configuration SQL de la connexion TV.</string>
-    <string name="account_error_qr_login_misconfigured">L’URL de connexion par code QR est mal configurée.</string>
-    <string name="account_error_qr_login_invalid_request">La requête de connexion par code QR est invalide. Veuillez réessayer.</string>
-    <string name="account_error_no_internet">Aucune connexion Internet.</string>
-    <string name="account_error_connection_timeout">Délai de connexion dépassé. Veuillez réessayer.</string>
-    <string name="account_error_connection_refused">Impossible de se connecter au serveur.</string>
-    <string name="account_error_not_authenticated">Veuillez d’abord vous connecter.</string>
-    <string name="account_error_service_unavailable">Service indisponible. Veuillez réessayer plus tard.</string>
-    <string name="account_error_invalid_request">Requête invalide. Veuillez vérifier votre saisie.</string>
-    <string name="account_error_unexpected">Une erreur inattendue est survenue.</string>
     <string name="experience_mode_switch_to_essential">Passer en mode Essentiel</string>
     <string name="experience_mode_switch_to_essential_subtitle">Masquer les écrans de configuration avancée sans modifier vos valeurs enregistrées.</string>
     <string name="experience_mode_switch_to_advanced">Passer en mode Avancé</string>
@@ -582,11 +527,6 @@
     <string name="advanced_confirm_exit_subtitle">Terminer complètement l’application et libérer la mémoire à la sortie. Nécessite d’appuyer deux fois sur «&#160;Retour&#160;» pour confirmer.</string>
     <string name="confirm_exit_toast">Appuyez de nouveau sur «&#160;Retour&#160;» pour quitter.</string>
     <string name="settings_debug">Débogage</string>
-    <string name="settings_account_section_subtitle">Compte et état de la synchronisation</string>
-    <string name="account_stat_addons">addons</string>
-    <string name="account_stat_library">bibliothèque</string>
-    <string name="account_stat_progress">progression</string>
-    <string name="account_stat_watched">vus</string>
     <string name="settings_integrations_section">Intégrations</string>
     <string name="settings_tmdb_subtitle">Contrôles d’enrichissement des métadonnées</string>
     <string name="settings_animeskip_subtitle">Repères temporels pour passer les intros et les outros d’animés</string>
@@ -602,28 +542,6 @@
     <string name="action_none">Aucun</string>
     <string name="action_back">Retour</string>
     <string name="action_close">Fermer</string>
-
-    <string name="supporters_contributors_back_button">Retour aux détails</string>
-    <string name="supporter_membership_title">Adhésion Supporter Nuvio</string>
-    <string name="supporter_membership_description">Soutenir Nuvio aide à couvrir l’infrastructure et le développement continu, tout en gardant l’expérience de base gratuite pour tous.</string>
-    <string name="supporter_membership_view">Voir l’adhésion</string>
-    <string name="supporter_membership_manage">Gérer l’adhésion</string>
-    <string name="supporter_membership_refresh">Actualiser</string>
-    <string name="supporter_membership_refreshing">Actualisation</string>
-    <string name="supporter_membership_loading">Chargement de l’adhésion…</string>
-    <string name="supporter_membership_unable_load">Impossible de charger l’état de l’adhésion. Veuillez réessayer.</string>
-    <string name="supporter_membership_you_are">Vous êtes</string>
-    <string name="supporter_membership_thank_you">Merci.</string>
-    <string name="supporter_membership_supporter_since">Supporter depuis %1$s</string>
-    <string name="supporter_membership_tier_supporter">Supporter</string>
-    <string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
-    <string name="supporter_membership_connected_title">Patreon est connecté</string>
-    <string name="supporter_membership_connected_description">Aucun niveau Nuvio actif n’a été trouvé sur ce compte Patreon. Consultez les options disponibles ou actualisez après avoir modifié votre adhésion Patreon.</string>
-    <string name="supporter_membership_scan_support">Scanner pour voir l’adhésion</string>
-    <string name="supporter_membership_scan_support_description">Ouvrez la page d’adhésion Supporter sur votre téléphone.</string>
-    <string name="supporter_membership_scan_manage">Scanner pour gérer l’adhésion</string>
-    <string name="supporter_membership_scan_manage_description">Ouvrez les paramètres d’adhésion Patreon sur votre téléphone.</string>
-    <string name="cd_membership_qr">Code QR de la page d’adhésion</string>
 
     <string name="playback_section_player_title">Lecteur</string>
     <string name="playback_section_player_title_desc">Lecteur par défaut, moteur interne et repli en cas d’erreur</string>
@@ -1199,8 +1117,6 @@
     <string name="web_subtitle_font_error">Impossible d’importer cette police. Choisissez un fichier .ttf ou .otf valide de moins de 10 Mo.</string>
     <string name="web_subtitle_font_connection_error">Erreur de connexion.</string>
 
-
-
     <string name="debrid_disconnect">Déconnecter</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1291,16 +1207,7 @@
 
     <string name="tmdb_language_dialog_title">Langue TMDB</string>
 
-    <string name="qr_login_approved">Connexion approuvée. Finalisation de la connexion…</string>
-    <string name="qr_login_pending">En attente d’approbation sur votre téléphone…</string>
-    <string name="qr_login_expired">Le code QR a expiré. Générez un nouveau code.</string>
-    <string name="qr_login_preparing">Préparation de la connexion par code QR…</string>
     <string name="qr_login_device_auth_failed">Échec de l’authentification de l’appareil.</string>
-    <string name="qr_login_scan_prompt">Scannez le code QR et connectez-vous sur votre téléphone.</string>
-    <string name="qr_login_start_failed">Impossible de démarrer la connexion par code QR.</string>
-    <string name="qr_login_signing_in">Connexion en cours…</string>
-    <string name="qr_login_success">Connexion réussie</string>
-    <string name="qr_login_exchange_failed">Impossible de finaliser la connexion par code QR.</string>
 
     <string name="debug_title">Débogage</string>
     <string name="debug_subtitle">Outils pour développeurs et options expérimentales (versions de débogage uniquement)</string>
@@ -1318,20 +1225,8 @@
     <string name="debug_account_tab_subtitle">Afficher l’onglet Compte dans la navigation des paramètres.</string>
     <string name="debug_sync_code_title">Fonctionnalités du code de synchronisation</string>
     <string name="debug_sync_code_subtitle">Afficher les boutons de génération et de saisie du code de synchronisation dans les paramètres du compte.</string>
-    <string name="debug_member_tier_title">Simuler un niveau de supporter</string>
-    <string name="debug_member_tier_subtitle">Choisir le niveau de supporter vérifié renvoyé dans cette version de débogage.</string>
-    <string name="debug_member_tier_none">Aucun</string>
-    <string name="debug_member_tier_one">Supporter</string>
-    <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Activer les journaux BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Émettre périodiquement les diagnostics de la mémoire tampon du lecteur dans logcat (désactivé par défaut).</string>
-    <string name="debug_section_account">Compte</string>
-    <string name="debug_manual_signin_title">Connexion manuelle</string>
-    <string name="debug_manual_signin_subtitle">Se connecter avec une adresse e-mail et un mot de passe (authentification Supabase).</string>
-    <string name="debug_email_placeholder">Adresse e-mail</string>
-    <string name="debug_password_placeholder">Mot de passe</string>
-    <string name="debug_signing_in">Connexion en cours…</string>
-    <string name="debug_sign_in">Se connecter</string>
     <string name="debug_error_dialog_title">Erreur de lecture</string>
     <string name="debug_error_dialog_subtitle">Une erreur est survenue pendant la lecture.\n\nErreur&#160;: erreur simulée de test, il ne s’agit pas d’une vraie panne. La source a renvoyé HTTP 503 (service indisponible).</string>
     <string name="debug_dismiss">Fermer</string>
@@ -1363,23 +1258,9 @@
     <string name="profile_confirm">Confirmer</string>
     <string name="profile_delete">Supprimer</string>
     <string name="profile_addons">addons</string>
-    <string name="profile_choose_avatar">Choisir un avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Les URL d’avatar personnalisé peuvent être configurées depuis le panneau web de Nuvio.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Arrière-plan</string>
-    <string name="profile_choose_background">Choisir l’arrière-plan du profil</string>
-    <string name="profile_background_member_note">Les URL d’arrière-plan personnalisé peuvent être configurées depuis le panneau web de Nuvio.</string>
-    <string name="profile_background_normal">Normal</string>
-    <string name="profile_background_custom">Personnalisé</string>
     <string name="profile_avatar_none_selected">Aucun avatar sélectionné</string>
-    <string name="profile_avatar_focus_hint">Sélectionnez un avatar pour voir son nom.</string>
-    <string name="profile_avatar_category_all">Tous</string>
-    <string name="profile_avatar_category_supporter">Supporter</string>
-    <string name="profile_avatar_category_anime">Animés</string>
-    <string name="profile_avatar_category_animation">Animation</string>
-    <string name="profile_avatar_category_movie">Films</string>
-    <string name="profile_avatar_category_tv">Séries</string>
-    <string name="profile_avatar_category_gaming">Jeux vidéo</string>
     <string name="profile_add_new">Ajouter un profil</string>
     <string name="profile_cancel">Annuler</string>
     <string name="profile_save">Enregistrer</string>
@@ -1408,37 +1289,15 @@
     <string name="profile_pin_title">Verrouillage du profil par code PIN</string>
     <string name="profile_pin_enabled_subtitle">Un code PIN à 4 chiffres est requis pour accéder à ce profil.</string>
     <string name="profile_pin_disabled_subtitle">Définissez un code PIN à 4 chiffres pour verrouiller ce profil.</string>
-    <string name="profile_pin_set">Définir le code PIN</string>
-    <string name="profile_pin_change">Modifier le code PIN</string>
-    <string name="profile_pin_remove">Supprimer le code PIN</string>
     <string name="profile_pin_set_title">Définir le code PIN du profil</string>
     <string name="profile_pin_set_subtitle">Saisissez un code PIN à 4 chiffres, puis confirmez-le.</string>
-    <string name="profile_pin_enter">Saisir le code PIN à 4 chiffres</string>
     <string name="profile_pin_confirm">Confirmer le code PIN à 4 chiffres</string>
     <string name="profile_pin_mismatch">Les codes PIN ne correspondent pas.</string>
     <string name="profile_pin_save">Enregistrer le code PIN</string>
     <string name="profile_pin_unlock_title">Déverrouiller %1$s</string>
     <string name="profile_pin_unlock_subtitle">Saisissez le code PIN à 4 chiffres pour continuer.</string>
-    <string name="profile_pin_verifying">Vérification…</string>
-    <string name="profile_pin_unlock_action">Déverrouiller</string>
-    <string name="profile_pin_overlay_unlock_heading">Saisissez votre code PIN pour accéder à %1$s</string>
-    <string name="profile_pin_overlay_set_heading">Créez un code PIN à 4 chiffres pour %1$s</string>
-    <string name="profile_pin_overlay_confirm_heading">Confirmez votre nouveau code PIN</string>
-    <string name="profile_pin_overlay_unlock_support">Utilisez votre télécommande ou votre clavier pour saisir les 4 chiffres.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Contrôle de sécurité requis</string>
-    <string name="profile_pin_overlay_change_verify_heading">Saisissez le code PIN actuel pour modifier celui de %1$s</string>
-    <string name="profile_pin_overlay_change_verify_support">Saisissez le code PIN actuel à 4 chiffres avant d’en définir un nouveau.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Contrôle de sécurité requis</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Saisissez le code PIN actuel pour supprimer le verrouillage de %1$s</string>
-    <string name="profile_pin_overlay_remove_verify_support">Saisissez le code PIN actuel à 4 chiffres pour supprimer ce verrouillage.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Saisissez le code PIN actuel pour supprimer %1$s</string>
-    <string name="profile_pin_overlay_delete_verify_support">Saisissez le code PIN actuel à 4 chiffres avant de supprimer ce profil.</string>
-    <string name="profile_pin_overlay_set_support">Ce code PIN sera demandé avant l’ouverture de ce profil.</string>
-    <string name="profile_pin_overlay_confirm_support">Saisissez de nouveau les mêmes 4 chiffres pour terminer la configuration.</string>
-    <string name="profile_pin_overlay_mismatch">Les codes PIN ne correspondent pas. Saisissez de nouveau un code PIN.</string>
-    <string name="profile_pin_overlay_forgot_hint">Code PIN oublié&#160;? Réinitialisez-le depuis votre compte Nuvio sur le site web de Nuvio.</string>
-    <string name="profile_pin_overlay_back_hint">Appuyez sur «&#160;Retour&#160;» pour annuler.</string>
-
 
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Configurer les addons</string>
@@ -1512,7 +1371,6 @@
     <string name="catalog_order_pinned">Épinglé</string>
     <string name="catalog_order_pinned_to_top">Épinglé en haut</string>
     <string name="catalog_order_pin_to_move_toast">Retirez l’épingle de la collection pour la déplacer.</string>
-
 
     <string name="stream_retry">Réessayer</string>
     <string name="stream_no_streams">Aucun flux trouvé.</string>
@@ -1596,7 +1454,6 @@
     <string name="player_more_aspect_ratio">Format d’image</string>
     <string name="player_more_open_external">Ouvrir dans un lecteur externe</string>
     <string name="player_error_no_stream_url">Aucune URL de flux fournie.</string>
-
 
     <string name="stream_info_section_source">SOURCE</string>
     <string name="stream_info_section_file">FICHIER</string>
@@ -1754,7 +1611,6 @@
     <string name="display_mode_refresh">Rafraîchissement</string>
     <string name="display_mode_resolution">Résolution</string>
 
-
     <string name="search_keyboard_hint">Appuyez sur «&#160;OK&#160;» sur le clavier pour lancer la recherche.</string>
     <string name="search_placeholder">Rechercher des films et des séries</string>
     <string name="search_start_title">Lancer une recherche</string>
@@ -1887,118 +1743,10 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Chargement…</string>
-    <string name="account_sync_description">Synchronisez votre bibliothèque, votre progression de visionnage, vos addons et vos plugins entre vos appareils.</string>
-    <string name="account_sync_restart_note">La synchronisation n’est pas en temps réel entre les appareils actifs. Redémarrez cet appareil après vous être connecté, ou pour récupérer les modifications effectuées ailleurs.</string>
-    <string name="account_signin_qr_title">Se connecter par code QR</string>
-    <string name="account_signin_qr_subtitle">Scannez un code QR et terminez la connexion par e-mail sur votre téléphone.</string>
-    <string name="account_signin_email_title">Se connecter</string>
-    <string name="account_signin_email_subtitle">Saisissez l’adresse e-mail et le mot de passe de votre compte auto-hébergé.</string>
-    <string name="account_signed_in_label">Connecté</string>
-    <string name="account_total_label">Total</string>
-    <string name="account_loading_sync">Chargement des données de synchronisation…</string>
-    <string name="account_sign_out">Se déconnecter</string>
-    <string name="account_sign_out_confirm_title">Se déconnecter&#160;?</string>
-    <string name="account_sign_out_confirm_subtitle">Vous devrez vous reconnecter pour synchroniser la bibliothèque, la progression de visionnage, les addons et les plugins sur cet appareil.</string>
-    <string name="account_error_signin_required">Connectez-vous d’abord avec un compte.</string>
-    <string name="account_signin_create_title">Se connecter / Créer un compte</string>
-    <string name="account_signin_create_desc">Utilisez votre adresse e-mail et votre mot de passe pour créer un compte ou vous y connecter.</string>
-    <string name="account_generate_sync_desc">Créez un code sur cet appareil pour que d’autres appareils puissent s’y associer.</string>
-    <string name="account_enter_sync_desc">Associez cet appareil à un autre à l’aide d’un code de synchronisation.</string>
-    <string name="account_signed_in_as">Connecté en tant que</string>
-    <string name="account_generate_sync_signed_in_desc">Créez un code pour que d’autres appareils puissent se synchroniser avec ce compte.</string>
-    <string name="account_unknown_device">Appareil inconnu</string>
-
-    <string name="auth_signin_title">Connexion</string>
-    <string name="auth_signin_tv_disabled">La saisie de l’adresse e-mail et du mot de passe sur TV est désactivée. Continuez avec la connexion par code QR.</string>
-    <string name="auth_signin_qr_btn">Continuer avec un code QR</string>
-    <string name="auth_email_hint">Connectez-vous directement avec le compte de votre serveur auto-hébergé.</string>
-    <string name="auth_email_instruction">Saisissez votre adresse e-mail et votre mot de passe pour continuer.</string>
-    <string name="auth_email_placeholder">Adresse e-mail</string>
-    <string name="auth_password_placeholder">Mot de passe</string>
-    <string name="auth_email_sign_in">Se connecter</string>
-    <string name="auth_email_signing_in">Connexion en cours…</string>
-    <string name="server_options_content_description">Options du serveur</string>
-    <string name="server_options_connect_custom">Se connecter à un serveur personnalisé</string>
-    <string name="server_options_change_custom">Se connecter à un autre serveur</string>
-    <string name="server_options_use_official">Utiliser le serveur officiel</string>
-    <string name="custom_server_title">Se connecter à un serveur personnalisé</string>
-    <string name="custom_server_description">Saisissez l’URL du backend fournie par l’administrateur de votre serveur.</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">Vérifier le serveur</string>
-    <string name="custom_server_checking">Vérification en cours…</string>
-    <string name="custom_server_review_title">Vérifier le serveur personnalisé</string>
-    <string name="custom_server_review_description">Le document de découverte est valide. La connexion vous déconnectera du serveur actuel et redémarrera l’application. Confirmez qu’il s’agit d’un serveur qui vous appartient ou auquel vous faites confiance.</string>
-    <string name="custom_server_verified_label">Backend découvert</string>
-    <string name="custom_server_key_label">Configuration du client</string>
-    <string name="custom_server_key_discovered">Clé publiable découverte automatiquement</string>
-    <string name="custom_server_warning_title">Ne vous connectez qu’à un serveur de confiance</string>
-    <string name="custom_server_warning_public">Ce serveur utilise un nom d’hôte public. L’application ne peut pas vérifier qui en est propriétaire ou exploitant.</string>
-    <string name="custom_server_warning_http">Ce serveur se trouve sur un réseau privé, mais le trafic HTTP n’est pas chiffré. D’autres appareils du réseau pourraient le lire.</string>
-    <string name="custom_server_warning_public_http">Ce serveur utilise un nom d’hôte public et du HTTP non chiffré. Vos identifiants et vos données synchronisées peuvent être exposés pendant leur transmission.</string>
-    <string name="custom_server_warning_private">Ce serveur semble se trouver sur un réseau privé, mais l’application ne peut toujours pas vérifier qui le contrôle.</string>
-    <string name="custom_server_warning_credentials">L’exploitant du serveur peut recevoir les identifiants de votre compte et accéder aux données que vous synchronisez via ce serveur.</string>
-    <string name="custom_server_trust_action">Je fais confiance à ce serveur</string>
-    <string name="custom_server_switching">Changement en cours…</string>
-    <string name="official_server_title">Utiliser le serveur officiel&#160;?</string>
-    <string name="official_server_description">Vous serez déconnecté du serveur personnalisé et l’application redémarrera avec le service officiel.</string>
-    <string name="official_server_action">Utiliser le serveur officiel</string>
-    <string name="custom_server_error_invalid_url">Saisissez une URL de backend HTTP ou HTTPS valide.</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv est le serveur officiel et il est déjà sélectionné.</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv est le serveur officiel. Fermez cette boîte de dialogue et choisissez «&#160;Utiliser le serveur officiel&#160;» pour revenir en arrière.</string>
-    <string name="custom_server_error_connection">Impossible de joindre le point de terminaison de découverte. Vérifiez l’URL et la disponibilité du serveur.</string>
-    <string name="custom_server_error_http">Le point de terminaison de découverte a renvoyé le code HTTP %1$d.</string>
-    <string name="custom_server_error_response_too_large">Le document de découverte est plus volumineux que la taille autorisée.</string>
-    <string name="custom_server_error_invalid_document">Le serveur a renvoyé un document de découverte invalide.</string>
-    <string name="custom_server_error_version">La version de ce document de découverte n’est pas prise en charge.</string>
-    <string name="custom_server_error_service">Ce document de découverte n’est pas destiné à cette application.</string>
-    <string name="custom_server_error_not_self_hosted">Le document de découverte n’identifie pas un serveur auto-hébergé.</string>
-    <string name="custom_server_error_missing_configuration">Il manque au document de découverte une URL de backend ou une clé publiable valide.</string>
-    <string name="custom_server_error_no_auth">Le serveur n’annonce aucune méthode de connexion prise en charge.</string>
-    <string name="custom_server_save_failed">Impossible d’enregistrer la configuration du serveur.</string>
-    <string name="custom_server_session_clear_failed">Impossible d’effacer la session actuelle en toute sécurité. Le serveur n’a pas été modifié.</string>
-    <string name="custom_server_restart_failed">Le serveur a été enregistré, mais l’application n’a pas pu redémarrer automatiquement. Redémarrez-la manuellement.</string>
 
     <string name="auth_qr_title">Connexion par code QR</string>
-    <string name="auth_qr_tagline">Regardez votre bibliothèque, où que vous soyez</string>
-    <string name="auth_qr_finishing">Finalisation de la connexion…</string>
     <string name="auth_qr_code_label">Code&#160;: %1$s</string>
-    <string name="auth_qr_expires">Expire dans %1$s</string>
-    <string name="auth_qr_scan_instruction">Scannez le code QR ou saisissez le code court dans votre navigateur.</string>
     <string name="auth_qr_code_display">Code&#160;: %1$s</string>
-    <string name="auth_qr_manual_instruction">Ou rendez-vous sur %1$s et saisissez</string>
-    <string name="auth_qr_refresh">Actualiser le code QR</string>
-    <string name="auth_qr_continue_without_account">Continuer sans compte</string>
-    <string name="auth_qr_connected">Votre compte est connecté sur cette TV.</string>
-    <string name="auth_qr_synced_data">Vos données synchronisées</string>
-    <string name="auth_qr_generating">Génération du code QR…</string>
-    <string name="auth_qr_unavailable">Code QR indisponible. Actualisez pour réessayer.</string>
-    <string name="auth_qr_please_wait">Veuillez patienter…</string>
-    <string name="auth_qr_continue">Continuer</string>
-    <string name="auth_qr_back">Retour</string>
-    <string name="auth_qr_terms_prefix">En m’inscrivant ou en me connectant, j’accepte les</string>
-    <string name="auth_qr_terms_link">Conditions d’utilisation</string>
-
-    <string name="sync_generate_title">Générer un code de synchronisation</string>
-    <string name="sync_generate_subtitle">Créez un code PIN pour protéger votre code de synchronisation. Partagez ensuite ce code avec vos autres appareils.</string>
-    <string name="sync_generate_code_label">Votre code de synchronisation</string>
-    <string name="sync_generate_instruction">Saisissez ce code et votre code PIN sur votre autre appareil pour les associer.</string>
-    <string name="sync_generate_done">Terminé</string>
-    <string name="sync_generate_pin_label">Choisissez un code PIN (4 à 8 caractères)</string>
-    <string name="sync_generate_pin_placeholder">Saisir le code PIN</string>
-    <string name="sync_generate_generating">Génération en cours…</string>
-    <string name="sync_generate_code_btn">Générer le code</string>
-
-    <string name="sync_claim_title">Associer un appareil</string>
-    <string name="sync_claim_subtitle">Saisissez le code de synchronisation et le code PIN de votre autre appareil pour y associer celui-ci.</string>
-    <string name="sync_claim_success">Appareil associé avec succès&#160;! Vos addons et vos plugins seront désormais synchronisés.</string>
-    <string name="sync_claim_done">Terminé</string>
-    <string name="sync_claim_code_label">Code de synchronisation</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">Code PIN</string>
-    <string name="sync_claim_pin_placeholder">Saisir le code PIN</string>
-    <string name="sync_claim_linking">Association en cours…</string>
-
 
     <string name="profile_selection_title">Qui regarde&#160;?</string>
     <string name="profile_selection_subtitle">Sélectionnez un profil pour continuer.</string>
@@ -2026,14 +1774,6 @@
     <string name="layout_selection_welcome">Bienvenue sur Nuvio</string>
     <string name="layout_selection_subtitle">Choisissez la disposition de votre écran d’accueil.</string>
     <string name="layout_selection_continue">Continuer</string>
-
-    <!-- AccountScreen -->
-    <string name="account_title">Compte</string>
-    <string name="account_sync_code_title">Code de synchronisation</string>
-    <string name="account_sync_code_description">Synchronisez vos appareils sans créer de compte.</string>
-    <string name="account_linked_devices">Appareils associés (%1$d)</string>
-    <string name="account_no_linked_devices">Aucun appareil associé.</string>
-    <string name="account_unlink">Dissocier</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Chargement des notes des épisodes…</string>
@@ -2081,16 +1821,6 @@
     <string name="settings_rounded_ui">Interface arrondie</string>
     <string name="cd_expand_sidebar">Développer la barre latérale</string>
 
-
-
-    <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">Impossible d’enregistrer le code PIN. Veuillez réessayer.</string>
-    <string name="profile_pin_locked">Profil verrouillé. Réessayez dans %1$d s.</string>
-    <string name="profile_pin_invalid">Code PIN invalide. Veuillez réessayer.</string>
-    <string name="profile_pin_verify_error">Impossible de vérifier le code PIN. Veuillez réessayer.</string>
-    <string name="profile_pin_incorrect">Le code PIN actuel est incorrect.</string>
-    <string name="profile_pin_current_required">Ce profil possède déjà un code PIN. Saisissez le code PIN actuel pour le modifier.</string>
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -2106,8 +1836,6 @@
     <string name="error_server_ports_unavailable">Impossible de démarrer le serveur. Tous les ports sont utilisés.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Erreur inconnue.</string>
@@ -2167,7 +1895,6 @@
     <string name="cd_emoji_option">Émoji %1$s</string>
     <string name="cd_trailer_controls">Commandes de la bande-annonce</string>
     <string name="cd_seek_bar">Barre de progression</string>
-    <string name="cd_unlink">Dissocier</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Ouvrir Découvrir</string>
@@ -2176,10 +1903,7 @@
     <string name="cd_donation_qr">Code QR de don</string>
     <string name="cd_expand">Développer %1$s</string>
     <string name="cd_collapse">Réduire %1$s</string>
-    <string name="cd_qr_login">Code QR de connexion</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">Connexion réussie</string>
     <string name="debug_generate_description">Élément %1$s n°&#160;%2$d généré en mode débogage.</string>
     <string name="debug_generate_result_failed">Échec&#160;: %1$s</string>
     <string name="debug_generate_library_result_added">Éléments ajoutés à la bibliothèque&#160;: %1$d</string>
@@ -2618,15 +2342,11 @@
     <string name="stream_error_detail_addon_request_failed">la requête vers l’addon a échoué</string>
     <string name="stream_error_fetch_failed">Échec de la récupération des flux.</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Échec du chargement des listes.</string>
     <string name="home_poster_lists_error_update_failed">Échec de la mise à jour des listes.</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">Code PIN enregistré pour %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">Verrouillage par code PIN supprimé pour %1$s.</string>
-
 
     <string name="watchlist_removed">Retiré de la liste de suivi</string>
     <string name="watchlist_added">Ajouté à la liste de suivi</string>

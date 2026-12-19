@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">Nincsenek telepített kiegészítők. A kezdéshez adj hozzá egyet.</string>
     <string name="home_no_catalog_addons">Nincsenek katalóguskiegészítők. Telepíts egyet a tartalom megtekintéséhez.</string>
-    <string name="auth_notice_nuvio_logged_out">A Nuvio kijelentkeztetett. Kérjük, jelentkezz be újra.</string>
     <string name="error_generic">Hiba történt</string>
 
     <string name="action_retry">Újra</string>
@@ -316,11 +315,6 @@
     <string name="appearance_subtitle">Válaszd ki a színtémát, a betűtípust és a nyelvet</string>
     <string name="appearance_color_theme">Színtéma</string>
     <string name="appearance_color_theme_subtitle">Válaszd ki az alkalmazásban használt kiemelő színt</string>
-    <string name="theme_color_gold">Arany</string>
-    <string name="theme_color_jade">Jáde</string>
-    <string name="theme_color_rose_gold">Rózsaarany</string>
-    <string name="theme_color_arctic_blue">Jégkék</string>
-    <string name="theme_color_graphite">Grafit</string>
     <string name="theme_color_crimson">Karmazsin</string>
     <string name="theme_color_ocean">Óceán</string>
     <string name="theme_color_violet">Ibolya</string>
@@ -328,27 +322,6 @@
     <string name="theme_color_amber">Borostyán</string>
     <string name="theme_color_rose">Rózsa</string>
     <string name="theme_color_white">Fehér</string>
-    <string name="theme_color_custom">Egyéni</string>
-    <string name="custom_theme_title">Saját színátmenet</string>
-    <string name="custom_theme_subtitle">Válassz három színt a témádhoz. A szerkesztéshez jelölj ki egyet.</string>
-    <string name="custom_theme_solid_title">Saját szín</string>
-    <string name="custom_theme_solid_subtitle">Válassz egy színt a témádhoz.</string>
-    <string name="custom_theme_mode_gradient">Színátmenet</string>
-    <string name="custom_theme_mode_solid">Egyszínű</string>
-    <string name="custom_theme_color_number">%1$d. szín</string>
-    <string name="custom_theme_hue">Színárnyalat</string>
-    <string name="custom_theme_saturation">Telítettség</string>
-    <string name="custom_theme_brightness">Fényerő</string>
-    <string name="custom_theme_enter_hex">Hexakód megadása</string>
-    <string name="custom_theme_hex_title">HEX-színkód</string>
-    <string name="custom_theme_hex_hint">Adj meg hat karaktert (0–9, A–F). Az első gombnyomás lecseréli a jelenlegi kódot.</string>
-    <string name="custom_theme_hex_clear">Törlés</string>
-    <string name="custom_theme_hex_delete">Visszatörlés</string>
-    <string name="custom_theme_use_color">Szín használata</string>
-    <string name="custom_theme_save">Téma mentése</string>
-    <string name="custom_theme_remote_hint">← → Szín módosítása   ·   ↑ ↓ Mozgás   ·   Hosszan nyomva gyorsabb</string>
-    <string name="custom_theme_preview">ELŐNÉZET</string>
-    <string name="custom_theme_preview_ring">Kijelölt elem</string>
     <string name="appearance_amoled_mode">AMOLED mód</string>
     <string name="appearance_amoled_mode_subtitle">Teljesen fekete háttér használata az alkalmazásban</string>
     <string name="appearance_amoled_surfaces_mode">Teljesen fekete felületek</string>
@@ -427,7 +400,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Felhasználói élmény</string>
-    <string name="settings_account">Fiók</string>
     <string name="settings_profiles">Profilok</string>
     <string name="settings_layout">Elrendezés</string>
     <string name="settings_content_discovery">Tartalom és felfedezés</string>
@@ -493,34 +465,7 @@
     <string name="essential_subtitle_language_subtitle">Előnyben részesített felirat nyelv.</string>
     <string name="essential_audio_language_subtitle">Előnyben részesített hang nyelv.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Helytelen PIN.</string>
-    <string name="account_error_sync_code_expired">A szinkronizálási kód lejárt.</string>
-    <string name="account_error_invalid_sync_code">Érvénytelen szinkronizálási kód.</string>
-    <string name="account_error_sync_code_not_found">A szinkronizálási kód nem található.</string>
-    <string name="account_error_device_already_linked">Az eszköz már össze van kapcsolva.</string>
     <string name="account_error_generic_retry">Valami hiba történt. Kérlek próbáld újra.</string>
-    <string name="account_error_invalid_credentials">Helytelen e-mail cím vagy jelszó.</string>
-    <string name="account_error_email_not_confirmed">Kérlek, először erősítsd meg az e-mail címed.</string>
-    <string name="account_error_email_already_registered">Már létezik fiók ezzel az e-mail címmel.</string>
-    <string name="account_error_invalid_email">Kérlek, adj meg egy érvényes e-mail címet.</string>
-    <string name="account_error_password_too_short">A jelszó túl rövid.</string>
-    <string name="account_error_password_too_weak">A jelszó túl gyenge.</string>
-    <string name="account_error_signup_disabled">A regisztráció jelenleg le van tiltva.</string>
-    <string name="account_error_rate_limited">Túl sok próbálkozás. Kérlek, próbáld újra később.</string>
-    <string name="account_error_qr_login_expired">A QR bejelentkezés lejárt. Kérlek próbáld újra.</string>
-    <string name="account_error_invalid_qr_login">Érvénytelen QR bejelentkezési kód.</string>
-    <string name="account_error_qr_login_other_device">Ezt a QR bejelentkezést egy másik eszközről kérték.</string>
-    <string name="account_error_qr_login_outdated">A QR bejelentkezési szolgáltatás elavult. Alkalmazd újra a TV bejelentkezési SQL beállítást.</string>
-    <string name="account_error_qr_login_missing_setup">A QR bejelentkezési háttérrendszerből hiányzik a beállítás. Frissítsd a TV bejelentkezési SQL beállítását.</string>
-    <string name="account_error_qr_login_misconfigured">A QR bejelentkezési URL hibásan van konfigurálva.</string>
-    <string name="account_error_qr_login_invalid_request">A QR bejelentkezési kérés érvénytelen volt. Kérlek próbáld újra.</string>
-    <string name="account_error_no_internet">Nincs internetkapcsolat.</string>
-    <string name="account_error_connection_timeout">A kapcsolat időtúllépés miatt megszakadt. Kérlek próbáld újra.</string>
-    <string name="account_error_connection_refused">Nem sikerült csatlakozni a szerverhez.</string>
-    <string name="account_error_not_authenticated">Kérlek, először jelentkezz be.</string>
-    <string name="account_error_service_unavailable">A szolgáltatás nem elérhető. Kérlek, próbáld újra később.</string>
-    <string name="account_error_invalid_request">Érvénytelen kérés. Kérlek ellenőrizd az adataid.</string>
-    <string name="account_error_unexpected">Váratlan hiba történt.</string>
     <string name="experience_mode_switch_to_essential">Váltás Alapvető módra</string>
     <string name="experience_mode_switch_to_essential_subtitle">Speciális beállítások elrejtése anélkül, hogy a mentett értékek megváltoznának.</string>
     <string name="experience_mode_switch_to_advanced">Váltás Haladó módra</string>
@@ -581,11 +526,6 @@
     <string name="advanced_confirm_exit_subtitle">Kilépéskor az alkalmazás teljes leállítása és a memória felszabadítása. A megerősítéshez kétszer kell megnyomni a Vissza gombot.</string>
     <string name="confirm_exit_toast">A kilépéshez nyomd meg újra a Vissza gombot</string>
     <string name="settings_debug">Hibakeresés</string>
-    <string name="settings_account_section_subtitle">Fiók- és szinkronizálási állapot</string>
-    <string name="account_stat_addons">kiegészítő</string>
-    <string name="account_stat_library">könyvtár</string>
-    <string name="account_stat_progress">folyamatban</string>
-    <string name="account_stat_watched">megtekintett</string>
     <string name="settings_integrations_section">Integrációk</string>
     <string name="settings_tmdb_subtitle">Metaadat-bővítés beállításai</string>
     <string name="settings_animeskip_subtitle">Anime intró/outró átugrási időbélyegek</string>
@@ -602,27 +542,6 @@
     <string name="action_back">Vissza</string>
     <string name="action_close">Bezárás</string>
 
-    <string name="supporters_contributors_back_button">Vissza a részletekhez</string>
-    <string name="supporter_membership_title">Nuvio-támogatói tagság</string>
-    <string name="supporter_membership_description">A Nuvio támogatása segít fedezni az infrastruktúra és a folyamatos fejlesztés költségeit, miközben az alapfunkciók mindenki számára ingyenesek maradnak.</string>
-    <string name="supporter_membership_view">Tagság megtekintése</string>
-    <string name="supporter_membership_manage">Tagság kezelése</string>
-    <string name="supporter_membership_refresh">Frissítés</string>
-    <string name="supporter_membership_refreshing">Frissítés...</string>
-    <string name="supporter_membership_loading">Tagság betöltése...</string>
-    <string name="supporter_membership_unable_load">A tagsági státusz nem tölthető be. Kérjük, próbáld újra.</string>
-    <string name="supporter_membership_you_are">A státuszod:</string>
-    <string name="supporter_membership_thank_you">Köszönjük!</string>
-    <string name="supporter_membership_supporter_since">Támogató %1$s óta.</string>
-    <string name="supporter_membership_tier_supporter">Támogató</string>
-    <string name="supporter_membership_tier_supporter_plus">Támogató Plusz</string>
-    <string name="supporter_membership_connected_title">Patreon csatlakoztatva</string>
-    <string name="supporter_membership_connected_description">Nem található aktív Nuvio-szint ezen a Patreon-fiókon. Nézd meg az elérhető lehetőségeket, vagy ha módosítottad a Patreon-tagságodat, frissíts.</string>
-    <string name="supporter_membership_scan_support">Tagság megtekintése QR-kóddal</string>
-    <string name="supporter_membership_scan_support_description">Nyisd meg a támogatói tagság oldalát a telefonodon.</string>
-    <string name="supporter_membership_scan_manage">Tagság kezelése QR-kóddal</string>
-    <string name="supporter_membership_scan_manage_description">Nyisd meg a Patreon-tagsági beállításokat a telefonodon.</string>
-    <string name="cd_membership_qr">A tagsági oldal QR-kódja</string>
     <string name="playback_section_player_title">Lejátszó</string>
     <string name="playback_section_player_title_desc">Alapértelmezett lejátszó, belső lejátszómotor és váltás hiba esetén.</string>
     <string name="playback_section_stream_selection">Stream-választás</string>
@@ -1191,8 +1110,6 @@
     <string name="web_subtitle_font_error">Nem sikerült importálni ezt a betűtípust. Válassz egy érvényes, 10 MB-nál kisebb .ttf vagy .otf fájlt.</string>
     <string name="web_subtitle_font_connection_error">Kapcsolódási hiba</string>
 
-
-
     <string name="debrid_disconnect">Leválasztás</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1283,16 +1200,7 @@
 
     <string name="tmdb_language_dialog_title">TMDB nyelv</string>
 
-    <string name="qr_login_approved">Sikeres jóváhagyás. Bejelentkezés befejezése...</string>
-    <string name="qr_login_pending">Várakozás a telefonos jóváhagyásra...</string>
-    <string name="qr_login_expired">A QR-kód lejárt. Kérj új kódot.</string>
-    <string name="qr_login_preparing">QR bejelentkezés előkészítése...</string>
     <string name="qr_login_device_auth_failed">Nem sikerült az eszköz hitelesítése</string>
-    <string name="qr_login_scan_prompt">Szkenneld be a QR-kódot és jelentkezz be a telefonodon</string>
-    <string name="qr_login_start_failed">A QR bejelentkezés indítása sikertelen</string>
-    <string name="qr_login_signing_in">Bejelentkezés...</string>
-    <string name="qr_login_success">Sikeres bejelentkezés</string>
-    <string name="qr_login_exchange_failed">Nem sikerült befejezni a QR-kódos bejelentkezést</string>
 
     <string name="debug_title">Hibakeresés</string>
     <string name="debug_subtitle">Fejlesztői eszközök és funkciókapcsolók (csak debug build esetén)</string>
@@ -1310,20 +1218,8 @@
     <string name="debug_account_tab_subtitle">Fiók fül megjelenítése a navigációs beállításoknál</string>
     <string name="debug_sync_code_title">Szinkronizációs kód funkciók</string>
     <string name="debug_sync_code_subtitle">Szinkronizációs kód generálása/megadása gombok a fiókbeállításoknál</string>
-    <string name="debug_member_tier_title">Támogatói szint szimulálása</string>
-    <string name="debug_member_tier_subtitle">Válaszd ki, milyen ellenőrzött támogatói szintet adjon vissza ez a debug build</string>
-    <string name="debug_member_tier_none">Nincs</string>
-    <string name="debug_member_tier_one">Támogató</string>
-    <string name="debug_member_tier_two">Támogató+</string>
     <string name="debug_buffer_logs_title">BUFFER naplók engedélyezése</string>
     <string name="debug_buffer_logs_subtitle">Időszakos lejátszó puffer diagnosztika küldése a logcat-be (alapértelmezés szerint kikapcsolva)</string>
-    <string name="debug_section_account">Fiók</string>
-    <string name="debug_manual_signin_title">Kézi bejelentkezés</string>
-    <string name="debug_manual_signin_subtitle">Bejelentkezés e-maillel és jelszóval (Supabase hitelesítés)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Jelszó</string>
-    <string name="debug_signing_in">Bejelentkezés...</string>
-    <string name="debug_sign_in">Bejelentkezés</string>
     <string name="debug_error_dialog_title">Lejátszási hiba</string>
     <string name="debug_error_dialog_subtitle">Hiba történt a lejátszás során.\n\nHiba: Szimulált teszthiba – ez nem valódi összeomlás. A forrás HTTP 503 (Service Unavailable) kódot küldött.</string>
     <string name="debug_dismiss">Bezárás</string>
@@ -1355,23 +1251,9 @@
     <string name="profile_confirm">Megerősítés</string>
     <string name="profile_delete">Törlés</string>
     <string name="profile_addons">kiegészítők</string>
-    <string name="profile_choose_avatar">Avatar választása</string>
-    <string name="profile_custom_avatar_web_panel_note">Az egyedi avatar URL-ek a Nuvio webes felületén konfigurálhatók.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Háttér</string>
-    <string name="profile_choose_background">Profilháttér kiválasztása</string>
-    <string name="profile_background_member_note">Az egyéni háttér-URL-ek a Nuvio webes felületén konfigurálhatók.</string>
-    <string name="profile_background_normal">Normál</string>
-    <string name="profile_background_custom">Egyéni</string>
     <string name="profile_avatar_none_selected">Nincs avatar kiválasztva</string>
-    <string name="profile_avatar_focus_hint">Jelölj ki egy avatart a név megjelenítéséhez</string>
-    <string name="profile_avatar_category_all">Összes</string>
-    <string name="profile_avatar_category_supporter">Támogató</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Animáció</string>
-    <string name="profile_avatar_category_movie">Film</string>
-    <string name="profile_avatar_category_tv">TV</string>
-    <string name="profile_avatar_category_gaming">Játék</string>
     <string name="profile_add_new">Profil hozzáadása</string>
     <string name="profile_cancel">Mégse</string>
     <string name="profile_save">Mentés</string>
@@ -1400,37 +1282,15 @@
     <string name="profile_pin_title">Profil PIN-zár</string>
     <string name="profile_pin_enabled_subtitle">Ez a profil 4 jegyű PIN-kódot igényel a váltáshoz.</string>
     <string name="profile_pin_disabled_subtitle">Állíts be egy 4 jegyű PIN-kódot a profil zárolásához.</string>
-    <string name="profile_pin_set">PIN beállítása</string>
-    <string name="profile_pin_change">PIN módosítása</string>
-    <string name="profile_pin_remove">PIN eltávolítása</string>
     <string name="profile_pin_set_title">Profil PIN beállítása</string>
     <string name="profile_pin_set_subtitle">Adj meg egy 4 jegyű PIN-kódot, majd erősítsd meg.</string>
-    <string name="profile_pin_enter">4 jegyű PIN megadása</string>
     <string name="profile_pin_confirm">4 jegyű PIN megerősítése</string>
     <string name="profile_pin_mismatch">A PIN-kódok nem egyeznek.</string>
     <string name="profile_pin_save">PIN mentése</string>
     <string name="profile_pin_unlock_title">%1$s feloldása</string>
     <string name="profile_pin_unlock_subtitle">A folytatáshoz add meg a 4 jegyű PIN-kódot.</string>
-    <string name="profile_pin_verifying">Ellenőrzés...</string>
-    <string name="profile_pin_unlock_action">Feloldás</string>
-    <string name="profile_pin_overlay_unlock_heading">Add meg a PIN-kódot a belépéshez (%1$s).</string>
-    <string name="profile_pin_overlay_set_heading">Hozz létre egy 4 jegyű PIN-kódot a következőhöz: %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Erősítsd meg az új PIN-kódot.</string>
-    <string name="profile_pin_overlay_unlock_support">Használd a távirányítót vagy a billentyűzetet a 4 számjegy megadásához.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Biztonsági ellenőrzés szükséges.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Add meg a jelenlegi PIN-kódot a módosításhoz (%1$s).</string>
-    <string name="profile_pin_overlay_change_verify_support">Az új PIN beállítása előtt add meg a jelenlegi 4 jegyű kódot.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Biztonsági ellenőrzés szükséges.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Add meg a jelenlegi PIN-kódot a zár eltávolításához (%1$s).</string>
-    <string name="profile_pin_overlay_remove_verify_support">A zár eltávolításához add meg a jelenlegi 4 jegyű PIN-kódot.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Add meg a jelenlegi PIN-t a(z) %1$s törléséhez.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Add meg a jelenlegi 4 számjegyű PIN-t a profil törlése előtt.</string>
-    <string name="profile_pin_overlay_set_support">Ez a PIN szükséges lesz a profil megnyitása előtt.</string>
-    <string name="profile_pin_overlay_confirm_support">Írd be újra ugyanazt a 4 számjegyet a beállítás befejezéséhez.</string>
-    <string name="profile_pin_overlay_mismatch">A PIN-kódok nem egyeznek. Add meg újra az új PIN-t.</string>
-    <string name="profile_pin_overlay_forgot_hint">Elfelejtetted a PIN-t? Állítsd alaphelyzetbe a Nuvio fiókodból a weboldalon.</string>
-    <string name="profile_pin_overlay_back_hint">Nyomd meg a vissza gombot a kilépéshez</string>
-
 
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Kiegészítők beállítása</string>
@@ -1504,7 +1364,6 @@
     <string name="catalog_order_pinned">Kitűzött</string>
     <string name="catalog_order_pinned_to_top">Felülre kitűzve</string>
     <string name="catalog_order_pin_to_move_toast">A mozgatáshoz szüntesd meg a gyűjtemény felülre kitűzését</string>
-
 
     <string name="stream_retry">Újra</string>
     <string name="stream_no_streams">Nem találhatók streamek</string>
@@ -1588,7 +1447,6 @@
     <string name="player_more_aspect_ratio">Képarány</string>
     <string name="player_more_open_external">Megnyitás külső lejátszóban</string>
     <string name="player_error_no_stream_url">Nincs megadva stream URL</string>
-
 
     <string name="stream_info_section_source">FORRÁS</string>
     <string name="stream_info_section_file">FÁJL</string>
@@ -1746,7 +1604,6 @@
     <string name="display_mode_refresh">Frissítés</string>
     <string name="display_mode_resolution">Felbontás</string>
 
-
     <string name="search_keyboard_hint">A kereséshez nyomd meg a Kész gombot a billentyűzeten</string>
     <string name="search_placeholder">Filmek és sorozatok keresése</string>
     <string name="search_start_title">Kezdj el keresni</string>
@@ -1879,118 +1736,10 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Betöltés...</string>
-    <string name="account_sync_description">Könyvtár, megtekintési előrehaladás, kiegészítők és bővítmények szinkronizálása az eszközök között.</string>
-    <string name="account_sync_restart_note">A szinkronizálás nem valós idejű az aktív eszközök között. Indítsd újra ezt az eszközt bejelentkezés után, vagy ha máshol végzett módosításokat szeretnél érvényesíteni.</string>
-    <string name="account_signin_qr_title">Bejelentkezés QR-kóddal</string>
-    <string name="account_signin_qr_subtitle">Olvasd be a QR-kódot, és fejezd be a bejelentkezést e-mailben a telefonodon</string>
-    <string name="account_signin_email_title">Bejelentkezés</string>
-    <string name="account_signin_email_subtitle">Add meg a saját üzemeltetésű szerveren lévő fiókod e-mail címét és jelszavát</string>
-    <string name="account_signed_in_label">Bejelentkezve</string>
-    <string name="account_total_label">Összesen</string>
-    <string name="account_loading_sync">Szinkronizálási adatok betöltése...</string>
-    <string name="account_sign_out">Kijelentkezés</string>
-    <string name="account_sign_out_confirm_title">Kijelentkezel?</string>
-    <string name="account_sign_out_confirm_subtitle">Újra be kell majd jelentkezned, hogy a könyvtár, a megtekintési előrehaladás, a kiegészítők és a bővítmények szinkronizálódjanak ezen az eszközön.</string>
-    <string name="account_error_signin_required">Előbb jelentkezz be egy fiókkal.</string>
-    <string name="account_signin_create_title">Bejelentkezés / Fiók létrehozása</string>
-    <string name="account_signin_create_desc">Használd az e-mail címed és jelszavad a bejelentkezéshez vagy új fiók létrehozásához.</string>
-    <string name="account_generate_sync_desc">Hozz létre egy kódot ezen az eszközön, hogy más eszközök csatlakozhassanak hozzá.</string>
-    <string name="account_enter_sync_desc">Kapcsold össze ezt az eszközt egy másikkal szinkronizációs kód segítségével.</string>
-    <string name="account_signed_in_as">Bejelentkezve mint</string>
-    <string name="account_generate_sync_signed_in_desc">Hozz létre egy kódot, hogy más eszközök is szinkronizálhassanak ezzel a fiókkal.</string>
-    <string name="account_unknown_device">Ismeretlen eszköz</string>
-
-    <string name="auth_signin_title">Bejelentkezés</string>
-    <string name="auth_signin_tv_disabled">Az e-mail és jelszó megadása TV-n le van tiltva. Folytasd a bejelentkezést QR-kóddal.</string>
-    <string name="auth_signin_qr_btn">Folytatás QR-kóddal</string>
-    <string name="auth_email_hint">Jelentkezz be közvetlenül a saját üzemeltetésű szervereden lévő fiókkal.</string>
-    <string name="auth_email_instruction">A folytatáshoz add meg az e-mail címed és a jelszavad.</string>
-    <string name="auth_email_placeholder">E-mail cím</string>
-    <string name="auth_password_placeholder">Jelszó</string>
-    <string name="auth_email_sign_in">Bejelentkezés</string>
-    <string name="auth_email_signing_in">Bejelentkezés...</string>
-    <string name="server_options_content_description">Szerverbeállítások</string>
-    <string name="server_options_connect_custom">Csatlakozás egyéni szerverhez</string>
-    <string name="server_options_change_custom">Csatlakozás másik szerverhez</string>
-    <string name="server_options_use_official">Hivatalos szerver használata</string>
-    <string name="custom_server_title">Csatlakozás egyéni szerverhez</string>
-    <string name="custom_server_description">Add meg a szerver rendszergazdája által megadott Backend URL-t.</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">Szerver ellenőrzése</string>
-    <string name="custom_server_checking">Ellenőrzés...</string>
-    <string name="custom_server_review_title">Egyéni szerver áttekintése</string>
-    <string name="custom_server_review_description">A felderítési dokumentum érvényes. A csatlakozással kijelentkezel a jelenlegi szerverről, és az alkalmazás újraindul. Erősítsd meg, hogy a szerver a sajátod, vagy megbízol benne.</string>
-    <string name="custom_server_verified_label">Felderített backend</string>
-    <string name="custom_server_key_label">Klienskonfiguráció</string>
-    <string name="custom_server_key_discovered">Nyilvános kulcs automatikusan felderítve</string>
-    <string name="custom_server_warning_title">Csak olyan szerverhez csatlakozz, amiben megbízol</string>
-    <string name="custom_server_warning_public">Ez a szerver nyilvános gépnevet (hostname) használ. Az alkalmazás nem tudja ellenőrizni a tulajdonosát vagy üzemeltetőjét.</string>
-    <string name="custom_server_warning_http">Ez a szerver privát hálózaton van, de a HTTP-forgalom nem titkosított. A hálózaton lévő többi eszköz láthatja az adatokat.</string>
-    <string name="custom_server_warning_public_http">Ez a szerver nyilvános gépnevet és nem titkosított HTTP-t használ. A hitelesítési adatok és a szinkronizált adatok kiszivároghatnak átvitel közben.</string>
-    <string name="custom_server_warning_private">Ez egy privát hálózati szervernek tűnik, de az alkalmazás így sem tudja ellenőrizni, ki üzemelteti.</string>
-    <string name="custom_server_warning_credentials">A szerver üzemeltetője megkaphatja a fiókod hitelesítési adatait, és hozzáférhet a szerveren keresztül szinkronizált adatokhoz.</string>
-    <string name="custom_server_trust_action">Megbízom ebben a szerverben</string>
-    <string name="custom_server_switching">Váltás...</string>
-    <string name="official_server_title">Visszaváltasz a hivatalos szerverre?</string>
-    <string name="official_server_description">Kijelentkezel az egyéni szerverről, és az alkalmazás a hivatalos szolgáltatással indul újra.</string>
-    <string name="official_server_action">Hivatalos szerver használata</string>
-    <string name="custom_server_error_invalid_url">Adj meg egy érvényes HTTP vagy HTTPS Backend URL-t.</string>
-    <string name="custom_server_error_official_active">Az api.nuvio.tv a hivatalos szerver, és már ez van kiválasztva.</string>
-    <string name="custom_server_error_official_available">Az api.nuvio.tv a hivatalos szerver. Zárd be ezt az ablakot, és a visszaváltáshoz válaszd a Hivatalos szerver használata lehetőséget.</string>
-    <string name="custom_server_error_connection">Nem sikerült elérni a felderítési végpontot. Ellenőrizd az URL-t és a szerver elérhetőségét.</string>
-    <string name="custom_server_error_http">A felderítési végpont HTTP %1$d választ adott.</string>
-    <string name="custom_server_error_response_too_large">A felderítési dokumentum nagyobb a megengedettnél.</string>
-    <string name="custom_server_error_invalid_document">A szerver érvénytelen felderítési dokumentumot adott vissza.</string>
-    <string name="custom_server_error_version">Ez a felderítési dokumentumverzió nem támogatott.</string>
-    <string name="custom_server_error_service">A felderítési dokumentum nem ehhez az alkalmazáshoz való.</string>
-    <string name="custom_server_error_not_self_hosted">A felderítési dokumentum alapján ez nem saját üzemeltetésű (self-hosted) szerver.</string>
-    <string name="custom_server_error_missing_configuration">A felderítési dokumentumból hiányzik az érvényes Backend URL vagy a nyilvános kulcs.</string>
-    <string name="custom_server_error_no_auth">A szerver nem kínál támogatott bejelentkezési módot.</string>
-    <string name="custom_server_save_failed">Nem sikerült elmenteni a szerverkonfigurációt.</string>
-    <string name="custom_server_session_clear_failed">Nem sikerült biztonságosan törölni a jelenlegi munkamenetet. A szerver nem változott.</string>
-    <string name="custom_server_restart_failed">A szerver elmentve, de az alkalmazást nem sikerült automatikusan újraindítani. Indítsd újra manuálisan.</string>
 
     <string name="auth_qr_title">Bejelentkezés QR-kóddal</string>
-    <string name="auth_qr_tagline">Nézd a könyvtáradat bárhol</string>
-    <string name="auth_qr_finishing">Bejelentkezés befejezése...</string>
     <string name="auth_qr_code_label">Kód: %1$s</string>
-    <string name="auth_qr_expires">%1$s múlva lejár</string>
-    <string name="auth_qr_scan_instruction">Olvasd be a QR-kódot, vagy add meg a rövid kódot a böngészőben.</string>
     <string name="auth_qr_code_display">Kód: %1$s</string>
-    <string name="auth_qr_manual_instruction">Vagy nyisd meg ezt a címet: %1$s, és írd be a kódot</string>
-    <string name="auth_qr_refresh">QR-kód frissítése</string>
-    <string name="auth_qr_continue_without_account">Folytatás fiók nélkül</string>
-    <string name="auth_qr_connected">Fiókod csatlakoztatva van ezen a TV-n.</string>
-    <string name="auth_qr_synced_data">Szinkronizált adataid</string>
-    <string name="auth_qr_generating">QR-kód generálása...</string>
-    <string name="auth_qr_unavailable">A QR-kód nem elérhető. Próbáld újra a frissítéssel.</string>
-    <string name="auth_qr_please_wait">Kérjük, várj...</string>
-    <string name="auth_qr_continue">Folytatás</string>
-    <string name="auth_qr_back">Vissza</string>
-    <string name="auth_qr_terms_prefix">A regisztrációval / bejelentkezéssel elfogadom a</string>
-    <string name="auth_qr_terms_link">Felhasználási feltételeket</string>
-
-    <string name="sync_generate_title">Szinkronizációs kód generálása</string>
-    <string name="sync_generate_subtitle">Hozz létre egy PIN-kódot a szinkronizációs kód védelméhez. Oszd meg a kódot más eszközökkel.</string>
-    <string name="sync_generate_code_label">A te szinkronizációs kódod</string>
-    <string name="sync_generate_instruction">Add meg ezt a kódot és a PIN-t a másik eszközön az összekapcsoláshoz.</string>
-    <string name="sync_generate_done">Kész</string>
-    <string name="sync_generate_pin_label">Válassz PIN-kódot (4-8 karakter)</string>
-    <string name="sync_generate_pin_placeholder">PIN-kód megadása</string>
-    <string name="sync_generate_generating">Generálás...</string>
-    <string name="sync_generate_code_btn">Kód generálása</string>
-
-    <string name="sync_claim_title">Eszköz összekapcsolása</string>
-    <string name="sync_claim_subtitle">Add meg a másik eszközről származó szinkronizációs kódot és PIN-t az összekapcsoláshoz.</string>
-    <string name="sync_claim_success">Eszköz összekapcsolva! A kiegészítők és bővítmények mostantól szinkronizálva lesznek.</string>
-    <string name="sync_claim_done">Kész</string>
-    <string name="sync_claim_code_label">Szinkronizációs kód</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">PIN-kód megadása</string>
-    <string name="sync_claim_linking">Összekapcsolás...</string>
-
 
     <string name="profile_selection_title">Ki nézi?</string>
     <string name="profile_selection_subtitle">Válassz egy profilt a folytatáshoz</string>
@@ -2018,14 +1767,6 @@
     <string name="layout_selection_welcome">Üdvözöl a Nuvio</string>
     <string name="layout_selection_subtitle">Válaszd ki a kezdőképernyő elrendezését</string>
     <string name="layout_selection_continue">Folytatás</string>
-
-    <!-- AccountScreen -->
-    <string name="account_title">Fiók</string>
-    <string name="account_sync_code_title">Szinkronizációs kód</string>
-    <string name="account_sync_code_description">Szinkronizálás az eszközök között fiók létrehozása nélkül.</string>
-    <string name="account_linked_devices">Összekapcsolt eszközök (%1$d)</string>
-    <string name="account_no_linked_devices">Nincsenek összekapcsolt eszközök</string>
-    <string name="account_unlink">Leválasztás</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Epizódértékelések betöltése...</string>
@@ -2073,16 +1814,6 @@
     <string name="settings_rounded_ui">Lekerekített felület</string>
     <string name="cd_expand_sidebar">Oldalsáv kibontása</string>
 
-
-
-    <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">Nem sikerült menteni a PIN-kódot. Próbáld újra.</string>
-    <string name="profile_pin_locked">A profil zárolva van. Próbáld újra %1$d mp múlva.</string>
-    <string name="profile_pin_invalid">Érvénytelen PIN. Próbáld újra.</string>
-    <string name="profile_pin_verify_error">Nem sikerült ellenőrizni a PIN-kódot. Próbáld újra.</string>
-    <string name="profile_pin_incorrect">A jelenlegi PIN-kód helytelen.</string>
-    <string name="profile_pin_current_required">Ennek a profilnak már van PIN kódja. A módosításhoz add meg a jelenlegi PIN kódot.</string>
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -2098,8 +1829,6 @@
     <string name="error_server_ports_unavailable">Nem sikerült elindítani a szervert. Minden port foglalt.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Ismeretlen hiba</string>
@@ -2159,7 +1888,6 @@
     <string name="cd_emoji_option">Hangulatjel: %1$s</string>
     <string name="cd_trailer_controls">Előzetes vezérlői</string>
     <string name="cd_seek_bar">Lejátszási pozíció csúszkája</string>
-    <string name="cd_unlink">Leválasztás</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Felfedezés megnyitása</string>
@@ -2168,10 +1896,7 @@
     <string name="cd_donation_qr">Támogatási QR-kód</string>
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
-    <string name="cd_qr_login">QR-kódos bejelentkezés</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">Sikeres bejelentkezés</string>
     <string name="debug_generate_description">Debug-generált %1$s elem #%2$d</string>
     <string name="debug_generate_result_failed">Sikertelen: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d elem hozzáadva a könyvtárhoz</string>
@@ -2610,15 +2335,11 @@
     <string name="stream_error_detail_addon_request_failed">a kiegészítő kérés sikertelen</string>
     <string name="stream_error_fetch_failed">A streamek lekérése sikertelen</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">A listák betöltése sikertelen</string>
     <string name="home_poster_lists_error_update_failed">A listák frissítése sikertelen</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">PIN mentve ehhez: %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">PIN zár eltávolítva ehhez: %1$s.</string>
-
 
     <string name="watchlist_removed">Eltávolítva a megnézendők közül</string>
     <string name="watchlist_added">Hozzáadva a megnézendőkhöz</string>
