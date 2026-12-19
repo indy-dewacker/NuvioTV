@@ -17,6 +17,14 @@ Measured with `./gradlew :app:assembleRelease` on the working tree built on top 
 - Universal APK (`app-universal-release.apk`): 173584645 bytes, 43326675 bytes smaller than R1 (-19.97%)
 - `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 62443331 bytes, 14594027 bytes smaller than R1 (-18.94%)
 
+## R3: after removing the Nuvio account and Supabase (#22)
+
+Measured with `./gradlew :app:assembleRelease` on `feature/spec-22` at `3f582dac7f747c537799458a26ab861f4a877ad5`, after the last R3 ticket landed, on top of dev with R5 (#68).
+
+- Date: 2026-12-19
+- Universal APK (`app-universal-release.apk`): 170662097 bytes, 46249223 bytes smaller than R1 (-21.32%), 2922548 bytes smaller than R5 (-1.68%)
+- `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 59520783 bytes, 17516575 bytes smaller than R1 (-22.74%), 2922548 bytes smaller than R5 (-4.68%)
+
 ## Smoke journey
 
 Every roadmap sub-project must keep this working:
