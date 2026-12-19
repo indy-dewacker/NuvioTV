@@ -1,10 +1,6 @@
 package com.nuvio.tv.data.repository
 
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.sync.WatchProgressSyncService
-import com.nuvio.tv.core.sync.WatchStateMutationStore
-import com.nuvio.tv.core.sync.WatchedItemsSyncService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
@@ -26,15 +22,12 @@ import org.junit.Test
 
 class WatchProgressRepositoryProfileIsolationTest {
     @Test
-    fun `explicit save writes and queues only its playback profile`() = runTest {
+    fun `explicit save writes only its playback profile`() = runTest {
         val harness = harness(activeProfileId = 2)
         val progress = progress("item", position = 2_000L, duration = 10_000L)
 
-        harness.repository.saveProgress(progress, profileId = 1, syncRemote = true)
+        harness.repository.saveProgress(progress, profileId = 1, announce = true)
 
-        coVerify(exactly = 1) {
-            harness.mutationStore.queueProgressUpserts(mapOf("item" to progress), 1)
-        }
         coVerify(exactly = 1) {
             harness.progressPreferences.saveProgress(progress, profileId = 1)
         }
@@ -44,7 +37,7 @@ class WatchProgressRepositoryProfileIsolationTest {
     }
 
     @Test
-    fun `completion queues progress and watched mutations for one profile`() = runTest {
+    fun `completion writes progress and watched state for one profile`() = runTest {
         val harness = harness(activeProfileId = 2)
         val progress = progress("item", position = 2_000L, duration = 10_000L)
 
@@ -55,19 +48,9 @@ class WatchProgressRepositoryProfileIsolationTest {
         )
 
         coVerify(exactly = 1) {
-            harness.mutationStore.queueProgressUpserts(
-                match { entries ->
-                    entries.keys == setOf("item") &&
-                        entries.getValue("item").position == 10_000L &&
-                        entries.getValue("item").duration == 10_000L
-                },
-                1
-            )
-        }
-        coVerify(exactly = 1) {
-            harness.mutationStore.queueWatchedUpserts(
-                match { items -> items.single().contentId == "item" },
-                1
+            harness.progressPreferences.saveProgress(
+                match { it.contentId == "item" && it.position == 10_000L && it.duration == 10_000L },
+                profileId = 1
             )
         }
         coVerify(exactly = 1) {
@@ -79,19 +62,11 @@ class WatchProgressRepositoryProfileIsolationTest {
     }
 
     @Test
-    fun `profile switch during delete key lookup cannot redirect local deletion`() = runTest {
+    fun `removing progress deletes it from the active profile only`() = runTest {
         val harness = harness(activeProfileId = 1)
-        val progress = progress("item", position = 2_000L, duration = 10_000L)
-        coEvery { harness.progressPreferences.getAllRawEntries(1) } coAnswers {
-            harness.activeProfile.value = 2
-            mapOf("item" to progress)
-        }
 
         harness.repository.removeProgress("item")
 
-        coVerify(exactly = 1) {
-            harness.mutationStore.queueProgressDeletes(listOf("item"), 1)
-        }
         coVerify(exactly = 1) {
             harness.progressPreferences.removeProgress("item", null, null, 1)
         }
@@ -138,23 +113,16 @@ class WatchProgressRepositoryProfileIsolationTest {
         val progressPreferences = mockk<WatchProgressPreferences>(relaxed = true)
         coEvery { progressPreferences.getAllRawEntries(any()) } returns emptyMap()
         val watchedPreferences = mockk<WatchedItemsPreferences>(relaxed = true)
-        val mutationStore = mockk<WatchStateMutationStore>(relaxed = true)
-        val authManager = mockk<AuthManager>(relaxed = true)
-        every { authManager.isAuthenticated } returns false
 
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
-            watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = watchedPreferences,
-            watchedItemsSyncService = mockk<WatchedItemsSyncService>(relaxed = true),
-            authManager = authManager,
             metaRepository = mockk<MetaRepository>(relaxed = true),
             tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-            mutationStore = mutationStore,
             serverWatched = mockk(relaxed = true),
             addonEventDispatcher = mockk(relaxed = true),
             aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()
@@ -163,8 +131,7 @@ class WatchProgressRepositoryProfileIsolationTest {
             repository = repository,
             activeProfile = activeProfile,
             progressPreferences = progressPreferences,
-            watchedPreferences = watchedPreferences,
-            mutationStore = mutationStore
+            watchedPreferences = watchedPreferences
         )
     }
 
@@ -188,7 +155,6 @@ class WatchProgressRepositoryProfileIsolationTest {
         val repository: WatchProgressRepositoryImpl,
         val activeProfile: MutableStateFlow<Int>,
         val progressPreferences: WatchProgressPreferences,
-        val watchedPreferences: WatchedItemsPreferences,
-        val mutationStore: WatchStateMutationStore
+        val watchedPreferences: WatchedItemsPreferences
     )
 }

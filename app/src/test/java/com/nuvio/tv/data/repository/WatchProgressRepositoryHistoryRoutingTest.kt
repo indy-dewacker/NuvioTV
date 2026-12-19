@@ -1,6 +1,5 @@
 package com.nuvio.tv.data.repository
 
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
 import com.nuvio.tv.core.tracking.TrackingHistoryWriter
@@ -53,16 +52,38 @@ class WatchProgressRepositoryHistoryRoutingTest {
         // The AniList route settles after a short debounce.
         delay(500)
 
-        harness.repository.saveProgress(episode("mal:5114", 1, 3), syncRemote = false)
+        harness.repository.saveProgress(episode("mal:5114", 1, 3), announce = false)
 
         assertEquals(listOf("mal:5114"), harness.aniListProvider.optimistic)
+    }
+
+    @Test
+    fun `an unannounced save of mal 1 episode 3 is a quiet AniList update`() = runBlocking {
+        val harness = Harness()
+        delay(500)
+
+        harness.repository.saveProgress(episode("mal:1", 1, 3), announce = false)
+
+        assertEquals(listOf("mal:1"), harness.aniListProvider.optimistic)
+        assertEquals(listOf(true), harness.aniListProvider.quietFlags)
+    }
+
+    @Test
+    fun `an announced save of mal 1 episode 3 is a loud AniList update`() = runBlocking {
+        val harness = Harness()
+        delay(500)
+
+        harness.repository.saveProgress(episode("mal:1", 1, 3), announce = true)
+
+        assertEquals(listOf("mal:1"), harness.aniListProvider.optimistic)
+        assertEquals(listOf(false), harness.aniListProvider.quietFlags)
     }
 
     @Test
     fun `a progress write for tt0944947 stays local and no tracker is called`() = runBlocking {
         val harness = Harness()
 
-        harness.repository.saveProgress(movie("tt0944947"), syncRemote = false)
+        harness.repository.saveProgress(movie("tt0944947"), announce = false)
 
         assertEquals(emptyList<String>(), harness.aniListProvider.optimistic)
         coVerify { harness.progressPreferences.saveProgress(match { it.contentId == "tt0944947" }, any()) }
@@ -73,7 +94,7 @@ class WatchProgressRepositoryHistoryRoutingTest {
         val harness = Harness()
         delay(500)
 
-        harness.repository.saveProgress(episode("mal:1535", 1, 1), syncRemote = false)
+        harness.repository.saveProgress(episode("mal:1535", 1, 1), announce = false)
         assertEquals(listOf("mal:1535"), harness.aniListProvider.optimistic)
 
         harness.repository.markAsCompletedBatch(listOf(episode("mal:1535", 1, 1)))
@@ -84,9 +105,12 @@ class WatchProgressRepositoryHistoryRoutingTest {
     fun `AniList disconnected, a progress write for mal 1535 is local only`() = runBlocking {
         val harness = Harness(connected = false)
 
-        harness.repository.saveProgress(episode("mal:1535", 1, 1), syncRemote = false)
+        delay(500)
+
+        harness.repository.saveProgress(episode("mal:1535", 1, 1), announce = true)
 
         assertEquals(emptyList<String>(), harness.aniListProvider.optimistic)
+        assertEquals(0, harness.aniList.adds.size)
         coVerify { harness.progressPreferences.saveProgress(match { it.contentId == "mal:1535" }, any()) }
     }
 
@@ -172,23 +196,17 @@ class WatchProgressRepositoryHistoryRoutingTest {
             progressPreferences = mockk<WatchProgressPreferences>(relaxed = true)
             coEvery { progressPreferences.getAllRawEntries(any()) } returns emptyMap()
             every { progressPreferences.allProgress } returns flowOf(emptyList())
-            val authManager = mockk<AuthManager>(relaxed = true)
-            every { authManager.isAuthenticated } returns false
             val writers = if (registerAniListWriter) setOf(aniList) else emptySet()
 
             repository = WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
                 watchProgressSettingsDataStore = mockk(relaxed = true),
-                watchProgressSyncService = mockk(relaxed = true),
                 watchedItemsPreferences = mockk(relaxed = true),
-                watchedItemsSyncService = mockk(relaxed = true),
-                authManager = authManager,
                 metaRepository = mockk(relaxed = true),
                 tmdbService = mockk(relaxed = true),
                 profileManager = profileManager,
                 trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniListProvider)),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(writers),
-                mutationStore = mockk(relaxed = true),
                 serverWatched = mockk(relaxed = true),
                 addonEventDispatcher = mockk(relaxed = true),
                 aniListOwnership = RuleOwnership(useAniListForAnime, connected)
@@ -211,9 +229,11 @@ class WatchProgressRepositoryHistoryRoutingTest {
         TrackingProgressProvider by mockk<TrackingProgressProvider>(relaxed = true) {
         override val isAuthenticated = MutableStateFlow(true)
         val optimistic = mutableListOf<String>()
+        val quietFlags = mutableListOf<Boolean>()
 
         override fun applyOptimisticProgress(progress: WatchProgress, quiet: Boolean) {
             optimistic += progress.contentId
+            quietFlags += quiet
         }
     }
 

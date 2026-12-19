@@ -1,7 +1,6 @@
 package com.nuvio.tv.data.repository
 
 import com.nuvio.tv.TestPreferencesStore
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
@@ -163,8 +162,6 @@ class WatchProgressRepositoryLocalAniListReadsTest {
         val ownership = FakeAniListOwnership(aniListReadRouting)
 
         val progressPreferences = WatchProgressPreferences(factory, profileManager)
-        val authManager = mockk<AuthManager>(relaxed = true)
-        every { authManager.isAuthenticated } returns false
         val layoutPreferences = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true)
         every { layoutPreferences.nextUpFromFurthestEpisode } returns MutableStateFlow(false)
 
@@ -172,16 +169,12 @@ class WatchProgressRepositoryLocalAniListReadsTest {
             WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
                 watchProgressSettingsDataStore = layoutPreferences,
-                watchProgressSyncService = mockk(relaxed = true),
                 watchedItemsPreferences = watchedPreferences,
-                watchedItemsSyncService = mockk(relaxed = true),
-                authManager = authManager,
                 metaRepository = mockk(relaxed = true),
                 tmdbService = mockk(relaxed = true),
                 profileManager = profileManager,
                 trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniList)),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-                mutationStore = mockk(relaxed = true),
                 serverWatched = mockk(relaxed = true),
                 addonEventDispatcher = mockk(relaxed = true),
                 aniListOwnership = ownership

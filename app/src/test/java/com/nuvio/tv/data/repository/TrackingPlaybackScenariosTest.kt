@@ -1,10 +1,6 @@
 package com.nuvio.tv.data.repository
 
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.sync.WatchProgressSyncService
-import com.nuvio.tv.core.sync.WatchStateMutationStore
-import com.nuvio.tv.core.sync.WatchedItemsSyncService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
@@ -70,28 +66,24 @@ class TrackingPlaybackScenariosTest {
         val repository = WatchProgressRepositoryImpl(
             watchProgressPreferences = progressPreferences,
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
-            watchProgressSyncService = mockk<WatchProgressSyncService>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
-            watchedItemsSyncService = mockk<WatchedItemsSyncService>(relaxed = true),
-            authManager = mockk<AuthManager>(relaxed = true) { every { isAuthenticated } returns false },
             metaRepository = mockk<MetaRepository>(relaxed = true),
             tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-            mutationStore = mockk<WatchStateMutationStore>(relaxed = true),
             serverWatched = mockk(relaxed = true),
             addonEventDispatcher = mockk(relaxed = true),
             aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()
         )
 
         // Profile 1 saves its progress
-        repository.saveProgress(profile1Progress, profileId = 1, syncRemote = false)
+        repository.saveProgress(profile1Progress, profileId = 1, announce = false)
         coVerify(exactly = 1) { progressPreferences.saveProgress(profile1Progress, profileId = 1) }
 
         // Switch to Profile 2
         activeProfile.value = 2
-        repository.saveProgress(profile2Progress, profileId = 2, syncRemote = false)
+        repository.saveProgress(profile2Progress, profileId = 2, announce = false)
         coVerify(exactly = 1) { progressPreferences.saveProgress(profile2Progress, profileId = 2) }
 
         // Verify Profile 1's progress was not touched when Profile 2 saved

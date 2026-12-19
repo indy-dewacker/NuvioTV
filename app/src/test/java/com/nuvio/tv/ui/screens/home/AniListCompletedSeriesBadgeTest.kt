@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
-import android.content.Context
-import androidx.datastore.preferences.core.edit
+import com.nuvio.tv.TestPreferencesStore
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
@@ -9,12 +8,8 @@ import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
-import java.io.File
-import java.nio.file.Files
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -27,28 +22,18 @@ import org.junit.Test
  */
 class AniListCompletedSeriesBadgeTest {
 
-    private lateinit var tempDir: File
-    private lateinit var factory: ProfileDataStoreFactory
     private lateinit var holder: WatchedSeriesStateHolder
 
     @Before
     fun setUp() {
-        tempDir = Files.createTempDirectory("anilist_completed_badge_test").toFile()
-        val context = mockk<Context>(relaxed = true) {
-            every { applicationContext } returns this
-            every { filesDir } returns tempDir
-        }
+        // The holder persists on its own Dispatchers.IO scope, which a test cannot join. An on-disk
+        // store raced that write against the temp directory's deletion, and the write's
+        // AccessDeniedException leaked into the next coroutine test (LibrarySortingTest) as
+        // UncaughtExceptionsBeforeTest. An in-memory store has no file to lose.
+        val store = TestPreferencesStore()
+        val factory = mockk<ProfileDataStoreFactory> { every { get(any(), any()) } returns store }
         val profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
-        factory = ProfileDataStoreFactory(context)
         holder = WatchedSeriesStateHolder(factory, profileManager)
-    }
-
-    @After
-    fun tearDown() {
-        // The holder persists in the background: an edit queued on its store runs after its writes,
-        // so the directory is not deleted under one.
-        runBlocking { factory.get(1, "watched_series_cache").edit { } }
-        tempDir.deleteRecursively()
     }
 
     @Test
