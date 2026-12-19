@@ -53,7 +53,6 @@ import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import com.nuvio.tv.data.local.StartupAuthNotice
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -428,28 +427,6 @@ fun HomeScreen(
                 contentAlignment = Alignment.Center
             ) {
                 LoadingIndicator()
-            }
-        }
-
-        val startupAuthNotice = uiState.startupAuthNotice
-        if (startupAuthNotice != null) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = NuvioTheme.spacing.xl)
-                    .background(
-                        color = Color(0xFF5A1C1C),
-                        shape = RoundedCornerShape(10.dp)
-                    )
-                    .padding(horizontal = 18.dp, vertical = 10.dp)
-            ) {
-                Text(
-                    text = when (startupAuthNotice) {
-                        StartupAuthNotice.NUVIO -> stringResource(R.string.auth_notice_nuvio_logged_out)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = NuvioTheme.colors.TextPrimary
-                )
             }
         }
     }

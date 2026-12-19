@@ -142,7 +142,6 @@ class AniListCompletedBadgeWithoutMetaTest {
             playerSettingsDataStore = mockk(relaxed = true),
             tmdbSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = mockk(relaxed = true),
-            authSessionNoticeDataStore = mockk(relaxed = true),
             tmdbService = mockk(relaxed = true),
             tmdbMetadataService = mockk(relaxed = true),
             imdbEpisodeRatingsRepository = mockk(relaxed = true),

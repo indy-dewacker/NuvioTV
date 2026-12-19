@@ -839,7 +839,6 @@
     <string name="web_import_expected_array">Tikėtasi JSON kolekcijų masyvo</string>
     <string name="web_import_empty_array">Tuščias masyvas: kolekcijų nerasta</string>
     <string name="web_import_invalid_json">Netinkamas JSON</string>
-    <string name="auth_notice_nuvio_logged_out">Atsijungėte nuo „Nuvio“. Prisijunkite dar kartą.</string>
     <string name="cw_next_up_short">Kitas</string>
     <string name="cw_new_episode">Nauja serija</string>
     <string name="cw_new_episode_short">Nauja</string>

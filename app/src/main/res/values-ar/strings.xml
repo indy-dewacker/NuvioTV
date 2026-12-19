@@ -98,7 +98,6 @@
     <!-- HomeScreen -->
     <string name="home_no_addons">لا توجد إضافات مثبتة. أضف واحدة للبدء.</string>
     <string name="home_no_catalog_addons">لا توجد إضافات قوائم مثبتة. ثبّت إضافة قوائم لعرض المحتوى.</string>
-    <string name="auth_notice_nuvio_logged_out">تم تسجيل خروجك من Nuvio. سجّل الدخول مرة أخرى.</string>
     <string name="error_generic">حدث خطأ</string>
 
     <!-- ErrorState -->

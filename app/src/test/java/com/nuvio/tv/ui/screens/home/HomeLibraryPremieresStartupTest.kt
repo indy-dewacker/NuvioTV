@@ -200,7 +200,6 @@ class HomeLibraryPremieresStartupTest {
             playerSettingsDataStore = mockk(relaxed = true),
             tmdbSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = watchProgressSettingsDataStore,
-            authSessionNoticeDataStore = mockk(relaxed = true),
             tmdbService = mockk(relaxed = true),
             tmdbMetadataService = mockk(relaxed = true),
             imdbEpisodeRatingsRepository = mockk(relaxed = true),

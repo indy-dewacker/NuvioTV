@@ -88,8 +88,7 @@ class ProfileManager @Inject constructor(
         name: String,
         avatarColorHex: String,
         usesPrimaryAddons: Boolean = false,
-        usesPrimaryPlugins: Boolean = false,
-        avatarId: String? = null
+        usesPrimaryPlugins: Boolean = false
     ): UserProfile? {
         val current = profiles.value
         if (current.size >= MAX_PROFILES) return null
@@ -102,8 +101,7 @@ class ProfileManager @Inject constructor(
             name = name.trim().ifEmpty { context.getString(R.string.profile_default_name, nextId) },
             avatarColorHex = avatarColorHex,
             usesPrimaryAddons = usesPrimaryAddons,
-            usesPrimaryPlugins = usesPrimaryPlugins,
-            avatarId = avatarId
+            usesPrimaryPlugins = usesPrimaryPlugins
         )
         factory.markProfileCreated(nextId)
         profileDataStore.upsertProfile(profile)
@@ -117,19 +115,6 @@ class ProfileManager @Inject constructor(
         removeLocalProfileData(id)
         profileDataStore.deleteProfile(id)
         return true
-    }
-
-    /**
-     * Replaces the profile list with the account's list from the server. Profiles missing from it
-     * were deleted on another device, so their local data goes too: profile ids are reused, and
-     * the next profile created with the same id would otherwise inherit it.
-     */
-    suspend fun replaceAllProfiles(remoteProfiles: List<UserProfile>) {
-        val previousIds = profileDataStore.profilesList.first().map { it.id }.toSet()
-        profileDataStore.replaceAllProfiles(remoteProfiles)
-        val remoteIds = remoteProfiles.map { it.id }.toSet()
-        (previousIds - remoteIds).forEach { id -> removeLocalProfileData(id) }
-        (remoteIds - previousIds).forEach { id -> factory.markProfileCreated(id) }
     }
 
     private suspend fun removeLocalProfileData(id: Int) {

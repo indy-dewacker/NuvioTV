@@ -30,7 +30,7 @@ class ProfileSelectionViewModelLocalTest {
         every { profiles } returns storedProfiles
         every { activeProfileId } returns MutableStateFlow(1)
         every { canCreateProfile } returns true
-        coEvery { createProfile(any(), any(), any(), any(), any()) } answers {
+        coEvery { createProfile(any(), any(), any(), any()) } answers {
             UserProfile(2, firstArg(), secondArg()).also { storedProfiles.value = storedProfiles.value + it }
         }
         coEvery { updateProfile(any()) } answers {

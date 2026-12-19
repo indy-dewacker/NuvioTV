@@ -95,7 +95,6 @@
     <string name="web_import_invalid_json">ভুল JSON</string>
     <string name="home_no_addons">কোনো অ্যাডন ইনস্টল করা নেই। শুরু করতে একটি যোগ করুন।</string>
     <string name="home_no_catalog_addons">কোনো ক্যাটালগ অ্যাডন ইনস্টল করা নেই। কন্টেন্ট দেখতে একটি ক্যাটালগ অ্যাডন ইনস্টল করুন।</string>
-    <string name="auth_notice_nuvio_logged_out">আপনি Nuvio থেকে সাইন আউট হয়েছেন। অনুগ্রহ করে আবার সাইন ইন করুন।</string>
     <string name="error_generic">একটি সমস্যা হয়েছে</string>
     <string name="action_retry">আবার চেষ্টা করুন</string>
     <string name="error_state_generic_issue">কিছু একটা ভুল হয়েছে।</string>

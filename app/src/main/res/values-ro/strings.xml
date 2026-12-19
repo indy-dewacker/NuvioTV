@@ -97,7 +97,6 @@
 
     <string name="home_no_addons">Niciun addon instalat. Adaugă unul pentru a începe.</string>
     <string name="home_no_catalog_addons">Niciun addon de catalog instalat. Instalează un addon de catalog pentru a vedea conținut.</string>
-    <string name="auth_notice_nuvio_logged_out">Ai fost deconectat de la Nuvio. Conectează-te din nou.</string>
     <string name="error_generic">A apărut o eroare</string>
 
     <string name="action_retry">Reîncearcă</string>
