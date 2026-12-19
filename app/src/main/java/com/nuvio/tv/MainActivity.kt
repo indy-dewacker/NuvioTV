@@ -169,6 +169,7 @@ import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.navigation.LocalNavViewModelStoreOwner
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.routeOrHomeIfRemoved
 import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
 import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
@@ -1415,7 +1416,7 @@ private fun LegacySidebarScaffold(
                                         navigateToDrawerRoute(
                                             navController = navController,
                                             currentRoute = currentRoute,
-                                            targetRoute = item.route
+                                            requestedRoute = item.route
                                         )
                                         drawerState.setValue(DrawerValue.Closed)
                                         pendingContentFocusTransfer = currentRoute == item.route
@@ -1997,7 +1998,7 @@ private fun ModernSidebarScaffold(
                             navigateToDrawerRoute(
                                 navController = navController,
                                 currentRoute = currentRoute,
-                                targetRoute = targetRoute
+                                requestedRoute = targetRoute
                             )
                             pendingSidebarFocusRequest = false
                             isSidebarExpanded = false
@@ -2159,8 +2160,9 @@ private fun CollapsedSidebarPill(
 private fun navigateToDrawerRoute(
     navController: NavHostController,
     currentRoute: String?,
-    targetRoute: String
+    requestedRoute: String
 ) {
+    val targetRoute = routeOrHomeIfRemoved(requestedRoute)
     if (currentRoute == targetRoute) {
         if (targetRoute == Screen.Home.route) {
             // Scroll Home to top by clearing saved focus/scroll state on the ViewModel.

@@ -190,3 +190,13 @@ sealed class Screen(val route: String) {
 
     data object ProfileSelection : Screen("profile_selection")
 }
+
+private val removedRoutePrefixes = listOf("tmdb_settings", "tmdb_entity_browse")
+
+/** True for a saved or deep-linked route of a screen that no longer exists (TMDB settings, TMDB entity browse). */
+internal fun isRemovedRoute(route: String?): Boolean =
+    route != null && removedRoutePrefixes.any { route == it || route.startsWith("$it/") || route.startsWith("$it?") }
+
+/** Maps a route of a removed screen to Home; every other route is returned unchanged. */
+internal fun routeOrHomeIfRemoved(route: String): String =
+    if (isRemovedRoute(route)) Screen.Home.route else route

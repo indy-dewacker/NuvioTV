@@ -61,6 +61,12 @@ class SettingsStructureTest {
     }
 
     @Test
+    fun `no layout section is left for custom posters in either mode`() {
+        assertFalse(LayoutSection.entries.any { it.name.contains("CUSTOM_POSTER") })
+        assertFalse(visibleLayoutSections(essentialMode = true, focusedPosterHasOptions = true).any { it.name.contains("POSTER_") && it.name != "POSTER_CARD" })
+    }
+
+    @Test
     fun `essential layout only offers the home layout`() {
         assertEquals(
             listOf(LayoutSection.HOME_LAYOUT),

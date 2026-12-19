@@ -92,9 +92,8 @@ internal fun DetailChildHost(
 
     LaunchedEffect(Unit) {
         childNav.popBackStack(DETAIL_CHILD_IDLE, inclusive = false)
-        applyNestedDetailCap(savedChildRoutes).forEach { route ->
-            // A saved route of a removed screen (e.g. TMDB entity browse) has no destination; skip it.
-            runCatching { childNav.navigate(route) }
+        applyNestedDetailCap(savedChildRoutes).filterNot(::isRemovedRoute).forEach { route ->
+            childNav.navigate(route)
         }
         childRoutesRestored = true
     }
