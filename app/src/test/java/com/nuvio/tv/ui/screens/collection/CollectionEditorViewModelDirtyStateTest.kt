@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.Collection
@@ -83,8 +82,7 @@ class CollectionEditorViewModelDirtyStateTest {
                         mapOf("collectionId" to (existing?.id ?: ""))
                     ),
                     collectionsDataStore = store,
-                    addonRepository = addonRepository,
-                    tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true)
+                    addonRepository = addonRepository
                 ) as T
             }
         })[CollectionEditorViewModel::class.java]

@@ -136,19 +136,13 @@ fun FolderDetailScreen(
     }
 
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
-    val onNavigateToDetailWithTrailer = remember(onNavigateToDetail, viewModel) {
-        { itemId: String, itemType: String, addonBaseUrl: String ->
-            viewModel.beginTrailerHandoff(itemId)
-            onNavigateToDetail(itemId, itemType, addonBaseUrl)
-        }
-    }
 
     if (uiState.viewMode == FolderViewMode.FOLLOW_LAYOUT) {
         FollowLayoutContent(
             uiState = uiState,
             focusState = followLayoutFocusState,
             tabFocusState = tabFocusStates[uiState.selectedTabIndex] ?: FolderDetailGridFocusState(),
-            onNavigateToDetail = onNavigateToDetailWithTrailer,
+            onNavigateToDetail = onNavigateToDetail,
             onLoadMoreCatalog = viewModel::loadMoreForCatalog,
             onSelectTab = viewModel::selectTab,
             onLoadMoreForSelectedTab = { viewModel.loadMoreItems(viewModel.uiState.value.selectedTabIndex) },
@@ -162,11 +156,6 @@ fun FolderDetailScreen(
                     verticalScrollOffset = verticalOffset,
                     focusedItemKey = focusedItemKey
                 )
-            },
-            onItemFocus = viewModel::onItemFocused,
-            onPreloadAdjacentItem = viewModel::preloadAdjacentItem,
-            onCatalogItemLongPress = { item, addonBaseUrl ->
-                viewModel.posterOptions.show(item, addonBaseUrl)
             },
             scrollToTopTrigger = scrollToTopTrigger
         )
@@ -192,9 +181,6 @@ fun FolderDetailScreen(
                             verticalScrollOffset = verticalOffset,
                             focusedItemKey = focusedItemKey
                         )
-                    },
-                    onItemLongPress = { item, addonBaseUrl ->
-                        viewModel.posterOptions.show(item, addonBaseUrl)
                     }
                 )
                 FolderViewMode.ROWS -> {
@@ -208,25 +194,12 @@ fun FolderDetailScreen(
                         onSaveFocusState = { vi, vo, rk, ikm, m, ma, ri, ii ->
                             viewModel.saveRowsFocusState(vi, vo, rk, ikm, m, ma, ri, ii)
                         },
-                        onItemFocus = viewModel::onItemFocused,
-                        onItemLongPress = { item, addonBaseUrl ->
-                            viewModel.posterOptions.show(item, addonBaseUrl)
-                        }
                     )
                 }
                 FolderViewMode.FOLLOW_LAYOUT -> {} // handled above
             }
         }
     }
-
-    val posterOptionsState by viewModel.posterOptions.state.collectAsStateWithLifecycle()
-    com.nuvio.tv.ui.components.posteroptions.PosterOptionsHost(
-        state = posterOptionsState,
-        controller = viewModel.posterOptions,
-        onNavigateToDetail = { id, type, addonBaseUrl ->
-            onNavigateToDetail(id, type, addonBaseUrl)
-        }
-    )
 }
 
 @Composable
@@ -617,11 +590,7 @@ private fun RowsContent(
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     focusedPosterBackdropExpandEnabled: Boolean = false,
-    focusedPosterBackdropExpandDelaySeconds: Int = 3,
-    focusedPosterBackdropTrailerEnabled: Boolean = false,
-    focusedPosterBackdropTrailerMuted: Boolean = true,
-    trailerPreviewUrls: Map<String, String> = emptyMap(),
-    trailerPreviewAudioUrls: Map<String, String> = emptyMap()
+    focusedPosterBackdropExpandDelaySeconds: Int = 3
 ) {
     val sourceTabs = uiState.tabs.filter { tab ->
         if (tab.isAllTab) return@filter false
@@ -918,9 +887,6 @@ private fun FollowLayoutContent(
     onItemFocus: (MetaPreview) -> Unit = {},
     onPreloadAdjacentItem: (MetaPreview) -> Unit = {},
     onCatalogItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
-    trailerPreviewUrls: Map<String, String> = emptyMap(),
-    trailerPreviewAudioUrls: Map<String, String> = emptyMap(),
-    onRequestTrailerPreview: (String, String, String?, String) -> Unit = { _, _, _, _ -> },
     scrollToTopTrigger: Int = 0
 ) {
     val homeState = uiState.followLayoutHomeState
