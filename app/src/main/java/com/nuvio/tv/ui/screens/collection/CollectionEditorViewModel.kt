@@ -5,10 +5,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
-import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import dagger.hilt.android.qualifiers.ApplicationContext
-import com.nuvio.tv.data.remote.api.TmdbCollectionSearchResult
-import com.nuvio.tv.data.remote.api.TmdbCompanySearchResult
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.catalogTypesMatch
@@ -19,11 +16,6 @@ import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.CollectionSource
 import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.domain.model.TmdbCollectionFilters
-import com.nuvio.tv.domain.model.TmdbCollectionMediaType
-import com.nuvio.tv.domain.model.TmdbCollectionSort
-import com.nuvio.tv.domain.model.TmdbCollectionSource
-import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -67,18 +59,6 @@ data class CollectionEditorUiState(
     val editingFolder: CollectionFolder? = null,
     val showFolderEditor: Boolean = false,
     val showCatalogPicker: Boolean = false,
-    val showTmdbSourcePicker: Boolean = false,
-    val editingTmdbSourceIndex: Int? = null,
-    val tmdbBuilderMode: TmdbBuilderMode = TmdbBuilderMode.PRESETS,
-    val tmdbInput: String = "",
-    val tmdbTitleInput: String = "",
-    val tmdbMediaType: TmdbCollectionMediaType = TmdbCollectionMediaType.MOVIE,
-    val tmdbMediaBoth: Boolean = false,
-    val tmdbSortBy: String = TmdbCollectionSort.POPULAR_DESC.value,
-    val tmdbFilters: TmdbCollectionFilters = TmdbCollectionFilters(),
-    val tmdbCompanyResults: List<TmdbCompanySearchResult> = emptyList(),
-    val tmdbCollectionResults: List<TmdbCollectionSearchResult> = emptyList(),
-    val tmdbSearchError: String? = null,
     val genrePickerSourceIndex: Int? = null,
     val showEmojiPicker: Boolean = false,
     val movingFolderKey: String? = null,
@@ -134,29 +114,12 @@ data class AddonCatalogInfo(
     val addonName: String
 )
 
-enum class TmdbBuilderMode {
-    PRESETS,
-    LIST,
-    PRODUCTION,
-    NETWORK,
-    COLLECTION,
-    PERSON,
-    DIRECTOR,
-    DISCOVER
-}
-
-data class TmdbPresetSource(
-    val title: String,
-    val source: TmdbCollectionSource
-)
-
 @HiltViewModel
 class CollectionEditorViewModel @Inject constructor(
     @ApplicationContext private val appContext: Context,
     savedStateHandle: SavedStateHandle,
     private val collectionsDataStore: CollectionsDataStore,
-    private val addonRepository: AddonRepository,
-    private val tmdbCollectionSourceResolver: TmdbCollectionSourceResolver
+    private val addonRepository: AddonRepository
 ) : ViewModel() {
 
     private val collectionIdArg: String = savedStateHandle["collectionId"] ?: ""
@@ -589,387 +552,6 @@ class CollectionEditorViewModel @Inject constructor(
         _uiState.update { it.copy(showCatalogPicker = false) }
     }
 
-    fun showTmdbSourcePicker() {
-        _uiState.update {
-            it.copy(
-                showTmdbSourcePicker = true,
-                editingTmdbSourceIndex = null,
-                genrePickerSourceIndex = null,
-                tmdbBuilderMode = TmdbBuilderMode.PRESETS,
-                tmdbInput = "",
-                tmdbTitleInput = "",
-                tmdbMediaType = TmdbCollectionMediaType.MOVIE,
-                tmdbMediaBoth = false,
-                tmdbSortBy = TmdbCollectionSort.POPULAR_DESC.value,
-                tmdbFilters = TmdbCollectionFilters(),
-                tmdbCompanyResults = emptyList(),
-                tmdbCollectionResults = emptyList(),
-                tmdbSearchError = null
-            )
-        }
-    }
-
-    fun hideTmdbSourcePicker() {
-        _uiState.update { it.copy(showTmdbSourcePicker = false, editingTmdbSourceIndex = null, tmdbSearchError = null) }
-    }
-
-    fun editTmdbSource(index: Int) {
-        _uiState.update { state ->
-            val folder = state.editingFolder ?: return@update state
-            val source = folder.sources.getOrNull(index) as? TmdbCollectionSource ?: return@update state
-            state.copy(
-                showTmdbSourcePicker = true,
-                editingTmdbSourceIndex = index,
-                genrePickerSourceIndex = null,
-                tmdbBuilderMode = source.sourceType.toBuilderMode(),
-                tmdbInput = source.tmdbId?.toString().orEmpty(),
-                tmdbTitleInput = source.title,
-                tmdbMediaType = source.mediaType,
-                tmdbMediaBoth = false,
-                tmdbSortBy = source.sortBy,
-                tmdbFilters = source.filters,
-                tmdbCompanyResults = emptyList(),
-                tmdbCollectionResults = emptyList(),
-                tmdbSearchError = null
-            )
-        }
-    }
-
-    fun setTmdbBuilderMode(mode: TmdbBuilderMode) {
-        _uiState.update {
-            val mediaType = when (mode) {
-                TmdbBuilderMode.NETWORK -> TmdbCollectionMediaType.TV
-                else -> TmdbCollectionMediaType.MOVIE
-            }
-            val sortBy = when (mode) {
-                TmdbBuilderMode.LIST,
-                TmdbBuilderMode.COLLECTION -> TmdbCollectionSort.ORIGINAL.value
-                else -> TmdbCollectionSort.POPULAR_DESC.value
-            }
-            it.copy(
-                tmdbBuilderMode = mode,
-                tmdbInput = "",
-                tmdbTitleInput = "",
-                tmdbMediaType = mediaType,
-                tmdbMediaBoth = false,
-                tmdbSortBy = sortBy,
-                tmdbCompanyResults = emptyList(),
-                tmdbCollectionResults = emptyList(),
-                tmdbSearchError = null
-            )
-        }
-    }
-
-    fun setTmdbInput(value: String) {
-        _uiState.update { it.copy(tmdbInput = value) }
-    }
-
-    fun setTmdbTitleInput(value: String) {
-        _uiState.update { it.copy(tmdbTitleInput = value) }
-    }
-
-    fun setTmdbMediaType(mediaType: TmdbCollectionMediaType) {
-        _uiState.update { it.copy(tmdbMediaType = mediaType, tmdbMediaBoth = false) }
-    }
-
-    fun setTmdbMediaBoth(enabled: Boolean) {
-        _uiState.update { it.copy(tmdbMediaBoth = enabled, tmdbMediaType = TmdbCollectionMediaType.MOVIE) }
-    }
-
-    fun setTmdbSortBy(sortBy: String) {
-        _uiState.update { it.copy(tmdbSortBy = sortBy) }
-    }
-
-    fun setTmdbFilters(filters: TmdbCollectionFilters) {
-        _uiState.update { it.copy(tmdbFilters = filters) }
-    }
-
-    fun searchTmdbCompanies() {
-        val query = _uiState.value.tmdbInput.trim()
-        if (query.isBlank()) return
-        viewModelScope.launch {
-            val results = runCatching { tmdbCollectionSourceResolver.searchCompanies(query) }
-            _uiState.update {
-                it.copy(
-                    tmdbCompanyResults = results.getOrDefault(emptyList()),
-                    tmdbSearchError = results.exceptionOrNull()?.message
-                )
-            }
-        }
-    }
-
-    fun searchTmdbCollections() {
-        val query = _uiState.value.tmdbInput.trim()
-        if (query.isBlank()) return
-        viewModelScope.launch {
-            val results = runCatching { tmdbCollectionSourceResolver.searchCollections(query) }
-            _uiState.update {
-                it.copy(
-                    tmdbCollectionResults = results.getOrDefault(emptyList()),
-                    tmdbSearchError = results.exceptionOrNull()?.message
-                )
-            }
-        }
-    }
-
-    fun addTmdbSource(source: TmdbCollectionSource) {
-        if (source.tmdbId != null && source.sourceType in coverMetadataSourceTypes) {
-            viewModelScope.launch {
-                val metadata = runCatching { importMetadataFor(source.sourceType, source.tmdbId) }
-                val resolved = metadata.getOrNull()
-                addTmdbSourceToFolder(
-                    source = if (source.title.isBlank()) source.copy(title = resolved?.title.orEmpty()) else source,
-                    coverImageUrl = resolved?.coverImageUrl
-                )
-            }
-            return
-        }
-        addTmdbSourceToFolder(source)
-    }
-
-    fun addTmdbSources(sources: List<TmdbCollectionSource>) {
-        val metadataSource = sources.firstOrNull { it.tmdbId != null && it.sourceType in coverMetadataSourceTypes }
-        if (metadataSource != null) {
-            viewModelScope.launch {
-                val metadata = runCatching { importMetadataFor(metadataSource.sourceType, metadataSource.tmdbId!!) }
-                val resolved = metadata.getOrNull()
-                addTmdbSourcesToFolder(sources, resolved?.coverImageUrl)
-            }
-            return
-        }
-        addTmdbSourcesToFolder(sources)
-    }
-
-    private fun addTmdbSourceToFolder(source: TmdbCollectionSource, coverImageUrl: String? = null) {
-        addTmdbSourcesToFolder(listOf(source), coverImageUrl)
-    }
-
-    private fun addTmdbSourcesToFolder(sources: List<TmdbCollectionSource>, coverImageUrl: String? = null) {
-        _uiState.update { state ->
-            val folder = state.editingFolder ?: return@update state
-            val editingIndex = state.editingTmdbSourceIndex
-            val newSources = sources.filterIndexed { sourceIndex, source ->
-                folder.sources.noneIndexed { existingIndex, existing ->
-                    existing == source && (editingIndex == null || existingIndex != editingIndex || sourceIndex > 0)
-                }
-            }
-            if (newSources.isEmpty()) return@update state
-            val shouldApplyCover = newSources.any { it.sourceType in coverMetadataSourceTypes } &&
-                !coverImageUrl.isNullOrBlank() &&
-                folder.coverImageUrl.isNullOrBlank()
-            val updatedSources = if (
-                editingIndex != null &&
-                editingIndex in folder.sources.indices &&
-                folder.sources[editingIndex] is TmdbCollectionSource
-            ) {
-                folder.sources.toMutableList().also {
-                    it.removeAt(editingIndex)
-                    it.addAll(editingIndex, newSources)
-                }
-            } else {
-                folder.sources + newSources
-            }
-            val updatedFolder = if (shouldApplyCover) {
-                folder.copy(
-                    sources = updatedSources,
-                    coverImageUrl = coverImageUrl,
-                    coverEmoji = null
-                )
-            } else {
-                folder.copy(sources = updatedSources)
-            }
-            state.copy(
-                editingFolder = updatedFolder,
-                showTmdbSourcePicker = false,
-                editingTmdbSourceIndex = null,
-                tmdbInput = "",
-                tmdbTitleInput = "",
-                tmdbSearchError = null
-            )
-        }
-    }
-
-    fun addTmdbSourceFromInput() {
-        val state = _uiState.value
-        val mode = state.tmdbBuilderMode
-        val id = tmdbCollectionSourceResolver.parseTmdbId(state.tmdbInput)
-        val title = state.tmdbTitleInput.ifBlank {
-            when (mode) {
-                TmdbBuilderMode.LIST -> "${string(R.string.collections_editor_tmdb_default_list)} ${id ?: ""}".trim()
-                TmdbBuilderMode.NETWORK -> "${string(R.string.collections_editor_tmdb_default_network)} ${id ?: ""}".trim()
-                TmdbBuilderMode.COLLECTION -> "${string(R.string.collections_editor_tmdb_collection)} ${id ?: ""}".trim()
-                TmdbBuilderMode.PRODUCTION -> "${string(R.string.collections_editor_tmdb_default_production)} ${id ?: ""}".trim()
-                TmdbBuilderMode.PERSON -> "${string(R.string.collections_editor_tmdb_person_credits)} ${id ?: ""}".trim()
-                TmdbBuilderMode.DIRECTOR -> "${string(R.string.collections_editor_tmdb_director_credits)} ${id ?: ""}".trim()
-                else -> string(R.string.collections_editor_tmdb_default_discover)
-            }
-        }
-        val sourceType = when (mode) {
-            TmdbBuilderMode.LIST -> TmdbCollectionSourceType.LIST
-            TmdbBuilderMode.NETWORK -> TmdbCollectionSourceType.NETWORK
-            TmdbBuilderMode.COLLECTION -> TmdbCollectionSourceType.COLLECTION
-            TmdbBuilderMode.PRODUCTION -> TmdbCollectionSourceType.COMPANY
-            TmdbBuilderMode.PERSON -> TmdbCollectionSourceType.PERSON
-            TmdbBuilderMode.DIRECTOR -> TmdbCollectionSourceType.DIRECTOR
-            else -> TmdbCollectionSourceType.DISCOVER
-        }
-        if (sourceType != TmdbCollectionSourceType.DISCOVER && id == null) {
-            _uiState.update { it.copy(tmdbSearchError = string(R.string.collections_editor_error_valid_tmdb_id_or_url)) }
-            return
-        }
-        val mediaType = when (sourceType) {
-            TmdbCollectionSourceType.NETWORK -> TmdbCollectionMediaType.TV
-            TmdbCollectionSourceType.COLLECTION,
-            TmdbCollectionSourceType.LIST -> TmdbCollectionMediaType.MOVIE
-            TmdbCollectionSourceType.PERSON,
-            TmdbCollectionSourceType.DIRECTOR,
-            TmdbCollectionSourceType.COMPANY,
-            TmdbCollectionSourceType.DISCOVER -> state.tmdbMediaType
-        }
-        val mediaTypes = selectedMediaTypes(state, sourceType)
-        if (sourceType == TmdbCollectionSourceType.LIST || sourceType == TmdbCollectionSourceType.COLLECTION) {
-            viewModelScope.launch {
-                val metadata = runCatching {
-                    if (sourceType == TmdbCollectionSourceType.LIST) {
-                        tmdbCollectionSourceResolver.listImportMetadata(id!!)
-                    } else {
-                        tmdbCollectionSourceResolver.collectionImportMetadata(id!!)
-                    }
-                }
-                val resolved = metadata.getOrNull()
-                if (metadata.isFailure) {
-                    _uiState.update {
-                        it.copy(
-                            tmdbSearchError = metadata.exceptionOrNull()?.message
-                                ?: string(R.string.collections_editor_error_load_tmdb_source)
-                        )
-                    }
-                    return@launch
-                }
-                addTmdbSourceToFolder(
-                    source = TmdbCollectionSource(
-                        sourceType = sourceType,
-                        title = state.tmdbTitleInput.ifBlank { resolved?.title ?: title },
-                        tmdbId = id,
-                        mediaType = mediaType,
-                        sortBy = state.tmdbSortBy,
-                        filters = state.tmdbFilters
-                    ),
-                    coverImageUrl = resolved?.coverImageUrl
-                )
-            }
-            return
-        }
-        addTmdbSources(
-            mediaTypes.map { type ->
-                TmdbCollectionSource(
-                    sourceType = sourceType,
-                    title = titleForMedia(title, type, addSuffix = mediaTypes.size > 1),
-                    tmdbId = id,
-                    mediaType = type,
-                    sortBy = state.tmdbSortBy,
-                    filters = state.tmdbFilters
-                )
-            }
-        )
-    }
-
-    fun addDiscoverSource() {
-        val state = _uiState.value
-        val baseTitle = state.tmdbTitleInput.ifBlank { string(R.string.collections_editor_tmdb_default_discover) }
-        val mediaTypes = selectedMediaTypes(state, TmdbCollectionSourceType.DISCOVER)
-        addTmdbSourcesToFolder(
-            mediaTypes.map { mediaType ->
-                TmdbCollectionSource(
-                    sourceType = TmdbCollectionSourceType.DISCOVER,
-                    title = titleForMedia(baseTitle, mediaType, addSuffix = mediaTypes.size > 1),
-                    mediaType = mediaType,
-                    sortBy = state.tmdbSortBy,
-                    filters = state.tmdbFilters
-                )
-            }
-        )
-    }
-
-    private fun selectedMediaTypes(
-        state: CollectionEditorUiState,
-        sourceType: TmdbCollectionSourceType
-    ): List<TmdbCollectionMediaType> {
-        return when (sourceType) {
-            TmdbCollectionSourceType.COMPANY,
-            TmdbCollectionSourceType.PERSON,
-            TmdbCollectionSourceType.DIRECTOR,
-            TmdbCollectionSourceType.DISCOVER -> if (state.tmdbMediaBoth) {
-                listOf(TmdbCollectionMediaType.MOVIE, TmdbCollectionMediaType.TV)
-            } else {
-                listOf(state.tmdbMediaType)
-            }
-            TmdbCollectionSourceType.NETWORK -> listOf(TmdbCollectionMediaType.TV)
-            TmdbCollectionSourceType.COLLECTION,
-            TmdbCollectionSourceType.LIST -> listOf(TmdbCollectionMediaType.MOVIE)
-        }
-    }
-
-    private fun titleForMedia(title: String, mediaType: TmdbCollectionMediaType, addSuffix: Boolean): String {
-        if (!addSuffix) return title
-        val suffix = when (mediaType) {
-            TmdbCollectionMediaType.MOVIE -> string(R.string.type_movies)
-            TmdbCollectionMediaType.TV -> string(R.string.type_series_plural)
-        }
-        return "$title $suffix"
-    }
-
-    private fun TmdbCollectionSourceType.toBuilderMode(): TmdbBuilderMode {
-        return when (this) {
-            TmdbCollectionSourceType.LIST -> TmdbBuilderMode.LIST
-            TmdbCollectionSourceType.COLLECTION -> TmdbBuilderMode.COLLECTION
-            TmdbCollectionSourceType.COMPANY -> TmdbBuilderMode.PRODUCTION
-            TmdbCollectionSourceType.NETWORK -> TmdbBuilderMode.NETWORK
-            TmdbCollectionSourceType.PERSON -> TmdbBuilderMode.PERSON
-            TmdbCollectionSourceType.DIRECTOR -> TmdbBuilderMode.DIRECTOR
-            TmdbCollectionSourceType.DISCOVER -> TmdbBuilderMode.DISCOVER
-        }
-    }
-
-    private inline fun List<CollectionSource>.noneIndexed(predicate: (Int, CollectionSource) -> Boolean): Boolean {
-        forEachIndexed { index, source ->
-            if (predicate(index, source)) return false
-        }
-        return true
-    }
-
-    private suspend fun importMetadataFor(sourceType: TmdbCollectionSourceType, id: Int) = when (sourceType) {
-        TmdbCollectionSourceType.COLLECTION -> tmdbCollectionSourceResolver.collectionImportMetadata(id)
-        TmdbCollectionSourceType.COMPANY -> tmdbCollectionSourceResolver.companyImportMetadata(id)
-        TmdbCollectionSourceType.NETWORK -> tmdbCollectionSourceResolver.networkImportMetadata(id)
-        TmdbCollectionSourceType.PERSON,
-        TmdbCollectionSourceType.DIRECTOR -> tmdbCollectionSourceResolver.personImportMetadata(id)
-        TmdbCollectionSourceType.LIST -> tmdbCollectionSourceResolver.listImportMetadata(id)
-        TmdbCollectionSourceType.DISCOVER -> null
-    }
-
-    private val coverMetadataSourceTypes = setOf(
-        TmdbCollectionSourceType.COLLECTION,
-        TmdbCollectionSourceType.COMPANY,
-        TmdbCollectionSourceType.NETWORK,
-        TmdbCollectionSourceType.PERSON,
-        TmdbCollectionSourceType.DIRECTOR
-    )
-
-    fun tmdbPresets(): List<TmdbPresetSource> = listOf(
-        TmdbPresetSource("Marvel Studios", TmdbCollectionSource(TmdbCollectionSourceType.COMPANY, "Marvel Studios", 420, TmdbCollectionMediaType.MOVIE)),
-        TmdbPresetSource("Walt Disney Pictures", TmdbCollectionSource(TmdbCollectionSourceType.COMPANY, "Walt Disney Pictures", 2, TmdbCollectionMediaType.MOVIE)),
-        TmdbPresetSource("Pixar", TmdbCollectionSource(TmdbCollectionSourceType.COMPANY, "Pixar", 3, TmdbCollectionMediaType.MOVIE)),
-        TmdbPresetSource("Lucasfilm", TmdbCollectionSource(TmdbCollectionSourceType.COMPANY, "Lucasfilm", 1, TmdbCollectionMediaType.MOVIE)),
-        TmdbPresetSource("Warner Bros.", TmdbCollectionSource(TmdbCollectionSourceType.COMPANY, "Warner Bros.", 174, TmdbCollectionMediaType.MOVIE)),
-        TmdbPresetSource("Netflix", TmdbCollectionSource(TmdbCollectionSourceType.NETWORK, "Netflix", 213, TmdbCollectionMediaType.TV)),
-        TmdbPresetSource("HBO", TmdbCollectionSource(TmdbCollectionSourceType.NETWORK, "HBO", 49, TmdbCollectionMediaType.TV)),
-        TmdbPresetSource("Disney+", TmdbCollectionSource(TmdbCollectionSourceType.NETWORK, "Disney+", 2739, TmdbCollectionMediaType.TV)),
-        TmdbPresetSource("Prime Video", TmdbCollectionSource(TmdbCollectionSourceType.NETWORK, "Prime Video", 1024, TmdbCollectionMediaType.TV)),
-        TmdbPresetSource("Hulu", TmdbCollectionSource(TmdbCollectionSourceType.NETWORK, "Hulu", 453, TmdbCollectionMediaType.TV)),
-        TmdbPresetSource("Apple TV+", TmdbCollectionSource(TmdbCollectionSourceType.NETWORK, "Apple TV+", 2552, TmdbCollectionMediaType.TV))
-    )
-
     fun showGenrePicker(index: Int) {
         _uiState.update { state ->
             val folder = state.editingFolder ?: return@update state
@@ -1021,7 +603,6 @@ class CollectionEditorViewModel @Inject constructor(
                 editingFolder = null,
                 initialEditingFolder = null,
                 showCatalogPicker = false,
-                showTmdbSourcePicker = false,
                 genrePickerSourceIndex = null,
                 showEmojiPicker = false,
                 movingSourceKey = null
@@ -1037,7 +618,6 @@ class CollectionEditorViewModel @Inject constructor(
                 editingFolder = null,
                 initialEditingFolder = null,
                 showCatalogPicker = false,
-                showTmdbSourcePicker = false,
                 genrePickerSourceIndex = null,
                 showEmojiPicker = false,
                 movingSourceKey = null

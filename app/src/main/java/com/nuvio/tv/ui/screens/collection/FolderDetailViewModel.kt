@@ -5,24 +5,18 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
-import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
-import com.nuvio.tv.core.util.hasNoReleaseInfo
 import com.nuvio.tv.core.util.isUnreleased
-import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.CollectionSource
 import com.nuvio.tv.domain.model.CollectionFolder
-import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.model.findCollectionCatalog
 import com.nuvio.tv.domain.model.mergeCatalogPage
@@ -41,7 +35,6 @@ import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.ui.screens.home.buildModernHomePresentation
 import com.nuvio.tv.ui.screens.home.homeItemStatusKey
 import com.nuvio.tv.domain.repository.CatalogRepository
-import com.nuvio.tv.core.poster.withCustomPosterUrls
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
@@ -56,7 +49,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -65,7 +57,6 @@ data class FolderDetailUiState(
     val collectionTitle: String = "",
     val viewMode: FolderViewMode = FolderViewMode.TABBED_GRID,
     val homeLayout: HomeLayout = HomeLayout.MODERN,
-    val homeImdbRatingsVisibility: HomeImdbRatingsVisibility = HomeImdbRatingsVisibility.SHOW_ALL,
     val posterLabelsEnabled: Boolean = true,
     val modernPosterLabelsEnabled: Boolean = false,
     val catalogAddonNameEnabled: Boolean = true,
@@ -78,10 +69,6 @@ data class FolderDetailUiState(
     val heroDescriptionAutoScrollEnabled: Boolean = false,
     val focusedPosterBackdropExpandEnabled: Boolean = false,
     val focusedPosterBackdropExpandDelaySeconds: Int = 3,
-    val focusedPosterBackdropTrailerEnabled: Boolean = false,
-    val focusedPosterBackdropTrailerMuted: Boolean = true,
-    val focusedPosterBackdropTrailerPlaybackTarget: FocusedPosterTrailerPlaybackTarget =
-        FocusedPosterTrailerPlaybackTarget.HERO_MEDIA,
     val classicFocusGradientEnabled: Boolean = false,
     val posterCardWidthDp: Int = 126,
     val posterCardHeightDp: Int = 189,
@@ -111,8 +98,6 @@ data class FolderDetailGridFocusState(
     val hasSavedFocus: Boolean = false
 )
 
-private const val TRAILER_PREVIEW_DEBOUNCE_MS = 180L
-
 @HiltViewModel
 class FolderDetailViewModel @Inject constructor(
     @ApplicationContext private val appContext: Context,
@@ -122,16 +107,7 @@ class FolderDetailViewModel @Inject constructor(
     private val catalogRepository: CatalogRepository,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val watchProgressRepository: WatchProgressRepository,
-    private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
-    private val tmdbService: com.nuvio.tv.core.tmdb.TmdbService,
-    private val tmdbMetadataService: com.nuvio.tv.core.tmdb.TmdbMetadataService,
-    private val tmdbSettingsDataStore: com.nuvio.tv.data.local.TmdbSettingsDataStore,
-    private val metaRepository: com.nuvio.tv.domain.repository.MetaRepository,
-    private val trailerService: TrailerService,
-    private val tmdbCollectionSourceResolver: TmdbCollectionSourceResolver,
-    private val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
-    private val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
-    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
+    private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder
 ) : ViewModel() {
 
     private val collectionId: String = savedStateHandle["collectionId"] ?: ""
@@ -141,37 +117,10 @@ class FolderDetailViewModel @Inject constructor(
     val uiState: StateFlow<FolderDetailUiState> = _uiState.asStateFlow()
 
     private var movieWatchedJob: Job? = null
-    private var enrichFocusJob: Job? = null
-    private val enrichedItemIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
-    private val backgroundMetaPrefetchedIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
-    private val _enrichingItemId = MutableStateFlow<String?>(null)
-    val enrichingItemId: StateFlow<String?> = _enrichingItemId.asStateFlow()
-    private val _enrichedPreviews = MutableStateFlow<Map<String, MetaPreview>>(emptyMap())
-    val enrichedPreviews: StateFlow<Map<String, MetaPreview>> = _enrichedPreviews.asStateFlow()
-    private val _trailerPreviewUrls = MutableStateFlow<Map<String, String>>(emptyMap())
-    val trailerPreviewUrls: StateFlow<Map<String, String>> = _trailerPreviewUrls.asStateFlow()
-    private val _trailerPreviewAudioUrls = MutableStateFlow<Map<String, String>>(emptyMap())
-    val trailerPreviewAudioUrls: StateFlow<Map<String, String>> = _trailerPreviewAudioUrls.asStateFlow()
-    private val trailerPreviewLoadingIds = mutableSetOf<String>()
-    private val trailerPreviewNegativeCache = mutableSetOf<String>()
-    private val trailerPreviewYoutubeKeys = mutableMapOf<String, String>()
-    private var continueTrailerInDetails = false
     private val modernCarouselRowBuildCache = ModernCarouselRowBuildCache()
-    private var activeTrailerPreviewItemId: String? = null
-    private var trailerPreviewRequestVersion: Long = 0L
-    private var trailerPreviewJob: Job? = null
-
-    /** Items for which enrichment was attempted but produced no enriched data. */
-    private val _failedEnrichmentIds = MutableStateFlow<Set<String>>(emptySet())
-    val failedEnrichmentIds: StateFlow<Set<String>> = _failedEnrichmentIds.asStateFlow()
 
     private val _scrollToTopTrigger = MutableStateFlow(0)
     val scrollToTopTrigger: StateFlow<Int> = _scrollToTopTrigger.asStateFlow()
-
-    private var adjacentItemPrefetchJob: Job? = null
-    private var pendingAdjacentPrefetchItemId: String? = null
-    private val prefetchedTmdbIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
-    private val prefetchedExternalMetaIds = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
     private val _rowsFocusState = MutableStateFlow(com.nuvio.tv.ui.screens.home.HomeScreenFocusState())
     val rowsFocusState: StateFlow<com.nuvio.tv.ui.screens.home.HomeScreenFocusState> = _rowsFocusState.asStateFlow()
@@ -183,14 +132,8 @@ class FolderDetailViewModel @Inject constructor(
     val tabFocusStates: StateFlow<Map<Int, FolderDetailGridFocusState>> = _tabFocusStates.asStateFlow()
 
     init {
-        posterOptions.bind(viewModelScope)
         loadFolder()
         observeWatchedStatusCombined()
-        viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterTrailerContinueInDetails.collect { enabled ->
-                continueTrailerInDetails = enabled
-            }
-        }
     }
 
     private fun observeWatchedStatusCombined() {
@@ -245,9 +188,9 @@ class FolderDetailViewModel @Inject constructor(
                 return@launch
             }
 
+            val addonSources = folder.sources.filterIsInstance<AddonCatalogCollectionSource>()
             val addons = addonRepository.getInstalledAddons().first().enabledAddons()
             val homeLayout = layoutPreferenceDataStore.selectedLayout.first()
-            val homeImdbRatingsVisibility = layoutPreferenceDataStore.homeImdbRatingsVisibility.first()
             val posterLabelsEnabled = layoutPreferenceDataStore.posterLabelsEnabled.first()
             val modernPosterLabelsEnabled = layoutPreferenceDataStore.modernPosterLabelsEnabled.first()
             val catalogAddonNameEnabled = layoutPreferenceDataStore.catalogAddonNameEnabled.first()
@@ -260,41 +203,30 @@ class FolderDetailViewModel @Inject constructor(
             val heroDescriptionAutoScrollEnabled = layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled.first()
             val focusedPosterBackdropExpandEnabled = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.first()
             val focusedPosterBackdropExpandDelaySeconds = layoutPreferenceDataStore.focusedPosterBackdropExpandDelaySeconds.first()
-            val focusedPosterBackdropTrailerEnabled = layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.first()
-            val focusedPosterBackdropTrailerMuted = layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted.first()
-            val focusedPosterBackdropTrailerPlaybackTarget =
-                layoutPreferenceDataStore.focusedPosterBackdropTrailerPlaybackTarget.first()
             val classicFocusGradientEnabled = layoutPreferenceDataStore.classicFocusGradientEnabled.first()
             val posterCardWidthDp = layoutPreferenceDataStore.posterCardWidthDp.first()
             val posterCardHeightDp = layoutPreferenceDataStore.posterCardHeightDp.first()
             val posterCardCornerRadiusDp = layoutPreferenceDataStore.posterCardCornerRadiusDp.first()
-            val showAll = (collection?.showAllTab ?: true) && folder.sources.size >= 2
+            val showAll = (collection?.showAllTab ?: true) && addonSources.size >= 2
 
             val viewMode = collection?.viewMode ?: FolderViewMode.TABBED_GRID
             val useShimmerPlaceholders = viewMode == FolderViewMode.FOLLOW_LAYOUT &&
                 (homeLayout == HomeLayout.MODERN || homeLayout == HomeLayout.CLASSIC)
 
-            val sourceTabs = folder.sources.map { source ->
-                val (name, typeLabel, rawType) = when (source) {
-                    is AddonCatalogCollectionSource -> {
-                        val addon = addons.find { it.id == source.addonId }
-                        val catalog = addon?.catalogs?.findCollectionCatalog(source.type, source.catalogId)
-                            ?: addon?.catalogs?.findCollectionCatalog(source.type, source.catalogId.substringBefore(","))
-                            ?: addons.firstNotNullOfOrNull { a -> a.catalogs.findCollectionCatalog(source.type, source.catalogId) }
-                        val labels = buildAddonTabLabels(source, catalog?.name)
-                        Triple(labels.first, labels.second, catalog?.apiType ?: source.type)
-                    }
-                    is TmdbCollectionSource -> Triple(source.title, buildTmdbTypeLabel(source), source.mediaType.value.toCollectionRawType())
+            val sourceTabs = addonSources.map { source ->
+                val (name, typeLabel, rawType) = run {
+                    val addon = addons.find { it.id == source.addonId }
+                    val catalog = addon?.catalogs?.findCollectionCatalog(source.type, source.catalogId)
+                        ?: addon?.catalogs?.findCollectionCatalog(source.type, source.catalogId.substringBefore(","))
+                        ?: addons.firstNotNullOfOrNull { a -> a.catalogs.findCollectionCatalog(source.type, source.catalogId) }
+                    val labels = buildAddonTabLabels(source, catalog?.name)
+                    Triple(labels.first, labels.second, catalog?.apiType ?: source.type)
                 }
                 // Generate placeholder CatalogRow with shimmer items for Modern/Classic follow-layout
                 val placeholderRow = if (useShimmerPlaceholders) {
-                    val (placeholderAddonId, placeholderCatalogId, placeholderBaseUrl) = when (source) {
-                        is AddonCatalogCollectionSource -> {
-                            val baseUrl = addons.find { it.id == source.addonId }?.baseUrl ?: ""
-                            Triple(source.addonId, source.catalogId, baseUrl)
-                        }
-                        is TmdbCollectionSource -> Triple("tmdb", buildTmdbSourceKey(source), "")
-                    }
+                    val placeholderAddonId = source.addonId
+                    val placeholderCatalogId = source.catalogId
+                    val placeholderBaseUrl = addons.find { it.id == source.addonId }?.baseUrl ?: ""
                     val apiType = rawType.ifBlank { "movie" }
                     val fakeItems = (0 until 8).map { i ->
                         MetaPreview(
@@ -347,7 +279,6 @@ class FolderDetailViewModel @Inject constructor(
                     collectionTitle = collection?.title ?: "",
                     viewMode = viewMode,
                     homeLayout = homeLayout,
-                    homeImdbRatingsVisibility = homeImdbRatingsVisibility,
                     posterLabelsEnabled = posterLabelsEnabled,
                     modernPosterLabelsEnabled = modernPosterLabelsEnabled,
                     catalogAddonNameEnabled = catalogAddonNameEnabled,
@@ -360,10 +291,6 @@ class FolderDetailViewModel @Inject constructor(
                     heroDescriptionAutoScrollEnabled = heroDescriptionAutoScrollEnabled,
                     focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,
                     focusedPosterBackdropExpandDelaySeconds = focusedPosterBackdropExpandDelaySeconds,
-                    focusedPosterBackdropTrailerEnabled = focusedPosterBackdropTrailerEnabled &&
-                        AppFeaturePolicy.inAppTrailerPlaybackEnabled,
-                    focusedPosterBackdropTrailerMuted = focusedPosterBackdropTrailerMuted,
-                    focusedPosterBackdropTrailerPlaybackTarget = focusedPosterBackdropTrailerPlaybackTarget,
                     classicFocusGradientEnabled = classicFocusGradientEnabled && homeLayout == HomeLayout.CLASSIC,
                     posterCardWidthDp = posterCardWidthDp,
                     posterCardHeightDp = posterCardHeightDp,
@@ -379,8 +306,8 @@ class FolderDetailViewModel @Inject constructor(
             // Immediately build shimmer placeholders for FOLLOW_LAYOUT mode
             rebuildFollowLayoutState()
 
-            folder.sources.forEachIndexed { index, source ->
-                loadSourceForTab(index + tabOffset, source)
+            addonSources.forEachIndexed { index, source ->
+                loadAddonCatalogForTab(index + tabOffset, source)
             }
         }
     }
@@ -456,7 +383,6 @@ class FolderDetailViewModel @Inject constructor(
                     // Generate a placeholder CatalogRow with shimmer items
                     val (phAddonId, phCatalogId, phBaseUrl) = when (val src = tab.source) {
                         is AddonCatalogCollectionSource -> Triple(src.addonId, src.catalogId, "")
-                        is TmdbCollectionSource -> Triple("tmdb", buildTmdbSourceKey(src), "")
                         else -> Triple("placeholder", tab.label, "")
                     }
                     val apiType = tab.rawType.ifBlank { "movie" }
@@ -535,12 +461,6 @@ class FolderDetailViewModel @Inject constructor(
         val needsModernPresentation = _uiState.value.homeLayout == HomeLayout.MODERN
         if (needsModernPresentation) {
             viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
-                val tmdbSettings = tmdbSettingsDataStore.settings.first()
-                val currentHomeLayout = _uiState.value.homeLayout
-                val tmdbEnabledForModern = tmdbSettings.enabled &&
-                    (currentHomeLayout != HomeLayout.MODERN || tmdbSettings.modernHomeEnabled)
-                val externalMetaEnabled = layoutPreferenceDataStore.preferExternalMetaAddonDetail.first()
-                val computedHeroEnrichmentEnabled = tmdbEnabledForModern || externalMetaEnabled
                 val modernPresentation = buildModernHomePresentation(
                     input = ModernHomePresentationInput(
                         homeRows = homeRows,
@@ -550,7 +470,7 @@ class FolderDetailViewModel @Inject constructor(
                         useLandscapePosters = state.modernLandscapePostersEnabled,
                         showCatalogTypeSuffix = state.catalogTypeSuffixEnabled,
                         showFullReleaseDate = state.showFullReleaseDate,
-                        showImdbRatings = state.homeImdbRatingsVisibility.showRatings,
+                        showImdbRatings = false,
                         localeTag = com.nuvio.tv.LocaleCache.localeTag
                     ),
                     cache = modernCarouselRowBuildCache,
@@ -565,7 +485,7 @@ class FolderDetailViewModel @Inject constructor(
                         heroSectionEnabled = false,
                         isLoading = anyLoading,
                         homeLayout = s.homeLayout,
-                        homeImdbRatingsVisibility = s.homeImdbRatingsVisibility,
+                        homeImdbRatingsVisibility = HomeImdbRatingsVisibility.HIDE_ALL,
                         posterLabelsEnabled = if (s.homeLayout == HomeLayout.MODERN) s.modernPosterLabelsEnabled else s.posterLabelsEnabled,
                         modernLandscapePostersEnabled = s.modernLandscapePostersEnabled,
                         modernHeroFullScreenBackdropEnabled = s.modernHeroFullScreenBackdropEnabled,
@@ -575,16 +495,13 @@ class FolderDetailViewModel @Inject constructor(
                         catalogTypeSuffixEnabled = s.catalogTypeSuffixEnabled,
                         focusedPosterBackdropExpandEnabled = s.focusedPosterBackdropExpandEnabled,
                         focusedPosterBackdropExpandDelaySeconds = s.focusedPosterBackdropExpandDelaySeconds,
-                        focusedPosterBackdropTrailerEnabled = s.focusedPosterBackdropTrailerEnabled,
-                        focusedPosterBackdropTrailerMuted = s.focusedPosterBackdropTrailerMuted,
-                        focusedPosterBackdropTrailerPlaybackTarget = s.focusedPosterBackdropTrailerPlaybackTarget,
                         posterCardWidthDp = s.posterCardWidthDp,
                         posterCardHeightDp = s.posterCardHeightDp,
                         posterCardCornerRadiusDp = s.posterCardCornerRadiusDp,
                         hideUnreleasedContent = s.hideUnreleasedContent,
                         showFullReleaseDate = s.showFullReleaseDate,
                         movieWatchedStatus = s.movieWatchedStatus,
-                        heroEnrichmentEnabled = computedHeroEnrichmentEnabled,
+                        heroEnrichmentEnabled = false,
                         classicFocusGradientEnabled = s.classicFocusGradientEnabled,
                     )
                     s.copy(followLayoutHomeState = homeState.copy(modernHomePresentation = modernPresentation))
@@ -600,7 +517,7 @@ class FolderDetailViewModel @Inject constructor(
                     heroSectionEnabled = false,
                     isLoading = anyLoading,
                     homeLayout = s.homeLayout,
-                    homeImdbRatingsVisibility = s.homeImdbRatingsVisibility,
+                    homeImdbRatingsVisibility = HomeImdbRatingsVisibility.HIDE_ALL,
                     posterLabelsEnabled = s.posterLabelsEnabled,
                     modernLandscapePostersEnabled = s.modernLandscapePostersEnabled,
                     modernHeroFullScreenBackdropEnabled = s.modernHeroFullScreenBackdropEnabled,
@@ -610,9 +527,6 @@ class FolderDetailViewModel @Inject constructor(
                     catalogTypeSuffixEnabled = s.catalogTypeSuffixEnabled,
                     focusedPosterBackdropExpandEnabled = s.focusedPosterBackdropExpandEnabled,
                     focusedPosterBackdropExpandDelaySeconds = s.focusedPosterBackdropExpandDelaySeconds,
-                    focusedPosterBackdropTrailerEnabled = s.focusedPosterBackdropTrailerEnabled,
-                    focusedPosterBackdropTrailerMuted = s.focusedPosterBackdropTrailerMuted,
-                    focusedPosterBackdropTrailerPlaybackTarget = s.focusedPosterBackdropTrailerPlaybackTarget,
                     posterCardWidthDp = s.posterCardWidthDp,
                     posterCardHeightDp = s.posterCardHeightDp,
                     posterCardCornerRadiusDp = s.posterCardCornerRadiusDp,
@@ -640,13 +554,6 @@ class FolderDetailViewModel @Inject constructor(
             }
         }
         return result
-    }
-
-    private fun loadSourceForTab(tabIndex: Int, source: CollectionSource) {
-        when (source) {
-            is AddonCatalogCollectionSource -> loadAddonCatalogForTab(tabIndex, source)
-            is TmdbCollectionSource -> loadTmdbSourceForTab(tabIndex, source, page = 1, append = false)
-        }
     }
 
     private fun loadAddonCatalogForTab(tabIndex: Int, source: AddonCatalogCollectionSource) {
@@ -754,11 +661,6 @@ class FolderDetailViewModel @Inject constructor(
 
         val row = tab.catalogRow ?: return
         if (!row.hasMore || row.isLoading) return
-
-        if (tab.source is TmdbCollectionSource) {
-            loadTmdbSourceForTab(tabIndex, tab.source, page = row.currentPage + 1, append = true)
-            return
-        }
 
         // Mark the tab's catalogRow as loading
         _uiState.update { s ->
@@ -925,69 +827,6 @@ class FolderDetailViewModel @Inject constructor(
         }
     }
 
-    private fun loadTmdbSourceForTab(tabIndex: Int, source: TmdbCollectionSource, page: Int, append: Boolean) {
-        if (append) {
-            _uiState.update { s ->
-                val tabs = s.tabs.toMutableList()
-                val row = tabs.getOrNull(tabIndex)?.catalogRow
-                if (row != null) tabs[tabIndex] = tabs[tabIndex].copy(catalogRow = row.copy(isLoading = true))
-                s.copy(tabs = tabs)
-            }
-            rebuildAllTab()
-            rebuildFollowLayoutState()
-        }
-        viewModelScope.launch {
-            tmdbCollectionSourceResolver.resolve(source, page).collect { result ->
-                when (result) {
-                    is NetworkResult.Success -> {
-                        val posterPattern = layoutPreferenceDataStore.customPosterUrlPattern.first()
-                        val enabledScreens = layoutPreferenceDataStore.customPosterEnabledScreens.first()
-                        _uiState.update { s ->
-                            val tabs = s.tabs.toMutableList()
-                            val currentRow = tabs.getOrNull(tabIndex)?.catalogRow
-                            val filteredData = result.data.filteredForRelease(
-                                hideUnreleased = s.hideUnreleasedContent,
-                                treatMissingDateAsUnreleased = true
-                            )
-                            val row = if (append && currentRow != null) {
-                                val existingIds = currentRow.items.map { "${it.apiType}:${it.id}" }.toHashSet()
-                                val newItems = filteredData.items.filter { "${it.apiType}:${it.id}" !in existingIds }
-                                filteredData.copy(
-                                    items = currentRow.items + newItems,
-                                    hasMore = filteredData.hasMore && newItems.isNotEmpty(),
-                                    isLoading = false
-                                )
-                            } else {
-                                filteredData
-                            }
-                            if (tabIndex < tabs.size) tabs[tabIndex] = tabs[tabIndex].copy(catalogRow = row.copy(items = row.items.withCustomPosterUrls(com.nuvio.tv.core.poster.patternForScreen(posterPattern, com.nuvio.tv.core.poster.CustomPosterScreen.COLLECTIONS, enabledScreens))), isLoading = false)
-                            s.copy(tabs = tabs)
-                        }
-                        rebuildAllTab()
-                        rebuildFollowLayoutState()
-                    }
-                    is NetworkResult.Error -> {
-                        _uiState.update { s ->
-                            val tabs = s.tabs.toMutableList()
-                            val current = tabs.getOrNull(tabIndex)
-                            if (current != null) {
-                                tabs[tabIndex] = current.copy(
-                                    isLoading = false,
-                                    error = result.message,
-                                    catalogRow = current.catalogRow?.copy(isLoading = false)
-                                )
-                            }
-                            s.copy(tabs = tabs)
-                        }
-                        rebuildAllTab()
-                        rebuildFollowLayoutState()
-                    }
-                    NetworkResult.Loading -> {}
-                }
-            }
-        }
-    }
-
     private fun buildAddonTabLabels(source: AddonCatalogCollectionSource, catalogName: String?): Pair<String, String> {
         val typeLabel = when (source.type.lowercase()) {
             "movie" -> appContext.getString(R.string.type_movies)
@@ -1004,550 +843,20 @@ class FolderDetailViewModel @Inject constructor(
         return name to typeLabel
     }
 
-    private fun buildTmdbTypeLabel(source: TmdbCollectionSource): String {
-        return when (source.sourceType.name) {
-            "LIST" -> appContext.getString(R.string.collections_editor_tmdb_default_list)
-            "COLLECTION" -> appContext.getString(R.string.collections_editor_tmdb_movie_collection)
-            "COMPANY" -> appContext.getString(R.string.collections_editor_tmdb_mode_production)
-            "NETWORK" -> appContext.getString(R.string.collections_editor_tmdb_mode_network)
-            "PERSON" -> appContext.getString(R.string.collections_editor_tmdb_person_credits)
-            "DIRECTOR" -> appContext.getString(R.string.collections_editor_tmdb_director_credits)
-            else -> appContext.getString(R.string.collections_editor_tmdb_default_discover)
-        }
-    }
-
-    private fun buildTmdbSourceKey(source: TmdbCollectionSource): String {
-        return buildString {
-            append("tmdb_")
-            append(source.sourceType.name.lowercase(java.util.Locale.US))
-            source.tmdbId?.let {
-                append("_")
-                append(it)
-            }
-            append("_")
-            append(source.mediaType.value)
-            append("_")
-            append(source.sortBy.replace('.', '_'))
-            if (source.sourceType == com.nuvio.tv.domain.model.TmdbCollectionSourceType.DISCOVER) {
-                append("_")
-                append(source.filters.hashCode().toUInt().toString(16))
-            }
-        }
-    }
-
-    private fun String.toCollectionRawType(): String {
-        return if (lowercase() == "tv") "series" else this
-    }
-
     private fun buildCatalogExtraArgs(source: AddonCatalogCollectionSource): Map<String, String> {
         val genre = source.genre?.takeIf { it.isNotBlank() && !it.equals("None", ignoreCase = true) } ?: return emptyMap()
         return mapOf("genre" to genre)
     }
 
-    fun onItemFocused(item: MetaPreview) {
-        // Clear enriching for previous item immediately.
-        if (_enrichingItemId.value != null && _enrichingItemId.value != item.id) {
-            _enrichingItemId.value = null
-        }
-        if (item.id in enrichedItemIds) {
-            // Ensure enrichedPreviews has this item for hero display.
-            if (item.id !in _enrichedPreviews.value) {
-                val enrichedItem = _uiState.value.tabs
-                    .firstNotNullOfOrNull { tab -> tab.catalogRow?.items?.firstOrNull { it.id == item.id } }
-                if (enrichedItem != null) {
-                    publishEnrichedPreview(item.id, enrichedItem)
-                }
-            }
-            return
-        }
-
-
-        enrichFocusJob?.cancel()
-        enrichFocusJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            kotlinx.coroutines.delay(350)
-
-            // Background-prefetch meta from addons so detail screen opens instantly.
-            if (backgroundMetaPrefetchedIds.add(item.id)) {
-                viewModelScope.launch {
-                    metaRepository.getMetaFromAllAddons(
-                        type = item.apiType,
-                        id = item.id
-                    ).first { it !is com.nuvio.tv.core.network.NetworkResult.Loading }
-                }
-            }
-
-            val tmdbSettings = tmdbSettingsDataStore.settings.first()
-            val homeLayout = _uiState.value.homeLayout
-            val tmdbEnabled = tmdbSettings.enabled &&
-                (homeLayout != HomeLayout.MODERN || tmdbSettings.modernHomeEnabled)
-            val externalMetaEnabled = layoutPreferenceDataStore.preferExternalMetaAddonDetail.first()
-
-            // Only signal enriching if at least one source is active and we're
-            // in modern follow-layout mode — prevents hero from hiding indefinitely
-            // when no enrichment source can provide data.
-            val viewMode = _uiState.value.viewMode
-            val willEnrich = tmdbEnabled || externalMetaEnabled
-            if (willEnrich && viewMode == FolderViewMode.FOLLOW_LAYOUT && homeLayout == HomeLayout.MODERN) {
-                _enrichingItemId.value = item.id
-            }
-
-            if (!tmdbEnabled && !externalMetaEnabled) {
-                // No enrichment source is active — mark as failed so the hero
-                // shows addon data immediately instead of waiting indefinitely.
-                _failedEnrichmentIds.value = _failedEnrichmentIds.value + item.id
-                if (_enrichingItemId.value == item.id) _enrichingItemId.value = null
-                return@launch
-            }
-
-            var enrichment: com.nuvio.tv.core.tmdb.TmdbEnrichment? = null
-            if (tmdbEnabled) {
-                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType) }.getOrNull()
-                if (tmdbId != null) {
-                    enrichment = runCatching {
-                        tmdbMetadataService.fetchEnrichment(
-                            tmdbId = tmdbId,
-                            contentType = item.type,
-                            language = tmdbSettings.language
-                        )
-                    }.getOrNull()
-                }
-            }
-
-            if (enrichment == null && !externalMetaEnabled) {
-                // Mark as failed so the UI can show addon data immediately.
-                if (item.id !in _enrichedPreviews.value) {
-                    _failedEnrichmentIds.value = _failedEnrichmentIds.value + item.id
-                }
-                if (_enrichingItemId.value == item.id) _enrichingItemId.value = null
-                return@launch
-            }
-            enrichedItemIds.add(item.id)
-
-            // Apply TMDB enrichment if available.
-            if (enrichment != null) {
-                val finalEnrichment = enrichment
-
-                updateItemInTabs(item.id) { merged ->
-                    var result = merged
-                if (finalEnrichment != null) {
-                    if (tmdbSettings.useBasicInfo) {
-                        val isModern = _uiState.value.homeLayout == HomeLayout.MODERN
-                        result = result.copy(
-                            name = if (isModern) finalEnrichment.localizedTitle ?: result.name else result.name,
-                            description = finalEnrichment.description ?: result.description,
-                            genres = if (finalEnrichment.genres.isNotEmpty()) finalEnrichment.genres else result.genres
-                        )
-                    }
-                    if (tmdbSettings.useArtwork) {
-                        result = result.copy(
-                            background = finalEnrichment.backdrop ?: result.background,
-                            logo = finalEnrichment.logo ?: result.logo
-                        )
-                    }
-                    if (tmdbSettings.useDetails) {
-                        result = result.copy(
-                            runtime = finalEnrichment.runtimeMinutes?.toString() ?: result.runtime,
-                            ageRating = finalEnrichment.ageRating ?: result.ageRating,
-                            status = finalEnrichment.status ?: result.status
-                        )
-                    }
-                    // Propagate TMDB-fetched localized trailer YT ids onto the item
-                    // so the trailer pipeline can use them as a fallback when the
-                    // direct TMDB videos lookup misses the user locale (e.g. list items that didn't carry trailers from their addon).
-                    val enrichedYtIds = finalEnrichment.trailers.mapNotNull { it.ytId }.distinct()
-                    if (enrichedYtIds.isNotEmpty() && result.trailerYtIds.isEmpty()) {
-                        result = result.copy(trailerYtIds = enrichedYtIds)
-                    }
-                }
-                result
-            }
-            }
-
-            // If the trailer pipeline already ran for this item without a hit and
-            // enrichment just brought localized YT ids, retry now using them as
-            // fallback. Mirrors the behaviour in HomeViewModelPresentationPipeline.
-            if (enrichment != null) {
-                val ytFallback = enrichment.trailers.mapNotNull { it.ytId }.firstOrNull()
-                if (ytFallback != null && !_trailerPreviewUrls.value.containsKey(item.id)) {
-                    trailerPreviewNegativeCache.remove(item.id)
-                    trailerPreviewLoadingIds.remove(item.id)
-                    if (activeTrailerPreviewItemId == item.id) trailerPreviewRequestVersion++
-                    val refreshedItem = _uiState.value.tabs
-                        .firstNotNullOfOrNull { tab ->
-                            tab.catalogRow?.items?.firstOrNull { it.id == item.id }
-                        }
-                    if (refreshedItem != null) {
-                        requestTrailerPreview(
-                            itemId = refreshedItem.id,
-                            title = refreshedItem.name,
-                            releaseInfo = refreshedItem.releaseInfo,
-                            apiType = refreshedItem.apiType,
-                            fallbackYtId = ytFallback
-                        )
-                    }
-                }
-            }
-
-            // External meta addon fallback:
-            // 1. When TMDB didn't enrich at all, OR
-            // 2. When TMDB enriched but useArtwork is off and the item still lacks a logo.
-            val artworkStillMissing = enrichment != null && !tmdbSettings.useArtwork &&
-                item.logo.isNullOrBlank()
-            val needsExternalAddon = enrichment == null || artworkStillMissing
-            if (needsExternalAddon && externalMetaEnabled) {
-                val metaResult = metaRepository.getMetaFromAllAddons(item.apiType, item.id, item.sourceAddonBaseUrl)
-                    .first { it is NetworkResult.Success || it is NetworkResult.Error }
-                when {
-                    metaResult is NetworkResult.Success -> {
-                        val meta = metaResult.data
-                        if (artworkStillMissing) {
-                            // Only apply artwork — TMDB already provided the rest.
-                            updateItemInTabs(item.id) { merged ->
-                                merged.copy(
-                                    background = meta.background?.takeIf { it.isNotBlank() } ?: merged.background,
-                                    logo = meta.logo?.takeIf { it.isNotBlank() } ?: merged.logo
-                                )
-                            }
-                        } else {
-                            updateItemInTabs(item.id) { merged ->
-                                merged.copy(
-                                    name = meta.name.takeIf { it.isNotBlank() } ?: merged.name,
-                                    description = meta.description?.takeIf { it.isNotBlank() } ?: merged.description,
-                                    background = meta.background?.takeIf { it.isNotBlank() } ?: merged.background,
-                                    logo = meta.logo?.takeIf { it.isNotBlank() } ?: merged.logo,
-                                    genres = meta.genres.takeIf { it.isNotEmpty() } ?: merged.genres,
-                                    imdbRating = meta.imdbRating ?: merged.imdbRating,
-                                    releaseInfo = meta.releaseInfo?.takeIf { it.isNotBlank() } ?: merged.releaseInfo
-                                )
-                            }
-                        }
-                    }
-                    metaResult is NetworkResult.Error && metaResult.code == NetworkResult.SOURCE_SUFFICIENT_CODE -> {
-                        // Catalog already has the best available meta — no update needed.
-                    }
-                    else -> {
-                        // External meta also failed — mark as failed enrichment.
-                        if (item.id !in _enrichedPreviews.value) {
-                            _failedEnrichmentIds.value = _failedEnrichmentIds.value + item.id
-                        }
-                    }
-                }
-            }
-
-            // Sync enriched tabs into followLayoutHomeState for FOLLOW_LAYOUT mode.
-            if (_enrichingItemId.value == item.id) _enrichingItemId.value = null
-            // Emit enriched preview for Modern expanded poster cards.
-            val enrichedItem = _uiState.value.tabs
-                .firstNotNullOfOrNull { tab ->
-                    tab.catalogRow?.items?.firstOrNull { it.id == item.id }
-                }
-            if (enrichedItem != null) {
-                publishEnrichedPreview(item.id, enrichedItem)
-            }
-            enrichedItemIds.add(item.id)
-            rebuildFollowLayoutState()
-        }
-    }
-
-    fun requestTrailerPreview(
-        itemId: String,
-        title: String,
-        releaseInfo: String?,
-        apiType: String,
-        fallbackYtId: String? = null
-    ) {
-        if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled) return
-        if (activeTrailerPreviewItemId != itemId) {
-            activeTrailerPreviewItemId = itemId
-            trailerPreviewRequestVersion++
-        }
-        if (itemId in trailerPreviewNegativeCache) return
-        if (_trailerPreviewUrls.value.containsKey(itemId)) return
-        if (!trailerPreviewLoadingIds.add(itemId)) return
-
-        val requestVersion = trailerPreviewRequestVersion
-        // Only the focused item's lookup is kept. Scrolling through a row used to start a
-        // full YouTube extraction for every poster it passed, all running at once.
-        trailerPreviewJob?.cancel()
-        trailerPreviewJob = viewModelScope.launch {
-            try {
-                // Wait for focus to settle before hitting the network, as the home screen does.
-                delay(TRAILER_PREVIEW_DEBOUNCE_MS)
-                if (trailerPreviewRequestVersion != requestVersion) return@launch
-
-                val tmdbId = runCatching { tmdbService.ensureTmdbId(itemId, apiType) }.getOrNull()
-                val trailerSource = trailerService.getTrailerPlaybackSource(
-                    title = title,
-                    year = extractYear(releaseInfo),
-                    tmdbId = tmdbId,
-                    type = apiType
-                )
-
-                val isLatestFocusedItem =
-                    activeTrailerPreviewItemId == itemId && trailerPreviewRequestVersion == requestVersion
-                if (!isLatestFocusedItem) return@launch
-
-                // Prefer the localized YT id provided by the caller (typically TMDB
-                // enrichment trailers in the user locale) when the direct TMDB videos
-                // lookup didn't find anything for this language and we'd otherwise
-                // fall through to TMDB's en-US fallback.
-                val resolvedSource = if (trailerSource?.videoUrl.isNullOrBlank() && !fallbackYtId.isNullOrBlank()) {
-                    trailerService.getTrailerPlaybackSourceFromYouTubeUrl(
-                        youtubeUrl = "https://www.youtube.com/watch?v=$fallbackYtId",
-                        title = title,
-                        year = extractYear(releaseInfo)
-                    )
-                } else {
-                    trailerSource
-                }
-
-                if (resolvedSource?.videoUrl.isNullOrBlank()) {
-                    // While YouTube is rate limiting, a miss isn't remembered, so the
-                    // trailer comes back on a later focus once the pause is over.
-                    if (!trailerService.isRateLimited()) {
-                        trailerPreviewNegativeCache.add(itemId)
-                    }
-                    _trailerPreviewUrls.update { it - itemId }
-                    _trailerPreviewAudioUrls.update { it - itemId }
-                    trailerPreviewYoutubeKeys.remove(itemId)
-                } else {
-                    _trailerPreviewUrls.update { it + (itemId to resolvedSource.videoUrl) }
-                    resolvedSource.youtubeKey?.let { trailerPreviewYoutubeKeys[itemId] = it }
-                        ?: trailerPreviewYoutubeKeys.remove(itemId)
-                    val audioUrl = resolvedSource.audioUrl
-                    if (audioUrl.isNullOrBlank()) {
-                        _trailerPreviewAudioUrls.update { it - itemId }
-                    } else {
-                        _trailerPreviewAudioUrls.update { it + (itemId to audioUrl) }
-                    }
-                }
-            } finally {
-                trailerPreviewLoadingIds.remove(itemId)
-            }
-        }
-    }
-
-    fun beginTrailerHandoff(itemId: String) {
-        if (!continueTrailerInDetails) return
-        val videoUrl = _trailerPreviewUrls.value[itemId] ?: return
-        val audioUrl = _trailerPreviewAudioUrls.value[itemId]
-        val youtubeKey = trailerPreviewYoutubeKeys[itemId]
-        if (backgroundTrailerController.beginTransfer(itemId, videoUrl, audioUrl, youtubeKey)) return
-        trailerPlayerPool.beginHandoff(
-            itemId = itemId,
-            videoUrl = videoUrl,
-            audioUrl = audioUrl,
-            youtubeKey = youtubeKey
-        )
-    }
-
-    private fun extractYear(releaseInfo: String?): String? {
-        if (releaseInfo.isNullOrBlank()) return null
-        return Regex("\\b(19|20)\\d{2}\\b").find(releaseInfo)?.value
-    }
-
-    private fun publishEnrichedPreview(itemId: String, item: MetaPreview) {
-        _enrichedPreviews.update { it + (itemId to item) }
-    }
-
-    private fun updateItemInTabs(itemId: String, transform: (MetaPreview) -> MetaPreview) {
-        _uiState.update { state ->
-            var changed = false
-            val updatedTabs = state.tabs.map { tab ->
-                val row = tab.catalogRow ?: return@map tab
-                val idx = row.items.indexOfFirst { it.id == itemId }
-                if (idx < 0) return@map tab
-                val merged = transform(row.items[idx])
-                if (merged == row.items[idx]) return@map tab
-                changed = true
-                val items = row.items.toMutableList()
-                items[idx] = merged
-                tab.copy(catalogRow = row.copy(items = items))
-            }
-            if (changed) state.copy(tabs = updatedTabs) else state
-        }
-    }
-
     fun scrollToTop() {
         _scrollToTopTrigger.value++
     }
-
-    /**
-     * Preloads enrichment data for an adjacent item (next item in the row) so that
-     * when the user navigates to it, the hero/backdrop data is already available.
-     * Mirrors HomeViewModel.preloadAdjacentItem behavior.
-     */
-    fun preloadAdjacentItem(item: MetaPreview) {
-        if (item.id in enrichedItemIds) return
-        if (item.id in prefetchedTmdbIds || item.id in prefetchedExternalMetaIds) return
-        if (pendingAdjacentPrefetchItemId == item.id) return
-
-        pendingAdjacentPrefetchItemId = item.id
-        adjacentItemPrefetchJob?.cancel()
-        adjacentItemPrefetchJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            kotlinx.coroutines.delay(600)
-            if (pendingAdjacentPrefetchItemId != item.id) return@launch
-            if (item.id in prefetchedTmdbIds || item.id in prefetchedExternalMetaIds) return@launch
-
-            val tmdbSettings = tmdbSettingsDataStore.settings.first()
-            val homeLayout = _uiState.value.homeLayout
-            val tmdbEnabled = tmdbSettings.enabled &&
-                (homeLayout != HomeLayout.MODERN || tmdbSettings.modernHomeEnabled)
-            val externalMetaEnabled = layoutPreferenceDataStore.preferExternalMetaAddonDetail.first()
-
-            if (!tmdbEnabled && !externalMetaEnabled) return@launch
-
-            try {
-                var tmdbEnriched = false
-                if (tmdbEnabled) {
-                    val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType) }.getOrNull()
-                    if (tmdbId != null) {
-                        val enrichment = runCatching {
-                            tmdbMetadataService.fetchEnrichment(
-                                tmdbId = tmdbId,
-                                contentType = item.type,
-                                language = tmdbSettings.language
-                            )
-                        }.getOrNull()
-                        if (enrichment != null) {
-                            prefetchedTmdbIds.add(item.id)
-                            // Only mark fully done if artwork was applied or not needed.
-                            if (tmdbSettings.useArtwork || !item.logo.isNullOrBlank()) {
-                                prefetchedExternalMetaIds.add(item.id)
-                                enrichedItemIds.add(item.id)
-                            }
-                            updateItemInTabs(item.id) { merged ->
-                                var result = merged
-                                if (tmdbSettings.useBasicInfo) {
-                                    val isModern = _uiState.value.homeLayout == HomeLayout.MODERN
-                                    result = result.copy(
-                                        name = if (isModern) enrichment.localizedTitle ?: result.name else result.name,
-                                        description = enrichment.description ?: result.description,
-                                        genres = if (enrichment.genres.isNotEmpty()) enrichment.genres else result.genres
-                                    )
-                                }
-                                if (tmdbSettings.useArtwork) {
-                                    result = result.copy(
-                                        background = enrichment.backdrop ?: result.background,
-                                        logo = enrichment.logo ?: result.logo
-                                    )
-                                }
-                                if (tmdbSettings.useDetails) {
-                                    result = result.copy(
-                                        runtime = enrichment.runtimeMinutes?.toString() ?: result.runtime,
-                                        ageRating = enrichment.ageRating ?: result.ageRating,
-                                        status = enrichment.status ?: result.status
-                                    )
-                                }
-                                result
-                            }
-                            // Don't emit enrichedPreviews yet if artwork fallback is pending —
-                            // avoids flashing hero without logo.
-                            val artworkWillFollow = !tmdbSettings.useArtwork && item.logo.isNullOrBlank() && externalMetaEnabled
-                            if (!artworkWillFollow) {
-                                val enrichedItem = _uiState.value.tabs
-                                    .firstNotNullOfOrNull { tab ->
-                                        tab.catalogRow?.items?.firstOrNull { it.id == item.id }
-                                    }
-                                if (enrichedItem != null) {
-                                    publishEnrichedPreview(item.id, enrichedItem)
-                                }
-                                rebuildFollowLayoutState()
-                            }
-                            tmdbEnriched = true
-                        }
-                    }
-                }
-                if (!tmdbEnriched && externalMetaEnabled && item.id !in prefetchedExternalMetaIds) {
-                    prefetchedExternalMetaIds.add(item.id)
-                    val result = metaRepository.getMetaFromAllAddons(item.apiType, item.id, item.sourceAddonBaseUrl)
-                        .first { it is com.nuvio.tv.core.network.NetworkResult.Success || it is com.nuvio.tv.core.network.NetworkResult.Error }
-                    if (result is com.nuvio.tv.core.network.NetworkResult.Success) {
-                        enrichedItemIds.add(item.id)
-                        val meta = result.data
-                        updateItemInTabs(item.id) { merged ->
-                            merged.copy(
-                                name = meta.name.takeIf { it.isNotBlank() } ?: merged.name,
-                                description = meta.description?.takeIf { it.isNotBlank() } ?: merged.description,
-                                background = meta.background?.takeIf { it.isNotBlank() } ?: merged.background,
-                                logo = meta.logo?.takeIf { it.isNotBlank() } ?: merged.logo,
-                                genres = meta.genres.takeIf { it.isNotEmpty() } ?: merged.genres,
-                                imdbRating = meta.imdbRating ?: merged.imdbRating,
-                                releaseInfo = meta.releaseInfo?.takeIf { it.isNotBlank() } ?: merged.releaseInfo
-                            )
-                        }
-                        val enrichedItem = _uiState.value.tabs
-                            .firstNotNullOfOrNull { tab -> tab.catalogRow?.items?.firstOrNull { it.id == item.id } }
-                        if (enrichedItem != null) {
-                            publishEnrichedPreview(item.id, enrichedItem)
-                        }
-                    } else if (result is com.nuvio.tv.core.network.NetworkResult.Error && result.code == com.nuvio.tv.core.network.NetworkResult.SOURCE_SUFFICIENT_CODE) {
-                        enrichedItemIds.add(item.id)
-                        val enrichedItem = _uiState.value.tabs
-                            .firstNotNullOfOrNull { tab -> tab.catalogRow?.items?.firstOrNull { it.id == item.id } }
-                        if (enrichedItem != null) {
-                            publishEnrichedPreview(item.id, enrichedItem)
-                        }
-                    }
-                }
-                // Artwork-only fallback: TMDB enriched but useArtwork is off and item lacks logo.
-                val adjArtworkMissing = tmdbEnriched && !tmdbSettings.useArtwork &&
-                    item.logo.isNullOrBlank() && item.id !in prefetchedExternalMetaIds
-                if (adjArtworkMissing && externalMetaEnabled) {
-                    prefetchedExternalMetaIds.add(item.id)
-                    val result = metaRepository.getMetaFromAllAddons(item.apiType, item.id, item.sourceAddonBaseUrl)
-                        .first { it is com.nuvio.tv.core.network.NetworkResult.Success || it is com.nuvio.tv.core.network.NetworkResult.Error }
-                    if (result is com.nuvio.tv.core.network.NetworkResult.Success) {
-                        val meta = result.data
-                        updateItemInTabs(item.id) { merged ->
-                            merged.copy(
-                                background = meta.background?.takeIf { it.isNotBlank() } ?: merged.background,
-                                logo = meta.logo?.takeIf { it.isNotBlank() } ?: merged.logo
-                            )
-                        }
-                        val enrichedItem = _uiState.value.tabs
-                            .firstNotNullOfOrNull { tab ->
-                                tab.catalogRow?.items?.firstOrNull { it.id == item.id }
-                            }
-                        if (enrichedItem != null) {
-                            publishEnrichedPreview(item.id, enrichedItem)
-                        }
-                        enrichedItemIds.add(item.id)
-                        rebuildFollowLayoutState()
-                    } else if (result is com.nuvio.tv.core.network.NetworkResult.Error && result.code == com.nuvio.tv.core.network.NetworkResult.SOURCE_SUFFICIENT_CODE) {
-                        // Source addon matched — catalog data is sufficient, mark as enriched.
-                        enrichedItemIds.add(item.id)
-                    } else {
-                        // External addon failed — still mark as enriched to avoid infinite retries.
-                        enrichedItemIds.add(item.id)
-                    }
-                }
-            } finally {
-                if (pendingAdjacentPrefetchItemId == item.id) {
-                    pendingAdjacentPrefetchItemId = null
-                }
-            }
-        }
-    }
-
 }
 
-/**
- * Drops unreleased items from a freshly-loaded row when the user toggle is on.
- * [treatMissingDateAsUnreleased] additionally drops items that have no release
- * information at all — used for TMDB-resolved rows, where a missing
- * release date means the title is unannounced (#2793). Addon rows keep the
- * lenient behavior because sparse addon metadata often omits dates for
- * released content.
- */
-private fun CatalogRow.filteredForRelease(
-    hideUnreleased: Boolean,
-    treatMissingDateAsUnreleased: Boolean = false
-): CatalogRow {
+/** Drops unreleased items from a freshly-loaded row when the user toggle is on. */
+private fun CatalogRow.filteredForRelease(hideUnreleased: Boolean): CatalogRow {
     if (!hideUnreleased) return this
     val today = java.time.LocalDate.now()
-    val filtered = items.filterNot { item ->
-        item.isUnreleased(today) || (treatMissingDateAsUnreleased && item.hasNoReleaseInfo())
-    }
+    val filtered = items.filterNot { it.isUnreleased(today) }
     return if (filtered.size == items.size) this else copy(items = filtered)
 }
