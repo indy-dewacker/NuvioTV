@@ -1877,7 +1877,7 @@ private suspend fun HomeViewModel.enrichInProgressItem(
                 item.progress.videoId
             },
             name = meta.name,
-            poster = item.progress.poster ?: meta.poster.normalizeImageUrl(),
+            poster = item.progress.poster,
             backdrop = meta.backdropUrl.normalizeImageUrl() ?: item.progress.backdrop,
             logo = meta.logo.normalizeImageUrl() ?: item.progress.logo,
             episodeTitle = video?.title?.takeIf { it.isNotBlank() } ?: item.progress.episodeTitle
@@ -1922,7 +1922,7 @@ private suspend fun HomeViewModel.enrichNextUpItem(
 
     val enrichedInfo = item.info.copy(
         name = meta.name,
-        poster = item.info.poster ?: meta.poster.normalizeImageUrl(),
+        poster = item.info.poster,
         backdrop = meta.backdropUrl.normalizeImageUrl() ?: item.info.backdrop,
         logo = meta.logo.normalizeImageUrl() ?: item.info.logo,
         season = video?.season ?: item.info.season,
@@ -2246,7 +2246,6 @@ private suspend fun HomeViewModel.resolveMetaForProgress(
     }.distinct()
 
     val typeCandidates = listOf(progress.contentType, "series", "tv").distinct()
-    val useAllAddons = false
     val resolved = run {
         var summary: CwMetaSummary? = null
         var attempts = 0
@@ -2255,17 +2254,10 @@ private suspend fun HomeViewModel.resolveMetaForProgress(
                 attempts += 1
                 val attemptStartedAtMs = SystemClock.elapsedRealtime()
                 val result = withTimeoutOrNull(6_000L) {
-                    if (useAllAddons) {
-                        metaRepository.getMetaFromAllAddons(
-                            type = type,
-                            id = candidateId
-                        ).first { it !is NetworkResult.Loading }
-                    } else {
-                        metaRepository.getMetaFromPrimaryAddon(
-                            type = type,
-                            id = candidateId
-                        ).first { it !is NetworkResult.Loading }
-                    }
+                    metaRepository.getMetaFromPrimaryAddon(
+                        type = type,
+                        id = candidateId
+                    ).first { it !is NetworkResult.Loading }
                 }
                 val attemptElapsedMs = SystemClock.elapsedRealtime() - attemptStartedAtMs
                 if (result == null) {
@@ -2307,7 +2299,7 @@ private suspend fun HomeViewModel.resolveMetaForProgress(
             if (summary != null) break
         }
         // Fallback: if primary addon failed, try all addons before giving up.
-        if (summary == null && !useAllAddons) {
+        if (summary == null) {
             for (type in typeCandidates) {
                 for (candidateId in idCandidates) {
                     attempts += 1
@@ -2391,18 +2383,12 @@ private suspend fun HomeViewModel.resolveBadgeEpisodes(
         if (contentId.startsWith("tmdb:")) add(contentId.substringAfter(':'))
     }.distinct()
     val typeCandidates = listOf(contentType, "series", "tv").distinct()
-    val useAllAddons = false
 
     for (type in typeCandidates) {
         for (candidateId in idCandidates) {
             val result = withTimeoutOrNull(2_500L) {
-                if (useAllAddons) {
-                    metaRepository.getMetaFromAllAddons(type = type, id = candidateId)
-                        .first { it !is NetworkResult.Loading }
-                } else {
-                    metaRepository.getMetaFromPrimaryAddon(type = type, id = candidateId)
-                        .first { it !is NetworkResult.Loading }
-                }
+                metaRepository.getMetaFromPrimaryAddon(type = type, id = candidateId)
+                    .first { it !is NetworkResult.Loading }
             } ?: continue
             val meta = (result as? NetworkResult.Success<*>)?.data as? Meta ?: continue
             val summary = meta.toCwSummary()
