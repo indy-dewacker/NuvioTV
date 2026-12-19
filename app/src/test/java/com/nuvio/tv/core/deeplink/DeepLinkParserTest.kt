@@ -24,6 +24,12 @@ class DeepLinkParserTest {
     }
 
     @Test
+    fun removedCastRoutesParseToNothingSoTheAppOpensHome() {
+        assertNull(DeepLinkParser.parse("nuvioanime://cast_detail/500/Some%20Actor"))
+        assertNull(DeepLinkParser.parse("nuvioanime://cast?personId=500&personName=Some%20Actor"))
+    }
+
+    @Test
     fun parsesAddonInstallDeepLink() {
         assertEquals(
             AppDeepLink.AddonInstall("https://free.nebulapro.xyz/sports/i/free/manifest.json"),

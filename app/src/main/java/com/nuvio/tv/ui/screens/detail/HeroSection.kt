@@ -113,18 +113,13 @@ fun HeroContentSection(
     onToggleMovieWatched: () -> Unit,
     ratingState: TrackingRatingState = TrackingRatingState(),
     onRateClick: () -> Unit = {},
-    trailerAvailable: Boolean = false,
-    onTrailerClick: () -> Unit = {},
     showRandomEpisodeButton: Boolean = false,
     episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings = com.nuvio.tv.domain.model.EpisodeShuffleSettings(),
     shuffleActionPending: Boolean = false,
     onRandomEpisodeClick: () -> Unit = {},
     randomEpisodeFocusRequester: FocusRequester? = null,
-    hideLogoDuringTrailer: Boolean = false,
     hideMetaInfoImdb: Boolean = false,
-    tmdbRating: Float? = null,
     showFullReleaseDate: Boolean = true,
-    isTrailerPlaying: Boolean = false,
     playButtonFocusRequester: FocusRequester? = null,
     restorePlayFocusToken: Int = 0,
     onHeroActionFocused: () -> Unit = {},
@@ -150,10 +145,8 @@ fun HeroContentSection(
     var logoLoadFailed by remember(meta.logo) { mutableStateOf(false) }
     val shouldShowLogo =
         !meta.logo.isNullOrBlank() &&
-            !logoLoadFailed &&
-            !(isTrailerPlaying && hideLogoDuringTrailer)
+            !logoLoadFailed
     val libraryAddPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.library_add_plus)
-    val trailerPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.trailer_play_button)
     val strCreator = stringResource(R.string.hero_creator)
     val strDirector = stringResource(R.string.hero_director)
     val strWriter = stringResource(R.string.hero_writer)
@@ -169,30 +162,10 @@ fun HeroContentSection(
         }
     }
 
-    // Animate logo properties for trailer mode
-    val logoHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) 60.dp else 100.dp,
-        animationSpec = tween(600),
-        label = "logoHeight"
-    )
-    val logoBottomPadding by animateDpAsState(
-        targetValue = if (isTrailerPlaying) NuvioTheme.spacing.xl else NuvioTheme.spacing.lg,
-        animationSpec = tween(600),
-        label = "logoPadding"
-    )
-    val logoMaxWidth by animateFloatAsState(
-        targetValue = if (isTrailerPlaying) 0.25f else 0.4f,
-        animationSpec = tween(600),
-        label = "logoWidth"
-    )
-    // During a trailer the hero fills the screen so the logo sits at the bottom
-    // on screens taller than the hero (lower-density TV boxes).
-    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
-    val heroHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else 540.dp,
-        animationSpec = tween(600),
-        label = "heroHeight"
-    )
+    val logoHeight = 100.dp
+    val logoBottomPadding = NuvioTheme.spacing.lg
+    val logoMaxWidth = 0.4f
+    val heroHeight = 540.dp
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -208,8 +181,7 @@ fun HeroContentSection(
                 .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.lg),
             verticalArrangement = Arrangement.Bottom
         ) {
-            // Logo/Title — always visible during trailer, animates size
-            if (shouldShowLogo) {
+                    if (shouldShowLogo) {
                 AsyncImage(
                     model = logoModel,
                     contentDescription = meta.name,
@@ -222,41 +194,15 @@ fun HeroContentSection(
                     alignment = Alignment.CenterStart
                 )
             } else {
-                // Text title hides entirely during trailer
-                AnimatedVisibility(
-                    visible = !isTrailerPlaying,
-                    enter = fadeIn(tween(NuvioMotion.tokens.durations.overlay)),
-                    exit = fadeOut(tween(NuvioMotion.tokens.durations.overlay))
-                ) {
-                    Text(
-                        text = meta.name,
-                        style = MaterialTheme.typography.displayMedium,
-                        color = NuvioTheme.colors.TextPrimary,
-                        modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
-                    )
-                }
-            }
-
-            // Everything below the logo fades out during trailer
-            AnimatedVisibility(
-                visible = isTrailerPlaying && !hideLogoDuringTrailer,
-                enter = fadeIn(tween(600)),
-                exit = fadeOut(tween(300))
-            ) {
                 Text(
-                    text = stringResource(R.string.hero_press_back_trailer),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = NuvioTheme.colors.TextTertiary,
+                    text = meta.name,
+                    style = MaterialTheme.typography.displayMedium,
+                    color = NuvioTheme.colors.TextPrimary,
                     modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
                 )
             }
 
-            // Everything below the logo fades out during trailer
-            AnimatedVisibility(
-                visible = !isTrailerPlaying,
-                enter = fadeIn(tween(NuvioMotion.tokens.durations.overlay)),
-                exit = fadeOut(tween(NuvioMotion.tokens.durations.overlay))
-            ) {
+            run {
                 Column {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
@@ -317,15 +263,6 @@ fun HeroContentSection(
                             )
                         }
 
-                        if (trailerAvailable) {
-                            ActionIconButtonPainter(
-                                painter = trailerPainter,
-                                contentDescription = stringResource(R.string.hero_play_trailer),
-                                onClick = onTrailerClick,
-                                onFocused = onHeroActionFocused
-                            )
-                        }
-
                         if (showRandomEpisodeButton) {
                             ActionIconButton(
                                 icon = if (episodeShuffle.enabled) Icons.Default.Stop else Icons.Default.Shuffle,
@@ -372,8 +309,7 @@ fun HeroContentSection(
                     MetaInfoRow(
                         meta = meta,
                         hideImdbRating = hideMetaInfoImdb,
-                        showFullReleaseDate = showFullReleaseDate,
-                        tmdbRating = tmdbRating
+                        showFullReleaseDate = showFullReleaseDate
                     )
                 }
             }
@@ -659,8 +595,7 @@ private fun ActionIconButton(
 private fun MetaInfoRow(
     meta: Meta,
     hideImdbRating: Boolean,
-    showFullReleaseDate: Boolean = true,
-    tmdbRating: Float? = null
+    showFullReleaseDate: Boolean = true
 ) {
     val context = LocalContext.current
     val genresText = remember(meta.genres) {
@@ -682,12 +617,6 @@ private fun MetaInfoRow(
     val imdbRating = if (hideImdbRating) null else meta.imdbRating
     val reserveImdbRatingHeight = meta.imdbRating != null
     val shouldShowImdbRating = imdbRating != null
-    val shouldShowTmdbRating = tmdbRating != null
-    val tmdbModel = remember(context) {
-        ImageRequest.Builder(context)
-            .data(com.nuvio.tv.R.raw.tmdb_logo)
-            .build()
-    }
     val ageRatingBadge = remember(meta.ageRating) {
         meta.ageRating?.trim()?.takeIf { it.isNotBlank() }
     }
@@ -740,7 +669,7 @@ private fun MetaInfoRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (yearText != null || shouldShowImdbRating || shouldShowTmdbRating) {
+                if (yearText != null || shouldShowImdbRating) {
                     MetaInfoDivider()
                 }
             }
@@ -751,7 +680,7 @@ private fun MetaInfoRow(
                     style = MaterialTheme.typography.labelLarge,
                     color = NuvioTheme.extendedColors.textSecondary
                 )
-                if (shouldShowImdbRating || shouldShowTmdbRating) {
+                if (shouldShowImdbRating) {
                     MetaInfoDivider()
                 }
             }
@@ -767,26 +696,6 @@ private fun MetaInfoRow(
                         textColor = NuvioTheme.extendedColors.textSecondary
                     )
                     val ratingText = remember(rating) { String.format("%.1f", rating) }
-                    Text(
-                        text = ratingText,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = NuvioTheme.extendedColors.textSecondary
-                    )
-                }
-            }
-
-            tmdbRating?.let { rating ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
-                ) {
-                    AsyncImage(
-                        model = tmdbModel,
-                        contentDescription = null,
-                        modifier = Modifier.size(NuvioTheme.spacing.xl),
-                        contentScale = ContentScale.Fit
-                    )
-                    val ratingText = remember(rating) { (rating * 10).toInt().toString() }
                     Text(
                         text = ratingText,
                         style = MaterialTheme.typography.labelLarge,

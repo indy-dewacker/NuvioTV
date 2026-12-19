@@ -156,10 +156,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
             mapOf((1 to 3) to completed(3), (1 to 4) to completed(4))
         )
         every { repository.isWatchedByVideoId(any(), any()) } returns null
-        val backgroundTrailer = mockk<com.nuvio.tv.core.player.BackgroundTrailerController>(relaxed = true)
-        every { backgroundTrailer.pendingTransfer(any()) } returns null
-        val trailerPool = mockk<com.nuvio.tv.core.player.TrailerPlayerPool>(relaxed = true)
-        every { trailerPool.peekHandoff(any()) } returns null
         // A relaxed mock's generic StateFlow.value is an erased Object, so every StateFlow the
         // ViewModel reads by value gets a real one; otherwise init throws on Dispatchers.Main and the
         // next coroutine test in the JVM fails with UncaughtExceptionsBeforeTest.
@@ -174,17 +170,9 @@ class MetaDetailsViewModelAniListUnmarkTest {
         val viewModel = MetaDetailsViewModel(
             context = mockk(relaxed = true),
             metaRepository = metaRepository,
-            tmdbSettingsDataStore = mockk(relaxed = true),
-            tmdbService = mockk(relaxed = true),
-            tmdbMetadataService = mockk(relaxed = true),
-            imdbEpisodeRatingsRepository = mockk(relaxed = true),
             libraryRepository = mockk(relaxed = true),
             watchProgressRepository = repository,
             watchedItemsPreferences = WatchedItemsPreferences(factory, profileManager),
-            trailerService = mockk(relaxed = true),
-            trailerSettingsDataStore = mockk(relaxed = true),
-            trailerPlayerPool = trailerPool,
-            backgroundTrailerController = backgroundTrailer,
             watchProgressSettingsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             episodeShuffleStore = mockk(relaxed = true),
@@ -193,7 +181,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
             profileManager = profileManager,
             metaDetailsSessionState = mockk(relaxed = true),
             watchedSeriesStateHolder = watchedSeriesStateHolder,
-            posterOptions = mockk(relaxed = true),
             aniListOwnership = RuleOwnership(useAniListForAnime),
             savedStateHandle = SavedStateHandle(mapOf("itemId" to PARENT, "itemType" to "series"))
         )
