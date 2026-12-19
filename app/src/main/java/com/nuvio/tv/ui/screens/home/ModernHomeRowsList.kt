@@ -50,7 +50,6 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import coil3.imageLoader
 import coil3.request.ImageRequest
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
-import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.isPlaceholder
 import com.nuvio.tv.ui.util.StableList
@@ -100,22 +99,14 @@ internal fun ModernHomeRowsList(
     onCatalogItemLongPress: (MetaPreview, String) -> Unit,
     onItemFocus: (MetaPreview) -> Unit,
     onPreloadAdjacentItem: (MetaPreview) -> Unit,
-    enrichedCardArtStore: EnrichedCardArtStore,
     targetFocusStore: TargetFocusStore,
     onRapidHorizontalNavChange: (Boolean) -> Unit,
-    trailerPreviewUrls: StableMap<String, String>,
-    trailerPreviewAudioUrls: StableMap<String, String>,
     useLandscapePosters: Boolean,
     alwaysShowLandscapeClearlogo: Boolean = false,
     showLabels: Boolean,
     posterCardCornerRadius: Dp,
-    focusedPosterBackdropTrailerMuted: Boolean,
     effectiveExpandEnabled: Boolean,
-    effectiveAutoplayEnabled: Boolean,
-    trailerPlaybackTarget: FocusedPosterTrailerPlaybackTarget,
     expandedCatalogFocusKey: State<String?>,
-    expandedTrailerPreviewUrl: () -> String?,
-    expandedTrailerPreviewAudioUrl: () -> String?,
     portraitCatalogCardWidth: Dp,
     portraitCatalogCardHeight: Dp,
     landscapeCatalogCardWidth: Dp,
@@ -139,8 +130,6 @@ internal fun ModernHomeRowsList(
     onLastFocusedContinueWatchingIndexChange: (Int) -> Unit,
     focusedCatalogSelection: State<FocusedCatalogSelection?>,
     onFocusedCatalogSelectionChange: (FocusedCatalogSelection?) -> Unit,
-    focusedHeroMediaNonce: State<Int>,
-    onFocusedHeroMediaNonceChange: (Int) -> Unit,
     onExpansionInteractionNonceChange: (Int) -> Unit,
     blockLeftOnFirstExpandedItem: Boolean = false,
     modifier: Modifier = Modifier
@@ -425,12 +414,8 @@ internal fun ModernHomeRowsList(
                 }
                 val stableOnCatalogSelectionFocused = remember {
                     { selection: FocusedCatalogSelection ->
-                        val isCollectionFolder = selection.payload is ModernPayload.CollectionFolder
-                        if (focusedCatalogSelection.value != selection || isCollectionFolder) {
+                        if (focusedCatalogSelection.value != selection) {
                             onFocusedCatalogSelectionChange(selection)
-                            if (isCollectionFolder) {
-                                onFocusedHeroMediaNonceChange(focusedHeroMediaNonce.value + 1)
-                            }
                         }
                     }
                 }
@@ -454,13 +439,8 @@ internal fun ModernHomeRowsList(
                     alwaysShowLandscapeClearlogo = alwaysShowLandscapeClearlogo,
                     showLabels = showLabels,
                     posterCardCornerRadius = posterCardCornerRadius,
-                    focusedPosterBackdropTrailerMuted = focusedPosterBackdropTrailerMuted,
                     effectiveExpandEnabled = effectiveExpandEnabled,
-                    effectiveAutoplayEnabled = effectiveAutoplayEnabled,
-                    trailerPlaybackTarget = trailerPlaybackTarget,
                     expandedCatalogFocusKey = expandedCatalogFocusKey,
-                    expandedTrailerPreviewUrl = expandedTrailerPreviewUrl,
-                    expandedTrailerPreviewAudioUrl = expandedTrailerPreviewAudioUrl,
                     portraitCatalogCardWidth = portraitCatalogCardWidth,
                     portraitCatalogCardHeight = portraitCatalogCardHeight,
                     landscapeCatalogCardWidth = landscapeCatalogCardWidth,
@@ -477,7 +457,6 @@ internal fun ModernHomeRowsList(
                     onCatalogItemLongPress = onCatalogItemLongPress,
                     onItemFocus = onItemFocus,
                     onPreloadAdjacentItem = onPreloadAdjacentItem,
-                    enrichedCardArtStore = enrichedCardArtStore,
                     targetFocusStore = targetFocusStore,
                     onCatalogSelectionFocused = stableOnCatalogSelectionFocused,
                     onNavigateToDetail = onNavigateToDetail,
