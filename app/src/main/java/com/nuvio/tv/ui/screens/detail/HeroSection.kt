@@ -75,7 +75,6 @@ import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.isSeriesWithWatchableEpisodes
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
-import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.material.icons.Icons
@@ -118,7 +117,6 @@ fun HeroContentSection(
     shuffleActionPending: Boolean = false,
     onRandomEpisodeClick: () -> Unit = {},
     randomEpisodeFocusRequester: FocusRequester? = null,
-    hideMetaInfoImdb: Boolean = false,
     showFullReleaseDate: Boolean = true,
     playButtonFocusRequester: FocusRequester? = null,
     restorePlayFocusToken: Int = 0,
@@ -308,7 +306,6 @@ fun HeroContentSection(
 
                     MetaInfoRow(
                         meta = meta,
-                        hideImdbRating = hideMetaInfoImdb,
                         showFullReleaseDate = showFullReleaseDate
                     )
                 }
@@ -594,7 +591,6 @@ private fun ActionIconButton(
 @Composable
 private fun MetaInfoRow(
     meta: Meta,
-    hideImdbRating: Boolean,
     showFullReleaseDate: Boolean = true
 ) {
     val context = LocalContext.current
@@ -614,9 +610,9 @@ private fun MetaInfoRow(
             formatYearRange(meta.releaseInfo)
         }
     }
-    val imdbRating = if (hideImdbRating) null else meta.imdbRating
-    val reserveImdbRatingHeight = meta.imdbRating != null
-    val shouldShowImdbRating = imdbRating != null
+    val imdbRating = meta.imdbRating
+    val reserveRatingHeight = meta.imdbRating != null
+    val shouldShowRating = imdbRating != null
     val ageRatingBadge = remember(meta.ageRating) {
         meta.ageRating?.trim()?.takeIf { it.isNotBlank() }
     }
@@ -656,7 +652,7 @@ private fun MetaInfoRow(
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         // Primary row: Genres, Release, Ratings
         Row(
-            modifier = if (reserveImdbRatingHeight) Modifier.height(30.dp) else Modifier,
+            modifier = if (reserveRatingHeight) Modifier.height(30.dp) else Modifier,
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -669,7 +665,7 @@ private fun MetaInfoRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (yearText != null || shouldShowImdbRating) {
+                if (yearText != null || shouldShowRating) {
                     MetaInfoDivider()
                 }
             }
@@ -680,7 +676,7 @@ private fun MetaInfoRow(
                     style = MaterialTheme.typography.labelLarge,
                     color = NuvioTheme.extendedColors.textSecondary
                 )
-                if (shouldShowImdbRating) {
+                if (shouldShowRating) {
                     MetaInfoDivider()
                 }
             }
@@ -690,10 +686,10 @@ private fun MetaInfoRow(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
                 ) {
-                    ImdbRatingSourceLabel(
-                        logoModifier = Modifier.size(30.dp),
-                        textStyle = MaterialTheme.typography.labelLarge,
-                        textColor = NuvioTheme.extendedColors.textSecondary
+                    Text(
+                        text = stringResource(R.string.cd_imdb),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = NuvioTheme.extendedColors.textSecondary
                     )
                     val ratingText = remember(rating) { String.format("%.1f", rating) }
                     Text(

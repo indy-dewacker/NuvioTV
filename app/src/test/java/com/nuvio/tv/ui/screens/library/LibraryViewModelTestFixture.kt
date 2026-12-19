@@ -26,8 +26,6 @@ internal class LibraryViewModelTestFixture {
         layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore> {
             every { posterCardWidthDp } returns flowOf(126)
             every { posterCardCornerRadiusDp } returns flowOf(12)
-            every { customPosterUrlPattern } returns flowOf("")
-            every { customPosterEnabledScreens } returns flowOf(com.nuvio.tv.core.poster.CustomPosterScreen.ALL)
         },
         libraryPreferences = mockk<LibraryPreferences>(relaxed = true) {
             every { sortOption } returns persistedSort
@@ -38,6 +36,6 @@ internal class LibraryViewModelTestFixture {
         watchProgressRepository = mockk<WatchProgressRepository> { every { observeWatchedMovieIds() } returns flowOf(emptySet()) },
         watchedSeriesStateHolder = mockk<WatchedSeriesStateHolder> { every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet()) },
         profileManager = mockk<ProfileManager> { every { activeProfileId } returns profile },
-        posterOptions = mockk(relaxed = true), context = mockk(relaxed = true)
+        context = mockk(relaxed = true)
     )
 }

@@ -5,5 +5,4 @@ object AppFeaturePolicy {
     val youTubeTrailerPlaybackEnabled: Boolean = true
     val externalTrailerPlaybackEnabled: Boolean = true
     val trailerPlaybackMode: TrailerPlaybackMode = TrailerPlaybackMode.IN_APP
-    val imdbRatingLogoEnabled: Boolean = true
 }

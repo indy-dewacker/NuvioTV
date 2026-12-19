@@ -449,22 +449,6 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
-    private fun observeOverallRatingsVisibility() {
-        viewModelScope.launch {
-            layoutPreferenceDataStore.homeImdbRatingsVisibility
-                .distinctUntilChanged()
-                .collectLatest { visibility ->
-                    _uiState.update { state ->
-                        if (state.overallRatingsVisibility == visibility) {
-                            state
-                        } else {
-                            state.copy(overallRatingsVisibility = visibility)
-                        }
-                    }
-                }
-        }
-    }
-
     private fun observeShowFullReleaseDate() {
         viewModelScope.launch {
             layoutPreferenceDataStore.showFullReleaseDate

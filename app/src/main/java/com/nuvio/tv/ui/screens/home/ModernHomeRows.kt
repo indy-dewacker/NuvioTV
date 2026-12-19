@@ -1170,7 +1170,7 @@ private fun ModernCarouselCard(
     }
 
     val revalidationKey = com.nuvio.tv.core.image.rememberImageRevalidationKey(imageUrl)
-    var customPosterLoadFailed by remember(imageUrl) { mutableStateOf(false) }
+    var posterLoadFailed by remember(imageUrl) { mutableStateOf(false) }
     val imageModel = remember(context, imageUrl, requestWidthPx, requestHeightPx, revalidationKey, isCollectionFolder) {
         imageUrl?.let {
             val builder = ImageRequest.Builder(context)
@@ -1198,7 +1198,7 @@ private fun ModernCarouselCard(
             !effectiveLogoUrl.isNullOrBlank() &&
             !landscapeLogoLoadFailed &&
             !useLandscapeAsExpanded &&
-            (effectiveIgnoreLandscapePoster || isBackdropExpanded || item.metaPreview?.landscapePoster.isNullOrBlank() || customPosterLoadFailed)
+            (effectiveIgnoreLandscapePoster || isBackdropExpanded || item.metaPreview?.landscapePoster.isNullOrBlank() || posterLoadFailed)
     val logoModel = if (hasLandscapeLogo) {
         val logoHeight = cardHeight * 0.34f
         val logoHeightPx = remember(logoHeight, density) {
@@ -1363,7 +1363,7 @@ private fun ModernCarouselCard(
                     },
                     onError = {
                         if (!item.metaPreview?.landscapePoster.isNullOrBlank()) {
-                            customPosterLoadFailed = true
+                            posterLoadFailed = true
                         }
                     }
                 )
@@ -1428,7 +1428,7 @@ private fun ModernCarouselCard(
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.CenterStart
                 )
-            } else if ((useLandscapeOverlayTreatment || isBackdropExpanded) && !isCollectionFolder && !useLandscapeAsExpanded && (effectiveIgnoreLandscapePoster || item.metaPreview?.landscapePoster.isNullOrBlank() || customPosterLoadFailed)) {
+            } else if ((useLandscapeOverlayTreatment || isBackdropExpanded) && !isCollectionFolder && !useLandscapeAsExpanded && (effectiveIgnoreLandscapePoster || item.metaPreview?.landscapePoster.isNullOrBlank() || posterLoadFailed)) {
                 val overlayTitleStyle = remember(item.title, titleStyle) {
                     titleStyle.copy(textDirection = item.title.contentTextDirection())
                 }

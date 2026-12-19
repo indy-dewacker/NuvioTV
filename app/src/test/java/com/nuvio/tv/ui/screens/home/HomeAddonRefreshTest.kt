@@ -105,7 +105,7 @@ class HomeAddonRefreshTest {
 
     private fun newViewModel(): HomeViewModel {
         val catalogRepository = mockk<CatalogRepository>(relaxed = true) {
-            every { getCatalog(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } answers {
+            every { getCatalog(any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } answers {
                 catalogRequests.incrementAndGet()
                 emptyFlow()
             }

@@ -97,7 +97,6 @@ class LibraryViewModel @Inject constructor(
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     private val profileManager: com.nuvio.tv.core.profile.ProfileManager,
-    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -112,7 +111,6 @@ class LibraryViewModel @Inject constructor(
     private var selectedSortOverride: Pair<Int, LibrarySortOption>? = null
 
     init {
-        posterOptions.bind(viewModelScope)
         observeLayoutPreferences()
         observeLibraryData()
         viewModelScope.launch {

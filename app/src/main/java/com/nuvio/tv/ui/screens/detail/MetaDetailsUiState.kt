@@ -5,7 +5,6 @@ import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
-import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 
 data class MetaDetailsUiState(
     val isLoading: Boolean = true,
@@ -29,7 +28,6 @@ data class MetaDetailsUiState(
     val episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings = com.nuvio.tv.domain.model.EpisodeShuffleSettings(),
     val shufflePoolEmpty: Boolean = false,
     val episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.BLUR,
-    val overallRatingsVisibility: HomeImdbRatingsVisibility = HomeImdbRatingsVisibility.SHOW_ALL,
     val showFullReleaseDate: Boolean = true,
     val userMessage: String? = null,
     val userMessageIsError: Boolean = false

@@ -56,7 +56,7 @@ import com.nuvio.tv.R
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
-private data class HomePosterOptionsTarget(
+private data class HomePosterMenuTarget(
     val item: MetaPreview,
     val addonBaseUrl: String
 )
@@ -122,7 +122,7 @@ fun HomeScreen(
     var homeStableGateReleased by rememberSaveable { mutableStateOf(false) }
     // Track that catalog loading has started at least once (isLoading went true→false).
     var catalogLoadingStarted by rememberSaveable { mutableStateOf(false) }
-    var posterOptionsTarget by remember { mutableStateOf<HomePosterOptionsTarget?>(null) }
+    var posterMenuTarget by remember { mutableStateOf<HomePosterMenuTarget?>(null) }
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -145,7 +145,7 @@ fun HomeScreen(
     }
     val onCatalogItemLongPress: (MetaPreview, String) -> Unit = remember {
         { item, addonBaseUrl ->
-            posterOptionsTarget = HomePosterOptionsTarget(item, addonBaseUrl)
+            posterMenuTarget = HomePosterMenuTarget(item, addonBaseUrl)
             viewModel.refreshPosterLibraryStatus(item)
         }
     }
@@ -430,25 +430,25 @@ fun HomeScreen(
         }
     }
 
-    val selectedPoster = posterOptionsTarget
+    val selectedPoster = posterMenuTarget
     if (selectedPoster != null) {
         val item = selectedPoster.item
         val statusKey = homeItemStatusKey(item.id, item.apiType)
         val isSeries = isSeriesLikeType(item.apiType)
-        HomePosterOptionsDialog(
+        HomePosterMenuDialog(
             title = item.name,
             isInLibrary = uiState.posterLibraryMembership[statusKey] == true,
             isLibraryPending = statusKey in uiState.posterLibraryPending,
             isWatched = movieWatchedStatus[statusKey] == true,
             isWatchedPending = statusKey in uiState.movieWatchedPending,
-            onDismiss = { posterOptionsTarget = null },
+            onDismiss = { posterMenuTarget = null },
             onDetails = {
                 onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
-                posterOptionsTarget = null
+                posterMenuTarget = null
             },
             onToggleLibrary = {
                 viewModel.togglePosterLibrary(item, selectedPoster.addonBaseUrl)
-                posterOptionsTarget = null
+                posterMenuTarget = null
             },
             onToggleWatched = {
                 if (isSeries) {
@@ -456,7 +456,7 @@ fun HomeScreen(
                 } else {
                     viewModel.togglePosterMovieWatched(item)
                 }
-                posterOptionsTarget = null
+                posterMenuTarget = null
             }
         )
     }
@@ -643,7 +643,7 @@ private fun ModernHomeRoute(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun HomePosterOptionsDialog(
+private fun HomePosterMenuDialog(
     title: String,
     isInLibrary: Boolean,
     isLibraryPending: Boolean,
