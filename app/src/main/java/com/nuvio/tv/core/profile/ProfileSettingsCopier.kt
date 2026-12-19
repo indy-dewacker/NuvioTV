@@ -221,8 +221,7 @@ class ProfileSettingsCopier @Inject constructor(
                 require(profileManager.profiles.value.any { it.id == sourceProfileId })
                 require(profileManager.profiles.value.any { it.id == targetProfileId })
 
-                val sourceFeatures = exportSettingsBlob(sourceProfileId)["features"]?.jsonObject
-                    ?: error("Source TV settings are unavailable")
+                val sourceFeatures = exportSettingsBlob(sourceProfileId).getValue("features").jsonObject
                 importSettingsBlob(targetProfileId, sourceFeatures)
                 if (copyProviderCredentials) {
                     copyProviderCredentialsLocally(sourceProfileId, targetProfileId)
