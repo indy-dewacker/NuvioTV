@@ -303,11 +303,6 @@
     <string name="appearance_subtitle">選擇您的主題色、字體和語言</string>
     <string name="appearance_color_theme">主題色</string>
     <string name="appearance_color_theme_subtitle">選擇應用程式的主要強調色</string>
-    <string name="theme_color_gold">金色</string>
-    <string name="theme_color_jade">翡翠</string>
-    <string name="theme_color_rose_gold">玫瑰金</string>
-    <string name="theme_color_arctic_blue">極地藍</string>
-    <string name="theme_color_graphite">石墨</string>
     <string name="theme_color_crimson">深紅</string>
     <string name="theme_color_ocean">海洋藍</string>
     <string name="theme_color_violet">紫羅蘭</string>
@@ -315,27 +310,6 @@
     <string name="theme_color_amber">琥珀</string>
     <string name="theme_color_rose">玫瑰</string>
     <string name="theme_color_white">白色</string>
-    <string name="theme_color_custom">自訂</string>
-    <string name="custom_theme_title">您的自訂漸層</string>
-    <string name="custom_theme_subtitle">為您的主題選擇三種顏色。選擇一種顏色以編輯它。</string>
-    <string name="custom_theme_solid_title">您的自訂顏色</string>
-    <string name="custom_theme_solid_subtitle">為您的主題選擇一種顏色。</string>
-    <string name="custom_theme_mode_gradient">漸層</string>
-    <string name="custom_theme_mode_solid">單色</string>
-    <string name="custom_theme_color_number">顏色 %1$d</string>
-    <string name="custom_theme_hue">色相</string>
-    <string name="custom_theme_saturation">飽和度</string>
-    <string name="custom_theme_brightness">亮度</string>
-    <string name="custom_theme_enter_hex">輸入十六進位代碼</string>
-    <string name="custom_theme_hex_title">十六進位顏色</string>
-    <string name="custom_theme_hex_hint">選擇六個字元 (0–9、A–F)。您的第一次按鍵將替換目前代碼。</string>
-    <string name="custom_theme_hex_clear">清除</string>
-    <string name="custom_theme_hex_delete">刪除</string>
-    <string name="custom_theme_use_color">使用顏色</string>
-    <string name="custom_theme_save">儲存主題</string>
-    <string name="custom_theme_remote_hint">← → 調整   ·   ↑ ↓ 移動   ·   長按以更快調整</string>
-    <string name="custom_theme_preview">預覽</string>
-    <string name="custom_theme_preview_ring">焦點項目</string>
     <string name="appearance_amoled_mode">AMOLED 模式</string>
     <string name="appearance_amoled_mode_subtitle">應用程式背景使用純黑色</string>
     <string name="appearance_amoled_surfaces_mode">純黑表面</string>
@@ -400,7 +374,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">使用體驗</string>
-    <string name="settings_account">帳戶</string>
     <string name="settings_profiles">個人資料</string>
     <string name="settings_layout">佈局</string>
     <string name="settings_content_discovery">內容與探索</string>
@@ -451,34 +424,7 @@
     <string name="essential_subtitle_language_subtitle">偏好的字幕語言。</string>
     <string name="essential_audio_language_subtitle">偏好的音訊語言。</string>
     <!-- 帳戶/登入錯誤訊息 -->
-    <string name="account_error_incorrect_pin">PIN 碼不正確。</string>
-    <string name="account_error_sync_code_expired">同步碼已過期。</string>
-    <string name="account_error_invalid_sync_code">無效的同步碼。</string>
-    <string name="account_error_sync_code_not_found">找不到同步碼。</string>
-    <string name="account_error_device_already_linked">裝置已連結。</string>
     <string name="account_error_generic_retry">發生錯誤。請重試。</string>
-    <string name="account_error_invalid_credentials">電子郵件或密碼不正確。</string>
-    <string name="account_error_email_not_confirmed">請先確認您的電子郵件。</string>
-    <string name="account_error_email_already_registered">此電子郵件已註冊帳戶。</string>
-    <string name="account_error_invalid_email">請輸入有效的電子郵件地址。</string>
-    <string name="account_error_password_too_short">密碼太短。</string>
-    <string name="account_error_password_too_weak">密碼強度太弱。</string>
-    <string name="account_error_signup_disabled">註冊功能目前已停用。</string>
-    <string name="account_error_rate_limited">嘗試次數過多。請稍後再試。</string>
-    <string name="account_error_qr_login_expired">QR 碼登入已過期。請重試。</string>
-    <string name="account_error_invalid_qr_login">無效的 QR 碼登入。</string>
-    <string name="account_error_qr_login_other_device">此 QR 碼登入是從其他裝置請求的。</string>
-    <string name="account_error_qr_login_outdated">QR 碼登入服務已過時。請重新套用電視登入 SQL 設定。</string>
-    <string name="account_error_qr_login_missing_setup">QR 碼登入後端缺少設定。請更新電視登入 SQL 設定。</string>
-    <string name="account_error_qr_login_misconfigured">QR 碼登入網址配置錯誤。</string>
-    <string name="account_error_qr_login_invalid_request">QR 碼登入請求無效。請重試。</string>
-    <string name="account_error_no_internet">無網路連線。</string>
-    <string name="account_error_connection_timeout">連線逾時。請重試。</string>
-    <string name="account_error_connection_refused">無法連線至伺服器。</string>
-    <string name="account_error_not_authenticated">請先登入。</string>
-    <string name="account_error_service_unavailable">服務無法使用。請稍後再試。</string>
-    <string name="account_error_invalid_request">無效的請求。請檢查您的輸入。</string>
-    <string name="account_error_unexpected">發生意外錯誤。</string>
     <string name="experience_mode_switch_to_essential">切換至基礎模式</string>
     <string name="experience_mode_switch_to_essential_subtitle">隱藏進階設定介面，但不會更改已儲存的數值。</string>
     <string name="experience_mode_switch_to_advanced">切換至進階模式</string>
@@ -535,11 +481,6 @@
     <string name="advanced_confirm_exit_subtitle">退出時完全終止應用程式並釋放記憶體。需要按兩次返回鍵以確認。</string>
     <string name="confirm_exit_toast">再按一次返回鍵退出</string>
     <string name="settings_debug">除錯</string>
-    <string name="settings_account_section_subtitle">帳戶與同步狀態</string>
-    <string name="account_stat_addons">擴充套件</string>
-    <string name="account_stat_library">媒體庫</string>
-    <string name="account_stat_progress">進度</string>
-    <string name="account_stat_watched">已觀看</string>
     <string name="settings_integrations_section">整合</string>
     <string name="settings_tmdb_subtitle">中繼資料增強控制</string>
     <string name="settings_animeskip_subtitle">動畫片頭/片尾跳過時間戳</string>
@@ -556,27 +497,6 @@
     <string name="action_back">返回</string>
     <string name="action_close">關閉</string>
 
-    <string name="supporters_contributors_back_button">返回詳情</string>
-    <string name="supporter_membership_title">Nuvio 支持者會員</string>
-    <string name="supporter_membership_description">支持 Nuvio 有助於支付基礎設施和持續開發的費用，同時讓核心體驗對所有人保持免費。</string>
-    <string name="supporter_membership_view">檢視會員</string>
-    <string name="supporter_membership_manage">管理會員</string>
-    <string name="supporter_membership_refresh">重新整理</string>
-    <string name="supporter_membership_refreshing">重新整理中</string>
-    <string name="supporter_membership_loading">正在載入會員資訊…</string>
-    <string name="supporter_membership_unable_load">無法載入會員狀態。請重試。</string>
-    <string name="supporter_membership_you_are">您是</string>
-    <string name="supporter_membership_thank_you">謝謝您。</string>
-    <string name="supporter_membership_supporter_since">自 %1$s 起成為支持者。</string>
-    <string name="supporter_membership_tier_supporter">支持者</string>
-    <string name="supporter_membership_tier_supporter_plus">支持者 Plus</string>
-    <string name="supporter_membership_connected_title">Patreon 已連線</string>
-    <string name="supporter_membership_connected_description">在此 Patreon 帳戶上未找到有效的 Nuvio 會員等級。檢視可用選項，或在變更 Patreon 會員後重新整理。</string>
-    <string name="supporter_membership_scan_support">掃描以檢視會員</string>
-    <string name="supporter_membership_scan_support_description">在手機上開啟支持者會員頁面。</string>
-    <string name="supporter_membership_scan_manage">掃描以管理會員</string>
-    <string name="supporter_membership_scan_manage_description">在手機上開啟 Patreon 會員設定。</string>
-    <string name="cd_membership_qr">會員頁面 QR 碼</string>
 
     <string name="playback_loading_overlay">載入覆蓋層</string>
     <string name="playback_loading_overlay_sub">在出現第一個影片畫面之前顯示載入畫面。</string>
@@ -1081,16 +1001,7 @@
 
     <string name="tmdb_language_dialog_title">TMDB 語言</string>
 
-    <string name="qr_login_approved">登入已批准。正在完成登入…</string>
-    <string name="qr_login_pending">正在等待手機上的批准…</string>
-    <string name="qr_login_expired">QR 碼登入已過期。請產生新代碼。</string>
-    <string name="qr_login_preparing">正在準備 QR 碼登入…</string>
     <string name="qr_login_device_auth_failed">裝置驗證失敗</string>
-    <string name="qr_login_scan_prompt">掃描 QR 碼並在手機上登入</string>
-    <string name="qr_login_start_failed">啟動 QR 碼登入失敗</string>
-    <string name="qr_login_signing_in">正在為您登入…</string>
-    <string name="qr_login_success">登入成功</string>
-    <string name="qr_login_exchange_failed">無法完成 QR 碼登入</string>
 
     <string name="debug_title">除錯</string>
     <string name="debug_subtitle">開發者工具與功能開關 (僅限除錯版本)</string>
@@ -1108,20 +1019,8 @@
     <string name="debug_account_tab_subtitle">在設定導航中顯示帳戶標籤</string>
     <string name="debug_sync_code_title">同步碼功能</string>
     <string name="debug_sync_code_subtitle">在帳戶設定中顯示「產生/輸入同步碼」按鈕</string>
-    <string name="debug_member_tier_title">模擬支持者等級</string>
-    <string name="debug_member_tier_subtitle">選擇此除錯版本中回傳的已驗證支持者等級</string>
-    <string name="debug_member_tier_none">無</string>
-    <string name="debug_member_tier_one">支持者</string>
-    <string name="debug_member_tier_two">支持者+</string>
     <string name="debug_buffer_logs_title">啟用 BUFFER 日誌</string>
     <string name="debug_buffer_logs_subtitle">將週期性播放器緩衝診斷輸出到 logcat (預設為停用)</string>
-    <string name="debug_section_account">帳戶</string>
-    <string name="debug_manual_signin_title">手動登入</string>
-    <string name="debug_manual_signin_subtitle">使用電子郵件和密碼登入 (Supabase 驗證)</string>
-    <string name="debug_email_placeholder">電子郵件</string>
-    <string name="debug_password_placeholder">密碼</string>
-    <string name="debug_signing_in">登入中…</string>
-    <string name="debug_sign_in">登入</string>
     <string name="debug_error_dialog_title">播放錯誤</string>
     <string name="debug_error_dialog_subtitle">播放期間發生錯誤。\n\n錯誤：測試模擬錯誤 - 這不是真正的失敗。來源回傳 HTTP 503 (服務無法使用)。</string>
     <string name="debug_dismiss">關閉</string>
@@ -1153,23 +1052,9 @@
     <string name="profile_confirm">確認</string>
     <string name="profile_delete">刪除</string>
     <string name="profile_addons">擴充套件</string>
-    <string name="profile_choose_avatar">選擇頭像</string>
-    <string name="profile_custom_avatar_web_panel_note">自訂頭像網址可從 Nuvio 網頁面板配置。</string>
     <string name="profile_editor_tab_avatar">頭像</string>
     <string name="profile_editor_tab_background">背景</string>
-    <string name="profile_choose_background">選擇個人資料背景</string>
-    <string name="profile_background_member_note">自訂背景網址可從 Nuvio 網頁面板配置。</string>
-    <string name="profile_background_normal">一般</string>
-    <string name="profile_background_custom">自訂</string>
     <string name="profile_avatar_none_selected">未選擇頭像</string>
-    <string name="profile_avatar_focus_hint">聚焦頭像以檢視其名稱</string>
-    <string name="profile_avatar_category_all">全部</string>
-    <string name="profile_avatar_category_supporter">支持者</string>
-    <string name="profile_avatar_category_anime">動畫</string>
-    <string name="profile_avatar_category_animation">動畫</string>
-    <string name="profile_avatar_category_movie">電影</string>
-    <string name="profile_avatar_category_tv">電視</string>
-    <string name="profile_avatar_category_gaming">遊戲</string>
     <string name="profile_add_new">新增個人資料</string>
     <string name="profile_cancel">取消</string>
     <string name="profile_save">儲存</string>
@@ -1198,36 +1083,15 @@
     <string name="profile_pin_title">個人資料 PIN 鎖</string>
     <string name="profile_pin_enabled_subtitle">此個人資料在切換前需要輸入 4 位數 PIN 碼。</string>
     <string name="profile_pin_disabled_subtitle">設定 4 位數 PIN 碼以鎖定此個人資料。</string>
-    <string name="profile_pin_set">設定 PIN</string>
-    <string name="profile_pin_change">變更 PIN</string>
-    <string name="profile_pin_remove">移除 PIN</string>
     <string name="profile_pin_set_title">設定個人資料 PIN</string>
     <string name="profile_pin_set_subtitle">輸入 4 位數 PIN 碼並確認。</string>
-    <string name="profile_pin_enter">輸入 4 位數 PIN</string>
     <string name="profile_pin_confirm">確認 4 位數 PIN</string>
     <string name="profile_pin_mismatch">PIN 碼不相符。</string>
     <string name="profile_pin_save">儲存 PIN</string>
     <string name="profile_pin_unlock_title">解鎖 %1$s</string>
     <string name="profile_pin_unlock_subtitle">輸入 4 位數 PIN 碼以繼續。</string>
-    <string name="profile_pin_verifying">驗證中…</string>
-    <string name="profile_pin_unlock_action">解鎖</string>
-    <string name="profile_pin_overlay_unlock_heading">輸入您的 PIN 以存取 %1$s。</string>
-    <string name="profile_pin_overlay_set_heading">為 %1$s 建立 4 位數 PIN。</string>
-    <string name="profile_pin_overlay_confirm_heading">確認您的新 PIN。</string>
-    <string name="profile_pin_overlay_unlock_support">使用遙控器或鍵盤輸入 4 位數字。</string>
     <string name="profile_pin_overlay_change_verify_kicker">需要安全驗證。</string>
-    <string name="profile_pin_overlay_change_verify_heading">輸入目前的 PIN 以變更 %1$s 的 PIN。</string>
-    <string name="profile_pin_overlay_change_verify_support">在設定新 PIN 之前輸入目前的 4 位數 PIN。</string>
     <string name="profile_pin_overlay_remove_verify_kicker">需要安全驗證。</string>
-    <string name="profile_pin_overlay_remove_verify_heading">輸入目前的 PIN 以移除 %1$s 的鎖定。</string>
-    <string name="profile_pin_overlay_remove_verify_support">輸入目前的 4 位數 PIN 以移除此鎖定。</string>
-    <string name="profile_pin_overlay_delete_verify_heading">輸入目前的 PIN 以刪除 %1$s。</string>
-    <string name="profile_pin_overlay_delete_verify_support">輸入目前的 4 位數 PIN 以刪除此個人資料。</string>
-    <string name="profile_pin_overlay_set_support">開啟此個人資料前將需要此 PIN。</string>
-    <string name="profile_pin_overlay_confirm_support">重新輸入相同的 4 位數字以完成設定。</string>
-    <string name="profile_pin_overlay_mismatch">PIN 碼不相符。請重新輸入新的 PIN。</string>
-    <string name="profile_pin_overlay_forgot_hint">忘記 PIN？請從 nuvio 網站上的 Nuvio 帳戶重設。</string>
-    <string name="profile_pin_overlay_back_hint">按返回鍵取消</string>
 
 
     <!-- 基礎擴充套件設定精靈 -->
@@ -1624,117 +1488,13 @@
     <!-- 雲端媒體庫倉庫錯誤 -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">載入中…</string>
-    <string name="account_sync_description">在裝置間同步您的媒體庫、觀看進度、擴充套件和外掛。</string>
-    <string name="account_sync_restart_note">同步並非跨作用中裝置即時進行。登入後或要套用在其他位置進行的變更時，請重新啟動此裝置。</string>
-    <string name="account_signin_qr_title">使用 QR 碼登入</string>
-    <string name="account_signin_qr_subtitle">掃描 QR 碼並在手機上完成電子郵件登入</string>
-    <string name="account_signin_email_title">登入</string>
-    <string name="account_signin_email_subtitle">輸入您自託管帳戶的電子郵件和密碼</string>
-    <string name="account_signed_in_label">已登入</string>
-    <string name="account_total_label">總計</string>
-    <string name="account_loading_sync">正在載入同步資料…</string>
-    <string name="account_sign_out">登出</string>
-    <string name="account_sign_out_confirm_title">登出？</string>
-    <string name="account_sign_out_confirm_subtitle">您需要重新登入才能在此裝置上同步媒體庫、觀看進度、擴充套件和外掛。</string>
-    <string name="account_error_signin_required">請先登入帳戶。</string>
-    <string name="account_signin_create_title">登入／建立帳戶</string>
-    <string name="account_signin_create_desc">使用電子郵件和密碼建立或登入您的帳戶。</string>
-    <string name="account_generate_sync_desc">在此裝置上建立代碼，讓其他裝置可以連結到此裝置。</string>
-    <string name="account_enter_sync_desc">使用同步碼將此裝置連結至其他裝置。</string>
-    <string name="account_signed_in_as">已登入為</string>
-    <string name="account_generate_sync_signed_in_desc">建立代碼，讓其他裝置可以與此帳戶同步。</string>
-    <string name="account_unknown_device">未知裝置</string>
 
-    <string name="auth_signin_title">登入</string>
-    <string name="auth_signin_tv_disabled">電視上的電子郵件/密碼輸入已停用。請繼續使用 QR 碼登入。</string>
-    <string name="auth_signin_qr_btn">繼續使用 QR</string>
-    <string name="auth_email_hint">直接使用您自託管伺服器上的帳戶登入。</string>
-    <string name="auth_email_instruction">輸入您的電子郵件和密碼以繼續。</string>
-    <string name="auth_email_placeholder">電子郵件地址</string>
-    <string name="auth_password_placeholder">密碼</string>
-    <string name="auth_email_sign_in">登入</string>
-    <string name="auth_email_signing_in">登入中…</string>
-    <string name="server_options_content_description">伺服器選項</string>
-    <string name="server_options_connect_custom">連線到自訂伺服器</string>
-    <string name="server_options_change_custom">連線到另一個伺服器</string>
-    <string name="server_options_use_official">使用官方伺服器</string>
-    <string name="custom_server_title">連線到自訂伺服器</string>
-    <string name="custom_server_description">輸入您的伺服器管理員提供的後端網址。</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">檢查伺服器</string>
-    <string name="custom_server_checking">檢查中…</string>
-    <string name="custom_server_review_title">審查自訂伺服器</string>
-    <string name="custom_server_review_description">探索文件有效。連線後您將登出目前伺服器並重新啟動應用程式。請確認這是您擁有或信任的伺服器。</string>
-    <string name="custom_server_verified_label">已發現的後端</string>
-    <string name="custom_server_key_label">用戶端配置</string>
-    <string name="custom_server_key_discovered">已自動發現可發布金鑰</string>
-    <string name="custom_server_warning_title">只連線到您信任的伺服器</string>
-    <string name="custom_server_warning_public">此伺服器使用公共主機名稱。應用程式無法驗證誰擁有或營運它。</string>
-    <string name="custom_server_warning_http">此伺服器位於專用網路，但 HTTP 流量未加密。網路中的其他裝置可能能夠讀取它。</string>
-    <string name="custom_server_warning_public_http">此伺服器使用公共主機名稱和未加密的 HTTP。憑證和同步資料可能在傳輸中暴露。</string>
-    <string name="custom_server_warning_private">這似乎是專用網路伺服器，但應用程式仍無法驗證誰控制它。</string>
-    <string name="custom_server_warning_credentials">伺服器營運者可以接收您的帳戶憑證並存取您透過此伺服器同步的資料。</string>
-    <string name="custom_server_trust_action">我信任此伺服器</string>
-    <string name="custom_server_switching">切換中…</string>
-    <string name="official_server_title">使用官方伺服器？</string>
-    <string name="official_server_description">您將登出自訂伺服器，應用程式將重新啟動並連線到官方服務。</string>
-    <string name="official_server_action">使用官方伺服器</string>
-    <string name="custom_server_error_invalid_url">請輸入有效的 HTTP 或 HTTPS 後端網址。</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv 是官方伺服器，且已被選取。</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv 是官方伺服器。關閉此對話框並選擇「使用官方伺服器」以切換回去。</string>
-    <string name="custom_server_error_connection">無法存取探索端點。請檢查網址和伺服器可用性。</string>
-    <string name="custom_server_error_http">探索端點回傳 HTTP %1$d。</string>
-    <string name="custom_server_error_response_too_large">探索文件超出允許的大小。</string>
-    <string name="custom_server_error_invalid_document">伺服器回傳了無效的探索文件。</string>
-    <string name="custom_server_error_version">不支援此探索文件版本。</string>
-    <string name="custom_server_error_service">該探索文件不屬於此應用程式。</string>
-    <string name="custom_server_error_not_self_hosted">探索文件未標識自託管伺服器。</string>
-    <string name="custom_server_error_missing_configuration">探索文件缺少有效的後端網址或可發布金鑰。</string>
-    <string name="custom_server_error_no_auth">伺服器未宣告支援的登入方式。</string>
-    <string name="custom_server_save_failed">無法儲存伺服器配置。</string>
-    <string name="custom_server_session_clear_failed">無法安全清除目前工作階段。伺服器未被變更。</string>
-    <string name="custom_server_restart_failed">伺服器已儲存，但應用程式無法自動重新啟動。請手動重新啟動。</string>
 
     <string name="auth_qr_title">使用 QR 碼登入</string>
-    <string name="auth_qr_tagline">隨時隨地觀看您的媒體庫</string>
-    <string name="auth_qr_finishing">正在完成登入…</string>
     <string name="auth_qr_code_label">代碼：%1$s</string>
-    <string name="auth_qr_expires">將在 %1$s 後過期</string>
-    <string name="auth_qr_scan_instruction">掃描 QR 碼或在瀏覽器中輸入短代碼。</string>
     <string name="auth_qr_code_display">代碼：%1$s</string>
-    <string name="auth_qr_manual_instruction">或前往 %1$s 並輸入</string>
-    <string name="auth_qr_refresh">重新整理 QR</string>
-    <string name="auth_qr_continue_without_account">不使用帳戶繼續</string>
-    <string name="auth_qr_connected">您的帳戶已在此電視上連線。</string>
-    <string name="auth_qr_synced_data">您的同步資料</string>
-    <string name="auth_qr_generating">正在產生 QR…</string>
-    <string name="auth_qr_unavailable">QR 無法使用。重新整理以重試。</string>
-    <string name="auth_qr_please_wait">請稍候…</string>
-    <string name="auth_qr_continue">繼續</string>
-    <string name="auth_qr_back">返回</string>
-    <string name="auth_qr_terms_prefix">註冊/登入即表示我同意</string>
-    <string name="auth_qr_terms_link">服務條款</string>
 
-    <string name="sync_generate_title">產生同步碼</string>
-    <string name="sync_generate_subtitle">建立 PIN 以保護您的同步碼。與其他裝置分享此代碼。</string>
-    <string name="sync_generate_code_label">您的同步碼</string>
-    <string name="sync_generate_instruction">在其他裝置上輸入此代碼和您的 PIN 以連結它們。</string>
-    <string name="sync_generate_done">完成</string>
-    <string name="sync_generate_pin_label">選擇 PIN (4-8 個字元)</string>
-    <string name="sync_generate_pin_placeholder">輸入 PIN</string>
-    <string name="sync_generate_generating">產生中…</string>
-    <string name="sync_generate_code_btn">產生代碼</string>
 
-    <string name="sync_claim_title">連結裝置</string>
-    <string name="sync_claim_subtitle">輸入其他裝置的同步碼和 PIN 以連結此裝置。</string>
-    <string name="sync_claim_success">裝置連結成功！您的擴充套件和外掛現在將同步。</string>
-    <string name="sync_claim_done">完成</string>
-    <string name="sync_claim_code_label">同步碼</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">輸入 PIN</string>
-    <string name="sync_claim_linking">連結中…</string>
 
 
     <string name="profile_selection_title">誰在觀看？</string>
@@ -1764,12 +1524,6 @@
     <string name="layout_selection_continue">繼續</string>
 
     <!-- AccountScreen -->
-    <string name="account_title">帳戶</string>
-    <string name="account_sync_code_title">同步碼</string>
-    <string name="account_sync_code_description">無需建立帳戶即可跨裝置同步。</string>
-    <string name="account_linked_devices">已連結的裝置 (%1$d)</string>
-    <string name="account_no_linked_devices">沒有已連結的裝置</string>
-    <string name="account_unlink">取消連結</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">正在載入集數評分…</string>
@@ -1820,12 +1574,6 @@
     <!-- 更新流程錯誤 -->
 
     <!-- 個人資料 PIN 錯誤 -->
-    <string name="profile_pin_save_error">無法儲存 PIN。請重試。</string>
-    <string name="profile_pin_locked">個人資料已鎖定。請在 %1$ds 後重試。</string>
-    <string name="profile_pin_invalid">無效的 PIN。請重試。</string>
-    <string name="profile_pin_verify_error">無法驗證 PIN。請重試。</string>
-    <string name="profile_pin_incorrect">目前的 PIN 不正確。</string>
-    <string name="profile_pin_current_required">此個人資料已有 PIN。請輸入目前的 PIN 以變更它。</string>
 
     <!-- Account Screen -->
 
@@ -1892,7 +1640,6 @@
     <string name="cd_remove">移除</string>
     <string name="cd_preview">預覽</string>
     <string name="cd_test">測試</string>
-    <string name="cd_unlink">取消連結</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">開啟探索</string>
@@ -1901,10 +1648,7 @@
     <string name="cd_donation_qr">贊助 QR 碼</string>
     <string name="cd_expand">展開 %1$s</string>
     <string name="cd_collapse">摺疊 %1$s</string>
-    <string name="cd_qr_login">QR 碼登入</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">登入成功</string>
     <string name="debug_generate_description">除錯產生的 %1$s 項目 #%2$d</string>
     <string name="debug_generate_result_failed">失敗：%1$s</string>
     <string name="debug_generate_library_result_added">已將 %1$d 個項目新增至媒體庫</string>
@@ -2337,8 +2081,6 @@
     <string name="home_poster_lists_error_update_failed">更新清單失敗</string>
 
     <!-- 個人資料選擇：PIN 覆蓋層訊息 -->
-    <string name="profile_pin_saved_for_profile">已為 %1$s 儲存 PIN。</string>
-    <string name="profile_pin_lock_removed_for_profile">已為 %1$s 移除 PIN 鎖定。</string>
 
 
     <string name="watchlist_removed">已從觀看清單移除</string>
