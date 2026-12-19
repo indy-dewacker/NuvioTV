@@ -4,23 +4,18 @@ import android.widget.Toast
 import androidx.media3.common.MimeTypes
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Subtitle
-import com.nuvio.tv.ui.screens.player.audiosync.AudioSamplingMode
-import com.nuvio.tv.ui.screens.player.audiosync.AudioSyncSettings
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncLibassSubtitles
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncPreferences
-import com.nuvio.tv.ui.screens.player.autosync.AutoSyncState
-import com.nuvio.tv.ui.screens.player.autosync.AutoSyncVia
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class AutoSyncOverride { DISABLED, AUDIO }
+enum class AutoSyncOverride { DISABLED }
 
-enum class SubtitleSyncAction { FORCE_AUDIO, USE_EMBEDDED, DISABLE, ENABLE }
+enum class SubtitleSyncAction { DISABLE, ENABLE }
 
 data class SubtitleSyncPanelState(
     val subtitleUrl: String,
-    val audioSyncAvailable: Boolean,
     val override: AutoSyncOverride?,
 )
 
@@ -29,25 +24,12 @@ internal sealed interface SubtitleBeforeToggleOff {
     data class Addon(val subtitle: Subtitle) : SubtitleBeforeToggleOff
 }
 
-internal fun subtitleSyncActions(
-    panel: SubtitleSyncPanelState,
-    state: AutoSyncState?,
-    via: AutoSyncVia?,
-    embeddedSynced: Boolean,
-): List<SubtitleSyncAction> {
-    if (panel.override == AutoSyncOverride.DISABLED) return listOf(SubtitleSyncAction.ENABLE)
-    return buildList {
-        val embeddedResult = via == AutoSyncVia.EMBEDDED &&
-            (state == AutoSyncState.SYNCED || state == AutoSyncState.NOT_NEEDED)
-        if (panel.override != AutoSyncOverride.AUDIO && panel.audioSyncAvailable && embeddedResult) {
-            add(SubtitleSyncAction.FORCE_AUDIO)
-        }
-        if (panel.override == AutoSyncOverride.AUDIO && embeddedSynced) {
-            add(SubtitleSyncAction.USE_EMBEDDED)
-        }
-        add(SubtitleSyncAction.DISABLE)
+internal fun subtitleSyncActions(panel: SubtitleSyncPanelState): List<SubtitleSyncAction> =
+    if (panel.override == AutoSyncOverride.DISABLED) {
+        listOf(SubtitleSyncAction.ENABLE)
+    } else {
+        listOf(SubtitleSyncAction.DISABLE)
     }
-}
 
 internal fun PlayerRuntimeController.usesLibassAutoSync(subtitle: Subtitle): Boolean =
     !isUsingMpvEngine() &&
@@ -58,16 +40,10 @@ internal fun PlayerRuntimeController.openSubtitleSyncPanel() {
     AutoSyncPreferences.ensureLoaded(context)
     if (!AutoSyncPreferences.isEnabled(context)) return
     val subtitle = _uiState.value.selectedAddonSubtitle ?: return
-    val audioSyncAvailable = AudioSyncSettings.fallbackEnabled.value && when {
-        isUsingMpvEngine() -> AudioSyncSettings.samplingMode.value != AudioSamplingMode.OFF
-        usesLibassAutoSync(subtitle) -> false
-        else -> canAttachAddonSubtitleViaSidecar(subtitle)
-    }
     _uiState.update {
         it.copy(
             subtitleSyncPanel = SubtitleSyncPanelState(
                 subtitleUrl = subtitle.url,
-                audioSyncAvailable = audioSyncAvailable,
                 override = autoSyncOverrides[subtitle.url],
             )
         )
@@ -79,8 +55,6 @@ internal fun PlayerRuntimeController.applySubtitleSyncAction(action: SubtitleSyn
     val subtitle = _uiState.value.selectedAddonSubtitle ?: return
     when (action) {
         SubtitleSyncAction.DISABLE -> autoSyncOverrides[subtitle.url] = AutoSyncOverride.DISABLED
-        SubtitleSyncAction.FORCE_AUDIO -> autoSyncOverrides[subtitle.url] = AutoSyncOverride.AUDIO
-        SubtitleSyncAction.USE_EMBEDDED,
         SubtitleSyncAction.ENABLE -> autoSyncOverrides.remove(subtitle.url)
     }
     cancelAutomaticSubtitleSync()

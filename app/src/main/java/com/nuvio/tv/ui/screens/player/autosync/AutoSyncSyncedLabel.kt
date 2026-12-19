@@ -48,7 +48,7 @@ import kotlin.math.roundToLong
 
 internal enum class AutoSyncState { IN_PROGRESS, SYNCED, NOT_NEEDED, NO_FIT, NO_REFERENCE, FAILED, DISABLED }
 
-internal enum class AutoSyncVia { EMBEDDED, AUDIO }
+internal enum class AutoSyncVia { EMBEDDED }
 
 internal data class AutoSyncSegment(val fromMediaMs: Long, val scale: Double, val shiftMs: Double)
 
@@ -78,7 +78,7 @@ internal fun AutoSyncTimelineRetimeResult.toAutoSyncDetails(url: String, applied
 )
 
 /**
- * Where AutoSync, or the audio sync after it, stands with the add-on subtitle it last handled.
+ * Where AutoSync stands with the add-on subtitle it last handled.
  * Cleared whenever the sidecar starts or stops a subtitle, since that renders the original timing again.
  */
 internal object AutoSyncSyncedSubtitle {
@@ -87,16 +87,12 @@ internal object AutoSyncSyncedSubtitle {
     private val _status = MutableStateFlow<Status?>(null)
     val status: StateFlow<Status?> = _status.asStateFlow()
 
-    private val _embeddedSyncedUrls = MutableStateFlow<Set<String>>(emptySet())
-
     private val _details = MutableStateFlow<AutoSyncDetails?>(null)
     val details: StateFlow<AutoSyncDetails?> = _details.asStateFlow()
 
     fun publish(details: AutoSyncDetails?) {
         _details.value = details
     }
-
-    val embeddedSyncedUrls: StateFlow<Set<String>> = _embeddedSyncedUrls.asStateFlow()
 
     fun start(subtitleUrl: String, via: AutoSyncVia = AutoSyncVia.EMBEDDED): Status {
         _details.value = null
@@ -109,9 +105,6 @@ internal object AutoSyncSyncedSubtitle {
         via: AutoSyncVia = AutoSyncVia.EMBEDDED,
     ) {
         _status.value = Status(subtitleUrl, state, via)
-        if (via == AutoSyncVia.EMBEDDED && (state == AutoSyncState.SYNCED || state == AutoSyncState.NOT_NEEDED)) {
-            _embeddedSyncedUrls.value = _embeddedSyncedUrls.value + subtitleUrl
-        }
     }
 
     fun fail(run: Status?) {
