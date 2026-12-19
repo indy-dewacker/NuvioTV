@@ -62,7 +62,6 @@ import com.nuvio.tv.data.local.AVAILABLE_SUBTITLE_LANGUAGES
 import com.nuvio.tv.data.local.AVAILABLE_TMDB_LANGUAGES
 import com.nuvio.tv.data.local.AudioLanguageOption
 import com.nuvio.tv.data.local.displayName
-import com.nuvio.tv.domain.model.formatHexColor
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import java.util.Locale
@@ -350,7 +349,7 @@ internal fun ColorOption(
     val swatchColorLabel = if (color.alpha < 1f) {
         String.format(Locale.US, "#%08X", color.toArgb())
     } else {
-        formatHexColor(color.toArgb() and 0xFFFFFF)
+        String.format(Locale.US, "#%06X", color.toArgb() and 0xFFFFFF)
     }
     val swatchDescription = stringResource(R.string.cd_color_swatch, swatchColorLabel)
 
