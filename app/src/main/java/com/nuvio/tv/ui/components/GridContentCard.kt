@@ -96,7 +96,7 @@ fun GridContentCard(
         PosterShape.SQUARE -> posterCardStyle.width
     }
 
-    // Items that are already landscape (e.g. More Like This, Collections, Trailers)
+    // Items that are already landscape (e.g. More Like This, Collections)
     // keep their explicit posterCardStyle width even in global landscape mode.
     // fillMaxWidth only makes sense inside a grid where cells constrain width.
     val isNativelyLandscape = item.posterShape == PosterShape.LANDSCAPE

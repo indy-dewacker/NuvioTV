@@ -1025,8 +1025,7 @@ open class MainActivity : ComponentActivity() {
                         AmbientModeHost(
                             controller = ambientIdleController,
                             allowed = currentRoute?.startsWith("player/") != true &&
-                                autoNextOverlay == null,
-                            onShown = {}
+                                autoNextOverlay == null
                         )
                     }
                 } 
