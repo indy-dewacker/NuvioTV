@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import com.nuvio.tv.domain.model.AppTheme
-import com.nuvio.tv.domain.model.CustomThemeColors
 
 data class ThemeColorPalette(
     val secondary: Color,
@@ -91,17 +90,8 @@ object ThemeColors {
         backgroundCard = NuvioPrimitives.neutral850
     )
 
-    fun getColorPalette(
-        theme: AppTheme,
-        customColors: CustomThemeColors = CustomThemeColors.Default
-    ): ThemeColorPalette {
+    fun getColorPalette(theme: AppTheme): ThemeColorPalette {
         return when (theme) {
-            AppTheme.CUSTOM -> customColors.toColorPalette()
-            AppTheme.GOLD -> SupporterThemeColors.Gold
-            AppTheme.JADE -> SupporterThemeColors.Jade
-            AppTheme.ROSE_GOLD -> SupporterThemeColors.RoseGold
-            AppTheme.ARCTIC_BLUE -> SupporterThemeColors.ArcticBlue
-            AppTheme.GRAPHITE -> SupporterThemeColors.Graphite
             AppTheme.CRIMSON -> Crimson
             AppTheme.OCEAN -> Ocean
             AppTheme.VIOLET -> Violet

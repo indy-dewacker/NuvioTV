@@ -121,7 +121,7 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.PROFILE_AVATAR_COLORS
 import com.nuvio.tv.domain.model.UserProfile
-import com.nuvio.tv.ui.components.MemberBrandWordmark
+import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
@@ -171,7 +171,7 @@ fun ProfileSelectionScreen(
     onProfileSelected: () -> Unit,
     onProfileClicked: () -> Unit = {},
     onProfileSelectionFailed: () -> Unit = {},
-    onProfileFocusChanged: ((colorHex: String?, backgroundUrl: String?, memoryCacheKey: String?) -> Unit)? = null,
+    onProfileFocusChanged: ((colorHex: String?) -> Unit)? = null,
     onProfileThemeFocused: ((com.nuvio.tv.domain.model.AppTheme?) -> Unit)? = null,
     screenMode: ProfileSelectionMode = ProfileSelectionMode.Selection,
     onBackPress: (() -> Unit)? = null,
@@ -257,7 +257,7 @@ fun ProfileSelectionScreen(
         // Keep the splash colour in sync with whichever profile is focused
         // so the splash matches after the user clicks. Profiles have no background image.
         LaunchedEffect(focusedProfile?.avatarColorHex) {
-            onProfileFocusChanged?.invoke(focusedProfile?.avatarColorHex, null, null)
+            onProfileFocusChanged?.invoke(focusedProfile?.avatarColorHex)
         }
 
         LaunchedEffect(focusedProfileId, profileThemes) {
@@ -586,8 +586,8 @@ private fun ProfileSelectionMainContent(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        MemberBrandWordmark(
-            height = ProfileSelectionSpacing.LogoHeight,
+        BrandWordmark(
+            modifier = Modifier.height(ProfileSelectionSpacing.LogoHeight),
             contentDescription = stringResource(R.string.cd_nuvio_logo),
             drawableOverride = brandWordmarkRes
         )
