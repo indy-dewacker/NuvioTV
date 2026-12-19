@@ -138,7 +138,6 @@ class ModernHomePlaceholderShimmerTest {
                 description = null,
                 contentTypeText = null,
                 yearText = null,
-                imdbText = null,
                 genres = StableList(emptyList()),
                 poster = imageUrl,
                 backdrop = null,
@@ -148,10 +147,7 @@ class ModernHomePlaceholderShimmerTest {
                 focusKey = key,
                 itemId = key,
                 itemType = "movie",
-                addonBaseUrl = "https://example.test/manifest.json",
-                trailerTitle = key,
-                trailerReleaseInfo = null,
-                trailerApiType = "movie"
+                addonBaseUrl = "https://example.test/manifest.json"
             )
         )
 }

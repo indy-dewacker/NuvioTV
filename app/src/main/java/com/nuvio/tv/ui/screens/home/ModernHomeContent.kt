@@ -681,12 +681,6 @@ fun ModernHomeContent(
                         heroBackdrop = heroBackdrop,
                         preview = if (rowPending) null else resolvedHero,
                         enrichmentActive = rowPending,
-                        shouldPlayTrailer = false,
-                        trailerFirstFrameRendered = false,
-                        trailerUrl = null,
-                        trailerAudioUrl = null,
-                        trailerPlaybackKey = null,
-                        trailerMuted = true,
                         fullScreenBackdrop = fullScreenBackdrop
                     )
                 }

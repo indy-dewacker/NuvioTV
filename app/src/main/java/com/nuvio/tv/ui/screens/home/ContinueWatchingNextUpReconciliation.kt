@@ -162,7 +162,6 @@ internal fun List<ContinueWatchingItem>.toCachedNextUpSnapshot(
         hasAired = info.hasAired,
         airDateLabel = info.airDateLabel,
         lastWatched = info.lastWatched,
-        imdbRating = info.imdbRating,
         genres = info.genres,
         releaseInfo = info.releaseInfo,
         sortTimestamp = info.sortTimestamp,

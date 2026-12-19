@@ -89,7 +89,6 @@ internal fun ContinueWatchingItem.NextUp.withPremiereEnrichment(enriched: Cached
             episodeTitle = info.episodeTitle ?: enriched.episodeTitle,
             episodeDescription = enriched.episodeDescription ?: info.episodeDescription,
             thumbnail = info.thumbnail ?: enriched.thumbnail,
-            imdbRating = enriched.imdbRating ?: info.imdbRating,
             genres = enriched.genres.ifEmpty { info.genres },
             releaseInfo = enriched.releaseInfo ?: info.releaseInfo,
             contentLanguage = enriched.contentLanguage ?: info.contentLanguage
@@ -137,7 +136,6 @@ private suspend fun HomeViewModel.enrichLibraryPremieres(cards: List<ContinueWat
             episodeTitle = info.episodeTitle,
             episodeDescription = info.episodeDescription,
             thumbnail = info.thumbnail,
-            imdbRating = info.imdbRating,
             genres = info.genres,
             releaseInfo = info.releaseInfo,
             contentLanguage = info.contentLanguage,

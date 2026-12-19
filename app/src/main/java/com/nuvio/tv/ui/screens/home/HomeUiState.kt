@@ -5,9 +5,6 @@ import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.domain.model.ContinueWatchingClickAction
 import com.nuvio.tv.domain.model.Collection
-import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
-import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
-import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.WatchProgress
@@ -27,8 +24,6 @@ data class HomeUiState(
     val alwaysShowLandscapeClearlogo: Boolean = false,
     val heroDescriptionAutoScrollEnabled: Boolean = false,
     val modernHeroFullScreenBackdropEnabled: Boolean = false,
-    val homeImdbRatingsVisibility: HomeImdbRatingsVisibility = HomeImdbRatingsVisibility.SHOW_ALL,
-    val detailImdbRatingsVisibility: DetailImdbRatingsVisibility = DetailImdbRatingsVisibility.SHOW_ALL,
     val heroItems: List<MetaPreview> = emptyList(),
     val heroCatalogKeys: List<String> = emptyList(),
     val heroSectionEnabled: Boolean = true,
@@ -39,10 +34,6 @@ data class HomeUiState(
     val classicFocusGradientEnabled: Boolean = false,
     val focusedPosterBackdropExpandEnabled: Boolean = false,
     val focusedPosterBackdropExpandDelaySeconds: Int = 3,
-    val focusedPosterBackdropTrailerEnabled: Boolean = false,
-    val focusedPosterBackdropTrailerMuted: Boolean = true,
-    val focusedPosterBackdropTrailerPlaybackTarget: FocusedPosterTrailerPlaybackTarget =
-        FocusedPosterTrailerPlaybackTarget.HERO_MEDIA,
     val posterCardWidthDp: Int = 126,
     val posterCardHeightDp: Int = 189,
     val posterCardCornerRadiusDp: Int = 12,
@@ -58,11 +49,7 @@ data class HomeUiState(
     val continueWatchingEnabled: Boolean = true,
     val continueWatchingCardStyle: ContinueWatchingCardStyle = ContinueWatchingCardStyle.CARD,
     val continueWatchingClickAction: ContinueWatchingClickAction = ContinueWatchingClickAction.STREAM,
-    val heroEnrichmentEnabled: Boolean = false,
-    val homeRows: List<HomeRow> = emptyList(),
-    val customPosterUrlPattern: String = "",
-    val customPosterEnabledScreens: Set<com.nuvio.tv.core.poster.CustomPosterScreen> =
-        com.nuvio.tv.core.poster.CustomPosterScreen.ALL
+    val homeRows: List<HomeRow> = emptyList()
 )
 
 @Immutable
@@ -73,21 +60,16 @@ sealed class ContinueWatchingItem {
         val progress: WatchProgress,
         val episodeDescription: String? = null,
         val episodeThumbnail: String? = null,
-        val episodeImdbRating: Float? = null,
         val genres: List<String> = emptyList(),
         val releaseInfo: String? = null,
         val contentLanguage: String? = null,
-        override val shufflePlayback: Boolean = false,
-        val originalPoster: String? = null,
-        val customLandscapePoster: String? = null
+        override val shufflePlayback: Boolean = false
     ) : ContinueWatchingItem()
 
     @Immutable
     data class NextUp(
         val info: NextUpInfo,
-        override val shufflePlayback: Boolean = false,
-        val originalPoster: String? = null,
-        val customLandscapePoster: String? = null
+        override val shufflePlayback: Boolean = false
     ) : ContinueWatchingItem()
 }
 
@@ -121,7 +103,6 @@ data class NextUpInfo(
     val hasAired: Boolean = true,
     val airDateLabel: String? = null,
     val lastWatched: Long,
-    val imdbRating: Float? = null,
     val genres: List<String> = emptyList(),
     val releaseInfo: String? = null,
     val sortTimestamp: Long,

@@ -140,12 +140,7 @@ class AniListCompletedBadgeWithoutMetaTest {
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),
             playerSettingsDataStore = mockk(relaxed = true),
-            tmdbSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = mockk(relaxed = true),
-            tmdbService = mockk(relaxed = true),
-            tmdbMetadataService = mockk(relaxed = true),
-            imdbEpisodeRatingsRepository = mockk(relaxed = true),
-            trailerService = mockk(relaxed = true),
             watchedSeriesStateHolder = holder,
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
@@ -154,12 +149,9 @@ class AniListCompletedBadgeWithoutMetaTest {
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
                 every { premiereRefreshIds } returns flowOf(emptySet())
-            },
-            trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
+            }
         )
         viewModel.startupGracePeriodActive = false
-        viewModel.currentTmdbSettings = TmdbSettings(enabled = false)
         created += viewModel
         return viewModel
     }

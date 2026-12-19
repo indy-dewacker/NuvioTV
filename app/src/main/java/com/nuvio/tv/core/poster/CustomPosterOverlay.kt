@@ -171,57 +171,6 @@ fun com.nuvio.tv.core.tmdb.TmdbEntityBrowseData.withCustomPosterUrls(
 }
 
 /**
- * Applies a custom poster URL to a [ContinueWatchingItem].
- */
-fun com.nuvio.tv.ui.screens.home.ContinueWatchingItem.withCustomPosterUrl(
-    pattern: String
-): com.nuvio.tv.ui.screens.home.ContinueWatchingItem {
-    if (pattern.isBlank()) return this
-    val supportsShape = CustomPosterUrlResolver.supportsShape(pattern)
-    return when (this) {
-        is com.nuvio.tv.ui.screens.home.ContinueWatchingItem.InProgress -> {
-            val ids = CustomPosterUrlResolver.extractIds(progress.contentId)
-            val type = if (progress.contentType.equals("movie", ignoreCase = true)) "movie" else "series"
-            val resolvedPoster = CustomPosterUrlResolver.resolve(pattern, ids, type)
-            val resolvedLandscape = if (supportsShape) {
-                CustomPosterUrlResolver.resolve(pattern, ids, type, shape = "landscape")
-            } else null
-            if (resolvedPoster == null && resolvedLandscape == null) return this
-            copy(
-                progress = progress.copy(poster = resolvedPoster ?: progress.poster),
-                originalPoster = originalPoster ?: progress.poster,
-                customLandscapePoster = resolvedLandscape
-            )
-        }
-        is com.nuvio.tv.ui.screens.home.ContinueWatchingItem.NextUp -> {
-            val ids = CustomPosterUrlResolver.extractIds(info.contentId)
-            val type = if (info.contentType.equals("movie", ignoreCase = true)) "movie" else "series"
-            val resolvedPoster = CustomPosterUrlResolver.resolve(pattern, ids, type)
-            val resolvedLandscape = if (supportsShape) {
-                CustomPosterUrlResolver.resolve(pattern, ids, type, shape = "landscape")
-            } else null
-            if (resolvedPoster == null && resolvedLandscape == null) return this
-            copy(
-                info = info.copy(poster = resolvedPoster ?: info.poster),
-                originalPoster = originalPoster ?: info.poster,
-                customLandscapePoster = resolvedLandscape
-            )
-        }
-    }
-}
-
-/**
- * Applies [withCustomPosterUrl] to every item in a list of [ContinueWatchingItem].
- */
-@JvmName("withCustomPosterUrlsCw")
-fun List<com.nuvio.tv.ui.screens.home.ContinueWatchingItem>.withCustomPosterUrls(
-    pattern: String
-): List<com.nuvio.tv.ui.screens.home.ContinueWatchingItem> {
-    if (pattern.isBlank()) return this
-    return map { it.withCustomPosterUrl(pattern) }
-}
-
-/**
  * Applies a custom poster URL pattern to [WatchProgress] for Android TV Watch Next / channel art.
  *
  * When the pattern includes `{shape}`, the landscape URL is written to [WatchProgress.backdrop]
