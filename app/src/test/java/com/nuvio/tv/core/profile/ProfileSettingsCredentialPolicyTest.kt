@@ -1,4 +1,4 @@
-package com.nuvio.tv.core.sync
+package com.nuvio.tv.core.profile
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

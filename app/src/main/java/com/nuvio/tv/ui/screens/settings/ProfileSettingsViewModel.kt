@@ -3,7 +3,6 @@ package com.nuvio.tv.ui.screens.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.sync.ProfileSyncService
 import com.nuvio.tv.domain.model.UserProfile
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,8 +16,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ProfileSettingsViewModel @Inject constructor(
-    private val profileManager: ProfileManager,
-    private val profileSyncService: ProfileSyncService
+    private val profileManager: ProfileManager
 ) : ViewModel() {
 
     val profiles: StateFlow<List<UserProfile>> = profileManager.profiles
@@ -57,7 +55,6 @@ class ProfileSettingsViewModel @Inject constructor(
                         )
                     )
                 }
-                profileSyncService.pushToRemote()
             }
             _isCreating.value = false
         }
@@ -66,15 +63,12 @@ class ProfileSettingsViewModel @Inject constructor(
     fun updateProfile(profile: UserProfile) {
         viewModelScope.launch {
             profileManager.updateProfile(profile)
-            profileSyncService.pushToRemote()
         }
     }
 
     fun deleteProfile(id: Int) {
         viewModelScope.launch {
             profileManager.deleteProfile(id)
-            profileSyncService.deleteProfileData(id)
-            profileSyncService.pushToRemote()
         }
     }
 }

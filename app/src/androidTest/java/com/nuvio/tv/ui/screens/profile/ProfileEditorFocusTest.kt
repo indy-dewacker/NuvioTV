@@ -6,11 +6,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -19,16 +20,14 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.R
-import com.nuvio.tv.data.remote.supabase.AvatarCatalogItem
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.theme.NuvioTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
-import org.junit.Assert.assertNotEquals
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
@@ -38,13 +37,12 @@ class ProfileEditorFocusTest {
 
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private val profile = UserProfile(1, "Existing profile", "#1E88E5")
-    private val avatars = listOf(
-        AvatarCatalogItem("one", "First avatar", "", "anime", 0),
-        AvatarCatalogItem("two", "Second avatar", "", "anime", 1)
-    )
+
+    private fun swatch(colorHex: String) =
+        composeRule.onNodeWithContentDescription(context.getString(R.string.cd_color_swatch, colorHex))
 
     @Test
-    fun createEditorMovesDirectlyBetweenControlsAndAvatarsAndRestoresFocus() {
+    fun createEditorMovesBetweenControlsAndColoursAndRestoresFocus() {
         var showEditor by mutableStateOf(false)
         composeRule.setContent {
             NuvioTheme {
@@ -55,8 +53,6 @@ class ProfileEditorFocusTest {
                         isManagementMode = false,
                         enabled = !showEditor,
                         canAddProfile = true,
-                        profilePinEnabled = emptyMap(),
-                        avatarImageUrlsById = emptyMap(),
                         onProfileFocused = {},
                         onProfileSelected = {},
                         onProfileLongPress = {},
@@ -65,10 +61,9 @@ class ProfileEditorFocusTest {
                     if (showEditor) {
                         CreateProfileOverlay(
                             profiles = listOf(profile),
-                            avatarCatalog = avatars,
                             isCreating = false,
                             onDismiss = { showEditor = false },
-                            onCreateProfile = { _, _, _, _, _ -> }
+                            onCreateProfile = { _, _, _, _ -> }
                         )
                     }
                 }
@@ -80,15 +75,17 @@ class ProfileEditorFocusTest {
         composeRule.onNodeWithText(profile.name).assertIsNotEnabled()
 
         val name = composeRule.onNode(hasSetTextAction())
-        val avatar = composeRule.onNodeWithContentDescription("First avatar")
         val settings = composeRule.onNodeWithText(context.getString(R.string.profile_copy_settings_create_fresh))
+        // The default colour is Ocean (#1E88E5), the second swatch; focus enters on it.
         name.assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }
-        avatar.assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
+        swatch("#1E88E5").assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
+        swatch("#E53935").assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
         name.assertIsFocused()
 
         settings.performSemanticsAction(SemanticsActions.RequestFocus) { it() }
             .assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }
-        avatar.assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
+        swatch("#1E88E5").assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
+        swatch("#E53935").assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
         settings.assertIsFocused()
 
         composeRule.onNodeWithText(context.getString(R.string.profile_cancel)).performClick()
@@ -96,16 +93,12 @@ class ProfileEditorFocusTest {
     }
 
     @Test
-    fun editEditorMovesDirectlyBetweenNameCancelAndAvatars() {
+    fun editEditorMovesBetweenNameCancelAndColours() {
         composeRule.setContent {
             NuvioTheme {
                 EditProfileOverlay(
                     profile = profile,
-                    avatarCatalog = avatars,
-                    profileBackgroundCatalog = emptyList(),
-                    hasProfileBackgroundAccess = false,
                     isSaving = false,
-                    avatarUrlResolver = { null },
                     onDismiss = {},
                     onSaveProfile = {}
                 )
@@ -113,51 +106,63 @@ class ProfileEditorFocusTest {
         }
 
         val name = composeRule.onNode(hasSetTextAction())
-        val avatar = composeRule.onNodeWithContentDescription("First avatar")
         val cancel = composeRule.onNodeWithText(context.getString(R.string.profile_cancel))
         name.assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }
-        avatar.assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
+        swatch("#1E88E5").assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
+        swatch("#E53935").assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
         name.assertIsFocused()
         cancel.performSemanticsAction(SemanticsActions.RequestFocus) { it() }
             .assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }
-        avatar.assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
+        swatch("#1E88E5").assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
+        swatch("#E53935").assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
         cancel.assertIsFocused()
     }
 
     @Test
-    fun avatarEntryTracksTheVisibleRowAndChangesWithCategory() {
-        val catalog = (0 until 16).map { index ->
-            AvatarCatalogItem("$index", "Avatar $index", "", "anime", index)
-        } + AvatarCatalogItem("movie", "Movie avatar", "", "movie", 16)
+    fun editEditorSavesTheChosenColour() {
+        var saved: UserProfile? = null
         composeRule.setContent {
             NuvioTheme {
-                CreateProfileOverlay(
-                    profiles = listOf(profile),
-                    avatarCatalog = catalog,
-                    isCreating = false,
+                EditProfileOverlay(
+                    profile = profile,
+                    isSaving = false,
                     onDismiss = {},
-                    onCreateProfile = { _, _, _, _, _ -> }
+                    onSaveProfile = { saved = it }
                 )
             }
         }
 
-        val name = composeRule.onNode(hasSetTextAction())
-        val firstAvatar = composeRule.onNodeWithContentDescription("Avatar 0")
-        name.assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }
-        firstAvatar.assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
-        val nextRowAvatar = composeRule.onAllNodes(isFocused()).fetchSemanticsNodes()
-            .single().config[SemanticsProperties.ContentDescription].single()
-        assertNotEquals("Avatar 0", nextRowAvatar)
-        composeRule.onNodeWithContentDescription(nextRowAvatar)
-            .assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
-        name.assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }
-        composeRule.onNodeWithContentDescription(nextRowAvatar).assertIsFocused()
+        swatch("#D81B60").performClick()
+        composeRule.onNodeWithText(context.getString(R.string.profile_save)).performClick()
 
-        composeRule.onNodeWithText(context.getString(R.string.profile_avatar_category_movie)).performClick()
-        name.performSemanticsAction(SemanticsActions.RequestFocus) { it() }
-            .performKeyInput { pressKey(Key.DirectionRight) }
-        composeRule.onNodeWithContentDescription("Movie avatar")
-            .assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
-        name.assertIsFocused()
+        assertEquals(profile.copy(avatarColorHex = "#D81B60"), saved)
+    }
+
+    @Test
+    fun profileWithAStoredAvatarShowsItsColourCircleAndInitial() {
+        val mika = UserProfile(id = 2, name = "Mika", avatarColorHex = "#E91E63", avatarId = "anime_07")
+        composeRule.setContent {
+            NuvioTheme {
+                ProfileGrid(
+                    profiles = listOf(mika),
+                    activeProfileId = 1,
+                    isManagementMode = false,
+                    enabled = true,
+                    canAddProfile = false,
+                    onProfileFocused = {},
+                    onProfileSelected = {},
+                    onProfileLongPress = {},
+                    onAddProfileClick = {}
+                )
+            }
+        }
+
+        // An avatar image is drawn with the profile name as its description; none is requested.
+        composeRule.onNodeWithContentDescription("Mika").assertDoesNotExist()
+        val initial = composeRule.onNodeWithText("M")
+        initial.assertExists()
+        val image = initial.captureToImage().asAndroidBitmap()
+        // The top-centre pixel of the initial's box sits above the glyph, on the circle.
+        assertEquals(0xFFE91E63.toInt(), image.getPixel(image.width / 2, 0))
     }
 }
