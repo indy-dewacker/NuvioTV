@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.ui.screens.player.audiosync.AudioSyncTaps
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.RectF
@@ -2369,11 +2368,8 @@ private class SubtitleOffsetRenderersFactory(
             .setEnableFloatOutput(enableFloatOutput)
             .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
             .setAudioProcessors(arrayOf(gainAudioProcessor, nightModeAudioProcessor))
-        val baseAudioSink = builder.build()
-        // Audio sync hook: tap the base sink so the returned sink stays a PlaybackSpeedAwareAudioSink
-        // and buildAudioRenderers keeps installing PlaybackSpeedAwareAudioRenderer.
         val playbackSpeedAwareAudioSink = PlaybackSpeedAwareAudioSink(
-            sink = AudioSyncTaps.wrapAudioSink(baseAudioSink),
+            sink = builder.build(),
             initialForcePcm = initialForcePcm,
             forcePcmForBluetooth = bluetoothForcePcm
         )
