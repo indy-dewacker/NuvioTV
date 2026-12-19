@@ -175,17 +175,11 @@
     <string name="about_privacy_policy_subtitle">Peržiūrėti mūsų privatumo politiką</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_account">Paskyra</string>
     <string name="settings_profiles">Profiliai</string>
     <string name="settings_layout">Išdėstymas</string>
     <string name="settings_integration">Integracijos</string>
     <string name="settings_playback">Atkūrimas</string>
     <string name="settings_debug">Derinimas (Debug)</string>
-    <string name="settings_account_section_subtitle">Paskyros ir sinchronizavimo būsena</string>
-    <string name="account_stat_addons">priedai</string>
-    <string name="account_stat_library">biblioteka</string>
-    <string name="account_stat_progress">pažanga</string>
-    <string name="account_stat_watched">žiūrėta</string>
     <string name="settings_integrations_section">Integracijos</string>
     <string name="settings_tmdb_subtitle">Metaduomenų praturtinimo valdikliai</string>
     <string name="settings_animeskip_subtitle">„Anime Skip“ intro/outro praleidimo laiko žymos</string>
@@ -199,7 +193,6 @@
     <string name="action_none">Nėra</string>
     <string name="action_close">Uždaryti</string>
 
-    <string name="supporters_contributors_back_button">Grįžti į informaciją</string>
 
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Įkėlimo perdanga</string>
@@ -449,9 +442,6 @@
 
     <string name="tmdb_language_dialog_title">TMDB kalba</string>
 
-    <string name="qr_login_approved">Prisijungimas patvirtintas. Užbaigiama…</string>
-    <string name="qr_login_pending">Laukiama patvirtinimo jūsų telefone…</string>
-    <string name="qr_login_expired">QR prisijungimo galiojimas pasibaigė. Sugeneruokite naują kodą.</string>
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Derinimas (Debug)</string>
@@ -464,13 +454,6 @@
     <string name="debug_account_tab_subtitle">Rodyti „Paskyros“ (Account) skirtuką nustatymų navigacijoje</string>
     <string name="debug_sync_code_title">Sinchronizavimo kodo funkcijos</string>
     <string name="debug_sync_code_subtitle">Rodyti „Generuoti/Įvesti sinchronizavimo kodą“ mygtukus paskyros nustatymuose</string>
-    <string name="debug_section_account">Paskyra</string>
-    <string name="debug_manual_signin_title">Rankinis prisijungimas</string>
-    <string name="debug_manual_signin_subtitle">Prisijungti su el. paštu ir slaptažodžiu („Supabase auth“)</string>
-    <string name="debug_email_placeholder">El. paštas</string>
-    <string name="debug_password_placeholder">Slaptažodis</string>
-    <string name="debug_signing_in">Prisijungiama…</string>
-    <string name="debug_sign_in">Prisijungti</string>
     <string name="debug_error_dialog_title">Atkūrimo klaida</string>
     <string name="debug_error_dialog_subtitle">Atkūrimo metu įvyko klaida.\n\nKlaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis grąžino HTTP 503 (Paslauga nepasiekiama).</string>
     <string name="debug_dismiss">Atmesti</string>
@@ -496,15 +479,7 @@
     <string name="profile_confirm">Patvirtinti</string>
     <string name="profile_delete">Ištrinti</string>
     <string name="profile_addons">priedai</string>
-    <string name="profile_choose_avatar">Pasirinkti avatarą</string>
     <string name="profile_avatar_none_selected">Avataras nepasirinktas</string>
-    <string name="profile_avatar_focus_hint">Fokusuokite avatarą, kad pamatytumėte jo pavadinimą</string>
-    <string name="profile_avatar_category_all">Visi</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Animacija</string>
-    <string name="profile_avatar_category_movie">Filmai</string>
-    <string name="profile_avatar_category_tv">Televizija</string>
-    <string name="profile_avatar_category_gaming">Žaidimai</string>
     <string name="profile_add_new">Pridėti profilį</string>
     <string name="profile_cancel">Atšaukti</string>
     <string name="profile_save">Išsaugoti</string>
@@ -699,56 +674,17 @@
     <string name="library_type_all">Visi</string>
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Įkeliama…</string>
-    <string name="account_sync_description">Sinchronizuokite biblioteką, žiūrėjimo pažangą, priedus ir įskiepius tarp įrenginių.</string>
-    <string name="account_sync_restart_note">Aktyvūs įrenginiai nesinchronizuojami realiuoju laiku. Prisijungę arba norėdami gauti kitur atliktus pakeitimus, paleiskite šį įrenginį iš naujo.</string>
-    <string name="account_signin_qr_title">Prisijungti naudojant QR kodą</string>
-    <string name="account_signin_qr_subtitle">Nuskenuokite QR kodą ir prisijunkite el. paštu telefone</string>
-    <string name="account_signed_in_label">Prisijungta</string>
-    <string name="account_total_label">Iš viso</string>
-    <string name="account_loading_sync">Įkeliami sinchronizavimo duomenys…</string>
-    <string name="account_sign_out">Atsijungti</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Prisijungti</string>
-    <string name="auth_signin_tv_disabled">El. pašto ir slaptažodžio įvedimas televizoriuje išjungtas. Prisijunkite naudodami QR kodą.</string>
-    <string name="auth_signin_qr_btn">Prisijungti per QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_title">Prisijungti per telefoną</string>
-    <string name="auth_qr_finishing">Užbaigiama…</string>
     <string name="auth_qr_code_label">Kodas: %1$s</string>
-    <string name="auth_qr_expires">Kodas baigsis po %1$s</string>
-    <string name="auth_qr_scan_instruction">Nuskenuokite QR kodą arba įveskite trumpąjį kodą naršyklėje.</string>
     <string name="auth_qr_code_display">Kodas: %1$s</string>
-    <string name="auth_qr_refresh">Atnaujinti kodą</string>
-    <string name="auth_qr_continue_without_account">Tęsti be paskyros</string>
-    <string name="auth_qr_connected">Jūsų paskyra prijungta šiame televizoriuje.</string>
-    <string name="auth_qr_synced_data">Jūsų sinchronizuojami duomenys</string>
-    <string name="auth_qr_generating">Generuojama…</string>
-    <string name="auth_qr_unavailable">QR kodas nepasiekiamas. Atnaujinkite ir bandykite dar kartą.</string>
-    <string name="auth_qr_please_wait">Prašome palaukti…</string>
-    <string name="auth_qr_continue">Tęsti</string>
-    <string name="auth_qr_back">Atgal</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Generuoti kodą</string>
-    <string name="sync_generate_subtitle">Sukurkite PIN kodą sinchronizavimo kodui apsaugoti. Pasidalykite kodu su kitais savo įrenginiais.</string>
-    <string name="sync_generate_code_label">Sinchronizavimo kodas</string>
-    <string name="sync_generate_instruction">Įveskite šį ir PIN kodą kitame įrenginyje, kad juos susietumėte.</string>
-    <string name="sync_generate_done">Atlikta</string>
-    <string name="sync_generate_pin_label">Pasirinkite PIN kodą (4–8 simboliai)</string>
-    <string name="sync_generate_pin_placeholder">Įveskite PIN</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Prijungti įrenginį</string>
-    <string name="sync_claim_subtitle">Įveskite sinchronizavimo ir PIN kodus iš kito įrenginio, kad susietumėte šį įrenginį.</string>
-    <string name="sync_claim_success">Įrenginys susietas! Dabar bus sinchronizuojami jūsų priedai ir įskiepiai.</string>
-    <string name="sync_claim_done">Atlikta</string>
-    <string name="sync_claim_code_label">Sinchronizavimo kodas</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Įveskite PIN kodą</string>
 
     <!-- PluginScreen -->
 
@@ -781,12 +717,6 @@
 
     <!-- UpdatePromptDialog -->
     <!-- AccountScreen -->
-    <string name="account_title">Paskyra</string>
-    <string name="account_sync_code_title">Sinchronizavimo kodas</string>
-    <string name="account_sync_code_description">Sinchronizuokite įrenginius nesukurdami paskyros.</string>
-    <string name="account_linked_devices">Susieti įrenginiai (%1$d)</string>
-    <string name="account_no_linked_devices">Susietų įrenginių nėra</string>
-    <string name="account_unlink">Atsieti</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Įkeliami įvertinimai…</string>
@@ -981,11 +911,6 @@
     <string name="tmdb_entity_empty_subtitle">TMDB šiuo metu neturi šį pasirinkimą atitinkančio turinio, kurį būtų galima naršyti.</string>
     <string name="appearance_color_theme">Spalvų tema</string>
     <string name="appearance_color_theme_subtitle">Pasirinkite visoje programoje naudojamą akcento spalvą</string>
-    <string name="theme_color_gold">Aukso</string>
-    <string name="theme_color_jade">Nefrito</string>
-    <string name="theme_color_rose_gold">Rožinio aukso</string>
-    <string name="theme_color_arctic_blue">Arkties mėlyna</string>
-    <string name="theme_color_graphite">Grafito</string>
     <string name="theme_color_crimson">Tamsiai raudona</string>
     <string name="theme_color_ocean">Vandenyno</string>
     <string name="theme_color_violet">Violetinė</string>
@@ -993,27 +918,6 @@
     <string name="theme_color_amber">Gintaro</string>
     <string name="theme_color_rose">Rožinė</string>
     <string name="theme_color_white">Balta</string>
-    <string name="theme_color_custom">Pasirinktinė</string>
-    <string name="custom_theme_title">Jūsų pasirinktas gradientas</string>
-    <string name="custom_theme_subtitle">Pasirinkite tris temos spalvas. Pasirinkite spalvą, kad ją pakeistumėte.</string>
-    <string name="custom_theme_solid_title">Jūsų pasirinkta spalva</string>
-    <string name="custom_theme_solid_subtitle">Pasirinkite temos spalvą.</string>
-    <string name="custom_theme_mode_gradient">Gradientas</string>
-    <string name="custom_theme_mode_solid">Viena spalva</string>
-    <string name="custom_theme_color_number">Spalva %1$d</string>
-    <string name="custom_theme_hue">Atspalvis</string>
-    <string name="custom_theme_saturation">Sodrumas</string>
-    <string name="custom_theme_brightness">Ryškumas</string>
-    <string name="custom_theme_enter_hex">Įveskite šešioliktainį kodą</string>
-    <string name="custom_theme_hex_title">Šešioliktainė spalva</string>
-    <string name="custom_theme_hex_hint">Pasirinkite šešis simbolius (0–9, A–F). Pirmasis paspaudimas pakeis dabartinį kodą.</string>
-    <string name="custom_theme_hex_clear">Išvalyti</string>
-    <string name="custom_theme_hex_delete">Ištrinti</string>
-    <string name="custom_theme_use_color">Naudoti spalvą</string>
-    <string name="custom_theme_save">Išsaugoti temą</string>
-    <string name="custom_theme_remote_hint">← → Keisti   ·   ↑ ↓ Perkelti   ·   Palaikykite, kad keistumėte greičiau</string>
-    <string name="custom_theme_preview">PERŽIŪRA</string>
-    <string name="custom_theme_preview_ring">Pasirinktas elementas</string>
     <string name="appearance_amoled_mode">AMOLED režimas</string>
     <string name="appearance_amoled_mode_subtitle">Naudoti visiškai juodą programos foną</string>
     <string name="appearance_amoled_surfaces_mode">Visiškai juodi paviršiai</string>
@@ -1123,34 +1027,7 @@
     <string name="external_auto_next_loading">Įkeliama kita serija…</string>
     <string name="essential_subtitle_language_subtitle">Pageidaujama subtitrų kalba.</string>
     <string name="essential_audio_language_subtitle">Pageidaujama garso kalba.</string>
-    <string name="account_error_incorrect_pin">Neteisingas PIN.</string>
-    <string name="account_error_sync_code_expired">Sinchronizavimo kodo galiojimas baigėsi.</string>
-    <string name="account_error_invalid_sync_code">Netinkamas sinchronizavimo kodas.</string>
-    <string name="account_error_sync_code_not_found">Sinchronizavimo kodas nerastas.</string>
-    <string name="account_error_device_already_linked">Įrenginys jau susietas.</string>
     <string name="account_error_generic_retry">Kažkas nutiko ne taip. Bandykite dar kartą.</string>
-    <string name="account_error_invalid_credentials">Neteisingas el. pašto adresas arba slaptažodis.</string>
-    <string name="account_error_email_not_confirmed">Pirmiausia patvirtinkite savo el. pašto adresą.</string>
-    <string name="account_error_email_already_registered">Paskyra su šiuo el. pašto adresu jau egzistuoja.</string>
-    <string name="account_error_invalid_email">Įveskite galiojantį el. pašto adresą.</string>
-    <string name="account_error_password_too_short">Slaptažodis per trumpas.</string>
-    <string name="account_error_password_too_weak">Slaptažodis per silpnas.</string>
-    <string name="account_error_signup_disabled">Registracija šiuo metu išjungta.</string>
-    <string name="account_error_rate_limited">Per daug bandymų. Bandykite vėliau.</string>
-    <string name="account_error_qr_login_expired">Prisijungimo QR kodu galiojimas baigėsi. Bandykite dar kartą.</string>
-    <string name="account_error_invalid_qr_login">Netinkamas prisijungimo QR kodu kodas.</string>
-    <string name="account_error_qr_login_other_device">Prisijungimo QR kodu paprašyta iš kito įrenginio.</string>
-    <string name="account_error_qr_login_outdated">Prisijungimo QR kodu paslauga pasenusi. Iš naujo pritaikykite televizoriaus prisijungimo SQL sąranką.</string>
-    <string name="account_error_qr_login_missing_setup">Prisijungimo QR kodu serverio sąranka neužbaigta. Atnaujinkite televizoriaus prisijungimo SQL sąranką.</string>
-    <string name="account_error_qr_login_misconfigured">Netinkamai sukonfigūruotas prisijungimo QR kodu URL.</string>
-    <string name="account_error_qr_login_invalid_request">Netinkama prisijungimo QR kodu užklausa. Bandykite dar kartą.</string>
-    <string name="account_error_no_internet">Nėra interneto ryšio.</string>
-    <string name="account_error_connection_timeout">Baigėsi prisijungimo laikas. Bandykite dar kartą.</string>
-    <string name="account_error_connection_refused">Nepavyko prisijungti prie serverio.</string>
-    <string name="account_error_not_authenticated">Pirmiausia prisijunkite.</string>
-    <string name="account_error_service_unavailable">Paslauga nepasiekiama. Bandykite vėliau.</string>
-    <string name="account_error_invalid_request">Netinkama užklausa. Patikrinkite įvestus duomenis.</string>
-    <string name="account_error_unexpected">Įvyko netikėta klaida.</string>
     <string name="experience_mode_switch_to_essential">Įjungti pagrindinį režimą</string>
     <string name="experience_mode_switch_to_essential_subtitle">Slėpti išplėstinius nustatymus nekeičiant išsaugotų reikšmių.</string>
     <string name="experience_mode_switch_to_advanced">Įjungti išplėstinį režimą</string>
@@ -1221,26 +1098,6 @@
     <string name="action_apply">Taikyti</string>
     <string name="sub_opacity">Nepermatomumas</string>
     <string name="action_back">Grįžti</string>
-    <string name="supporter_membership_title">„Nuvio“ rėmėjo narystė</string>
-    <string name="supporter_membership_description">Parama „Nuvio“ padeda padengti infrastruktūros ir tolesnio kūrimo išlaidas, o pagrindinės funkcijos visiems lieka nemokamos.</string>
-    <string name="supporter_membership_view">Peržiūrėti narystę</string>
-    <string name="supporter_membership_manage">Tvarkyti narystę</string>
-    <string name="supporter_membership_refresh">Atnaujinti</string>
-    <string name="supporter_membership_refreshing">Atnaujinama</string>
-    <string name="supporter_membership_loading">Įkeliama narystė…</string>
-    <string name="supporter_membership_unable_load">Nepavyko įkelti narystės būsenos. Bandykite dar kartą.</string>
-    <string name="supporter_membership_you_are">Jūsų narystė:</string>
-    <string name="supporter_membership_thank_you">Ačiū.</string>
-    <string name="supporter_membership_supporter_since">Rėmėjas nuo %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Rėmėjas</string>
-    <string name="supporter_membership_tier_supporter_plus">Rėmėjas Plus</string>
-    <string name="supporter_membership_connected_title">„Patreon“ prijungta</string>
-    <string name="supporter_membership_connected_description">Šioje „Patreon“ paskyroje aktyvaus „Nuvio“ narystės lygio nerasta. Peržiūrėkite galimus pasirinkimus arba atnaujinkite pakeitę „Patreon“ narystę.</string>
-    <string name="supporter_membership_scan_support">Nuskaitykite norėdami peržiūrėti narystę</string>
-    <string name="supporter_membership_scan_support_description">Atidarykite rėmėjo narystės puslapį telefone.</string>
-    <string name="supporter_membership_scan_manage">Nuskaitykite norėdami tvarkyti narystę</string>
-    <string name="supporter_membership_scan_manage_description">Atidarykite „Patreon“ narystės nustatymus telefone.</string>
-    <string name="cd_membership_qr">Narystės puslapio QR kodas</string>
     <string name="playback_section_player_title">Grotuvas</string>
     <string name="playback_section_player_title_desc">Numatytasis grotuvas, vidinis variklis ir atsarginis pasirinkimas įvykus klaidai.</string>
     <string name="playback_section_stream_selection">Srauto pasirinkimas</string>
@@ -1562,13 +1419,7 @@
     <string name="tmdb_enrich_continue_watching_subtitle">Taikyti TMDB praturtinimą „Tęsti žiūrėjimą“ elementams</string>
     <string name="tmdb_trailers_title">Anonsai</string>
     <string name="tmdb_trailers_subtitle">Galimi anonsai iš TMDB vaizdo įrašų informacijos puslapio anonsų skiltyje</string>
-    <string name="qr_login_preparing">Ruošiamas prisijungimas QR kodu...</string>
     <string name="qr_login_device_auth_failed">Nepavyko patvirtinti įrenginio</string>
-    <string name="qr_login_scan_prompt">Skenuokite QR kodą ir prisijunkite telefone</string>
-    <string name="qr_login_start_failed">Nepavyko pradėti prisijungimo QR kodu</string>
-    <string name="qr_login_signing_in">Jungiamasi…</string>
-    <string name="qr_login_success">Prisijungta</string>
-    <string name="qr_login_exchange_failed">Nepavyko užbaigti prisijungimo QR kodu</string>
     <string name="audio_downmix_lfe_level_off">Išjungta</string>
 
     <string name="debug_section_progress">Eigos indikatorius</string>
@@ -1577,11 +1428,6 @@
     <string name="debug_progress_indicator_small">Mažas</string>
     <string name="debug_progress_indicator_default">Numatytasis</string>
     <string name="debug_progress_indicator_large">Didelis</string>
-    <string name="debug_member_tier_title">Imituoti rėmėjo lygį</string>
-    <string name="debug_member_tier_subtitle">Pasirinkite patvirtinto rėmėjo lygį, grąžinamą šioje derinimo versijoje</string>
-    <string name="debug_member_tier_none">Nėra</string>
-    <string name="debug_member_tier_one">Rėmėjas</string>
-    <string name="debug_member_tier_two">Rėmėjas+</string>
     <string name="debug_buffer_logs_title">Įjungti BUFFER žurnalus</string>
     <string name="debug_buffer_logs_subtitle">Periodiškai įrašyti grotuvo buferio diagnostiką į logcat (pagal nutylėjimą išjungta)</string>
     <string name="debug_section_library">Biblioteka</string>
@@ -1591,14 +1437,8 @@
     <string name="debug_generate_library_button">Generuoti</string>
     <string name="debug_generating_library">Generuojama\u2026</string>
     <string name="profile_edit_header">Redaguoti profilį</string>
-    <string name="profile_custom_avatar_web_panel_note">Savo avataro URL galite nustatyti Nuvio žiniatinklio skydelyje.</string>
     <string name="profile_editor_tab_avatar">Avataras</string>
     <string name="profile_editor_tab_background">Fonas</string>
-    <string name="profile_choose_background">Pasirinkite profilio foną</string>
-    <string name="profile_background_member_note">Savo fono URL galite nustatyti Nuvio žiniatinklio skydelyje.</string>
-    <string name="profile_background_normal">Įprastas</string>
-    <string name="profile_background_custom">Pasirinktinis</string>
-    <string name="profile_avatar_category_supporter">Rėmėjas</string>
     <string name="profile_copy_settings_label">Kopijuoti nustatymus</string>
     <string name="profile_copy_settings_setup_title">Profilio nustatymai</string>
     <string name="profile_copy_settings_setup_subtitle">Pradėkite iš naujo arba vieną kartą nukopijuokite TV nustatymus iš kito profilio.</string>
@@ -1624,36 +1464,15 @@
     <string name="profile_pin_title">Profilio užraktas PIN kodu</string>
     <string name="profile_pin_enabled_subtitle">Norint perjungti į šį profilį, reikia 4 skaitmenų PIN kodo.</string>
     <string name="profile_pin_disabled_subtitle">Nustatykite 4 skaitmenų PIN kodą profiliui užrakinti.</string>
-    <string name="profile_pin_set">Nustatyti PIN kodą</string>
-    <string name="profile_pin_change">Pakeisti PIN kodą</string>
-    <string name="profile_pin_remove">Pašalinti PIN kodą</string>
     <string name="profile_pin_set_title">Nustatyti profilio PIN kodą</string>
     <string name="profile_pin_set_subtitle">Įveskite 4 skaitmenų PIN kodą ir jį patvirtinkite.</string>
-    <string name="profile_pin_enter">Įveskite 4 skaitmenų PIN kodą</string>
     <string name="profile_pin_confirm">Patvirtinkite 4 skaitmenų PIN kodą</string>
     <string name="profile_pin_mismatch">PIN kodai nesutampa.</string>
     <string name="profile_pin_save">Išsaugoti PIN kodą</string>
     <string name="profile_pin_unlock_title">Atrakinti profilį „%1$s“</string>
     <string name="profile_pin_unlock_subtitle">Norėdami tęsti, įveskite 4 skaitmenų PIN kodą.</string>
-    <string name="profile_pin_verifying">Tikrinama…</string>
-    <string name="profile_pin_unlock_action">Atrakinti</string>
-    <string name="profile_pin_overlay_unlock_heading">Įveskite PIN kodą, kad atidarytumėte profilį „%1$s“.</string>
-    <string name="profile_pin_overlay_set_heading">Sukurkite 4 skaitmenų PIN kodą profiliui „%1$s“.</string>
-    <string name="profile_pin_overlay_confirm_heading">Patvirtinkite naują PIN kodą.</string>
-    <string name="profile_pin_overlay_unlock_support">Įveskite 4 skaitmenis nuotolinio valdymo pultu arba klaviatūra.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Reikia patvirtinti tapatybę.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Įveskite dabartinį PIN kodą, kad pakeistumėte profilio „%1$s“ PIN kodą.</string>
-    <string name="profile_pin_overlay_change_verify_support">Prieš nustatydami naują kodą, įveskite dabartinį 4 skaitmenų PIN kodą.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Reikia patvirtinti tapatybę.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Įveskite dabartinį PIN kodą, kad pašalintumėte profilio „%1$s“ užraktą.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Įveskite dabartinį 4 skaitmenų PIN kodą, kad pašalintumėte užraktą.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Įveskite dabartinį PIN kodą, kad ištrintumėte profilį „%1$s“.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Prieš ištrindami profilį, įveskite dabartinį 4 skaitmenų PIN kodą.</string>
-    <string name="profile_pin_overlay_set_support">Šio PIN kodo reikės atidarant profilį.</string>
-    <string name="profile_pin_overlay_confirm_support">Dar kartą įveskite tuos pačius 4 skaitmenis.</string>
-    <string name="profile_pin_overlay_mismatch">PIN kodai nesutapo. Dar kartą įveskite naują PIN kodą.</string>
-    <string name="profile_pin_overlay_forgot_hint">Pamiršote PIN kodą? Atkurkite jį savo Nuvio paskyroje Nuvio svetainėje.</string>
-    <string name="profile_pin_overlay_back_hint">Paspauskite „Atgal“, kad atšauktumėte</string>
     <string name="essential_addon_setup_title">Nustatykite priedus</string>
     <string name="essential_addon_setup_subtitle">Įdiekite vieną priedą, kad galėtumėte žiūrėti. Daugiau priedų vėliau galėsite pridėti skiltyje „Priedai“.</string>
     <string name="essential_addon_show_qr">Rodyti QR kodą</string>
@@ -1880,71 +1699,6 @@
     <string name="library_syncing_btn">Sinchronizuojama\u2026</string>
 
     <!-- Account, sync, plugins, discovery and collections -->
-    <string name="account_signin_email_title">Prisijungti</string>
-    <string name="account_signin_email_subtitle">Įveskite savo serveryje esančios paskyros el. paštą ir slaptažodį</string>
-    <string name="account_sign_out_confirm_title">Atsijungti?</string>
-    <string name="account_sign_out_confirm_subtitle">Norėdami šiame įrenginyje sinchronizuoti biblioteką, žiūrėjimo pažangą, priedus ir įskiepius, turėsite vėl prisijungti.</string>
-    <string name="account_error_signin_required">Pirmiausia prisijunkite prie paskyros.</string>
-    <string name="account_signin_create_title">Prisijungti / sukurti paskyrą</string>
-    <string name="account_signin_create_desc">Sukurkite paskyrą arba prisijunkite el. paštu ir slaptažodžiu.</string>
-    <string name="account_generate_sync_desc">Sukurkite kodą šiame įrenginyje, kad kiti įrenginiai galėtų su juo susisieti.</string>
-    <string name="account_enter_sync_desc">Susiekite šį įrenginį su kitu naudodami sinchronizavimo kodą.</string>
-    <string name="account_signed_in_as">Prisijungta kaip</string>
-    <string name="account_generate_sync_signed_in_desc">Sukurkite kodą, kad kiti įrenginiai galėtų sinchronizuotis su šia paskyra.</string>
-    <string name="account_unknown_device">Nežinomas įrenginys</string>
-    <string name="auth_email_hint">Prisijunkite tiesiogiai prie savo serverio paskyros.</string>
-    <string name="auth_email_instruction">Norėdami tęsti, įveskite el. paštą ir slaptažodį.</string>
-    <string name="auth_email_placeholder">El. pašto adresas</string>
-    <string name="auth_password_placeholder">Slaptažodis</string>
-    <string name="auth_email_sign_in">Prisijungti</string>
-    <string name="auth_email_signing_in">Prisijungiama…</string>
-    <string name="server_options_content_description">Serverio parinktys</string>
-    <string name="server_options_connect_custom">Prisijungti prie kito serverio</string>
-    <string name="server_options_change_custom">Prisijungti prie kito serverio</string>
-    <string name="server_options_use_official">Naudoti oficialų serverį</string>
-    <string name="custom_server_title">Prisijungti prie kito serverio</string>
-    <string name="custom_server_description">Įveskite serverio administratoriaus pateiktą vidinės sistemos URL.</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">Tikrinti serverį</string>
-    <string name="custom_server_checking">Tikrinama…</string>
-    <string name="custom_server_review_title">Patikrinkite serverį</string>
-    <string name="custom_server_review_description">Aptikimo dokumentas galioja. Prisijungus būsite atjungti nuo dabartinio serverio ir programa bus paleista iš naujo. Patvirtinkite, kad šis serveris priklauso jums arba juo pasitikite.</string>
-    <string name="custom_server_verified_label">Aptikta vidinė sistema</string>
-    <string name="custom_server_key_label">Kliento konfigūracija</string>
-    <string name="custom_server_key_discovered">Viešasis raktas aptiktas automatiškai</string>
-    <string name="custom_server_warning_title">Junkitės tik prie serverio, kuriuo pasitikite</string>
-    <string name="custom_server_warning_public">Šis serveris naudoja viešą pagrindinio kompiuterio vardą. Programa negali patikrinti, kam jis priklauso ir kas jį valdo.</string>
-    <string name="custom_server_warning_http">Šis serveris yra privačiame tinkle, tačiau HTTP srautas nešifruojamas. Kiti tinklo įrenginiai gali jį perskaityti.</string>
-    <string name="custom_server_warning_public_http">Šis serveris naudoja viešą pagrindinio kompiuterio vardą ir nešifruotą HTTP. Prisijungimo ir sinchronizuojami duomenys gali būti atskleisti juos perduodant.</string>
-    <string name="custom_server_warning_private">Atrodo, kad šis serveris yra privačiame tinkle, tačiau programa vis tiek negali patikrinti, kas jį valdo.</string>
-    <string name="custom_server_warning_credentials">Serverio valdytojas gali gauti jūsų prisijungimo duomenis ir pasiekti per šį serverį sinchronizuojamus duomenis.</string>
-    <string name="custom_server_trust_action">Pasitikiu šiuo serveriu</string>
-    <string name="custom_server_switching">Perjungiama…</string>
-    <string name="official_server_title">Naudoti oficialų serverį?</string>
-    <string name="official_server_description">Būsite atjungti nuo kito serverio, o programa bus paleista iš naujo naudojant oficialią paslaugą.</string>
-    <string name="official_server_action">Naudoti oficialų serverį</string>
-    <string name="custom_server_error_invalid_url">Įveskite galiojantį HTTP arba HTTPS vidinės sistemos URL.</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv yra oficialus serveris ir jis jau pasirinktas.</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv yra oficialus serveris. Uždarykite šį langą ir pasirinkite „Naudoti oficialų serverį“.</string>
-    <string name="custom_server_error_connection">Nepavyko pasiekti aptikimo adreso. Patikrinkite URL ir serverio pasiekiamumą.</string>
-    <string name="custom_server_error_http">Aptikimo adresas grąžino HTTP %1$d.</string>
-    <string name="custom_server_error_response_too_large">Aptikimo dokumentas viršija leidžiamą dydį.</string>
-    <string name="custom_server_error_invalid_document">Serveris grąžino netinkamą aptikimo dokumentą.</string>
-    <string name="custom_server_error_version">Ši aptikimo dokumento versija nepalaikoma.</string>
-    <string name="custom_server_error_service">Aptikimo dokumentas skirtas kitai programai.</string>
-    <string name="custom_server_error_not_self_hosted">Aptikimo dokumente nenurodyta, kad serveris yra savarankiškai valdomas.</string>
-    <string name="custom_server_error_missing_configuration">Aptikimo dokumente trūksta galiojančio vidinės sistemos URL arba viešojo rakto.</string>
-    <string name="custom_server_error_no_auth">Serveris nenurodo palaikomo prisijungimo būdo.</string>
-    <string name="custom_server_save_failed">Nepavyko išsaugoti serverio konfigūracijos.</string>
-    <string name="custom_server_session_clear_failed">Nepavyko saugiai išvalyti dabartinės sesijos. Serveris nepakeistas.</string>
-    <string name="custom_server_restart_failed">Serveris išsaugotas, bet programos nepavyko paleisti iš naujo automatiškai. Paleiskite ją iš naujo patys.</string>
-    <string name="auth_qr_tagline">Žiūrėkite savo biblioteką bet kur</string>
-    <string name="auth_qr_manual_instruction">Arba eikite į %1$s ir įveskite</string>
-    <string name="auth_qr_terms_prefix">Registruodamiesi ar prisijungdami sutinkate su</string>
-    <string name="auth_qr_terms_link">sąlygomis</string>
-    <string name="sync_generate_generating">Generuojama…</string>
-    <string name="sync_generate_code_btn">Generuoti kodą</string>
-    <string name="sync_claim_linking">Susiejama…</string>
     <string name="cast_detail_born">Gimė: %1$s</string>
     <string name="cast_detail_born_died">Gimė: %1$s — †%2$s</string>
     <string name="cast_detail_age">amžius: %1$d</string>
@@ -1953,12 +1707,6 @@
     <string name="nav_movies">Filmai</string>
     <string name="nav_series">Serialai</string>
     <string name="action_select">Pasirinkti</string>
-    <string name="profile_pin_save_error">Nepavyko išsaugoti PIN kodo. Bandykite dar kartą.</string>
-    <string name="profile_pin_locked">Profilis užrakintas. Bandykite dar kartą po %1$d s.</string>
-    <string name="profile_pin_invalid">Neteisingas PIN kodas. Bandykite dar kartą.</string>
-    <string name="profile_pin_verify_error">Nepavyko patikrinti PIN kodo. Bandykite dar kartą.</string>
-    <string name="profile_pin_incorrect">Dabartinis PIN kodas neteisingas.</string>
-    <string name="profile_pin_current_required">Šis profilis jau turi PIN kodą. Norėdami jį pakeisti, įveskite dabartinį PIN kodą.</string>
     <string name="discover_disabled_title">Skiltis „Atrasti“ išjungta</string>
     <string name="discover_disabled_subtitle">Įjunkite skiltį „Atrasti“ išdėstymo nustatymuose</string>
     <string name="error_network_required">Norėdami naudoti šią funkciją, prisijunkite prie „Wi-Fi“ arba eterneto tinklo</string>
@@ -2007,7 +1755,6 @@
     <string name="cd_emoji_option">Jaustukas %1$s</string>
     <string name="cd_trailer_controls">Anonso valdikliai</string>
     <string name="cd_seek_bar">Persukimo juosta</string>
-    <string name="cd_unlink">Atsieti</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Atidaryti skiltį „Atrasti“</string>
@@ -2016,9 +1763,6 @@
     <string name="cd_donation_qr">Paramos QR kodas</string>
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
-    <string name="cd_qr_login">Prisijungimo QR kodas</string>
-    <string name="cd_nuvio">Nuvio</string>
-    <string name="debug_signin_success">Sėkmingai prisijungta</string>
     <string name="debug_generate_description">Derinimo metu sukurtas %1$s elementas Nr. %2$d</string>
     <string name="debug_generate_result_failed">Nepavyko: %1$s</string>
     <string name="debug_generate_library_result_added">Į biblioteką pridėta elementų: %1$d</string>
@@ -2400,8 +2144,6 @@
     <string name="stream_error_fetch_failed">Nepavyko gauti srautų</string>
     <string name="home_poster_lists_error_load_failed">Nepavyko įkelti sąrašų</string>
     <string name="home_poster_lists_error_update_failed">Nepavyko atnaujinti sąrašų</string>
-    <string name="profile_pin_saved_for_profile">Profilio „%1$s“ PIN išsaugotas.</string>
-    <string name="profile_pin_lock_removed_for_profile">Profilio „%1$s“ PIN užraktas pašalintas.</string>
     <string name="subtitle_language_unknown">Nežinoma</string>
     <string name="external_playback_notification_text">Atkuriama išoriniame leistuve</string>
     <string name="external_playback_channel_description">Palaiko programą aktyvią atkuriant išoriniame leistuve</string>

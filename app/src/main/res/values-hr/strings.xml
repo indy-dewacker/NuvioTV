@@ -320,11 +320,6 @@
     <string name="appearance_subtitle">Odaberi temu boja, font i jezik</string>
     <string name="appearance_color_theme">Tema boja</string>
     <string name="appearance_color_theme_subtitle">Odaberi naglasnu boju koja se koristi u aplikaciji</string>
-    <string name="theme_color_gold">Zlatna</string>
-    <string name="theme_color_jade">Žad</string>
-    <string name="theme_color_rose_gold">Ružičasto zlato</string>
-    <string name="theme_color_arctic_blue">Arktičko plava</string>
-    <string name="theme_color_graphite">Grafit</string>
     <string name="theme_color_crimson">Grimizna</string>
     <string name="theme_color_ocean">Ocean</string>
     <string name="theme_color_violet">Ljubičasta</string>
@@ -332,27 +327,6 @@
     <string name="theme_color_amber">Jantarna</string>
     <string name="theme_color_rose">Ružičasta</string>
     <string name="theme_color_white">Bijela</string>
-    <string name="theme_color_custom">Prilagođena</string>
-    <string name="custom_theme_title">Tvoj prilagođeni gradijent</string>
-    <string name="custom_theme_subtitle">Odaberi tri boje za temu. Odaberi boju da je urediš.</string>
-    <string name="custom_theme_solid_title">Tvoja prilagođena boja</string>
-    <string name="custom_theme_solid_subtitle">Odaberi boju za temu.</string>
-    <string name="custom_theme_mode_gradient">Gradijent</string>
-    <string name="custom_theme_mode_solid">Jedna boja</string>
-    <string name="custom_theme_color_number">Boja %1$d</string>
-    <string name="custom_theme_hue">Nijansa</string>
-    <string name="custom_theme_saturation">Zasićenost</string>
-    <string name="custom_theme_brightness">Svjetlina</string>
-    <string name="custom_theme_enter_hex">Unesi hex kôd</string>
-    <string name="custom_theme_hex_title">Hex boja</string>
-    <string name="custom_theme_hex_hint">Odaberi šest znakova (0–9, A–F). Prva tipka zamjenjuje trenutni kôd.</string>
-    <string name="custom_theme_hex_clear">Očisti</string>
-    <string name="custom_theme_hex_delete">Izbriši</string>
-    <string name="custom_theme_use_color">Koristi boju</string>
-    <string name="custom_theme_save">Spremi temu</string>
-    <string name="custom_theme_remote_hint">← → Podesi   ·   ↑ ↓ Pomakni   ·   Drži za brže podešavanje</string>
-    <string name="custom_theme_preview">PREGLED</string>
-    <string name="custom_theme_preview_ring">Fokusirana stavka</string>
     <string name="appearance_amoled_mode">AMOLED način</string>
     <string name="appearance_amoled_mode_subtitle">Koristi čisto crnu za pozadine aplikacije</string>
     <string name="appearance_amoled_surfaces_mode">Čisto crne površine</string>
@@ -432,7 +406,6 @@
 
     <!-- SettingsScreen kategorije -->
     <string name="settings_experience">Iskustvo</string>
-    <string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Izgled</string>
     <string name="settings_content_discovery">Sadržaj i otkrivanje</string>
@@ -498,34 +471,7 @@
     <string name="essential_subtitle_language_subtitle">Preferirani jezik titlova.</string>
     <string name="essential_audio_language_subtitle">Preferirani jezik zvuka.</string>
     <!-- Poruke o pogreškama računa / prijave -->
-    <string name="account_error_incorrect_pin">Netočan PIN.</string>
-    <string name="account_error_sync_code_expired">Kôd za sinkronizaciju je istekao.</string>
-    <string name="account_error_invalid_sync_code">Neispravan kôd za sinkronizaciju.</string>
-    <string name="account_error_sync_code_not_found">Kôd za sinkronizaciju nije pronađen.</string>
-    <string name="account_error_device_already_linked">Uređaj je već povezan.</string>
     <string name="account_error_generic_retry">Nešto je pošlo po zlu. Pokušaj ponovno.</string>
-    <string name="account_error_invalid_credentials">Netočan e-mail ili lozinka.</string>
-    <string name="account_error_email_not_confirmed">Najprije potvrdi svoju e-mail adresu.</string>
-    <string name="account_error_email_already_registered">Račun s ovom e-mail adresom već postoji.</string>
-    <string name="account_error_invalid_email">Unesi ispravnu e-mail adresu.</string>
-    <string name="account_error_password_too_short">Lozinka je prekratka.</string>
-    <string name="account_error_password_too_weak">Lozinka je preslaba.</string>
-    <string name="account_error_signup_disabled">Registracija je trenutno onemogućena.</string>
-    <string name="account_error_rate_limited">Previše pokušaja. Pokušaj ponovno kasnije.</string>
-    <string name="account_error_qr_login_expired">QR prijava je istekla. Pokušaj ponovno.</string>
-    <string name="account_error_invalid_qr_login">Neispravan kôd za QR prijavu.</string>
-    <string name="account_error_qr_login_other_device">Ova QR prijava zatražena je s drugog uređaja.</string>
-    <string name="account_error_qr_login_outdated">Usluga QR prijave je zastarjela. Ponovno primijeni SQL postavke za TV prijavu.</string>
-    <string name="account_error_qr_login_missing_setup">Backendu za QR prijavu nedostaju postavke. Ažuriraj SQL postavke za TV prijavu.</string>
-    <string name="account_error_qr_login_misconfigured">URL za QR prijavu nije ispravno konfiguriran.</string>
-    <string name="account_error_qr_login_invalid_request">Zahtjev za QR prijavu bio je neispravan. Pokušaj ponovno.</string>
-    <string name="account_error_no_internet">Nema internetske veze.</string>
-    <string name="account_error_connection_timeout">Veza je istekla. Pokušaj ponovno.</string>
-    <string name="account_error_connection_refused">Nije moguće povezati se s poslužiteljem.</string>
-    <string name="account_error_not_authenticated">Najprije se prijavi.</string>
-    <string name="account_error_service_unavailable">Usluga nije dostupna. Pokušaj ponovno kasnije.</string>
-    <string name="account_error_invalid_request">Neispravan zahtjev. Provjeri unos.</string>
-    <string name="account_error_unexpected">Došlo je do neočekivane pogreške.</string>
     <string name="experience_mode_switch_to_essential">Prebaci na Osnovno</string>
     <string name="experience_mode_switch_to_essential_subtitle">Sakrij napredne postavke bez mijenjanja spremljenih vrijednosti.</string>
     <string name="experience_mode_switch_to_advanced">Prebaci na Napredno</string>
@@ -585,11 +531,6 @@
     <string name="advanced_confirm_exit_subtitle">Potpuno zatvori aplikaciju i oslobodi memoriju pri izlasku. Za potvrdu je potrebno dvaput pritisnuti natrag.</string>
     <string name="confirm_exit_toast">Ponovno pritisni natrag za izlaz</string>
     <string name="settings_debug">Otklanjanje grešaka</string>
-    <string name="settings_account_section_subtitle">Račun i status sinkronizacije</string>
-    <string name="account_stat_addons">dodaci</string>
-    <string name="account_stat_library">biblioteka</string>
-    <string name="account_stat_progress">napredak</string>
-    <string name="account_stat_watched">pogledano</string>
     <string name="settings_integrations_section">Integracije</string>
     <string name="settings_tmdb_subtitle">Kontrole obogaćivanja metapodataka</string>
     <string name="settings_animeskip_subtitle">Vremenske oznake za preskakanje uvoda/odjave animea</string>
@@ -606,27 +547,6 @@
     <string name="action_back">Natrag</string>
     <string name="action_close">Zatvori</string>
 
-    <string name="supporters_contributors_back_button">Natrag na detalje</string>
-    <string name="supporter_membership_title">Nuvio članstvo za podupiratelje</string>
-    <string name="supporter_membership_description">Podrška Nuviju pomaže pokriti infrastrukturu i kontinuirani razvoj, a osnovno iskustvo ostaje besplatno za sve.</string>
-    <string name="supporter_membership_view">Pogledaj članstvo</string>
-    <string name="supporter_membership_manage">Upravljaj članstvom</string>
-    <string name="supporter_membership_refresh">Osvježi</string>
-    <string name="supporter_membership_refreshing">Osvježavanje</string>
-    <string name="supporter_membership_loading">Učitavanje članstva…</string>
-    <string name="supporter_membership_unable_load">Nije moguće učitati status članstva. Pokušaj ponovno.</string>
-    <string name="supporter_membership_you_are">Ti si</string>
-    <string name="supporter_membership_thank_you">Hvala ti.</string>
-    <string name="supporter_membership_supporter_since">Podupiratelj od %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Podupiratelj</string>
-    <string name="supporter_membership_tier_supporter_plus">Podupiratelj Plus</string>
-    <string name="supporter_membership_connected_title">Patreon je povezan</string>
-    <string name="supporter_membership_connected_description">Na ovom Patreon računu nije pronađena aktivna Nuvio razina. Pogledaj dostupne opcije ili osvježi nakon promjene Patreon članstva.</string>
-    <string name="supporter_membership_scan_support">Skeniraj za prikaz članstva</string>
-    <string name="supporter_membership_scan_support_description">Otvori stranicu članstva za podupiratelje na mobitelu.</string>
-    <string name="supporter_membership_scan_manage">Skeniraj za upravljanje članstvom</string>
-    <string name="supporter_membership_scan_manage_description">Otvori postavke Patreon članstva na mobitelu.</string>
-    <string name="cd_membership_qr">QR kôd stranice članstva</string>
 
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Zadani player, interni pogon i rezervna opcija pri pogrešci.</string>
@@ -1270,16 +1190,7 @@
 
     <string name="tmdb_language_dialog_title">TMDB jezik</string>
 
-    <string name="qr_login_approved">Prijava odobrena. Dovršavanje prijave…</string>
-    <string name="qr_login_pending">Čeka se odobrenje na mobitelu…</string>
-    <string name="qr_login_expired">QR prijava je istekla. Generiraj novi kôd.</string>
-    <string name="qr_login_preparing">Priprema QR prijave...</string>
     <string name="qr_login_device_auth_failed">Autentifikacija uređaja nije uspjela</string>
-    <string name="qr_login_scan_prompt">Skeniraj QR i prijavi se na mobitelu</string>
-    <string name="qr_login_start_failed">Pokretanje QR prijave nije uspjelo</string>
-    <string name="qr_login_signing_in">Prijava u tijeku…</string>
-    <string name="qr_login_success">Prijava uspješna</string>
-    <string name="qr_login_exchange_failed">Nije moguće dovršiti QR prijavu</string>
 
     <string name="debug_title">Otklanjanje grešaka</string>
     <string name="debug_subtitle">Alati za razvojne programere i zastavice značajki (samo debug buildovi)</string>
@@ -1297,20 +1208,8 @@
     <string name="debug_account_tab_subtitle">Prikaži karticu Račun u navigaciji postavki</string>
     <string name="debug_sync_code_title">Značajke koda za sinkronizaciju</string>
     <string name="debug_sync_code_subtitle">Prikaži gumbe Generiraj/Unesi kôd za sinkronizaciju u postavkama računa</string>
-    <string name="debug_member_tier_title">Simuliraj razinu podupiratelja</string>
-    <string name="debug_member_tier_subtitle">Odaberi potvrđenu razinu podupiratelja koja se vraća u ovom debug buildu</string>
-    <string name="debug_member_tier_none">Nijedna</string>
-    <string name="debug_member_tier_one">Podupiratelj</string>
-    <string name="debug_member_tier_two">Podupiratelj+</string>
     <string name="debug_buffer_logs_title">Omogući BUFFER zapise</string>
     <string name="debug_buffer_logs_subtitle">Periodički ispisuj dijagnostiku međuspremnika playera u logcat (isključeno prema zadanim postavkama)</string>
-    <string name="debug_section_account">Račun</string>
-    <string name="debug_manual_signin_title">Ručna prijava</string>
-    <string name="debug_manual_signin_subtitle">Prijava e-mailom i lozinkom (Supabase autentifikacija)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Lozinka</string>
-    <string name="debug_signing_in">Prijava\u2026</string>
-    <string name="debug_sign_in">Prijavi se</string>
     <string name="debug_error_dialog_title">Pogreška reprodukcije</string>
     <string name="debug_error_dialog_subtitle">Došlo je do pogreške tijekom reprodukcije.\n\nPogreška: testna simulirana pogreška – ovo nije stvarni kvar. Izvor je vratio HTTP 503 (Usluga nedostupna).</string>
     <string name="debug_dismiss">Odbaci</string>
@@ -1342,23 +1241,9 @@
     <string name="profile_confirm">Potvrdi</string>
     <string name="profile_delete">Izbriši</string>
     <string name="profile_addons">dodaci</string>
-    <string name="profile_choose_avatar">Odaberi avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Prilagođeni URL-ovi avatara mogu se konfigurirati na Nuvio web ploči.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Pozadina</string>
-    <string name="profile_choose_background">Odaberi pozadinu profila</string>
-    <string name="profile_background_member_note">Prilagođeni URL-ovi pozadine mogu se konfigurirati na Nuvio web ploči.</string>
-    <string name="profile_background_normal">Obična</string>
-    <string name="profile_background_custom">Prilagođena</string>
     <string name="profile_avatar_none_selected">Nije odabran avatar</string>
-    <string name="profile_avatar_focus_hint">Fokusiraj avatar za prikaz njegova naziva</string>
-    <string name="profile_avatar_category_all">Sve</string>
-    <string name="profile_avatar_category_supporter">Podupiratelj</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Animacija</string>
-    <string name="profile_avatar_category_movie">Film</string>
-    <string name="profile_avatar_category_tv">TV</string>
-    <string name="profile_avatar_category_gaming">Gaming</string>
     <string name="profile_add_new">Dodaj profil</string>
     <string name="profile_cancel">Odustani</string>
     <string name="profile_save">Spremi</string>
@@ -1387,36 +1272,15 @@
     <string name="profile_pin_title">PIN zaključavanje profila</string>
     <string name="profile_pin_enabled_subtitle">Ovaj profil zahtijeva 4-znamenkasti PIN prije prebacivanja.</string>
     <string name="profile_pin_disabled_subtitle">Postavi 4-znamenkasti PIN za zaključavanje ovog profila.</string>
-    <string name="profile_pin_set">Postavi PIN</string>
-    <string name="profile_pin_change">Promijeni PIN</string>
-    <string name="profile_pin_remove">Ukloni PIN</string>
     <string name="profile_pin_set_title">Postavi PIN profila</string>
     <string name="profile_pin_set_subtitle">Unesi 4-znamenkasti PIN i potvrdi ga.</string>
-    <string name="profile_pin_enter">Unesi 4-znamenkasti PIN</string>
     <string name="profile_pin_confirm">Potvrdi 4-znamenkasti PIN</string>
     <string name="profile_pin_mismatch">PIN-ovi se ne podudaraju.</string>
     <string name="profile_pin_save">Spremi PIN</string>
     <string name="profile_pin_unlock_title">Otključaj %1$s</string>
     <string name="profile_pin_unlock_subtitle">Unesi 4-znamenkasti PIN za nastavak.</string>
-    <string name="profile_pin_verifying">Provjera…</string>
-    <string name="profile_pin_unlock_action">Otključaj</string>
-    <string name="profile_pin_overlay_unlock_heading">Unesi PIN za pristup profilu %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Stvori 4-znamenkasti PIN za %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Potvrdi novi PIN.</string>
-    <string name="profile_pin_overlay_unlock_support">Koristi daljinski upravljač ili tipkovnicu za unos 4 znamenke.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Potrebna je sigurnosna provjera.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Unesi trenutni PIN za promjenu PIN-a za %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">Unesi trenutni 4-znamenkasti PIN prije postavljanja novog.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Potrebna je sigurnosna provjera.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Unesi trenutni PIN za uklanjanje zaključavanja za %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Unesi trenutni 4-znamenkasti PIN za uklanjanje ovog zaključavanja.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Unesi trenutni PIN za brisanje profila %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Unesi trenutni 4-znamenkasti PIN prije brisanja ovog profila.</string>
-    <string name="profile_pin_overlay_set_support">Ovaj PIN bit će potreban prije otvaranja ovog profila.</string>
-    <string name="profile_pin_overlay_confirm_support">Ponovno unesi iste 4 znamenke za dovršetak postavljanja.</string>
-    <string name="profile_pin_overlay_mismatch">PIN-ovi se nisu podudarali. Ponovno unesi novi PIN.</string>
-    <string name="profile_pin_overlay_forgot_hint">Zaboravljen PIN? Poništi ga putem svog Nuvio računa na Nuvio web stranici.</string>
-    <string name="profile_pin_overlay_back_hint">Pritisni natrag za odustajanje</string>
 
 
     <!-- Čarobnjak za osnovno postavljanje dodataka -->
@@ -1865,117 +1729,13 @@
     <!-- Pogreške repozitorija biblioteke u oblaku -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Učitavanje\u2026</string>
-    <string name="account_sync_description">Sinkroniziraj biblioteku, napredak gledanja, dodatke i pluginove na svim uređajima.</string>
-    <string name="account_sync_restart_note">Sinkronizacija nije u stvarnom vremenu između aktivnih uređaja. Ponovno pokreni ovaj uređaj nakon prijave ili za preuzimanje promjena napravljenih drugdje.</string>
-    <string name="account_signin_qr_title">Prijava putem QR-a</string>
-    <string name="account_signin_qr_subtitle">Skeniraj QR kôd i dovrši prijavu e-mailom na mobitelu</string>
-    <string name="account_signin_email_title">Prijava</string>
-    <string name="account_signin_email_subtitle">Unesi e-mail i lozinku računa na vlastitom poslužitelju</string>
-    <string name="account_signed_in_label">Prijava aktivna</string>
-    <string name="account_total_label">Ukupno</string>
-    <string name="account_loading_sync">Učitavanje podataka sinkronizacije\u2026</string>
-    <string name="account_sign_out">Odjava</string>
-    <string name="account_sign_out_confirm_title">Odjaviti se?</string>
-    <string name="account_sign_out_confirm_subtitle">Morat ćeš se ponovno prijaviti za sinkronizaciju biblioteke, napretka gledanja, dodataka i pluginova na ovom uređaju.</string>
-    <string name="account_error_signin_required">Najprije se prijavi računom.</string>
-    <string name="account_signin_create_title">Prijava / stvaranje računa</string>
-    <string name="account_signin_create_desc">Koristi e-mail i lozinku za stvaranje računa ili prijavu.</string>
-    <string name="account_generate_sync_desc">Stvori kôd na ovom uređaju kako bi se drugi uređaji mogli povezati s njim.</string>
-    <string name="account_enter_sync_desc">Poveži ovaj uređaj s drugim uređajem pomoću koda za sinkronizaciju.</string>
-    <string name="account_signed_in_as">Prijava kao</string>
-    <string name="account_generate_sync_signed_in_desc">Stvori kôd kako bi se drugi uređaji mogli sinkronizirati s ovim računom.</string>
-    <string name="account_unknown_device">Nepoznati uređaj</string>
 
-    <string name="auth_signin_title">Prijava</string>
-    <string name="auth_signin_tv_disabled">Unos e-maila/lozinke na TV-u je onemogućen. Nastavi s QR prijavom.</string>
-    <string name="auth_signin_qr_btn">Nastavi s QR-om</string>
-    <string name="auth_email_hint">Prijavi se izravno računom na svom vlastitom poslužitelju.</string>
-    <string name="auth_email_instruction">Unesi e-mail i lozinku za nastavak.</string>
-    <string name="auth_email_placeholder">E-mail adresa</string>
-    <string name="auth_password_placeholder">Lozinka</string>
-    <string name="auth_email_sign_in">Prijavi se</string>
-    <string name="auth_email_signing_in">Prijava\u2026</string>
-    <string name="server_options_content_description">Opcije poslužitelja</string>
-    <string name="server_options_connect_custom">Poveži se s prilagođenim poslužiteljem</string>
-    <string name="server_options_change_custom">Poveži se s drugim poslužiteljem</string>
-    <string name="server_options_use_official">Koristi službeni poslužitelj</string>
-    <string name="custom_server_title">Poveži se s prilagođenim poslužiteljem</string>
-    <string name="custom_server_description">Unesi Backend URL koji ti je dao administrator poslužitelja.</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">Provjeri poslužitelj</string>
-    <string name="custom_server_checking">Provjera\u2026</string>
-    <string name="custom_server_review_title">Pregledaj prilagođeni poslužitelj</string>
-    <string name="custom_server_review_description">Dokument za otkrivanje je ispravan. Povezivanje će te odjaviti s trenutnog poslužitelja i ponovno pokrenuti aplikaciju. Potvrdi da je ovo poslužitelj koji posjeduješ ili kojem vjeruješ.</string>
-    <string name="custom_server_verified_label">Otkriveni backend</string>
-    <string name="custom_server_key_label">Konfiguracija klijenta</string>
-    <string name="custom_server_key_discovered">Javni ključ automatski otkriven</string>
-    <string name="custom_server_warning_title">Poveži se samo s poslužiteljem kojem vjeruješ</string>
-    <string name="custom_server_warning_public">Ovaj poslužitelj koristi javni naziv hosta. Aplikacija ne može provjeriti tko ga posjeduje ili upravlja njime.</string>
-    <string name="custom_server_warning_http">Ovaj poslužitelj je u privatnoj mreži, ali HTTP promet nije šifriran. Drugi uređaji u mreži možda ga mogu čitati.</string>
-    <string name="custom_server_warning_public_http">Ovaj poslužitelj koristi javni naziv hosta i nešifrirani HTTP. Vjerodajnice i sinkronizirani podaci mogu biti izloženi tijekom prijenosa.</string>
-    <string name="custom_server_warning_private">Čini se da je ovo poslužitelj u privatnoj mreži, ali aplikacija i dalje ne može provjeriti tko njime upravlja.</string>
-    <string name="custom_server_warning_credentials">Operater poslužitelja može primiti vjerodajnice tvog računa i pristupiti podacima koje sinkroniziraš putem ovog poslužitelja.</string>
-    <string name="custom_server_trust_action">Vjerujem ovom poslužitelju</string>
-    <string name="custom_server_switching">Prebacivanje\u2026</string>
-    <string name="official_server_title">Koristiti službeni poslužitelj?</string>
-    <string name="official_server_description">Prijava na prilagođenom poslužitelju bit će prekinuta i aplikacija će se ponovno pokrenuti sa službenom uslugom.</string>
-    <string name="official_server_action">Koristi službeni poslužitelj</string>
-    <string name="custom_server_error_invalid_url">Unesi ispravan HTTP ili HTTPS Backend URL.</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv je službeni poslužitelj i već je odabran.</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv je službeni poslužitelj. Zatvori ovaj dijalog i odaberi Koristi službeni poslužitelj za povratak.</string>
-    <string name="custom_server_error_connection">Nije moguće dosegnuti krajnju točku za otkrivanje. Provjeri URL i dostupnost poslužitelja.</string>
-    <string name="custom_server_error_http">Krajnja točka za otkrivanje vratila je HTTP %1$d.</string>
-    <string name="custom_server_error_response_too_large">Dokument za otkrivanje veći je od dopuštenog.</string>
-    <string name="custom_server_error_invalid_document">Poslužitelj je vratio neispravan dokument za otkrivanje.</string>
-    <string name="custom_server_error_version">Ova verzija dokumenta za otkrivanje nije podržana.</string>
-    <string name="custom_server_error_service">Dokument za otkrivanje nije namijenjen ovoj aplikaciji.</string>
-    <string name="custom_server_error_not_self_hosted">Dokument za otkrivanje ne označava vlastiti (self-hosted) poslužitelj.</string>
-    <string name="custom_server_error_missing_configuration">Dokumentu za otkrivanje nedostaje ispravan Backend URL ili javni ključ.</string>
-    <string name="custom_server_error_no_auth">Poslužitelj ne navodi podržani način prijave.</string>
-    <string name="custom_server_save_failed">Nije moguće spremiti konfiguraciju poslužitelja.</string>
-    <string name="custom_server_session_clear_failed">Nije moguće sigurno očistiti trenutnu sesiju. Poslužitelj nije promijenjen.</string>
-    <string name="custom_server_restart_failed">Poslužitelj je spremljen, ali aplikacija se nije mogla automatski ponovno pokrenuti. Pokreni je ponovno ručno.</string>
 
     <string name="auth_qr_title">Prijava putem QR-a</string>
-    <string name="auth_qr_tagline">Gledaj svoju biblioteku bilo gdje</string>
-    <string name="auth_qr_finishing">Dovršavanje prijave\u2026</string>
     <string name="auth_qr_code_label">Kôd: %1$s</string>
-    <string name="auth_qr_expires">Istječe za %1$s</string>
-    <string name="auth_qr_scan_instruction">Skeniraj QR kôd ili unesi kratki kôd u pregledniku.</string>
     <string name="auth_qr_code_display">Kôd: %1$s</string>
-    <string name="auth_qr_manual_instruction">Ili idi na %1$s i unesi</string>
-    <string name="auth_qr_refresh">Osvježi QR</string>
-    <string name="auth_qr_continue_without_account">Nastavi bez računa</string>
-    <string name="auth_qr_connected">Tvoj račun je povezan na ovom TV-u.</string>
-    <string name="auth_qr_synced_data">Tvoji sinkronizirani podaci</string>
-    <string name="auth_qr_generating">Generiranje QR-a\u2026</string>
-    <string name="auth_qr_unavailable">QR nije dostupan. Osvježi za ponovni pokušaj.</string>
-    <string name="auth_qr_please_wait">Pričekaj\u2026</string>
-    <string name="auth_qr_continue">Nastavi</string>
-    <string name="auth_qr_back">Natrag</string>
-    <string name="auth_qr_terms_prefix">Registracijom / prijavom prihvaćam</string>
-    <string name="auth_qr_terms_link">Uvjete</string>
 
-    <string name="sync_generate_title">Generiraj kôd za sinkronizaciju</string>
-    <string name="sync_generate_subtitle">Stvori PIN za zaštitu koda za sinkronizaciju. Podijeli kôd sa svojim drugim uređajima.</string>
-    <string name="sync_generate_code_label">Tvoj kôd za sinkronizaciju</string>
-    <string name="sync_generate_instruction">Za povezivanje unesi ovaj kôd i svoj PIN na drugom uređaju.</string>
-    <string name="sync_generate_done">Gotovo</string>
-    <string name="sync_generate_pin_label">Odaberi PIN (4-8 znakova)</string>
-    <string name="sync_generate_pin_placeholder">Unesi PIN</string>
-    <string name="sync_generate_generating">Generiranje\u2026</string>
-    <string name="sync_generate_code_btn">Generiraj kôd</string>
 
-    <string name="sync_claim_title">Poveži uređaj</string>
-    <string name="sync_claim_subtitle">Za povezivanje ovog uređaja unesi kôd za sinkronizaciju i PIN s drugog uređaja.</string>
-    <string name="sync_claim_success">Uređaj je uspješno povezan! Tvoji dodaci i pluginovi sada će se sinkronizirati.</string>
-    <string name="sync_claim_done">Gotovo</string>
-    <string name="sync_claim_code_label">Kôd za sinkronizaciju</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Unesi PIN</string>
-    <string name="sync_claim_linking">Povezivanje\u2026</string>
 
 
     <string name="profile_selection_title">Tko gleda?</string>
@@ -2006,12 +1766,6 @@
     <string name="layout_selection_continue">Nastavi</string>
 
     <!-- AccountScreen -->
-    <string name="account_title">Račun</string>
-    <string name="account_sync_code_title">Kôd za sinkronizaciju</string>
-    <string name="account_sync_code_description">Sinkroniziraj uređaje bez stvaranja računa.</string>
-    <string name="account_linked_devices">Povezani uređaji (%1$d)</string>
-    <string name="account_no_linked_devices">Nema povezanih uređaja</string>
-    <string name="account_unlink">Odspoji</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Učitavanje ocjena epizoda...</string>
@@ -2059,12 +1813,6 @@
     <!-- Pogreške ažuriranja -->
 
     <!-- Pogreške PIN-a profila -->
-    <string name="profile_pin_save_error">Nije moguće spremiti PIN. Pokušaj ponovno.</string>
-    <string name="profile_pin_locked">Profil je zaključan. Pokušaj ponovno za %1$ds.</string>
-    <string name="profile_pin_invalid">Neispravan PIN. Pokušaj ponovno.</string>
-    <string name="profile_pin_verify_error">Nije moguće provjeriti PIN. Pokušaj ponovno.</string>
-    <string name="profile_pin_incorrect">Trenutni PIN je netočan.</string>
-    <string name="profile_pin_current_required">Ovaj profil već ima PIN. Za promjenu unesi trenutni PIN.</string>
 
     <!-- Pretraživanje -->
     <string name="discover_disabled_title">Otkrij je onemogućen</string>
@@ -2131,7 +1879,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Kontrole trailera</string>
     <string name="cd_seek_bar">Traka za premotavanje</string>
-    <string name="cd_unlink">Odspoji</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Otvori Otkrij</string>
@@ -2140,10 +1887,7 @@
     <string name="cd_donation_qr">QR kôd za donaciju</string>
     <string name="cd_expand">Proširi %1$s</string>
     <string name="cd_collapse">Sažmi %1$s</string>
-    <string name="cd_qr_login">QR kôd za prijavu</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">Prijava uspješna</string>
     <string name="debug_generate_description">Debug-generirana stavka %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Neuspjelo: %1$s</string>
     <string name="debug_generate_library_result_added">U biblioteku dodano stavki: %1$d</string>
@@ -2588,8 +2332,6 @@
     <string name="home_poster_lists_error_update_failed">Ažuriranje popisa nije uspjelo</string>
 
     <!-- Odabir profila: poruke PIN sloja -->
-    <string name="profile_pin_saved_for_profile">PIN spremljen za %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">PIN zaključavanje uklonjeno za %1$s.</string>
 
 
     <string name="watchlist_removed">Uklonjeno s popisa za gledanje</string>

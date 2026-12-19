@@ -232,7 +232,6 @@
 
     <!-- SettingsScreen categories -->
 
-    <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Innehåll och upptäckt</string>
@@ -270,11 +269,6 @@
     <string name="tracking_watch_progress_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta uppspelningspositioner och Fortsätt titta från. Det du tittar på registreras fortfarande hos alla anslutna tjänster.</string>
     <string name="tracking_library_source_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta ditt bibliotek från. Det du tittar på registreras hos alla anslutna tjänster.</string>
     <string name="settings_debug">Felsökning</string>
-    <string name="settings_account_section_subtitle">Konto och synkroniseringsstatus</string>
-    <string name="account_stat_addons">tillägg</string>
-    <string name="account_stat_library">bibliotek</string>
-    <string name="account_stat_progress">pågående</string>
-    <string name="account_stat_watched">sedd</string>
     <string name="settings_integrations_section">Integrationer</string>
     <string name="settings_tmdb_subtitle">Metadataberikning</string>
     <string name="settings_animeskip_subtitle">Tidsstämplar för att hoppa över anime-intro/outro</string>
@@ -292,27 +286,6 @@
     <string name="action_back">Tillbaka</string>
     <string name="action_close">Stäng</string>
 
-    <string name="supporters_contributors_back_button">Tillbaka till detaljer</string>
-    <string name="supporter_membership_title">Stödmedlemskap i Nuvio</string>
-    <string name="supporter_membership_description">Ditt stöd hjälper till att betala för infrastrukturen och den fortsatta utvecklingen, så att Nuvios grundfunktioner kan förbli gratis för alla.</string>
-    <string name="supporter_membership_view">Visa medlemskap</string>
-    <string name="supporter_membership_manage">Hantera medlemskap</string>
-    <string name="supporter_membership_refresh">Uppdatera</string>
-    <string name="supporter_membership_refreshing">Uppdaterar</string>
-    <string name="supporter_membership_loading">Läser in medlemskap…</string>
-    <string name="supporter_membership_unable_load">Det gick inte att läsa in medlemsstatusen. Försök igen.</string>
-    <string name="supporter_membership_you_are">Du är</string>
-    <string name="supporter_membership_thank_you">Tack!</string>
-    <string name="supporter_membership_supporter_since">Stödmedlem sedan %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Supporter</string>
-    <string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
-    <string name="supporter_membership_connected_title">Patreon är anslutet</string>
-    <string name="supporter_membership_connected_description">Inget aktivt Nuvio-medlemskap hittades på det här Patreon-kontot. Visa tillgängliga medlemskap eller uppdatera efter att du har ändrat ditt medlemskap på Patreon.</string>
-    <string name="supporter_membership_scan_support">Skanna för att visa medlemskap</string>
-    <string name="supporter_membership_scan_support_description">Öppna sidan för stödmedlemskap på din telefon.</string>
-    <string name="supporter_membership_scan_manage">Skanna för att hantera medlemskapet</string>
-    <string name="supporter_membership_scan_manage_description">Öppna Patreons medlemsinställningar på din telefon.</string>
-    <string name="cd_membership_qr">QR-kod till medlemssidan</string>
     <string name="playback_section_player_title">Spelare</string>
     <string name="playback_section_player_title_desc">Standardspelare, intern uppspelningsmotor och reservlösning vid fel.</string>
     <string name="playback_section_stream_selection">Val av ström</string>
@@ -860,10 +833,6 @@
 
     <string name="tmdb_language_dialog_title">TMDB-språk</string>
 
-    <string name="qr_login_approved">Inloggning godkänd. Slutför inloggning…</string>
-    <string name="qr_login_pending">Väntar på godkännande på din telefon…</string>
-    <string name="qr_login_expired">QR-inloggningen har gått ut. Generera en ny kod.</string>
-    <string name="qr_login_preparing">Förbereder inloggning med QR-kod…</string>
     <string name="qr_login_device_auth_failed">Det gick inte att autentisera enheten</string>
 
     <!-- DebugSettingsScreen -->
@@ -883,20 +852,8 @@
     <string name="debug_account_tab_subtitle">Visa fliken Konto i inställningsmenyn</string>
     <string name="debug_sync_code_title">Synkkodsfunktioner</string>
     <string name="debug_sync_code_subtitle">Visa knapparna för att skapa och ange en synkroniseringskod i kontoinställningarna</string>
-    <string name="debug_member_tier_title">Simulera stödnivå</string>
-    <string name="debug_member_tier_subtitle">Välj vilken verifierad stödnivå som ska rapporteras i den här felsökningsversionen.</string>
-    <string name="debug_member_tier_none">Ingen</string>
-    <string name="debug_member_tier_one">Supporter</string>
-    <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Aktivera BUFFER-loggning</string>
     <string name="debug_buffer_logs_subtitle">Skriv regelbundet diagnostik om spelarens buffert till logcat (av som standard).</string>
-    <string name="debug_section_account">Konto</string>
-    <string name="debug_manual_signin_title">Manuell inloggning</string>
-    <string name="debug_manual_signin_subtitle">Logga in med e-post och lösenord (Supabase-autentisering)</string>
-    <string name="debug_email_placeholder">E-post</string>
-    <string name="debug_password_placeholder">Lösenord</string>
-    <string name="debug_signing_in">Loggar in\u2026</string>
-    <string name="debug_sign_in">Logga in</string>
     <string name="debug_error_dialog_title">Uppspelningsfel</string>
     <string name="debug_error_dialog_subtitle">Ett fel uppstod under uppspelning.\n\nFel: Testsimulerat fel – detta är inte ett riktigt fel. Källan returnerade HTTP 503 (Tjänst ej tillgänglig).</string>
     <string name="debug_dismiss">Avfärda</string>
@@ -922,23 +879,9 @@
     <string name="profile_confirm">Bekräfta</string>
     <string name="profile_delete">Radera</string>
     <string name="profile_addons">tillägg</string>
-    <string name="profile_choose_avatar">Välj avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Du kan ange egna bildadresser för avatarer i Nuvios webbpanel.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Bakgrund</string>
-    <string name="profile_choose_background">Välj profilbakgrund</string>
-    <string name="profile_background_member_note">Du kan ange adresser till egna bakgrundsbilder i Nuvios webbpanel.</string>
-    <string name="profile_background_normal">Normal</string>
-    <string name="profile_background_custom">Egen</string>
     <string name="profile_avatar_none_selected">Ingen avatar vald</string>
-    <string name="profile_avatar_focus_hint">Markera en avatar för att visa dess namn</string>
-    <string name="profile_avatar_category_all">Alla</string>
-    <string name="profile_avatar_category_supporter">Supporter</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Animation</string>
-    <string name="profile_avatar_category_movie">Film</string>
-    <string name="profile_avatar_category_tv">TV</string>
-    <string name="profile_avatar_category_gaming">Spel</string>
     <string name="profile_add_new">Lägg till profil</string>
     <string name="profile_cancel">Avbryt</string>
     <string name="profile_save">Spara</string>
@@ -1326,110 +1269,17 @@
     <string name="library_empty_local_hint">Ändra filtren eller spara favoriter så visas de här.</string>
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Laddar\u2026</string>
-    <string name="account_sync_description">Synkronisera biblioteket, uppspelningspositioner, tillägg och insticksmoduler mellan enheter.</string>
-    <string name="account_sync_restart_note">Synkronisering sker inte i realtid mellan aktiva enheter. Starta om denna enhet efter inloggning eller för att hämta ändringar gjorda på annat håll.</string>
-    <string name="account_signin_qr_title">Logga in med QR-kod</string>
-    <string name="account_signin_qr_subtitle">Skanna en QR-kod och slutför e-postinloggning på din telefon</string>
-    <string name="account_signin_email_title">Logga in</string>
-    <string name="account_signin_email_subtitle">Ange e-postadressen och lösenordet till ditt konto på den egna servern.</string>
-    <string name="account_signed_in_label">Inloggad</string>
-    <string name="account_total_label">Totalt</string>
-    <string name="account_loading_sync">Laddar synkdata\u2026</string>
-    <string name="account_sign_out">Logga ut</string>
-    <string name="account_sign_out_confirm_title">Logga ut?</string>
-    <string name="account_sign_out_confirm_subtitle">Du behöver logga in igen för att synkronisera biblioteket, uppspelningspositioner, tillägg och insticksmoduler på den här enheten.</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Logga in</string>
-    <string name="auth_signin_tv_disabled">Det går inte att ange e-postadress och lösenord på TV:n. Fortsätt genom att logga in med QR-kod.</string>
-    <string name="auth_signin_qr_btn">Fortsätt med QR-kod</string>
-    <string name="auth_email_hint">Logga in direkt med kontot på din egen server.</string>
-    <string name="auth_email_instruction">Ange din e-postadress och ditt lösenord för att fortsätta.</string>
-    <string name="auth_email_placeholder">E-postadress</string>
-    <string name="auth_password_placeholder">Lösenord</string>
-    <string name="auth_email_sign_in">Logga in</string>
-    <string name="auth_email_signing_in">Loggar in…</string>
-    <string name="server_options_content_description">Serveralternativ</string>
-    <string name="server_options_connect_custom">Anslut till egen server</string>
-    <string name="server_options_change_custom">Anslut till en annan server</string>
-    <string name="server_options_use_official">Använd den officiella servern</string>
-    <string name="custom_server_title">Anslut till egen server</string>
-    <string name="custom_server_description">Ange den adress till servertjänsten som du fått av serveradministratören.</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">Kontrollera servern</string>
-    <string name="custom_server_checking">Kontrollerar…</string>
-    <string name="custom_server_review_title">Granska den egna servern</string>
-    <string name="custom_server_review_description">Serverns identifieringsdokument är giltigt. Om du ansluter loggas du ut från den nuvarande servern och appen startas om. Bekräfta att du äger eller litar på servern.</string>
-    <string name="custom_server_verified_label">Identifierad servertjänst</string>
-    <string name="custom_server_key_label">Klientkonfiguration</string>
-    <string name="custom_server_key_discovered">Den publicerbara nyckeln hittades automatiskt</string>
-    <string name="custom_server_warning_title">Anslut endast till en server som du litar på</string>
-    <string name="custom_server_warning_public">Servern har ett offentligt värdnamn. Appen kan inte verifiera vem som äger eller driver den.</string>
-    <string name="custom_server_warning_http">Servern finns i ett privat nätverk men använder okrypterad HTTP. Andra enheter i nätverket kan eventuellt läsa trafiken.</string>
-    <string name="custom_server_warning_public_http">Servern har ett offentligt värdnamn och använder okrypterad HTTP. Dina inloggningsuppgifter och synkroniserade data kan läsas av andra under överföringen.</string>
-    <string name="custom_server_warning_private">Servern verkar tillhöra ett privat nätverk. Appen kan ändå inte verifiera vem som styr den.</string>
-    <string name="custom_server_warning_credentials">Den som driver servern kan ta emot dina inloggningsuppgifter och komma åt de data som du synkroniserar via servern.</string>
-    <string name="custom_server_trust_action">Jag litar på den här servern</string>
-    <string name="custom_server_switching">Byter server…</string>
-    <string name="official_server_title">Använda den officiella servern?</string>
-    <string name="official_server_description">Du loggas ut från den egna servern och appen startas om med den officiella tjänsten.</string>
-    <string name="official_server_action">Använd den officiella servern</string>
-    <string name="custom_server_error_invalid_url">Ange en giltig HTTP- eller HTTPS-adress till servertjänsten.</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv är den officiella servern och används redan.</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv är den officiella servern. Stäng dialogrutan och välj Använd den officiella servern för att byta tillbaka.</string>
-    <string name="custom_server_error_connection">Det gick inte att nå serverns identifieringstjänst. Kontrollera adressen och att servern är tillgänglig.</string>
-    <string name="custom_server_error_http">Serverns identifieringstjänst svarade med HTTP %1$d.</string>
-    <string name="custom_server_error_response_too_large">Serverns identifieringsdokument är större än tillåtet.</string>
-    <string name="custom_server_error_invalid_document">Servern skickade ett ogiltigt identifieringsdokument.</string>
-    <string name="custom_server_error_version">Den här versionen av identifieringsdokumentet stöds inte.</string>
-    <string name="custom_server_error_service">Identifieringsdokumentet är avsett för en annan app.</string>
-    <string name="custom_server_error_not_self_hosted">Identifieringsdokumentet anger ingen egen server.</string>
-    <string name="custom_server_error_missing_configuration">Serverns identifieringsdokument saknar en giltig adress till servertjänsten eller en publicerbar nyckel.</string>
-    <string name="custom_server_error_no_auth">Servern erbjuder ingen inloggningsmetod som stöds.</string>
-    <string name="custom_server_save_failed">Det gick inte att spara serverinställningarna.</string>
-    <string name="custom_server_session_clear_failed">Det gick inte att avsluta den aktuella sessionen på ett säkert sätt. Servern har inte ändrats.</string>
-    <string name="custom_server_restart_failed">Servern har sparats. Starta om appen manuellt eftersom den inte kunde startas om automatiskt.</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_title">Logga in med QR-kod</string>
-    <string name="auth_qr_tagline">Titta på ditt bibliotek var du än är</string>
-    <string name="auth_qr_finishing">Slutför inloggning\u2026</string>
     <string name="auth_qr_code_label">Kod: %1$s</string>
-    <string name="auth_qr_expires">Går ut om %1$s</string>
-    <string name="auth_qr_scan_instruction">Skanna QR-koden eller ange kortkoden i webbläsaren.</string>
     <string name="auth_qr_code_display">Kod: %1$s</string>
-    <string name="auth_qr_manual_instruction">Eller gå till %1$s och ange</string>
-    <string name="auth_qr_refresh">Uppdatera QR-koden</string>
-    <string name="auth_qr_continue_without_account">Fortsätt utan konto</string>
-    <string name="auth_qr_connected">Ditt konto är anslutet på denna TV.</string>
-    <string name="auth_qr_synced_data">Dina synkroniserade data</string>
-    <string name="auth_qr_generating">Skapar QR-kod…</string>
-    <string name="auth_qr_unavailable">QR-koden är inte tillgänglig. Uppdatera för att försöka igen.</string>
-    <string name="auth_qr_please_wait">Vänta\u2026</string>
-    <string name="auth_qr_continue">Fortsätt</string>
-    <string name="auth_qr_back">Tillbaka</string>
-    <string name="auth_qr_terms_prefix">Genom att registrera mig eller logga in godkänner jag</string>
-    <string name="auth_qr_terms_link">villkoren</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Generera synkkod</string>
-    <string name="sync_generate_subtitle">Skapa en PIN-kod för att skydda din synkkod. Dela koden med dina andra enheter.</string>
-    <string name="sync_generate_code_label">Din synkkod</string>
-    <string name="sync_generate_instruction">Ange denna kod och din PIN-kod på din andra enhet för att länka dem.</string>
-    <string name="sync_generate_done">Klar</string>
-    <string name="sync_generate_pin_label">Välj en PIN-kod (4–8 tecken)</string>
-    <string name="sync_generate_pin_placeholder">Ange PIN-kod</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Länka enhet</string>
-    <string name="sync_claim_subtitle">Ange synkkoden och PIN-koden från din andra enhet för att länka denna enhet.</string>
-    <string name="sync_claim_success">Enheten har länkats. Dina tillägg och insticksmoduler synkroniseras nu.</string>
-    <string name="sync_claim_done">Klar</string>
-    <string name="sync_claim_code_label">Synkkod</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN-kod</string>
-    <string name="sync_claim_pin_placeholder">Ange PIN-kod</string>
 
     <!-- PluginScreen -->
 
@@ -1463,12 +1313,6 @@
 
     <!-- UpdatePromptDialog -->
     <!-- AccountScreen -->
-    <string name="account_title">Konto</string>
-    <string name="account_sync_code_title">Synkkod</string>
-    <string name="account_sync_code_description">Synkronisera mellan enheter utan att skapa ett konto.</string>
-    <string name="account_linked_devices">Länkade enheter (%1$d)</string>
-    <string name="account_no_linked_devices">Inga länkade enheter</string>
-    <string name="account_unlink">Avlänka</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Laddar avsnittsbetyg...</string>
@@ -1876,34 +1720,7 @@
     <string name="essential_subtitle_language_subtitle">Föredraget undertextspråk.</string>
     <string name="essential_audio_language_subtitle">Föredraget ljudspråk.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Fel PIN-kod.</string>
-    <string name="account_error_sync_code_expired">Synkroniseringskoden har gått ut.</string>
-    <string name="account_error_invalid_sync_code">Ogiltig synkroniseringskod.</string>
-    <string name="account_error_sync_code_not_found">Synkroniseringskoden hittades inte.</string>
-    <string name="account_error_device_already_linked">Enheten är redan länkad.</string>
     <string name="account_error_generic_retry">Något gick fel. Försök igen.</string>
-    <string name="account_error_invalid_credentials">Fel e-postadress eller lösenord.</string>
-    <string name="account_error_email_not_confirmed">Bekräfta din e-postadress först.</string>
-    <string name="account_error_email_already_registered">Det finns redan ett konto med den här e-postadressen.</string>
-    <string name="account_error_invalid_email">Ange en giltig e-postadress.</string>
-    <string name="account_error_password_too_short">Lösenordet är för kort.</string>
-    <string name="account_error_password_too_weak">Lösenordet är för svagt.</string>
-    <string name="account_error_signup_disabled">Det går för närvarande inte att skapa nya konton.</string>
-    <string name="account_error_rate_limited">För många försök. Försök igen senare.</string>
-    <string name="account_error_qr_login_expired">QR-inloggningen har gått ut. Försök igen.</string>
-    <string name="account_error_invalid_qr_login">Ogiltig QR-kod för inloggning.</string>
-    <string name="account_error_qr_login_other_device">QR-inloggningen begärdes från en annan enhet.</string>
-    <string name="account_error_qr_login_outdated">Tjänsten för QR-inloggning är föråldrad. Kör SQL-konfigurationen för TV-inloggning på nytt.</string>
-    <string name="account_error_qr_login_missing_setup">Serverkonfigurationen för QR-inloggning saknas. Uppdatera SQL-konfigurationen för TV-inloggning.</string>
-    <string name="account_error_qr_login_misconfigured">Webbadressen för QR-inloggning är felaktigt konfigurerad.</string>
-    <string name="account_error_qr_login_invalid_request">Ogiltig begäran om QR-inloggning. Försök igen.</string>
-    <string name="account_error_no_internet">Ingen internetanslutning.</string>
-    <string name="account_error_connection_timeout">Anslutningen tog för lång tid. Försök igen.</string>
-    <string name="account_error_connection_refused">Det gick inte att ansluta till servern.</string>
-    <string name="account_error_not_authenticated">Logga in först.</string>
-    <string name="account_error_service_unavailable">Tjänsten är inte tillgänglig. Försök igen senare.</string>
-    <string name="account_error_invalid_request">Ogiltig begäran. Kontrollera uppgifterna du angav.</string>
-    <string name="account_error_unexpected">Ett oväntat fel uppstod.</string>
     <string name="experience_mode_switch_to_essential">Byt till grundläge</string>
     <string name="experience_mode_switch_to_essential_subtitle">Dölj avancerade inställningar utan att påverka dina sparade val.</string>
     <string name="experience_mode_switch_to_advanced">Byt till avancerat läge</string>
@@ -1959,34 +1776,15 @@
     <string name="profile_pin_title">Lås profilen med PIN-kod</string>
     <string name="profile_pin_enabled_subtitle">Ange en fyrsiffrig PIN-kod för att byta till den här profilen.</string>
     <string name="profile_pin_disabled_subtitle">Ange en fyrsiffrig PIN-kod för att låsa den här profilen.</string>
-    <string name="profile_pin_set">Ange PIN-kod</string>
-    <string name="profile_pin_change">Ändra PIN-kod</string>
-    <string name="profile_pin_remove">Ta bort PIN-kod</string>
     <string name="profile_pin_set_title">Ange profilens PIN-kod</string>
     <string name="profile_pin_set_subtitle">Ange en fyrsiffrig PIN-kod och bekräfta den.</string>
-    <string name="profile_pin_enter">Ange en fyrsiffrig PIN-kod</string>
     <string name="profile_pin_confirm">Bekräfta den fyrsiffriga PIN-koden</string>
     <string name="profile_pin_mismatch">PIN-koderna matchar inte.</string>
     <string name="profile_pin_save">Spara PIN-kod</string>
     <string name="profile_pin_unlock_title">Lås upp %1$s</string>
     <string name="profile_pin_unlock_subtitle">Ange den 4-siffriga PIN-koden för att fortsätta.</string>
-    <string name="profile_pin_verifying">Verifierar…</string>
-    <string name="profile_pin_unlock_action">Lås upp</string>
-    <string name="profile_pin_overlay_unlock_heading">Ange din PIN-kod för att öppna %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Skapa en fyrsiffrig PIN-kod för %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Bekräfta den nya PIN-koden.</string>
-    <string name="profile_pin_overlay_unlock_support">Använd fjärrkontrollen eller tangentbordet för att ange 4 siffror.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Säkerhetskontroll krävs.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Ange den nuvarande PIN-koden för att ändra koden för %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">Ange den nuvarande 4-siffriga PIN-koden innan du anger en ny.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Säkerhetskontroll krävs.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Ange den nuvarande PIN-koden för att låsa upp %1$s permanent.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Ange den nuvarande 4-siffriga PIN-koden för att ta bort detta lås.</string>
-    <string name="profile_pin_overlay_set_support">PIN-koden krävs för att öppna den här profilen.</string>
-    <string name="profile_pin_overlay_confirm_support">Ange samma 4 siffror igen för att slutföra.</string>
-    <string name="profile_pin_overlay_mismatch">PIN-koderna stämde inte överens. Ange en ny PIN-kod.</string>
-    <string name="profile_pin_overlay_forgot_hint">Glömt PIN-koden? Återställ den via ditt konto på Nuvios webbplats.</string>
-    <string name="profile_pin_overlay_back_hint">Tryck på Tillbaka för att avbryta</string>
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Ställ in tillägg</string>
     <string name="essential_addon_setup_subtitle">Installera ett tillägg för att börja strömma. Du kan lägga till fler senare under Tillägg.</string>
@@ -2115,11 +1913,6 @@
     <!-- ThemeSettingsScreen -->
     <string name="appearance_color_theme">Färgtema</string>
     <string name="appearance_color_theme_subtitle">Välj accentfärgen som används i hela appen</string>
-    <string name="theme_color_gold">Guld</string>
-    <string name="theme_color_jade">Jadegrön</string>
-    <string name="theme_color_rose_gold">Roséguld</string>
-    <string name="theme_color_arctic_blue">Isblå</string>
-    <string name="theme_color_graphite">Grafitgrå</string>
     <string name="theme_color_crimson">Karmosinröd</string>
     <string name="theme_color_ocean">Havsblå</string>
     <string name="theme_color_violet">Violett</string>
@@ -2127,27 +1920,6 @@
     <string name="theme_color_amber">Bärnstensgul</string>
     <string name="theme_color_rose">Rosa</string>
     <string name="theme_color_white">Vit</string>
-    <string name="theme_color_custom">Egen</string>
-    <string name="custom_theme_title">Din egen färgtoning</string>
-    <string name="custom_theme_subtitle">Välj tre färger för ditt tema. Välj en färg för att ändra den.</string>
-    <string name="custom_theme_solid_title">Din egen färg</string>
-    <string name="custom_theme_solid_subtitle">Välj en färg för ditt tema.</string>
-    <string name="custom_theme_mode_gradient">Färgtoning</string>
-    <string name="custom_theme_mode_solid">Enfärgat</string>
-    <string name="custom_theme_color_number">Färg %1$d</string>
-    <string name="custom_theme_hue">Nyans</string>
-    <string name="custom_theme_saturation">Mättnad</string>
-    <string name="custom_theme_brightness">Ljusstyrka</string>
-    <string name="custom_theme_enter_hex">Ange hexkod</string>
-    <string name="custom_theme_hex_title">Hexfärg</string>
-    <string name="custom_theme_hex_hint">Välj sex tecken (0–9, A–F). Första knapptryckningen ersätter den befintliga koden.</string>
-    <string name="custom_theme_hex_clear">Rensa</string>
-    <string name="custom_theme_hex_delete">Radera</string>
-    <string name="custom_theme_use_color">Använd färgen</string>
-    <string name="custom_theme_save">Spara temat</string>
-    <string name="custom_theme_remote_hint">← → Justera   ·   ↑ ↓ Flytta   ·   Håll ned för att justera snabbare</string>
-    <string name="custom_theme_preview">FÖRHANDSVISNING</string>
-    <string name="custom_theme_preview_ring">Markerat objekt</string>
     <string name="appearance_amoled_mode">AMOLED-läge</string>
     <string name="appearance_amoled_mode_subtitle">Använd helt svart som bakgrund i appen</string>
     <string name="appearance_amoled_surfaces_mode">Helt svarta ytor</string>
@@ -2270,11 +2042,6 @@
     <string name="tmdb_trailers_title">Trailrar</string>
     <string name="tmdb_trailers_subtitle">Hämta förslag på trailrar till detaljsidan från TMDB:s videor.</string>
 
-    <string name="qr_login_scan_prompt">Skanna QR-koden och logga in på telefonen</string>
-    <string name="qr_login_start_failed">Kunde inte starta QR-inloggning</string>
-    <string name="qr_login_signing_in">Loggar in dig…</string>
-    <string name="qr_login_success">Inloggning lyckades</string>
-    <string name="qr_login_exchange_failed">Kunde inte slutföra QR-inloggning</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_header">Redigera profil</string>
@@ -2339,18 +2106,8 @@
     <!-- LibraryScreen -->
 
     <!-- AccountScreen -->
-    <string name="account_signin_create_title">Logga in / Skapa konto</string>
-    <string name="account_signin_create_desc">Använd e-post och lösenord för att skapa eller logga in på ditt konto.</string>
-    <string name="account_generate_sync_desc">Skapa en kod på denna enhet så att andra enheter kan länka till den.</string>
-    <string name="account_enter_sync_desc">Länka denna enhet till en annan enhet med en synkkod.</string>
-    <string name="account_signed_in_as">Inloggad som</string>
-    <string name="account_generate_sync_signed_in_desc">Skapa en kod så att andra enheter kan synkronisera med detta konto.</string>
-    <string name="account_unknown_device">Okänd enhet</string>
 
     <!-- Sync screens -->
-    <string name="sync_claim_linking">Länkar…</string>
-    <string name="sync_generate_generating">Genererar…</string>
-    <string name="sync_generate_code_btn">Generera kod</string>
 
     <!-- Search -->
     <string name="search_no_results_title">Inga resultat</string>
@@ -2377,7 +2134,6 @@
     <string name="addon_error_not_found">Tillägget hittades inte</string>
 
     <!-- Account errors -->
-    <string name="account_error_signin_required">Logga in med ett konto först.</string>
 
     <!-- Search errors -->
     <string name="search_error_no_catalogs">Inga sökbara kataloger hittades i installerade tillägg</string>
@@ -2401,14 +2157,6 @@
     <string name="ratings_episode_label">E%1$d</string>
 
     <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">Kunde inte spara PIN. Försök igen.</string>
-    <string name="profile_pin_locked">Profilen är låst. Försök igen om %1$ds.</string>
-    <string name="profile_pin_invalid">Ogiltig PIN. Försök igen.</string>
-    <string name="profile_pin_verify_error">Kunde inte verifiera PIN. Försök igen.</string>
-    <string name="profile_pin_incorrect">Nuvarande PIN är felaktig.</string>
-    <string name="profile_pin_current_required">Denna profil har redan en PIN. Ange den nuvarande PIN-koden för att ändra den.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Ange den nuvarande PIN-koden för att ta bort %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Ange den nuvarande 4-siffriga PIN-koden innan du raderar denna profil.</string>
 
     <!-- Content descriptions -->
     <string name="cd_play">Spela upp</string>
@@ -2450,7 +2198,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Trailerkontroller</string>
     <string name="cd_seek_bar">Spolningsreglage</string>
-    <string name="cd_unlink">Avlänka</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Öppna utforska</string>
@@ -2459,11 +2206,8 @@
     <string name="cd_donation_qr">Donations-QR-kod</string>
     <string name="cd_expand">Expandera %1$s</string>
     <string name="cd_collapse">Fäll ihop %1$s</string>
-    <string name="cd_qr_login">QR-kod för inloggning</string>
-    <string name="cd_nuvio">Nuvio</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Inloggad</string>
     <string name="debug_generate_description">Debug-genererat %1$s objekt #%2$d</string>
     <string name="debug_generate_result_failed">Misslyckades: %1$s</string>
     <string name="debug_generate_library_result_added">Lade till %1$d objekt i biblioteket</string>
@@ -2885,17 +2629,6 @@
     <string name="home_poster_lists_error_load_failed">Det gick inte att läsa in listorna</string>
     <string name="home_poster_lists_error_update_failed">Det gick inte att uppdatera listorna</string>
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">PIN-koden för %1$s har sparats.</string>
-    <string name="profile_pin_lock_removed_for_profile">PIN-låset för %1$s har tagits bort.</string>
-    <string name="party_title">Visningsgrupp</string>
-    <string name="party_settings_description">Gå med i en visningsgrupp med en gruppkod</string>
-    <string name="party_start_title">Titta tillsammans</string>
-    <string name="party_start_description">Bjud in dina vänner. Alla tittar samtidigt med varsin uppspelningskälla.</string>
-    <string name="party_start_action">Starta en visningsgrupp</string>
-    <string name="party_sign_in_required">Logga in på ditt Nuvio-konto för att använda visningsgrupper.</string>
-    <string name="party_unavailable">Visningsgrupper är inte tillgängliga just nu.</string>
-    <string name="party_experimental">Visningsgrupper är en experimentell funktion och fungerar kanske inte som väntat.</string>
-    <string name="party_code_label">Gruppkod</string>
     <string name="settings_media_servers">Mediaservrar</string>
     <string name="settings_media_servers_subtitle">Anslut Jellyfin, Emby, Plex eller Silo för att bläddra i och spela upp ditt eget mediebibliotek.</string>
     <string name="servers_section_connected">Servrar</string>
@@ -2903,72 +2636,6 @@
     <string name="servers_empty">Inga servrar anslutna ännu.</string>
     <string name="servers_add_description">Ange serveradressen och logga in med din användare på %1$s.</string>
     <string name="servers_sign_in_title">Logga in på %1$s</string>
-    <string name="party_seats">%1$d av %2$d platser</string>
-    <string name="party_host">Värd</string>
-    <string name="party_you">Du</string>
-    <string name="party_status_ready">Tittar</string>
-    <string name="party_status_buffering">Buffrar</string>
-    <string name="party_status_loading">Läser in</string>
-    <string name="party_status_choosing">Väljer uppspelningskälla</string>
-    <string name="party_status_elsewhere">Tittar på något annat</string>
-    <string name="party_status_offline">Frånkopplad</string>
-    <string name="party_remove">Ta bort</string>
-    <string name="party_remove_title">Ta bort %1$s?</string>
-    <string name="party_remove_message">Personen kommer inte att kunna gå med i gruppen igen.</string>
-    <string name="party_leave">Lämna gruppen</string>
-    <string name="party_end">Avsluta för alla</string>
-    <string name="party_end_title">Avsluta visningsgruppen?</string>
-    <string name="party_end_message">Alla kommer att kopplas bort från gruppen.</string>
-    <string name="party_now_watching">Gruppen tittar på %1$s</string>
-    <string name="party_switch">Byt till %1$s för hela gruppen</string>
-    <string name="party_switch_title">Byta det som gruppen tittar på?</string>
-    <string name="party_switch_message">Alla kommer att börja titta på %1$s med dig.</string>
-    <string name="party_switch_confirm">Byt</string>
-    <string name="party_watch_with_party">Titta med gruppen</string>
-    <string name="party_waiting_for">Väntar på %1$s</string>
-    <string name="party_waiting">Väntar på alla</string>
-    <string name="party_reconnecting">Återansluter</string>
-    <string name="party_member_joined">%1$s gick med i visningsgruppen</string>
-    <string name="party_member_left">%1$s lämnade visningsgruppen</string>
-    <string name="party_removed">Du har tagits bort från visningsgruppen</string>
-    <string name="party_ended">Visningsgruppen har avslutats</string>
-    <string name="party_media_changed">Gruppen tittar nu på %1$s</string>
-    <string name="party_join_title">Gå med i en visningsgrupp</string>
-    <string name="party_join_description">Ange koden på sex tecken som du fick av din vän.</string>
-    <string name="party_join_action">Anslut</string>
-    <string name="party_error_not_found">Det finns ingen visningsgrupp med den koden.</string>
-    <string name="party_error_full">Visningsgruppen är full.</string>
-    <string name="party_error_removed">Du kan inte gå med i den här visningsgruppen.</string>
-    <string name="party_error_ended">Visningsgruppen har avslutats.</string>
-    <string name="party_error_rate_limited">För många försök. Försök igen om några minuter.</string>
-    <string name="party_error_network">Det gick inte att ansluta till visningsgruppen. Kontrollera nätverksanslutningen.</string>
-    <string name="party_source">Gruppens källa</string>
-    <string name="party_episode_format">S%1$d E%2$d</string>
-    <string name="party_host_only_title">Endast jag kan styra uppspelningen</string>
-    <string name="party_host_only_description">Andra kan fortfarande pausa eller spola tillbaka hos sig.</string>
-    <string name="party_host_only_note">Endast värden kan styra uppspelningen</string>
-    <string name="party_control_host_only">Endast värden kan styra uppspelningen nu</string>
-    <string name="party_control_everyone">Alla kan styra uppspelningen nu</string>
-    <string name="party_paused_for_you">Pausad för dig</string>
-    <string name="party_behind">%1$s efter</string>
-    <string name="party_behind_title">Du ligger %1$s efter gruppen</string>
-    <string name="party_catch_up">Hoppa ikapp</string>
-    <string name="party_caught_up">Du tittar samtidigt som gruppen igen</string>
-    <string name="party_action_paused">%1$s pausade</string>
-    <string name="party_action_resumed">%1$s återupptog uppspelningen</string>
-    <string name="party_action_seeked">%1$s hoppade till %2$s</string>
-    <string name="party_action_speed">%1$s ändrade hastigheten till %2$s</string>
-    <string name="party_joined_title">Du är med</string>
-    <string name="party_hosted_by">Värd: %1$s</string>
-    <string name="party_open_seat">Bjud in en vän</string>
-    <string name="party_host_hint">Starta en visningsgrupp från spelaren för att vara värd.</string>
-    <string name="party_share_title">Dela min uppspelningslänk</string>
-    <string name="party_share_description">Dina vänner kan använda din uppspelningslänk i stället för att välja en egen. Länken kan innehålla din debrid-nyckel.</string>
-    <string name="party_share_unavailable">Den här strömmen kan inte delas.</string>
-    <string name="party_shared_by">Delad av %1$s</string>
-    <string name="party_invite_scan">Skanna med telefonen för att ansluta</string>
-    <string name="party_invite_share">Du kan också dela koden. Dina vänner kan ange den under Visningsgrupp i valfri Nuvio-app.</string>
-    <string name="party_invite_qr">QR-kod för inbjudan till visningsgruppen</string>
     <string name="servers_sign_in_subtitle">Ange serveradressen och det konto på %1$s som du vill använda. Lösenordet används bara för inloggningen.</string>
     <string name="servers_address">Serveradress</string>
     <string name="servers_address_hint">http://192.168.1.10:8096</string>
@@ -3068,7 +2735,6 @@
     <string name="silo_error_temporary_password">Ändra först ditt tillfälliga lösenord i Silos webbapp och logga sedan in igen.</string>
     <string name="silo_error_password_off">Lösenordsinloggning är avstängd på den här servern. Använd en kod.</string>
     <string name="silo_error_too_many_tries">För många försök. Vänta en stund och försök igen.</string>
-    <string name="party_phone_chat_note">Öppna Visningsgrupp med den här profilen på telefonen för att chatta.</string>
 
 
     <!-- audio_sync_strings.xml -->

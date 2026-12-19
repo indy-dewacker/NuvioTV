@@ -308,11 +308,6 @@
     <string name="appearance_subtitle">Kies je kleurenthema, lettertype en taal</string>
     <string name="appearance_color_theme">Kleurthema</string>
     <string name="appearance_color_theme_subtitle">Kies de accentkleur die in de hele app wordt gebruikt</string>
-    <string name="theme_color_gold">Goud</string>
-    <string name="theme_color_jade">Jade</string>
-    <string name="theme_color_rose_gold">Roségoud</string>
-    <string name="theme_color_arctic_blue">Arctisch blauw</string>
-    <string name="theme_color_graphite">Grafiet</string>
     <string name="theme_color_crimson">Karmozijn</string>
     <string name="theme_color_ocean">Oceaan</string>
     <string name="theme_color_violet">Violet</string>
@@ -320,27 +315,6 @@
     <string name="theme_color_amber">Amber</string>
     <string name="theme_color_rose">Roze</string>
     <string name="theme_color_white">Wit</string>
-    <string name="theme_color_custom">Aangepast</string>
-    <string name="custom_theme_title">Je eigen kleurverloop</string>
-    <string name="custom_theme_subtitle">Kies drie kleuren voor je thema. Selecteer een kleur om die te bewerken.</string>
-    <string name="custom_theme_solid_title">Je eigen kleur</string>
-    <string name="custom_theme_solid_subtitle">Kies een kleur voor je thema.</string>
-    <string name="custom_theme_mode_gradient">Kleurverloop</string>
-    <string name="custom_theme_mode_solid">Eén kleur</string>
-    <string name="custom_theme_color_number">Kleur %1$d</string>
-    <string name="custom_theme_hue">Tint</string>
-    <string name="custom_theme_saturation">Verzadiging</string>
-    <string name="custom_theme_brightness">Helderheid</string>
-    <string name="custom_theme_enter_hex">Hexcode invoeren</string>
-    <string name="custom_theme_hex_title">Hexkleur</string>
-    <string name="custom_theme_hex_hint">Kies zes tekens (0–9, A–F). Je eerste toets vervangt de huidige code.</string>
-    <string name="custom_theme_hex_clear">Wissen</string>
-    <string name="custom_theme_hex_delete">Verwijderen</string>
-    <string name="custom_theme_use_color">Kleur gebruiken</string>
-    <string name="custom_theme_save">Thema opslaan</string>
-    <string name="custom_theme_remote_hint">← → Aanpassen   ·   ↑ ↓ Verplaatsen   ·   Houd ingedrukt om sneller aan te passen</string>
-    <string name="custom_theme_preview">VOORBEELD</string>
-    <string name="custom_theme_preview_ring">Item met focus</string>
     <string name="appearance_amoled_mode">AMOLED-modus</string>
     <string name="appearance_amoled_mode_subtitle">Gebruik puur zwart voor de achtergronden van de app</string>
     <string name="appearance_amoled_surfaces_mode">Puur zwarte oppervlakken</string>
@@ -419,7 +393,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Ervaring</string>
-    <string name="settings_account">Account</string>
     <string name="settings_profiles">Profielen</string>
     <string name="settings_layout">Indeling</string>
     <string name="settings_content_discovery">Inhoud &amp; ontdekken</string>
@@ -485,34 +458,7 @@
     <string name="essential_subtitle_language_subtitle">Voorkeurstaal voor ondertiteling.</string>
     <string name="essential_audio_language_subtitle">Voorkeurstaal voor audio.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Onjuiste pincode.</string>
-    <string name="account_error_sync_code_expired">De synchronisatiecode is verlopen.</string>
-    <string name="account_error_invalid_sync_code">Ongeldige synchronisatiecode.</string>
-    <string name="account_error_sync_code_not_found">Synchronisatiecode niet gevonden.</string>
-    <string name="account_error_device_already_linked">Apparaat is al gekoppeld.</string>
     <string name="account_error_generic_retry">Er is iets misgegaan. Probeer het opnieuw.</string>
-    <string name="account_error_invalid_credentials">Onjuist e-mailadres of wachtwoord.</string>
-    <string name="account_error_email_not_confirmed">Bevestig eerst je e-mailadres.</string>
-    <string name="account_error_email_already_registered">Er bestaat al een account met dit e-mailadres.</string>
-    <string name="account_error_invalid_email">Voer een geldig e-mailadres in.</string>
-    <string name="account_error_password_too_short">Het wachtwoord is te kort.</string>
-    <string name="account_error_password_too_weak">Het wachtwoord is te zwak.</string>
-    <string name="account_error_signup_disabled">Registreren is momenteel uitgeschakeld.</string>
-    <string name="account_error_rate_limited">Te veel pogingen. Probeer het later opnieuw.</string>
-    <string name="account_error_qr_login_expired">QR-aanmelding is verlopen. Probeer het opnieuw.</string>
-    <string name="account_error_invalid_qr_login">Ongeldige QR-aanmeldcode.</string>
-    <string name="account_error_qr_login_other_device">Deze QR-aanmelding is vanaf een ander apparaat aangevraagd.</string>
-    <string name="account_error_qr_login_outdated">De QR-aanmeldservice is verouderd. Pas de SQL-installatie voor tv-aanmelding opnieuw toe.</string>
-    <string name="account_error_qr_login_missing_setup">De QR-aanmeldbackend is niet ingesteld. Werk de SQL-installatie voor tv-aanmelding bij.</string>
-    <string name="account_error_qr_login_misconfigured">De QR-aanmeld-URL is verkeerd geconfigureerd.</string>
-    <string name="account_error_qr_login_invalid_request">Het QR-aanmeldverzoek was ongeldig. Probeer het opnieuw.</string>
-    <string name="account_error_no_internet">Geen internetverbinding.</string>
-    <string name="account_error_connection_timeout">Time-out bij de verbinding. Probeer het opnieuw.</string>
-    <string name="account_error_connection_refused">Kon geen verbinding maken met de server.</string>
-    <string name="account_error_not_authenticated">Meld je eerst aan.</string>
-    <string name="account_error_service_unavailable">Service niet beschikbaar. Probeer het later opnieuw.</string>
-    <string name="account_error_invalid_request">Ongeldig verzoek. Controleer je invoer.</string>
-    <string name="account_error_unexpected">Er is een onverwachte fout opgetreden.</string>
     <string name="experience_mode_switch_to_essential">Overschakelen naar Essentieel</string>
     <string name="experience_mode_switch_to_essential_subtitle">Verberg geavanceerde instelschermen zonder je opgeslagen waarden te wijzigen.</string>
     <string name="experience_mode_switch_to_advanced">Overschakelen naar Geavanceerd</string>
@@ -572,11 +518,6 @@
     <string name="advanced_confirm_exit_subtitle">Sluit de app volledig af en maak geheugen vrij bij het afsluiten. Vereist tweemaal op terug drukken ter bevestiging.</string>
     <string name="confirm_exit_toast">Druk nogmaals op terug om af te sluiten</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Account- en synchronisatiestatus</string>
-    <string name="account_stat_addons">add-ons</string>
-    <string name="account_stat_library">bibliotheek</string>
-    <string name="account_stat_progress">voortgang</string>
-    <string name="account_stat_watched">bekeken</string>
     <string name="settings_integrations_section">Integraties</string>
     <string name="settings_tmdb_subtitle">Instellingen voor metadata-verrijking</string>
     <string name="settings_animeskip_subtitle">Tijdstempels voor intro-/outro-overslaan bij anime</string>
@@ -593,27 +534,6 @@
     <string name="action_back">Terug</string>
     <string name="action_close">Sluiten</string>
 
-    <string name="supporters_contributors_back_button">Terug naar details</string>
-    <string name="supporter_membership_title">Nuvio-ondersteunerslidmaatschap</string>
-    <string name="supporter_membership_description">Nuvio steunen helpt de infrastructuur en doorlopende ontwikkeling te dekken, terwijl de kernervaring gratis blijft voor iedereen.</string>
-    <string name="supporter_membership_view">Lidmaatschap bekijken</string>
-    <string name="supporter_membership_manage">Lidmaatschap beheren</string>
-    <string name="supporter_membership_refresh">Vernieuwen</string>
-    <string name="supporter_membership_refreshing">Vernieuwen</string>
-    <string name="supporter_membership_loading">Lidmaatschap laden…</string>
-    <string name="supporter_membership_unable_load">Kan de lidmaatschapsstatus niet laden. Probeer het opnieuw.</string>
-    <string name="supporter_membership_you_are">Je bent een</string>
-    <string name="supporter_membership_thank_you">Bedankt.</string>
-    <string name="supporter_membership_supporter_since">Ondersteuner sinds %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Ondersteuner</string>
-    <string name="supporter_membership_tier_supporter_plus">Ondersteuner Plus</string>
-    <string name="supporter_membership_connected_title">Patreon is verbonden</string>
-    <string name="supporter_membership_connected_description">Er is geen actieve Nuvio-tier gevonden op dit Patreon-account. Bekijk de beschikbare opties of vernieuw nadat je je Patreon-lidmaatschap hebt gewijzigd.</string>
-    <string name="supporter_membership_scan_support">Scan om lidmaatschap te bekijken</string>
-    <string name="supporter_membership_scan_support_description">Open de pagina Ondersteunerslidmaatschap op je telefoon.</string>
-    <string name="supporter_membership_scan_manage">Scan om lidmaatschap te beheren</string>
-    <string name="supporter_membership_scan_manage_description">Open de Patreon-lidmaatschapsinstellingen op je telefoon.</string>
-    <string name="cd_membership_qr">QR-code van de lidmaatschapspagina</string>
     <string name="playback_section_player_title">Speler</string>
     <string name="playback_section_player_title_desc">Standaardspeler, interne engine en terugval bij fouten.</string>
     <string name="playback_section_stream_selection">Streamselectie</string>
@@ -1247,16 +1167,7 @@
 
     <string name="tmdb_language_dialog_title">TMDB-taal</string>
 
-    <string name="qr_login_approved">Aanmelding goedgekeurd. Aanmelden wordt voltooid…</string>
-    <string name="qr_login_pending">Wachten op goedkeuring op je telefoon…</string>
-    <string name="qr_login_expired">QR-login verlopen. Genereer een nieuwe code.</string>
-    <string name="qr_login_preparing">QR-aanmelding voorbereiden...</string>
     <string name="qr_login_device_auth_failed">Verificatie van het apparaat is mislukt</string>
-    <string name="qr_login_scan_prompt">Scan de QR-code en meld je aan op je telefoon</string>
-    <string name="qr_login_start_failed">Kon de QR-aanmelding niet starten</string>
-    <string name="qr_login_signing_in">Je wordt aangemeld…</string>
-    <string name="qr_login_success">Aanmelden gelukt</string>
-    <string name="qr_login_exchange_failed">Kon de QR-aanmelding niet voltooien</string>
 
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Ontwikkelaarstools en feature flags (alleen debug-builds)</string>
@@ -1274,20 +1185,8 @@
     <string name="debug_account_tab_subtitle">Toon het tabblad Account in de instellingennavigatie</string>
     <string name="debug_sync_code_title">Functies voor synchronisatiecode</string>
     <string name="debug_sync_code_subtitle">Toon de knoppen Synchronisatiecode genereren en invoeren in de accountinstellingen</string>
-    <string name="debug_member_tier_title">Ondersteunersniveau simuleren</string>
-    <string name="debug_member_tier_subtitle">Kies het geverifieerde ondersteunersniveau dat in deze debugbuild wordt geretourneerd</string>
-    <string name="debug_member_tier_none">Geen</string>
-    <string name="debug_member_tier_one">Ondersteuner</string>
-    <string name="debug_member_tier_two">Ondersteuner+</string>
     <string name="debug_buffer_logs_title">BUFFER-logs inschakelen</string>
     <string name="debug_buffer_logs_subtitle">Stuur periodiek bufferdiagnostiek van de speler naar logcat (standaard uitgeschakeld)</string>
-    <string name="debug_section_account">Account</string>
-    <string name="debug_manual_signin_title">Handmatig aanmelden</string>
-    <string name="debug_manual_signin_subtitle">Aanmelden met e-mailadres en wachtwoord (Supabase-auth)</string>
-    <string name="debug_email_placeholder">E-mailadres</string>
-    <string name="debug_password_placeholder">Wachtwoord</string>
-    <string name="debug_signing_in">Aanmelden\u2026</string>
-    <string name="debug_sign_in">Aanmelden</string>
     <string name="debug_error_dialog_title">Afspeelfout</string>
     <string name="debug_error_dialog_subtitle">Er is een fout opgetreden tijdens het afspelen.\n\nFout: Gesimuleerde testfout - dit is geen echte storing. Bron gaf HTTP 503 (Service Unavailable) terug.</string>
     <string name="debug_dismiss">Sluiten</string>
@@ -1319,23 +1218,9 @@
     <string name="profile_confirm">Bevestigen</string>
     <string name="profile_delete">Verwijderen</string>
     <string name="profile_addons">add-ons</string>
-    <string name="profile_choose_avatar">Avatar kiezen</string>
-    <string name="profile_custom_avatar_web_panel_note">Eigen avatar-URL\'s kunnen worden ingesteld via het Nuvio-webpaneel.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Achtergrond</string>
-    <string name="profile_choose_background">Profielachtergrond kiezen</string>
-    <string name="profile_background_member_note">Eigen achtergrond-URL\'s kunnen worden ingesteld via het Nuvio-webpaneel.</string>
-    <string name="profile_background_normal">Normaal</string>
-    <string name="profile_background_custom">Aangepast</string>
     <string name="profile_avatar_none_selected">Geen avatar geselecteerd</string>
-    <string name="profile_avatar_focus_hint">Zet de focus op een avatar om de naam te zien</string>
-    <string name="profile_avatar_category_all">Alle</string>
-    <string name="profile_avatar_category_supporter">Ondersteuner</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Animatie</string>
-    <string name="profile_avatar_category_movie">Film</string>
-    <string name="profile_avatar_category_tv">Tv</string>
-    <string name="profile_avatar_category_gaming">Gaming</string>
     <string name="profile_add_new">Profiel toevoegen</string>
     <string name="profile_cancel">Annuleren</string>
     <string name="profile_save">Opslaan</string>
@@ -1364,36 +1249,15 @@
     <string name="profile_pin_title">Profielvergrendeling met pincode</string>
     <string name="profile_pin_enabled_subtitle">Dit profiel vereist een 4-cijferige pincode voordat je overschakelt.</string>
     <string name="profile_pin_disabled_subtitle">Stel een 4-cijferige pincode in om dit profiel te vergrendelen.</string>
-    <string name="profile_pin_set">Pincode instellen</string>
-    <string name="profile_pin_change">Pincode wijzigen</string>
-    <string name="profile_pin_remove">Pincode verwijderen</string>
     <string name="profile_pin_set_title">Profielpincode instellen</string>
     <string name="profile_pin_set_subtitle">Voer een 4-cijferige pincode in en bevestig deze.</string>
-    <string name="profile_pin_enter">Voer een 4-cijferige pincode in</string>
     <string name="profile_pin_confirm">Bevestig de 4-cijferige pincode</string>
     <string name="profile_pin_mismatch">De pincodes komen niet overeen.</string>
     <string name="profile_pin_save">Pincode opslaan</string>
     <string name="profile_pin_unlock_title">%1$s ontgrendelen</string>
     <string name="profile_pin_unlock_subtitle">Voer de 4-cijferige pincode in om door te gaan.</string>
-    <string name="profile_pin_verifying">Verifiëren…</string>
-    <string name="profile_pin_unlock_action">Ontgrendelen</string>
-    <string name="profile_pin_overlay_unlock_heading">Voer je pincode in om toegang te krijgen tot %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Maak een 4-cijferige pincode voor %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Bevestig je nieuwe pincode.</string>
-    <string name="profile_pin_overlay_unlock_support">Gebruik je afstandsbediening of toetsenbord om 4 cijfers in te voeren.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Beveiligingscontrole vereist.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Voer de huidige pincode in om de pincode van %1$s te wijzigen.</string>
-    <string name="profile_pin_overlay_change_verify_support">Voer de huidige 4-cijferige pincode in voordat je een nieuwe instelt.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Beveiligingscontrole vereist.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Voer de huidige pincode in om de vergrendeling van %1$s te verwijderen.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Voer de huidige 4-cijferige pincode in om deze vergrendeling te verwijderen.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Voer de huidige pincode in om %1$s te verwijderen.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Voer de huidige 4-cijferige pincode in voordat je dit profiel verwijdert.</string>
-    <string name="profile_pin_overlay_set_support">Deze pincode is vereist voordat dit profiel wordt geopend.</string>
-    <string name="profile_pin_overlay_confirm_support">Voer dezelfde 4 cijfers nogmaals in om het instellen te voltooien.</string>
-    <string name="profile_pin_overlay_mismatch">De pincodes kwamen niet overeen. Voer opnieuw een nieuwe pincode in.</string>
-    <string name="profile_pin_overlay_forgot_hint">Pincode vergeten? Stel deze opnieuw in via je Nuvio-account op de Nuvio-website.</string>
-    <string name="profile_pin_overlay_back_hint">Druk op terug om te annuleren</string>
 
 
     <!-- Essential addon setup wizard -->
@@ -1820,117 +1684,13 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Laden\u2026</string>
-    <string name="account_sync_description">Synchroniseer je bibliotheek, kijkvoortgang, add-ons en plug-ins op al je apparaten.</string>
-    <string name="account_sync_restart_note">Synchronisatie verloopt niet in realtime tussen actieve apparaten. Start dit apparaat opnieuw op na het aanmelden of om wijzigingen van elders over te nemen.</string>
-    <string name="account_signin_qr_title">Aanmelden met QR</string>
-    <string name="account_signin_qr_subtitle">Scan een QR-code en voltooi het aanmelden met je e-mailadres op je telefoon</string>
-    <string name="account_signin_email_title">Aanmelden</string>
-    <string name="account_signin_email_subtitle">Voer het e-mailadres en wachtwoord van je zelfgehoste account in</string>
-    <string name="account_signed_in_label">Aangemeld</string>
-    <string name="account_total_label">Totaal</string>
-    <string name="account_loading_sync">Synchronisatiegegevens laden\u2026</string>
-    <string name="account_sign_out">Afmelden</string>
-    <string name="account_sign_out_confirm_title">Afmelden?</string>
-    <string name="account_sign_out_confirm_subtitle">Je moet je opnieuw aanmelden om je bibliotheek, kijkvoortgang, add-ons en plug-ins op dit apparaat te synchroniseren.</string>
-    <string name="account_error_signin_required">Meld je eerst aan met een account.</string>
-    <string name="account_signin_create_title">Aanmelden / account maken</string>
-    <string name="account_signin_create_desc">Gebruik e-mailadres en wachtwoord om een account te maken of je aan te melden.</string>
-    <string name="account_generate_sync_desc">Maak een code op dit apparaat zodat andere apparaten eraan kunnen worden gekoppeld.</string>
-    <string name="account_enter_sync_desc">Koppel dit apparaat aan een ander apparaat met een synchronisatiecode.</string>
-    <string name="account_signed_in_as">Aangemeld als</string>
-    <string name="account_generate_sync_signed_in_desc">Maak een code zodat andere apparaten met dit account kunnen synchroniseren.</string>
-    <string name="account_unknown_device">Onbekend apparaat</string>
 
-    <string name="auth_signin_title">Aanmelden</string>
-    <string name="auth_signin_tv_disabled">Invoer van e-mailadres en wachtwoord op tv is uitgeschakeld. Ga door met QR-aanmelding.</string>
-    <string name="auth_signin_qr_btn">Doorgaan met QR</string>
-    <string name="auth_email_hint">Meld je rechtstreeks aan met het account op je zelfgehoste server.</string>
-    <string name="auth_email_instruction">Voer je e-mailadres en wachtwoord in om door te gaan.</string>
-    <string name="auth_email_placeholder">E-mailadres</string>
-    <string name="auth_password_placeholder">Wachtwoord</string>
-    <string name="auth_email_sign_in">Aanmelden</string>
-    <string name="auth_email_signing_in">Aanmelden\u2026</string>
-    <string name="server_options_content_description">Serveropties</string>
-    <string name="server_options_connect_custom">Verbinden met eigen server</string>
-    <string name="server_options_change_custom">Verbinden met een andere server</string>
-    <string name="server_options_use_official">Officiële server gebruiken</string>
-    <string name="custom_server_title">Verbinden met eigen server</string>
-    <string name="custom_server_description">Voer de backend-URL in die je serverbeheerder heeft opgegeven.</string>
-    <string name="custom_server_url_placeholder">https://backend.voorbeeld.com</string>
-    <string name="custom_server_check">Server controleren</string>
-    <string name="custom_server_checking">Controleren\u2026</string>
-    <string name="custom_server_review_title">Eigen server controleren</string>
-    <string name="custom_server_review_description">Het discovery-document is geldig. Door verbinding te maken word je afgemeld bij de huidige server en start de app opnieuw op. Bevestig dat dit een server is die je zelf bezit of vertrouwt.</string>
-    <string name="custom_server_verified_label">Gevonden backend</string>
-    <string name="custom_server_key_label">Clientconfiguratie</string>
-    <string name="custom_server_key_discovered">Publiceerbare sleutel automatisch gevonden</string>
-    <string name="custom_server_warning_title">Maak alleen verbinding met een server die je vertrouwt</string>
-    <string name="custom_server_warning_public">Deze server gebruikt een openbare hostnaam. De app kan niet controleren wie de eigenaar of beheerder is.</string>
-    <string name="custom_server_warning_http">Deze server staat in een privénetwerk, maar HTTP-verkeer is niet versleuteld. Andere apparaten in het netwerk kunnen het mogelijk meelezen.</string>
-    <string name="custom_server_warning_public_http">Deze server gebruikt een openbare hostnaam en onversleutelde HTTP. Aanmeldgegevens en gesynchroniseerde gegevens kunnen onderweg zichtbaar zijn.</string>
-    <string name="custom_server_warning_private">Dit lijkt een server in een privénetwerk te zijn, maar de app kan nog steeds niet controleren wie er de controle over heeft.</string>
-    <string name="custom_server_warning_credentials">De serverbeheerder kan je accountgegevens ontvangen en toegang krijgen tot gegevens die je via deze server synchroniseert.</string>
-    <string name="custom_server_trust_action">Ik vertrouw deze server</string>
-    <string name="custom_server_switching">Overschakelen\u2026</string>
-    <string name="official_server_title">Officiële server gebruiken?</string>
-    <string name="official_server_description">Je wordt afgemeld bij de eigen server en de app start opnieuw op met de officiële service.</string>
-    <string name="official_server_action">Officiële server gebruiken</string>
-    <string name="custom_server_error_invalid_url">Voer een geldige HTTP- of HTTPS-backend-URL in.</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv is de officiële server en is al geselecteerd.</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv is de officiële server. Sluit dit venster en kies Officiële server gebruiken om terug te schakelen.</string>
-    <string name="custom_server_error_connection">Kon het discovery-eindpunt niet bereiken. Controleer de URL en of de server beschikbaar is.</string>
-    <string name="custom_server_error_http">Het discovery-eindpunt gaf HTTP %1$d terug.</string>
-    <string name="custom_server_error_response_too_large">Het discovery-document is groter dan toegestaan.</string>
-    <string name="custom_server_error_invalid_document">De server gaf een ongeldig discovery-document terug.</string>
-    <string name="custom_server_error_version">Deze versie van het discovery-document wordt niet ondersteund.</string>
-    <string name="custom_server_error_service">Het discovery-document is niet voor deze app bedoeld.</string>
-    <string name="custom_server_error_not_self_hosted">Het discovery-document duidt geen zelfgehoste server aan.</string>
-    <string name="custom_server_error_missing_configuration">In het discovery-document ontbreekt een geldige backend-URL of publiceerbare sleutel.</string>
-    <string name="custom_server_error_no_auth">De server biedt geen ondersteunde aanmeldmethode aan.</string>
-    <string name="custom_server_save_failed">Kon de serverconfiguratie niet opslaan.</string>
-    <string name="custom_server_session_clear_failed">Kon de huidige sessie niet veilig wissen. De server is niet gewijzigd.</string>
-    <string name="custom_server_restart_failed">De server is opgeslagen, maar de app kon niet automatisch opnieuw opstarten. Start de app handmatig opnieuw op.</string>
 
     <string name="auth_qr_title">Aanmelden met QR</string>
-    <string name="auth_qr_tagline">Bekijk je bibliotheek, waar je ook bent</string>
-    <string name="auth_qr_finishing">Aanmelden afronden\u2026</string>
     <string name="auth_qr_code_label">Code: %1$s</string>
-    <string name="auth_qr_expires">Verloopt over %1$s</string>
-    <string name="auth_qr_scan_instruction">Scan de QR-code of voer de code in je browser in.</string>
     <string name="auth_qr_code_display">Code: %1$s</string>
-    <string name="auth_qr_manual_instruction">Of ga naar %1$s en voer in</string>
-    <string name="auth_qr_refresh">QR vernieuwen</string>
-    <string name="auth_qr_continue_without_account">Doorgaan zonder account</string>
-    <string name="auth_qr_connected">Je account is verbonden op deze tv.</string>
-    <string name="auth_qr_synced_data">Je gesynchroniseerde gegevens</string>
-    <string name="auth_qr_generating">QR genereren\u2026</string>
-    <string name="auth_qr_unavailable">QR niet beschikbaar. Vernieuw om opnieuw te proberen.</string>
-    <string name="auth_qr_please_wait">Even geduld\u2026</string>
-    <string name="auth_qr_continue">Doorgaan</string>
-    <string name="auth_qr_back">Terug</string>
-    <string name="auth_qr_terms_prefix">Door me te registreren / aan te melden ga ik akkoord met de</string>
-    <string name="auth_qr_terms_link">Voorwaarden</string>
 
-    <string name="sync_generate_title">Synchronisatiecode genereren</string>
-    <string name="sync_generate_subtitle">Maak een pincode om je synchronisatiecode te beschermen. Deel de code met je andere apparaten.</string>
-    <string name="sync_generate_code_label">Je synchronisatiecode</string>
-    <string name="sync_generate_instruction">Voer deze code en je pincode in op je andere apparaat om ze te koppelen.</string>
-    <string name="sync_generate_done">Klaar</string>
-    <string name="sync_generate_pin_label">Kies een pincode (4-8 tekens)</string>
-    <string name="sync_generate_pin_placeholder">Voer pincode in</string>
-    <string name="sync_generate_generating">Genereren\u2026</string>
-    <string name="sync_generate_code_btn">Code genereren</string>
 
-    <string name="sync_claim_title">Apparaat koppelen</string>
-    <string name="sync_claim_subtitle">Voer de synchronisatiecode en pincode van je andere apparaat in om dit apparaat te koppelen.</string>
-    <string name="sync_claim_success">Apparaat succesvol gekoppeld! Je add-ons en plug-ins worden nu gesynchroniseerd.</string>
-    <string name="sync_claim_done">Klaar</string>
-    <string name="sync_claim_code_label">Synchronisatiecode</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">Pincode</string>
-    <string name="sync_claim_pin_placeholder">Voer pincode in</string>
-    <string name="sync_claim_linking">Koppelen\u2026</string>
 
 
     <string name="profile_selection_title">Wie kijkt er?</string>
@@ -1961,12 +1721,6 @@
     <string name="layout_selection_continue">Doorgaan</string>
 
     <!-- AccountScreen -->
-    <string name="account_title">Account</string>
-    <string name="account_sync_code_title">Synchronisatiecode</string>
-    <string name="account_sync_code_description">Synchroniseer apparaten zonder account aan te maken.</string>
-    <string name="account_linked_devices">Verbonden apparaten (%1$d)</string>
-    <string name="account_no_linked_devices">Geen verbonden apparaten</string>
-    <string name="account_unlink">Koppeling verwijderen</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Afleveringsbeoordelingen laden\u2026</string>
@@ -2016,12 +1770,6 @@
 
 
     <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">Kon de pincode niet opslaan. Probeer het opnieuw.</string>
-    <string name="profile_pin_locked">Het profiel is vergrendeld. Probeer het over %1$d s opnieuw.</string>
-    <string name="profile_pin_invalid">Ongeldige pincode. Probeer het opnieuw.</string>
-    <string name="profile_pin_verify_error">Kon de pincode niet verifiëren. Probeer het opnieuw.</string>
-    <string name="profile_pin_incorrect">De huidige pincode is onjuist.</string>
-    <string name="profile_pin_current_required">Dit profiel heeft al een pincode. Voer de huidige pincode in om deze te wijzigen.</string>
 
     <!-- Account Screen -->
 
@@ -2099,7 +1847,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Trailerbediening</string>
     <string name="cd_seek_bar">Voortgangsbalk</string>
-    <string name="cd_unlink">Ontkoppelen</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Ontdekken openen</string>
@@ -2108,10 +1855,7 @@
     <string name="cd_donation_qr">QR-code voor donaties</string>
     <string name="cd_expand">%1$s uitvouwen</string>
     <string name="cd_collapse">%1$s samenvouwen</string>
-    <string name="cd_qr_login">QR-aanmeldcode</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">Aanmelden gelukt</string>
     <string name="debug_generate_description">Door debug gegenereerd %1$s-item #%2$d</string>
     <string name="debug_generate_result_failed">Mislukt: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d items toegevoegd aan de bibliotheek</string>
@@ -2556,8 +2300,6 @@
     <string name="home_poster_lists_error_update_failed">Kon de lijsten niet bijwerken</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">Pincode opgeslagen voor %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">Pincodevergrendeling verwijderd voor %1$s.</string>
 
 
     <string name="watchlist_removed">Verwijderd uit de kijklijst</string>

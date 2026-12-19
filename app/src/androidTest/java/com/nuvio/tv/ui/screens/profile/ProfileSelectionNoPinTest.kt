@@ -47,15 +47,16 @@ class ProfileSelectionNoPinTest {
         themeDataStore = ThemeDataStore(factory, profileManager)
     )
 
+    // The PIN strings were deleted with the PIN UI (#81), so the old English texts are literals here.
     private fun assertNoPinText() {
         listOf(
-            context.getString(R.string.profile_pin_set),
-            context.getString(R.string.profile_pin_change),
-            context.getString(R.string.profile_pin_remove),
-            context.getString(R.string.profile_pin_enter),
-            context.getString(R.string.profile_pin_unlock_action),
-            context.getString(R.string.profile_pin_overlay_unlock_heading, primaryProfileName),
-            context.getString(R.string.profile_pin_overlay_unlock_support)
+            "Set PIN",
+            "Change PIN",
+            "Remove PIN",
+            "Enter 4-digit PIN",
+            "Unlock",
+            "Enter your PIN to access $primaryProfileName.",
+            "Use your remote or keyboard to enter 4 digits."
         ).forEach { composeRule.onNodeWithText(it).assertDoesNotExist() }
     }
 

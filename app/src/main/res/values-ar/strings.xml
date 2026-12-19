@@ -340,27 +340,6 @@
     <string name="theme_color_amber">الكهرماني</string>
     <string name="theme_color_rose">الوردي</string>
     <string name="theme_color_white">الأبيض</string>
-    <string name="theme_color_custom">مخصص</string>
-    <string name="custom_theme_title">التدرج المخصص</string>
-    <string name="custom_theme_subtitle">اختر ثلاثة ألوان للسمة، ثم اضغط على أي لون لتعديله.</string>
-    <string name="custom_theme_solid_title">لونك المخصص</string>
-    <string name="custom_theme_solid_subtitle">اختر لونًا للسمة.</string>
-    <string name="custom_theme_mode_gradient">تدرج</string>
-    <string name="custom_theme_mode_solid">لون واحد</string>
-    <string name="custom_theme_color_number">اللون %1$d</string>
-    <string name="custom_theme_hue">درجة اللون</string>
-    <string name="custom_theme_saturation">التشبع</string>
-    <string name="custom_theme_brightness">السطوع</string>
-    <string name="custom_theme_enter_hex">أدخل الرمز السداسي عشري</string>
-    <string name="custom_theme_hex_title">اللون السداسي عشري</string>
-    <string name="custom_theme_hex_hint">أدخل ستة أحرف (0–9، A–F). أول مفتاح تضغطه سيحل محل الرمز الحالي.</string>
-    <string name="custom_theme_hex_clear">مسح</string>
-    <string name="custom_theme_hex_delete">حذف</string>
-    <string name="custom_theme_use_color">استخدام اللون</string>
-    <string name="custom_theme_save">حفظ السمة</string>
-    <string name="custom_theme_remote_hint">← → ضبط   ·   ↑ ↓ تنقّل   ·   اضغط مطولًا لضبط أسرع</string>
-    <string name="custom_theme_preview">معاينة</string>
-    <string name="custom_theme_preview_ring">العنصر المُركَّز عليه</string>
     <string name="appearance_amoled_mode">وضع AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">استخدام اللون الأسود الخالص لخلفيات التطبيق</string>
     <string name="appearance_amoled_surfaces_mode">أسطح سوداء حالكة</string>
@@ -403,7 +382,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">مستوى الإعدادات</string>
-    <string name="settings_account">الحساب</string>
     <string name="settings_profiles">الملفات الشخصية</string>
     <string name="settings_layout">التخطيط</string>
     <string name="settings_integration">الخدمات المرتبطة</string>
@@ -436,34 +414,7 @@
     <string name="essential_subtitle_language_subtitle">لغة الترجمة المفضلة.</string>
     <string name="essential_audio_language_subtitle">لغة الصوت المفضلة.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">رمز PIN غير صحيح.</string>
-    <string name="account_error_sync_code_expired">انتهت صلاحية رمز المزامنة.</string>
-    <string name="account_error_invalid_sync_code">رمز المزامنة غير صالح.</string>
-    <string name="account_error_sync_code_not_found">رمز المزامنة غير موجود.</string>
-    <string name="account_error_device_already_linked">الجهاز مرتبط مسبقًا.</string>
     <string name="account_error_generic_retry">حدث خطأ ما. حاول مرة أخرى.</string>
-    <string name="account_error_invalid_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
-    <string name="account_error_email_not_confirmed">أكّد بريدك الإلكتروني أولًا.</string>
-    <string name="account_error_email_already_registered">يوجد حساب مسجل بهذا البريد الإلكتروني بالفعل.</string>
-    <string name="account_error_invalid_email">أدخل عنوان بريد إلكتروني صالح.</string>
-    <string name="account_error_password_too_short">كلمة المرور قصيرة جدًا.</string>
-    <string name="account_error_password_too_weak">كلمة المرور ضعيفة جدًا.</string>
-    <string name="account_error_signup_disabled">التسجيل معطّل حاليًا.</string>
-    <string name="account_error_rate_limited">محاولات كثيرة. حاول مرة أخرى لاحقًا.</string>
-    <string name="account_error_qr_login_expired">انتهت صلاحية تسجيل الدخول عبر رمز QR. حاول مرة أخرى.</string>
-    <string name="account_error_invalid_qr_login">رمز تسجيل الدخول QR غير صالح.</string>
-    <string name="account_error_qr_login_other_device">طُلب تسجيل الدخول عبر رمز QR من جهاز آخر.</string>
-    <string name="account_error_qr_login_outdated">خدمة تسجيل الدخول عبر رمز QR قديمة. أعد تطبيق إعدادات SQL لتسجيل دخول التلفاز.</string>
-    <string name="account_error_qr_login_missing_setup">الواجهة الخلفية لتسجيل الدخول عبر رمز QR غير مُعدَّة. حدّث إعدادات SQL لتسجيل دخول التلفاز.</string>
-    <string name="account_error_qr_login_misconfigured">رابط تسجيل الدخول عبر رمز QR غير مضبوط.</string>
-    <string name="account_error_qr_login_invalid_request">طلب تسجيل الدخول عبر رمز QR غير صالح. أعد المحاولة.</string>
-    <string name="account_error_no_internet">لا يوجد اتصال بالإنترنت.</string>
-    <string name="account_error_connection_timeout">انتهت مهلة الاتصال. حاول مرة أخرى.</string>
-    <string name="account_error_connection_refused">تعذر الاتصال بالخادم.</string>
-    <string name="account_error_not_authenticated">سجّل الدخول أولًا.</string>
-    <string name="account_error_service_unavailable">الخدمة غير متوفرة. حاول مرة أخرى لاحقًا.</string>
-    <string name="account_error_invalid_request">طلب غير صالح. تحقق من مدخلاتك.</string>
-    <string name="account_error_unexpected">حدث خطأ غير متوقع.</string>
     <string name="experience_mode_switch_to_essential">التبديل إلى الإعدادات الأساسية</string>
     <string name="experience_mode_switch_to_essential_subtitle">إخفاء واجهات الإعداد المتقدمة دون تغيير إعداداتك المحفوظة.</string>
     <string name="experience_mode_switch_to_advanced">التبديل إلى الإعدادات المتقدمة</string>
@@ -513,11 +464,6 @@
     <string name="advanced_confirm_exit_subtitle">إنهاء التطبيق بالكامل وتحرير الذاكرة عند الخروج. يتطلب الضغط على زر الرجوع مرتين للتأكيد.</string>
     <string name="confirm_exit_toast">اضغط زر الرجوع مرة أخرى للخروج</string>
     <string name="settings_debug">تصحيح الأخطاء</string>
-    <string name="settings_account_section_subtitle">الحساب وحالة المزامنة</string>
-    <string name="account_stat_addons">إضافات</string>
-    <string name="account_stat_library">مكتبة</string>
-    <string name="account_stat_progress">التقدم</string>
-    <string name="account_stat_watched">المشاهَد</string>
     <string name="settings_integrations_section">الخدمات المرتبطة</string>
     <string name="settings_tmdb_subtitle">عناصر التحكم في إثراء البيانات الوصفية</string>
     <string name="settings_animeskip_subtitle">أوقات تخطي مقدمة الأنمي والخاتمة</string>
@@ -532,27 +478,6 @@
     <string name="action_none">بدون</string>
     <string name="action_close">إغلاق</string>
 
-    <string name="supporters_contributors_back_button">العودة إلى التفاصيل</string>
-    <string name="supporter_membership_title">عضوية داعم Nuvio</string>
-    <string name="supporter_membership_description">دعم Nuvio يساعد في تغطية البنية التحتية والتطوير المستمر مع بقاء التجربة الأساسية مجانية للجميع.</string>
-    <string name="supporter_membership_view">عرض العضوية</string>
-    <string name="supporter_membership_manage">إدارة العضوية</string>
-    <string name="supporter_membership_refresh">تحديث</string>
-    <string name="supporter_membership_refreshing">جارٍ التحديث…</string>
-    <string name="supporter_membership_loading">جارٍ تحميل العضوية…</string>
-    <string name="supporter_membership_unable_load">تعذّر تحميل حالة العضوية. حاول مرة أخرى.</string>
-    <string name="supporter_membership_you_are">أنت</string>
-    <string name="supporter_membership_thank_you">شكرًا لك.</string>
-    <string name="supporter_membership_supporter_since">داعم منذ %1$s.</string>
-    <string name="supporter_membership_tier_supporter">داعم</string>
-    <string name="supporter_membership_tier_supporter_plus">داعم بلس</string>
-    <string name="supporter_membership_connected_title">Patreon متصل</string>
-    <string name="supporter_membership_connected_description">لم يُعثر على باقة Nuvio نشطة في حساب Patreon هذا. اعرض الخيارات المتاحة أو أعد التحديث بعد تغيير عضويتك في Patreon.</string>
-    <string name="supporter_membership_scan_support">امسح لعرض العضوية</string>
-    <string name="supporter_membership_scan_support_description">افتح صفحة عضوية الداعم على هاتفك.</string>
-    <string name="supporter_membership_scan_manage">امسح لإدارة العضوية</string>
-    <string name="supporter_membership_scan_manage_description">افتح إعدادات عضوية Patreon على هاتفك.</string>
-    <string name="cd_membership_qr">رمز QR لصفحة العضوية</string>
     <string name="playback_section_player_title">المشغّل</string>
     <string name="playback_section_player_title_desc">المشغّل الافتراضي والمحرك الداخلي والبديل عند الخطأ.</string>
     <string name="playback_section_stream_selection">اختيار المصدر</string>
@@ -1144,16 +1069,7 @@
     
     <string name="tmdb_language_dialog_title">لغة TMDB</string>
 
-    <string name="qr_login_approved">تمت الموافقة على الدخول. جارٍ إنهاء تسجيل الدخول…</string>
-    <string name="qr_login_pending">بانتظار الموافقة على هاتفك…</string>
-    <string name="qr_login_expired">انتهت صلاحية تسجيل الدخول عبر QR. أنشئ رمزًا جديدًا.</string>
-    <string name="qr_login_preparing">جارٍ تجهيز رمز QR للدخول...</string>
     <string name="qr_login_device_auth_failed">فشلت مصادقة الجهاز</string>
-    <string name="qr_login_scan_prompt">امسح رمز QR وسجل الدخول من هاتفك</string>
-    <string name="qr_login_start_failed">فشل بدء تسجيل الدخول عبر رمز QR</string>
-    <string name="qr_login_signing_in">جارٍ تسجيل الدخول…</string>
-    <string name="qr_login_success">تم تسجيل الدخول بنجاح</string>
-    <string name="qr_login_exchange_failed">تعذر إكمال تسجيل الدخول عبر رمز QR</string>
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">تصحيح الأخطاء</string>
@@ -1168,13 +1084,6 @@
     <string name="debug_sync_code_subtitle">إظهار أزرار إنشاء/إدخال رمز المزامنة في إعدادات الحساب</string>
     <string name="debug_buffer_logs_title">تفعيل سجلات BUFFER</string>
     <string name="debug_buffer_logs_subtitle">إرسال تشخيصات دورية للمخزن المؤقت في المشغل إلى logcat (معطّل افتراضيًا)</string>
-    <string name="debug_section_account">الحساب</string>
-    <string name="debug_manual_signin_title">تسجيل دخول يدوي</string>
-    <string name="debug_manual_signin_subtitle">تسجيل الدخول بالبريد الإلكتروني وكلمة المرور (Supabase auth)</string>
-    <string name="debug_email_placeholder">البريد الإلكتروني</string>
-    <string name="debug_password_placeholder">كلمة المرور</string>
-    <string name="debug_signing_in">جارٍ تسجيل الدخول\u2026</string>
-    <string name="debug_sign_in">تسجيل الدخول</string>
     <string name="debug_error_dialog_title">خطأ في التشغيل</string>
     <string name="debug_error_dialog_subtitle">حدث خطأ أثناء التشغيل.\n\nخطأ: خطأ تجريبي محاكًى - هذا ليس فشلًا حقيقيًا. المصدر أعاد رمز HTTP 503 (الخدمة غير متوفرة).</string>
     <string name="debug_dismiss">إغلاق</string>
@@ -1207,16 +1116,7 @@
     <string name="profile_confirm">تأكيد</string>
     <string name="profile_delete">حذف</string>
     <string name="profile_addons">الإضافات</string>
-    <string name="profile_choose_avatar">اختيار الصورة الرمزية</string>
-    <string name="profile_custom_avatar_web_panel_note">يمكن ضبط روابط الصور الرمزية المخصصة من لوحة تحكم Nuvio على الويب.</string>
     <string name="profile_avatar_none_selected">لم يتم اختيار صورة رمزية</string>
-    <string name="profile_avatar_focus_hint">ركّز على صورة رمزية لعرض اسمها</string>
-    <string name="profile_avatar_category_all">الكل</string>
-    <string name="profile_avatar_category_anime">أنمي</string>
-    <string name="profile_avatar_category_animation">رسوم متحركة</string>
-    <string name="profile_avatar_category_movie">أفلام</string>
-    <string name="profile_avatar_category_tv">مسلسلات</string>
-    <string name="profile_avatar_category_gaming">ألعاب</string>
     <string name="profile_add_new">إضافة ملف شخصي</string>
     <string name="profile_cancel">إلغاء</string>
     <string name="profile_save">حفظ</string>
@@ -1245,36 +1145,15 @@
     <string name="profile_pin_title">قفل الملف برمز PIN</string>
     <string name="profile_pin_enabled_subtitle">يتطلب هذا الملف الشخصي إدخال رمز PIN مكوّن من 4 أرقام قبل التبديل إليه.</string>
     <string name="profile_pin_disabled_subtitle">عيّن رمز PIN من 4 أرقام لقفل هذا الملف الشخصي.</string>
-    <string name="profile_pin_set">تعيين رمز PIN</string>
-    <string name="profile_pin_change">تغيير رمز PIN</string>
-    <string name="profile_pin_remove">إزالة رمز PIN</string>
     <string name="profile_pin_set_title">تعيين رمز PIN للملف الشخصي</string>
     <string name="profile_pin_set_subtitle">أدخل رمز PIN من 4 أرقام وأكّده.</string>
-    <string name="profile_pin_enter">أدخل رمز PIN من 4 أرقام</string>
     <string name="profile_pin_confirm">تأكيد رمز PIN من 4 أرقام</string>
     <string name="profile_pin_mismatch">رموز PIN غير متطابقة.</string>
     <string name="profile_pin_save">حفظ رمز PIN</string>
     <string name="profile_pin_unlock_title">إلغاء قفل %1$s</string>
     <string name="profile_pin_unlock_subtitle">أدخل رمز PIN المكوّن من 4 أرقام للمتابعة.</string>
-    <string name="profile_pin_verifying">جارٍ التحقق…</string>
-    <string name="profile_pin_unlock_action">إلغاء القفل</string>
-    <string name="profile_pin_overlay_unlock_heading">أدخل رمز PIN للوصول إلى %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">أنشئ رمز PIN من 4 أرقام لـ %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">أكّد رمز PIN الجديد.</string>
-    <string name="profile_pin_overlay_unlock_support">استخدم جهاز التحكم عن بُعد أو لوحة المفاتيح لإدخال 4 أرقام.</string>
     <string name="profile_pin_overlay_change_verify_kicker">تحقق أمني مطلوب.</string>
-    <string name="profile_pin_overlay_change_verify_heading">أدخل رمز PIN الحالي لتغيير الرمز لـ %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">أدخل رمز PIN الحالي المكوّن من 4 أرقام قبل تعيين رمز جديد.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">تحقق أمني مطلوب.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">أدخل رمز PIN الحالي لإزالة القفل عن %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">أدخل رمز PIN الحالي المكوّن من 4 أرقام لإزالة هذا القفل.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">أدخل رمز PIN الحالي لحذف %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">أدخل رمز PIN الحالي المكوّن من 4 أرقام قبل حذف هذا الملف الشخصي.</string>
-    <string name="profile_pin_overlay_set_support">يلزم إدخال رمز PIN قبل فتح هذا الملف الشخصي.</string>
-    <string name="profile_pin_overlay_confirm_support">أعد إدخال الأرقام الأربعة نفسها لإنهاء الإعداد.</string>
-    <string name="profile_pin_overlay_mismatch">رموز PIN غير متطابقة. أدخل رمزًا جديدًا مرة أخرى.</string>
-    <string name="profile_pin_overlay_forgot_hint">نسيت رمز PIN؟ أعد تعيينه من حسابك على موقع Nuvio.</string>
-    <string name="profile_pin_overlay_back_hint">اضغط زر الرجوع للإلغاء</string>
 
 
     <!-- Essential addon setup wizard -->
@@ -1718,68 +1597,17 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">جارٍ التحميل…</string>
-    <string name="account_sync_description">مزامنة مكتبتك وتقدم المشاهدة والإضافات والملحقات عبر أجهزتك.</string>
-    <string name="account_sync_restart_note">المزامنة ليست فورية بين الأجهزة النشطة. أعد تشغيل هذا الجهاز بعد تسجيل الدخول أو للحصول على التغييرات التي أُجريت على جهاز آخر.</string>
-    <string name="account_signin_qr_title">الدخول برمز QR</string>
-    <string name="account_signin_qr_subtitle">امسح رمز QR وأكمل تسجيل الدخول ببريدك من هاتفك</string>
-    <string name="account_signed_in_label">تم تسجيل الدخول</string>
-    <string name="account_total_label">الإجمالي</string>
-    <string name="account_loading_sync">جارٍ تحميل بيانات المزامنة…</string>
-    <string name="account_sign_out">تسجيل الخروج</string>
-    <string name="account_error_signin_required">سجّل الدخول بحساب أولًا.</string>
-    <string name="account_signin_create_title">تسجيل الدخول / إنشاء حساب</string>
-    <string name="account_signin_create_desc">أنشئ حسابًا أو سجّل الدخول باستخدام البريد الإلكتروني وكلمة المرور.</string>
-    <string name="account_generate_sync_desc">إنشاء رمز لربط الأجهزة الأخرى بهذا الجهاز.</string>
-    <string name="account_enter_sync_desc">ربط هذا الجهاز بجهاز آخر عبر رمز المزامنة.</string>
-    <string name="account_signed_in_as">مسجَّل الدخول باسم</string>
-    <string name="account_generate_sync_signed_in_desc">إنشاء رمز لمزامنة الأجهزة الأخرى مع هذا الحساب.</string>
-    <string name="account_unknown_device">جهاز غير معروف</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">تسجيل الدخول</string>
-    <string name="auth_signin_tv_disabled">إدخال البريد الإلكتروني وكلمة المرور على التلفاز معطّل. تابع عبر رمز QR.</string>
-    <string name="auth_signin_qr_btn">المتابعة عبر QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_title">الدخول برمز QR</string>
-    <string name="auth_qr_finishing">جارٍ إنهاء تسجيل الدخول…</string>
     <string name="auth_qr_code_label">الرمز: %1$s</string>
-    <string name="auth_qr_expires">ينتهي خلال %1$s</string>
-    <string name="auth_qr_scan_instruction">امسح رمز QR أو أدخل الرمز المختصر في متصفحك.</string>
     <string name="auth_qr_code_display">الرمز: %1$s</string>
-    <string name="auth_qr_manual_instruction">أو انتقل إلى %1$s وأدخل</string>
-    <string name="auth_qr_refresh">تحديث الرمز</string>
-    <string name="auth_qr_continue_without_account">المتابعة بدون حساب</string>
-    <string name="auth_qr_connected">حسابك متصل على هذا التلفاز.</string>
-    <string name="auth_qr_synced_data">بياناتك المتزامنة</string>
-    <string name="auth_qr_generating">جارٍ إنشاء رمز QR…</string>
-    <string name="auth_qr_unavailable">رمز QR غير متاح. حدِّث لإعادة المحاولة.</string>
-    <string name="auth_qr_please_wait">يرجى الانتظار\u2026</string>
-    <string name="auth_qr_continue">متابعة</string>
-    <string name="auth_qr_back">رجوع</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">إنشاء رمز مزامنة</string>
-    <string name="sync_generate_subtitle">أنشئ رمز حماية لرمز المزامنة، وشارك الرمز مع أجهزتك الأخرى.</string>
-    <string name="sync_generate_code_label">رمز المزامنة</string>
-    <string name="sync_generate_instruction">أدخل هذا الرمز ورمز الحماية على جهازك الآخر لربطهما.</string>
-    <string name="sync_generate_done">تم</string>
-    <string name="sync_generate_pin_label">اختر رمز حماية (من 4 إلى 8 خانات)</string>
-    <string name="sync_generate_pin_placeholder">أدخل رمز الحماية</string>
-    <string name="sync_generate_generating">جارٍ إنشاء الرمز…</string>
-    <string name="sync_generate_code_btn">إنشاء الرمز</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">ربط الجهاز</string>
-    <string name="sync_claim_subtitle">أدخل رمز المزامنة ورمز الحماية من جهازك الآخر لربط هذا الجهاز.</string>
-    <string name="sync_claim_success">تم ربط الجهاز بنجاح! ستتم الآن مزامنة إضافاتك وملحقاتك.</string>
-    <string name="sync_claim_done">تم</string>
-    <string name="sync_claim_code_label">رمز المزامنة</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">رمز حماية</string>
-    <string name="sync_claim_pin_placeholder">أدخل رمز حماية</string>
-    <string name="sync_claim_linking">جارٍ الربط…</string>
 
     <!-- PluginScreen -->
 
@@ -1817,12 +1645,6 @@
 
     <!-- UpdatePromptDialog -->
     <!-- AccountScreen -->
-    <string name="account_title">الحساب</string>
-    <string name="account_sync_code_title">رمز المزامنة</string>
-    <string name="account_sync_code_description">المزامنة عبر الأجهزة دون إنشاء حساب.</string>
-    <string name="account_linked_devices">الأجهزة المرتبطة (%1$d)</string>
-    <string name="account_no_linked_devices">لا توجد أجهزة مرتبطة</string>
-    <string name="account_unlink">إلغاء الارتباط</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">جارٍ تحميل تقييمات الحلقة…</string>
@@ -1869,12 +1691,6 @@
 
 
     <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">تعذر حفظ رمز PIN. حاول مجددًا.</string>
-    <string name="profile_pin_locked">الملف الشخصي مقفل. حاول مجددًا بعد %1$d ثوانٍ.</string>
-    <string name="profile_pin_invalid">رمز PIN غير صالح. حاول مجددًا.</string>
-    <string name="profile_pin_verify_error">تعذر التحقق من رمز PIN. حاول مجددًا.</string>
-    <string name="profile_pin_incorrect">رمز PIN الحالي غير صحيح.</string>
-    <string name="profile_pin_current_required">الملف الشخصي محمي برمز PIN. أدخل الرمز الحالي لتغييره.</string>
 
     <!-- Search -->
     <string name="discover_disabled_title">ميزة استكشاف معطّلة</string>
@@ -1943,7 +1759,6 @@
     <string name="cd_emoji_option">إيموجي %1$s</string>
     <string name="cd_trailer_controls">عناصر تحكم الإعلان</string>
     <string name="cd_seek_bar">شريط التقدم</string>
-    <string name="cd_unlink">إلغاء الارتباط</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">فتح الاستكشاف</string>
@@ -1951,11 +1766,8 @@
     <string name="cd_donation_qr">رمز QR للتبرع</string>
     <string name="cd_expand">توسيع %1$s</string>
     <string name="cd_collapse">طي %1$s</string>
-    <string name="cd_qr_login">رمز QR لتسجيل الدخول</string>
-    <string name="cd_nuvio">Nuvio</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">تم تسجيل الدخول بنجاح</string>
     <string name="debug_generate_description">عنصر %1$s مُنشأ للتصحيح #%2$d</string>
     <string name="debug_generate_result_failed">فشل: %1$s</string>
     <string name="debug_generate_library_result_added">تمت إضافة %1$d عنصر إلى المكتبة</string>
@@ -2384,8 +2196,6 @@
     <string name="home_poster_lists_error_update_failed">فشل تحديث القوائم</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">تم حفظ رمز PIN لـ %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">تمت إزالة قفل رمز PIN لـ %1$s.</string>
 
 
     <string name="watchlist_added">تمت الإضافة إلى قائمة المشاهدة</string>
@@ -2400,10 +2210,6 @@
 
 
     <!-- Additional Arabic translations -->
-    <string name="account_sign_out_confirm_subtitle">ستحتاج إلى تسجيل الدخول مجددًا لمزامنة المكتبة وتقدم المشاهدة والإضافات والملحقات على هذا الجهاز.</string>
-    <string name="account_sign_out_confirm_title">تسجيل الخروج؟</string>
-    <string name="account_signin_email_subtitle">أدخل البريد الإلكتروني وكلمة المرور لحسابك المستضاف ذاتيًا</string>
-    <string name="account_signin_email_title">تسجيل الدخول</string>
     <string name="action_back">رجوع</string>
     <string name="action_remove_anyway">إزالة على أي حال</string>
     <string name="action_switch">تبديل</string>
@@ -2452,15 +2258,6 @@
     <string name="audio_force_optical_passthrough_sub">يحوّل الصيغ متعددة القنوات (TrueHD وDTS وAAC وغيرها) إلى دولبي ديجيتال 5.1 في الوقت الفعلي لاتصالات الصوت البصري (Optical/SPDIF).</string>
     <string name="audio_strip_hdr10plus_sub">إزالة البيانات الوصفية الديناميكية HDR10+ من التدفقات. عند تفعيل التحويل إلى DV8.1 أيضًا، تجري الإزالة بعد التحويل.</string>
     <string name="audio_strip_hdr10plus_title">إزالة بيانات HDR10+ الوصفية</string>
-    <string name="auth_email_hint">سجّل الدخول مباشرة بحسابك على خادمك المستضاف ذاتيًا.</string>
-    <string name="auth_email_instruction">أدخل بريدك الإلكتروني وكلمة المرور للمتابعة.</string>
-    <string name="auth_email_placeholder">البريد الإلكتروني</string>
-    <string name="auth_email_sign_in">تسجيل الدخول</string>
-    <string name="auth_email_signing_in">جارٍ تسجيل الدخول\u2026</string>
-    <string name="auth_password_placeholder">كلمة المرور</string>
-    <string name="auth_qr_tagline">شاهد مكتبتك في أي مكان</string>
-    <string name="auth_qr_terms_link">الشروط</string>
-    <string name="auth_qr_terms_prefix">بالتسجيل أو تسجيل الدخول، أوافق على</string>
     <string name="autoplay_next_episode_fallback">البديل عند فشل مجموعة المشاهدة المتتالية</string>
     <string name="autoplay_next_episode_fallback_sub">اختيار أول مصدر متاح تلقائيًا إذا لم يُعثر على مجموعة المشاهدة المتتالية. وعند الإيقاف، يُظهر منتقي المصادر بدلًا من ذلك.</string>
     <string name="buffer_auto_limit_active">الحد الآمن التلقائي: %d م.ب</string>
@@ -2482,44 +2279,6 @@
     <string name="collections_editor_tmdb_without_watch_providers">مُعرِّفات مزودي المشاهدة المستثناة</string>
     <string name="collections_editor_tmdb_without_watch_providers_helper">استثنِ العناوين المتاحة عبر أرقام مزودي المشاهدة في TMDB ضمن المنطقة المحددة.</string>
     <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="custom_server_check">فحص الخادم</string>
-    <string name="custom_server_checking">جارٍ الفحص\u2026</string>
-    <string name="custom_server_description">أدخل رابط الواجهة الخلفية (Backend) الذي يوفره مدير خادمك.</string>
-    <string name="custom_server_error_connection">تعذّر الوصول إلى نقطة نهاية الاكتشاف. تحقّق من الرابط ومن توفّر الخادم.</string>
-    <string name="custom_server_error_http">أعادت نقطة نهاية الاكتشاف رمز HTTP %1$d.</string>
-    <string name="custom_server_error_invalid_document">أعاد الخادم مستند اكتشاف غير صالح.</string>
-    <string name="custom_server_error_invalid_url">أدخل رابطًا صالحًا للواجهة الخلفية (Backend) يبدأ بـ HTTP أو HTTPS.</string>
-    <string name="custom_server_error_missing_configuration">يفتقر مستند الاكتشاف إلى رابط صالح للواجهة الخلفية أو مفتاح قابل للنشر.</string>
-    <string name="custom_server_error_no_auth">الخادم لا يوفّر طريقة تسجيل دخول مدعومة.</string>
-    <string name="custom_server_error_not_self_hosted">مستند الاكتشاف لا يحدد خادمًا مستضافًا ذاتيًا.</string>
-    <string name="custom_server_error_official_active">‏api.nuvio.tv هو الخادم الرسمي وهو محدد بالفعل.</string>
-    <string name="custom_server_error_official_available">‏api.nuvio.tv هو الخادم الرسمي. أغلق هذه النافذة واختر استخدام الخادم الرسمي للعودة إليه.</string>
-    <string name="custom_server_error_response_too_large">مستند الاكتشاف أكبر من الحجم المسموح.</string>
-    <string name="custom_server_error_service">مستند الاكتشاف ليس لهذا التطبيق.</string>
-    <string name="custom_server_error_version">هذه النسخة من مستند الاكتشاف غير مدعومة.</string>
-    <string name="custom_server_key_discovered">تم اكتشاف المفتاح القابل للنشر تلقائيًا</string>
-    <string name="custom_server_key_label">إعدادات العميل</string>
-    <string name="custom_server_restart_failed">تم حفظ الخادم، لكن التطبيق لم يتمكن من إعادة التشغيل تلقائيًا. أعد تشغيله يدويًا.</string>
-    <string name="custom_server_review_description">مستند الاكتشاف صالح. الاتصال سيسجل خروجك من الخادم الحالي ويعيد تشغيل التطبيق. تأكد أن هذا خادم تملكه أو تثق به.</string>
-    <string name="custom_server_review_title">مراجعة الخادم المخصص</string>
-    <string name="custom_server_save_failed">تعذر حفظ إعدادات الخادم.</string>
-    <string name="custom_server_session_clear_failed">تعذر مسح الجلسة الحالية بأمان. لم يتم تغيير الخادم.</string>
-    <string name="custom_server_switching">جارٍ التبديل\u2026</string>
-    <string name="custom_server_title">الاتصال بخادم مخصص</string>
-    <string name="custom_server_trust_action">أثق بهذا الخادم</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_verified_label">الواجهة الخلفية المكتشفة</string>
-    <string name="custom_server_warning_credentials">يمكن لمشغل الخادم استلام بيانات اعتماد حسابك والوصول إلى البيانات التي تزامنها عبر هذا الخادم.</string>
-    <string name="custom_server_warning_http">هذا الخادم على شبكة خاصة، لكن حركة HTTP غير مشفرة. قد تتمكن أجهزة أخرى على الشبكة من قراءتها.</string>
-    <string name="custom_server_warning_private">يبدو هذا خادمًا على شبكة خاصة، لكن التطبيق ما زال غير قادر على التحقق من من يتحكم فيه.</string>
-    <string name="custom_server_warning_public">يستخدم هذا الخادم اسم مضيف عام. لا يمكن للتطبيق التحقق من من يملكه أو يشغّله.</string>
-    <string name="custom_server_warning_public_http">يستخدم هذا الخادم اسم مضيف عام وHTTP غير مشفر. قد تنكشف بيانات الاعتماد والبيانات المتزامنة أثناء النقل.</string>
-    <string name="custom_server_warning_title">اتصل فقط بخادم تثق به</string>
-    <string name="debug_member_tier_none">لا شيء</string>
-    <string name="debug_member_tier_one">داعم</string>
-    <string name="debug_member_tier_subtitle">اختر مستوى الداعم الموثّق الذي تُرجعه نسخة التصحيح هذه</string>
-    <string name="debug_member_tier_title">محاكاة مستوى الداعم</string>
-    <string name="debug_member_tier_two">داعم+</string>
     <string name="debug_progress_indicator_default">افتراضي</string>
     <string name="debug_progress_indicator_large">كبير</string>
     <string name="debug_progress_indicator_small">صغير</string>
@@ -2612,9 +2371,6 @@
     <string name="library_watched_filter_all">الكل</string>
     <string name="library_watched_filter_unwatched">لم تتم مشاهدته</string>
     <string name="library_watched_filter_watched">تمت مشاهدته</string>
-    <string name="official_server_action">استخدام الخادم الرسمي</string>
-    <string name="official_server_description">سيتم تسجيل خروجك من الخادم المخصص وسيُعاد تشغيل التطبيق بالخدمة الرسمية.</string>
-    <string name="official_server_title">استخدام الخادم الرسمي؟</string>
     <string name="playback_buffer_after_rebuffer">المخزن المؤقت بعد الانقطاع</string>
     <string name="playback_buffer_after_rebuffer_sub">مقدار المحتوى الذي يُخزَّن مؤقتًا بعد توقف التشغيل بسبب نفاد المخزن المؤقت. القيم الأعلى تقلل تكرار التوقف.</string>
     <string name="playback_buffer_allow_large">السماح بمخزن مؤقت مستهدَف أكبر</string>
@@ -2688,18 +2444,9 @@
         <item quantity="many">ما زال التحميل جاريًا بعد %1$d ثانية</item>
         <item quantity="other">ما زال التحميل جاريًا بعد %1$d ثانية</item>
     </plurals>
-    <string name="profile_avatar_category_supporter">داعم</string>
-    <string name="profile_background_custom">مخصص</string>
-    <string name="profile_background_member_note">يمكن ضبط روابط الخلفية المخصصة من لوحة Nuvio على الويب.</string>
-    <string name="profile_background_normal">عادي</string>
-    <string name="profile_choose_background">اختر خلفية الملف الشخصي</string>
     <string name="profile_default_name">الملف الشخصي %1$d</string>
     <string name="profile_editor_tab_avatar">الصورة الرمزية</string>
     <string name="profile_editor_tab_background">الخلفية</string>
-    <string name="server_options_change_custom">الاتصال بخادم آخر</string>
-    <string name="server_options_connect_custom">الاتصال بخادم مخصص</string>
-    <string name="server_options_content_description">خيارات الخادم</string>
-    <string name="server_options_use_official">استخدام الخادم الرسمي</string>
     <string name="settings_card_depth_apply_to">يطبَّق على</string>
     <string name="settings_card_depth_coverage_full">المحيط كاملًا</string>
     <string name="settings_card_depth_coverage_half">نصف</string>
@@ -2824,11 +2571,6 @@
     <string name="sub_strip_sdh">إزالة ترجمات SDH</string>
     <string name="sub_strip_sdh_desc">إخفاء أوصاف الأصوات وأسماء المتحدثين من الترجمات النصية</string>
     <string name="subtitle_delay_reset">تصفير</string>
-    <string name="theme_color_arctic_blue">أزرق قطبي</string>
-    <string name="theme_color_gold">ذهبي</string>
-    <string name="theme_color_graphite">جرافيت</string>
-    <string name="theme_color_jade">يشمي</string>
-    <string name="theme_color_rose_gold">ذهبي وردي</string>
     <string name="tracking_accounts_subtitle">ربط وإدارة خدمات التتبع</string>
     <string name="tracking_accounts_title">الحسابات</string>
     <string name="tracking_connecting_provider">جارٍ بدء الاتصال بـ %1$s…</string>
