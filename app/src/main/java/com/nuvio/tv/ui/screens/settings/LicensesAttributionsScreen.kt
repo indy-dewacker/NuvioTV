@@ -64,7 +64,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
-private const val TmdbUrl = "https://www.themoviedb.org"
 private const val IntroDbUrl = "https://introdb.app/"
 private const val ImdbDatasetsUrl = "https://developer.imdb.com/non-commercial-datasets/"
 private const val ApacheLicenseUrl = "https://www.apache.org/licenses/LICENSE-2.0"
@@ -350,12 +349,6 @@ private fun appLicenseItem() = LicenseAttributionItem(
 
 @Composable
 private fun dataAttributionItems() = listOf(
-    LicenseAttributionItem(
-        title = stringResource(R.string.licenses_attributions_tmdb_title),
-        body = stringResource(R.string.licenses_attributions_tmdb_body),
-        url = TmdbUrl,
-        logo = LicenseLogo.Drawable(R.drawable.rating_tmdb)
-    ),
     LicenseAttributionItem(
         title = stringResource(R.string.licenses_attributions_introdb_title),
         body = stringResource(R.string.licenses_attributions_introdb_body),

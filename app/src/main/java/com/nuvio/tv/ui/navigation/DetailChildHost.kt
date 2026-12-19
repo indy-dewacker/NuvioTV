@@ -37,7 +37,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import java.util.WeakHashMap
 import com.nuvio.tv.ui.screens.detail.MetaDetailsScreen
-import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 internal const val DETAIL_CHILD_IDLE = "detail_child_idle"
@@ -94,7 +93,8 @@ internal fun DetailChildHost(
     LaunchedEffect(Unit) {
         childNav.popBackStack(DETAIL_CHILD_IDLE, inclusive = false)
         applyNestedDetailCap(savedChildRoutes).forEach { route ->
-            childNav.navigate(route)
+            // A saved route of a removed screen (e.g. TMDB entity browse) has no destination; skip it.
+            runCatching { childNav.navigate(route) }
         }
         childRoutesRestored = true
     }
@@ -146,27 +146,6 @@ internal fun DetailChildHost(
                 popExitTransition = { ExitTransition.None }
             ) {
                 composable(DETAIL_CHILD_IDLE) {}
-                composable(
-                    route = Screen.TmdbEntityBrowse.route,
-                    arguments = listOf(
-                        navArgument("entityKind") { type = NavType.StringType },
-                        navArgument("entityId") { type = NavType.IntType },
-                        navArgument("entityName") { type = NavType.StringType },
-                        navArgument("sourceType") {
-                            type = NavType.StringType
-                            defaultValue = "tv"
-                        }
-                    )
-                ) {
-                    Box(modifier = Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-                        TmdbEntityBrowseScreen(
-                            onBackPress = { childNav.popBackStack() },
-                            onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                                childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
-                            }
-                        )
-                    }
-                }
                 composable(
                     route = Screen.Detail.route,
                     arguments = listOf(
@@ -247,16 +226,6 @@ private fun NavBackStackEntry.toSavedChildRoute(): String? {
     if (route == DETAIL_CHILD_IDLE) return null
     val args = arguments ?: return null
     return when (route) {
-        Screen.TmdbEntityBrowse.route -> {
-            val entityKind = args.getString("entityKind") ?: return null
-            val entityName = args.getString("entityName") ?: return null
-            Screen.TmdbEntityBrowse.createRoute(
-                entityKind = entityKind,
-                entityId = args.getInt("entityId"),
-                entityName = entityName,
-                sourceType = args.getString("sourceType") ?: "tv"
-            )
-        }
         Screen.Detail.route -> {
             val itemId = args.getString("itemId") ?: return null
             val itemType = args.getString("itemType") ?: return null

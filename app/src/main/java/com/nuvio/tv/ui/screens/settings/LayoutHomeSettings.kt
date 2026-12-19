@@ -44,7 +44,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.DiscoverLocation
-import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.ClassicLayoutPreview
 import com.nuvio.tv.ui.components.GridLayoutPreview
@@ -178,25 +177,6 @@ internal fun LayoutHomeContentSection(
         subtitle = stringResource(R.string.layout_hide_unreleased_sub),
         checked = uiState.hideUnreleasedContent,
         onToggle = { onEvent(LayoutSettingsEvent.SetHideUnreleasedContent(!uiState.hideUnreleasedContent)) }
-    )
-    SettingsToggleRow(
-        title = stringResource(R.string.layout_overall_ratings),
-        subtitle = stringResource(
-            if (uiState.homeImdbRatingsVisibility.showRatings) {
-                R.string.layout_overall_ratings_sub_on
-            } else {
-                R.string.layout_overall_ratings_sub_off
-            }
-        ),
-        checked = uiState.homeImdbRatingsVisibility.showRatings,
-        onToggle = {
-            val visibility = if (uiState.homeImdbRatingsVisibility.showRatings) {
-                HomeImdbRatingsVisibility.HIDE_ALL
-            } else {
-                HomeImdbRatingsVisibility.SHOW_ALL
-            }
-            onEvent(LayoutSettingsEvent.SetHomeImdbRatingsVisibility(visibility))
-        }
     )
     // Grid only shows descriptions in the hero carousel, Classic also in expanded cards.
     if (

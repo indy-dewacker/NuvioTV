@@ -58,12 +58,10 @@ import com.nuvio.tv.ui.screens.settings.PlaybackSettingsScreen
 import com.nuvio.tv.ui.screens.settings.SettingsScreen
 import com.nuvio.tv.ui.screens.settings.ThemeSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TrackingSettingsScreen
-import com.nuvio.tv.ui.screens.settings.TmdbSettingsScreen
 import com.nuvio.tv.ui.screens.stream.StreamScreen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
-import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 
 @Composable
@@ -1298,12 +1296,6 @@ private fun PlaybackNavHost(
             )
         }
 
-        composable(Screen.TmdbSettings.route) {
-            TmdbSettingsScreen(
-                onBackPress = { navController.popBackStack() }
-            )
-        }
-
         composable(Screen.ThemeSettings.route) {
             ThemeSettingsScreen(
                 onBackPress = { navController.popBackStack() }
@@ -1444,26 +1436,6 @@ private fun PlaybackNavHost(
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
                 },
                 onBackPress = { navController.popBackStack() }
-            )
-        }
-
-        composable(
-            route = Screen.TmdbEntityBrowse.route,
-            arguments = listOf(
-                navArgument("entityKind") { type = NavType.StringType },
-                navArgument("entityId") { type = NavType.IntType },
-                navArgument("entityName") { type = NavType.StringType },
-                navArgument("sourceType") {
-                    type = NavType.StringType
-                    defaultValue = "tv"
-                }
-            )
-        ) {
-            TmdbEntityBrowseScreen(
-                onBackPress = { navController.popBackStack() },
-                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                    navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
-                }
             )
         }
     }

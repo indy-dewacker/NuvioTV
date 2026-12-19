@@ -145,7 +145,6 @@ sealed class Screen(val route: String) {
     data object Calendar : Screen("calendar")
     data object Settings : Screen("settings")
     data object Tracking : Screen("tracking")
-    data object TmdbSettings : Screen("tmdb_settings")
     data object ThemeSettings : Screen("theme_settings")
     data object PlaybackSettings : Screen("playback_settings")
     data object About : Screen("about")
@@ -190,20 +189,4 @@ sealed class Screen(val route: String) {
     }
 
     data object ProfileSelection : Screen("profile_selection")
-
-    data object TmdbEntityBrowse : Screen(
-        "tmdb_entity_browse/{entityKind}/{entityId}/{entityName}?sourceType={sourceType}"
-    ) {
-        private fun encode(value: String): String =
-            URLEncoder.encode(value, "UTF-8").replace("+", "%20")
-
-        fun createRoute(
-            entityKind: String,
-            entityId: Int,
-            entityName: String,
-            sourceType: String
-        ): String {
-            return "tmdb_entity_browse/${encode(entityKind)}/$entityId/${encode(entityName)}?sourceType=${encode(sourceType)}"
-        }
-    }
 }

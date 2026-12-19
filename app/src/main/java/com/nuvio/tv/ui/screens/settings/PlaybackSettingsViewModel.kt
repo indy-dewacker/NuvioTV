@@ -22,8 +22,6 @@ import com.nuvio.tv.data.local.AudioOutputChannels
 import com.nuvio.tv.data.local.AutoSkipSegmentType
 import com.nuvio.tv.data.local.MpvHardwareDecodeMode
 import com.nuvio.tv.data.local.SubtitleOrganizationMode
-import com.nuvio.tv.data.local.TrailerSettings
-import com.nuvio.tv.data.local.TrailerSettingsDataStore
 import com.nuvio.tv.data.local.VodCacheSizeMode
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
@@ -37,7 +35,6 @@ import javax.inject.Inject
 class PlaybackSettingsViewModel @Inject constructor(
     private val playerSettingsDataStore: PlayerSettingsDataStore,
     private val deviceLocalPlayerPreferences: DeviceLocalPlayerPreferences,
-    private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val addonRepository: AddonRepository
 ) : ViewModel() {
 
@@ -45,7 +42,6 @@ class PlaybackSettingsViewModel @Inject constructor(
     val transparentLetterbox: Flow<Boolean> = deviceLocalPlayerPreferences.transparentLetterbox
     val zeroDoviLevel5: Flow<Boolean> = deviceLocalPlayerPreferences.zeroDoviLevel5
     val releaseDecoderOnBackground: Flow<Boolean> = deviceLocalPlayerPreferences.releaseDecoderOnBackground
-    val trailerSettings: Flow<TrailerSettings> = trailerSettingsDataStore.settings
     val lastPlaybackDiagnostics: Flow<LastPlaybackDiagnostics> = playerSettingsDataStore.lastPlaybackDiagnostics
     val installedAddonNames: Flow<List<String>> = addonRepository.getInstalledAddons().map { addons ->
         addons
@@ -78,14 +74,6 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setExternalPlayerSendSkipSegments(enabled: Boolean) {
         playerSettingsDataStore.setExternalPlayerSendSkipSegments(enabled)
-    }
-
-    suspend fun setTrailerEnabled(enabled: Boolean) {
-        trailerSettingsDataStore.setEnabled(enabled)
-    }
-
-    suspend fun setTrailerDelaySeconds(seconds: Int) {
-        trailerSettingsDataStore.setDelaySeconds(seconds)
     }
 
     // Audio settings

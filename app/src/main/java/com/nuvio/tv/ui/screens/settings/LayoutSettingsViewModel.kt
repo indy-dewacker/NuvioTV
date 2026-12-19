@@ -15,18 +15,14 @@ import com.nuvio.tv.core.streams.StreamBadgeRules
 import com.nuvio.tv.core.streams.StreamBadgeSettings
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
-import com.nuvio.tv.data.local.TrailerSettingsDataStore
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.domain.model.ContinueWatchingClickAction
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.DiscoverLocation
-import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
-import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.HomeLayout
-import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -60,11 +56,6 @@ data class LayoutSettingsUiState(
     val classicFocusGradientEnabled: Boolean = false,
     val focusedPosterBackdropExpandEnabled: Boolean = true,
     val focusedPosterBackdropExpandDelaySeconds: Int = 3,
-    val focusedPosterBackdropTrailerEnabled: Boolean = false,
-    val focusedPosterBackdropTrailerMuted: Boolean = true,
-    val focusedPosterTrailerContinueInDetails: Boolean = false,
-    val focusedPosterBackdropTrailerPlaybackTarget: FocusedPosterTrailerPlaybackTarget =
-        FocusedPosterTrailerPlaybackTarget.HERO_MEDIA,
     val posterCardWidthDp: Int = 126,
     val posterCardHeightDp: Int = 189,
     val posterCardCornerRadiusDp: Int = 12,
@@ -73,17 +64,8 @@ data class LayoutSettingsUiState(
     val detailSeasonPostersEnabled: Boolean = false,
     val randomEpisodeEnabled: Boolean = false,
     val episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle = EpisodeOptionsOverlayStyle.BLUR,
-    val homeImdbRatingsVisibility: HomeImdbRatingsVisibility = HomeImdbRatingsVisibility.SHOW_ALL,
-    val detailImdbRatingsVisibility: DetailImdbRatingsVisibility = DetailImdbRatingsVisibility.SHOW_ALL,
     val blurContinueWatchingNextUp: Boolean = false,
     val useEpisodeThumbnailsInCw: Boolean = true,
-    val detailPageTrailerButtonEnabled: Boolean = true,
-    val detailPageTrailerAutoplayEnabled: Boolean = true,
-    val detailPageTrailerAutoplayDelaySeconds: Int = 7,
-    val detailPageTrailerPlayInBackground: Boolean = false,
-    val detailPageTrailerPauseOnScroll: Boolean = true,
-    val trailer4kEnabled: Boolean = true,
-    val trailerSubtitlesEnabled: Boolean = false,
     val preferExternalMetaAddonDetail: Boolean = false,
     val hideUnreleasedContent: Boolean = false,
     val showFullReleaseDate: Boolean = true,
@@ -96,9 +78,6 @@ data class LayoutSettingsUiState(
     val continueWatchingSortMode: ContinueWatchingSortMode = ContinueWatchingSortMode.DEFAULT,
     val continueWatchingClickAction: ContinueWatchingClickAction = ContinueWatchingClickAction.STREAM,
     val continueWatchingCardStyle: ContinueWatchingCardStyle = ContinueWatchingCardStyle.CARD,
-    val customPosterUrlPattern: String = "",
-    val customPosterEnabledScreens: Set<com.nuvio.tv.core.poster.CustomPosterScreen> =
-        com.nuvio.tv.core.poster.CustomPosterScreen.ALL,
     val alwaysShowLandscapeClearlogo: Boolean = false,
     val heroDescriptionAutoScrollEnabled: Boolean = false,
 )
@@ -126,12 +105,6 @@ sealed class LayoutSettingsEvent {
     data class SetClassicFocusGradientEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetFocusedPosterBackdropExpandEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetFocusedPosterBackdropExpandDelaySeconds(val seconds: Int) : LayoutSettingsEvent()
-    data class SetFocusedPosterBackdropTrailerEnabled(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetFocusedPosterBackdropTrailerMuted(val muted: Boolean) : LayoutSettingsEvent()
-    data class SetFocusedPosterTrailerContinueInDetails(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetFocusedPosterBackdropTrailerPlaybackTarget(
-        val target: FocusedPosterTrailerPlaybackTarget
-    ) : LayoutSettingsEvent()
     data class SetPosterCardWidth(val widthDp: Int) : LayoutSettingsEvent()
     data class SetPosterCardCornerRadius(val cornerRadiusDp: Int) : LayoutSettingsEvent()
     data class SetCardDepthEnabled(val enabled: Boolean) : LayoutSettingsEvent()
@@ -146,17 +119,8 @@ sealed class LayoutSettingsEvent {
     data class SetDetailSeasonPostersEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetRandomEpisodeEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetEpisodeOptionsOverlayStyle(val style: EpisodeOptionsOverlayStyle) : LayoutSettingsEvent()
-    data class SetHomeImdbRatingsVisibility(val visibility: HomeImdbRatingsVisibility) : LayoutSettingsEvent()
-    data class SetDetailImdbRatingsVisibility(val visibility: DetailImdbRatingsVisibility) : LayoutSettingsEvent()
     data class SetBlurContinueWatchingNextUp(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetUseEpisodeThumbnailsInCw(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetDetailPageTrailerButtonEnabled(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetDetailPageTrailerAutoplayEnabled(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetDetailPageTrailerAutoplayDelaySeconds(val seconds: Int) : LayoutSettingsEvent()
-    data class SetDetailPageTrailerPlayInBackground(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetDetailPageTrailerPauseOnScroll(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetTrailer4kEnabled(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetTrailerSubtitlesEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetPreferExternalMetaAddonDetail(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetHideUnreleasedContent(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetShowFullReleaseDate(val enabled: Boolean) : LayoutSettingsEvent()
@@ -173,12 +137,6 @@ sealed class LayoutSettingsEvent {
     data class SetHeroDescriptionAutoScrollEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data object ResetPosterCardStyle : LayoutSettingsEvent()
     data object ResetCardDepthStyle : LayoutSettingsEvent()
-    data class SetCustomPosterUrlPattern(val pattern: String) : LayoutSettingsEvent()
-    data object ClearCustomPosterSettings : LayoutSettingsEvent()
-    data class SetCustomPosterScreenEnabled(
-        val screen: com.nuvio.tv.core.poster.CustomPosterScreen,
-        val enabled: Boolean
-    ) : LayoutSettingsEvent()
 }
 
 @HiltViewModel
@@ -187,7 +145,6 @@ class LayoutSettingsViewModel @Inject constructor(
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val streamBadgeSettingsDataStore: StreamBadgeSettingsDataStore,
     private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
-    private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val addonRepository: AddonRepository,
     private val metaRepository: com.nuvio.tv.domain.repository.MetaRepository
 ) : ViewModel() {
@@ -306,26 +263,6 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(focusedPosterBackdropTrailerEnabled = enabled) }
-            }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted.distinctUntilChanged().collectLatest { muted ->
-                updateUiStateIfChanged { it.copy(focusedPosterBackdropTrailerMuted = muted) }
-            }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterTrailerContinueInDetails.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(focusedPosterTrailerContinueInDetails = enabled) }
-            }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterBackdropTrailerPlaybackTarget.distinctUntilChanged().collectLatest { target ->
-                updateUiStateIfChanged { it.copy(focusedPosterBackdropTrailerPlaybackTarget = target) }
-            }
-        }
-        viewModelScope.launch {
             layoutPreferenceDataStore.posterCardWidthDp.distinctUntilChanged().collectLatest { widthDp ->
                 updateUiStateIfChanged { it.copy(posterCardWidthDp = widthDp) }
             }
@@ -366,16 +303,6 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.homeImdbRatingsVisibility.distinctUntilChanged().collectLatest { visibility ->
-                updateUiStateIfChanged { it.copy(homeImdbRatingsVisibility = visibility) }
-            }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.detailImdbRatingsVisibility.distinctUntilChanged().collectLatest { visibility ->
-                updateUiStateIfChanged { it.copy(detailImdbRatingsVisibility = visibility) }
-            }
-        }
-        viewModelScope.launch {
             layoutPreferenceDataStore.blurContinueWatchingNextUp.distinctUntilChanged().collectLatest { enabled ->
                 updateUiStateIfChanged { it.copy(blurContinueWatchingNextUp = enabled) }
             }
@@ -383,25 +310,6 @@ class LayoutSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             layoutPreferenceDataStore.useEpisodeThumbnailsInCw.distinctUntilChanged().collectLatest { enabled ->
                 updateUiStateIfChanged { it.copy(useEpisodeThumbnailsInCw = enabled) }
-            }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.detailPageTrailerButtonEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(detailPageTrailerButtonEnabled = enabled) }
-            }
-        }
-        viewModelScope.launch {
-            trailerSettingsDataStore.settings.distinctUntilChanged().collectLatest { settings ->
-                updateUiStateIfChanged {
-                    it.copy(
-                        detailPageTrailerAutoplayEnabled = settings.enabled,
-                        detailPageTrailerAutoplayDelaySeconds = settings.delaySeconds,
-                        detailPageTrailerPlayInBackground = settings.playInBackground,
-                        detailPageTrailerPauseOnScroll = settings.pauseOnScroll,
-                        trailer4kEnabled = settings.allow4k,
-                        trailerSubtitlesEnabled = settings.subtitlesEnabled
-                    )
-                }
             }
         }
         viewModelScope.launch {
@@ -473,20 +381,6 @@ class LayoutSettingsViewModel @Inject constructor(
                 }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.customPosterUrlPattern
-                .distinctUntilChanged()
-                .collect { pattern ->
-                    updateUiStateIfChanged { it.copy(customPosterUrlPattern = pattern) }
-                }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.customPosterEnabledScreens
-                .distinctUntilChanged()
-                .collect { screens ->
-                    updateUiStateIfChanged { it.copy(customPosterEnabledScreens = screens) }
-                }
-        }
-        viewModelScope.launch {
             layoutPreferenceDataStore.alwaysShowLandscapeClearlogo
                 .distinctUntilChanged()
                 .collect { enabled ->
@@ -521,11 +415,6 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetClassicFocusGradientEnabled -> setClassicFocusGradientEnabled(event.enabled)
             is LayoutSettingsEvent.SetFocusedPosterBackdropExpandEnabled -> setFocusedPosterBackdropExpandEnabled(event.enabled)
             is LayoutSettingsEvent.SetFocusedPosterBackdropExpandDelaySeconds -> setFocusedPosterBackdropExpandDelaySeconds(event.seconds)
-            is LayoutSettingsEvent.SetFocusedPosterBackdropTrailerEnabled -> setFocusedPosterBackdropTrailerEnabled(event.enabled)
-            is LayoutSettingsEvent.SetFocusedPosterBackdropTrailerMuted -> setFocusedPosterBackdropTrailerMuted(event.muted)
-            is LayoutSettingsEvent.SetFocusedPosterTrailerContinueInDetails -> setFocusedPosterTrailerContinueInDetails(event.enabled)
-            is LayoutSettingsEvent.SetFocusedPosterBackdropTrailerPlaybackTarget ->
-                setFocusedPosterBackdropTrailerPlaybackTarget(event.target)
             is LayoutSettingsEvent.SetPosterCardWidth -> setPosterCardWidth(event.widthDp)
             is LayoutSettingsEvent.SetPosterCardCornerRadius -> setPosterCardCornerRadius(event.cornerRadiusDp)
             is LayoutSettingsEvent.SetCardDepthEnabled -> setCardDepthEnabled(event.enabled)
@@ -538,17 +427,8 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetDetailSeasonPostersEnabled -> setDetailSeasonPostersEnabled(event.enabled)
             is LayoutSettingsEvent.SetRandomEpisodeEnabled -> setRandomEpisodeEnabled(event.enabled)
             is LayoutSettingsEvent.SetEpisodeOptionsOverlayStyle -> setEpisodeOptionsOverlayStyle(event.style)
-            is LayoutSettingsEvent.SetHomeImdbRatingsVisibility -> setHomeImdbRatingsVisibility(event.visibility)
-            is LayoutSettingsEvent.SetDetailImdbRatingsVisibility -> setDetailImdbRatingsVisibility(event.visibility)
             is LayoutSettingsEvent.SetBlurContinueWatchingNextUp -> setBlurContinueWatchingNextUp(event.enabled)
             is LayoutSettingsEvent.SetUseEpisodeThumbnailsInCw -> setUseEpisodeThumbnailsInCw(event.enabled)
-            is LayoutSettingsEvent.SetDetailPageTrailerButtonEnabled -> setDetailPageTrailerButtonEnabled(event.enabled)
-            is LayoutSettingsEvent.SetDetailPageTrailerAutoplayEnabled -> setDetailPageTrailerAutoplayEnabled(event.enabled)
-            is LayoutSettingsEvent.SetDetailPageTrailerAutoplayDelaySeconds -> setDetailPageTrailerAutoplayDelaySeconds(event.seconds)
-            is LayoutSettingsEvent.SetDetailPageTrailerPlayInBackground -> setDetailPageTrailerPlayInBackground(event.enabled)
-            is LayoutSettingsEvent.SetDetailPageTrailerPauseOnScroll -> setDetailPageTrailerPauseOnScroll(event.enabled)
-            is LayoutSettingsEvent.SetTrailer4kEnabled -> setTrailer4kEnabled(event.enabled)
-            is LayoutSettingsEvent.SetTrailerSubtitlesEnabled -> setTrailerSubtitlesEnabled(event.enabled)
             is LayoutSettingsEvent.SetPreferExternalMetaAddonDetail -> setPreferExternalMetaAddonDetail(event.enabled)
             is LayoutSettingsEvent.SetHideUnreleasedContent -> setHideUnreleasedContent(event.enabled)
             is LayoutSettingsEvent.SetShowFullReleaseDate -> setShowFullReleaseDate(event.enabled)
@@ -565,9 +445,6 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetHeroDescriptionAutoScrollEnabled -> setHeroDescriptionAutoScrollEnabled(event.enabled)
             LayoutSettingsEvent.ResetPosterCardStyle -> resetPosterCardStyle()
             LayoutSettingsEvent.ResetCardDepthStyle -> resetCardDepthStyle()
-            is LayoutSettingsEvent.SetCustomPosterUrlPattern -> setCustomPosterUrlPattern(event.pattern)
-            LayoutSettingsEvent.ClearCustomPosterSettings -> clearCustomPosterSettings()
-            is LayoutSettingsEvent.SetCustomPosterScreenEnabled -> setCustomPosterScreenEnabled(event.screen, event.enabled)
         }
     }
 
@@ -756,33 +633,9 @@ class LayoutSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun setFocusedPosterBackdropTrailerEnabled(enabled: Boolean) {
-        if (_uiState.value.focusedPosterBackdropTrailerEnabled == enabled) return
-        viewModelScope.launch {
-            layoutPreferenceDataStore.setFocusedPosterBackdropTrailerEnabled(enabled)
-        }
-    }
 
-    private fun setFocusedPosterBackdropTrailerMuted(muted: Boolean) {
-        if (_uiState.value.focusedPosterBackdropTrailerMuted == muted) return
-        viewModelScope.launch {
-            layoutPreferenceDataStore.setFocusedPosterBackdropTrailerMuted(muted)
-        }
-    }
 
-    private fun setFocusedPosterTrailerContinueInDetails(enabled: Boolean) {
-        if (_uiState.value.focusedPosterTrailerContinueInDetails == enabled) return
-        viewModelScope.launch {
-            layoutPreferenceDataStore.setFocusedPosterTrailerContinueInDetails(enabled)
-        }
-    }
 
-    private fun setFocusedPosterBackdropTrailerPlaybackTarget(target: FocusedPosterTrailerPlaybackTarget) {
-        if (_uiState.value.focusedPosterBackdropTrailerPlaybackTarget == target) return
-        viewModelScope.launch {
-            layoutPreferenceDataStore.setFocusedPosterBackdropTrailerPlaybackTarget(target)
-        }
-    }
 
     private fun setPosterCardWidth(widthDp: Int) {
         if (_uiState.value.posterCardWidthDp == widthDp) return
@@ -834,54 +687,12 @@ class LayoutSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun setDetailPageTrailerButtonEnabled(enabled: Boolean) {
-        if (_uiState.value.detailPageTrailerButtonEnabled == enabled) return
-        viewModelScope.launch {
-            layoutPreferenceDataStore.setDetailPageTrailerButtonEnabled(enabled)
-        }
-    }
 
-    private fun setDetailPageTrailerAutoplayEnabled(enabled: Boolean) {
-        if (_uiState.value.detailPageTrailerAutoplayEnabled == enabled) return
-        viewModelScope.launch {
-            trailerSettingsDataStore.setEnabled(enabled)
-        }
-    }
 
-    private fun setDetailPageTrailerAutoplayDelaySeconds(seconds: Int) {
-        if (_uiState.value.detailPageTrailerAutoplayDelaySeconds == seconds) return
-        viewModelScope.launch {
-            trailerSettingsDataStore.setDelaySeconds(seconds)
-        }
-    }
 
-    private fun setDetailPageTrailerPlayInBackground(enabled: Boolean) {
-        if (_uiState.value.detailPageTrailerPlayInBackground == enabled) return
-        viewModelScope.launch {
-            trailerSettingsDataStore.setPlayInBackground(enabled)
-        }
-    }
 
-    private fun setDetailPageTrailerPauseOnScroll(enabled: Boolean) {
-        if (_uiState.value.detailPageTrailerPauseOnScroll == enabled) return
-        viewModelScope.launch {
-            trailerSettingsDataStore.setPauseOnScroll(enabled)
-        }
-    }
 
-    private fun setTrailerSubtitlesEnabled(enabled: Boolean) {
-        if (_uiState.value.trailerSubtitlesEnabled == enabled) return
-        viewModelScope.launch {
-            trailerSettingsDataStore.setSubtitlesEnabled(enabled)
-        }
-    }
 
-    private fun setTrailer4kEnabled(enabled: Boolean) {
-        if (_uiState.value.trailer4kEnabled == enabled) return
-        viewModelScope.launch {
-            trailerSettingsDataStore.setAllow4k(enabled)
-        }
-    }
 
     private fun setBlurUnwatchedEpisodes(enabled: Boolean) {
         if (_uiState.value.blurUnwatchedEpisodes == enabled) return
@@ -911,19 +722,7 @@ class LayoutSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun setHomeImdbRatingsVisibility(visibility: HomeImdbRatingsVisibility) {
-        if (_uiState.value.homeImdbRatingsVisibility == visibility) return
-        viewModelScope.launch {
-            layoutPreferenceDataStore.setHomeImdbRatingsVisibility(visibility)
-        }
-    }
 
-    private fun setDetailImdbRatingsVisibility(visibility: DetailImdbRatingsVisibility) {
-        if (_uiState.value.detailImdbRatingsVisibility == visibility) return
-        viewModelScope.launch {
-            layoutPreferenceDataStore.setDetailImdbRatingsVisibility(visibility)
-        }
-    }
 
     private fun setBlurContinueWatchingNextUp(enabled: Boolean) {
         if (_uiState.value.blurContinueWatchingNextUp == enabled) return
@@ -1060,75 +859,8 @@ class LayoutSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun setCustomPosterUrlPattern(pattern: String) {
-        viewModelScope.launch {
-            layoutPreferenceDataStore.setCustomPosterUrlPattern(pattern)
-        }
-    }
 
-    private fun clearCustomPosterSettings() {
-        viewModelScope.launch {
-            layoutPreferenceDataStore.clearCustomPosterSettings()
-        }
-    }
 
-    private fun setCustomPosterScreenEnabled(screen: com.nuvio.tv.core.poster.CustomPosterScreen, enabled: Boolean) {
-        viewModelScope.launch {
-            val current = _uiState.value.customPosterEnabledScreens
-            val updated = if (enabled) current + screen else current - screen
-            layoutPreferenceDataStore.setCustomPosterEnabledScreens(updated)
-        }
-    }
-
-    // -- Custom poster QR mode --
-
-    private var customPosterServer: com.nuvio.tv.core.server.CustomPosterConfigServer? = null
-
-    private val _customPosterQrState = MutableStateFlow(CustomPosterQrState())
-    val customPosterQrState: StateFlow<CustomPosterQrState> = _customPosterQrState.asStateFlow()
-
-    fun startCustomPosterQrMode() {
-        val ip = DeviceIpAddress.get(context)
-        if (ip == null) {
-            _customPosterQrState.update { it.copy(serverError = context.getString(com.nuvio.tv.R.string.error_network_required)) }
-            return
-        }
-        stopCustomPosterServer()
-        customPosterServer = com.nuvio.tv.core.server.CustomPosterConfigServer.startOnAvailablePort(
-            currentPatternProvider = { _uiState.value.customPosterUrlPattern },
-            onPatternChanged = { pattern ->
-                _uiState.update { it.copy(customPosterUrlPattern = pattern) }
-                viewModelScope.launch { layoutPreferenceDataStore.setCustomPosterUrlPattern(pattern) }
-            },
-            context = context
-        )
-        val server = customPosterServer
-        if (server == null) {
-            _customPosterQrState.update { it.copy(serverError = context.getString(com.nuvio.tv.R.string.error_server_ports_unavailable)) }
-            return
-        }
-        val url = "http://$ip:${server.listeningPort}"
-        _customPosterQrState.update {
-            it.copy(
-                isActive = true,
-                qrCodeBitmap = com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 512),
-                serverUrl = url,
-                serverError = null
-            )
-        }
-    }
-
-    fun stopCustomPosterQrMode() {
-        stopCustomPosterServer()
-        _customPosterQrState.update {
-            it.copy(isActive = false, qrCodeBitmap = null, serverUrl = null)
-        }
-    }
-
-    private fun stopCustomPosterServer() {
-        customPosterServer?.stop()
-        customPosterServer = null
-    }
 
     private fun loadAvailableCatalogs() {
         viewModelScope.launch {
@@ -1154,7 +886,6 @@ class LayoutSettingsViewModel @Inject constructor(
 
     override fun onCleared() {
         stopStreamBadgeServer()
-        stopCustomPosterServer()
         super.onCleared()
     }
 }
@@ -1184,10 +915,3 @@ data class StreamBadgeSettingsUiState(
     val badgePlacement: StreamBadgePlacement
         get() = settings.badgePlacement
 }
-
-data class CustomPosterQrState(
-    val isActive: Boolean = false,
-    val qrCodeBitmap: android.graphics.Bitmap? = null,
-    val serverUrl: String? = null,
-    val serverError: String? = null
-)

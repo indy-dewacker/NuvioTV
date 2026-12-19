@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModelStore
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.addon.AddonRefreshSignal
-import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.ExperienceModeDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -76,7 +75,6 @@ class AddonManagerViewModelReorderTest {
                 every { activeProfile } returns null
                 every { activeProfileId } returns MutableStateFlow(1)
             },
-            tmdbCollectionSourceResolver = mockk<TmdbCollectionSourceResolver>(relaxed = true),
             trackingAddonConsentController = mockk<TrackingAddonConsentController>(relaxed = true),
             context = mockk<Context>(relaxed = true)
         )

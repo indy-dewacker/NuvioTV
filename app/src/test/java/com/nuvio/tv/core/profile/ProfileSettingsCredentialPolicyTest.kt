@@ -29,8 +29,24 @@ class ProfileSettingsCredentialPolicyTest {
     }
 
     @Test
-    fun `4k trailers stay on the device while other trailer settings sync`() {
-        assertTrue(shouldExcludePreferenceFromProfileSettingsSync("trailer_settings", "trailer_allow_4k"))
-        assertFalse(shouldExcludePreferenceFromProfileSettingsSync("trailer_settings", "trailer_enabled"))
+    fun `profile settings sync carries no tmdb or trailer features`() {
+        assertFalse("tmdb_settings" in profileSettingsSyncedFeatures)
+        assertFalse("trailer_settings" in profileSettingsSyncedFeatures)
+    }
+
+    @Test
+    fun `layout keys of removed trailer rating and poster features stay out of the blob`() {
+        listOf(
+            "focused_poster_backdrop_trailer_enabled",
+            "card_depth_trailers_enabled",
+            "detail_page_trailer_button_enabled",
+            "home_imdb_ratings_visibility",
+            "detail_imdb_ratings_visibility",
+            "custom_poster_url_pattern",
+            "custom_poster_enabled_screens"
+        ).forEach {
+            assertTrue(it, shouldExcludePreferenceFromProfileSettingsSync("layout_settings", it))
+        }
+        assertFalse(shouldExcludePreferenceFromProfileSettingsSync("layout_settings", "poster_card_width_dp"))
     }
 }

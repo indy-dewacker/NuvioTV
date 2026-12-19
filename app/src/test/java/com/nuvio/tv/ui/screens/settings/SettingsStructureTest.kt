@@ -53,7 +53,6 @@ class SettingsStructureTest {
                 LayoutSection.FOCUSED_POSTER,
                 LayoutSection.POSTER_CARD,
                 LayoutSection.CARD_DEPTH,
-                LayoutSection.CUSTOM_POSTERS,
                 LayoutSection.DETAIL_PAGE,
                 LayoutSection.STREAMS
             ),
@@ -85,14 +84,14 @@ class SettingsStructureTest {
     @Test
     fun `integration sections are the hub plus the remaining integrations`() {
         assertEquals(
-            listOf("Hub", "Tmdb", "AnimeSkip"),
+            listOf("Hub", "AnimeSkip"),
             IntegrationSettingsSection.entries.map { it.name }
         )
     }
 
     @Test
     fun `hub focus lands on the first remaining integration when there is nothing to return to`() {
-        assertEquals(IntegrationSettingsSection.Tmdb, integrationHubEntryTarget(IntegrationSettingsSection.Hub))
+        assertEquals(IntegrationSettingsSection.AnimeSkip, integrationHubEntryTarget(IntegrationSettingsSection.Hub))
         assertEquals(IntegrationSettingsSection.AnimeSkip, integrationHubEntryTarget(IntegrationSettingsSection.AnimeSkip))
     }
 
