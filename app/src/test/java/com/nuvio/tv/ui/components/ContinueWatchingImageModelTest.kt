@@ -258,4 +258,10 @@ class ContinueWatchingImageModelTest {
             )
         )
     }
+
+    @Test
+    fun `progress with no artwork yields no image model so the placeholder renders`() {
+        assertNull(continueWatchingImageModel(inProgress(), useEpisodeThumbnails = false))
+        assertNull(continueWatchingImageModel(nextUp(), useEpisodeThumbnails = true))
+    }
 }

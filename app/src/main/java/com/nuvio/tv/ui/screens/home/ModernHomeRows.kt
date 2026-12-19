@@ -687,9 +687,7 @@ internal fun ModernRowSection(
                         )
                         val widthPx = with(density) { metrics.width.roundToPx() }
                         val heightPx = with(density) { metrics.height.roundToPx() }
-                        val landscapeCustomPoster = useLandscapePosters && !alwaysShowLandscapeClearlogo &&
-                            !item.metaPreview?.landscapePoster.isNullOrBlank()
-                        url to cardImageMemoryCacheKey(url, widthPx, heightPx, item.cardImageFallbackUrl(landscapeCustomPoster))
+                        url to cardImageMemoryCacheKey(url, widthPx, heightPx)
                     }
                     is ModernPayload.CollectionFolder -> {
                         val url = item.imageUrl ?: return null
@@ -702,9 +700,7 @@ internal fun ModernRowSection(
                         )
                         val widthPx = with(density) { metrics.width.roundToPx() }
                         val heightPx = with(density) { metrics.height.roundToPx() }
-                        val landscapeCustomPoster = useLandscapePosters && !alwaysShowLandscapeClearlogo &&
-                            !item.metaPreview?.landscapePoster.isNullOrBlank()
-                        url to cardImageMemoryCacheKey(url, widthPx, heightPx, item.cardImageFallbackUrl(landscapeCustomPoster))
+                        url to cardImageMemoryCacheKey(url, widthPx, heightPx)
                     }
                     is ModernPayload.ContinueWatching -> {
                         // Use the same model and cache key the card computes so the prefetch warms the entry the card actually reads.
@@ -1177,17 +1173,15 @@ private fun ModernCarouselCard(
     var customPosterLoadFailed by remember(imageUrl) { mutableStateOf(false) }
     val imageModel = remember(context, imageUrl, requestWidthPx, requestHeightPx, revalidationKey, isCollectionFolder) {
         imageUrl?.let {
-            val isLandscapeCustomPoster = useLandscapeOverlayTreatment && !effectiveIgnoreLandscapePoster && !item.metaPreview?.landscapePoster.isNullOrBlank()
-            val fallbackUrl = item.cardImageFallbackUrl(isLandscapeCustomPoster)
             val builder = ImageRequest.Builder(context)
                 .data(it)
                 .crossfade(true)
-                .memoryCacheKey(cardImageMemoryCacheKey(it, requestWidthPx, requestHeightPx, fallbackUrl, revalidationKey))
+                .memoryCacheKey(cardImageMemoryCacheKey(it, requestWidthPx, requestHeightPx, revalidationKey))
                 .size(width = requestWidthPx, height = requestHeightPx)
             if (isCollectionFolder) builder.collectionCover()
             if (revalidationKey > 0) {
                 builder.placeholderMemoryCacheKey(
-                    cardImageMemoryCacheKey(it, requestWidthPx, requestHeightPx, fallbackUrl, revalidationKey - 1)
+                    cardImageMemoryCacheKey(it, requestWidthPx, requestHeightPx, revalidationKey - 1)
                 )
             }
             builder.build()
@@ -1368,7 +1362,7 @@ private fun ModernCarouselCard(
                         { success: AsyncImagePainter.State.Success -> cover.value = success.result.image }
                     },
                     onError = {
-                        if (!item.metaPreview?.landscapePoster.isNullOrBlank() || !item.metaPreview?.rawPosterUrl.isNullOrBlank()) {
+                        if (!item.metaPreview?.landscapePoster.isNullOrBlank()) {
                             customPosterLoadFailed = true
                         }
                     }

@@ -6,7 +6,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import coil3.memory.MemoryCache
-import com.nuvio.tv.core.image.CustomPosterFallbackInterceptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CollectionFolder
@@ -310,27 +309,12 @@ internal fun ModernCarouselItem.catalogCardRequestMetrics(
     return base.copy(width = maxOf(base.width, expandedWidth))
 }
 
-internal fun ModernCarouselItem.cardImageFallbackUrl(landscapeCustomPoster: Boolean): String? =
-    if (landscapeCustomPoster) {
-        metaPreview?.background ?: heroPreview.backdrop ?: metaPreview?.rawPosterUrl
-    } else {
-        metaPreview?.rawPosterUrl
-    }
-
 internal fun cardImageMemoryCacheKey(
     url: String,
     widthPx: Int,
     heightPx: Int,
-    fallbackUrl: String?,
     revalidationKey: Int = 0
-): MemoryCache.Key {
-    val key = "${url}_${widthPx}x${heightPx}_v$revalidationKey"
-    return if (!fallbackUrl.isNullOrBlank() && fallbackUrl != url) {
-        MemoryCache.Key(key, mapOf(CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallbackUrl))
-    } else {
-        MemoryCache.Key(key)
-    }
-}
+): MemoryCache.Key = MemoryCache.Key("${url}_${widthPx}x${heightPx}_v$revalidationKey")
 
 
 internal fun buildContinueWatchingItem(
@@ -405,7 +389,7 @@ internal fun buildContinueWatchingItem(
                 poster = item.progress.poster,
                 backdrop = item.progress.backdrop,
                 imageUrl = if (useLandscapePosters) {
-                    item.customLandscapePoster ?: item.progress.backdrop ?: item.progress.poster
+                    item.progress.backdrop ?: item.progress.poster
                 } else {
                     item.progress.poster ?: item.progress.backdrop
                 }
@@ -436,7 +420,7 @@ internal fun buildContinueWatchingItem(
                 poster = item.info.poster,
                 backdrop = item.info.backdrop,
                 imageUrl = if (useLandscapePosters) {
-                    item.customLandscapePoster ?: firstNonBlank(item.info.backdrop, item.info.poster, item.info.thumbnail)
+                    firstNonBlank(item.info.backdrop, item.info.poster, item.info.thumbnail)
                 } else {
                     firstNonBlank(item.info.poster, item.info.backdrop, item.info.thumbnail)
                 }
@@ -446,7 +430,7 @@ internal fun buildContinueWatchingItem(
 
     val imageUrl = when (item) {
         is ContinueWatchingItem.InProgress -> if (useLandscapePosters) {
-            item.customLandscapePoster ?: if (isSeriesType(item.progress.contentType)) {
+            if (isSeriesType(item.progress.contentType)) {
                 firstNonBlank(item.episodeThumbnail, item.progress.poster, item.progress.backdrop)
             } else {
                 firstNonBlank(item.progress.backdrop, item.progress.poster)
@@ -459,7 +443,7 @@ internal fun buildContinueWatchingItem(
             }
         }
         is ContinueWatchingItem.NextUp -> if (useLandscapePosters) {
-            item.customLandscapePoster ?: if (item.info.hasAired) {
+            if (item.info.hasAired) {
                 firstNonBlank(item.info.thumbnail, item.info.poster, item.info.backdrop)
             } else {
                 firstNonBlank(item.info.backdrop, item.info.poster, item.info.thumbnail)

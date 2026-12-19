@@ -187,9 +187,7 @@ internal fun ModernHomeRowsList(
                             val wPx = with(density) { metrics.width.roundToPx() }
                             val hPx = with(density) { metrics.height.roundToPx() }
                             if (wPx <= 0 || hPx <= 0) continue
-                            val landscapeCustomPoster = useLandscapePosters && !alwaysShowLandscapeClearlogo &&
-                                !item.metaPreview?.landscapePoster.isNullOrBlank()
-                            val cacheKey = cardImageMemoryCacheKey(url, wPx, hPx, item.cardImageFallbackUrl(landscapeCustomPoster))
+                            val cacheKey = cardImageMemoryCacheKey(url, wPx, hPx)
                             if (verticalPrefetchImageLoader.memoryCache?.get(cacheKey) != null) continue
                             verticalPrefetchImageLoader.enqueue(
                                 ImageRequest.Builder(context)

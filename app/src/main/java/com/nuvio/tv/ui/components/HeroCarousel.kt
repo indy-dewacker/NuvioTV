@@ -423,7 +423,6 @@ private fun HeroCarouselSlide(
     }
 }
 
-
 @Composable
 private fun HeroCarouselMetaDivider() {
     Box(
