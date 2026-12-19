@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.components.posteroptions
 
 import android.content.Context
 import android.util.Log
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
@@ -109,8 +108,7 @@ class PosterOptionsControllerWatchedTest {
             libraryRepository = libraryRepository,
             watchProgressRepository = watchProgressRepository,
             metaRepository = mockk<MetaRepository>(relaxed = true),
-            watchedSeriesStateHolder = watchedSeriesStateHolder,
-            tmdbService = mockk<TmdbService>(relaxed = true)
+            watchedSeriesStateHolder = watchedSeriesStateHolder
         )
     }
 

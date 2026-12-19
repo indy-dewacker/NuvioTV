@@ -14,7 +14,6 @@ import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.EpisodeShuffle
-import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.every
 import io.mockk.mockk

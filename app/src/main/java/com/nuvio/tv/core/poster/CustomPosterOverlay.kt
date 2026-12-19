@@ -157,20 +157,6 @@ fun List<LibraryEntry>.withCustomPosterUrls(
 }
 
 /**
- * Applies custom poster URLs to all items in a [TmdbEntityBrowseData].
- */
-fun com.nuvio.tv.core.tmdb.TmdbEntityBrowseData.withCustomPosterUrls(
-    pattern: String
-): com.nuvio.tv.core.tmdb.TmdbEntityBrowseData {
-    if (pattern.isBlank()) return this
-    return copy(
-        rails = rails.map { rail ->
-            rail.copy(items = rail.items.withCustomPosterUrls(pattern))
-        }
-    )
-}
-
-/**
  * Applies a custom poster URL pattern to [WatchProgress] for Android TV Watch Next / channel art.
  *
  * When the pattern includes `{shape}`, the landscape URL is written to [WatchProgress.backdrop]

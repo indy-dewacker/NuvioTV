@@ -9,7 +9,6 @@ import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.EpisodeShuffle
-import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.CatalogRepository
 import io.mockk.every
 import io.mockk.mockk

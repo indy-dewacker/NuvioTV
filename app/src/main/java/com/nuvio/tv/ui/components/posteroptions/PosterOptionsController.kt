@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.components.posteroptions
 
 import android.util.Log
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.data.repository.parseContentIds
 import com.nuvio.tv.domain.model.LibraryEntryInput
@@ -39,8 +38,7 @@ class PosterOptionsController @Inject constructor(
     private val libraryRepository: LibraryRepository,
     private val watchProgressRepository: WatchProgressRepository,
     private val metaRepository: MetaRepository,
-    private val watchedSeriesStateHolder: WatchedSeriesStateHolder,
-    private val tmdbService: TmdbService
+    private val watchedSeriesStateHolder: WatchedSeriesStateHolder
 ) {
     private val _state = MutableStateFlow(PosterOptionsState())
     val state: StateFlow<PosterOptionsState> = _state.asStateFlow()
@@ -93,24 +91,23 @@ class PosterOptionsController @Inject constructor(
         val launchScope = this.scope ?: return
         showJob?.cancel()
         showJob = launchScope.launch {
-            val canonical = canonicalize(item)
-            val isSeries = canonical.apiType.equals("series", ignoreCase = true) ||
-                canonical.apiType.equals("tv", ignoreCase = true) ||
-                canonical.apiType.equals("anime", ignoreCase = true)
+            val isSeries = item.apiType.equals("series", ignoreCase = true) ||
+                item.apiType.equals("tv", ignoreCase = true) ||
+                item.apiType.equals("anime", ignoreCase = true)
             val initialIsInLibrary = runCatching {
-                libraryRepository.isInLibrary(canonical.id, canonical.apiType).first()
+                libraryRepository.isInLibrary(item.id, item.apiType).first()
             }.getOrDefault(false)
             val initialIsWatched = if (isSeries) {
-                canonical.id in watchedSeriesStateHolder.fullyWatchedSeriesIds.value
+                item.id in watchedSeriesStateHolder.fullyWatchedSeriesIds.value
             } else {
                 runCatching {
-                    watchProgressRepository.isWatched(canonical.id, videoId = canonical.imdbId).first()
+                    watchProgressRepository.isWatched(item.id, videoId = item.imdbId).first()
                 }.getOrDefault(false)
             }
 
             _state.update { current ->
                 current.copy(
-                    target = canonical,
+                    target = item,
                     originalItemId = item.id,
                     addonBaseUrl = addonBaseUrl.orEmpty(),
                     isInLibrary = initialIsInLibrary,
@@ -119,30 +116,11 @@ class PosterOptionsController @Inject constructor(
                     isWatchedPending = false
                 )
             }
-            targetFlow.value = canonical
+            targetFlow.value = item
         }
     }
 
-    private suspend fun canonicalize(item: MetaPreview): MetaPreview {
-        if (item.id.startsWith("tt", ignoreCase = false)) return item
-        val tmdbNumber = parseContentIds(item.id).tmdb ?: item.id.toIntOrNull() ?: return item
-        val mediaType = if (item.apiType.equals("series", ignoreCase = true) ||
-            item.apiType.equals("tv", ignoreCase = true) ||
-            item.apiType.equals("anime", ignoreCase = true)
-        ) "tv" else "movie"
-        val imdb = runCatching { tmdbService.tmdbToImdb(tmdbNumber, mediaType) }.getOrNull()
-        return if (!imdb.isNullOrBlank()) item.copy(id = imdb) else item
-    }
-
-    private suspend fun ensureCanonical(): MetaPreview? {
-        val current = _state.value.target ?: return null
-        val canonical = canonicalize(current)
-        if (canonical.id != current.id && _state.value.target?.id == current.id) {
-            _state.update { it.copy(target = canonical) }
-            targetFlow.value = canonical
-        }
-        return canonical
-    }
+    private fun ensureCanonical(): MetaPreview? = _state.value.target
 
     fun dismiss() {
         showJob?.cancel()
