@@ -38,9 +38,7 @@ internal fun PlayerRuntimeController.buildMediaSessionMetadata(): MediaMetadata 
     }
 
     // Artwork: prefer poster, fall back to backdrop.
-    val artworkUri = (poster?.takeIf { it.isNotBlank() }
-        ?: backdrop?.takeIf { it.isNotBlank() })
-        ?.let { runCatching { Uri.parse(it) }.getOrNull() }
+    val artworkUri = pickMediaSessionArtwork(poster, backdrop)?.let { runCatching { Uri.parse(it) }.getOrNull() }
 
     return MediaMetadata.Builder()
         .setTitle(displayTitle)
@@ -179,3 +177,7 @@ private fun PlayerRuntimeController.mpvMediaSessionSnapshot(): MpvMediaSessionSn
         speed = _uiState.value.playbackSpeed,
     )
 }
+
+/** Poster first, then backdrop; null when neither is set, so metadata builds without artwork. */
+internal fun pickMediaSessionArtwork(poster: String?, backdrop: String?): String? =
+    poster?.takeIf { it.isNotBlank() } ?: backdrop?.takeIf { it.isNotBlank() }
