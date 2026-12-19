@@ -431,7 +431,6 @@
     <string name="action_none">Нічого</string>
     <string name="action_close">Закрити</string>
 
-
     <string name="playback_loading_overlay">Екран завантаження</string>
     <string name="playback_loading_overlay_sub">Показувати екран завантаження до появи першого кадру відео.</string>
     <string name="playback_pause_overlay">Екран паузи</string>
@@ -751,8 +750,6 @@
     <string name="layout_reset_default">Скинути за замовчуванням</string>
     <string name="layout_custom">Користувацький</string>
 
-
-
     <string name="debrid_disconnect">Відключити</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -895,7 +892,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Потрібна перевірка безпеки.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Потрібна перевірка безпеки.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Налаштуйте адони</string>
     <string name="essential_addon_setup_subtitle">Встановіть один адон для початку стримінгу. Пізніше можна додати ще з розділу Адони.</string>
@@ -954,7 +950,6 @@
     <string name="catalog_order_disabled_on_home">Вимкнено на головному екрані</string>
     <string name="catalog_order_enable">Увімкнути</string>
     <string name="catalog_order_disable">Вимкнути</string>
-
 
     <string name="stream_retry">Повторити</string>
     <string name="stream_no_streams">Потоки не знайдено</string>
@@ -1018,7 +1013,6 @@
     <string name="player_more_aspect_ratio">Співвідношення сторін</string>
     <string name="player_more_open_external">Відкрити у зовнішньому плеєрі</string>
     <string name="player_error_no_stream_url">URL потоку не надано</string>
-
 
     <string name="stream_info_section_source">ДЖЕРЕЛО</string>
     <string name="stream_info_section_file">ФАЙЛ</string>
@@ -1152,7 +1146,6 @@
     <string name="display_mode_refresh">Оновлення</string>
     <string name="display_mode_resolution">Роздільна здатність</string>
 
-
     <string name="search_keyboard_hint">Натисніть «Готово» на клавіатурі для пошуку</string>
     <string name="search_placeholder">Пошук фільмів та серіалів</string>
     <string name="search_start_title">Почніть пошук</string>
@@ -1235,13 +1228,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Вхід за QR</string>
     <string name="auth_qr_code_label">Код: %1$s</string>
     <string name="auth_qr_code_display">Код: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Хто дивиться?</string>
     <string name="profile_selection_subtitle">Оберіть профіль для продовження</string>
@@ -1268,8 +1257,6 @@
     <string name="layout_selection_welcome">Ласкаво просимо до Nuvio</string>
     <string name="layout_selection_subtitle">Оберіть макет вашого головного екрана</string>
     <string name="layout_selection_continue">Продовжити</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Завантаження рейтингів епізоду...</string>
@@ -1316,10 +1303,6 @@
     <string name="settings_rounded_ui">Заокруглений інтерфейс</string>
     <string name="cd_expand_sidebar">Розгорнути бічну панель</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1335,8 +1318,6 @@
     <string name="error_server_ports_unavailable">Не вдалося запустити сервер. Всі порти зайняті.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Невідома помилка</string>
@@ -1738,7 +1719,6 @@
     <string name="library_privacy_friends">Для друзів</string>
     <string name="library_privacy_public">Публічний</string>
 
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Не вдалося оновити бібліотеку</string>
     <string name="detail_error_load_lists_failed">Не вдалося завантажити списки</string>
@@ -1803,13 +1783,11 @@
     <string name="stream_error_detail_addon_request_failed">запит до адона не виконано</string>
     <string name="stream_error_fetch_failed">Не вдалося завантажити потоки</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Не вдалося завантажити списки</string>
     <string name="home_poster_lists_error_update_failed">Не вдалося оновити списки</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Видалено зі списку перегляду</string>
     <string name="watchlist_added">Додано до списку перегляду</string>

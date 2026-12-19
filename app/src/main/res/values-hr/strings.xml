@@ -546,7 +546,6 @@
     <string name="action_back">Natrag</string>
     <string name="action_close">Zatvori</string>
 
-
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Zadani player, interni pogon i rezervna opcija pri pogrešci.</string>
     <string name="playback_section_stream_selection">Odabir streama</string>
@@ -1097,8 +1096,6 @@
     <string name="web_subtitle_font_error">Nije moguće uvesti ovaj font. Odaberi ispravnu .ttf ili .otf datoteku manju od 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Pogreška veze</string>
 
-
-
     <string name="debrid_disconnect">Prekini vezu</string>
 
     <!-- Debrid dijalozi filtara streamova -->
@@ -1281,7 +1278,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Potrebna je sigurnosna provjera.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Potrebna je sigurnosna provjera.</string>
 
-
     <!-- Čarobnjak za osnovno postavljanje dodataka -->
     <string name="essential_addon_setup_title">Postavi dodatke</string>
     <string name="essential_addon_setup_subtitle">Instaliraj jedan dodatak za početak streamanja. Više ih možeš dodati kasnije u Dodacima.</string>
@@ -1354,7 +1350,6 @@
     <string name="catalog_order_pinned">Prikvačeno</string>
     <string name="catalog_order_pinned_to_top">Prikvačeno na vrh</string>
     <string name="catalog_order_pin_to_move_toast">Ukloni prikvačivanje na vrh iz kolekcije za premještanje</string>
-
 
     <string name="stream_retry">Pokušaj ponovno</string>
     <string name="stream_no_streams">Nisu pronađeni streamovi</string>
@@ -1437,7 +1432,6 @@
     <string name="player_more_aspect_ratio">Omjer slike</string>
     <string name="player_more_open_external">Otvori u vanjskom playeru</string>
     <string name="player_error_no_stream_url">Nije naveden URL streama</string>
-
 
     <string name="stream_info_section_source">IZVOR</string>
     <string name="stream_info_section_file">DATOTEKA</string>
@@ -1594,7 +1588,6 @@
     <string name="display_mode_refresh">Osvježavanje</string>
     <string name="display_mode_resolution">Rezolucija</string>
 
-
     <string name="search_keyboard_hint">Pritisni Gotovo na tipkovnici za pretraživanje</string>
     <string name="search_placeholder">Pretraži filmove i serije</string>
     <string name="search_start_title">Započni pretraživanje</string>
@@ -1729,13 +1722,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Prijava putem QR-a</string>
     <string name="auth_qr_code_label">Kôd: %1$s</string>
     <string name="auth_qr_code_display">Kôd: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Tko gleda?</string>
     <string name="profile_selection_subtitle">Odaberi profil za nastavak</string>
@@ -1763,8 +1752,6 @@
     <string name="layout_selection_welcome">Dobrodošli u Nuvio</string>
     <string name="layout_selection_subtitle">Odaberi izgled početnog zaslona</string>
     <string name="layout_selection_continue">Nastavi</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Učitavanje ocjena epizoda...</string>
@@ -1808,7 +1795,6 @@
     <string name="settings_rounded_ui">Zaobljeno sučelje</string>
     <string name="cd_expand_sidebar">Proširi bočnu traku</string>
 
-
     <!-- Pogreške ažuriranja -->
 
     <!-- Pogreške PIN-a profila -->
@@ -1822,7 +1808,6 @@
     <string name="error_server_ports_unavailable">Nije moguće pokrenuti poslužitelj. Svi portovi su zauzeti.</string>
 
     <!-- Pogreške pluginova -->
-
 
     <!-- Opće pogreške -->
     <string name="error_unknown">Nepoznata pogreška</string>
@@ -2325,13 +2310,11 @@
     <string name="stream_error_detail_addon_request_failed">zahtjev prema dodatku nije uspio</string>
     <string name="stream_error_fetch_failed">Dohvaćanje streamova nije uspjelo</string>
 
-
     <!-- Početna: pogreške odabira popisa pri dugom pritisku postera -->
     <string name="home_poster_lists_error_load_failed">Učitavanje popisa nije uspjelo</string>
     <string name="home_poster_lists_error_update_failed">Ažuriranje popisa nije uspjelo</string>
 
     <!-- Odabir profila: poruke PIN sloja -->
-
 
     <string name="watchlist_removed">Uklonjeno s popisa za gledanje</string>
     <string name="watchlist_added">Dodano na popis za gledanje</string>

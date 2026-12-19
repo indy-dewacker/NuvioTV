@@ -55,8 +55,6 @@ internal const val CALENDAR_FETCH_BATCH_SIZE = 6
 private const val TARGETS_SHARE_TIMEOUT_MS = 5_000L
 private const val SOURCE_WAIT_MS = 15_000L
 
-internal fun calendarCacheKey(profileId: Int): String = "local_p$profileId"
-
 @OptIn(ExperimentalCoroutinesApi::class)
 @Singleton
 class CalendarRepository @Inject constructor(
@@ -93,7 +91,7 @@ class CalendarRepository @Inject constructor(
      * A snapshot saved earlier under a signed-in `<userId>_p<profileId>` key is not migrated.
      */
     private val cacheKey: Flow<String> = profileManager.activeProfileId
-        .map { profileId -> calendarCacheKey(profileId) }
+        .map { profileId -> "local_p$profileId" }
         .distinctUntilChanged()
 
     private val snapshots: Flow<CalendarSnapshot> = cacheKey.flatMapLatest { key ->

@@ -314,7 +314,6 @@
     <string name="action_back">Назад</string>
     <string name="action_close">Закрыть</string>
 
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Экран загрузки</string>
     <string name="playback_loading_overlay_sub">Показывать экран загрузки до появления первого кадра видео.</string>
@@ -603,7 +602,6 @@
     <string name="layout_reset_default">Сбросить по умолчанию</string>
     <string name="layout_custom">Пользовательский</string>
 
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Пропуск в аниме (Anime Skip)</string>
     <string name="animeskip_subtitle">Настройте свой Client ID от Anime Skip для пропуска интро/аутро</string>
@@ -648,7 +646,6 @@
     <string name="tmdb_collections_subtitle">Коллекции фильмов TMDB в порядке выхода</string>
 
     <string name="tmdb_language_dialog_title">Язык TMDB</string>
-
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Отладка</string>
@@ -737,7 +734,6 @@
     <string name="profile_pin_unlock_subtitle">Введите 4-значный PIN-код для продолжения.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Требуется проверка безопасности.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Требуется проверка безопасности.</string>
-
 
     <!-- AddonManagerScreen -->
     <string name="addon_title">Аддоны</string>
@@ -1101,7 +1097,6 @@
     <string name="layout_selection_continue">Продолжить</string>
 
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Загрузка рейтингов эпизода...</string>
@@ -1150,8 +1145,6 @@
     <string name="watchlist_added">Добавлено в список просмотра</string>
     <string name="watchlist_removed">Удалено из списка просмотра</string>
 
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1173,7 +1166,6 @@
     <string name="error_server_ports_unavailable">Не удалось запустить сервер. Все порты заняты.</string>
 
     <!-- Plugin errors -->
-
 
     <!-- Account errors -->
 

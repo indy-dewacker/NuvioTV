@@ -1334,7 +1334,6 @@
     <string name="layout_selection_welcome">Mirë se vini në Nuvio</string>
     <string name="layout_selection_subtitle">Zgjidh paraqitjen e ekranit kryesor</string>
     <string name="layout_selection_continue">Vazhdo</string>
-    <!-- AccountScreen -->
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Duke ngarkuar vlerësimet e episodeve...</string>
     <string name="ratings_unavailable">Vlerësimet e episodeve nuk janë të disponueshme.</string>
@@ -1373,7 +1372,6 @@
     <string name="action_select">Zgjidh</string>
     <string name="settings_rounded_ui">Ndërfaqe e rrumbullakosur</string>
     <string name="cd_expand_sidebar">Zgjero shiritin anësor</string>
-    <!-- Profile PIN errors -->
     <!-- Account Screen -->
     <!-- Sync screens -->
     <!-- Search -->

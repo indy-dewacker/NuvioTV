@@ -181,7 +181,6 @@ import com.nuvio.tv.ui.theme.NuvioStrokes
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.accentBrush
-import com.nuvio.tv.ui.theme.brandWordmarkResource
 import com.nuvio.tv.ui.util.LocalFastHorizontalNavigationEnabled
 import com.nuvio.tv.ui.util.LocalRecompositionHighlighterEnabled
 import com.nuvio.tv.ui.util.rememberDrawerItemFocusRequesters
@@ -206,8 +205,7 @@ val LocalRootContentInset = compositionLocalOf { 0.dp }
 val LocalContentFocusRequester = compositionLocalOf { FocusRequester.Default }
 
 data class SplashBackground(
-    val profileColorHex: String? = null,
-    val brandWordmarkRes: Int? = null
+    val profileColorHex: String? = null
 )
 val LocalSplashBackground = compositionLocalOf { SplashBackground() }
 
@@ -361,7 +359,6 @@ open class MainActivity : ComponentActivity() {
             // Overrides splash background with the currently focused profile
             // so the splash matches the profile selection background.
             var focusedSplashColor by remember { mutableStateOf<String?>(null) }
-            var focusedSplashTheme by remember { mutableStateOf<AppTheme?>(null) }
             val context = LocalContext.current
 
             val activeProfileId by profileManager.activeProfileId.collectAsState()
@@ -510,7 +507,7 @@ open class MainActivity : ComponentActivity() {
                 }
                 val highlighterEnabled = BuildConfig.IS_DEBUG_BUILD && mainUiPrefs.composeHighlighterEnabled
                 com.nuvio.tv.ui.util.RecompositionHighlighterFlag.enabled = highlighterEnabled
-                // Cache the splash colour and theme in SharedPreferences so the splash
+                // Cache the splash colour in SharedPreferences so the splash
                 // can show them on cold start when "remember last profile" skips the
                 // profile selection screen.
                 val splashPrefs = remember {
@@ -518,31 +515,17 @@ open class MainActivity : ComponentActivity() {
                 }
                 val splashPreferencesReady = mainUiPrefs.hasChosenLayout != null && mainUiPrefs.experienceModeLoaded
                 val splashBackground = remember(
-                    activeProfile, activeProfileId, focusedSplashColor,
-                    focusedSplashTheme, splashPreferencesReady, mainUiPrefs.theme
+                    activeProfile, activeProfileId, focusedSplashColor, splashPreferencesReady
                 ) {
                     val colorHex = activeProfile?.avatarColorHex
                     if (splashPreferencesReady && colorHex != null) {
                         splashPrefs.edit().putString("color_$activeProfileId", colorHex).apply()
                     }
-                    val activeTheme = mainUiPrefs.theme
-                    if (splashPreferencesReady && activeTheme != AppTheme.WHITE) {
-                        splashPrefs.edit().putString("theme_$activeProfileId", activeTheme.name).apply()
-                    } else if (splashPreferencesReady) {
-                        splashPrefs.edit().remove("theme_$activeProfileId").apply()
-                    }
                     // Fall back to cached values only on cold start (no focused override)
                     val hasFocusedOverride = focusedSplashColor != null
                     val fallbackColor = if (colorHex == null && !hasFocusedOverride) splashPrefs.getString("color_$activeProfileId", null) else null
-                    // Resolve branded logo: focused theme (profile screen) > active theme > cached theme > default
-                    val resolvedTheme = focusedSplashTheme
-                        ?: activeTheme.takeIf { splashPreferencesReady }
-                        ?: splashPrefs.getString("theme_$activeProfileId", null)
-                            ?.let { name -> AppTheme.entries.firstOrNull { it.name == name } }
-                        ?: AppTheme.WHITE
                     SplashBackground(
-                        profileColorHex = if (hasFocusedOverride) focusedSplashColor else (colorHex ?: fallbackColor),
-                        brandWordmarkRes = resolvedTheme.brandWordmarkResource
+                        profileColorHex = if (hasFocusedOverride) focusedSplashColor else (colorHex ?: fallbackColor)
                     )
                 }
                 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -619,11 +602,6 @@ open class MainActivity : ComponentActivity() {
                             onProfileFocusChanged = { colorHex ->
                                 if (!splashTriggered) {
                                     focusedSplashColor = colorHex
-                                }
-                            },
-                            onProfileThemeFocused = { theme ->
-                                if (!splashTriggered) {
-                                    focusedSplashTheme = theme
                                 }
                             },
                             onProfileSelected = {
@@ -990,7 +968,6 @@ open class MainActivity : ComponentActivity() {
                         splashTriggered = false
                         profileSwitchedManually = true
                         focusedSplashColor = null
-                        focusedSplashTheme = null
                         hasSelectedProfileThisSession = false
                     }
                     Box(modifier = Modifier.fillMaxSize()) {
@@ -1086,13 +1063,11 @@ open class MainActivity : ComponentActivity() {
                     LaunchedEffect(splashAlpha, startupDestination) {
                         if (splashAlpha == 0f && startupDestination != StartupDestination.ProfileSelection) {
                             focusedSplashColor = null
-                            focusedSplashTheme = null
                         }
                     }
                     if (splashAlpha > 0f) {
                         com.nuvio.tv.ui.components.StartupSplashScreen(
                             profileColorHex = splashBackground.profileColorHex,
-                            brandWordmarkRes = splashBackground.brandWordmarkRes,
                             modifier = Modifier.graphicsLayer { alpha = splashAlpha }
                         )
                     }

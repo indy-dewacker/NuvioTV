@@ -1115,8 +1115,6 @@
     <string name="web_subtitle_font_error">Uvoz ovog fonta nije uspeo. Izaberite ispravan .ttf ili .otf fajl manji od 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Greška u povezivanju</string>
 
-
-
     <string name="debrid_disconnect">Prekini vezu</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1299,7 +1297,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Zahteva se bezbednosna provera.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Zahteva se bezbednosna provera.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Podesite dodatke</string>
     <string name="essential_addon_setup_subtitle">Instalirajte jedan dodatak da biste započeli strimovanje. Kasnije možete dodati još iz odeljka Dodaci.</string>
@@ -1372,7 +1369,6 @@
     <string name="catalog_order_pinned">Zakačeno</string>
     <string name="catalog_order_pinned_to_top">Zakačeno na vrh</string>
     <string name="catalog_order_pin_to_move_toast">Uklonite kačenje na vrh iz kolekcije da biste je pomerili</string>
-
 
     <string name="stream_retry">Pokušaj ponovo</string>
     <string name="stream_no_streams">Nisu pronađeni strimovi</string>
@@ -1455,7 +1451,6 @@
     <string name="player_more_aspect_ratio">Odnos stranica (Aspect Ratio)</string>
     <string name="player_more_open_external">Otvori u spoljnom plejeru</string>
     <string name="player_error_no_stream_url">Nije naveden URL strima</string>
-
 
     <string name="stream_info_section_source">IZVOR</string>
     <string name="stream_info_section_file">FAJL</string>
@@ -1613,7 +1608,6 @@
     <string name="display_mode_refresh">Osvežavanje</string>
     <string name="display_mode_resolution">Rezolucija</string>
 
-
     <string name="search_keyboard_hint">Pritisnite Gotovo na tastaturi za pretragu</string>
     <string name="search_placeholder">Pretraži filmove i serije</string>
     <string name="search_start_title">Započnite pretragu</string>
@@ -1748,13 +1742,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Prijava pomoću QR koda</string>
     <string name="auth_qr_code_label">Kod: %1$s</string>
     <string name="auth_qr_code_display">Kod: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Ko gleda?</string>
     <string name="profile_selection_subtitle">Izaberite profil da biste nastavili</string>
@@ -1782,8 +1772,6 @@
     <string name="layout_selection_welcome">Dobro došli u Nuvio</string>
     <string name="layout_selection_subtitle">Izaberite raspored početnog ekrana</string>
     <string name="layout_selection_continue">Nastavi</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Učitavanje ocena epizoda...</string>
@@ -1831,10 +1819,6 @@
     <string name="settings_rounded_ui">Zaobljeni interfejs</string>
     <string name="cd_expand_sidebar">Proširi bočnu traku</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1850,8 +1834,6 @@
     <string name="error_server_ports_unavailable">Nije moguće pokrenuti server. Svi portovi su u upotrebi.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Nepoznata greška</string>
@@ -2358,13 +2340,11 @@
     <string name="stream_error_detail_addon_request_failed">zahtev prema dodatku nije uspeo</string>
     <string name="stream_error_fetch_failed">Preuzimanje strimova nije uspelo</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Učitavanje lista nije uspelo</string>
     <string name="home_poster_lists_error_update_failed">Ažuriranje lista nije uspelo</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Uklonjeno sa liste za gledanje</string>
     <string name="watchlist_added">Dodato na listu za gledanje</string>

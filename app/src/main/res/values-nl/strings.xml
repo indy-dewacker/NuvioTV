@@ -1074,8 +1074,6 @@
     <string name="web_subtitle_font_error">Kon dit lettertype niet importeren. Kies een geldig .ttf- of .otf-bestand kleiner dan 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Verbindingsfout</string>
 
-
-
     <string name="debrid_disconnect">Loskoppelen</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1258,7 +1256,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Beveiligingscontrole vereist.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Beveiligingscontrole vereist.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Add-ons instellen</string>
     <string name="essential_addon_setup_subtitle">Installeer één add-on om te beginnen met streamen. Je kunt er later meer toevoegen via Add-ons.</string>
@@ -1331,7 +1328,6 @@
     <string name="catalog_order_pinned">Vastgezet</string>
     <string name="catalog_order_pinned_to_top">Bovenaan vastgezet</string>
     <string name="catalog_order_pin_to_move_toast">Maak de collectie los van bovenaan om deze te verplaatsen</string>
-
 
     <string name="stream_retry">Opnieuw proberen</string>
     <string name="stream_no_streams">Geen streams gevonden</string>
@@ -1413,7 +1409,6 @@
     <string name="player_more_aspect_ratio">Beeldverhouding</string>
     <string name="player_more_open_external">Openen in externe speler</string>
     <string name="player_error_no_stream_url">Geen stream-URL opgegeven</string>
-
 
     <string name="stream_info_section_source">BRON</string>
     <string name="stream_info_section_file">BESTAND</string>
@@ -1570,7 +1565,6 @@
     <string name="display_mode_refresh">Vernieuwen</string>
     <string name="display_mode_resolution">Resolutie</string>
 
-
     <string name="search_keyboard_hint">Druk op Gereed op het toetsenbord om te zoeken</string>
     <string name="search_placeholder">Zoek films &amp; series</string>
     <string name="search_start_title">Begin met zoeken</string>
@@ -1684,13 +1678,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Aanmelden met QR</string>
     <string name="auth_qr_code_label">Code: %1$s</string>
     <string name="auth_qr_code_display">Code: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Wie kijkt er?</string>
     <string name="profile_selection_subtitle">Selecteer een profiel om verder te gaan</string>
@@ -1718,8 +1708,6 @@
     <string name="layout_selection_welcome">Welkom bij Nuvio</string>
     <string name="layout_selection_subtitle">Kies je startschermindeling</string>
     <string name="layout_selection_continue">Doorgaan</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Afleveringsbeoordelingen laden\u2026</string>
@@ -1766,10 +1754,6 @@
     <string name="settings_rounded_ui">Afgeronde UI</string>
     <string name="cd_expand_sidebar">Zijbalk uitvouwen</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1785,8 +1769,6 @@
     <string name="error_server_ports_unavailable">Kon de server niet starten. Alle poorten zijn in gebruik.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Onbekende fout</string>
@@ -2293,13 +2275,11 @@
     <string name="stream_error_detail_addon_request_failed">het verzoek aan de add-on is mislukt</string>
     <string name="stream_error_fetch_failed">Kon de streams niet ophalen</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Kon de lijsten niet laden</string>
     <string name="home_poster_lists_error_update_failed">Kon de lijsten niet bijwerken</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Verwijderd uit de kijklijst</string>
     <string name="watchlist_added">Toegevoegd aan de kijklijst</string>

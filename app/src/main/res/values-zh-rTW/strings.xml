@@ -496,7 +496,6 @@
     <string name="action_back">返回</string>
     <string name="action_close">關閉</string>
 
-
     <string name="playback_loading_overlay">載入覆蓋層</string>
     <string name="playback_loading_overlay_sub">在出現第一個影片畫面之前顯示載入畫面。</string>
     <string name="playback_pause_overlay">暫停覆蓋層</string>
@@ -915,8 +914,6 @@
     <string name="web_custom_poster_loading">載入中…</string>
     <string name="web_custom_poster_placeholders_info">佔位符：{id} 傳遞所有內容 ID。{imdb_id}、{tmdb_id}、{tvdb_id}、{kitsu_id} 針對單一 ID 類型 - 如果不可用，則保留原始海報。{imdb_id|tmdb_id|kitsu_id} 宣告支援的 ID 類型 - 使用匹配的那個，否則保留原始海報。新增 ? 使佔位符變為可選，解析為空而非跳過：{imdb_id?}。其他佔位符：{id_type}、{typed_id}、{type}、{shape}。</string>
 
-
-
     <string name="debrid_disconnect">中斷連線</string>
 
     <!-- Debrid 串流過濾對話框 -->
@@ -1092,7 +1089,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">需要安全驗證。</string>
     <string name="profile_pin_overlay_remove_verify_kicker">需要安全驗證。</string>
 
-
     <!-- 基礎擴充套件設定精靈 -->
     <string name="essential_addon_setup_title">設定擴充套件</string>
     <string name="essential_addon_setup_subtitle">安裝一個擴充套件即可開始串流。您之後可以從「擴充套件」新增更多。</string>
@@ -1155,7 +1151,6 @@
     <string name="catalog_order_disabled_on_home">已在首頁停用</string>
     <string name="catalog_order_enable">啟用</string>
     <string name="catalog_order_disable">停用</string>
-
 
     <string name="stream_retry">重試</string>
     <string name="stream_no_streams">找不到串流</string>
@@ -1233,7 +1228,6 @@
     <string name="player_more_aspect_ratio">畫面比例</string>
     <string name="player_more_open_external">在外部播放器中開啟</string>
     <string name="player_error_no_stream_url">未提供串流網址</string>
-
 
     <string name="stream_info_section_source">來源</string>
     <string name="stream_info_section_file">檔案</string>
@@ -1379,7 +1373,6 @@
     <string name="display_mode_refresh">更新率</string>
     <string name="display_mode_resolution">解析度</string>
 
-
     <string name="search_keyboard_hint">按下鍵盤上的「完成」以搜尋</string>
     <string name="search_placeholder">搜尋電影與影集</string>
     <string name="search_start_title">開始搜尋</string>
@@ -1488,13 +1481,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">使用 QR 碼登入</string>
     <string name="auth_qr_code_label">代碼：%1$s</string>
     <string name="auth_qr_code_display">代碼：%1$s</string>
-
-
-
 
     <string name="profile_selection_title">誰在觀看？</string>
     <string name="profile_selection_subtitle">選擇個人資料以繼續</string>
@@ -1521,8 +1510,6 @@
     <string name="layout_selection_welcome">歡迎使用 Nuvio</string>
     <string name="layout_selection_subtitle">選擇您的首頁畫面佈局</string>
     <string name="layout_selection_continue">繼續</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">正在載入集數評分…</string>
@@ -1569,7 +1556,6 @@
     <string name="settings_rounded_ui">圓角 UI</string>
     <string name="cd_expand_sidebar">展開側邊欄</string>
 
-
     <!-- 更新流程錯誤 -->
 
     <!-- 個人資料 PIN 錯誤 -->
@@ -1589,8 +1575,6 @@
     <string name="error_server_ports_unavailable">無法啟動伺服器。所有連接埠皆被佔用。</string>
 
     <!-- 外掛錯誤 -->
-
-
 
     <!-- 一般錯誤 -->
     <string name="error_unknown">未知錯誤</string>
@@ -2074,13 +2058,11 @@
     <string name="stream_error_detail_addon_request_failed">擴充套件請求失敗</string>
     <string name="stream_error_fetch_failed">擷取串流失敗</string>
 
-
     <!-- 首頁：海報長按清單選擇器錯誤 -->
     <string name="home_poster_lists_error_load_failed">載入清單失敗</string>
     <string name="home_poster_lists_error_update_failed">更新清單失敗</string>
 
     <!-- 個人資料選擇：PIN 覆蓋層訊息 -->
-
 
     <string name="watchlist_removed">已從觀看清單移除</string>
     <string name="watchlist_added">已新增至觀看清單</string>

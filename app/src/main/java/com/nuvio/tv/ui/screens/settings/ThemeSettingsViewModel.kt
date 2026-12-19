@@ -21,7 +21,6 @@ import javax.inject.Inject
 data class ThemeSettingsUiState(
     val themesLoaded: Boolean = false,
     val selectedTheme: AppTheme = AppTheme.WHITE,
-    val availableThemes: List<AppTheme> = AppTheme.pickerOrder,
     val selectedFont: AppFont = AppFont.INTER,
     val availableFonts: List<AppFont> = AppFont.entries.toList(),
     val amoledMode: Boolean = false,

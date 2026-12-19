@@ -512,7 +512,6 @@
     <string name="action_back">Voltar</string>
     <string name="action_close">Fechar</string>
 
-
     <string name="playback_section_player_title">Reprodutor</string>
     <string name="playback_section_player_title_desc">Reprodutor padrão, mecanismo interno e alternativa em caso de erro.</string>
     <string name="playback_section_stream_selection">Seleção de fonte</string>
@@ -1009,8 +1008,6 @@
     <string name="web_custom_poster_loading">Carregando…</string>
     <string name="web_custom_poster_placeholders_info">Espaços: {id} envia todos os IDs do conteúdo. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} miram um único tipo de ID - se indisponível, o pôster original é mantido. {imdb_id|tmdb_id|kitsu_id} declara os tipos de ID aceitos - o correspondente é usado, ou o pôster original é mantido. Adicione ? para tornar um espaço opcional, resolvendo como vazio em vez de pular: {imdb_id?}. Outros espaços: {id_type}, {typed_id}, {type}, {shape}.</string>
 
-
-
     <string name="debrid_disconnect">Desconectar</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1191,7 +1188,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Verificação de segurança necessária.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Verificação de segurança necessária.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Configurar addon</string>
     <string name="essential_addon_setup_subtitle">Instale um addon para começar a assistir. Você pode adicionar mais depois em Addons.</string>
@@ -1254,7 +1250,6 @@
     <string name="catalog_order_disabled_on_home">Oculto na Tela inicial</string>
     <string name="catalog_order_enable">Ativar</string>
     <string name="catalog_order_disable">Ocultar</string>
-
 
     <string name="stream_retry">Tentar novamente</string>
     <string name="stream_no_streams">Nenhuma fonte encontrada</string>
@@ -1336,7 +1331,6 @@
     <string name="player_more_aspect_ratio">Proporção</string>
     <string name="player_more_open_external">Abrir em Player Externo</string>
     <string name="player_error_no_stream_url">Nenhum link de vídeo fornecido</string>
-
 
     <string name="stream_info_section_source">FONTE</string>
     <string name="stream_info_section_file">ARQUIVO</string>
@@ -1491,7 +1485,6 @@
     <string name="display_mode_refresh">Taxa de atualização</string>
     <string name="display_mode_resolution">Resolução</string>
 
-
     <string name="search_keyboard_hint">Pressione "Concluir" no teclado para pesquisar</string>
     <string name="search_placeholder">Buscar filmes e séries</string>
     <string name="search_start_title">Comece a pesquisar</string>
@@ -1603,13 +1596,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Entrar com QR Code</string>
     <string name="auth_qr_code_label">Código: %1$s</string>
     <string name="auth_qr_code_display">Código: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Quem está assistindo?</string>
     <string name="profile_selection_subtitle">Selecione um perfil para continuar</string>
@@ -1636,8 +1625,6 @@
     <string name="layout_selection_welcome">Bem-vindo ao Nuvio</string>
     <string name="layout_selection_subtitle">Escolha o layout da sua tela inicial</string>
     <string name="layout_selection_continue">Continuar</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Carregando avaliações…</string>
@@ -1684,10 +1671,6 @@
     <string name="settings_rounded_ui">Interface Arredondada</string>
     <string name="cd_expand_sidebar">Expandir menu lateral</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1703,8 +1686,6 @@
     <string name="error_server_ports_unavailable">Não foi possível iniciar o servidor. Todas as portas estão em uso.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Erro desconhecido</string>
@@ -2199,13 +2180,11 @@
     <string name="stream_error_detail_addon_request_failed">requisição ao addon falhou</string>
     <string name="stream_error_fetch_failed">Falha ao buscar fontes</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Falha ao carregar listas</string>
     <string name="home_poster_lists_error_update_failed">Falha ao atualizar listas</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Removido da Minha Lista</string>
     <string name="watchlist_added">Adicionado à Minha Lista</string>

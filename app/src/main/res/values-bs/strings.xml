@@ -281,7 +281,6 @@
     <string name="action_none">Ništa</string>
     <string name="action_close">Zatvori</string>
 
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Ekran Učitavanja</string>
     <string name="playback_loading_overlay_sub">Prikaži ekran za učitavanje dok se ne pojavi prva slika videa.</string>
@@ -514,7 +513,6 @@
     <string name="layout_reset_default">Vrati na Zadano</string>
     <string name="layout_custom">Prilagođeno</string>
 
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Konfiguriši svoj Anime Skip Client ID za preskakanje anime uvoda/odjave</string>
@@ -559,7 +557,6 @@
     <string name="tmdb_collections_subtitle">TMDB filmske kolekcije po redoslijedu izlaska</string>
 
     <string name="tmdb_language_dialog_title">TMDB Jezik</string>
-
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Debug</string>
@@ -943,8 +940,6 @@
 
     <!-- UpdatePromptDialog -->
 
-    <!-- AccountScreen -->
-
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Učitavanje ocjena epizoda...</string>
     <string name="ratings_unavailable">Ocjene epizoda nisu dostupne.</string>
@@ -992,8 +987,6 @@
     <string name="watchlist_added">Dodano na watchlistu</string>
     <string name="watchlist_removed">Uklonjeno sa watchlist-e</string>
 
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1015,7 +1008,6 @@
     <string name="error_server_ports_unavailable">Nije moguće pokrenuti server. Svi portovi su u upotrebi.</string>
 
     <!-- Plugin errors -->
-
 
     <!-- Account errors -->
 

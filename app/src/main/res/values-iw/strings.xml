@@ -546,7 +546,6 @@
     <string name="action_back">חזרה</string>
     <string name="action_close">סגירה</string>
 
-
     <string name="playback_section_player_title">נגן</string>
     <string name="playback_section_player_title_desc">נגן ברירת מחדל, מנוע פנימי וחלופה במקרה שגיאה.</string>
     <string name="playback_section_stream_selection">בחירת מקור</string>
@@ -1111,7 +1110,6 @@
     <string name="web_subtitle_font_added">נוסף לטלוויזיה שלך</string>
     <string name="web_subtitle_font_error">לא ניתן היה לייבא את הגופן הזה. יש לבחור קובץ TTF או OTF תקין בגודל של עד 10 MB.</string>
     <string name="web_subtitle_font_connection_error">שגיאת חיבור</string>
-
 
     <string name="debrid_disconnect">ניתוק</string>
 
@@ -1739,13 +1737,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">התחברות עם קוד QR</string>
     <string name="auth_qr_code_label">קוד: %1$s</string>
     <string name="auth_qr_code_display">קוד: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">מי צופה?</string>
     <string name="profile_selection_subtitle">בחירת פרופיל להמשך</string>
@@ -1773,8 +1767,6 @@
     <string name="layout_selection_welcome">ברוכים הבאים ל-Nuvio</string>
     <string name="layout_selection_subtitle">בחירת פריסת מסך הבית</string>
     <string name="layout_selection_continue">המשך</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">טוען דירוגי פרקים…</string>
@@ -1822,10 +1814,6 @@
     <string name="settings_rounded_ui">ממשק מעוגל</string>
     <string name="cd_expand_sidebar">הרחבת סרגל צד</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1841,8 +1829,6 @@
     <string name="error_server_ports_unavailable">לא ניתן היה להפעיל את השרת. כל היציאות בשימוש.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">שגיאה לא ידועה</string>
@@ -2349,13 +2335,11 @@
     <string name="stream_error_detail_addon_request_failed">בקשת התוסף נכשלה</string>
     <string name="stream_error_fetch_failed">משיכת המקורות נכשלה</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">טעינת הרשימות נכשלה</string>
     <string name="home_poster_lists_error_update_failed">עדכון הרשימות נכשל</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">הוסר מרשימת צפייה</string>
     <string name="watchlist_added">התווסף לרשימת צפייה</string>

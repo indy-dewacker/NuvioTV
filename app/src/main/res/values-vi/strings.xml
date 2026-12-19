@@ -543,7 +543,6 @@
     <string name="action_back">Quay lại</string>
     <string name="action_close">Đóng</string>
 
-
     <string name="playback_section_player_title">Trình phát</string>
     <string name="playback_section_player_title_desc">Trình phát mặc định, lõi bên trong và xử lý khi có lỗi.</string>
     <string name="playback_section_stream_selection">Lựa chọn luồng</string>
@@ -1118,8 +1117,6 @@
     <string name="web_subtitle_font_error">Không thể nhập phông chữ này. Chọn tệp .ttf hoặc .otf hợp lệ có dung lượng dưới 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Lỗi kết nối</string>
 
-
-
     <string name="debrid_disconnect">Ngắt kết nối</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1302,7 +1299,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Yêu cầu kiểm tra bảo mật.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Yêu cầu kiểm tra bảo mật.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Thiết lập tiện ích</string>
     <string name="essential_addon_setup_subtitle">Cài đặt một tiện ích để bắt đầu phát luồng. Bạn có thể thêm các tiện ích khác sau trong mục Tiện ích.</string>
@@ -1375,7 +1371,6 @@
     <string name="catalog_order_pinned">Đã ghim</string>
     <string name="catalog_order_pinned_to_top">Đã ghim lên đầu</string>
     <string name="catalog_order_pin_to_move_toast">Bỏ ghim lên đầu khỏi bộ sưu tập để di chuyển</string>
-
 
     <string name="stream_retry">Thử lại</string>
     <string name="stream_no_streams">Không tìm thấy luồng</string>
@@ -1459,7 +1454,6 @@
     <string name="player_more_aspect_ratio">Tỉ lệ khung hình</string>
     <string name="player_more_open_external">Mở bằng trình phát bên ngoài</string>
     <string name="player_error_no_stream_url">Chưa cung cấp URL luồng phát</string>
-
 
     <string name="stream_info_section_source">NGUỒN</string>
     <string name="stream_info_section_file">TỆP</string>
@@ -1617,7 +1611,6 @@
     <string name="display_mode_refresh">Làm mới</string>
     <string name="display_mode_resolution">Độ phân giải</string>
 
-
     <string name="search_keyboard_hint">Nhấn Xong trên bàn phím để tìm kiếm</string>
     <string name="search_placeholder">Tìm kiếm phim &amp; loạt phim</string>
     <string name="search_start_title">Bắt đầu tìm kiếm</string>
@@ -1751,13 +1744,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Đăng nhập bằng QR</string>
     <string name="auth_qr_code_label">Mã: %1$s</string>
     <string name="auth_qr_code_display">Mã: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Ai đang xem?</string>
     <string name="profile_selection_subtitle">Chọn hồ sơ để tiếp tục</string>
@@ -1785,8 +1774,6 @@
     <string name="layout_selection_welcome">Chào mừng đến Nuvio</string>
     <string name="layout_selection_subtitle">Chọn bố cục màn hình chính</string>
     <string name="layout_selection_continue">Tiếp tục</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Đang tải điểm đánh giá các tập phim...</string>
@@ -1834,10 +1821,6 @@
     <string name="settings_rounded_ui">Giao diện bo góc</string>
     <string name="cd_expand_sidebar">Mở rộng thanh bên</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1853,8 +1836,6 @@
     <string name="error_server_ports_unavailable">Không thể khởi động máy chủ. Tất cả các cổng đều đang được sử dụng.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Lỗi không xác định</string>
@@ -2361,13 +2342,11 @@
     <string name="stream_error_detail_addon_request_failed">yêu cầu của tiện ích đã thất bại</string>
     <string name="stream_error_fetch_failed">Không thể tải các luồng phát</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Không thể tải danh sách</string>
     <string name="home_poster_lists_error_update_failed">Không thể cập nhật danh sách</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Đã xóa khỏi danh sách theo dõi</string>
     <string name="watchlist_added">Đã thêm vào danh sách theo dõi</string>

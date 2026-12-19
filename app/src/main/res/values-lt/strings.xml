@@ -193,7 +193,6 @@
     <string name="action_none">Nėra</string>
     <string name="action_close">Uždaryti</string>
 
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Įkėlimo perdanga</string>
     <string name="playback_loading_overlay_sub">Rodyti įkėlimo ekraną, kol pasirodys pirmas vaizdo kadras.</string>
@@ -399,8 +398,6 @@
     <string name="layout_reset_default">Atkurti numatytuosius</string>
     <string name="layout_custom">Pasirinktinis</string>
 
-
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime praleidimas (Anime Skip)</string>
     <string name="animeskip_subtitle">Sukonfigūruokite savo „Anime Skip“ kliento ID įžangų ir pabaigų praleidimui</string>
@@ -441,7 +438,6 @@
     <string name="tmdb_collections_subtitle">TMDB filmų kolekcijos išleidimo tvarka</string>
 
     <string name="tmdb_language_dialog_title">TMDB kalba</string>
-
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Derinimas (Debug)</string>
@@ -484,7 +480,6 @@
     <string name="profile_cancel">Atšaukti</string>
     <string name="profile_save">Išsaugoti</string>
 
-
     <!-- AddonManagerScreen -->
     <string name="addon_title">Priedai</string>
     <string name="addon_readonly_notice">Naudojami pagrindinio profilio priedai, jų keisti negalima</string>
@@ -519,7 +514,6 @@
     <string name="catalog_order_disabled_on_home">Išjungta pradiniame ekrane</string>
     <string name="catalog_order_enable">Įjungti</string>
     <string name="catalog_order_disable">Išjungti</string>
-
 
     <!-- StreamScreen -->
     <string name="stream_retry">Bandyti dar kartą</string>
@@ -636,7 +630,6 @@
     <string name="display_mode_refresh">Atnaujinimas (Refresh)</string>
     <string name="display_mode_resolution">Skiriamoji geba</string>
 
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">Naudokite klaviatūrą paieškai</string>
     <string name="search_placeholder">Ieškoti filmų ir serialų</string>
@@ -716,7 +709,6 @@
     <string name="layout_selection_continue">Tęsti</string>
 
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Įkeliami įvertinimai…</string>

@@ -512,7 +512,6 @@
     <string name="action_back">戻る</string>
     <string name="action_close">閉じる</string>
 
-
     <string name="playback_section_player_title">プレーヤー</string>
     <string name="playback_section_player_title_desc">デフォルトプレーヤー、内部エンジン、エラーフォールバック。</string>
     <string name="playback_section_stream_selection">ストリーム選択</string>
@@ -1011,8 +1010,6 @@
     <string name="web_custom_poster_loading">読み込み中…</string>
     <string name="web_custom_poster_placeholders_info">プレースホルダー: {id}はすべてのコンテンツIDを渡します。{imdb_id}、{tmdb_id}、{tvdb_id}、{kitsu_id}は単一のIDタイプを対象とします - 利用できない場合は元のポスターが保持されます。{imdb_id|tmdb_id|kitsu_id}はサポートするIDタイプを宣言します - 一致するものが使用されるか、元のポスターが保持されます。プレースホルダーをオプションにするには ? を追加します(スキップする代わりに空に解決されます): {imdb_id?}。その他のプレースホルダー: {id_type}、{typed_id}、{type}、{shape}。</string>
 
-    
-
     <string name="debrid_disconnect">切断</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1193,7 +1190,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">セキュリティ確認が必要です</string>
     <string name="profile_pin_overlay_remove_verify_kicker">セキュリティ確認が必要です</string>
 
-    
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">アドオンをセットアップ</string>
     <string name="essential_addon_setup_subtitle">ストリーミングを開始するにはアドオンを1つインストールしてください。後でアドオンから追加できます。</string>
@@ -1257,7 +1253,6 @@
     <string name="catalog_order_enable">有効にする</string>
     <string name="catalog_order_disable">無効にする</string>
 
-    
     <string name="stream_retry">再試行</string>
     <string name="stream_no_streams">ストリームが見つかりません</string>
     <string name="stream_no_streams_hint">より多くのアドオンをインストールしてストリームを見つけてみてください</string>
@@ -1339,7 +1334,6 @@
     <string name="player_more_open_external">外部プレーヤーで開く</string>
     <string name="player_error_no_stream_url">ストリームURLが指定されていません</string>
 
-    
     <string name="stream_info_section_source">SOURCE</string>
     <string name="stream_info_section_file">FILE</string>
     <string name="stream_info_section_video">VIDEO</string>
@@ -1493,7 +1487,6 @@
     <string name="display_mode_refresh">更新</string>
     <string name="display_mode_resolution">解像度</string>
 
-    
     <string name="search_keyboard_hint">検索するにはキーボードの完了を押してください</string>
     <string name="search_placeholder">映画とシリーズを検索</string>
     <string name="search_start_title">検索を始める</string>
@@ -1605,13 +1598,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">QRでサインイン</string>
     <string name="auth_qr_code_label">コード: %1$s</string>
     <string name="auth_qr_code_display">コード: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">誰が視聴しますか？</string>
     <string name="profile_selection_subtitle">続けるプロフィールを選択</string>
@@ -1638,8 +1627,6 @@
     <string name="layout_selection_welcome">Nuvioへようこそ</string>
     <string name="layout_selection_subtitle">ホーム画面のレイアウトを選択</string>
     <string name="layout_selection_continue">続ける</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">エピソード評価を読み込み中...</string>
@@ -1686,10 +1673,6 @@
     <string name="settings_rounded_ui">丸みのあるUI</string>
     <string name="cd_expand_sidebar">サイドバーを展開</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1705,8 +1688,6 @@
     <string name="error_server_ports_unavailable">サーバーを起動できませんでした。すべてのポートが使用中です。</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">不明なエラー</string>
@@ -2201,13 +2182,11 @@
     <string name="stream_error_detail_addon_request_failed">アドオンリクエストに失敗しました</string>
     <string name="stream_error_fetch_failed">ストリームの取得に失敗しました</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">リストの読み込みに失敗しました</string>
     <string name="home_poster_lists_error_update_failed">リストの更新に失敗しました</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">ウォッチリストから削除しました</string>
     <string name="watchlist_added">ウォッチリストに追加しました</string>

@@ -422,7 +422,6 @@
     <string name="action_none">எதுவுமில்லை</string>
     <string name="action_close">மூடு</string>
 
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">ஏற்றும் மேலடுக்கு</string>
     <string name="playback_loading_overlay_sub">முதல் வீடியோ frame தோன்றும் வரை ஏற்றும் திரையை காட்டு.</string>
@@ -706,8 +705,6 @@
     <string name="layout_reset_default">இயல்புநிலைக்கு மீட்டமை</string>
     <string name="layout_custom">தனிப்பயன்</string>
 
-
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">அனிமே ஸ்கிப்</string>
     <string name="animeskip_subtitle">அனிமே தொடக்க மற்றும் முடிவு தவிர்ப்பதற்கான உங்கள் கிளையன்ட் அடையாளத்தை அமை</string>
@@ -817,7 +814,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">பாதுகாப்பு சரிபார்ப்பு தேவை.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">பாதுகாப்பு சரிபார்ப்பு தேவை.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">அட்ஆன்களை அமைக்கவும்</string>
     <string name="essential_addon_setup_subtitle">ஸ்ட்ரீமிங் தொடங்க ஒரு அட்ஆனை நிறுவவும். மேலும் பின்னர் அட்ஆன்களில் இருந்து சேர்க்கலாம்.</string>
@@ -873,7 +869,6 @@
     <string name="catalog_order_disabled_on_home">முகப்பில் முடக்கப்பட்டது</string>
     <string name="catalog_order_enable">இயக்கு</string>
     <string name="catalog_order_disable">முடக்கு</string>
-
 
     <!-- StreamScreen -->
     <string name="stream_retry">மீண்டும் முயற்சி</string>
@@ -1069,7 +1064,6 @@
     <string name="display_mode_refresh">புதுப்பிப்பு</string>
     <string name="display_mode_resolution">தெளிவுத்திறன்</string>
 
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">தேட விசைப்பலகையில் முடிந்தது என்பதை அழுத்தவும்</string>
     <string name="search_placeholder">திரைப்படங்கள் &amp; தொடர்கள் தேடு</string>
@@ -1189,7 +1183,6 @@
     <string name="layout_selection_continue">தொடர்க</string>
 
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">எபிசோட் மதிப்பீடுகள் ஏற்றப்படுகின்றன...</string>
@@ -1241,8 +1234,6 @@
     <string name="watchlist_added">பார்ப்புப் பட்டியலில் சேர்க்கப்பட்டது</string>
     <string name="watchlist_removed">பார்ப்புப் பட்டியலிலிருந்து அகற்றப்பட்டது</string>
 
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1264,7 +1255,6 @@
     <string name="error_server_ports_unavailable">சர்வரை தொடங்க முடியவில்லை. எல்லா போர்ட்களும் பயன்பாட்டில் உள்ளன.</string>
 
     <!-- Plugin errors -->
-
 
         <!-- General errors -->
     <string name="error_unknown">அறியப்படாத பிழை</string>
@@ -1677,7 +1667,6 @@
     <string name="library_privacy_friends">நண்பர்கள்</string>
     <string name="library_privacy_public">பொது</string>
 
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">நூலகத்தைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="detail_error_load_lists_failed">பட்டியல்களை ஏற்ற முடியவில்லை</string>
@@ -1742,12 +1731,10 @@
     <string name="stream_error_detail_addon_request_failed">ஆடான் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="stream_error_fetch_failed">ஸ்ட்ரீம்களைப் பெற முடியவில்லை</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">பட்டியல்களை ஏற்ற முடியவில்லை</string>
     <string name="home_poster_lists_error_update_failed">பட்டியல்களைப் புதுப்பிக்க முடியவில்லை</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
 </resources>

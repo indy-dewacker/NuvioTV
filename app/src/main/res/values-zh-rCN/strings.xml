@@ -496,7 +496,6 @@
     <string name="action_back">返回</string>
     <string name="action_close">关闭</string>
 
-
     <string name="playback_loading_overlay">加载覆盖层</string>
     <string name="playback_loading_overlay_sub">在出现第一个视频画面之前显示加载画面。</string>
     <string name="playback_pause_overlay">暂停覆盖层</string>
@@ -915,8 +914,6 @@
     <string name="web_custom_poster_loading">加载中…</string>
     <string name="web_custom_poster_placeholders_info">占位符：{id} 传递所有内容 ID。{imdb_id}、{tmdb_id}、{tvdb_id}、{kitsu_id} 针对单一 ID 类型 - 如果不可用，则保留原始海报。{imdb_id|tmdb_id|kitsu_id} 声明支持的 ID 类型 - 使用匹配的那个，否则保留原始海报。添加 ? 使占位符变为可选，解析为空而非跳过：{imdb_id?}。其他占位符：{id_type}、{typed_id}、{type}、{shape}。</string>
 
-
-
     <string name="debrid_disconnect">断开连接</string>
 
     <!-- Debrid 流过滤对话框 -->
@@ -1092,7 +1089,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">需要安全验证。</string>
     <string name="profile_pin_overlay_remove_verify_kicker">需要安全验证。</string>
 
-
     <!-- 基础扩展设置向导 -->
     <string name="essential_addon_setup_title">设置扩展</string>
     <string name="essential_addon_setup_subtitle">安装一个扩展即可开始流式传输。您之后可以从「扩展」添加更多。</string>
@@ -1155,7 +1151,6 @@
     <string name="catalog_order_disabled_on_home">已在首页禁用</string>
     <string name="catalog_order_enable">启用</string>
     <string name="catalog_order_disable">禁用</string>
-
 
     <string name="stream_retry">重试</string>
     <string name="stream_no_streams">找不到流</string>
@@ -1233,7 +1228,6 @@
     <string name="player_more_aspect_ratio">画面比例</string>
     <string name="player_more_open_external">在外部播放器中打开</string>
     <string name="player_error_no_stream_url">未提供流网址</string>
-
 
     <string name="stream_info_section_source">来源</string>
     <string name="stream_info_section_file">文件</string>
@@ -1379,7 +1373,6 @@
     <string name="display_mode_refresh">刷新率</string>
     <string name="display_mode_resolution">分辨率</string>
 
-
     <string name="search_keyboard_hint">按键盘上的「完成」以搜索</string>
     <string name="search_placeholder">搜索电影与剧集</string>
     <string name="search_start_title">开始搜索</string>
@@ -1488,13 +1481,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">使用 QR 码登录</string>
     <string name="auth_qr_code_label">代码：%1$s</string>
     <string name="auth_qr_code_display">代码：%1$s</string>
-
-
-
 
     <string name="profile_selection_title">谁在观看？</string>
     <string name="profile_selection_subtitle">选择个人资料以继续</string>
@@ -1521,8 +1510,6 @@
     <string name="layout_selection_welcome">欢迎使用 Nuvio</string>
     <string name="layout_selection_subtitle">选择您的首页画面布局</string>
     <string name="layout_selection_continue">继续</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">正在加载剧集评分…</string>
@@ -1569,7 +1556,6 @@
     <string name="settings_rounded_ui">圆角 UI</string>
     <string name="cd_expand_sidebar">展开侧边栏</string>
 
-
     <!-- 更新流程错误 -->
 
     <!-- 个人资料 PIN 错误 -->
@@ -1589,8 +1575,6 @@
     <string name="error_server_ports_unavailable">无法启动服务器。所有端口均被占用。</string>
 
     <!-- 插件错误 -->
-
-
 
     <!-- 一般错误 -->
     <string name="error_unknown">未知错误</string>
@@ -2074,13 +2058,11 @@
     <string name="stream_error_detail_addon_request_failed">扩展请求失败</string>
     <string name="stream_error_fetch_failed">获取流失败</string>
 
-
     <!-- 首页：海报长按列表选择器错误 -->
     <string name="home_poster_lists_error_load_failed">加载列表失败</string>
     <string name="home_poster_lists_error_update_failed">更新列表失败</string>
 
     <!-- 个人资料选择：PIN 覆盖层信息 -->
-
 
     <string name="watchlist_removed">已从观看列表移除</string>
     <string name="watchlist_added">已添加至观看列表</string>

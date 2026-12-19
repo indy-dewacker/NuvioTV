@@ -515,7 +515,6 @@
     <string name="action_back">Atrás</string>
     <string name="action_close">Cerrar</string>
 
-
     <string name="playback_section_player_title">Reproductor</string>
     <string name="playback_section_player_title_desc">Reproductor predeterminado, motor interno y alternativa en caso de errores.</string>
     <string name="playback_section_stream_selection">Selección de fuentes</string>
@@ -1004,8 +1003,6 @@
     <string name="web_custom_poster_loading">Cargando…</string>
     <string name="web_custom_poster_placeholders_info">Marcadores de posición: {id} pasa todos los IDs de contenido. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} apuntan a un único tipo de ID; si no está disponible, se conserva el póster original. {imdb_id|tmdb_id|kitsu_id} declara los tipos de ID admitidos; se usa el que coincida, o se conserva el póster original. Añade ? para hacer que un marcador de posición sea opcional, resolviéndose a vacío en lugar de omitirse: {imdb_id?}. Otros marcadores de posición: {id_type}, {typed_id}, {type}, {shape}.</string>
 
-
-
     <string name="debrid_disconnect">Desconectar</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1186,7 +1183,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Se requiere verificación de seguridad.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Se requiere verificación de seguridad.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Configurar complementos</string>
     <string name="essential_addon_setup_subtitle">Instala un complemento para empezar a reproducir contenido. Puedes añadir más complementos más tarde desde Complementos.</string>
@@ -1249,7 +1245,6 @@
     <string name="catalog_order_disabled_on_home">Deshabilitado en inicio</string>
     <string name="catalog_order_enable">Habilitar</string>
     <string name="catalog_order_disable">Deshabilitar</string>
-
 
     <string name="stream_retry">Reintentar</string>
     <string name="stream_no_streams">No se encontraron fuentes</string>
@@ -1331,7 +1326,6 @@
     <string name="player_more_aspect_ratio">Relación de aspecto</string>
     <string name="player_more_open_external">Abrir en reproductor externo</string>
     <string name="player_error_no_stream_url">No se proporcionó ninguna URL de transmisión</string>
-
 
     <string name="stream_info_section_source">FUENTE</string>
     <string name="stream_info_section_file">ARCHIVO</string>
@@ -1480,7 +1474,6 @@
     <string name="display_mode_refresh">Actualizar</string>
     <string name="display_mode_resolution">Resolución</string>
 
-
     <string name="search_keyboard_hint">Presiona Listo en el teclado para buscar</string>
     <string name="search_placeholder">Buscar películas y series</string>
     <string name="search_start_title">Empezar a buscar</string>
@@ -1592,13 +1585,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Iniciar sesión con QR</string>
     <string name="auth_qr_code_label">Código: %1$s</string>
     <string name="auth_qr_code_display">Código: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">¿Quién está viendo?</string>
     <string name="profile_selection_subtitle">Selecciona un perfil para continuar</string>
@@ -1625,8 +1614,6 @@
     <string name="layout_selection_welcome">Bienvenido a Nuvio</string>
     <string name="layout_selection_subtitle">Elige tu diseño de pantalla de inicio</string>
     <string name="layout_selection_continue">Continuar</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Cargando calificaciones de episodios...</string>
@@ -1673,10 +1660,6 @@
     <string name="settings_rounded_ui">Interfaz redondeada</string>
     <string name="cd_expand_sidebar">Expandir barra lateral</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1692,8 +1675,6 @@
     <string name="error_server_ports_unavailable">No se pudo iniciar el servidor. Todos los puertos están en uso.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Error desconocido</string>
@@ -2189,13 +2170,11 @@
     <string name="stream_error_detail_addon_request_failed">la solicitud al complemento falló</string>
     <string name="stream_error_fetch_failed">No se pudieron obtener las fuentes</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">No se pudieron cargar las listas</string>
     <string name="home_poster_lists_error_update_failed">No se pudieron actualizar las listas</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Eliminado de lista de deseos</string>
     <string name="watchlist_added">Añadido a lista de deseos</string>

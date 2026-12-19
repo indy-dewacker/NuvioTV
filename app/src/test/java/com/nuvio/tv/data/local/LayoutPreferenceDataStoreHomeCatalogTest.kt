@@ -3,6 +3,7 @@ package com.nuvio.tv.data.local
 import com.nuvio.tv.TestPreferencesStore
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.UserProfile
+import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,8 +29,8 @@ class LayoutPreferenceDataStoreHomeCatalogTest {
 
     @Test
     fun `reordered and hidden home catalogs survive a restart`() = runTest {
-        val movies = homeCatalogKey("aio-metadata", "movie", "top")
-        val series = homeCatalogKey("aio-metadata", "series", "latest")
+        val movies = catalogRowLegacyKey("aio-metadata", "movie", "top")
+        val series = catalogRowLegacyKey("aio-metadata", "series", "latest")
         val collection = "collection_col-1"
         val before = store()
         before.setHomeCatalogOrderKeys(listOf(series, collection, movies))
@@ -43,7 +44,7 @@ class LayoutPreferenceDataStoreHomeCatalogTest {
 
     @Test
     fun `showing a hidden catalog again survives a restart`() = runTest {
-        val movies = homeCatalogKey("aio-metadata", "movie", "top")
+        val movies = catalogRowLegacyKey("aio-metadata", "movie", "top")
         store().setDisabledHomeCatalogKeys(listOf(movies))
         store().setDisabledHomeCatalogKeys(emptyList())
 
@@ -52,7 +53,7 @@ class LayoutPreferenceDataStoreHomeCatalogTest {
 
     @Test
     fun `home catalog keys keep their stored format`() {
-        assertEquals("aio-metadata_series_series-list", homeCatalogKey("aio-metadata", "Series", "series-list"))
+        assertEquals("aio-metadata_series_series-list", catalogRowLegacyKey("aio-metadata", "Series", "series-list"))
         assertEquals(
             "https://example.com/manifest.json_series_series-list_Series",
             homeLegacyDisabledCatalogKey("https://example.com/manifest.json", "Series", "series-list", "Series")

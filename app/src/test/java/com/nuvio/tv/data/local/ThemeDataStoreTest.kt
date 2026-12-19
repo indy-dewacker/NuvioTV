@@ -71,7 +71,7 @@ class ThemeDataStoreTest {
                 AppTheme.WHITE, AppTheme.CRIMSON, AppTheme.OCEAN, AppTheme.VIOLET,
                 AppTheme.EMERALD, AppTheme.AMBER, AppTheme.ROSE
             ),
-            AppTheme.pickerOrder
+            AppTheme.entries
         )
     }
 }

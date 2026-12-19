@@ -511,7 +511,6 @@
     <string name="action_back">Назад</string>
     <string name="action_close">Затвори</string>
     
-    
     <string name="playback_section_player_title">Играч</string>
     <string name="playback_section_player_title_desc">Плейър по подразбиране, вътрешен енджин и резервно копие при грешка.</string>
     <string name="playback_section_stream_selection">Избор на източник</string>
@@ -988,9 +987,6 @@
     <string name="web_custom_poster_loading">Зареждане…</string>
     <string name="web_custom_poster_placeholders_info">Заместители: {id} предава всички идентификатори на съдържание. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} са насочени към един тип идентификатор - ако не е наличен, се запазва оригиналният постер. {imdb_id|tmdb_id|kitsu_id} декларира поддържани типове идентификатори - използва се съответстващият или се запазва оригиналният постер. Добавете ?, за да направите заместителя по избор, като го разрешите да бъде празен, вместо да го пропуснете: {imdb_id?}. Други заместители: {id_type}, {typed_id}, {type}, {shape}.</string>
     
-    
-
-    
     <string name="debrid_disconnect">Изключване</string>
     
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1171,7 +1167,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Изисква се проверка за сигурност.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Изисква се проверка за сигурност.</string>
 
-
 <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Настройване на добавки</string>
     <string name="essential_addon_setup_subtitle">Инсталирайте едно допълнение, за да започнете стрийминг. Можете да добавите още по-късно от „Добавки“.</string>
@@ -1234,7 +1229,6 @@
     <string name="catalog_order_disabled_on_home">Деактивирано на началната страница</string>
     <string name="catalog_order_enable">Активиране</string>
     <string name="catalog_order_disable">Деактивиране</string>
-    
     
     <string name="stream_retry">Повторен опит</string>
     <string name="stream_no_streams">Няма намерени потоци</string>
@@ -1316,7 +1310,6 @@
     <string name="player_more_aspect_ratio">Съотношение на страните</string>
     <string name="player_more_open_external">Отваряне във външен плейър</string>
     <string name="player_error_no_stream_url">Не е предоставен URL адрес на източника</string>
-    
     
     <string name="stream_info_section_source">ИЗТОЧНИК</string>
     <string name="stream_info_section_file">ФАЙЛ</string>
@@ -1465,7 +1458,6 @@
     <string name="display_mode_refresh">Обновяване</string>
     <string name="display_mode_resolution">Разделителна способност</string>
     
-    
     <string name="search_keyboard_hint">Натиснете „Готово“ на клавиатурата, за да търсите</string>
     <string name="search_placeholder">Търсене на филми и сериали</string>
     <string name="search_start_title">Започнете търсенето</string>
@@ -1577,13 +1569,9 @@
 
 <!-- AccountSettingsContent --> 
     
-    
     <string name="auth_qr_title">Вход с QR код</string>
     <string name="auth_qr_code_label">Код: %1$s</string>
     <string name="auth_qr_code_display">Код: %1$s</string>
-    
-    
-    
     
     <string name="profile_selection_title">Кой гледа?</string>
     <string name="profile_selection_subtitle">Изберете профил, за да продължите</string>
@@ -1611,8 +1599,6 @@
     <string name="layout_selection_subtitle">Изберете оформлението на началния си екран</string>
     <string name="layout_selection_continue">Продължи</string>
     
-<!-- AccountScreen --> 
-
 <!-- EpisodeRatingsSection --> 
     <string name="ratings_loading">Зареждане на оценките на епизодите...</string>
     <string name="ratings_unavailable">Рейтингите на епизодите не са налични.</string>
@@ -1658,10 +1644,7 @@
     <string name="settings_rounded_ui">Заоблен потребителски интерфейс</string>
     <string name="cd_expand_sidebar">Разгъване на страничната лента</string>
     
-
 <!-- Update flow errors --> 
-
-<!-- Profile PIN errors --> 
 
     <!-- Account Screen -->
 
@@ -1678,8 +1661,6 @@
     <string name="error_server_ports_unavailable">Сървърът не можа да се стартира. Всички портове са заети.</string>
 
 <!-- Plugin errors --> 
-
-    
 
 <!-- General errors --> 
     <string name="error_unknown">Неизвестна грешка</string>
@@ -2102,7 +2083,6 @@
     <string name="library_privacy_friends">Приятели</string>
     <string name="library_privacy_public">Публичен</string>
 
-    
     <string name="error_open_browser_failed">Неуспешно отваряне на браузъра</string>
     <string name="tracking_removal_title">Премахване от %1$s?</string>
     <string name="tracking_removal_message">Премахването на „%1$s“ от %2$s ще изчисти и неговите %3$s там. Това не може да бъде отменено.</string>
@@ -2175,14 +2155,12 @@
     <string name="stream_error_detail_addon_request_failed">заявката за добавката е неуспешна</string>
     <string name="stream_error_fetch_failed">Неуспешно извличане на потоци</string>
 
-
 <!-- Home: poster long-press list picker errors --> 
     <string name="home_poster_lists_error_load_failed">Зареждането на списъците не бе успешно</string>
     <string name="home_poster_lists_error_update_failed">Актуализирането на списъците не бе успешно</string>
 
 <!-- Profile selection: PIN overlay messages --> 
 
-    
     <string name="watchlist_removed">Премахнато от списъка за наблюдение</string>
     <string name="watchlist_added">Добавено към списъка за наблюдение</string>
 

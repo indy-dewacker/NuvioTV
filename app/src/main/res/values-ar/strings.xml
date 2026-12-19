@@ -984,8 +984,6 @@
     <string name="web_subtitle_font_error">تعذّر استيراد هذا الخط. اختر ملف .ttf أو .otf صالحًا بحجم أقل من 10 م.ب.</string>
     <string name="web_subtitle_font_connection_error">خطأ في الاتصال</string>
 
-
-    
     <string name="debrid_disconnect">قطع الاتصال</string>
 
     <!-- تصفية قوائم مسارات Debrid -->
@@ -1154,7 +1152,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">تحقق أمني مطلوب.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">تحقق أمني مطلوب.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">إعداد الإضافات</string>
     <string name="essential_addon_setup_subtitle">ثبّت إضافة واحدة لبدء المشاهدة. ويمكنك إضافة المزيد لاحقًا من قسم الإضافات.</string>
@@ -1229,7 +1226,6 @@
     <string name="catalog_order_pinned">مثبّت</string>
     <string name="catalog_order_pinned_to_top">مثبّت في الأعلى</string>
 
-
     <!-- StreamScreen -->
     <string name="stream_retry">إعادة المحاولة</string>
     <string name="stream_no_streams">لا توجد مصادر</string>
@@ -1244,7 +1240,6 @@
     <string name="stream_player_external">خارجي</string>
     <string name="stream_filter_all">الكل</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>
-
 
     <!-- PlayerScreen -->
     <string name="player_no_external_player">لا يوجد مشغل خارجي</string>
@@ -1277,7 +1272,6 @@
     <string name="subtitle_timing_press_back_cancel">اضغط زر الرجوع للإلغاء</string>
     <string name="subtitle_timing_captured_at">تم الالتقاط عند %1$s</string>
     <string name="subtitle_timing_capturing">جارٍ الالتقاط…</string>
-
 
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">عري</string>
@@ -1466,7 +1460,6 @@
     <string name="display_mode_refresh">تحديث</string>
     <string name="display_mode_resolution">الدقة</string>
 
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">اضغط على زر تم في لوحة المفاتيح للبحث</string>
     <string name="search_placeholder">ابحث عن أفلام ومسلسلات</string>
@@ -1610,7 +1603,6 @@
 
     <!-- PluginScreen -->
 
-
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">من المشاهد؟</string>
     <string name="profile_selection_subtitle">اختر ملفًا شخصيًا للمتابعة</string>
@@ -1643,7 +1635,6 @@
     <string name="layout_selection_continue">متابعة</string>
 
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">جارٍ تحميل تقييمات الحلقة…</string>
@@ -1687,10 +1678,6 @@
     <string name="settings_rounded_ui">واجهة مستديرة</string>
     <string name="cd_expand_sidebar">توسيع الشريط الجانبي</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Search -->
     <string name="discover_disabled_title">ميزة استكشاف معطّلة</string>
     <string name="discover_disabled_subtitle">فعِّل استكشاف من إعدادات التخطيط</string>
@@ -1701,7 +1688,6 @@
 
     <!-- Plugin errors -->
 
-    
     <!-- General errors -->
     <string name="error_unknown">خطأ غير معروف</string>
     <string name="addon_error_not_found">الإضافة مفقودة</string>
@@ -2124,7 +2110,6 @@
     <string name="library_privacy_friends">للأصدقاء</string>
     <string name="library_privacy_public">عامة</string>
 
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">تعذر تحديث المكتبة</string>
     <string name="detail_error_load_lists_failed">تعذر تحميل القوائم</string>
@@ -2189,13 +2174,11 @@
     <string name="stream_error_detail_addon_request_failed">فشل طلب الإضافة</string>
     <string name="stream_error_fetch_failed">تعذّر جلب المصادر</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">فشل تحميل القوائم</string>
     <string name="home_poster_lists_error_update_failed">فشل تحديث القوائم</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_added">تمت الإضافة إلى قائمة المشاهدة</string>
     <string name="watchlist_removed">تمت الإزالة من قائمة المشاهدة</string>
@@ -2206,7 +2189,6 @@
 
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">غير معروف</string>
-
 
     <!-- Additional Arabic translations -->
     <string name="action_back">رجوع</string>

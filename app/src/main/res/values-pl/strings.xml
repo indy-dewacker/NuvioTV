@@ -565,7 +565,6 @@
     <string name="web_subtitle_font_error">Nie udało się zaimportować tej czcionki. Wybierz prawidłowy plik .ttf lub .otf mniejszy niż 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Błąd połączenia</string>
 
-
     <string name="action_clear">Wyczyść</string>
 
     <!-- Anime-Skip -->
@@ -609,7 +608,6 @@
     <string name="tmdb_collections_title">Kolekcje</string>
     <string name="tmdb_collections_subtitle">Kolekcje filmów TMDB w kolejności wydania</string>
     <string name="tmdb_language_dialog_title">Język TMDB</string>
-
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Debug</string>
@@ -657,7 +655,6 @@
     <string name="profile_delete_confirm_subtitle">Spowoduje to trwałe usunięcie tego profilu i wszystkich jego danych, w tym biblioteki, historii oglądania i ustawień dodatków. Tej operacji nie można cofnąć.</string>
     <string name="profile_delete_btn">Usuń profil</string>
 
-
     <!-- AddonManagerScreen -->
     <string name="addon_title">Dodatki</string>
     <string name="addon_readonly_notice">Używasz dodatków profilu głównego - nie można ich zmienić</string>
@@ -699,7 +696,6 @@
     <string name="catalog_order_pinned">Przypięte</string>
     <string name="catalog_order_pinned_to_top">Przypięte nad katalogami</string>
     <string name="catalog_order_pin_to_move_toast">Aby przesunąć, wyłącz w kolekcji przypięcie nad katalogami</string>
-
 
     <!-- StreamScreen -->
     <string name="stream_retry">Ponów</string>
@@ -857,7 +853,6 @@
     <string name="display_mode_refresh">Odświeżanie</string>
     <string name="display_mode_resolution">Rozdzielczość</string>
 
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">Naciśnij Gotowe na klawiaturze, aby wyszukać</string>
     <string name="search_placeholder">Szukaj filmów i seriali</string>
@@ -960,7 +955,6 @@
     <string name="layout_selection_continue">Kontynuuj</string>
 
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Ladowanie ocen odcinkow...</string>
@@ -1035,7 +1029,6 @@
     <string name="audio_mix_range_saved">Zakres: %1$d dB do %2$d dB (zapisano)</string>
     <string name="audio_mix_unavailable">Wzmocnienie nie jest dostępne na tym urządzeniu</string>
 
-
     <string name="error_state_generic_issue">Coś poszło nie tak.</string>
     <string name="error_state_possible_fix">Możliwe rozwiązanie: %1$s</string>
     <string name="error_state_fix_retry_soon">spróbuj ponownie za chwilę.</string>
@@ -1083,7 +1076,6 @@
         <item quantity="other">Premiera za %d dni</item>
     </plurals>
 
-
     <string name="tmdb_modern_home_title">Włącz w Modern Home</string>
     <string name="tmdb_modern_home_subtitle">Stosuj wzbogacanie TMDB również w Modern Home hero i zaznaczonych kartach</string>
     <string name="tmdb_enrich_continue_watching_title">Wzbogacaj Kontynuuj oglądanie</string>
@@ -1096,7 +1088,6 @@
     <string name="tmdb_entity_rail_most_voted">Najwięcej głosów</string>
     <string name="tmdb_entity_empty_title">Nie znaleziono tytułów</string>
     <string name="tmdb_entity_empty_subtitle">TMDB nie ma obecnie przeglądanych tytułów dla tego wyboru.</string>
-
 
     <string name="network_speed_test_run">Uruchom test prędkości</string>
     <string name="network_speed_test_running">Trwa test prędkości</string>
@@ -1152,7 +1143,6 @@
     <string name="debug_generate_library_placeholder">Liczba elementów</string>
     <string name="debug_generate_library_button">Generuj</string>
     <string name="debug_generating_library">Generowanie\u2026</string>
-
 
     <string name="detail_more_like_this_powered_by_tmdb">Na podstawie danych TMDB</string>
     <string name="library_filter_genre">Gatunek</string>
@@ -1232,7 +1222,6 @@
     <string name="cd_expand">Rozwiń %1$s</string>
     <string name="cd_collapse">Zwiń %1$s</string>
 
-
     <string name="debug_generate_description">Element wygenerowany przez debug %1$s nr %2$d</string>
     <string name="debug_generate_result_failed">Błąd: %1$s</string>
 
@@ -1255,7 +1244,6 @@
     <string name="player_aspect_mode_cinema_zoom">Powiększenie kinowe</string>
     <string name="player_error_no_stream_url">Nie podano adresu URL strumienia</string>
 
-
     <string name="profile_edit_header">Edytuj profil</string>
 
     <string name="ratings_season_label">S%1$d</string>
@@ -1268,8 +1256,6 @@
     <string name="stream_episode_label">S%1$d E%2$d</string>
 
     <string name="subtitle_style_weight">Grubość</string>
-
-
 
     <string name="web_manage_addons_title">Zarządzaj dodatkami</string>
     <string name="web_manage_addons_subtitle">Zarządzaj dodatkami i katalogami strony głównej</string>
@@ -2015,7 +2001,6 @@
     <string name="network_fast_error_script_path_missing">fast.com: nie znaleziono ścieżki skryptu</string>
     <string name="network_fast_error_token_missing">fast.com: nie znaleziono tokenu w pakiecie</string>
 
-
     <string name="player_stream_error_invalid_external_url">Nieprawidłowy zewnętrzny URL</string>
     <string name="player_stream_error_open_external_link_failed">Nie można otworzyć zewnętrznego linku</string>
     <string name="player_stream_error_invalid_url">Nieprawidłowy URL strumienia</string>
@@ -2036,10 +2021,8 @@
     <string name="stream_error_detail_addon_request_failed">żądanie do dodatku nie powiodło się</string>
     <string name="stream_error_fetch_failed">Nie udało się pobrać strumieni</string>
 
-
     <string name="home_poster_lists_error_load_failed">Nie udało się załadować list</string>
     <string name="home_poster_lists_error_update_failed">Nie udało się zaktualizować list</string>
-
 
     <!-- Debrid -->
     <string name="addons_badge_disabled">Wyłączony</string>
@@ -2054,7 +2037,6 @@
     <string name="audio_dv_title">DV7 - Fallback HEVC</string>
     <string name="audio_dv_sub">Mapuj Dolby Vision Profile 7 na standardowy HEVC dla urządzeń bez sprzętowej obsługi DV</string>
     <string name="video_section">Wideo</string>
-
 
     <string name="subtitle_language_unknown">Nieznany</string>
 
@@ -2071,7 +2053,6 @@
     <string name="dv7_mode_hdr10_base_layer_desc">Zawsze usuń Dolby Vision i odtwarzaj warstwę bazową HEVC HDR10.</string>
     <string name="dv7_mode_off">Wyłączone (natywne)</string>
     <string name="dv7_mode_off_desc">Przekaż DV7 bez modyfikacji. Może powodować artefakty na sprzęcie bez obsługi DV Profile 7.</string>
-
 
     <!-- Streams / Layout -->
     <string name="layout_section_streams">Źródła</string>
@@ -2350,7 +2331,6 @@
         <item quantity="other">Wciąż ładuje po %1$d sekundach</item>
     </plurals>
 
-
     <!-- Card depth settings -->
     <string name="settings_card_depth_title">Efekt głębi kart</string>
     <string name="settings_card_depth_description">Dodaje podświetloną górną krawędź i delikatny połysk do kart graficznych, tworząc subtelne wrażenie głębi.</string>
@@ -2430,7 +2410,6 @@
     <string name="tracking_status_waiting">Oczekiwanie na zatwierdzenie</string>
     <string name="tracking_watch_progress_dialog_subtitle">Wybierz usługę, z której Nuvio czyta wznawianie i Kontynuuj oglądanie. Scrobblowanie pozostaje aktywne dla każdej połączonej usługi.</string>
 
-
     <string name="addon_delete_confirm_title">Usunąć dodatek?</string>
     <string name="addon_delete_confirm_message">Czy na pewno chcesz go usunąć?</string>
     <string name="addon_delete_no">Nie</string>
@@ -2446,8 +2425,6 @@
 
     <string name="profile_editor_tab_avatar">Awatar</string>
     <string name="profile_editor_tab_background">Tło</string>
-
-
 
     <!-- Post-play recommendations -->
     <string name="autoplay_post_play_recommendations">Rekomendacje po odtwarzaniu</string>
@@ -2529,7 +2506,6 @@
     <string name="profile_copy_settings_success">Ustawienia skopiowane z %1$s do %2$s.</string>
     <string name="profile_copy_settings_title">Kopiuj ustawienia do %1$s</string>
 
-
     <string name="youtube_resolving_stream">Ładowanie wideo z YouTube</string>
     <string name="youtube_resolution_failed">Nie udało się załadować tego wideo z YouTube.</string>
 
@@ -2608,7 +2584,6 @@
     <string name="layout_trailer_play_in_background_sub">Odtwarzaj zwiastun w miejscu tła, gdy strona jest widoczna.</string>
     <string name="library_sort_released_asc">Premiera ↑</string>
     <string name="library_sort_released_desc">Premiera ↓</string>
-
 
     <string name="layout_custom_poster_screen_tv_recommendations">Rekomendacje TV</string>
 

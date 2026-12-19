@@ -543,7 +543,6 @@
     <string name="action_back">Retour</string>
     <string name="action_close">Fermer</string>
 
-
     <string name="playback_section_player_title">Lecteur</string>
     <string name="playback_section_player_title_desc">Lecteur par défaut, moteur interne et repli en cas d’erreur</string>
     <string name="playback_section_stream_selection">Sélection du flux</string>
@@ -1118,8 +1117,6 @@
     <string name="web_subtitle_font_error">Impossible d’importer cette police. Choisissez un fichier .ttf ou .otf valide de moins de 10 Mo.</string>
     <string name="web_subtitle_font_connection_error">Erreur de connexion.</string>
 
-
-
     <string name="debrid_disconnect">Déconnecter</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1302,7 +1299,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Contrôle de sécurité requis</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Contrôle de sécurité requis</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Configurer les addons</string>
     <string name="essential_addon_setup_subtitle">Installez un addon pour commencer à regarder du contenu. Vous pourrez en ajouter d’autres plus tard depuis la section Addons.</string>
@@ -1375,7 +1371,6 @@
     <string name="catalog_order_pinned">Épinglé</string>
     <string name="catalog_order_pinned_to_top">Épinglé en haut</string>
     <string name="catalog_order_pin_to_move_toast">Retirez l’épingle de la collection pour la déplacer.</string>
-
 
     <string name="stream_retry">Réessayer</string>
     <string name="stream_no_streams">Aucun flux trouvé.</string>
@@ -1459,7 +1454,6 @@
     <string name="player_more_aspect_ratio">Format d’image</string>
     <string name="player_more_open_external">Ouvrir dans un lecteur externe</string>
     <string name="player_error_no_stream_url">Aucune URL de flux fournie.</string>
-
 
     <string name="stream_info_section_source">SOURCE</string>
     <string name="stream_info_section_file">FICHIER</string>
@@ -1617,7 +1611,6 @@
     <string name="display_mode_refresh">Rafraîchissement</string>
     <string name="display_mode_resolution">Résolution</string>
 
-
     <string name="search_keyboard_hint">Appuyez sur «&#160;OK&#160;» sur le clavier pour lancer la recherche.</string>
     <string name="search_placeholder">Rechercher des films et des séries</string>
     <string name="search_start_title">Lancer une recherche</string>
@@ -1751,13 +1744,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Connexion par code QR</string>
     <string name="auth_qr_code_label">Code&#160;: %1$s</string>
     <string name="auth_qr_code_display">Code&#160;: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Qui regarde&#160;?</string>
     <string name="profile_selection_subtitle">Sélectionnez un profil pour continuer.</string>
@@ -1785,8 +1774,6 @@
     <string name="layout_selection_welcome">Bienvenue sur Nuvio</string>
     <string name="layout_selection_subtitle">Choisissez la disposition de votre écran d’accueil.</string>
     <string name="layout_selection_continue">Continuer</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Chargement des notes des épisodes…</string>
@@ -1834,10 +1821,6 @@
     <string name="settings_rounded_ui">Interface arrondie</string>
     <string name="cd_expand_sidebar">Développer la barre latérale</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1853,8 +1836,6 @@
     <string name="error_server_ports_unavailable">Impossible de démarrer le serveur. Tous les ports sont utilisés.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Erreur inconnue.</string>
@@ -2361,13 +2342,11 @@
     <string name="stream_error_detail_addon_request_failed">la requête vers l’addon a échoué</string>
     <string name="stream_error_fetch_failed">Échec de la récupération des flux.</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Échec du chargement des listes.</string>
     <string name="home_poster_lists_error_update_failed">Échec de la mise à jour des listes.</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Retiré de la liste de suivi</string>
     <string name="watchlist_added">Ajouté à la liste de suivi</string>

@@ -9,7 +9,6 @@ import com.nuvio.tv.ui.theme.NuvioMotion
 
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.ThemeColors
-import com.nuvio.tv.ui.theme.brandWordmarkResource
 import com.nuvio.tv.ui.theme.createFocusRingStyle
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -172,7 +171,6 @@ fun ProfileSelectionScreen(
     onProfileClicked: () -> Unit = {},
     onProfileSelectionFailed: () -> Unit = {},
     onProfileFocusChanged: ((colorHex: String?) -> Unit)? = null,
-    onProfileThemeFocused: ((com.nuvio.tv.domain.model.AppTheme?) -> Unit)? = null,
     screenMode: ProfileSelectionMode = ProfileSelectionMode.Selection,
     onBackPress: (() -> Unit)? = null,
     viewModel: ProfileSelectionViewModel = hiltViewModel()
@@ -195,7 +193,7 @@ fun ProfileSelectionScreen(
     var settingsCopyTarget by remember { mutableStateOf<UserProfile?>(null) }
     var settingsCopyError by remember { mutableStateOf<String?>(null) }
     var profileActionMessage by remember { mutableStateOf<String?>(null) }
-    val onProfileFocusedChange = remember(onProfileFocusChanged, onProfileThemeFocused) {
+    val onProfileFocusedChange = remember(onProfileFocusChanged) {
         { profile: UserProfile? ->
             focusedProfileId = profile?.id
             focusedAvatarColor = profile?.avatarColorHex?.let(::parseProfileColor) ?: Color(0xFF555555)
@@ -204,11 +202,6 @@ fun ProfileSelectionScreen(
     }
     val focusedProfile = profiles.firstOrNull { it.id == focusedProfileId }
     val profileThemes by viewModel.profileThemes.collectAsState()
-    val focusedBrandWordmarkRes = remember(focusedProfileId, profileThemes) {
-        val pid = focusedProfileId ?: return@remember null
-        val theme = profileThemes[pid]
-        theme?.brandWordmarkResource
-    }
     val selectProfile: (Int) -> Unit = { profileId ->
         if (!viewModel.isSelectingProfile) {
             onProfileClicked()
@@ -260,11 +253,6 @@ fun ProfileSelectionScreen(
             onProfileFocusChanged?.invoke(focusedProfile?.avatarColorHex)
         }
 
-        LaunchedEffect(focusedProfileId, profileThemes) {
-            val theme = focusedProfileId?.let { profileThemes[it] }
-            onProfileThemeFocused?.invoke(theme)
-        }
-
         ProfileSelectionBackground(focusedAvatarColor = focusedAvatarColor)
 
         ProfileSelectionMainContent(
@@ -277,7 +265,6 @@ fun ProfileSelectionScreen(
             profiles = profiles,
             activeProfileId = activeProfileId,
             canAddProfile = viewModel.canAddProfile,
-            brandWordmarkRes = focusedBrandWordmarkRes,
             profileThemes = profileThemes,
             onProfileFocused = onProfileFocusedChange,
             onProfileSelected = { profile ->
@@ -570,7 +557,6 @@ private fun ProfileSelectionMainContent(
     profiles: List<UserProfile>,
     activeProfileId: Int,
     canAddProfile: Boolean,
-    brandWordmarkRes: Int? = null,
     profileThemes: Map<Int, com.nuvio.tv.domain.model.AppTheme> = emptyMap(),
     onProfileFocused: (UserProfile?) -> Unit,
     onProfileSelected: (UserProfile) -> Unit,
@@ -588,8 +574,7 @@ private fun ProfileSelectionMainContent(
     ) {
         BrandWordmark(
             modifier = Modifier.height(ProfileSelectionSpacing.LogoHeight),
-            contentDescription = stringResource(R.string.cd_nuvio_logo),
-            drawableOverride = brandWordmarkRes
+            contentDescription = stringResource(R.string.cd_nuvio_logo)
         )
 
         Spacer(modifier = Modifier.height(ProfileSelectionSpacing.LogoToHeading))

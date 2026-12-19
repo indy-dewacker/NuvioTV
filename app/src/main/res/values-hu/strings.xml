@@ -1110,8 +1110,6 @@
     <string name="web_subtitle_font_error">Nem sikerült importálni ezt a betűtípust. Válassz egy érvényes, 10 MB-nál kisebb .ttf vagy .otf fájlt.</string>
     <string name="web_subtitle_font_connection_error">Kapcsolódási hiba</string>
 
-
-
     <string name="debrid_disconnect">Leválasztás</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1294,7 +1292,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Biztonsági ellenőrzés szükséges.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Biztonsági ellenőrzés szükséges.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Kiegészítők beállítása</string>
     <string name="essential_addon_setup_subtitle">Telepíts egy kiegészítőt a streaming megkezdéséhez. Később továbbiakat is hozzáadhatsz a Kiegészítők menüből.</string>
@@ -1367,7 +1364,6 @@
     <string name="catalog_order_pinned">Kitűzött</string>
     <string name="catalog_order_pinned_to_top">Felülre kitűzve</string>
     <string name="catalog_order_pin_to_move_toast">A mozgatáshoz szüntesd meg a gyűjtemény felülre kitűzését</string>
-
 
     <string name="stream_retry">Újra</string>
     <string name="stream_no_streams">Nem találhatók streamek</string>
@@ -1451,7 +1447,6 @@
     <string name="player_more_aspect_ratio">Képarány</string>
     <string name="player_more_open_external">Megnyitás külső lejátszóban</string>
     <string name="player_error_no_stream_url">Nincs megadva stream URL</string>
-
 
     <string name="stream_info_section_source">FORRÁS</string>
     <string name="stream_info_section_file">FÁJL</string>
@@ -1609,7 +1604,6 @@
     <string name="display_mode_refresh">Frissítés</string>
     <string name="display_mode_resolution">Felbontás</string>
 
-
     <string name="search_keyboard_hint">A kereséshez nyomd meg a Kész gombot a billentyűzeten</string>
     <string name="search_placeholder">Filmek és sorozatok keresése</string>
     <string name="search_start_title">Kezdj el keresni</string>
@@ -1743,13 +1737,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Bejelentkezés QR-kóddal</string>
     <string name="auth_qr_code_label">Kód: %1$s</string>
     <string name="auth_qr_code_display">Kód: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Ki nézi?</string>
     <string name="profile_selection_subtitle">Válassz egy profilt a folytatáshoz</string>
@@ -1777,8 +1767,6 @@
     <string name="layout_selection_welcome">Üdvözöl a Nuvio</string>
     <string name="layout_selection_subtitle">Válaszd ki a kezdőképernyő elrendezését</string>
     <string name="layout_selection_continue">Folytatás</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Epizódértékelések betöltése...</string>
@@ -1826,10 +1814,6 @@
     <string name="settings_rounded_ui">Lekerekített felület</string>
     <string name="cd_expand_sidebar">Oldalsáv kibontása</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1845,8 +1829,6 @@
     <string name="error_server_ports_unavailable">Nem sikerült elindítani a szervert. Minden port foglalt.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Ismeretlen hiba</string>
@@ -2353,13 +2335,11 @@
     <string name="stream_error_detail_addon_request_failed">a kiegészítő kérés sikertelen</string>
     <string name="stream_error_fetch_failed">A streamek lekérése sikertelen</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">A listák betöltése sikertelen</string>
     <string name="home_poster_lists_error_update_failed">A listák frissítése sikertelen</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Eltávolítva a megnézendők közül</string>
     <string name="watchlist_added">Hozzáadva a megnézendőkhöz</string>

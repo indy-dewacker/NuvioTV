@@ -231,7 +231,6 @@
     <string name="action_none">Ingen</string>
     <string name="action_close">Lukk</string>
 
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Lastingoverlegg</string>
     <string name="playback_loading_overlay_sub">Vis lasteskjerm til første videobilde vises.</string>
@@ -441,8 +440,6 @@
     <string name="layout_reset_default">Tilbakestill til standardverdier</string>
     <string name="layout_custom">Egendefinert</string>
 
-
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime hopp</string>
     <string name="animeskip_subtitle">Konfigurer Anime Skip-klient-ID-en for animasjons-intro/outro-hopp</string>
@@ -487,7 +484,6 @@
     <string name="tmdb_collections_subtitle">TMDB filmsamlinger i utgivelsesrekkefølge</string>
 
     <string name="tmdb_language_dialog_title">TMDB-språk</string>
-
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Feilsøking</string>
@@ -548,7 +544,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Sikkerhetskontroll nødvendig.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Sikkerhetskontroll nødvendig.</string>
 
-
     <!-- AddonManagerScreen -->
     <string name="addon_title">Tillegg</string>
     <string name="addon_readonly_notice">Bruker primær profilens tillegg og kan ikke endres</string>
@@ -586,7 +581,6 @@
     <string name="catalog_order_disabled_on_home">Deaktivert på hjemmet</string>
     <string name="catalog_order_enable">Aktiver</string>
     <string name="catalog_order_disable">Deaktiver</string>
-
 
     <!-- StreamScreen -->
     <string name="stream_retry">Prøv igjen</string>
@@ -712,7 +706,6 @@
     <string name="display_mode_refresh">Oppfrisk</string>
     <string name="display_mode_resolution">Oppløsning</string>
 
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">Trykk Ferdig på tastaturet for å søke</string>
     <string name="search_placeholder">Søk i filmer &amp; serier</string>
@@ -795,7 +788,6 @@
     <string name="layout_selection_continue">Fortsett</string>
 
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Laster episodevurderinger...</string>

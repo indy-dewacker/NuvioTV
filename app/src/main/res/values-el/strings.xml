@@ -1594,7 +1594,6 @@
   <string name="layout_selection_subtitle">Επιλέξτε τη διάταξη αρχικής οθόνης</string>
   <string name="layout_selection_continue">Συνέχεια</string>
   <!-- UpdatePromptDialog -->
-  <!-- AccountScreen -->
   <!-- EpisodeRatingsSection -->
   <string name="ratings_loading">Φόρτωση βαθμολογιών επεισοδίου…</string>
   <string name="ratings_unavailable">Οι βαθμολογίες επεισοδίου δεν είναι διαθέσιμες.</string>
@@ -1638,7 +1637,6 @@
   <string name="cd_expand_sidebar">Επέκταση πλευρικής μπάρας</string>
   <string name="watchlist_added">Προστέθηκε στη watchlist</string>
   <string name="watchlist_removed">Αφαιρέθηκε από τη watchlist</string>
-  <!-- Profile PIN errors -->
   <!-- Account Screen -->
   <!-- Sync screens -->
   <!-- Search -->

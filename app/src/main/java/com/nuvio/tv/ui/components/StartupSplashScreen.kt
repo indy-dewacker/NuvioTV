@@ -26,7 +26,6 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 @Composable
 fun StartupSplashScreen(
     profileColorHex: String?,
-    brandWordmarkRes: Int? = null,
     modifier: Modifier = Modifier
 ) {
     val avatarColor = remember(profileColorHex) {
@@ -73,8 +72,7 @@ fun StartupSplashScreen(
         ) {
             BrandWordmark(
                 modifier = Modifier.height(48.dp),
-                contentDescription = stringResource(R.string.cd_nuvio_logo),
-                drawableOverride = brandWordmarkRes
+                contentDescription = stringResource(R.string.cd_nuvio_logo)
             )
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxl))
             LoadingIndicator(modifier = Modifier.size(NuvioTheme.spacing.xxxl))

@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.addon.AddonRefreshSignal
-import com.nuvio.tv.data.local.homeCatalogKey
+import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import com.nuvio.tv.data.local.homeLegacyDisabledCatalogKey
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.qr.QrCodeGenerator
@@ -956,7 +956,7 @@ class AddonManagerViewModel @Inject constructor(
                         entries.add(
                             QrCatalogEntry(
                                 key = key,
-                                disableKey = homeCatalogKey(
+                                disableKey = catalogRowLegacyKey(
                                     addonId = addon.id,
                                     type = catalog.apiType,
                                     catalogId = catalog.id
@@ -979,7 +979,7 @@ class AddonManagerViewModel @Inject constructor(
     }
 
     private fun catalogKey(addonId: String, type: String, catalogId: String): String {
-        return homeCatalogKey(addonId, type, catalogId)
+        return catalogRowLegacyKey(addonId, type, catalogId)
     }
 
     private data class QrCatalogEntry(

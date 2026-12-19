@@ -748,7 +748,6 @@
     <string name="web_subtitle_font_error">Det gick inte att importera teckensnittet. Välj en giltig .ttf- eller .otf-fil som är mindre än 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Anslutningsfel</string>
 
-
     <string name="debrid_disconnect">Koppla från</string>
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
     <string name="settings_stream_badges_section">Fusion-stil</string>
@@ -907,7 +906,6 @@
     <string name="profile_copy_settings_created_error">Profilen skapades, men inställningarna kunde inte kopieras. Du kan försöka igen under Profilalternativ.</string>
     <string name="profile_create_error">Det gick inte att skapa profilen. Försök igen.</string>
 
-
     <!-- AddonManagerScreen -->
     <string name="addon_title">Tillägg</string>
     <string name="addon_readonly_notice">Den här profilen använder huvudprofilens tillägg. De kan bara ändras där.</string>
@@ -959,7 +957,6 @@
     <string name="catalog_order_pinned">Fäst</string>
     <string name="catalog_order_pinned_to_top">Fäst överst</string>
     <string name="catalog_order_pin_to_move_toast">Lossa samlingen från toppen för att flytta den</string>
-
 
     <!-- StreamScreen -->
     <string name="stream_retry">Försök igen</string>
@@ -1143,7 +1140,6 @@
     <string name="display_mode_refresh">Uppdateringsfrekvens</string>
     <string name="display_mode_resolution">Upplösning</string>
 
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">Tryck på Klar på tangentbordet för att söka</string>
     <string name="search_placeholder">Sök efter filmer och serier</string>
@@ -1311,7 +1307,6 @@
     <string name="layout_selection_continue">Fortsätt</string>
 
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Laddar avsnittsbetyg...</string>
@@ -1630,7 +1625,6 @@
     <string name="layout_classic_focus_gradient_sub">Tona in bildens färger på höger sida av den klassiska startsidan.</string>
     <string name="layout_show_full_release_date">Visa fullständigt premiärdatum</string>
     <string name="layout_show_full_release_date_sub">Visa fullständigt premiärdatum istället för bara år för filmer.</string>
-
 
     <!-- Missing: TMDB settings -->
     <string name="tmdb_modern_home_title">Aktivera på den moderna startsidan</string>
@@ -2041,7 +2035,6 @@
     <string name="tmdb_trailers_title">Trailrar</string>
     <string name="tmdb_trailers_subtitle">Hämta förslag på trailrar till detaljsidan från TMDB:s videor.</string>
 
-
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_header">Redigera profil</string>
 
@@ -2104,8 +2097,6 @@
 
     <!-- LibraryScreen -->
 
-    <!-- AccountScreen -->
-
     <!-- Sync screens -->
 
     <!-- Search -->
@@ -2154,8 +2145,6 @@
     <!-- Episode ratings -->
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
-
-    <!-- Profile PIN errors -->
 
     <!-- Content descriptions -->
     <string name="cd_play">Spela upp</string>
@@ -2734,7 +2723,6 @@
     <string name="silo_error_temporary_password">Ändra först ditt tillfälliga lösenord i Silos webbapp och logga sedan in igen.</string>
     <string name="silo_error_password_off">Lösenordsinloggning är avstängd på den här servern. Använd en kod.</string>
     <string name="silo_error_too_many_tries">För många försök. Vänta en stund och försök igen.</string>
-
 
     <!-- audio_sync_strings.xml -->
     <string name="audio_sync_setting_title">Synkronisera undertexter med ljudet</string>

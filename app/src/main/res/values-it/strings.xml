@@ -497,7 +497,6 @@
 <string name="action_back">Indietro</string>
 <string name="action_close">Chiudi</string>
 
-
 <string name="playback_loading_overlay">Overlay di caricamento</string>
 <string name="playback_loading_overlay_sub">Mostra la schermata di caricamento fino alla comparsa del primo fotogramma video.</string>
 <string name="playback_pause_overlay">Overlay in pausa</string>
@@ -886,8 +885,6 @@
 <string name="layout_reset_default">Ripristina Predefiniti</string>
 <string name="layout_custom">Personalizzato</string>
 
-
-
 <string name="debrid_disconnect">Scollega</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1063,7 +1060,6 @@
 <string name="profile_pin_overlay_change_verify_kicker">Verifica di sicurezza richiesta.</string>
 <string name="profile_pin_overlay_remove_verify_kicker">Verifica di sicurezza richiesta.</string>
 
-
     <!-- Essential addon setup wizard -->
 <string name="essential_addon_setup_title">Configura gli add-on</string>
 <string name="essential_addon_setup_subtitle">Installa un add-on per iniziare lo streaming. Puoi aggiungerne altri in seguito dalla sezione Add-on.</string>
@@ -1126,7 +1122,6 @@
 <string name="catalog_order_disabled_on_home">Disabilitati nella Home</string>
 <string name="catalog_order_enable">Abilita</string>
 <string name="catalog_order_disable">Disabilita</string>
-
 
 <string name="stream_retry">Riprova</string>
 <string name="stream_no_streams">Nessuno stream trovato</string>
@@ -1203,7 +1198,6 @@
 <string name="player_more_aspect_ratio">Proporzioni</string>
 <string name="player_more_open_external">Apri in un player esterno</string>
 <string name="player_error_no_stream_url">Nessun URL dello stream fornito</string>
-
 
 <string name="stream_info_section_source">SORGENTE</string>
 <string name="stream_info_section_file">FILE</string>
@@ -1349,7 +1343,6 @@
 <string name="display_mode_refresh">Frequenza di aggiornamento</string>
 <string name="display_mode_resolution">Risoluzione</string>
 
-
 <string name="search_keyboard_hint">Premi Invio sulla tastiera per cercare</string>
 <string name="search_placeholder">Cerca film &amp; serie</string>
 <string name="search_start_title">Inizia Ricerca</string>
@@ -1457,13 +1450,9 @@
 
     <!-- AccountSettingsContent -->
 
-
 <string name="auth_qr_title">Accedi con QR Code</string>
 <string name="auth_qr_code_label">Codice: %1$s</string>
 <string name="auth_qr_code_display">Codice: %1$s</string>
-
-
-
 
 <string name="profile_selection_title">Chi sta guardando?</string>
 <string name="profile_selection_subtitle">Seleziona un profilo per continuare</string>
@@ -1490,8 +1479,6 @@
 <string name="layout_selection_welcome">Benvenuto su Nuvio</string>
 <string name="layout_selection_subtitle">Scegli il layout della tua schermata home</string>
 <string name="layout_selection_continue">Continua</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
 <string name="ratings_loading">Caricamento valutazioni episodi\u2026</string>
@@ -1559,10 +1546,6 @@
 <string name="settings_rounded_ui">Interfaccia arrotondata</string>
 <string name="cd_expand_sidebar">Espandi barra laterale</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1578,8 +1561,6 @@
 <string name="error_server_ports_unavailable">Impossibile avviare il server. Tutte le porte sono in uso.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
 <string name="error_unknown">Errore sconosciuto</string>
@@ -2063,13 +2044,11 @@
 <string name="stream_error_detail_addon_request_failed">richiesta dell\'add-on fallita</string>
 <string name="stream_error_fetch_failed">Recupero flussi streaming fallito</string>
 
-
     <!-- Home: poster long-press list picker errors -->
 <string name="home_poster_lists_error_load_failed">Caricamento liste fallito</string>
 <string name="home_poster_lists_error_update_failed">Aggiornamento liste fallito</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
 <string name="watchlist_removed">Rimosso dalla watchlist</string>
 <string name="watchlist_added">Aggiunto alla watchlist</string>
@@ -2234,7 +2213,6 @@
 <string name="stream_test_error_prefix">Errore: %1$s</string>
 <string name="stream_test_video_bitrate">Bitrate video medio: %1$s</string>
 <string name="stream_test_error_connection">Connessione fallita. Il link dell\'ultimo stream riprodotto potrebbe essere scaduto o non raggiungibile. Riproduci di nuovo il video e riprova.</string>
-
 
     <string name="playback_unavailable">Riproduzione non disponibile</string>
     <string name="playback_unavailable_message">La riproduzione non è disponibile per questo titolo con la configurazione attuale.</string>

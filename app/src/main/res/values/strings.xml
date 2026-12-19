@@ -546,7 +546,6 @@
     <string name="action_back">Back</string>
     <string name="action_close">Close</string>
 
-
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Default player, internal engine and error fallback.</string>
     <string name="playback_section_stream_selection">Stream Selection</string>
@@ -1122,8 +1121,6 @@
     <string name="web_subtitle_font_error">Could not import this font. Choose a valid .ttf or .otf file under 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Connection error</string>
 
-
-
     <string name="debrid_disconnect">Disconnect</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1306,7 +1303,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Security check required.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Security check required.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Set up add-ons</string>
     <string name="essential_addon_setup_subtitle">Install one add-on to start streaming. You can add more later from Addons.</string>
@@ -1379,7 +1375,6 @@
     <string name="catalog_order_pinned">Pinned</string>
     <string name="catalog_order_pinned_to_top">Pinned to top</string>
     <string name="catalog_order_pin_to_move_toast">Remove pin to top from collection to move</string>
-
 
     <string name="stream_retry">Retry</string>
     <string name="stream_no_streams">No streams found</string>
@@ -1463,7 +1458,6 @@
     <string name="player_more_aspect_ratio">Aspect Ratio</string>
     <string name="player_more_open_external">Open in External Player</string>
     <string name="player_error_no_stream_url">No stream URL provided</string>
-
 
     <string name="stream_info_section_source">SOURCE</string>
     <string name="stream_info_section_file">FILE</string>
@@ -1621,7 +1615,6 @@
     <string name="display_mode_refresh">Refresh</string>
     <string name="display_mode_resolution">Resolution</string>
 
-
     <string name="search_keyboard_hint">Press Done on the keyboard to search</string>
     <string name="search_placeholder">Search movies &amp; series</string>
     <string name="search_start_title">Start Searching</string>
@@ -1755,13 +1748,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Sign In With QR</string>
     <string name="auth_qr_code_label">Code: %1$s</string>
     <string name="auth_qr_code_display">Code: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Who\'s watching?</string>
     <string name="profile_selection_subtitle">Select a profile to continue</string>
@@ -1789,8 +1778,6 @@
     <string name="layout_selection_welcome">Welcome to Nuvio</string>
     <string name="layout_selection_subtitle">Choose your home screen layout</string>
     <string name="layout_selection_continue">Continue</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Loading episode ratings...</string>
@@ -1838,10 +1825,6 @@
     <string name="settings_rounded_ui">Rounded UI</string>
     <string name="cd_expand_sidebar">Expand sidebar</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1857,8 +1840,6 @@
     <string name="error_server_ports_unavailable">Could not start server. All ports in use.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Unknown error</string>
@@ -2365,13 +2346,11 @@
     <string name="stream_error_detail_addon_request_failed">the addon request failed</string>
     <string name="stream_error_fetch_failed">Failed to fetch streams</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Failed to load lists</string>
     <string name="home_poster_lists_error_update_failed">Failed to update lists</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Removed from watchlist</string>
     <string name="watchlist_added">Added to watchlist</string>

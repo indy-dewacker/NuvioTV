@@ -155,7 +155,7 @@ fun ThemeSettingsContent(
     LaunchedEffect(uiState.themesLoaded) {
         if (!uiState.themesLoaded || initialTheme != null) return@LaunchedEffect
         initialTheme = uiState.selectedTheme
-        val selectedIndex = uiState.availableThemes.indexOf(initialTheme)
+        val selectedIndex = AppTheme.entries.indexOf(initialTheme)
         if (selectedIndex < 0) return@LaunchedEffect
         themeRowState.scrollToItem(selectedIndex)
         initialFocusRequester?.requestFocusAfterFrames()
@@ -187,7 +187,7 @@ fun ThemeSettingsContent(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         itemsIndexed(
-                            items = uiState.availableThemes,
+                            items = AppTheme.entries,
                             key = { _, theme -> theme.name }
                         ) { themeIndex, theme ->
                             ThemeSwatchChip(

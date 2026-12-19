@@ -4,7 +4,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.data.local.homeCatalogKey
+import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import com.nuvio.tv.data.local.homeLegacyDisabledCatalogKey
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -656,7 +656,7 @@ class CatalogOrderViewModel @Inject constructor(
                         entries.add(
                             CatalogOrderEntry(
                                 key = key,
-                                disableKey = homeCatalogKey(
+                                disableKey = catalogRowLegacyKey(
                                     addonId = addon.id,
                                     type = catalog.apiType,
                                     catalogId = catalog.id
@@ -681,7 +681,7 @@ class CatalogOrderViewModel @Inject constructor(
     }
 
     private fun catalogKey(addonId: String, type: String, catalogId: String): String {
-        return homeCatalogKey(addonId, type, catalogId)
+        return catalogRowLegacyKey(addonId, type, catalogId)
     }
 }
 

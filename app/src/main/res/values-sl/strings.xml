@@ -1128,7 +1128,6 @@
     <string name="layout_selection_subtitle">Izberite postavitev vašega domačega zaslona</string>
     <string name="layout_selection_continue">Nadaljuj</string>
     <!-- UpdatePromptDialog -->
-    <!-- AccountScreen -->
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Nalaganje ocen epizod...</string>
     <string name="ratings_unavailable">Ocene epizod niso na voljo.</string>
@@ -1172,7 +1171,6 @@
     <string name="cd_expand_sidebar">Razširi stransko vrstico</string>
     <string name="watchlist_added">Dodano na seznam za ogled</string>
     <string name="watchlist_removed">Odstranjeno s seznama za ogled</string>
-	<!-- Profile PIN errors -->																			   
 	
 	<!-- Account Screen -->					   
 	<!-- Sync screens -->																												
@@ -1289,8 +1287,6 @@
     <string name="collections_valid_summary">%1$d zbirk, %2$d map</string>
     <string name="collections_confirm_import">Potrdi uvoz</string>
     <string name="collections_folder_count">%1$d map(e)</string>
-	
-	
 	
 	<!-- Collection Editor -->						  
 	<string name="collections_editor_row_title">Naslov vrstice</string>
@@ -1595,7 +1591,6 @@
     <string name="library_privacy_friends">Prijatelji</string>
     <string name="library_privacy_public">Javno</string>
 
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Posodobitev knjižnice ni uspela</string>
     <string name="detail_error_load_lists_failed">Nalaganje seznamov ni uspelo</string>
@@ -1660,12 +1655,10 @@
     <string name="stream_error_detail_addon_request_failed">zahteva za dodatek ni uspela</string>
     <string name="stream_error_fetch_failed">Pridobivanje virov ni uspelo</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Nalaganje seznamov ni uspelo</string>
     <string name="home_poster_lists_error_update_failed">Posodobitev seznamov ni uspela</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
 </resources>

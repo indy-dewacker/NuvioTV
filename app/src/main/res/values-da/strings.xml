@@ -429,7 +429,6 @@
     <string name="action_none">Ingen</string>
     <string name="action_close">Luk</string>
 
-
     <string name="playback_loading_overlay">Indlæsningsoverlay</string>
     <string name="playback_loading_overlay_sub">Vis indlæsningsskærm indtil første videobillede vises.</string>
     <string name="playback_pause_overlay">Pauseoverlay</string>
@@ -753,8 +752,6 @@
     <string name="layout_reset_default">Nulstil til standard</string>
     <string name="layout_custom">Brugerdefineret</string>
 
-
-
     <string name="debrid_disconnect">Afbryd</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -900,7 +897,6 @@
     <string name="profile_pin_overlay_change_verify_kicker">Sikkerhedskontrol påkrævet.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Sikkerhedskontrol påkrævet.</string>
 
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Opsæt add-ons</string>
     <string name="essential_addon_setup_subtitle">Installér ét add-on for at begynde at streame. Du kan tilføje flere senere under Addons.</string>
@@ -959,7 +955,6 @@
     <string name="catalog_order_disabled_on_home">Deaktiveret på Hjem</string>
     <string name="catalog_order_enable">Aktivér</string>
     <string name="catalog_order_disable">Deaktivér</string>
-
 
     <string name="stream_retry">Prøv igen</string>
     <string name="stream_no_streams">Ingen streams fundet</string>
@@ -1023,7 +1018,6 @@
     <string name="player_more_aspect_ratio">Billedformat</string>
     <string name="player_more_open_external">Åbn i ekstern afspiller</string>
     <string name="player_error_no_stream_url">Ingen stream-URL angivet</string>
-
 
     <string name="stream_info_section_source">KILDE</string>
     <string name="stream_info_section_file">FIL</string>
@@ -1157,7 +1151,6 @@
     <string name="display_mode_refresh">Opdater</string>
     <string name="display_mode_resolution">Opløsning</string>
 
-
     <string name="search_keyboard_hint">Tryk Udført på tastaturet for at søge</string>
     <string name="search_placeholder">Søg efter film &amp; serier</string>
     <string name="search_start_title">Begynd at søge</string>
@@ -1240,13 +1233,9 @@
 
     <!-- AccountSettingsContent -->
 
-
     <string name="auth_qr_title">Log ind med QR</string>
     <string name="auth_qr_code_label">Kode: %1$s</string>
     <string name="auth_qr_code_display">Kode: %1$s</string>
-
-
-
 
     <string name="profile_selection_title">Hvem ser med?</string>
     <string name="profile_selection_subtitle">Vælg en profil for at fortsætte</string>
@@ -1273,8 +1262,6 @@
     <string name="layout_selection_welcome">Velkommen til Nuvio</string>
     <string name="layout_selection_subtitle">Vælg dit startskærm-layout</string>
     <string name="layout_selection_continue">Fortsæt</string>
-
-    <!-- AccountScreen -->
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Indlæser episodebedømmelser...</string>
@@ -1321,10 +1308,6 @@
     <string name="settings_rounded_ui">Afrundet UI</string>
     <string name="cd_expand_sidebar">Udvid sidebjælke</string>
 
-
-
-    <!-- Profile PIN errors -->
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1340,8 +1323,6 @@
     <string name="error_server_ports_unavailable">Kunne ikke starte server. Alle porte er i brug.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Ukendt fejl</string>
@@ -1743,7 +1724,6 @@
     <string name="library_privacy_friends">Venner</string>
     <string name="library_privacy_public">Offentlig</string>
 
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Opdatering af bibliotek mislykkedes</string>
     <string name="detail_error_load_lists_failed">Indlæsning af lister mislykkedes</string>
@@ -1808,13 +1788,11 @@
     <string name="stream_error_detail_addon_request_failed">addon-forespørgslen mislykkedes</string>
     <string name="stream_error_fetch_failed">Hentning af streams mislykkedes</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Indlæsning af lister mislykkedes</string>
     <string name="home_poster_lists_error_update_failed">Opdatering af lister mislykkedes</string>
 
     <!-- Profile selection: PIN overlay messages -->
-
 
     <string name="watchlist_removed">Fjernet fra watchliste</string>
     <string name="watchlist_added">Tilføjet til watchliste</string>
