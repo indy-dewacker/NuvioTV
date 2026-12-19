@@ -6,7 +6,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.media3.exoplayer.ExoPlayer
-import com.nuvio.tv.core.player.StreamAutoPlayPolicy
 import com.nuvio.tv.core.tracking.TrackingScrobbleCoordinator
 import com.nuvio.tv.data.local.AudioDelayRouteDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
@@ -19,16 +18,9 @@ import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.StreamRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
-import com.nuvio.tv.core.tmdb.TmdbService
-import com.nuvio.tv.core.tmdb.TmdbMetadataService
-import com.nuvio.tv.data.local.TmdbSettingsDataStore
-import com.nuvio.tv.data.local.TrailerSettingsDataStore
-import com.nuvio.tv.data.local.WatchedSeriesStateHolder
-import com.nuvio.tv.data.trailer.TrailerService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -54,15 +46,8 @@ class PlayerViewModel @Inject constructor(
     private val layoutPreferenceDataStore: com.nuvio.tv.data.local.LayoutPreferenceDataStore,
     private val episodeShufflePlayback: com.nuvio.tv.core.player.EpisodeShufflePlayback,
     private val watchedItemsPreferences: com.nuvio.tv.data.local.WatchedItemsPreferences,
-    private val watchedSeriesStateHolder: WatchedSeriesStateHolder,
     private val trackPreferenceDataStore: com.nuvio.tv.data.local.TrackPreferenceDataStore,
     private val audioDelayRouteDataStore: AudioDelayRouteDataStore,
-    private val tmdbService: TmdbService,
-    private val tmdbMetadataService: TmdbMetadataService,
-    private val tmdbSettingsDataStore: TmdbSettingsDataStore,
-    private val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
-    private val trailerService: TrailerService,
-    private val trailerSettingsDataStore: TrailerSettingsDataStore,
     private val youTubeStreamResolver: com.nuvio.tv.core.streams.YouTubeStreamResolver,
     private val streamBadgePresentation: com.nuvio.tv.core.streams.StreamBadgePresentation,
     private val playbackIssueReportRepository: com.nuvio.tv.data.repository.PlaybackIssueReportRepository,
@@ -74,12 +59,6 @@ class PlayerViewModel @Inject constructor(
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
-
-    init {
-        // Release trailer player codec resources so the full-screen player can
-        // claim hardware decoders without contention (prevents black screen).
-        trailerPlayerPool.yield()
-    }
 
     internal val controller = PlayerRuntimeController(
         context = context,
@@ -102,9 +81,6 @@ class PlayerViewModel @Inject constructor(
         episodeShufflePlayback = episodeShufflePlayback,
         trackPreferenceDataStore = trackPreferenceDataStore,
         audioDelayRouteDataStore = audioDelayRouteDataStore,
-        tmdbService = tmdbService,
-        tmdbMetadataService = tmdbMetadataService,
-        tmdbSettingsDataStore = tmdbSettingsDataStore,
         youTubeStreamResolver = youTubeStreamResolver,
         streamBadgePresentation = streamBadgePresentation,
         playbackIssueReportRepository = playbackIssueReportRepository,
@@ -117,34 +93,11 @@ class PlayerViewModel @Inject constructor(
         scope = viewModelScope
     )
 
-    private val postPlayRecommendationController = PostPlayRecommendationController(
-        playbackController = controller,
-        playerSettingsDataStore = playerSettingsDataStore,
-        metaRepository = metaRepository,
-        tmdbService = tmdbService,
-        tmdbMetadataService = tmdbMetadataService,
-        tmdbSettingsDataStore = tmdbSettingsDataStore,
-        layoutPreferenceDataStore = layoutPreferenceDataStore,
-        watchProgressRepository = watchProgressRepository,
-        watchedSeriesStateHolder = watchedSeriesStateHolder,
-        trailerService = trailerService,
-        trailerSettingsDataStore = trailerSettingsDataStore,
-        trailerPlayerPool = trailerPlayerPool,
-        scope = viewModelScope
-    )
-
     val uiState: StateFlow<PlayerUiState>
         get() = controller.uiState
 
     val playbackTimeline: StateFlow<PlaybackTimelineState>
         get() = controller.playbackTimeline
-
-    val postPlayRecommendationUiState: StateFlow<PostPlayRecommendationUiState>
-        get() = postPlayRecommendationController.uiState
-
-    val effectiveAutoplayEnabled = playerSettingsDataStore.playerSettings
-        .map(StreamAutoPlayPolicy::isEffectivelyEnabled)
-        .distinctUntilChanged()
 
     val exoPlayer: ExoPlayer?
         get() = controller.exoPlayer
@@ -165,28 +118,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     fun stopAndRelease() {
-        postPlayRecommendationController.stop()
         controller.stopAndRelease()
-    }
-
-    fun playPostPlayTrailer() {
-        postPlayRecommendationController.playTrailer()
-    }
-
-    fun onPostPlayTrailerEnded() {
-        postPlayRecommendationController.onTrailerEnded()
-    }
-
-    fun showPreviousPostPlayRecommendation() {
-        postPlayRecommendationController.showPreviousRecommendation()
-    }
-
-    fun showNextPostPlayRecommendation() {
-        postPlayRecommendationController.showNextRecommendation()
-    }
-
-    fun returnToPlayerFromPostPlay() {
-        postPlayRecommendationController.returnToPlayer()
     }
 
     fun scheduleHideControls() {
@@ -242,10 +174,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        postPlayRecommendationController.stop()
         controller.onCleared()
-        // Allow the trailer player to be re-created when returning to home screen.
-        trailerPlayerPool.reclaim()
         super.onCleared()
     }
 

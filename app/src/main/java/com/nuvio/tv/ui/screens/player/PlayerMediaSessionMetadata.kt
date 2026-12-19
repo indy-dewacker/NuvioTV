@@ -60,7 +60,7 @@ internal fun PlayerRuntimeController.buildMediaSessionMetadata(): MediaMetadata 
  * This should be called:
  * - Right after the MediaSession is created
  * - When switching episodes
- * - When TMDB enrichment updates the title / artwork
+ * - When the addon meta updates the title / artwork
  */
 internal fun PlayerRuntimeController.updateMediaSessionMetadata() {
     if (currentMediaSession == null) return

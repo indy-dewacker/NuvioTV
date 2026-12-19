@@ -204,14 +204,10 @@ fun PlayerScreen(
     viewModel: PlayerViewModel = hiltViewModel(),
     onBackPress: (currentVideoId: String?, currentSeason: Int?, currentEpisode: Int?, autoPlayEnabled: Boolean, playbackCompleted: Boolean) -> Unit,
     onPlaybackErrorBack: () -> Unit = { onBackPress(null, null, null, false, false) },
-    onPlaybackEnded: ((nextVideoId: String?, nextSeason: Int?, nextEpisode: Int?, exitReason: PlayerExitReason?) -> Unit)? = null,
-    onPlayRecommendation: (PostPlayRecommendation, manualSelection: Boolean) -> Unit = { _, _ -> },
-    onOpenRecommendationDetails: (PostPlayRecommendation) -> Unit = {}
+    onPlaybackEnded: ((nextVideoId: String?, nextSeason: Int?, nextEpisode: Int?, exitReason: PlayerExitReason?) -> Unit)? = null
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val playerBadges = rememberPlayerBadges(viewModel, uiState)
-    val postPlayRecommendationState by viewModel.postPlayRecommendationUiState.collectAsState()
-    val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsState(initial = false)
     val lifecycleOwner = LocalLifecycleOwner.current
     val context = LocalContext.current
     val isRtl = isRtlLayout()
@@ -225,8 +221,6 @@ fun PlayerScreen(
     val sourceStreamsFocusRequester = remember { FocusRequester() }
     val skipIntroFocusRequester = remember { FocusRequester() }
     val streamInfoFocusRequester = remember { FocusRequester() }
-    val postPlayRecommendationFocusRequester = remember { FocusRequester() }
-    val postPlayRecommendationPlayerWindowFocusRequester = remember { FocusRequester() }
     var skipButtonActuallyVisible by remember { mutableStateOf(false) }
     var restoreStreamInfoFocus by remember { mutableStateOf(false) }
     var focusPlayAfterMoreBack by remember { mutableStateOf(false) }
@@ -249,7 +243,7 @@ fun PlayerScreen(
         exitDispatched = true
         val timeline = viewModel.playbackTimeline.value
         viewModel.stopAndRelease()
-        val completed = postPlayRecommendationState.isVisible || uiState.playbackEnded ||
+        val completed = uiState.playbackEnded ||
             (!timeline.isLive &&
                 timeline.duration > 0L &&
                 (timeline.currentPosition.toFloat() / timeline.duration.toFloat()) >= WatchProgress.COMPLETED_THRESHOLD)
@@ -271,14 +265,9 @@ fun PlayerScreen(
     val dismissStreamInfoOverlay = {
         viewModel.onEvent(PlayerEvent.OnDismissStreamInfo)
     }
-    val returnToPlayerFromPostPlay = {
-        viewModel.returnToPlayerFromPostPlay()
-    }
 
     val currentOnPlaybackEnded by rememberUpdatedState(onPlaybackEnded)
     val currentOnBackPress by rememberUpdatedState(onBackPress)
-    val currentOnPlayRecommendation by rememberUpdatedState(onPlayRecommendation)
-    val currentOnOpenRecommendationDetails by rememberUpdatedState(onOpenRecommendationDetails)
     val nextEpisodeForEndPrompt = uiState.nextEpisode?.takeIf {
         it.hasAired && !(it.released.isNullOrBlank() && it.available == false)
     }
@@ -336,12 +325,7 @@ fun PlayerScreen(
 
     val handleBackPress = handleBackPress@{
         if (externalHandoffInProgress) return@handleBackPress
-        if (postPlayRecommendationState.canReturnToPlayer && !uiState.playbackEnded) {
-            returnToPlayerFromPostPlay()
-            viewModel.hideControls()
-        } else if (postPlayRecommendationState.isVisible || postPlayRecommendationState.isLoadingRecommendation) {
-            exitPlayer()
-        } else if (shouldConfirmNextEpisodeOnEnd) {
+        if (shouldConfirmNextEpisodeOnEnd) {
             returnToDetailsFromEndPrompt()
         } else if (uiState.error != null) {
             exitPlayerFromError()
@@ -383,9 +367,7 @@ fun PlayerScreen(
             } else {
                 viewModel.onEvent(PlayerEvent.OnDismissEpisodesPanel)
             }
-        } else if (uiState.postPlayMode is PostPlayMode.AutoPlay &&
-            postPlayRecommendationState.recommendation == null
-        ) {
+        } else if (uiState.postPlayMode is PostPlayMode.AutoPlay) {
             viewModel.onEvent(PlayerEvent.OnDismissNextEpisodeCard)
             if (skipButtonActuallyVisible) {
                 runCatching { skipIntroFocusRequester.requestFocus() }
@@ -411,14 +393,12 @@ fun PlayerScreen(
         uiState.playbackEnded,
         uiState.error,
         uiState.pendingExitReason,
-        shouldConfirmNextEpisodeOnEnd,
-        postPlayRecommendationState.blocksNaturalCompletion
+        shouldConfirmNextEpisodeOnEnd
     ) {
         val explicitReason = uiState.pendingExitReason
         val shouldDispatchNatural = uiState.playbackEnded &&
             uiState.error == null &&
             uiState.postPlayMode?.blocksNaturalCompletion() != true &&
-            !postPlayRecommendationState.blocksNaturalCompletion &&
             !shouldConfirmNextEpisodeOnEnd &&
             explicitReason == null
         when {
@@ -561,9 +541,8 @@ fun PlayerScreen(
         uiState.showSubtitleOverlay,
         (uiState.showSpeedDialog || uiState.showDiscTitlesDialog),
         shouldConfirmNextEpisodeOnEnd,
-        postPlayRecommendationState.isVisible,
     ) {
-        if (shouldConfirmNextEpisodeOnEnd || postPlayRecommendationState.isVisible) return@LaunchedEffect
+        if (shouldConfirmNextEpisodeOnEnd) return@LaunchedEffect
         if (uiState.error != null) return@LaunchedEffect
         if (uiState.showControls && !uiState.showEpisodesPanel && !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
             !uiState.showAudioOverlay && !uiState.showSubtitleOverlay &&
@@ -662,11 +641,8 @@ fun PlayerScreen(
                     return@onPreviewKeyEvent true
                 }
 
-                val postPlayHandlesBack = postPlayRecommendationState.isVisible ||
-                    postPlayRecommendationState.isLoadingRecommendation ||
-                    postPlayRecommendationState.isTrailerPlaying
                 if (keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_ESCAPE ||
-                    (keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_BACK && !postPlayHandlesBack)
+                    keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_BACK
                 ) {
                     return@onPreviewKeyEvent when (keyEvent.nativeKeyEvent.action) {
                         KeyEvent.ACTION_DOWN -> true
@@ -838,7 +814,6 @@ fun PlayerScreen(
                         uiState.showMoreDialog ||
                         shouldConfirmNextEpisodeOnEnd ||
                         uiState.postPlayMode is PostPlayMode.StillWatching ||
-                        postPlayRecommendationState.isVisible ||
                         uiState.error != null
                 if (panelOrDialogOpen) return@onKeyEvent false
 
@@ -1010,29 +985,6 @@ fun PlayerScreen(
                 } else false
             }
     ) {
-        val postPlayRecommendationPlayerWidth by animateFloatAsState(
-            targetValue = if (postPlayRecommendationState.isVisible) 0.32f else 1f,
-            animationSpec = tween(durationMillis = POST_PLAY_RECOMMENDATION_TRANSITION_MS),
-            label = "postPlayRecommendationPlayerWidth"
-        )
-        val postPlayRecommendationPlayerPadding by animateDpAsState(
-            targetValue = if (postPlayRecommendationState.isVisible) NuvioTheme.spacing.xxl else 0.dp,
-            animationSpec = tween(durationMillis = POST_PLAY_RECOMMENDATION_TRANSITION_MS),
-            label = "postPlayRecommendationPlayerPadding"
-        )
-        val postPlayRecommendationPlayerCornerRadius by animateDpAsState(
-            targetValue = if (postPlayRecommendationState.isVisible) 12.dp else 0.dp,
-            animationSpec = tween(durationMillis = POST_PLAY_RECOMMENDATION_TRANSITION_MS),
-            label = "postPlayRecommendationPlayerCornerRadius"
-        )
-        val postPlayRecommendationPlayerBorderAlpha by animateFloatAsState(
-            targetValue = if (postPlayRecommendationState.isVisible) 0.2f else 0f,
-            animationSpec = tween(durationMillis = POST_PLAY_RECOMMENDATION_TRANSITION_MS),
-            label = "postPlayRecommendationPlayerBorderAlpha"
-        )
-        val playerSurfaceShape = RoundedCornerShape(postPlayRecommendationPlayerCornerRadius)
-        val playerSurfaceIsFullscreen = !postPlayRecommendationState.isVisible &&
-            postPlayRecommendationPlayerWidth >= 0.999f
         var subtitleControlsClearancePx by remember { mutableFloatStateOf(0f) }
         var progressBarSubtitleClearancePx by remember { mutableFloatStateOf(0f) }
         var controlsTitleRightPx by remember { mutableFloatStateOf(0f) }
@@ -1043,8 +995,6 @@ fun PlayerScreen(
         val subtitleClearanceGapPx = with(LocalDensity.current) { SUBTITLE_CONTROLS_GAP.toPx() }
         val postPlayOverlayMode = uiState.postPlayMode.takeIf {
             uiState.error == null &&
-                !postPlayRecommendationState.isVisible &&
-                postPlayRecommendationState.recommendation == null &&
                 !shouldConfirmNextEpisodeOnEnd &&
                 !uiState.showLoadingOverlay &&
                 !uiState.showPauseOverlay &&
@@ -1074,7 +1024,6 @@ fun PlayerScreen(
             !uiState.showAudioOverlay &&
             !uiState.showSubtitleOverlay &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) &&
-            !postPlayRecommendationState.isVisible &&
             uiState.postPlayMode !is PostPlayMode.StillWatching
         val latestPlayerControlsVisible by rememberUpdatedState(playerControlsVisible)
         LaunchedEffect(playerControlsVisible) {
@@ -1087,41 +1036,14 @@ fun PlayerScreen(
         val fallbackSubtitleLiftPx = with(LocalDensity.current) { SUBTITLE_CONTROLS_LIFT.toPx() }
         val playerSurfaceModifier = Modifier
             .align(Alignment.TopEnd)
-            .padding(end = postPlayRecommendationPlayerPadding, top = postPlayRecommendationPlayerPadding)
-            .fillMaxWidth(postPlayRecommendationPlayerWidth)
+            .fillMaxWidth()
             .aspectRatio(16f / 9f)
-            .clip(playerSurfaceShape)
-            .border(
-                BorderStroke(1.dp, Color.White.copy(alpha = postPlayRecommendationPlayerBorderAlpha)),
-                playerSurfaceShape
-            )
             .then(
-                if (transparentLetterbox && playerSurfaceIsFullscreen) Modifier
+                if (transparentLetterbox) Modifier
                 else Modifier.background(Color.Black)
             )
-            .zIndex(
-                if (postPlayRecommendationState.isVisible || postPlayRecommendationPlayerWidth < 0.999f) {
-                    2.2f
-                } else {
-                    0f
-                }
-            )
 
-        if (!exitDispatched &&
-            !postPlayRecommendationState.isTrailerPlaying &&
-            (!postPlayRecommendationState.isVisible || !postPlayRecommendationState.hasAutoPlayedTrailer)
-        ) {
-            LaunchedEffect(postPlayRecommendationState.isVisible) {
-                val playerView = viewModel.controller.exoPlayerView
-                val vis = if (postPlayRecommendationState.isVisible) {
-                    android.view.View.GONE
-                } else {
-                    android.view.View.VISIBLE
-                }
-                playerView?.subtitleView?.visibility = vis
-                playerView?.setAssOverlayVisibility(vis)
-            }
-
+        if (!exitDispatched) {
             Box(modifier = playerSurfaceModifier) {
                 val previewConfiguredSubtitlePosition = uiState.showSubtitleOverlay || uiState.showSubtitleStylePanel
                 val subtitleCueState by viewModel.controller.subtitleCueTracker.state.collectAsState()
@@ -1255,7 +1177,7 @@ fun PlayerScreen(
                             tunneledSurfaceFill = uiState.tunneledSurfaceFill,
                             useLibass = uiState.useLibass,
                             libassRenderMode = uiState.libassRenderMode,
-                            letterboxMaskEnabled = !(transparentLetterbox && playerSurfaceIsFullscreen),
+                            letterboxMaskEnabled = !transparentLetterbox,
                             subtitleStyle = uiState.effectiveSubtitleStyle,
                             assSubtitleStyle = uiState.effectiveAssSubtitleStyle,
                             subtitleLiftPx = subtitleLiftPx,
@@ -1266,81 +1188,24 @@ fun PlayerScreen(
                     }
                 }
 
-                if (!postPlayRecommendationState.isVisible) {
-                    val styledSubtitleCues by viewModel.controller.styledSubtitles.cues.collectAsState()
-                    val fallbackSubtitleTextSizePx = with(LocalDensity.current) {
-                        (SUBTITLE_BASE_TEXT_SP * renderedSubtitleStyle.size / 100f).sp.toPx()
-                    }
-                    StyledSubtitleOverlay(
-                        cues = styledSubtitleCues,
-                        style = renderedSubtitleStyle,
-                        textSizePx = subtitleTextMetrics?.textSizePx ?: fallbackSubtitleTextSizePx,
-                        liftPx = subtitleLiftPx,
-                        modifier = Modifier.fillMaxSize()
-                    )
+                val styledSubtitleCues by viewModel.controller.styledSubtitles.cues.collectAsState()
+                val fallbackSubtitleTextSizePx = with(LocalDensity.current) {
+                    (SUBTITLE_BASE_TEXT_SP * renderedSubtitleStyle.size / 100f).sp.toPx()
                 }
+                StyledSubtitleOverlay(
+                    cues = styledSubtitleCues,
+                    style = renderedSubtitleStyle,
+                    textSizePx = subtitleTextMetrics?.textSizePx ?: fallbackSubtitleTextSizePx,
+                    liftPx = subtitleLiftPx,
+                    modifier = Modifier.fillMaxSize()
+                )
 
-                if (postPlayRecommendationState.canReturnToPlayer) {
-                    PostPlayRecommendationPlayerWindow(
-                        focusRequester = postPlayRecommendationPlayerWindowFocusRequester,
-                        downFocusRequester = postPlayRecommendationFocusRequester,
-                        onBack = handleBackPress,
-                        onClick = {
-                            returnToPlayerFromPostPlay()
-                            if (!uiState.showControls) {
-                                viewModel.onEvent(PlayerEvent.OnToggleControls)
-                            }
-                        },
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
             }
-        }
-
-        if (!exitDispatched) {
-            PostPlayRecommendationOverlay(
-                state = postPlayRecommendationState,
-                currentTitle = uiState.contentName ?: uiState.title,
-                showManualPlayOption = effectiveAutoplayEnabled,
-                playFocusRequester = postPlayRecommendationFocusRequester,
-                playerWindowFocusRequester = postPlayRecommendationPlayerWindowFocusRequester,
-                onBack = handleBackPress,
-                onForceExit = { exitPlayer() },
-                onStopTrailer = viewModel::onPostPlayTrailerEnded,
-                onPlay = { recommendation ->
-                    if (!exitDispatched) {
-                        exitDispatched = true
-                        viewModel.stopAndRelease()
-                        currentOnPlayRecommendation(recommendation, false)
-                    }
-                },
-                onPlayManually = { recommendation ->
-                    if (!exitDispatched) {
-                        exitDispatched = true
-                        viewModel.stopAndRelease()
-                        currentOnPlayRecommendation(recommendation, true)
-                    }
-                },
-                onOpenDetails = { recommendation ->
-                    if (!exitDispatched) {
-                        exitDispatched = true
-                        viewModel.stopAndRelease()
-                        currentOnOpenRecommendationDetails(recommendation)
-                    }
-                },
-                onPlayTrailer = viewModel::playPostPlayTrailer,
-                onTrailerEnded = viewModel::onPostPlayTrailerEnded,
-                onPreviousRecommendation = viewModel::showPreviousPostPlayRecommendation,
-                onNextRecommendation = viewModel::showNextPostPlayRecommendation,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .zIndex(1f)
-            )
         }
 
         LoadingOverlay(
             visible = (uiState.showLoadingOverlay || uiState.showEpisodeAutoPlayLoadingOverlay) &&
-                uiState.error == null && !postPlayRecommendationState.isVisible,
+                uiState.error == null,
             backdropUrl = uiState.backdrop,
             logoUrl = uiState.logo,
             title = uiState.title,
@@ -1358,8 +1223,7 @@ fun PlayerScreen(
         if (uiState.playbackIssueReportsEnabled &&
             uiState.showLoadingOverlay &&
             uiState.error == null &&
-            uiState.loadingIssueReportVisible &&
-            !postPlayRecommendationState.isVisible
+            uiState.loadingIssueReportVisible
         ) {
             LoadingIssueReportAction(
                 elapsedMs = uiState.loadingIssueElapsedMs,
@@ -1376,7 +1240,7 @@ fun PlayerScreen(
 
         PauseOverlay(
             visible = uiState.showPauseOverlay && uiState.error == null &&
-                !uiState.showLoadingOverlay && !postPlayRecommendationState.isVisible,
+                !uiState.showLoadingOverlay,
             onClose = { viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay) },
             title = uiState.title,
             logo = uiState.logo,
@@ -1386,7 +1250,6 @@ fun PlayerScreen(
             year = uiState.releaseYear,
             type = uiState.contentType,
             description = uiState.description,
-            cast = uiState.castMembers,
             showClock = !uiState.isLive,
             modifier = Modifier
                 .fillMaxSize()
@@ -1396,7 +1259,7 @@ fun PlayerScreen(
 
         StreamInfoOverlay(
             visible = uiState.showStreamInfoOverlay && uiState.error == null &&
-                !uiState.showLoadingOverlay && !postPlayRecommendationState.isVisible,
+                !uiState.showLoadingOverlay,
             onClose = dismissStreamInfoOverlay,
             data = uiState.streamInfoData,
             hudEnabled = uiState.playerStatsHudEnabled,
@@ -1423,7 +1286,7 @@ fun PlayerScreen(
         // isBuffering state changes only recompose this small subtree instead
         // of the entire PlayerScreen.
         PlayerBufferingIndicator(
-            isBuffering = uiState.isBuffering && !postPlayRecommendationState.isVisible,
+            isBuffering = uiState.isBuffering,
             showLoadingOverlay = uiState.showLoadingOverlay,
             modifier = playerControlsDim
         )
@@ -1467,7 +1330,7 @@ fun PlayerScreen(
             subtitleOverlayVisible = uiState.showSubtitleOverlay,
         )
         SkipIntroButton(
-            interval = if (uiState.showPauseOverlay || uiState.showLoadingOverlay || postPlayRecommendationState.isVisible) {
+            interval = if (uiState.showPauseOverlay || uiState.showLoadingOverlay ) {
                 null
             } else {
                 uiState.activeSkipInterval
@@ -1476,8 +1339,7 @@ fun PlayerScreen(
             targetsPostCredits = uiState.activeSkipTargetsPostCredits,
             controlsVisible = uiState.showControls,
             // Autoplay next-episode card owns focus; subtitle menu must keep D-pad focus (#2874).
-            suppressFocus = (uiState.postPlayMode is PostPlayMode.AutoPlay &&
-                postPlayRecommendationState.recommendation == null) || !skipIntroCanFocus,
+            suppressFocus = (uiState.postPlayMode is PostPlayMode.AutoPlay) || !skipIntroCanFocus,
             canFocus = skipIntroCanFocus,
             onSkip = {
                 if (uiState.showControls) {
@@ -1565,8 +1427,7 @@ fun PlayerScreen(
             !uiState.showSubtitleStylePanel &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) &&
             !uiState.showMoreDialog &&
-            !uiState.showDisplayModeInfo &&
-            !postPlayRecommendationState.isVisible
+            !uiState.showDisplayModeInfo
 
         AnimatedVisibility(
             visible = showClockOverlay,
