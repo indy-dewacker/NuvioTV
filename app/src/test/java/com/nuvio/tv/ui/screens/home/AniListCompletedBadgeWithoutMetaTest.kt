@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.core.addon.AddonRefreshSignal
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.viewModelScope
@@ -131,7 +132,7 @@ class AniListCompletedBadgeWithoutMetaTest {
             episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
             appContext = mockk(relaxed = true),
             addonRepository = mockk(relaxed = true),
-            startupSyncService = mockk(relaxed = true),
+            addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = repository,
             libraryRepository = mockk(relaxed = true),
@@ -141,7 +142,6 @@ class AniListCompletedBadgeWithoutMetaTest {
             playerSettingsDataStore = mockk(relaxed = true),
             tmdbSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = mockk(relaxed = true),
-            authSessionNoticeDataStore = mockk(relaxed = true),
             tmdbService = mockk(relaxed = true),
             tmdbMetadataService = mockk(relaxed = true),
             imdbEpisodeRatingsRepository = mockk(relaxed = true),

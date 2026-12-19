@@ -24,11 +24,11 @@ import coil3.bitmapFactoryMaxParallelism
 
 import okio.Path.Companion.toOkioPath
 import com.nuvio.tv.core.image.StaleWhileRevalidateCacheStrategy
-import com.nuvio.tv.core.sync.StartupSyncService
 import com.nuvio.tv.core.sync.androidtv.AndroidTvChannelSyncService
 import com.nuvio.tv.core.network.IPv4FirstDns
 import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.core.network.imageConnectivityChecker
+import com.nuvio.tv.data.anilist.AniListStartupDrain
 import com.nuvio.tv.data.local.ImagePerformancePreferences
 import com.nuvio.tv.data.mediaserver.ServerUserStateProjection
 import com.nuvio.tv.data.mediaserver.plex.PlexArtworkInterceptor
@@ -44,7 +44,7 @@ import javax.inject.Inject
 @HiltAndroidApp
 class NuvioApplication : Application(), SingletonImageLoader.Factory {
 
-    @Inject lateinit var startupSyncService: StartupSyncService
+    @Inject lateinit var aniListStartupDrain: AniListStartupDrain
     @Inject lateinit var androidTvChannelSyncService: AndroidTvChannelSyncService
     @Inject lateinit var imagePerformancePreferences: ImagePerformancePreferences
     @Inject lateinit var serverUserStateProjection: ServerUserStateProjection
@@ -56,6 +56,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         // Before super.onCreate(): Hilt creates injected services there, and the budget is read once.
         MemoryBudget.init(this)
         super.onCreate()
+        aniListStartupDrain.start()
         androidTvChannelSyncService.start()
         serverUserStateProjection.start()
         // Load locale synchronously so it's available before Activity.attachBaseContext.

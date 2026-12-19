@@ -2,11 +2,9 @@ package com.nuvio.tv.ui.screens.library
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.poster.withCustomPosterUrls
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.LibraryPreferences
-import com.nuvio.tv.domain.model.AuthState
 import com.nuvio.tv.domain.model.LibraryEntry
 import com.nuvio.tv.domain.repository.LibraryRepository
 import android.content.Context
@@ -83,7 +81,6 @@ data class LibraryUiState(
     val selectedWatchedFilter: LibraryWatchedFilter = LibraryWatchedFilter.ALL,
     val watchedMovieIds: Set<String> = emptySet(),
     val watchedSeriesIds: Set<String> = emptySet(),
-    val isNuvioAccount: Boolean = false,
     val posterCardWidthDp: Int = 126,
     val posterCardCornerRadiusDp: Int = 12,
     val isLoading: Boolean = true,
@@ -101,7 +98,6 @@ class LibraryViewModel @Inject constructor(
     private val metaRepository: com.nuvio.tv.domain.repository.MetaRepository,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val libraryPreferences: LibraryPreferences,
-    private val authManager: AuthManager,
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     private val profileManager: com.nuvio.tv.core.profile.ProfileManager,
@@ -233,18 +229,16 @@ class LibraryViewModel @Inject constructor(
                 libraryRepository.isSyncing,
                 libraryRepository.libraryItems,
                 libraryPreferences.sortOption,
-                authManager.authState,
                 libraryPreferences.lastSelectedType
-            ) { isSyncing, items, persistedSortKey, authState, persistedTypeKey ->
+            ) { isSyncing, items, persistedSortKey, persistedTypeKey ->
                 DataBundle(
                     isSyncing = isSyncing,
                     items = items,
                     persistedSortKey = persistedSortKey,
-                    authState = authState,
                     persistedTypeKey = persistedTypeKey
                 )
             }.collectLatest { bundle ->
-                val (isSyncing, items, persistedSortKey, authState, persistedTypeKey) = bundle
+                val (isSyncing, items, persistedSortKey, persistedTypeKey) = bundle
                 _uiState.update { current ->
                     val nextSelectedType = current.selectedTypeTab
                         ?: persistedTypeKey?.let { key -> LibraryTypeTab(key = key, label = "") }
@@ -263,7 +257,6 @@ class LibraryViewModel @Inject constructor(
                         availableSortOptions = sortOptions,
                         selectedTypeTab = nextSelectedType,
                         selectedSortOption = nextSelectedSort,
-                        isNuvioAccount = authState is AuthState.FullAccount,
                         isSyncing = isSyncing,
                         isLoading = isSyncing && items.isEmpty()
                     )
@@ -321,7 +314,6 @@ class LibraryViewModel @Inject constructor(
         val isSyncing: Boolean,
         val items: List<LibraryEntry>,
         val persistedSortKey: String?,
-        val authState: AuthState,
         val persistedTypeKey: String? = null
     )
 

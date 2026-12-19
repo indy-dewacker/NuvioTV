@@ -119,20 +119,22 @@ interface WatchProgressRepository {
     fun isWatchedByVideoId(videoId: String, episode: Int): Boolean? = null
 
     /**
-     * Save or update watch progress
+     * Save or update watch progress. [announce] false makes the AniList optimistic update quiet
+     * (a periodic in-playback save); true announces it.
      */
-    suspend fun saveProgress(progress: WatchProgress, syncRemote: Boolean = true)
+    suspend fun saveProgress(progress: WatchProgress, announce: Boolean = true)
 
     suspend fun saveProgress(
         progress: WatchProgress,
         profileId: Int,
-        syncRemote: Boolean = true
-    ) = saveProgress(progress, syncRemote)
+        announce: Boolean = true
+    ) = saveProgress(progress, announce)
 
     /**
-     * Save or update multiple watch progress entries in a single batch.
+     * Save or update multiple watch progress entries in a single batch. Only with [announce] true are
+     * AniList-owned entries applied to AniList optimistically.
      */
-    suspend fun saveProgressBatch(progressList: List<WatchProgress>, syncRemote: Boolean = true)
+    suspend fun saveProgressBatch(progressList: List<WatchProgress>, announce: Boolean = true)
     
     suspend fun removeProgress(contentId: String, season: Int? = null, episode: Int? = null)
 

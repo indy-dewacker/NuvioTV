@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.core.addon.AddonRefreshSignal
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.domain.model.CatalogRow
@@ -445,7 +446,7 @@ class HomeEnrichmentRetryTest {
             episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
             appContext = mockk(relaxed = true),
             addonRepository = mockk(relaxed = true),
-            startupSyncService = mockk(relaxed = true),
+            addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
             libraryRepository = mockk(relaxed = true),
@@ -455,7 +456,6 @@ class HomeEnrichmentRetryTest {
             playerSettingsDataStore = mockk(relaxed = true),
             tmdbSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = mockk(relaxed = true),
-            authSessionNoticeDataStore = mockk(relaxed = true),
             tmdbService = tmdbService,
             tmdbMetadataService = tmdbMetadataService,
             imdbEpisodeRatingsRepository = mockk(relaxed = true),

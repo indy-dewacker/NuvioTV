@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">Chưa cài đặt tiện ích nào. Thêm một tiện ích để bắt đầu.</string>
     <string name="home_no_catalog_addons">Chưa cài đặt tiện ích danh mục nào. Cài đặt tiện ích danh mục để xem nội dung.</string>
-    <string name="auth_notice_nuvio_logged_out">Bạn đã đăng xuất khỏi Nuvio. Vui lòng đăng nhập lại.</string>
     <string name="error_generic">Đã xảy ra lỗi</string>
 
     <string name="action_retry">Thử lại</string>
@@ -317,11 +316,6 @@
     <string name="appearance_subtitle">Chọn màu chủ đề, phông chữ và ngôn ngữ</string>
     <string name="appearance_color_theme">Màu chủ đề</string>
     <string name="appearance_color_theme_subtitle">Chọn màu nhấn dùng cho toàn bộ ứng dụng</string>
-    <string name="theme_color_gold">Vàng</string>
-    <string name="theme_color_jade">Ngọc bích</string>
-    <string name="theme_color_rose_gold">Vàng Hồng</string>
-    <string name="theme_color_arctic_blue">Xanh Bắc Cực</string>
-    <string name="theme_color_graphite">Than chì</string>
     <string name="theme_color_crimson">Đỏ thẫm</string>
     <string name="theme_color_ocean">Xanh lam</string>
     <string name="theme_color_violet">Tím</string>
@@ -329,27 +323,6 @@
     <string name="theme_color_amber">Cam</string>
     <string name="theme_color_rose">Hồng</string>
     <string name="theme_color_white">Trắng</string>
-    <string name="theme_color_custom">Tùy chỉnh</string>
-    <string name="custom_theme_title">Dải màu chuyển tiếp tùy chỉnh của bạn</string>
-    <string name="custom_theme_subtitle">Chọn 3 màu cho chủ đề của bạn. Chọn một màu để chỉnh sửa.</string>
-    <string name="custom_theme_solid_title">Màu tùy chỉnh</string>
-    <string name="custom_theme_solid_subtitle">Chọn một màu cho chủ đề của bạn.</string>
-    <string name="custom_theme_mode_gradient">Dải màu chuyển tiếp</string>
-    <string name="custom_theme_mode_solid">Màu trơn</string>
-    <string name="custom_theme_color_number">Màu %1$d</string>
-    <string name="custom_theme_hue">Sắc độ</string>
-    <string name="custom_theme_saturation">Độ bão hòa</string>
-    <string name="custom_theme_brightness">Độ sáng</string>
-    <string name="custom_theme_enter_hex">Nhập mã Hex</string>
-    <string name="custom_theme_hex_title">Màu Hex</string>
-    <string name="custom_theme_hex_hint">Chọn 6 ký tự (0–9, A–F). Ký tự đầu tiên của bạn sẽ thay thế mã hiện tại.</string>
-    <string name="custom_theme_hex_clear">Xóa hết</string>
-    <string name="custom_theme_hex_delete">Xóa</string>
-    <string name="custom_theme_use_color">Dùng màu này</string>
-    <string name="custom_theme_save">Lưu chủ đề</string>
-    <string name="custom_theme_remote_hint">← → Điều chỉnh   ·   ↑ ↓ Di chuyển   ·   Giữ để điều chỉnh nhanh hơn</string>
-    <string name="custom_theme_preview">XEM TRƯỚC</string>
-    <string name="custom_theme_preview_ring">Mục đang chọn</string>
     <string name="appearance_amoled_mode">Chế độ AMOLED</string>
     <string name="appearance_amoled_mode_subtitle">Dùng màu đen tuyệt đối cho nền ứng dụng</string>
     <string name="appearance_amoled_surfaces_mode">Tông nền đen tuyệt đối</string>
@@ -428,7 +401,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Trải nghiệm</string>
-    <string name="settings_account">Tài khoản</string>
     <string name="settings_profiles">Hồ sơ</string>
     <string name="settings_layout">Bố cục</string>
     <string name="settings_content_discovery">Nội dung &amp; Khám phá</string>
@@ -494,34 +466,7 @@
     <string name="essential_subtitle_language_subtitle">Ngôn ngữ phụ đề ưu tiên.</string>
     <string name="essential_audio_language_subtitle">Ngôn ngữ âm thanh ưu tiên.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Mã PIN không đúng.</string>
-    <string name="account_error_sync_code_expired">Mã đồng bộ hóa đã hết hạn.</string>
-    <string name="account_error_invalid_sync_code">Mã đồng bộ hóa không hợp lệ.</string>
-    <string name="account_error_sync_code_not_found">Không tìm thấy mã đồng bộ hóa.</string>
-    <string name="account_error_device_already_linked">Thiết bị đã được liên kết.</string>
     <string name="account_error_generic_retry">Đã xảy ra lỗi. Vui lòng thử lại.</string>
-    <string name="account_error_invalid_credentials">Email hoặc mật khẩu không đúng.</string>
-    <string name="account_error_email_not_confirmed">Vui lòng xác nhận email trước.</string>
-    <string name="account_error_email_already_registered">Tài khoản với email này đã tồn tại.</string>
-    <string name="account_error_invalid_email">Vui lòng nhập email hợp lệ.</string>
-    <string name="account_error_password_too_short">Mật khẩu quá ngắn.</string>
-    <string name="account_error_password_too_weak">Mật khẩu quá yếu.</string>
-    <string name="account_error_signup_disabled">Đăng ký hiện đang bị tắt.</string>
-    <string name="account_error_rate_limited">Quá nhiều lần thử. Vui lòng thử lại sau.</string>
-    <string name="account_error_qr_login_expired">Mã QR đăng nhập đã hết hạn. Vui lòng thử lại.</string>
-    <string name="account_error_invalid_qr_login">Mã QR đăng nhập không hợp lệ.</string>
-    <string name="account_error_qr_login_other_device">Mã QR đăng nhập này được yêu cầu từ thiết bị khác.</string>
-    <string name="account_error_qr_login_outdated">Dịch vụ đăng nhập bằng mã QR không còn được hỗ trợ. Vui lòng thiết lập lại đăng nhập TV bằng SQL.</string>
-    <string name="account_error_qr_login_missing_setup">Hệ thống hậu kỳ đăng nhập bằng mã QR chưa được thiết lập. Vui lòng cập nhật thiết lập đăng nhập TV bằng SQL.</string>
-    <string name="account_error_qr_login_misconfigured">URL đăng nhập bằng mã QR được cấu hình sai.</string>
-    <string name="account_error_qr_login_invalid_request">Yêu cầu đăng nhập bằng mã QR không hợp lệ. Vui lòng thử lại.</string>
-    <string name="account_error_no_internet">Không có kết nối internet..</string>
-    <string name="account_error_connection_timeout">Kết nối đã hết thời gian chờ. Vui lòng thử lại.</string>
-    <string name="account_error_connection_refused">Không thể kết nối đến máy chủ.</string>
-    <string name="account_error_not_authenticated">Vui lòng đăng nhập trước.</string>
-    <string name="account_error_service_unavailable">Dịch vụ hiện không có sẵn. Vui lòng thử lại sau.</string>
-    <string name="account_error_invalid_request">Yêu cầu không hợp lệ. Vui lòng kiểm tra dữ liệu đầu vào.</string>
-    <string name="account_error_unexpected">Đã xảy ra lỗi không mong muốn..</string>
     <string name="experience_mode_switch_to_essential">Chuyển sang Cơ bản</string>
     <string name="experience_mode_switch_to_essential_subtitle">Ẩn các giao diện thiết lập nâng cao mà không thay đổi các giá trị đã lưu.</string>
     <string name="experience_mode_switch_to_advanced">Chuyển sang Nâng cao</string>
@@ -582,11 +527,6 @@
     <string name="advanced_confirm_exit_subtitle">Đóng ứng dụng hoàn toàn và giải phóng bộ nhớ khi thoát. Cần nhấn quay lại hai lần để xác nhận.</string>
     <string name="confirm_exit_toast">Nhấn quay lại lần nữa để thoát</string>
     <string name="settings_debug">Gỡ lỗi</string>
-    <string name="settings_account_section_subtitle">Tài khoản và trạng thái đồng bộ</string>
-    <string name="account_stat_addons">tiện ích</string>
-    <string name="account_stat_library">thư viện</string>
-    <string name="account_stat_progress">tiến độ</string>
-    <string name="account_stat_watched">đã xem</string>
     <string name="settings_integrations_section">Tích hợp</string>
     <string name="settings_tmdb_subtitle">Kiểm soát việc bổ sung siêu dữ liệu</string>
     <string name="settings_animeskip_subtitle">Mốc thời gian bỏ qua phần mở đầu/kết thúc anime</string>
@@ -602,28 +542,6 @@
     <string name="action_none">Không có</string>
     <string name="action_back">Quay lại</string>
     <string name="action_close">Đóng</string>
-
-    <string name="supporters_contributors_back_button">Quay lại chi tiết</string>
-    <string name="supporter_membership_title">Gói thành viên của người tài trợ Nuvio</string>
-    <string name="supporter_membership_description">Việc tài trợ Nuvio giúp chi trả cho cơ sở hạ tầng và hoạt động phát triển liên tục, đồng thời duy trì trải nghiệm cốt lõi miễn phí cho mọi người.</string>
-    <string name="supporter_membership_view">Xem gói thành viên</string>
-    <string name="supporter_membership_manage">Quản lý gói thành viên</string>
-    <string name="supporter_membership_refresh">Làm mới</string>
-    <string name="supporter_membership_refreshing">Đang làm mới</string>
-    <string name="supporter_membership_loading">Đang tải thông tin gói thành viên…</string>
-    <string name="supporter_membership_unable_load">Không thể tải trạng thái gói thành viên. Vui lòng thử lại.</string>
-    <string name="supporter_membership_you_are">Bạn là một</string>
-    <string name="supporter_membership_thank_you">Cảm ơn.</string>
-    <string name="supporter_membership_supporter_since">Người tài trợ từ %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Người tài trợ</string>
-    <string name="supporter_membership_tier_supporter_plus">Người tài trợ cao cấp</string>
-    <string name="supporter_membership_connected_title">Patreon đã được kết nối</string>
-    <string name="supporter_membership_connected_description">Không tìm thấy gói Nuvio đang hoạt động nào trên tài khoản Patreon này. Vui lòng xem các tùy chọn hiện có hoặc làm mới sau khi thay đổi gói thành viên Patreon.</string>
-    <string name="supporter_membership_scan_support">Quét để xem gói thành viên</string>
-    <string name="supporter_membership_scan_support_description">Mở trang Gói thành viên của người tài trợ trên điện thoại của bạn.</string>
-    <string name="supporter_membership_scan_manage">Quét để quản lý gói thành viên</string>
-    <string name="supporter_membership_scan_manage_description">Mở phần cài đặt gói thành viên Patreon trên điện thoại của bạn.</string>
-    <string name="cd_membership_qr">Mã QR của trang gói thành viên</string>
 
     <string name="playback_section_player_title">Trình phát</string>
     <string name="playback_section_player_title_desc">Trình phát mặc định, lõi bên trong và xử lý khi có lỗi.</string>
@@ -1199,8 +1117,6 @@
     <string name="web_subtitle_font_error">Không thể nhập phông chữ này. Chọn tệp .ttf hoặc .otf hợp lệ có dung lượng dưới 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Lỗi kết nối</string>
 
-
-
     <string name="debrid_disconnect">Ngắt kết nối</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1291,16 +1207,7 @@
 
     <string name="tmdb_language_dialog_title">Ngôn ngữ TMDB</string>
 
-    <string name="qr_login_approved">Đã phê duyệt đăng nhập. Đang hoàn tất đăng nhập...</string>
-    <string name="qr_login_pending">Đang chờ phê duyệt trên điện thoại của bạn…</string>
-    <string name="qr_login_expired">Mã QR đã hết hạn. Tạo mã mới.</string>
-    <string name="qr_login_preparing">Đang chuẩn bị đăng nhập bằng mã QR...</string>
     <string name="qr_login_device_auth_failed">Không thể xác thực thiết bị</string>
-    <string name="qr_login_scan_prompt">Quét mã QR và đăng nhập trên điện thoại của bạn</string>
-    <string name="qr_login_start_failed">Không thể bắt đầu đăng nhập bằng mã QR</string>
-    <string name="qr_login_signing_in">Đang đăng nhập…</string>
-    <string name="qr_login_success">Đăng nhập thành công</string>
-    <string name="qr_login_exchange_failed">Không thể hoàn tất đăng nhập bằng mã QR</string>
 
     <string name="debug_title">Gỡ lỗi</string>
     <string name="debug_subtitle">Công cụ dành cho nhà phát triển và cờ tính năng (chỉ dành cho bản gỡ lỗi)</string>
@@ -1318,20 +1225,8 @@
     <string name="debug_account_tab_subtitle">Hiển thị thẻ Tài khoản trong Cài đặt điều hướng</string>
     <string name="debug_sync_code_title">Tính năng mã đồng bộ</string>
     <string name="debug_sync_code_subtitle">Hiển thị nút Tạo/Nhập mã đồng bộ trong cài đặt Tài khoản</string>
-    <string name="debug_member_tier_title">Mô phỏng cấp người tài trợ</string>
-    <string name="debug_member_tier_subtitle">Chọn cấp người tài trợ đã xác thực được trả về trong bản dựng gỡ lỗi này</string>
-    <string name="debug_member_tier_none">Không có</string>
-    <string name="debug_member_tier_one">Người tài trợ</string>
-    <string name="debug_member_tier_two">Người tài trợ cao cấp</string>
     <string name="debug_buffer_logs_title">Bật nhật ký BỘ ĐỆM</string>
     <string name="debug_buffer_logs_subtitle">Ghi định kỳ thông tin chẩn đoán bộ đệm của trình phát vào logcat (đã tắt theo mặc định)</string>
-    <string name="debug_section_account">Tài khoản</string>
-    <string name="debug_manual_signin_title">Đăng nhập thủ công</string>
-    <string name="debug_manual_signin_subtitle">Đăng nhập bằng email và mật khẩu (Xác thực Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Mật khẩu</string>
-    <string name="debug_signing_in">Đang đăng nhập\u2026</string>
-    <string name="debug_sign_in">Đăng nhập</string>
     <string name="debug_error_dialog_title">Lỗi phát lại</string>
     <string name="debug_error_dialog_subtitle">Đã xảy ra lỗi trong quá trình phát lại.\n\nLỗi: Lỗi mô phỏng để kiểm tra - đây không phải lỗi thực. Nguồn trả về HTTP 503 (Dịch vụ không khả dụng).</string>
     <string name="debug_dismiss">Bỏ qua</string>
@@ -1363,23 +1258,9 @@
     <string name="profile_confirm">Xác nhận</string>
     <string name="profile_delete">Xóa</string>
     <string name="profile_addons">tiện ích</string>
-    <string name="profile_choose_avatar">Chọn Ảnh đại diện</string>
-    <string name="profile_custom_avatar_web_panel_note">URL ảnh đại diện tùy chỉnh có thể được cấu hình tại bảng điều khiển web Nuvio.</string>
     <string name="profile_editor_tab_avatar">Ảnh đại diện</string>
     <string name="profile_editor_tab_background">Hình nền</string>
-    <string name="profile_choose_background">Chọn hình nền hồ sơ</string>
-    <string name="profile_background_member_note">URL hình nền tùy chỉnh có thể được cấu hình từ bảng điều khiển web Nuvio.</string>
-    <string name="profile_background_normal">Mặc định</string>
-    <string name="profile_background_custom">Tùy chỉnh</string>
     <string name="profile_avatar_none_selected">Chưa chọn ảnh đại diện</string>
-    <string name="profile_avatar_focus_hint">Chọn ảnh đại diện để xem tên</string>
-    <string name="profile_avatar_category_all">Tất cả</string>
-    <string name="profile_avatar_category_supporter">Người tài trợ</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Hoạt hình</string>
-    <string name="profile_avatar_category_movie">Phim</string>
-    <string name="profile_avatar_category_tv">TV</string>
-    <string name="profile_avatar_category_gaming">Trò chơi</string>
     <string name="profile_add_new">Thêm hồ sơ</string>
     <string name="profile_cancel">Hủy</string>
     <string name="profile_save">Lưu</string>
@@ -1408,37 +1289,15 @@
     <string name="profile_pin_title">Khóa hồ sơ bằng mã PIN</string>
     <string name="profile_pin_enabled_subtitle">Hồ sơ này yêu cầu nhập mã PIN gồm 4 chữ số trước khi chuyển đổi.</string>
     <string name="profile_pin_disabled_subtitle">Đặt mã PIN gồm 4 chữ số để khóa hồ sơ này.</string>
-    <string name="profile_pin_set">Đặt mã PIN</string>
-    <string name="profile_pin_change">Đổi mã PIN</string>
-    <string name="profile_pin_remove">Xóa mã PIN</string>
     <string name="profile_pin_set_title">Đặt mã PIN cho hồ sơ</string>
     <string name="profile_pin_set_subtitle">Nhập mã PIN gồm 4 chữ số rồi xác nhận.</string>
-    <string name="profile_pin_enter">Nhập mã PIN gồm 4 chữ số</string>
     <string name="profile_pin_confirm">Xác nhận mã PIN gồm 4 chữ số</string>
     <string name="profile_pin_mismatch">Mã PIN không khớp.</string>
     <string name="profile_pin_save">Lưu mã PIN</string>
     <string name="profile_pin_unlock_title">Mở khóa %1$s</string>
     <string name="profile_pin_unlock_subtitle">Nhập mã PIN gồm 4 chữ số để tiếp tục.</string>
-    <string name="profile_pin_verifying">Đang xác nhận…</string>
-    <string name="profile_pin_unlock_action">Mở khóa</string>
-    <string name="profile_pin_overlay_unlock_heading">Nhập mã PIN để truy cập %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Tạo mã PIN gồm 4 chữ số cho %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Xác nhận mã PIN mới.</string>
-    <string name="profile_pin_overlay_unlock_support">Dùng điều khiển hoặc bàn phím để nhập 4 chữ số.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Yêu cầu kiểm tra bảo mật.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Nhập mã PIN hiện tại để đổi mã PIN cho %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">Nhập 4 chữ số của mã PIN hiện tại trước khi đặt mã mới.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Yêu cầu kiểm tra bảo mật.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Nhập mã PIN hiện tại để bỏ khóa cho %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Nhập 4 chữ số của mã PIN hiện tại để bỏ khóa.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Nhập mã PIN hiện tại để xóa %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Nhập 4 chữ số của mã PIN hiện tại trước khi xóa hồ sơ này.</string>
-    <string name="profile_pin_overlay_set_support">Mã PIN này sẽ được yêu cầu trước khi mở hồ sơ này.</string>
-    <string name="profile_pin_overlay_confirm_support">Nhập lại 4 chữ số để hoàn tất thiết lập.</string>
-    <string name="profile_pin_overlay_mismatch">Mã PIN không khớp. Nhập lại mã PIN mới.</string>
-    <string name="profile_pin_overlay_forgot_hint">Quên mã PIN? Vui lòng đặt lại mã PIN từ tài khoản Nuvio trên trang web Nuvio.</string>
-    <string name="profile_pin_overlay_back_hint">Nhấn quay lại để hủy</string>
-
 
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Thiết lập tiện ích</string>
@@ -1512,7 +1371,6 @@
     <string name="catalog_order_pinned">Đã ghim</string>
     <string name="catalog_order_pinned_to_top">Đã ghim lên đầu</string>
     <string name="catalog_order_pin_to_move_toast">Bỏ ghim lên đầu khỏi bộ sưu tập để di chuyển</string>
-
 
     <string name="stream_retry">Thử lại</string>
     <string name="stream_no_streams">Không tìm thấy luồng</string>
@@ -1596,7 +1454,6 @@
     <string name="player_more_aspect_ratio">Tỉ lệ khung hình</string>
     <string name="player_more_open_external">Mở bằng trình phát bên ngoài</string>
     <string name="player_error_no_stream_url">Chưa cung cấp URL luồng phát</string>
-
 
     <string name="stream_info_section_source">NGUỒN</string>
     <string name="stream_info_section_file">TỆP</string>
@@ -1754,7 +1611,6 @@
     <string name="display_mode_refresh">Làm mới</string>
     <string name="display_mode_resolution">Độ phân giải</string>
 
-
     <string name="search_keyboard_hint">Nhấn Xong trên bàn phím để tìm kiếm</string>
     <string name="search_placeholder">Tìm kiếm phim &amp; loạt phim</string>
     <string name="search_start_title">Bắt đầu tìm kiếm</string>
@@ -1887,118 +1743,10 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Đang tải\u2026</string>
-    <string name="account_sync_description">Đồng bộ thư viện, tiến độ xem, tiện ích và trình mở rộng trên nhiều thiết bị.</string>
-    <string name="account_sync_restart_note">Đồng bộ không diễn ra theo thời gian thực trên các thiết bị đang hoạt động. Vui lòng khởi động lại thiết bị này sau khi đăng nhập hoặc để nhận các thay đổi được thực hiện trên thiết bị khác.</string>
-    <string name="account_signin_qr_title">Đăng nhập bằng mã QR</string>
-    <string name="account_signin_qr_subtitle">Quét mã QR và hoàn tất đăng nhập email trên điện thoại</string>
-    <string name="account_signin_email_title">Đăng nhập</string>
-    <string name="account_signin_email_subtitle">Nhập email và mật khẩu tài khoản tự lưu trữ của bạn</string>
-    <string name="account_signed_in_label">Đã đăng nhập</string>
-    <string name="account_total_label">Tổng cộng</string>
-    <string name="account_loading_sync">Đang tải dữ liệu đồng bộ\u2026</string>
-    <string name="account_sign_out">Đăng xuất</string>
-    <string name="account_sign_out_confirm_title">Đăng xuất?</string>
-    <string name="account_sign_out_confirm_subtitle">Bạn sẽ cần đăng nhập lại để đồng bộ thư viện, tiến trình xem, tiện ích và trình mở rộng trên thiết bị này.</string>
-    <string name="account_error_signin_required">Đăng nhập bằng tài khoản trước.</string>
-    <string name="account_signin_create_title">Đăng nhập / Tạo tài khoản</string>
-    <string name="account_signin_create_desc">Sử dụng email và mật khẩu để tạo hoặc đăng nhập vào tài khoản.</string>
-    <string name="account_generate_sync_desc">Tạo một mã trên thiết bị này để các thiết bị khác bằng nó.</string>
-    <string name="account_enter_sync_desc">Liên kết thiết bị này với một thiết bị khác bằng mã đồng bộ.</string>
-    <string name="account_signed_in_as">Đã đăng nhập bằng</string>
-    <string name="account_generate_sync_signed_in_desc">Tạo một mã để các thiết bị khác có thể đồng bộ với tài khoản này.</string>
-    <string name="account_unknown_device">Thiết bị không rõ</string>
-
-    <string name="auth_signin_title">Đăng nhập</string>
-    <string name="auth_signin_tv_disabled">Tính năng nhập email/mật khẩu trên TV đã bị tắt. Tiếp tục bằng cách đăng nhập qua mã QR.</string>
-    <string name="auth_signin_qr_btn">Tiếp tục bằng mã QR</string>
-    <string name="auth_email_hint">Đăng nhập trực tiếp bằng tài khoản trên máy chủ riêng của bạn.</string>
-    <string name="auth_email_instruction">Nhập email và mật khẩu để tiếp tục.</string>
-    <string name="auth_email_placeholder">Địa chỉ email</string>
-    <string name="auth_password_placeholder">Mật khẩu</string>
-    <string name="auth_email_sign_in">Đăng nhập</string>
-    <string name="auth_email_signing_in">Đang đăng nhập\u2026</string>
-    <string name="server_options_content_description">Tùy chọn máy chủ</string>
-    <string name="server_options_connect_custom">Kết nối với máy chủ tùy chỉnh</string>
-    <string name="server_options_change_custom">Kết nối với máy chủ khác</string>
-    <string name="server_options_use_official">Sử dụng máy chủ chính thức</string>
-    <string name="custom_server_title">Kết nối với máy chủ tùy chỉnh</string>
-    <string name="custom_server_description">Nhập URL Backend do quản trị viên máy chủ cung cấp.</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">Kiểm tra máy chủ</string>
-    <string name="custom_server_checking">Đang kiểm tra\u2026</string>
-    <string name="custom_server_review_title">Đánh giá máy chủ tùy chỉnh</string>
-    <string name="custom_server_review_description">Tài liệu khám phá hợp lệ. Việc kết nối sẽ đăng xuất bạn khỏi máy chủ hiện tại và khởi động lại ứng dụng. Vui lòng xác nhận đây là máy chủ do bạn sở hữu hoặc tin cậy.</string>
-    <string name="custom_server_verified_label">Đã phát hiện Backend</string>
-    <string name="custom_server_key_label">Cấu hình máy khách</string>
-    <string name="custom_server_key_discovered">Đã tự động phát hiện khóa có thể công khai</string>
-    <string name="custom_server_warning_title">Chỉ kết nối với máy chủ bạn tin cậy</string>
-    <string name="custom_server_warning_public">Máy chủ này sử dụng tên miền công cộng. Ứng dụng không thể xác thực ai sở hữu hoặc vận hành máy chủ này.</string>
-    <string name="custom_server_warning_http">Máy chủ này thuộc mạng nội bộ, nhưng lưu lượng HTTP không được mã hóa. Các thiết bị khác trong mạng có thể đọc được dữ liệu.</string>
-    <string name="custom_server_warning_public_http">Máy chủ này sử dụng tên miền công cộng và HTTP không được mã hóa. Thông tin đăng nhập và dữ liệu đồng bộ có thể bị lộ trong quá trình truyền.</string>
-    <string name="custom_server_warning_private">Đây có vẻ là máy chủ mạng nội bộ, nhưng ứng dụng vẫn không thể xác thực ai đang kiểm soát máy chủ này.</string>
-    <string name="custom_server_warning_credentials">Nhà vận hành máy chủ có thể nhận thông tin đăng nhập tài khoản của bạn và truy cập dữ liệu bạn đồng bộ qua máy chủ này.</string>
-    <string name="custom_server_trust_action">Tôi tin cậy máy chủ này</string>
-    <string name="custom_server_switching">Đang chuyển sang\u2026</string>
-    <string name="official_server_title">Sử dụng máy chủ chính thức?</string>
-    <string name="official_server_description">Bạn sẽ bị đăng xuất khỏi máy chủ tùy chỉnh và ứng dụng sẽ khởi động lại với dịch vụ chính thức.</string>
-    <string name="official_server_action">Sử dụng máy chủ chính thức</string>
-    <string name="custom_server_error_invalid_url">Nhập URL Backend HTTP hoặc HTTPS hợp lệ.</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv là máy chủ chính thức và đã được chọn.</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv là máy chủ chính thức. Vui lòng đóng hộp thoại này và chọn “Sử dụng máy chủ chính thức” để chuyển trở lại.</string>
-    <string name="custom_server_error_connection">Không thể tiếp cận điểm cuối phát hiện. Vui lòng kiểm tra lại URL và trạng thái hoạt động của máy chủ.</string>
-    <string name="custom_server_error_http">Điểm cuối phát hiện đã trả về HTTP %1$d.</string>
-    <string name="custom_server_error_response_too_large">Tài liệu khám phá có kích thước vượt quá giới hạn cho phép.</string>
-    <string name="custom_server_error_invalid_document">Máy chủ trả về tài liệu khám phá không hợp lệ.</string>
-    <string name="custom_server_error_version">Phiên bản tài liệu khám phá này không được hỗ trợ.</string>
-    <string name="custom_server_error_service">Tài liệu khám phá không dành cho ứng dụng này.</string>
-    <string name="custom_server_error_not_self_hosted">Tài liệu khám phá không xác định đây là máy chủ tự lưu trữ.</string>
-    <string name="custom_server_error_missing_configuration">Tài liệu khám phá thiếu URL Backend hoặc khóa công khai hợp lệ.</string>
-    <string name="custom_server_error_no_auth">Máy chủ không cung cấp phương thức đăng nhập được hỗ trợ.</string>
-    <string name="custom_server_save_failed">Không thể lưu cấu hình máy chủ.</string>
-    <string name="custom_server_session_clear_failed">Không thể xóa an toàn phiên hiện tại. Máy chủ chưa được thay đổi.</string>
-    <string name="custom_server_restart_failed">Đã lưu máy chủ nhưng ứng dụng không thể tự động khởi động lại. Vui lòng khởi động lại ứng dụng thủ công.</string>
 
     <string name="auth_qr_title">Đăng nhập bằng QR</string>
-    <string name="auth_qr_tagline">Mang thư viện phim theo bạn mọi nơi</string>
-    <string name="auth_qr_finishing">Đang hoàn tất đăng nhập\u2026</string>
     <string name="auth_qr_code_label">Mã: %1$s</string>
-    <string name="auth_qr_expires">Hết hạn sau %1$s</string>
-    <string name="auth_qr_scan_instruction">Quét mã QR, xác nhận trên trình duyệt, sau đó quay lại đây.</string>
     <string name="auth_qr_code_display">Mã: %1$s</string>
-    <string name="auth_qr_manual_instruction">Hoặc truy cập %1$s và nhập</string>
-    <string name="auth_qr_refresh">Làm mới mã QR</string>
-    <string name="auth_qr_continue_without_account">Tiếp tục không cần tài khoản</string>
-    <string name="auth_qr_connected">Tài khoản của bạn đã được kết nối trên TV này.</string>
-    <string name="auth_qr_synced_data">Dữ liệu đã đồng bộ</string>
-    <string name="auth_qr_generating">Đang tạo mã QR\u2026</string>
-    <string name="auth_qr_unavailable">Mã QR không khả dụng. Làm mới để thử lại.</string>
-    <string name="auth_qr_please_wait">Vui lòng đợi\u2026</string>
-    <string name="auth_qr_continue">Tiếp tục</string>
-    <string name="auth_qr_back">Quay lại</string>
-    <string name="auth_qr_terms_prefix">Bằng việc đăng ký / đăng nhập, tôi đồng ý với</string>
-    <string name="auth_qr_terms_link">Điều khoản sử dụng</string>
-
-    <string name="sync_generate_title">Tạo mã đồng bộ</string>
-    <string name="sync_generate_subtitle">Tạo mã PIN để bảo vệ mã đồng bộ. Chia sẻ mã với các thiết bị khác.</string>
-    <string name="sync_generate_code_label">Mã đồng bộ của bạn</string>
-    <string name="sync_generate_instruction">Nhập mã này và PIN trên thiết bị khác để liên kết chúng.</string>
-    <string name="sync_generate_done">Xong</string>
-    <string name="sync_generate_pin_label">Chọn mã PIN (4-8 ký tự)</string>
-    <string name="sync_generate_pin_placeholder">Nhập mã PIN</string>
-    <string name="sync_generate_generating">Đang tạo\u2026</string>
-    <string name="sync_generate_code_btn">Tạo mã</string>
-
-    <string name="sync_claim_title">Liên kết thiết bị</string>
-    <string name="sync_claim_subtitle">Nhập mã đồng bộ và mã PIN từ thiết bị khác của bạn để liên kết thiết bị này.</string>
-    <string name="sync_claim_success">Liên kết thiết bị thành công! Tiện ích và trình mở rộng của bạn sẽ đồng bộ ngay bây giờ.</string>
-    <string name="sync_claim_done">Xong</string>
-    <string name="sync_claim_code_label">Mã đồng bộ</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">Mã PIN</string>
-    <string name="sync_claim_pin_placeholder">Nhập mã PIN</string>
-    <string name="sync_claim_linking">Đang liên kết\u2026</string>
-
 
     <string name="profile_selection_title">Ai đang xem?</string>
     <string name="profile_selection_subtitle">Chọn hồ sơ để tiếp tục</string>
@@ -2026,14 +1774,6 @@
     <string name="layout_selection_welcome">Chào mừng đến Nuvio</string>
     <string name="layout_selection_subtitle">Chọn bố cục màn hình chính</string>
     <string name="layout_selection_continue">Tiếp tục</string>
-
-    <!-- AccountScreen -->
-    <string name="account_title">Tài khoản</string>
-    <string name="account_sync_code_title">Mã đồng bộ</string>
-    <string name="account_sync_code_description">Đồng bộ giữa các thiết bị mà không cần tạo tài khoản.</string>
-    <string name="account_linked_devices">Thiết bị đã liên kết (%1$d)</string>
-    <string name="account_no_linked_devices">Không có thiết bị đã liên kết</string>
-    <string name="account_unlink">Hủy liên kết</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Đang tải điểm đánh giá các tập phim...</string>
@@ -2081,16 +1821,6 @@
     <string name="settings_rounded_ui">Giao diện bo góc</string>
     <string name="cd_expand_sidebar">Mở rộng thanh bên</string>
 
-
-
-    <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">Không thể lưu mã PIN. Vui lòng thử lại.</string>
-    <string name="profile_pin_locked">Hồ sơ đã bị khóa. Vui lòng thử lại sau %1$ds.</string>
-    <string name="profile_pin_invalid">Mã PIN không hợp lệ. Vui lòng thử lại.</string>
-    <string name="profile_pin_verify_error">Không thể xác thực mã PIN. Vui lòng thử lại.</string>
-    <string name="profile_pin_incorrect">Mã PIN hiện tại không đúng.</string>
-    <string name="profile_pin_current_required">Hồ sơ này đã có mã PIN. Nhập mã PIN hiện tại để thay đổi.</string>
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -2106,8 +1836,6 @@
     <string name="error_server_ports_unavailable">Không thể khởi động máy chủ. Tất cả các cổng đều đang được sử dụng.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Lỗi không xác định</string>
@@ -2167,7 +1895,6 @@
     <string name="cd_emoji_option">Biểu tượng cảm xúc %1$s</string>
     <string name="cd_trailer_controls">Nút điều khiển trailer</string>
     <string name="cd_seek_bar">Thanh tua</string>
-    <string name="cd_unlink">Hủy liên kết</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Mở mục khám phá</string>
@@ -2176,10 +1903,7 @@
     <string name="cd_donation_qr">Mã QR quyên góp</string>
     <string name="cd_expand">Mở rộng %1$s</string>
     <string name="cd_collapse">Thu gọn %1$s</string>
-    <string name="cd_qr_login">Mã QR đăng nhập</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">Đăng nhập thành công</string>
     <string name="debug_generate_description">Mục %1$s được tạo để gỡ lỗi #%2$d</string>
     <string name="debug_generate_result_failed">Thất bại: %1$s</string>
     <string name="debug_generate_library_result_added">Đã thêm %1$d mục vào thư viện</string>
@@ -2618,15 +2342,11 @@
     <string name="stream_error_detail_addon_request_failed">yêu cầu của tiện ích đã thất bại</string>
     <string name="stream_error_fetch_failed">Không thể tải các luồng phát</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Không thể tải danh sách</string>
     <string name="home_poster_lists_error_update_failed">Không thể cập nhật danh sách</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">Đã lưu mã PIN cho %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">Đã gỡ khóa mã PIN cho %1$s. %1$s.</string>
-
 
     <string name="watchlist_removed">Đã xóa khỏi danh sách theo dõi</string>
     <string name="watchlist_added">Đã thêm vào danh sách theo dõi</string>

@@ -1,8 +1,7 @@
 package com.nuvio.tv.ui.screens.addon
 
 import com.nuvio.tv.MainDispatcherRule
-import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
-import com.nuvio.tv.core.sync.homeCatalogKey
+import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.mediaserver.ServerCatalog
@@ -68,7 +67,6 @@ class CatalogOrderViewModelTest {
     private data class Harness(
         val vm: CatalogOrderViewModel,
         val layoutPrefs: LayoutPreferenceDataStore,
-        val syncService: HomeCatalogSettingsSyncService,
         val diskOrderFlow: MutableStateFlow<List<String>>,
         val followFlow: MutableStateFlow<Boolean>,
     )
@@ -96,15 +94,13 @@ class CatalogOrderViewModelTest {
         every { layoutPrefs.customCatalogTitles } returns flowOf(emptyMap())
         every { layoutPrefs.followAddonsOrder } returns followFlow
 
-        val syncService = mockk<HomeCatalogSettingsSyncService>(relaxed = true)
         val vm = CatalogOrderViewModel(
             addonRepository = addonRepo,
             collectionsDataStore = collectionsStore,
             layoutPreferenceDataStore = layoutPrefs,
-            homeCatalogSettingsSyncService = syncService,
             serverCatalog = serverCatalog
         )
-        return Harness(vm, layoutPrefs, syncService, diskOrderFlow, followFlow)
+        return Harness(vm, layoutPrefs, diskOrderFlow, followFlow)
     }
 
     @Test
@@ -113,9 +109,9 @@ class CatalogOrderViewModelTest {
         val addonB = testAddon("addonB", catalogIds = listOf("b1"))
         val col1 = testCollection("c1")
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
-        val keyA2 = homeCatalogKey("addonA", "movie", "a2")
-        val keyB1 = homeCatalogKey("addonB", "movie", "b1")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val keyA2 = catalogRowLegacyKey("addonA", "movie", "a2")
+        val keyB1 = catalogRowLegacyKey("addonB", "movie", "b1")
         val keyCol1 = "collection_c1"
 
         val writeGate = CompletableDeferred<Unit>()
@@ -157,9 +153,9 @@ class CatalogOrderViewModelTest {
         val addonB = testAddon("addonB", catalogIds = listOf("b1"))
         val col1 = testCollection("c1")
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
-        val keyA2 = homeCatalogKey("addonA", "movie", "a2")
-        val keyB1 = homeCatalogKey("addonB", "movie", "b1")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val keyA2 = catalogRowLegacyKey("addonA", "movie", "a2")
+        val keyB1 = catalogRowLegacyKey("addonB", "movie", "b1")
         val keyCol1 = "collection_c1"
 
         val writeGate = CompletableDeferred<Unit>()
@@ -189,7 +185,7 @@ class CatalogOrderViewModelTest {
     @Test
     fun `confirmMove skips disk write when order did not change`() = runTest {
         val addonA = testAddon("addonA", catalogIds = listOf("a1", "a2"))
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
         val h = createHarness(addons = listOf(addonA))
         runCurrent()
 
@@ -199,14 +195,13 @@ class CatalogOrderViewModelTest {
 
         assertNull(h.vm.uiState.value.movingKey)
         coVerify(exactly = 0) { h.layoutPrefs.setHomeCatalogOrderKeys(any()) }
-        coVerify(exactly = 0) { h.syncService.triggerPush() }
     }
 
     @Test
     fun `confirmMove reverts UI to baseline when disk write throws`() = runTest {
         val addonA = testAddon("addonA", catalogIds = listOf("a1", "a2"))
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
-        val keyA2 = homeCatalogKey("addonA", "movie", "a2")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val keyA2 = catalogRowLegacyKey("addonA", "movie", "a2")
         val layoutPrefs = mockk<LayoutPreferenceDataStore>(relaxed = true)
         coEvery { layoutPrefs.setHomeCatalogOrderKeys(any()) } throws IllegalStateException("disk full")
 
@@ -220,7 +215,6 @@ class CatalogOrderViewModelTest {
 
         assertNull(h.vm.uiState.value.movingKey)
         assertEquals(listOf(keyA1, keyA2), h.vm.uiState.value.items.map { it.key })
-        coVerify(exactly = 0) { h.syncService.triggerPush() }
     }
 
     @Test
@@ -229,9 +223,9 @@ class CatalogOrderViewModelTest {
         val addonB = testAddon("addonB", displayName = "Shared Name", catalogIds = listOf("b1"))
         val col1 = testCollection("c1")
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
-        val keyA2 = homeCatalogKey("addonA", "movie", "a2")
-        val keyB1 = homeCatalogKey("addonB", "movie", "b1")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val keyA2 = catalogRowLegacyKey("addonA", "movie", "a2")
+        val keyB1 = catalogRowLegacyKey("addonB", "movie", "b1")
         val keyCol1 = "collection_c1"
 
         val h = createHarness(
@@ -256,8 +250,8 @@ class CatalogOrderViewModelTest {
         val pinned = testCollection("p1", pinToTop = true)
         val unpinned = testCollection("u1", pinToTop = false)
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
-        val keyA2 = homeCatalogKey("addonA", "movie", "a2")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val keyA2 = catalogRowLegacyKey("addonA", "movie", "a2")
         val keyPinned = "collection_p1"
         val keyUnpinned = "collection_u1"
 
@@ -292,8 +286,8 @@ class CatalogOrderViewModelTest {
         val addonA = testAddon("addonA", catalogIds = listOf("a1", "a2"))
         val pinned = testCollection("p1", pinToTop = true)
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
-        val keyA2 = homeCatalogKey("addonA", "movie", "a2")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val keyA2 = catalogRowLegacyKey("addonA", "movie", "a2")
         val keyPinned = "collection_p1"
 
         val h = createHarness(
@@ -317,7 +311,7 @@ class CatalogOrderViewModelTest {
         val addonA = testAddon("addonA", catalogIds = listOf("a1"))
         val pinned = testCollection("p1", pinToTop = true)
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
 
         val h = createHarness(
             addons = listOf(addonA),
@@ -338,8 +332,8 @@ class CatalogOrderViewModelTest {
         val pinned = testCollection("p1", pinToTop = true)
         val unpinned = testCollection("u1", pinToTop = false)
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
-        val keyA2 = homeCatalogKey("addonA", "movie", "a2")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val keyA2 = catalogRowLegacyKey("addonA", "movie", "a2")
         val keyPinned = "collection_p1"
         val keyUnpinned = "collection_u1"
 
@@ -367,8 +361,8 @@ class CatalogOrderViewModelTest {
         val pinned = testCollection("p1", pinToTop = true)
         val unpinned = testCollection("u1", pinToTop = false)
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
-        val keyA2 = homeCatalogKey("addonA", "movie", "a2")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val keyA2 = catalogRowLegacyKey("addonA", "movie", "a2")
         val keyPinned = "collection_p1"
         val keyUnpinned = "collection_u1"
 
@@ -403,7 +397,7 @@ class CatalogOrderViewModelTest {
         val p2 = testCollection("p2", pinToTop = true)
         val u1 = testCollection("u1", pinToTop = false)
 
-        val keyA1 = homeCatalogKey("addonA", "movie", "a1")
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
 
         val h = createHarness(
             addons = listOf(addonA),

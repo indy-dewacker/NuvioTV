@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">Ingen addons installeret. Tilføj en for at komme i gang.</string>
     <string name="home_no_catalog_addons">Ingen katalog-addons installeret. Installer en katalog-addon for at se indhold.</string>
-    <string name="auth_notice_nuvio_logged_out">Du er blevet logget ud af Nuvio. Log venligst ind igen.</string>
     <string name="error_generic">Der opstod en fejl</string>
 
     <string name="action_retry">Prøv igen</string>
@@ -339,7 +338,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Oplevelse</string>
-    <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Indhold &amp; Opdagelse</string>
@@ -376,34 +374,7 @@
     <string name="essential_subtitle_language_subtitle">Foretrukket undertekstsprog.</string>
     <string name="essential_audio_language_subtitle">Foretrukket lydsprog.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Forkert PIN.</string>
-    <string name="account_error_sync_code_expired">Synkroniseringskoden er udløbet.</string>
-    <string name="account_error_invalid_sync_code">Ugyldig synkroniseringskode.</string>
-    <string name="account_error_sync_code_not_found">Synkroniseringskode ikke fundet.</string>
-    <string name="account_error_device_already_linked">Enheden er allerede tilknyttet.</string>
     <string name="account_error_generic_retry">Noget gik galt. Prøv igen.</string>
-    <string name="account_error_invalid_credentials">Forkert e-mail eller adgangskode.</string>
-    <string name="account_error_email_not_confirmed">Bekræft venligst din e-mail først.</string>
-    <string name="account_error_email_already_registered">En konto med denne e-mail findes allerede.</string>
-    <string name="account_error_invalid_email">Indtast venligst en gyldig e-mailadresse.</string>
-    <string name="account_error_password_too_short">Adgangskoden er for kort.</string>
-    <string name="account_error_password_too_weak">Adgangskoden er for svag.</string>
-    <string name="account_error_signup_disabled">Registrering er i øjeblikket deaktiveret.</string>
-    <string name="account_error_rate_limited">For mange forsøg. Prøv igen senere.</string>
-    <string name="account_error_qr_login_expired">QR-login er udløbet. Prøv igen.</string>
-    <string name="account_error_invalid_qr_login">Ugyldig QR-loginkode.</string>
-    <string name="account_error_qr_login_other_device">Dette QR-login blev anmodet fra en anden enhed.</string>
-    <string name="account_error_qr_login_outdated">QR-logintjenesten er forældet. Genanvend TV-login SQL-opsætning.</string>
-    <string name="account_error_qr_login_missing_setup">QR-login-backend mangler opsætning. Opdater TV-login SQL-opsætning.</string>
-    <string name="account_error_qr_login_misconfigured">QR-login-URL er forkert konfigureret.</string>
-    <string name="account_error_qr_login_invalid_request">QR-loginanmodning var ugyldig. Prøv igen.</string>
-    <string name="account_error_no_internet">Ingen internetforbindelse.</string>
-    <string name="account_error_connection_timeout">Forbindelsen udløb. Prøv igen.</string>
-    <string name="account_error_connection_refused">Kunne ikke oprette forbindelse til serveren.</string>
-    <string name="account_error_not_authenticated">Log venligst ind først.</string>
-    <string name="account_error_service_unavailable">Tjenesten er utilgængelig. Prøv igen senere.</string>
-    <string name="account_error_invalid_request">Ugyldig anmodning. Tjek venligst dine oplysninger.</string>
-    <string name="account_error_unexpected">Der opstod en uventet fejl.</string>
     <string name="experience_mode_switch_to_essential">Skift til grundlæggende</string>
     <string name="experience_mode_switch_to_essential_subtitle">Skjul avancerede opsætningsflader uden at ændre dine gemte værdier.</string>
     <string name="experience_mode_switch_to_advanced">Skift til avanceret</string>
@@ -444,11 +415,6 @@
     <string name="advanced_remember_last_profile">Husk seneste profil</string>
     <string name="advanced_remember_last_profile_subtitle">Husk senest valgte profil ved opstart</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Konto- og synkroniseringsstatus</string>
-    <string name="account_stat_addons">addons</string>
-    <string name="account_stat_library">bibliotek</string>
-    <string name="account_stat_progress">fremskridt</string>
-    <string name="account_stat_watched">set</string>
     <string name="settings_integrations_section">Integrationer</string>
     <string name="settings_tmdb_subtitle">Kontrol af metadataberigelse</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro spring-over-tidsstempler</string>
@@ -462,8 +428,6 @@
     <string name="sub_opacity">Gennemsigtighed</string>
     <string name="action_none">Ingen</string>
     <string name="action_close">Luk</string>
-
-    <string name="supporters_contributors_back_button">Tilbage til detaljer</string>
 
     <string name="playback_loading_overlay">Indlæsningsoverlay</string>
     <string name="playback_loading_overlay_sub">Vis indlæsningsskærm indtil første videobillede vises.</string>
@@ -788,8 +752,6 @@
     <string name="layout_reset_default">Nulstil til standard</string>
     <string name="layout_custom">Brugerdefineret</string>
 
-
-
     <string name="debrid_disconnect">Afbryd</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -873,16 +835,7 @@
 
     <string name="tmdb_language_dialog_title">TMDB-sprog</string>
 
-    <string name="qr_login_approved">Login godkendt. Afslutter login…</string>
-    <string name="qr_login_pending">Venter på godkendelse på din telefon…</string>
-    <string name="qr_login_expired">QR-login udløbet. Generér en ny kode.</string>
-    <string name="qr_login_preparing">Forbereder QR-login...</string>
     <string name="qr_login_device_auth_failed">Kunne ikke godkende enheden</string>
-    <string name="qr_login_scan_prompt">Scan QR-kode og log ind på din telefon</string>
-    <string name="qr_login_start_failed">Kunne ikke starte QR-login</string>
-    <string name="qr_login_signing_in">Logger dig ind…</string>
-    <string name="qr_login_success">Logget ind</string>
-    <string name="qr_login_exchange_failed">Kunne ikke fuldføre QR-login</string>
 
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Udviklerværktøjer og feature flags (kun debug-builds)</string>
@@ -896,13 +849,6 @@
     <string name="debug_sync_code_subtitle">Vis knapper til at generere/indtaste sync-kode i kontoindstillinger</string>
     <string name="debug_buffer_logs_title">Aktivér BUFFER-logs</string>
     <string name="debug_buffer_logs_subtitle">Udsend periodiske buffer-diagnostik til logcat (deaktiveret som standard)</string>
-    <string name="debug_section_account">Konto</string>
-    <string name="debug_manual_signin_title">Manuel log ind</string>
-    <string name="debug_manual_signin_subtitle">Log ind med e-mail og adgangskode (Supabase-godkendelse)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Adgangskode</string>
-    <string name="debug_signing_in">Logger ind\u2026</string>
-    <string name="debug_sign_in">Log ind</string>
     <string name="debug_error_dialog_title">Afspilningsfejl</string>
     <string name="debug_error_dialog_subtitle">Der opstod en fejl under afspilning.\n\nFejl: Test-simuleret fejl – dette er ikke en reel fejl. Kilden returnerede HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Luk</string>
@@ -934,53 +880,22 @@
     <string name="profile_confirm">Bekræft</string>
     <string name="profile_delete">Slet</string>
     <string name="profile_addons">addons</string>
-    <string name="profile_choose_avatar">Vælg avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Brugerdefinerede avatar-URL\'er kan konfigureres fra Nuvio-webpanelet.</string>
     <string name="profile_avatar_none_selected">Ingen avatar valgt</string>
-    <string name="profile_avatar_focus_hint">Fokusér på en avatar for at se dens navn</string>
-    <string name="profile_avatar_category_all">Alle</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Animation</string>
-    <string name="profile_avatar_category_movie">Film</string>
-    <string name="profile_avatar_category_tv">TV</string>
-    <string name="profile_avatar_category_gaming">Gaming</string>
     <string name="profile_add_new">Tilføj profil</string>
     <string name="profile_cancel">Annullér</string>
     <string name="profile_save">Gem</string>
     <string name="profile_pin_title">Profil-PIN-lås</string>
     <string name="profile_pin_enabled_subtitle">Denne profil kræver en 4-cifret PIN før skift.</string>
     <string name="profile_pin_disabled_subtitle">Indstil en 4-cifret PIN for at låse denne profil.</string>
-    <string name="profile_pin_set">Indstil PIN</string>
-    <string name="profile_pin_change">Skift PIN</string>
-    <string name="profile_pin_remove">Fjern PIN</string>
     <string name="profile_pin_set_title">Indstil profil-PIN</string>
     <string name="profile_pin_set_subtitle">Indtast en 4-cifret PIN og bekræft den.</string>
-    <string name="profile_pin_enter">Indtast 4-cifret PIN</string>
     <string name="profile_pin_confirm">Bekræft 4-cifret PIN</string>
     <string name="profile_pin_mismatch">PIN-koderne stemmer ikke overens.</string>
     <string name="profile_pin_save">Gem PIN</string>
     <string name="profile_pin_unlock_title">Lås op: %1$s</string>
     <string name="profile_pin_unlock_subtitle">Indtast den 4-cifrede PIN for at fortsætte.</string>
-    <string name="profile_pin_verifying">Verificerer…</string>
-    <string name="profile_pin_unlock_action">Lås op</string>
-    <string name="profile_pin_overlay_unlock_heading">Indtast din PIN for at tilgå %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Opret en 4-cifret PIN til %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Bekræft din nye PIN.</string>
-    <string name="profile_pin_overlay_unlock_support">Brug din fjernbetjening eller dit tastatur til at indtaste 4 cifre.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Sikkerhedskontrol påkrævet.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Indtast nuværende PIN for at skifte PIN til %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">Indtast den nuværende 4-cifrede PIN, inden du angiver en ny.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Sikkerhedskontrol påkrævet.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Indtast nuværende PIN for at fjerne låsen til %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Indtast den nuværende 4-cifrede PIN for at fjerne denne lås.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Indtast nuværende PIN for at slette %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Indtast den nuværende 4-cifrede PIN, inden du sletter denne profil.</string>
-    <string name="profile_pin_overlay_set_support">Denne PIN vil blive krævet, inden denne profil åbnes.</string>
-    <string name="profile_pin_overlay_confirm_support">Gentag de samme 4 cifre for at afslutte opsætningen.</string>
-    <string name="profile_pin_overlay_mismatch">PIN-koderne stemte ikke overens. Indtast en ny PIN igen.</string>
-    <string name="profile_pin_overlay_forgot_hint">Glemt PIN? Nulstil den fra din Nuvio-konto på Nuvio-webstedet.</string>
-    <string name="profile_pin_overlay_back_hint">Tryk tilbage for at annullere</string>
-
 
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Opsæt add-ons</string>
@@ -1040,7 +955,6 @@
     <string name="catalog_order_disabled_on_home">Deaktiveret på Hjem</string>
     <string name="catalog_order_enable">Aktivér</string>
     <string name="catalog_order_disable">Deaktivér</string>
-
 
     <string name="stream_retry">Prøv igen</string>
     <string name="stream_no_streams">Ingen streams fundet</string>
@@ -1104,7 +1018,6 @@
     <string name="player_more_aspect_ratio">Billedformat</string>
     <string name="player_more_open_external">Åbn i ekstern afspiller</string>
     <string name="player_error_no_stream_url">Ingen stream-URL angivet</string>
-
 
     <string name="stream_info_section_source">KILDE</string>
     <string name="stream_info_section_file">FIL</string>
@@ -1238,7 +1151,6 @@
     <string name="display_mode_refresh">Opdater</string>
     <string name="display_mode_resolution">Opløsning</string>
 
-
     <string name="search_keyboard_hint">Tryk Udført på tastaturet for at søge</string>
     <string name="search_placeholder">Søg efter film &amp; serier</string>
     <string name="search_start_title">Begynd at søge</string>
@@ -1320,64 +1232,10 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Indlæser\u2026</string>
-    <string name="account_sync_description">Synkroniser dit bibliotek, seerfremskridt, addons og plugins på tværs af enheder.</string>
-    <string name="account_sync_restart_note">Synkronisering sker ikke i realtid på tværs af aktive enheder. Genstart denne enhed efter login, eller for at hente ændringer foretaget andetsteds.</string>
-    <string name="account_signin_qr_title">Log ind med QR</string>
-    <string name="account_signin_qr_subtitle">Scan en QR-kode og gennemfør e-mail-login på din telefon</string>
-    <string name="account_signed_in_label">Logget ind</string>
-    <string name="account_total_label">I alt</string>
-    <string name="account_loading_sync">Indlæser synkroniseringsdata\u2026</string>
-    <string name="account_sign_out">Log ud</string>
-    <string name="account_error_signin_required">Log ind med en konto først.</string>
-    <string name="account_signin_create_title">Log ind / Opret konto</string>
-    <string name="account_signin_create_desc">Brug e-mail og adgangskode til at oprette eller logge ind på din konto.</string>
-    <string name="account_generate_sync_desc">Opret en kode på denne enhed, så andre enheder kan tilknytte sig.</string>
-    <string name="account_enter_sync_desc">Tilknyt denne enhed til en anden enhed ved hjælp af en synkroniseringskode.</string>
-    <string name="account_signed_in_as">Logget ind som</string>
-    <string name="account_generate_sync_signed_in_desc">Opret en kode, så andre enheder kan synkronisere med denne konto.</string>
-    <string name="account_unknown_device">Ukendt enhed</string>
-
-    <string name="auth_signin_title">Log ind</string>
-    <string name="auth_signin_tv_disabled">Indtastning af e-mail/adgangskode på TV er deaktiveret. Fortsæt med QR-login.</string>
-    <string name="auth_signin_qr_btn">Fortsæt med QR</string>
 
     <string name="auth_qr_title">Log ind med QR</string>
-    <string name="auth_qr_finishing">Afslutter login\u2026</string>
     <string name="auth_qr_code_label">Kode: %1$s</string>
-    <string name="auth_qr_expires">Udløber om %1$s</string>
-    <string name="auth_qr_scan_instruction">Scan QR, godkend i browseren, og vend tilbage hertil.</string>
     <string name="auth_qr_code_display">Kode: %1$s</string>
-    <string name="auth_qr_refresh">Opdater QR</string>
-    <string name="auth_qr_continue_without_account">Fortsæt uden konto</string>
-    <string name="auth_qr_connected">Din konto er forbundet på dette TV.</string>
-    <string name="auth_qr_synced_data">Dine synkroniserede data</string>
-    <string name="auth_qr_generating">Genererer QR\u2026</string>
-    <string name="auth_qr_unavailable">QR utilgængelig. Opdater for at prøve igen.</string>
-    <string name="auth_qr_please_wait">Vent venligst\u2026</string>
-    <string name="auth_qr_continue">Fortsæt</string>
-    <string name="auth_qr_back">Tilbage</string>
-
-    <string name="sync_generate_title">Generer synkroniseringskode</string>
-    <string name="sync_generate_subtitle">Opret en PIN-kode for at beskytte din synkroniseringskode. Del koden med dine andre enheder.</string>
-    <string name="sync_generate_code_label">Din synkroniseringskode</string>
-    <string name="sync_generate_instruction">Indtast denne kode og din PIN-kode på din anden enhed for at tilknytte dem.</string>
-    <string name="sync_generate_done">Udført</string>
-    <string name="sync_generate_pin_label">Vælg en PIN-kode (4-8 tegn)</string>
-    <string name="sync_generate_pin_placeholder">Indtast PIN-kode</string>
-    <string name="sync_generate_generating">Genererer\u2026</string>
-    <string name="sync_generate_code_btn">Generer kode</string>
-
-    <string name="sync_claim_title">Tilknyt enhed</string>
-    <string name="sync_claim_subtitle">Indtast synkroniseringskoden og PIN-koden fra din anden enhed for at tilknytte denne enhed.</string>
-    <string name="sync_claim_success">Enhed tilknyttet! Dine addons og plugins synkroniseres nu.</string>
-    <string name="sync_claim_done">Udført</string>
-    <string name="sync_claim_code_label">Synkroniseringskode</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN-kode</string>
-    <string name="sync_claim_pin_placeholder">Indtast PIN-kode</string>
-    <string name="sync_claim_linking">Tilknytter\u2026</string>
-
 
     <string name="profile_selection_title">Hvem ser med?</string>
     <string name="profile_selection_subtitle">Vælg en profil for at fortsætte</string>
@@ -1404,14 +1262,6 @@
     <string name="layout_selection_welcome">Velkommen til Nuvio</string>
     <string name="layout_selection_subtitle">Vælg dit startskærm-layout</string>
     <string name="layout_selection_continue">Fortsæt</string>
-
-    <!-- AccountScreen -->
-    <string name="account_title">Konto</string>
-    <string name="account_sync_code_title">Synkroniseringskode</string>
-    <string name="account_sync_code_description">Synkroniser på tværs af enheder uden at oprette en konto.</string>
-    <string name="account_linked_devices">Tilknyttede enheder (%1$d)</string>
-    <string name="account_no_linked_devices">Ingen tilknyttede enheder</string>
-    <string name="account_unlink">Fjern tilknytning</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Indlæser episodebedømmelser...</string>
@@ -1458,16 +1308,6 @@
     <string name="settings_rounded_ui">Afrundet UI</string>
     <string name="cd_expand_sidebar">Udvid sidebjælke</string>
 
-
-
-    <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">Kunne ikke gemme PIN. Prøv igen.</string>
-    <string name="profile_pin_locked">Profil er låst. Prøv igen om %1$ds.</string>
-    <string name="profile_pin_invalid">Ugyldig PIN. Prøv igen.</string>
-    <string name="profile_pin_verify_error">Kunne ikke bekræfte PIN. Prøv igen.</string>
-    <string name="profile_pin_incorrect">Den nuværende PIN er forkert.</string>
-    <string name="profile_pin_current_required">Denne profil har allerede en PIN. Indtast den nuværende PIN for at ændre den.</string>
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1483,8 +1323,6 @@
     <string name="error_server_ports_unavailable">Kunne ikke starte server. Alle porte er i brug.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Ukendt fejl</string>
@@ -1533,7 +1371,6 @@
     <string name="cd_remove">Fjern</string>
     <string name="cd_preview">Forhåndsvisning</string>
     <string name="cd_test">Test</string>
-    <string name="cd_unlink">Fjern tilknytning</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Åbn Opdag</string>
@@ -1541,10 +1378,7 @@
     <string name="cd_donation_qr">Donerings-QR-kode</string>
     <string name="cd_expand">Udvid %1$s</string>
     <string name="cd_collapse">Skjul %1$s</string>
-    <string name="cd_qr_login">QR-loginkode</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">Logget ind</string>
     <string name="debug_generate_description">Debug-genereret %1$s element nr. %2$d</string>
     <string name="debug_generate_result_failed">Mislykkedes: %1$s</string>
     <string name="debug_generate_library_result_added">Tilføjede %1$d elementer til bibliotek</string>
@@ -1890,7 +1724,6 @@
     <string name="library_privacy_friends">Venner</string>
     <string name="library_privacy_public">Offentlig</string>
 
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Opdatering af bibliotek mislykkedes</string>
     <string name="detail_error_load_lists_failed">Indlæsning af lister mislykkedes</string>
@@ -1955,15 +1788,11 @@
     <string name="stream_error_detail_addon_request_failed">addon-forespørgslen mislykkedes</string>
     <string name="stream_error_fetch_failed">Hentning af streams mislykkedes</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Indlæsning af lister mislykkedes</string>
     <string name="home_poster_lists_error_update_failed">Opdatering af lister mislykkedes</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">PIN gemt for %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">PIN-lås fjernet for %1$s.</string>
-
 
     <string name="watchlist_removed">Fjernet fra watchliste</string>
     <string name="watchlist_added">Tilføjet til watchliste</string>

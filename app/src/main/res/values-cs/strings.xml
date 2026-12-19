@@ -96,7 +96,6 @@
 
     <string name="home_no_addons">Nejsou nainstalovány žádné doplňky. Přidejte jeden pro začátek.</string>
     <string name="home_no_catalog_addons">Nejsou nainstalovány žádné katalogové doplňky. Nainstalujte katalogový doplněk pro zobrazení obsahu.</string>
-    <string name="auth_notice_nuvio_logged_out">Byli jste odhlášeni z Nuvio. Přihlaste se prosím znovu.</string>
     <string name="error_generic">Došlo k chybě</string>
 
     <string name="action_retry">Opakovat</string>
@@ -353,7 +352,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Zkušenost</string>
-    <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozvržení</string>
     <string name="settings_content_discovery">Obsah a objevování</string>
@@ -390,34 +388,7 @@
     <string name="essential_subtitle_language_subtitle">Preferovaný jazyk titulků.</string>
     <string name="essential_audio_language_subtitle">Preferovaný jazyk zvuku.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Nesprávný PIN.</string>
-    <string name="account_error_sync_code_expired">Platnost synchronizačního kódu vypršela.</string>
-    <string name="account_error_invalid_sync_code">Neplatný synchronizační kód.</string>
-    <string name="account_error_sync_code_not_found">Synchronizační kód nebyl nalezen.</string>
-    <string name="account_error_device_already_linked">Zařízení je již propojeno.</string>
     <string name="account_error_generic_retry">Něco se pokazilo. Zkuste to prosím znovu.</string>
-    <string name="account_error_invalid_credentials">Nesprávný e-mail nebo heslo.</string>
-    <string name="account_error_email_not_confirmed">Nejprve prosím potvrďte svůj e-mail.</string>
-    <string name="account_error_email_already_registered">Účet s tímto e-mailem již existuje.</string>
-    <string name="account_error_invalid_email">Zadejte prosím platnou e-mailovou adresu.</string>
-    <string name="account_error_password_too_short">Heslo je příliš krátké.</string>
-    <string name="account_error_password_too_weak">Heslo je příliš slabé.</string>
-    <string name="account_error_signup_disabled">Registrace je momentálně zakázána.</string>
-    <string name="account_error_rate_limited">Příliš mnoho pokusů. Zkuste to prosím později.</string>
-    <string name="account_error_qr_login_expired">Platnost QR přihlášení vypršela. Zkuste to prosím znovu.</string>
-    <string name="account_error_invalid_qr_login">Neplatný kód QR přihlášení.</string>
-    <string name="account_error_qr_login_other_device">Toto QR přihlášení bylo vyžádáno z jiného zařízení.</string>
-    <string name="account_error_qr_login_outdated">Služba QR přihlášení je zastaralá. Znovu použijte SQL nastavení pro přihlášení na TV.</string>
-    <string name="account_error_qr_login_missing_setup">Backendu QR přihlášení chybí nastavení. Aktualizujte SQL nastavení pro přihlášení na TV.</string>
-    <string name="account_error_qr_login_misconfigured">URL QR přihlášení je nesprávně nastavena.</string>
-    <string name="account_error_qr_login_invalid_request">Požadavek na QR přihlášení byl neplatný. Zkuste to prosím znovu.</string>
-    <string name="account_error_no_internet">Žádné internetové připojení.</string>
-    <string name="account_error_connection_timeout">Časový limit připojení vypršel. Zkuste to prosím znovu.</string>
-    <string name="account_error_connection_refused">Nepodařilo se připojit k serveru.</string>
-    <string name="account_error_not_authenticated">Nejprve se prosím přihlaste.</string>
-    <string name="account_error_service_unavailable">Služba není dostupná. Zkuste to prosím později.</string>
-    <string name="account_error_invalid_request">Neplatný požadavek. Zkontrolujte prosím zadané údaje.</string>
-    <string name="account_error_unexpected">Došlo k neočekávané chybě.</string>
     <string name="experience_mode_switch_to_essential">Přepnout na Základní</string>
     <string name="experience_mode_switch_to_essential_subtitle">Skrýt pokročilé plochy nastavení bez změny uložených hodnot.</string>
     <string name="experience_mode_switch_to_advanced">Přepnout na Pokročilé</string>
@@ -467,11 +438,6 @@
     <string name="advanced_remember_last_profile">Pamatovat si poslední profil</string>
     <string name="advanced_remember_last_profile_subtitle">Pamatovat si poslední vybraný profil při spuštění</string>
     <string name="settings_debug">Ladění</string>
-    <string name="settings_account_section_subtitle">Stav účtu a synchronizace</string>
-    <string name="account_stat_addons">doplňky</string>
-    <string name="account_stat_library">knihovna</string>
-    <string name="account_stat_progress">postup</string>
-    <string name="account_stat_watched">zhlédnuto</string>
     <string name="settings_integrations_section">Integrace</string>
     <string name="settings_tmdb_subtitle">Ovládací prvky obohacení metadat</string>
     <string name="settings_animeskip_subtitle">Časové značky přeskočení intra/outra anime</string>
@@ -486,8 +452,6 @@
     <string name="sub_opacity">Neprůhlednost</string>
     <string name="action_none">Žádné</string>
     <string name="action_close">Zavřít</string>
-
-    <string name="supporters_contributors_back_button">Zpět na podrobnosti</string>
 
     <string name="playback_loading_overlay">Překryv načítání</string>
     <string name="playback_loading_overlay_sub">Zobrazit obrazovku načítání, dokud se neobjeví první snímek videa.</string>
@@ -841,8 +805,6 @@
     <string name="layout_reset_default">Obnovit výchozí</string>
     <string name="layout_custom">Vlastní</string>
 
-
-
     <string name="debrid_disconnect">Odpojit</string>
 
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -926,16 +888,7 @@
 
     <string name="tmdb_language_dialog_title">Jazyk TMDB</string>
 
-    <string name="qr_login_approved">Přihlášení schváleno. Dokončování přihlášení…</string>
-    <string name="qr_login_pending">Čekání na schválení na vašem telefonu…</string>
-    <string name="qr_login_expired">Platnost QR přihlášení vypršela. Vygenerujte nový kód.</string>
-    <string name="qr_login_preparing">Příprava QR přihlášení...</string>
     <string name="qr_login_device_auth_failed">Ověření zařízení selhalo</string>
-    <string name="qr_login_scan_prompt">Naskenujte QR a přihlaste se na telefonu</string>
-    <string name="qr_login_start_failed">Nepodařilo se spustit QR přihlášení</string>
-    <string name="qr_login_signing_in">Přihlašování…</string>
-    <string name="qr_login_success">Úspěšně přihlášeno</string>
-    <string name="qr_login_exchange_failed">Nepodařilo se dokončit QR přihlášení</string>
 
     <string name="debug_title">Ladění</string>
     <string name="debug_subtitle">Vývojářské nástroje a příznaky funkcí (pouze ladicí sestavení)</string>
@@ -955,13 +908,6 @@
     <string name="debug_sync_code_subtitle">Zobrazit tlačítka Generovat/Zadat synchronizační kód v nastavení Účtu</string>
     <string name="debug_buffer_logs_title">Zapnout BUFFER logy</string>
     <string name="debug_buffer_logs_subtitle">Odesílat pravidelnou diagnostiku bufferu přehrávače do logcatu (ve výchozím stavu vypnuto)</string>
-    <string name="debug_section_account">Účet</string>
-    <string name="debug_manual_signin_title">Ruční přihlášení</string>
-    <string name="debug_manual_signin_subtitle">Přihlásit se e-mailem a heslem (Supabase auth)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Heslo</string>
-    <string name="debug_signing_in">Přihlašování…</string>
-    <string name="debug_sign_in">Přihlásit se</string>
     <string name="debug_error_dialog_title">Chyba přehrávání</string>
     <string name="debug_error_dialog_subtitle">Během přehrávání došlo k chybě.\n\nChyba: Test simulované chyby - toto není skutečné selhání. Zdroj vrátil HTTP 503 (Služba nedostupná).</string>
     <string name="debug_dismiss">Zavřít</string>
@@ -993,53 +939,22 @@
     <string name="profile_confirm">Potvrdit</string>
     <string name="profile_delete">Smazat</string>
     <string name="profile_addons">doplňky</string>
-    <string name="profile_choose_avatar">Vybrat avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Vlastní URL avatarů lze konfigurovat z webového panelu Nuvio.</string>
     <string name="profile_avatar_none_selected">Není vybrán žádný avatar</string>
-    <string name="profile_avatar_focus_hint">Zaměřte avatara pro zobrazení jeho jména</string>
-    <string name="profile_avatar_category_all">Vše</string>
-    <string name="profile_avatar_category_anime">Anime</string>
-    <string name="profile_avatar_category_animation">Animace</string>
-    <string name="profile_avatar_category_movie">Film</string>
-    <string name="profile_avatar_category_tv">TV</string>
-    <string name="profile_avatar_category_gaming">Hry</string>
     <string name="profile_add_new">Přidat profil</string>
     <string name="profile_cancel">Zrušit</string>
     <string name="profile_save">Uložit</string>
     <string name="profile_pin_title">Zámek PIN profilu</string>
     <string name="profile_pin_enabled_subtitle">Tento profil vyžaduje 4místný PIN před přepnutím.</string>
     <string name="profile_pin_disabled_subtitle">Nastavte 4místný PIN pro uzamčení tohoto profilu.</string>
-    <string name="profile_pin_set">Nastavit PIN</string>
-    <string name="profile_pin_change">Změnit PIN</string>
-    <string name="profile_pin_remove">Odebrat PIN</string>
     <string name="profile_pin_set_title">Nastavit PIN profilu</string>
     <string name="profile_pin_set_subtitle">Zadejte 4místný PIN a potvrďte jej.</string>
-    <string name="profile_pin_enter">Zadejte 4místný PIN</string>
     <string name="profile_pin_confirm">Potvrďte 4místný PIN</string>
     <string name="profile_pin_mismatch">Hodnoty PIN se neshodují.</string>
     <string name="profile_pin_save">Uložit PIN</string>
     <string name="profile_pin_unlock_title">Odemknout %1$s</string>
     <string name="profile_pin_unlock_subtitle">Pro pokračování zadejte 4místný PIN.</string>
-    <string name="profile_pin_verifying">Ověřování…</string>
-    <string name="profile_pin_unlock_action">Odemknout</string>
-    <string name="profile_pin_overlay_unlock_heading">Zadejte svůj PIN pro přístup k %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Vytvořte 4místný PIN pro %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Potvrďte svůj nový PIN.</string>
-    <string name="profile_pin_overlay_unlock_support">Použijte dálkový ovladač nebo klávesnici k zadání 4 číslic.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Vyžadována bezpečnostní kontrola.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Zadejte aktuální PIN pro změnu PIN pro %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">Před nastavením nového zadejte aktuální 4místný PIN.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Vyžadována bezpečnostní kontrola.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Zadejte aktuální PIN pro odstranění zámku pro %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Pro odstranění tohoto zámku zadejte aktuální 4místný PIN.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Zadejte aktuální PIN pro smazání %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Před smazáním tohoto profilu zadejte aktuální 4místný PIN.</string>
-    <string name="profile_pin_overlay_set_support">Tento PIN bude vyžadován před otevřením tohoto profilu.</string>
-    <string name="profile_pin_overlay_confirm_support">Zadejte znovu stejné 4 číslice pro dokončení nastavení.</string>
-    <string name="profile_pin_overlay_mismatch">PINy se neshodovaly. Zadejte nový PIN znovu.</string>
-    <string name="profile_pin_overlay_forgot_hint">Zapomněli jste PIN? Resetujte jej ze svého účtu Nuvio na webu nuvio.</string>
-    <string name="profile_pin_overlay_back_hint">Stiskněte zpět pro zrušení</string>
-
 
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Nastavit doplňky</string>
@@ -1099,7 +1014,6 @@
     <string name="catalog_order_disabled_on_home">Zakázáno na Domově</string>
     <string name="catalog_order_enable">Povolit</string>
     <string name="catalog_order_disable">Zakázat</string>
-
 
     <string name="stream_retry">Opakovat</string>
     <string name="stream_no_streams">Nenalezeny žádné streamy</string>
@@ -1177,7 +1091,6 @@
     <string name="player_more_aspect_ratio">Poměr stran</string>
     <string name="player_more_open_external">Otevřít v externím přehrávači</string>
     <string name="player_error_no_stream_url">Nebyla poskytnuta URL streamu</string>
-
 
     <string name="stream_info_section_source">ZDROJ</string>
     <string name="stream_info_section_file">SOUBOR</string>
@@ -1311,7 +1224,6 @@
     <string name="display_mode_refresh">Obnovit</string>
     <string name="display_mode_resolution">Rozlišení</string>
 
-
     <string name="search_keyboard_hint">Stiskněte Hotovo na klávesnici pro vyhledávání</string>
     <string name="search_placeholder">Hledat filmy a seriály</string>
     <string name="search_start_title">Začněte hledat</string>
@@ -1393,77 +1305,10 @@
     <!-- Cloud library repository errors -->
 
     <!-- AccountSettingsContent -->
-    <string name="account_loading">Načítání…</string>
-    <string name="account_sync_description">Synchronizujte svou knihovnu, postup sledování, doplňky a pluginy napříč zařízeními.</string>
-    <string name="account_sync_restart_note">Synchronizace není v reálném čase napříč aktivními zařízeními. Po přihlášení restartujte toto zařízení nebo pro načtení změn provedených jinde.</string>
-    <string name="account_signin_qr_title">Přihlásit se pomocí QR</string>
-    <string name="account_signin_qr_subtitle">Naskenujte QR kód a dokončete přihlášení e-mailem na telefonu</string>
-    <string name="account_signin_email_title">Přihlásit se</string>
-    <string name="account_signin_email_subtitle">Zadejte e-mail a heslo svého self-hosted účtu</string>
-    <string name="account_signed_in_label">Přihlášeno</string>
-    <string name="account_total_label">Celkem</string>
-    <string name="account_loading_sync">Načítání synchronizačních dat…</string>
-    <string name="account_sign_out">Odhlásit se</string>
-    <string name="account_sign_out_confirm_title">Odhlásit se?</string>
-    <string name="account_sign_out_confirm_subtitle">Pro synchronizaci knihovny, průběhu sledování, doplňků a pluginů na tomto zařízení se budete muset znovu přihlásit.</string>
-    <string name="account_error_signin_required">Nejprve se přihlaste pomocí účtu.</string>
-    <string name="account_signin_create_title">Přihlásit se / Vytvořit účet</string>
-    <string name="account_signin_create_desc">Použijte e-mail a heslo k vytvoření nebo přihlášení k účtu.</string>
-    <string name="account_generate_sync_desc">Vytvořte kód na tomto zařízení, aby se k němu mohla připojit další zařízení.</string>
-    <string name="account_enter_sync_desc">Propojte toto zařízení s jiným zařízením pomocí synchronizačního kódu.</string>
-    <string name="account_signed_in_as">Přihlášen jako</string>
-    <string name="account_generate_sync_signed_in_desc">Vytvořte kód, aby se další zařízení mohla synchronizovat s tímto účtem.</string>
-    <string name="account_unknown_device">Neznámé zařízení</string>
-
-    <string name="auth_signin_title">Přihlásit se</string>
-    <string name="auth_signin_tv_disabled">Zadávání e-mailu/hesla na TV je zakázáno. Pokračujte přihlášením pomocí QR.</string>
-    <string name="auth_signin_qr_btn">Pokračovat s QR</string>
-    <string name="auth_email_hint">Přihlaste se přímo účtem na svém self-hosted serveru.</string>
-    <string name="auth_email_instruction">Pro pokračování zadejte svůj e-mail a heslo.</string>
-    <string name="auth_email_placeholder">E-mailová adresa</string>
-    <string name="auth_password_placeholder">Heslo</string>
-    <string name="auth_email_sign_in">Přihlásit se</string>
-    <string name="auth_email_signing_in">Přihlašování\u2026</string>
 
     <string name="auth_qr_title">Přihlásit se pomocí QR</string>
-    <string name="auth_qr_tagline">Sledujte svou knihovnu odkudkoli</string>
-    <string name="auth_qr_finishing">Dokončování přihlášení…</string>
     <string name="auth_qr_code_label">Kód: %1$s</string>
-    <string name="auth_qr_expires">Vyprší za %1$s</string>
-    <string name="auth_qr_scan_instruction">Naskenujte QR, schvalte v prohlížeči a poté se sem vraťte.</string>
     <string name="auth_qr_code_display">Kód: %1$s</string>
-    <string name="auth_qr_refresh">Obnovit QR</string>
-    <string name="auth_qr_continue_without_account">Pokračovat bez účtu</string>
-    <string name="auth_qr_connected">Váš účet je na této TV připojen.</string>
-    <string name="auth_qr_synced_data">Vaše synchronizovaná data</string>
-    <string name="auth_qr_generating">Generování QR…</string>
-    <string name="auth_qr_unavailable">QR nedostupný. Obnovte pro opakování.</string>
-    <string name="auth_qr_please_wait">Prosím čekejte…</string>
-    <string name="auth_qr_continue">Pokračovat</string>
-    <string name="auth_qr_back">Zpět</string>
-    <string name="auth_qr_terms_prefix">Registrací / přihlášením souhlasím s</string>
-    <string name="auth_qr_terms_link">Podmínkami</string>
-
-    <string name="sync_generate_title">Generovat synchronizační kód</string>
-    <string name="sync_generate_subtitle">Vytvořte PIN pro ochranu vašeho synchronizačního kódu. Sdílejte kód se svými dalšími zařízeními.</string>
-    <string name="sync_generate_code_label">Váš synchronizační kód</string>
-    <string name="sync_generate_instruction">Zadejte tento kód a váš PIN na vašem dalším zařízení pro jejich propojení.</string>
-    <string name="sync_generate_done">Hotovo</string>
-    <string name="sync_generate_pin_label">Vyberte PIN (4-8 znaků)</string>
-    <string name="sync_generate_pin_placeholder">Zadejte PIN</string>
-    <string name="sync_generate_generating">Generování…</string>
-    <string name="sync_generate_code_btn">Generovat kód</string>
-
-    <string name="sync_claim_title">Propojit zařízení</string>
-    <string name="sync_claim_subtitle">Zadejte synchronizační kód a PIN z vašeho druhého zařízení pro propojení tohoto zařízení.</string>
-    <string name="sync_claim_success">Zařízení úspěšně propojeno! Vaše doplňky a pluginy se nyní budou synchronizovat.</string>
-    <string name="sync_claim_done">Hotovo</string>
-    <string name="sync_claim_code_label">Synchronizační kód</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Zadejte PIN</string>
-    <string name="sync_claim_linking">Propojování…</string>
-
 
     <string name="profile_selection_title">Kdo se dívá?</string>
     <string name="profile_selection_subtitle">Vyberte profil pro pokračování</string>
@@ -1490,14 +1335,6 @@
     <string name="layout_selection_welcome">Vítejte v Nuvio</string>
     <string name="layout_selection_subtitle">Vyberte rozvržení domovské obrazovky</string>
     <string name="layout_selection_continue">Pokračovat</string>
-
-    <!-- AccountScreen -->
-    <string name="account_title">Účet</string>
-    <string name="account_sync_code_title">Synchronizační kód</string>
-    <string name="account_sync_code_description">Synchronizovat napříč zařízeními bez vytvoření účtu.</string>
-    <string name="account_linked_devices">Propojená zařízení (%1$d)</string>
-    <string name="account_no_linked_devices">Žádná propojená zařízení</string>
-    <string name="account_unlink">Odpojit</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Načítání hodnocení epizod...</string>
@@ -1544,16 +1381,6 @@
     <string name="settings_rounded_ui">Zakulacené UI</string>
     <string name="cd_expand_sidebar">Rozbalit postranní panel</string>
 
-
-
-    <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">PIN nemohl být uložen. Zkuste to znovu.</string>
-    <string name="profile_pin_locked">Profil je uzamčen. Zkuste to znovu za %1$ds.</string>
-    <string name="profile_pin_invalid">Neplatný PIN. Zkuste to znovu.</string>
-    <string name="profile_pin_verify_error">PIN nemohl být ověřen. Zkuste to znovu.</string>
-    <string name="profile_pin_incorrect">Aktuální PIN je nesprávný.</string>
-    <string name="profile_pin_current_required">Tento profil již má PIN. Pro změnu zadejte aktuální PIN.</string>
-
     <!-- Account Screen -->
 
     <!-- Sync screens -->
@@ -1569,8 +1396,6 @@
     <string name="error_server_ports_unavailable">Nepodařilo se spustit server. Všechny porty jsou obsazeny.</string>
 
     <!-- Plugin errors -->
-
-
 
     <!-- General errors -->
     <string name="error_unknown">Neznámá chyba</string>
@@ -1619,7 +1444,6 @@
     <string name="cd_remove">Odebrat</string>
     <string name="cd_preview">Náhled</string>
     <string name="cd_test">Test</string>
-    <string name="cd_unlink">Odpojit</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Otevřít objevování</string>
@@ -1627,10 +1451,7 @@
     <string name="cd_donation_qr">QR kód pro darování</string>
     <string name="cd_expand">Rozbalit %1$s</string>
     <string name="cd_collapse">Sbalit %1$s</string>
-    <string name="cd_qr_login">QR přihlašovací kód</string>
-    <string name="cd_nuvio">Nuvio</string>
 
-    <string name="debug_signin_success">Úspěšně přihlášeno</string>
     <string name="debug_generate_description">Laděním generovaná %1$s položka #%2$d</string>
     <string name="debug_generate_result_failed">Selhalo: %1$s</string>
     <string name="debug_generate_library_result_added">Přidáno %1$d položek do knihovny</string>
@@ -1976,7 +1797,6 @@
     <string name="library_privacy_friends">Přátelé</string>
     <string name="library_privacy_public">Veřejný</string>
 
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Aktualizace knihovny selhala</string>
     <string name="detail_error_load_lists_failed">Načtení seznamů selhalo</string>
@@ -2041,15 +1861,11 @@
     <string name="stream_error_detail_addon_request_failed">požadavek na doplněk selhal</string>
     <string name="stream_error_fetch_failed">Načtení streamů selhalo</string>
 
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Načtení seznamů selhalo</string>
     <string name="home_poster_lists_error_update_failed">Aktualizace seznamů selhala</string>
 
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">PIN uložen pro %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">Zámek PIN odebrán pro %1$s.</string>
-
 
     <string name="watchlist_removed">Odebráno z watchlistu</string>
     <string name="watchlist_added">Přidáno do watchlistu</string>

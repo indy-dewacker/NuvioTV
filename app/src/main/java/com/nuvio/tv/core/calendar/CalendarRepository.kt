@@ -1,7 +1,6 @@
 package com.nuvio.tv.core.calendar
 
 import android.util.Log
-import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.player.PlayerSessionTracker
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.CalendarSnapshot
@@ -11,14 +10,10 @@ import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
 import com.nuvio.tv.domain.model.LibraryEntry
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
-import com.nuvio.tv.data.remote.supabase.SupabaseCalendarRemoteDataSource
-import com.nuvio.tv.domain.model.AuthState
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.repository.LibraryRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
-import io.github.jan.supabase.exceptions.RestException
-import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -38,7 +33,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -65,9 +59,7 @@ private const val SOURCE_WAIT_MS = 15_000L
 @Singleton
 class CalendarRepository @Inject constructor(
     private val store: CalendarStore,
-    private val remote: SupabaseCalendarRemoteDataSource,
     private val metaRepository: MetaRepository,
-    private val authManager: AuthManager,
     profileManager: ProfileManager,
     libraryRepository: LibraryRepository,
     watchProgressRepository: WatchProgressRepository,
@@ -80,7 +72,6 @@ class CalendarRepository @Inject constructor(
         val watched: List<WatchedItem>,
         val seeds: List<WatchProgress>
     )
-    private data class SyncScope(val key: String, val profileId: Int, val account: Boolean)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val loadMutex = Mutex()
@@ -95,21 +86,18 @@ class CalendarRepository @Inject constructor(
     private val _completedRefreshes = MutableStateFlow(0)
     val completedRefreshes: StateFlow<Int> = _completedRefreshes.asStateFlow()
 
-    private val syncScope: Flow<SyncScope> = combine(
-        authManager.authState,
-        profileManager.activeProfileId
-    ) { auth, profileId ->
-        when (auth) {
-            is AuthState.FullAccount -> SyncScope("${auth.userId}_p$profileId", profileId, account = true)
-            AuthState.SignedOut -> SyncScope("local_p$profileId", profileId, account = false)
-            AuthState.Loading -> null
-        }
-    }.filterNotNull().distinctUntilChanged()
+    /**
+     * The calendar is local-only (spec #22): one snapshot per profile under `local_p<profileId>`.
+     * A snapshot saved earlier under a signed-in `<userId>_p<profileId>` key is not migrated.
+     */
+    private val cacheKey: Flow<String> = profileManager.activeProfileId
+        .map { profileId -> "local_p$profileId" }
+        .distinctUntilChanged()
 
-    private val snapshots: Flow<CalendarSnapshot> = syncScope.flatMapLatest { current ->
+    private val snapshots: Flow<CalendarSnapshot> = cacheKey.flatMapLatest { key ->
         flow {
-            ensureLoaded(current.key)
-            emitAll(loaded.mapNotNull { state -> state?.takeIf { it.key == current.key }?.snapshot })
+            ensureLoaded(key)
+            emitAll(loaded.mapNotNull { state -> state?.takeIf { it.key == key }?.snapshot })
         }
     }
 
@@ -233,10 +221,10 @@ class CalendarRepository @Inject constructor(
     }
 
     suspend fun expireAll() {
-        val current = withTimeoutOrNull(SOURCE_WAIT_MS) { syncScope.first() } ?: return
-        val snapshot = ensureLoaded(current.key)
+        val key = withTimeoutOrNull(SOURCE_WAIT_MS) { cacheKey.first() } ?: return
+        val snapshot = ensureLoaded(key)
         save(
-            current.key,
+            key,
             snapshot.copy(series = snapshot.series.map { it.copy(nextRefreshAt = 0L) }, retries = emptyMap())
         )
     }
@@ -248,8 +236,8 @@ class CalendarRepository @Inject constructor(
     }
 
     private suspend fun runRefresh(only: Set<String>?) {
-        val current = withTimeoutOrNull(SOURCE_WAIT_MS) { syncScope.first() } ?: return
-        var snapshot = ensureLoaded(current.key)
+        val key = withTimeoutOrNull(SOURCE_WAIT_MS) { cacheKey.first() } ?: return
+        var snapshot = ensureLoaded(key)
         if (only != null) {
             val scoped = withTimeoutOrNull(SOURCE_WAIT_MS) { targets.first() }
                 ?.filter { it.contentId in only }
@@ -259,7 +247,6 @@ class CalendarRepository @Inject constructor(
             if (scoped.none { isCalendarDue(byId[it.contentId], snapshot.retries[it.contentId]?.retryAt, nowMs) }) return
         }
         _isRefreshing.value = true
-        if (current.account) snapshot = pullRemote(current, snapshot)
 
         val tracked = withTimeoutOrNull(SOURCE_WAIT_MS) { targets.first() } ?: return
         val startedAt = System.currentTimeMillis()
@@ -270,7 +257,7 @@ class CalendarRepository @Inject constructor(
         }
 
         for (batch in due.chunked(CALENDAR_FETCH_BATCH_SIZE)) {
-            if (syncScope.first() != current) return
+            if (cacheKey.first() != key) return
             val results = coroutineScope {
                 batch.map { target ->
                     async {
@@ -282,46 +269,14 @@ class CalendarRepository @Inject constructor(
                 }.awaitAll()
             }
             snapshot = snapshot.withResults(results, System.currentTimeMillis())
-            save(current.key, snapshot)
+            save(key, snapshot)
         }
 
-        if (current.account && snapshot.pending.isNotEmpty()) snapshot = pushPending(current, snapshot)
-        save(current.key, snapshot.pruned(tracked.mapTo(HashSet()) { it.contentId }, System.currentTimeMillis()))
-    }
-
-    private suspend fun pullRemote(current: SyncScope, snapshot: CalendarSnapshot): CalendarSnapshot {
-        val rows = try {
-            remote.pull(current.profileId, calendarPullSince(snapshot.cursor))
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            logFailure("Calendar pull failed", error)
-            return snapshot
-        }
-        val merged = snapshot.withRemote(rows)
-        save(current.key, merged)
-        return merged
-    }
-
-    private suspend fun pushPending(current: SyncScope, snapshot: CalendarSnapshot): CalendarSnapshot {
-        val rows = snapshot.series.filter { it.contentId in snapshot.pending }
-        return try {
-            remote.push(current.profileId, rows)
-            snapshot.copy(pending = emptySet()).also { save(current.key, it) }
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            logFailure("Calendar push failed", error)
-            snapshot
-        }
+        save(key, snapshot.pruned(tracked.mapTo(HashSet()) { it.contentId }, System.currentTimeMillis()))
     }
 
     private fun logFailure(message: String, error: Exception) {
-        when (error) {
-            is PostgrestRestException -> Log.w(TAG, "$message: code=${error.code} status=${error.statusCode}")
-            is RestException -> Log.w(TAG, "$message: status=${error.statusCode}")
-            else -> Log.w(TAG, "$message: ${error.javaClass.simpleName}")
-        }
+        Log.w(TAG, "$message: ${error.javaClass.simpleName}")
     }
 
     private suspend fun ensureLoaded(key: String): CalendarSnapshot = loadMutex.withLock {

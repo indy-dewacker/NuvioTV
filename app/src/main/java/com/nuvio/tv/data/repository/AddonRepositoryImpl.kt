@@ -20,7 +20,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -32,8 +31,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.launch
-import com.nuvio.tv.core.auth.AuthManager
-import com.nuvio.tv.core.sync.AddonSyncService
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -47,8 +44,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 class AddonRepositoryImpl(
     private val api: AddonApi,
     private val preferences: AddonPreferences,
-    private val addonSyncService: AddonSyncService,
-    private val authManager: AuthManager,
     private val context: Context,
     /**
      * The dispatcher backing syncScope, the manifest cache disk IO and installedAddonsFlow.
@@ -64,14 +59,10 @@ class AddonRepositoryImpl(
     constructor(
         api: AddonApi,
         preferences: AddonPreferences,
-        addonSyncService: AddonSyncService,
-        authManager: AuthManager,
         @ApplicationContext context: Context
     ) : this(
         api = api,
         preferences = preferences,
-        addonSyncService = addonSyncService,
-        authManager = authManager,
         context = context,
         dispatcher = Dispatchers.IO,
         clock = System::currentTimeMillis
@@ -87,8 +78,6 @@ class AddonRepositoryImpl(
     }
 
     private val syncScope = CoroutineScope(SupervisorJob() + dispatcher)
-    private var syncJob: Job? = null
-    var isSyncingFromRemote = false
 
     private fun canonicalizeUrl(url: String): String {
         val trimmed = url.trim().trimEnd('/')
@@ -103,26 +92,6 @@ class AddonRepositoryImpl(
             path.trimEnd('/')
         }
         return cleanPath + query
-    }
-
-    private fun normalizeUrl(url: String): String = canonicalizeUrl(url).lowercase()
-
-    private fun triggerRemoteSync() {
-        if (isSyncingFromRemote) {
-            Log.d(TAG, "triggerRemoteSync: skipped (syncing from remote)")
-            return
-        }
-        if (!authManager.isAuthenticated) {
-            Log.d(TAG, "triggerRemoteSync: skipped (not authenticated, state=${authManager.authState.value})")
-            return
-        }
-        Log.d(TAG, "triggerRemoteSync: scheduling push in 500ms")
-        syncJob?.cancel()
-        syncJob = syncScope.launch {
-            delay(500)
-            val result = addonSyncService.pushToRemote()
-            Log.d(TAG, "triggerRemoteSync: push result=${result.isSuccess} ${result.exceptionOrNull()?.message ?: ""}")
-        }
     }
 
     private val gson = Gson()
@@ -320,8 +289,7 @@ class AddonRepositoryImpl(
 
     override suspend fun addAddon(url: String) {
         val cleanUrl = canonicalizeUrl(url)
-        if (!preferences.addAddon(cleanUrl)) return
-        triggerRemoteSync()
+        preferences.addAddon(cleanUrl)
     }
 
     override suspend fun removeAddon(url: String) {
@@ -331,12 +299,10 @@ class AddonRepositoryImpl(
             persistManifestCacheToDisk()
             bumpManifestCacheRevision()
         }
-        triggerRemoteSync()
     }
 
     override suspend fun setAddonOrder(urls: List<String>) {
-        if (!preferences.setAddonOrder(urls)) return
-        triggerRemoteSync()
+        preferences.setAddonOrder(urls)
     }
 
     override suspend fun setAddonEnabled(url: String, enabled: Boolean) {
@@ -344,66 +310,6 @@ class AddonRepositoryImpl(
         if (!preferences.setAddonEnabled(cleanUrl, enabled)) return
         if (enabled && getCachedManifest(cleanUrl) == null) {
             fetchAddon(cleanUrl)
-        }
-        triggerRemoteSync()
-    }
-
-    suspend fun reconcileWithRemoteAddonUrls(
-        remoteUrls: List<String>,
-        removeMissingLocal: Boolean = true
-    ) {
-        val normalizedRemote = remoteUrls
-            .map { canonicalizeUrl(it) }
-            .filter { it.isNotBlank() }
-            .distinctBy { normalizeUrl(it) }
-        val remoteSet = normalizedRemote.map { normalizeUrl(it) }.toSet()
-
-        val initialLocalUrls = preferences.installedAddonUrls.first()
-        val initialLocalSet = initialLocalUrls.map { normalizeUrl(it) }.toSet()
-        val shouldRemoveMissingLocal = if (removeMissingLocal && normalizedRemote.isEmpty() && initialLocalUrls.isNotEmpty()) {
-            Log.w(
-                TAG,
-                "reconcileWithRemoteAddonUrls: remote list empty while local has ${initialLocalUrls.size} entries; preserving local addons"
-            )
-            false
-        } else {
-            removeMissingLocal
-        }
-
-     
-        val localByNormalized = linkedMapOf<String, String>()
-        initialLocalUrls.forEach { url ->
-            localByNormalized.putIfAbsent(normalizeUrl(url), canonicalizeUrl(url))
-        }
-
-        val remoteOrdered = normalizedRemote.map { remote ->
-            localByNormalized[normalizeUrl(remote)] ?: remote
-        }
-
-        val finalList = if (shouldRemoveMissingLocal) {
-            remoteOrdered
-        } else {
-            val extras = initialLocalUrls
-                .map { canonicalizeUrl(it) }
-                .filter { normalizeUrl(it) !in remoteSet }
-            remoteOrdered + extras
-        }
-
-        if (shouldRemoveMissingLocal) {
-            val removedAny = initialLocalUrls
-                .filter { normalizeUrl(it) !in remoteSet }
-                .map { canonicalizeUrl(it) }
-                .fold(false) { removed, url -> removeCachedManifest(url) || removed }
-            if (removedAny) {
-                persistManifestCacheToDisk()
-                bumpManifestCacheRevision()
-            }
-        }
-
-
-        val currentCanonical = initialLocalUrls.map { canonicalizeUrl(it) }
-        if (finalList != currentCanonical) {
-            preferences.setAddonOrder(finalList)
         }
     }
 

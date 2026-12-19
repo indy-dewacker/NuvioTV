@@ -96,7 +96,6 @@
   <!-- HomeScreen -->
   <string name="home_no_addons">Δεν έχετε εγκαταστήσει πρόσθετα. Προσθέστε ένα για να ξεκινήσετε.</string>
   <string name="home_no_catalog_addons">Δεν έχετε εγκαταστήσει πρόσθετα καταλόγου. Εγκαταστήστε ένα πρόσθετο καταλόγου για να δείτε περιεχόμενο.</string>
-  <string name="auth_notice_nuvio_logged_out">Έχετε αποσυνδεθεί από το Nuvio. Συνδεθείτε ξανά.</string>
   <string name="error_generic">Προέκυψε σφάλμα</string>
   <!-- ErrorState -->
   <string name="action_retry">Δοκιμάστε ξανά</string>
@@ -330,32 +329,6 @@
   <string name="theme_color_amber">Κεχριμπάρι</string>
   <string name="theme_color_rose">Ροζ</string>
   <string name="theme_color_white">Λευκό</string>
-  <string name="theme_color_gold">Χρυσό</string>
-  <string name="theme_color_jade">Νεφρίτης</string>
-  <string name="theme_color_rose_gold">Ροζ χρυσό</string>
-  <string name="theme_color_arctic_blue">Αρκτικό</string>
-  <string name="theme_color_graphite">Γραφίτης</string>
-  <string name="theme_color_custom">Προσαρμ.</string>
-  <string name="custom_theme_title">Η προσαρμοσμένη διαβάθμισή σας</string>
-  <string name="custom_theme_subtitle">Επιλέξτε τρία χρώματα για το θέμα σας. Επιλέξτε ένα χρώμα για να το επεξεργαστείτε.</string>
-  <string name="custom_theme_solid_title">Το προσαρμοσμένο χρώμα σας</string>
-  <string name="custom_theme_solid_subtitle">Επιλέξτε ένα χρώμα για το θέμα σας.</string>
-  <string name="custom_theme_mode_gradient">Διαβάθμιση</string>
-  <string name="custom_theme_mode_solid">Απλό χρώμα</string>
-  <string name="custom_theme_color_number">Χρώμα %1$d</string>
-  <string name="custom_theme_hue">Απόχρωση</string>
-  <string name="custom_theme_saturation">Κορεσμός</string>
-  <string name="custom_theme_brightness">Φωτεινότητα</string>
-  <string name="custom_theme_enter_hex">Εισαγωγή κωδικού hex</string>
-  <string name="custom_theme_hex_title">Χρώμα hex</string>
-  <string name="custom_theme_hex_hint">Επιλέξτε έξι χαρακτήρες (0–9, A–F). Το πρώτο πλήκτρο αντικαθιστά τον τρέχοντα κωδικό.</string>
-  <string name="custom_theme_hex_clear">Καθαρισμός</string>
-  <string name="custom_theme_hex_delete">Διαγραφή</string>
-  <string name="custom_theme_use_color">Χρήση χρώματος</string>
-  <string name="custom_theme_save">Αποθήκευση θέματος</string>
-  <string name="custom_theme_remote_hint">← → Προσαρμογή   ·   ↑ ↓ Μετακίνηση   ·   Κρατήστε πατημένο για ταχύτερη προσαρμογή</string>
-  <string name="custom_theme_preview">ΠΡΟΕΠΙΣΚΟΠΗΣΗ</string>
-  <string name="custom_theme_preview_ring">Εστιασμένο στοιχείο</string>
   <string name="appearance_amoled_mode">Λειτουργία AMOLED</string>
   <string name="appearance_amoled_mode_subtitle">Χρήση καθαρού μαύρου στα φόντα της εφαρμογής</string>
   <string name="appearance_amoled_surfaces_mode">Καθαρά μαύρες επιφάνειες</string>
@@ -396,7 +369,6 @@
   <string name="licenses_attributions_libmpv_body">Χρησιμοποιείται ως μηχανή αναπαραγωγής Android. Το wrapper libmpv-android διατίθεται υπό την άδεια MIT· το mpv/libmpv και τα ενσωματωμένα native στοιχεία διατηρούν τους αρχικούς όρους άδειας.</string>
   <!-- SettingsScreen categories -->
   <string name="settings_experience">Εμπειρία</string>
-  <string name="settings_account">Λογαριασμός</string>
   <string name="settings_profiles">Προφίλ</string>
   <string name="settings_layout">Διάταξη</string>
   <string name="settings_integration">Ενσωματώσεις</string>
@@ -429,34 +401,7 @@
   <string name="essential_subtitle_language_subtitle">Προτιμώμενη γλώσσα υποτίτλων.</string>
   <string name="essential_audio_language_subtitle">Προτιμώμενη γλώσσα ήχου.</string>
   <!-- Account / sign-in error messages -->
-  <string name="account_error_incorrect_pin">Λανθασμένο PIN.</string>
-  <string name="account_error_sync_code_expired">Ο κωδικός συγχρονισμού έληξε.</string>
-  <string name="account_error_invalid_sync_code">Μη έγκυρος κωδικός συγχρονισμού.</string>
-  <string name="account_error_sync_code_not_found">Ο κωδικός συγχρονισμού δεν βρέθηκε.</string>
-  <string name="account_error_device_already_linked">Η συσκευή είναι ήδη συνδεδεμένη.</string>
   <string name="account_error_generic_retry">Κάτι πήγε στραβά. Δοκιμάστε ξανά.</string>
-  <string name="account_error_invalid_credentials">Λανθασμένο email ή κωδικός πρόσβασης.</string>
-  <string name="account_error_email_not_confirmed">Επιβεβαιώστε πρώτα το email σας.</string>
-  <string name="account_error_email_already_registered">Υπάρχει ήδη λογαριασμός με αυτό το email.</string>
-  <string name="account_error_invalid_email">Εισάγετε έγκυρη διεύθυνση email.</string>
-  <string name="account_error_password_too_short">Ο κωδικός πρόσβασης είναι πολύ σύντομος.</string>
-  <string name="account_error_password_too_weak">Ο κωδικός πρόσβασης είναι πολύ αδύναμος.</string>
-  <string name="account_error_signup_disabled">Η εγγραφή είναι προσωρινά απενεργοποιημένη.</string>
-  <string name="account_error_rate_limited">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά αργότερα.</string>
-  <string name="account_error_qr_login_expired">Η σύνδεση QR έληξε. Δοκιμάστε ξανά.</string>
-  <string name="account_error_invalid_qr_login">Μη έγκυρος κωδικός σύνδεσης QR.</string>
-  <string name="account_error_qr_login_other_device">Αυτή η σύνδεση QR ζητήθηκε από άλλη συσκευή.</string>
-  <string name="account_error_qr_login_outdated">Η υπηρεσία σύνδεσης QR είναι παρωχημένη. Εφαρμόστε ξανά τη ρύθμιση SQL TV login.</string>
-  <string name="account_error_qr_login_missing_setup">Το backend σύνδεσης QR δεν έχει ρυθμιστεί. Ενημερώστε τη ρύθμιση SQL TV login.</string>
-  <string name="account_error_qr_login_misconfigured">Η URL σύνδεσης QR είναι εσφαλμένα ρυθμισμένη.</string>
-  <string name="account_error_qr_login_invalid_request">Το αίτημα σύνδεσης QR ήταν μη έγκυρο. Δοκιμάστε ξανά.</string>
-  <string name="account_error_no_internet">Δεν υπάρχει σύνδεση στο Internet.</string>
-  <string name="account_error_connection_timeout">Λήξη χρονικού ορίου σύνδεσης. Δοκιμάστε ξανά.</string>
-  <string name="account_error_connection_refused">Δεν ήταν δυνατή η σύνδεση με τον διακομιστή.</string>
-  <string name="account_error_not_authenticated">Συνδεθείτε πρώτα.</string>
-  <string name="account_error_service_unavailable">Η υπηρεσία δεν είναι διαθέσιμη. Δοκιμάστε ξανά αργότερα.</string>
-  <string name="account_error_invalid_request">Μη έγκυρο αίτημα. Ελέγξτε τα στοιχεία που εισάγατε.</string>
-  <string name="account_error_unexpected">Προέκυψε απροσδόκητο σφάλμα.</string>
   <string name="experience_mode_switch_to_essential">Μετάβαση σε Βασική</string>
   <string name="experience_mode_switch_to_essential_subtitle">Απόκρυψη προχωρημένων επιλογών ρύθμισης χωρίς αλλαγή των αποθηκευμένων τιμών σας.</string>
   <string name="experience_mode_switch_to_advanced">Μετάβαση σε Προχωρημένη</string>
@@ -503,11 +448,6 @@
   <string name="advanced_confirm_exit_subtitle">Πλήρης τερματισμός της εφαρμογής και απελευθέρωση μνήμης κατά την έξοδο. Απαιτείται διπλό πάτημα του πλήκτρου πίσω για επιβεβαίωση.</string>
   <string name="confirm_exit_toast">Πατήστε ξανά πίσω για έξοδο</string>
   <string name="settings_debug">Αποσφαλμάτωση</string>
-  <string name="settings_account_section_subtitle">Κατάσταση λογαριασμού και συγχρονισμού</string>
-  <string name="account_stat_addons">πρόσθετα</string>
-  <string name="account_stat_library">βιβλιοθήκη</string>
-  <string name="account_stat_progress">πρόοδος</string>
-  <string name="account_stat_watched">προβληθέντα</string>
   <string name="settings_integrations_section">Ενσωματώσεις</string>
   <string name="settings_tmdb_subtitle">Έλεγχοι εμπλουτισμού μεταδεδομένων</string>
   <string name="settings_animeskip_subtitle">Χρονοσημάνσεις παράλειψης εισαγωγής/επιλόγου anime</string>
@@ -522,28 +462,7 @@
   <string name="action_none">Κανένα</string>
   <string name="action_back">Πίσω</string>
   <string name="action_close">Κλείσιμο</string>
-  <string name="supporters_contributors_back_button">Επιστροφή σε λεπτομέρειες</string>
   <!-- SupporterMembershipPanel -->
-  <string name="supporter_membership_title">Συνδρομή υποστηρικτή Nuvio</string>
-  <string name="supporter_membership_description">Η υποστήριξη του Nuvio βοηθά στην κάλυψη της υποδομής και της συνεχούς ανάπτυξης, διατηρώντας παράλληλα τη βασική εμπειρία δωρεάν για όλους.</string>
-  <string name="supporter_membership_view">Προβολή συνδρομής</string>
-  <string name="supporter_membership_manage">Διαχείριση συνδρομής</string>
-  <string name="supporter_membership_refresh">Ανανέωση</string>
-  <string name="supporter_membership_refreshing">Ανανέωση…</string>
-  <string name="supporter_membership_loading">Φόρτωση συνδρομής…</string>
-  <string name="supporter_membership_unable_load">Δεν ήταν δυνατή η φόρτωση της κατάστασης συνδρομής. Δοκιμάστε ξανά.</string>
-  <string name="supporter_membership_you_are">Είστε</string>
-  <string name="supporter_membership_thank_you">Σας ευχαριστούμε.</string>
-  <string name="supporter_membership_supporter_since">Υποστηρικτής από %1$s.</string>
-  <string name="supporter_membership_tier_supporter">Υποστηρικτής</string>
-  <string name="supporter_membership_tier_supporter_plus">Υποστηρικτής Plus</string>
-  <string name="supporter_membership_connected_title">Το Patreon είναι συνδεδεμένο</string>
-  <string name="supporter_membership_connected_description">Δεν βρέθηκε ενεργή βαθμίδα Nuvio σε αυτόν τον λογαριασμό Patreon. Δείτε τις διαθέσιμες επιλογές ή ανανεώστε μετά την αλλαγή της συνδρομής σας στο Patreon.</string>
-  <string name="supporter_membership_scan_support">Σάρωση για προβολή συνδρομής</string>
-  <string name="supporter_membership_scan_support_description">Ανοίξτε τη σελίδα Συνδρομή υποστηρικτή στο κινητό σας.</string>
-  <string name="supporter_membership_scan_manage">Σάρωση για διαχείριση συνδρομής</string>
-  <string name="supporter_membership_scan_manage_description">Ανοίξτε τις ρυθμίσεις συνδρομής Patreon στο κινητό σας.</string>
-  <string name="cd_membership_qr">QR code σελίδας συνδρομής</string>
   <!-- PlaybackSettingsSections -->
   <string name="playback_section_player_title">Πρόγραμμα αναπαραγωγής</string>
   <string name="playback_section_player_title_desc">Προεπιλεγμένο πρόγραμμα αναπαραγωγής, εσωτερική μηχανή και εφεδρική εναλλαγή σε περίπτωση σφάλματος.</string>
@@ -1106,16 +1025,7 @@
   <string name="tmdb_collections_title">Συλλογές</string>
   <string name="tmdb_collections_subtitle">Συλλογές ταινιών TMDB με σειρά κυκλοφορίας</string>
   <string name="tmdb_language_dialog_title">Γλώσσα TMDB</string>
-  <string name="qr_login_approved">Η σύνδεση εγκρίθηκε. Ολοκλήρωση σύνδεσης…</string>
-  <string name="qr_login_pending">Αναμονή έγκρισης στο κινητό σας…</string>
-  <string name="qr_login_expired">Η σύνδεση QR έληξε. Δημιουργήστε νέο κωδικό.</string>
-  <string name="qr_login_preparing">Προετοιμασία σύνδεσης QR...</string>
   <string name="qr_login_device_auth_failed">Αποτυχία ταυτοποίησης συσκευής</string>
-  <string name="qr_login_scan_prompt">Σαρώστε το QR και συνδεθείτε από το τηλέφωνό σας</string>
-  <string name="qr_login_start_failed">Αποτυχία έναρξης σύνδεσης QR</string>
-  <string name="qr_login_signing_in">Γίνεται σύνδεση…</string>
-  <string name="qr_login_success">Η σύνδεση ολοκληρώθηκε με επιτυχία</string>
-  <string name="qr_login_exchange_failed">Δεν ήταν δυνατή η ολοκλήρωση της σύνδεσης QR</string>
   <string name="settings_tracking_title">Παρακολούθηση</string>
   <string name="settings_tracking_description">Συνδέστε υπηρεσίες παρακολούθησης και επιλέξτε ποια θα τροφοδοτεί τη Βιβλιοθήκη και τη Συνέχεια παρακολούθησης.</string>
   <string name="tracking_accounts_title">Λογαριασμοί</string>
@@ -1163,18 +1073,6 @@
   <string name="debug_account_tab_subtitle">Εμφάνιση καρτέλας Λογαριασμός στην πλοήγηση Ρυθμίσεων</string>
   <string name="debug_sync_code_title">Λειτουργίες Sync Code</string>
   <string name="debug_sync_code_subtitle">Εμφάνιση κουμπιών Generate/Enter Sync Code στις Ρυθμίσεις λογαριασμού</string>
-  <string name="debug_member_tier_title">Προσομοίωση βαθμίδας υποστηρικτή</string>
-  <string name="debug_member_tier_subtitle">Επιλέξτε την επαληθευμένη βαθμίδα υποστηρικτή που επιστρέφεται σε αυτό το debug build</string>
-  <string name="debug_member_tier_none">Κανένα</string>
-  <string name="debug_member_tier_one">Υποστηρικτής</string>
-  <string name="debug_member_tier_two">Υποστηρικτής+</string>
-  <string name="debug_section_account">Λογαριασμός</string>
-  <string name="debug_manual_signin_title">Χειροκίνητη σύνδεση</string>
-  <string name="debug_manual_signin_subtitle">Σύνδεση με email και κωδικό πρόσβασης (Supabase auth)</string>
-  <string name="debug_email_placeholder">Ηλεκτρονικό ταχυδρομείο</string>
-  <string name="debug_password_placeholder">Κωδικός πρόσβασης</string>
-  <string name="debug_signing_in">Σύνδεση…</string>
-  <string name="debug_sign_in">Σύνδεση</string>
   <string name="debug_error_dialog_title">Σφάλμα αναπαραγωγής</string>
   <string name="debug_error_dialog_subtitle">Προέκυψε σφάλμα κατά την αναπαραγωγή.\n\nΣφάλμα: Προσομοιωμένο σφάλμα δοκιμής – δεν είναι πραγματικό σφάλμα. Η πηγή επέστρεψε HTTP 503 (Service Unavailable).</string>
   <string name="debug_dismiss">Κλείσιμο</string>
@@ -1206,23 +1104,9 @@
   <string name="profile_confirm">Επιβεβαίωση</string>
   <string name="profile_delete">Διαγραφή</string>
   <string name="profile_addons">πρόσθετα</string>
-  <string name="profile_choose_avatar">Επιλογή avatar</string>
-  <string name="profile_custom_avatar_web_panel_note">Οι URL προσαρμοσμένων avatar μπορούν να ρυθμιστούν από το web panel Nuvio.</string>
   <string name="profile_editor_tab_avatar">Avatar</string>
   <string name="profile_editor_tab_background">Φόντο</string>
-  <string name="profile_choose_background">Επιλογή φόντου προφίλ</string>
-  <string name="profile_background_member_note">Οι URL προσαρμοσμένων φόντων μπορούν να ρυθμιστούν από το web panel Nuvio.</string>
-  <string name="profile_background_normal">Κανονικό</string>
-  <string name="profile_background_custom">Προσαρμοσμένο</string>
   <string name="profile_avatar_none_selected">Δεν επιλέχθηκε avatar</string>
-  <string name="profile_avatar_focus_hint">Εστιάστε σε ένα avatar για να δείτε το όνομά του</string>
-  <string name="profile_avatar_category_all">Όλα</string>
-  <string name="profile_avatar_category_supporter">Υποστηρικτής</string>
-  <string name="profile_avatar_category_anime">Anime</string>
-  <string name="profile_avatar_category_animation">Κινούμενα σχέδια</string>
-  <string name="profile_avatar_category_movie">Ταινία</string>
-  <string name="profile_avatar_category_tv">TV</string>
-  <string name="profile_avatar_category_gaming">Παιχνίδια</string>
   <string name="profile_add_new">Προσθήκη προφίλ</string>
   <string name="profile_cancel">Ακύρωση</string>
   <string name="profile_save">Αποθήκευση</string>
@@ -1251,36 +1135,15 @@
   <string name="profile_pin_title">Κλείδωμα προφίλ με PIN</string>
   <string name="profile_pin_enabled_subtitle">Αυτό το προφίλ απαιτεί 4-ψήφιο PIN πριν την εναλλαγή.</string>
   <string name="profile_pin_disabled_subtitle">Ορίστε 4-ψήφιο PIN για κλείδωμα αυτού του προφίλ.</string>
-  <string name="profile_pin_set">Ορισμός PIN</string>
-  <string name="profile_pin_change">Αλλαγή PIN</string>
-  <string name="profile_pin_remove">Αφαίρεση PIN</string>
   <string name="profile_pin_set_title">Ορισμός PIN προφίλ</string>
   <string name="profile_pin_set_subtitle">Εισάγετε 4-ψήφιο PIN και επιβεβαιώστε το.</string>
-  <string name="profile_pin_enter">Εισάγετε 4-ψήφιο PIN</string>
   <string name="profile_pin_confirm">Επιβεβαίωση 4-ψήφιου PIN</string>
   <string name="profile_pin_mismatch">Τα PIN δεν ταιριάζουν.</string>
   <string name="profile_pin_save">Αποθήκευση PIN</string>
   <string name="profile_pin_unlock_title">Ξεκλείδωμα %1$s</string>
   <string name="profile_pin_unlock_subtitle">Εισάγετε το 4-ψήφιο PIN για να συνεχίσετε.</string>
-  <string name="profile_pin_verifying">Επαλήθευση…</string>
-  <string name="profile_pin_unlock_action">Ξεκλείδωμα</string>
-  <string name="profile_pin_overlay_unlock_heading">Εισάγετε το PIN σας για πρόσβαση στο %1$s.</string>
-  <string name="profile_pin_overlay_set_heading">Δημιουργήστε 4-ψήφιο PIN για το %1$s.</string>
-  <string name="profile_pin_overlay_confirm_heading">Επιβεβαιώστε το νέο σας PIN.</string>
-  <string name="profile_pin_overlay_unlock_support">Χρησιμοποιήστε το τηλεχειριστήριο ή το πληκτρολόγιο για να εισάγετε 4 ψηφία.</string>
   <string name="profile_pin_overlay_change_verify_kicker">Απαιτείται έλεγχος ασφαλείας.</string>
-  <string name="profile_pin_overlay_change_verify_heading">Εισάγετε το τρέχον PIN για αλλαγή PIN του %1$s.</string>
-  <string name="profile_pin_overlay_change_verify_support">Εισάγετε το τρέχον 4-ψήφιο PIN πριν ορίσετε νέο.</string>
   <string name="profile_pin_overlay_remove_verify_kicker">Απαιτείται έλεγχος ασφαλείας.</string>
-  <string name="profile_pin_overlay_remove_verify_heading">Εισάγετε το τρέχον PIN για αφαίρεση κλειδώματος του %1$s.</string>
-  <string name="profile_pin_overlay_remove_verify_support">Εισάγετε το τρέχον 4-ψήφιο PIN για αφαίρεση του κλειδώματος.</string>
-  <string name="profile_pin_overlay_delete_verify_heading">Εισάγετε το τρέχον PIN για διαγραφή του %1$s.</string>
-  <string name="profile_pin_overlay_delete_verify_support">Εισάγετε το τρέχον 4-ψήφιο PIN πριν τη διαγραφή αυτού του προφίλ.</string>
-  <string name="profile_pin_overlay_set_support">Αυτό το PIN θα απαιτείται πριν το άνοιγμα του προφίλ.</string>
-  <string name="profile_pin_overlay_confirm_support">Εισάγετε ξανά τα ίδια 4 ψηφία για ολοκλήρωση.</string>
-  <string name="profile_pin_overlay_mismatch">Τα PIN δεν ταιριάζουν. Εισάγετε νέο PIN ξανά.</string>
-  <string name="profile_pin_overlay_forgot_hint">Ξεχάσατε το PIN; Επαναφέρετέ το από τον λογαριασμό Nuvio στην ιστοσελίδα nuvio.</string>
-  <string name="profile_pin_overlay_back_hint">Πατήστε πίσω για ακύρωση</string>
   <!-- Essential addon setup wizard -->
   <string name="essential_addon_setup_title">Ρύθμιση πρόσθετων</string>
   <string name="essential_addon_setup_subtitle">Εγκαταστήστε ένα πρόσθετο για να ξεκινήσετε streaming. Μπορείτε να προσθέσετε περισσότερα αργότερα από τα Πρόσθετα.</string>
@@ -1694,102 +1557,14 @@
   <string name="library_empty_title">Δεν υπάρχουν στοιχεία για εμφάνιση</string>
   <string name="library_empty_local_hint">Αλλάξτε τα φίλτρα σας ή αρχίστε να αποθηκεύετε τα αγαπημένα σας για να τα βλέπετε εδώ</string>
   <!-- AccountSettingsContent -->
-  <string name="account_loading">Φόρτωση…</string>
-  <string name="account_sync_description">Συγχρονίστε τη βιβλιοθήκη, την πρόοδο παρακολούθησης και τα πρόσθετά σας σε όλες τις συσκευές.</string>
-  <string name="account_sync_restart_note">Ο συγχρονισμός δεν είναι πραγματικού χρόνου σε ενεργές συσκευές. Επανεκκινήστε αυτή τη συσκευή μετά τη σύνδεση ή για να λάβετε αλλαγές που έγιναν αλλού.</string>
-  <string name="account_signin_qr_title">Σύνδεση με QR</string>
-  <string name="account_signin_qr_subtitle">Σαρώστε QR code και ολοκληρώστε τη σύνδεση με email στο κινητό σας</string>
-  <string name="account_signin_email_title">Σύνδεση</string>
-  <string name="account_signin_email_subtitle">Εισάγετε το email και τον κωδικό πρόσβασης του αυτοφιλοξενούμενου λογαριασμού σας</string>
-  <string name="account_signed_in_label">Συνδεδεμένος</string>
-  <string name="account_total_label">Σύνολο</string>
-  <string name="account_loading_sync">Φόρτωση δεδομένων συγχρονισμού…</string>
-  <string name="account_sign_out">Αποσύνδεση</string>
   <!-- AuthSignInScreen -->
-  <string name="auth_signin_title">Σύνδεση</string>
-  <string name="auth_signin_tv_disabled">Η εισαγωγή email/κωδικού στην TV είναι απενεργοποιημένη. Συνεχίστε με QR σύνδεση.</string>
-  <string name="auth_signin_qr_btn">Συνέχεια με QR</string>
-  <string name="auth_email_hint">Συνδεθείτε απευθείας με τον λογαριασμό στον αυτοφιλοξενούμενο διακομιστή σας.</string>
-  <string name="auth_email_instruction">Εισάγετε το email και τον κωδικό πρόσβασης για να συνεχίσετε.</string>
-  <string name="auth_email_placeholder">Διεύθυνση email</string>
-  <string name="auth_password_placeholder">Κωδικός πρόσβασης</string>
-  <string name="auth_email_sign_in">Σύνδεση</string>
-  <string name="auth_email_signing_in">Σύνδεση\u2026</string>
   <!-- ServerConnectionDialogs -->
-  <string name="server_options_content_description">Επιλογές διακομιστή</string>
-  <string name="server_options_connect_custom">Σύνδεση σε προσαρμοσμένο διακομιστή</string>
-  <string name="server_options_change_custom">Σύνδεση σε άλλο διακομιστή</string>
-  <string name="server_options_use_official">Χρήση επίσημου διακομιστή</string>
-  <string name="custom_server_title">Σύνδεση σε προσαρμοσμένο διακομιστή</string>
-  <string name="custom_server_description">Εισάγετε το URL Backend που παρέχεται από τον διαχειριστή του διακομιστή σας.</string>
-  <string name="custom_server_url_placeholder">https://backend.example.com</string>
-  <string name="custom_server_check">Έλεγχος διακομιστή</string>
-  <string name="custom_server_checking">Έλεγχος…</string>
-  <string name="custom_server_review_title">Επισκόπηση προσαρμοσμένου διακομιστή</string>
-  <string name="custom_server_review_description">Το έγγραφο ανακάλυψης είναι έγκυρο. Η σύνδεση θα σας αποσυνδέσει από τον τρέχοντα διακομιστή και θα επανεκκινήσει την εφαρμογή. Επιβεβαιώστε ότι αυτός είναι ένας διακομιστής που σας ανήκει ή τον εμπιστεύεστε.</string>
-  <string name="custom_server_verified_label">Backend που ανακαλύφθηκε</string>
-  <string name="custom_server_key_label">Διαμόρφωση πελάτη</string>
-  <string name="custom_server_key_discovered">Το publishable key ανακαλύφθηκε αυτόματα</string>
-  <string name="custom_server_warning_title">Συνδεθείτε μόνο σε διακομιστή που εμπιστεύεστε</string>
-  <string name="custom_server_warning_public">Αυτός ο διακομιστής χρησιμοποιεί δημόσιο hostname. Η εφαρμογή δεν μπορεί να επαληθεύσει ποιος τον κατέχει ή τον διαχειρίζεται.</string>
-  <string name="custom_server_warning_http">Αυτός ο διακομιστής βρίσκεται σε ιδιωτικό δίκτυο, αλλά η κίνηση HTTP δεν είναι κρυπτογραφημένη. Άλλες συσκευές στο δίκτυο μπορεί να μπορούν να τη διαβάσουν.</string>
-  <string name="custom_server_warning_public_http">Αυτός ο διακομιστής χρησιμοποιεί δημόσιο hostname και μη κρυπτογραφημένο HTTP. Τα διαπιστευτήρια και τα συγχρονισμένα δεδομένα ενδέχεται να εκτεθούν κατά τη μεταφορά.</string>
-  <string name="custom_server_warning_private">Αυτός φαίνεται να είναι διακομιστής ιδιωτικού δικτύου, αλλά η εφαρμογή εξακολουθεί να μην μπορεί να επαληθεύσει ποιος τον ελέγχει.</string>
-  <string name="custom_server_warning_credentials">Ο διαχειριστής του διακομιστή μπορεί να λάβει τα διαπιστευτήρια του λογαριασμού σας και να έχει πρόσβαση στα δεδομένα που συγχρονίζετε μέσω αυτού του διακομιστή.</string>
-  <string name="custom_server_trust_action">Εμπιστεύομαι αυτόν τον διακομιστή</string>
-  <string name="custom_server_switching">Εναλλαγή…</string>
-  <string name="official_server_title">Χρήση επίσημου διακομιστή;</string>
-  <string name="official_server_description">Θα αποσυνδεθείτε από τον προσαρμοσμένο διακομιστή και η εφαρμογή θα επανεκκινήσει με την επίσημη υπηρεσία.</string>
-  <string name="official_server_action">Χρήση επίσημου διακομιστή</string>
-  <string name="custom_server_error_invalid_url">Εισάγετε έγκυρο URL Backend HTTP ή HTTPS.</string>
-  <string name="custom_server_error_official_active">Το api.nuvio.tv είναι ο επίσημος διακομιστής και είναι ήδη επιλεγμένος.</string>
-  <string name="custom_server_error_official_available">Το api.nuvio.tv είναι ο επίσημος διακομιστής. Κλείστε αυτό το παράθυρο διαλόγου και επιλέξτε «Χρήση επίσημου διακομιστή» για να επιστρέψετε.</string>
-  <string name="custom_server_error_connection">Δεν ήταν δυνατή η πρόσβαση στο τελικό σημείο ανακάλυψης. Ελέγξτε το URL και τη διαθεσιμότητα του διακομιστή.</string>
-  <string name="custom_server_error_http">Το τελικό σημείο ανακάλυψης επέστρεψε HTTP %1$d.</string>
-  <string name="custom_server_error_response_too_large">Το έγγραφο ανακάλυψης είναι μεγαλύτερο από το επιτρεπόμενο.</string>
-  <string name="custom_server_error_invalid_document">Ο διακομιστής επέστρεψε μη έγκυρο έγγραφο ανακάλυψης.</string>
-  <string name="custom_server_error_version">Αυτή η έκδοση εγγράφου ανακάλυψης δεν υποστηρίζεται.</string>
-  <string name="custom_server_error_service">Το έγγραφο ανακάλυψης δεν αφορά αυτήν την εφαρμογή.</string>
-  <string name="custom_server_error_not_self_hosted">Το έγγραφο ανακάλυψης δεν προσδιορίζει έναν αυτοφιλοξενούμενο διακομιστή.</string>
-  <string name="custom_server_error_missing_configuration">Στο έγγραφο ανακάλυψης λείπει ένα έγκυρο URL Backend ή publishable key.</string>
-  <string name="custom_server_error_no_auth">Ο διακομιστής δεν προσφέρει μια υποστηριζόμενη μέθοδο σύνδεσης.</string>
-  <string name="custom_server_save_failed">Δεν ήταν δυνατή η αποθήκευση της διαμόρφωσης του διακομιστή.</string>
-  <string name="custom_server_session_clear_failed">Δεν ήταν δυνατή η ασφαλής εκκαθάριση της τρέχουσας συνεδρίας. Ο διακομιστής δεν άλλαξε.</string>
-  <string name="custom_server_restart_failed">Ο διακομιστής αποθηκεύτηκε, αλλά η εφαρμογή δεν μπόρεσε να επανεκκινήσει αυτόματα. Επανεκκινήστε την χειροκίνητα.</string>
   <!-- AuthQrSignInScreen -->
   <string name="auth_qr_title">Σύνδεση με QR</string>
-  <string name="auth_qr_finishing">Ολοκλήρωση σύνδεσης…</string>
   <string name="auth_qr_code_label">Κωδικός: %1$s</string>
-  <string name="auth_qr_expires">Λήγει σε %1$s</string>
-  <string name="auth_qr_scan_instruction">Σαρώστε QR, εγκρίνετε στον browser και επιστρέψτε εδώ.</string>
   <string name="auth_qr_code_display">Κωδικός: %1$s</string>
-  <string name="auth_qr_manual_instruction">Ή μεταβείτε στο %1$s και εισάγετε τον κωδικό</string>
-  <string name="auth_qr_refresh">Ανανέωση QR</string>
-  <string name="auth_qr_continue_without_account">Συνέχεια χωρίς λογαριασμό</string>
-  <string name="auth_qr_connected">Ο λογαριασμός σας είναι συνδεδεμένος σε αυτή την TV.</string>
-  <string name="auth_qr_synced_data">Τα συγχρονισμένα σας δεδομένα</string>
-  <string name="auth_qr_generating">Δημιουργία QR…</string>
-  <string name="auth_qr_unavailable">Το QR δεν είναι διαθέσιμο. Ανανεώστε για επανάληψη.</string>
-  <string name="auth_qr_please_wait">Παρακαλώ περιμένετε…</string>
-  <string name="auth_qr_continue">Συνέχεια</string>
-  <string name="auth_qr_back">Πίσω</string>
   <!-- SyncCodeGenerateScreen -->
-  <string name="sync_generate_title">Δημιουργία κωδικού συγχρονισμού</string>
-  <string name="sync_generate_subtitle">Δημιουργήστε PIN για προστασία του κωδικού συγχρονισμού. Μοιραστείτε τον κωδικό με τις άλλες συσκευές σας.</string>
-  <string name="sync_generate_code_label">Ο κωδικός συγχρονισμού σας</string>
-  <string name="sync_generate_instruction">Εισάγετε αυτόν τον κωδικό και το PIN σας σε άλλη συσκευή για σύνδεση.</string>
-  <string name="sync_generate_done">Έτοιμο</string>
-  <string name="sync_generate_pin_label">Επιλέξτε PIN (4-8 χαρακτήρες)</string>
-  <string name="sync_generate_pin_placeholder">Εισάγετε PIN</string>
   <!-- SyncCodeClaimScreen -->
-  <string name="sync_claim_title">Σύνδεση συσκευής</string>
-  <string name="sync_claim_subtitle">Εισάγετε τον κωδικό συγχρονισμού και το PIN από την άλλη συσκευή σας για σύνδεση αυτής της συσκευής.</string>
-  <string name="sync_claim_success">Η συσκευή συνδέθηκε επιτυχώς! Τα πρόσθετά σας θα συγχρονίζονται πλέον.</string>
-  <string name="sync_claim_done">Έτοιμο</string>
-  <string name="sync_claim_code_label">Κωδικός συγχρονισμού</string>
-  <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-  <string name="sync_claim_pin_label">PIN</string>
-  <string name="sync_claim_pin_placeholder">Εισάγετε PIN</string>
   <!-- PluginScreen -->
   <!-- ProfileSelectionScreen -->
   <string name="profile_selection_title">Ποιος παρακολουθεί;</string>
@@ -1819,13 +1594,6 @@
   <string name="layout_selection_subtitle">Επιλέξτε τη διάταξη αρχικής οθόνης</string>
   <string name="layout_selection_continue">Συνέχεια</string>
   <!-- UpdatePromptDialog -->
-  <!-- AccountScreen -->
-  <string name="account_title">Λογαριασμός</string>
-  <string name="account_sync_code_title">Κωδικός συγχρονισμού</string>
-  <string name="account_sync_code_description">Συγχρονισμός συσκευών χωρίς δημιουργία λογαριασμού.</string>
-  <string name="account_linked_devices">Συνδεδεμένες συσκευές (%1$d)</string>
-  <string name="account_no_linked_devices">Δεν υπάρχουν συνδεδεμένες συσκευές</string>
-  <string name="account_unlink">Αποσύνδεση</string>
   <!-- EpisodeRatingsSection -->
   <string name="ratings_loading">Φόρτωση βαθμολογιών επεισοδίου…</string>
   <string name="ratings_unavailable">Οι βαθμολογίες επεισοδίου δεν είναι διαθέσιμες.</string>
@@ -1869,25 +1637,8 @@
   <string name="cd_expand_sidebar">Επέκταση πλευρικής μπάρας</string>
   <string name="watchlist_added">Προστέθηκε στη watchlist</string>
   <string name="watchlist_removed">Αφαιρέθηκε από τη watchlist</string>
-  <!-- Profile PIN errors -->
-  <string name="profile_pin_save_error">Δεν ήταν δυνατή η αποθήκευση του PIN. Δοκιμάστε ξανά.</string>
-  <string name="profile_pin_locked">Το προφίλ είναι κλειδωμένο. Δοκιμάστε ξανά σε %1$ds.</string>
-  <string name="profile_pin_invalid">Μη έγκυρο PIN. Δοκιμάστε ξανά.</string>
-  <string name="profile_pin_verify_error">Δεν ήταν δυνατή η επαλήθευση του PIN. Δοκιμάστε ξανά.</string>
-  <string name="profile_pin_incorrect">Το τρέχον PIN είναι λανθασμένο.</string>
-  <string name="profile_pin_current_required">Αυτό το προφίλ έχει ήδη PIN. Εισαγάγετε το τρέχον PIN για να το αλλάξετε.</string>
   <!-- Account Screen -->
-  <string name="account_signin_create_title">Σύνδεση / Δημιουργία λογαριασμού</string>
-  <string name="account_signin_create_desc">Χρησιμοποιήστε email και κωδικό για να δημιουργήσετε ή να συνδεθείτε στον λογαριασμό σας.</string>
-  <string name="account_generate_sync_desc">Δημιουργήστε έναν κωδικό σε αυτή τη συσκευή ώστε άλλες συσκευές να μπορούν να συνδεθούν με αυτήν.</string>
-  <string name="account_enter_sync_desc">Συνδέστε αυτή τη συσκευή με άλλη συσκευή χρησιμοποιώντας έναν κωδικό συγχρονισμού.</string>
-  <string name="account_signed_in_as">Συνδεδεμένος ως</string>
-  <string name="account_generate_sync_signed_in_desc">Δημιουργήστε έναν κωδικό ώστε άλλες συσκευές να συγχρονιστούν με αυτόν τον λογαριασμό.</string>
-  <string name="account_unknown_device">Άγνωστη συσκευή</string>
   <!-- Sync screens -->
-  <string name="sync_claim_linking">Σύνδεση…</string>
-  <string name="sync_generate_generating">Δημιουργία…</string>
-  <string name="sync_generate_code_btn">Δημιουργία κωδικού</string>
   <!-- Search -->
   <string name="search_no_results_title">Δεν υπάρχουν αποτελέσματα</string>
   <string name="search_no_results_subtitle">Δοκιμάστε αναζήτηση με διαφορετικές λέξεις-κλειδιά</string>
@@ -1906,7 +1657,6 @@
   <string name="error_unknown">Άγνωστο σφάλμα</string>
   <string name="addon_error_not_found">Το πρόσθετο δεν βρέθηκε</string>
   <!-- Account errors -->
-  <string name="account_error_signin_required">Συνδεθείτε πρώτα με έναν λογαριασμό.</string>
   <!-- Search errors -->
   <string name="search_error_no_catalogs">Δεν βρέθηκαν κατάλογοι με δυνατότητα αναζήτησης στα εγκατεστημένα πρόσθετα</string>
   <!-- Home errors -->
@@ -1963,7 +1713,6 @@
   <string name="cd_emoji_option">Emoji %1$s</string>
   <string name="cd_trailer_controls">Χειριστήρια τρέιλερ</string>
   <string name="cd_seek_bar">Γραμμή προόδου αναπαραγωγής</string>
-  <string name="cd_unlink">Αποσύνδεση</string>
   <string name="cd_nuvio_logo">NuvioTV</string>
   <string name="cd_imdb">IMDb</string>
   <string name="cd_open_discover">Άνοιγμα Ανακάλυψης</string>
@@ -1971,10 +1720,7 @@
   <string name="cd_donation_qr">Κωδικός QR δωρεάς</string>
   <string name="cd_expand">Ανάπτυξη %1$s</string>
   <string name="cd_collapse">Σύμπτυξη %1$s</string>
-  <string name="cd_qr_login">Κωδικός σύνδεσης QR</string>
-  <string name="cd_nuvio">Nuvio</string>
   <!-- Debug -->
-  <string name="debug_signin_success">Η σύνδεση ολοκληρώθηκε με επιτυχία</string>
   <string name="debug_generate_description">Δημιουργήθηκε δοκιμαστικά στοιχείο %1$s #%2$d</string>
   <string name="debug_generate_result_failed">Αποτυχία: %1$s</string>
   <string name="debug_generate_library_result_added">Προστέθηκαν %1$d στοιχεία στη βιβλιοθήκη</string>
@@ -2378,8 +2124,6 @@
   <string name="home_poster_lists_error_load_failed">Αποτυχία φόρτωσης λιστών</string>
   <string name="home_poster_lists_error_update_failed">Αποτυχία ενημέρωσης λιστών</string>
   <!-- Profile selection: PIN overlay messages -->
-  <string name="profile_pin_saved_for_profile">Το PIN αποθηκεύτηκε για %1$s.</string>
-  <string name="profile_pin_lock_removed_for_profile">Το κλείδωμα PIN αφαιρέθηκε για %1$s.</string>
   <!-- Missing Greek locale parity -->
   <string name="playback_external_forward_subtitles">Προώθηση υποτίτλων στο εξωτερικό πρόγραμμα αναπαραγωγής</string>
   <string name="playback_external_forward_subtitles_sub">Ανάκτηση υποτίτλων στην προτιμώμενη γλώσσα σας από πρόσθετα και αποστολή τους στο εξωτερικό πρόγραμμα αναπαραγωγής.</string>
@@ -2563,7 +2307,6 @@
   <string name="external_player_loading_skip_segments">Φόρτωση τμημάτων intro/outro…</string>
   <string name="profile_default_name">Προφίλ %1$d</string>
   <string name="diag_label_dv_mode_requested">Λειτουργία DV (αιτούμενη)</string>
-  <string name="auth_qr_terms_prefix">Με την εγγραφή / σύνδεση, συμφωνώ με τους</string>
   <string name="playback_net_nuvio_performance_mode">Εγγενής μνήμη ExoPlayer</string>
   <string name="stream_test_btn_start">Έναρξη δοκιμής</string>
   <string name="diag_label_dv_mode_effective">Λειτουργία DV (ενεργή)</string>
@@ -2620,9 +2363,7 @@
   <string name="advanced_section_startup">Εκκίνηση &amp; έξοδος</string>
   <string name="advanced_section_network_tests">Δοκιμές δικτύου</string>
   <string name="advanced_section_dv_diagnostics">Διαγνωστικά DV</string>
-  <string name="auth_qr_terms_link">Όρους χρήσης</string>
   <string name="dv7_libdovi_mode_2_sub">Μετατροπή σε προφίλ 8.1 με χαρτογράφηση φωτεινότητας και χρωματισμού σε no-op. Η τυπική μετατροπή.</string>
-  <string name="auth_qr_tagline">Παρακολουθήστε τη βιβλιοθήκη σας, οπουδήποτε</string>
   <string name="diag_section_source_hardware_sub">Τραβήξτε φωτογραφία αυτής της κάρτας αν αναφέρετε πρόβλημα.</string>
   <string name="playback_buffer_target_danger_warning">Κίνδυνος: Πάνω από το όριο προειδοποίησης (%1$d MB). Υψηλός κίνδυνος κολλήματος.</string>
   <string name="diag_section_decision_settings">Απόφαση &amp; Ρυθμίσεις</string>
@@ -2645,8 +2386,6 @@
   <string name="dv7_libdovi_mode_caption">Λειτουργία μετατροπής (αυτόματα επιλεγμένη, μην την αλλάξετε εκτός αν σας υποδειχθεί). Επιλέξτε μία για να την επιβάλετε· το Κανένα χρησιμοποιεί την αυτόματη. Ενεργή μόνο όταν ο Χειρισμός DV7 είναι «Μετατροπή σε DV8.1».</string>
   <string name="diag_label_host">Κεντρικός υπολογιστής</string>
   <string name="web_stream_badge_imported">Το URL σημάτων εισήχθη.</string>
-  <string name="account_sign_out_confirm_title">Αποσύνδεση;</string>
-  <string name="account_sign_out_confirm_subtitle">Θα χρειαστεί να συνδεθείτε ξανά για να συγχρονίσετε τη βιβλιοθήκη, την πρόοδο παρακολούθησης, τα πρόσθετα και τα plugins σε αυτήν τη συσκευή.</string>
   <string name="appearance_settings_style">Στυλ ρυθμίσεων</string>
   <string name="appearance_settings_style_subtitle">Επιλέξτε πώς εμφανίζονται οι οθόνες ρυθμίσεων</string>
   <string name="appearance_launcher_artwork">Εικόνα εκκίνησης</string>

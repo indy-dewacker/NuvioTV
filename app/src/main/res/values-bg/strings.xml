@@ -95,7 +95,6 @@
     
     <string name="home_no_addons">Няма инсталирани добавки. Добавете една, за да започнете.</string>
     <string name="home_no_catalog_addons">Няма инсталирани добавки за каталог. Инсталирайте добавка за каталог, за да видите съдържанието.</string>
-    <string name="auth_notice_nuvio_logged_out">Излезли сте от Nuvio. Моля, влезте отново.</string>
     <string name="error_generic">Възникна грешка</string>
     
     <string name="action_retry">Повторен опит</string>
@@ -302,11 +301,6 @@
     <string name="appearance_subtitle">Изберете цветова тема, шрифт и език</string>
     <string name="appearance_color_theme">Цветна тема</string>
     <string name="appearance_color_theme_subtitle">Изберете акцентния цвят, използван в цялото приложение</string>
-    <string name="theme_color_gold">Златно</string>
-    <string name="theme_color_jade">Нефрит</string>
-    <string name="theme_color_rose_gold">Розово злато</string>
-    <string name="theme_color_arctic_blue">Арктическо синьо</string>
-    <string name="theme_color_graphite">Графит</string>
     <string name="theme_color_crimson">Пурпурно</string>
     <string name="theme_color_ocean">Океан</string>
     <string name="theme_color_violet">Виолетово</string>
@@ -314,27 +308,6 @@
     <string name="theme_color_amber">Кехлибарен</string>
     <string name="theme_color_rose">Роза</string>
     <string name="theme_color_white">Бяло</string>
-    <string name="theme_color_custom">Персонализирано</string>
-    <string name="custom_theme_title">Вашият персонализиран градиент</string>
-    <string name="custom_theme_subtitle">Изберете три цвята за вашата тема. Изберете цвят, за да я редактирате.</string>
-    <string name="custom_theme_solid_title">Вашият персонализиран цвят</string>
-    <string name="custom_theme_solid_subtitle">Изберете цвят за вашата тема.</string>
-    <string name="custom_theme_mode_gradient">Градиент</string>
-    <string name="custom_theme_mode_solid">Един цвят</string>
-    <string name="custom_theme_color_number">Цвят %1$d</string>
-    <string name="custom_theme_hue">Нюанс</string>
-    <string name="custom_theme_saturation">Наситеност</string>
-    <string name="custom_theme_brightness">Яркост</string>
-    <string name="custom_theme_enter_hex">Въведете шестнадесетичен код</string>
-    <string name="custom_theme_hex_title">Шестнадесетичен цвят</string>
-    <string name="custom_theme_hex_hint">Изберете шест знака (0–9, A–F). Първият ви ключ замества текущия код.</string>
-    <string name="custom_theme_hex_clear">Изчистване</string>
-    <string name="custom_theme_hex_delete">Изтриване</string>
-    <string name="custom_theme_use_color">Използване на цвят</string>
-    <string name="custom_theme_save">Запазване на темата</string>
-    <string name="custom_theme_remote_hint">← → Регулиране · ↑ ↓ Преместване · Задръжте за по-бързо регулиране</string>
-    <string name="custom_theme_preview">ПРЕДВАРИТЕЛЕН ПРЕГЛЕД</string>
-    <string name="custom_theme_preview_ring">Фокусиран елемент</string>
     <string name="appearance_amoled_mode">AMOLED режим</string>
     <string name="appearance_amoled_mode_subtitle">Използване на чисто черно за фонове на приложения</string>
     <string name="appearance_amoled_surfaces_mode">Чисто черни повърхности</string>
@@ -413,7 +386,6 @@
 
 <!-- SettingsScreen categories -->
     <string name="settings_experience">Изживяване</string>
-    <string name="settings_account">Акаънт</string>
     <string name="settings_profiles">Профили</string>
     <string name="settings_layout">Оформление</string>
     <string name="settings_content_discovery">Съдържание и откриване</string>
@@ -464,34 +436,7 @@
     <string name="essential_subtitle_language_subtitle">Предпочитан език на субтитрите.</string>
     <string name="essential_audio_language_subtitle">Предпочитан език за аудиото.</string>
     <!-- Account / sign-in error messages -->
-    <string name="account_error_incorrect_pin">Неправилен ПИН код.</string>
-    <string name="account_error_sync_code_expired">Кодът за синхронизация е изтекъл.</string>
-    <string name="account_error_invalid_sync_code">Невалиден код за синхронизация.</string>
-    <string name="account_error_sync_code_not_found">Кодът за синхронизация не е намерен.</string>
-    <string name="account_error_device_already_linked">Устройството вече е свързано.</string>
     <string name="account_error_generic_retry">Нещо се обърка. Моля, опитайте отново.</string>
-    <string name="account_error_invalid_credentials">Неправилен имейл или парола.</string>
-    <string name="account_error_email_not_confirmed">Моля, първо потвърдете имейла си.</string>
-    <string name="account_error_email_already_registered">Вече съществува акаунт с този имейл адрес.</string>
-    <string name="account_error_invalid_email">Моля, въведете валиден имейл адрес.</string>
-    <string name="account_error_password_too_short">Паролата е твърде кратка.</string>
-    <string name="account_error_password_too_weak">Паролата е твърде слаба.</string>
-    <string name="account_error_signup_disabled">Регистрацията е деактивирана в момента.</string>
-    <string name="account_error_rate_limited">Твърде много опити. Моля, опитайте отново по-късно.</string>
-    <string name="account_error_qr_login_expired">Валидността на QR кода за вход е изтекла. Моля, опитайте отново.</string>
-    <string name="account_error_invalid_qr_login">Невалиден QR код за вход.</string>
-    <string name="account_error_qr_login_other_device">Този QR код за вход е заявен от друго устройство.</string>
-    <string name="account_error_qr_login_outdated">Услугата за QR вход е остаряла. Приложете отново настройката за SQL вход за телевизор.</string>
-    <string name="account_error_qr_login_missing_setup">Липсва настройка за вход с QR кодове. Актуализирайте настройката за SQL вход в TV.</string>
-    <string name="account_error_qr_login_misconfigured">URL адресът за вход в QR кода е неправилно конфигуриран.</string>
-    <string name="account_error_qr_login_invalid_request">Заявката за QR вход е невалидна. Моля, опитайте отново.</string>
-    <string name="account_error_no_internet">Няма интернет връзка.</string>
-    <string name="account_error_connection_timeout">Времето за връзка изтече. Моля, опитайте отново.</string>
-    <string name="account_error_connection_refused">Не можах да се свържа със сървъра.</string>
-    <string name="account_error_not_authenticated">Моля, първо влезте.</string>
-    <string name="account_error_service_unavailable">Услугата не е налична. Моля, опитайте отново по-късно.</string>
-    <string name="account_error_invalid_request">Невалидна заявка. Моля, проверете въведените данни.</string>
-    <string name="account_error_unexpected">Възникна неочаквана грешка.</string>
     <string name="experience_mode_switch_to_essential">Превключване към Essential</string>
     <string name="experience_mode_switch_to_essential_subtitle">Скриване на разширените настройки, без да се променят запазените стойности.</string>
     <string name="experience_mode_switch_to_advanced">Превключване към Разширен режим</string>
@@ -550,11 +495,6 @@
     <string name="advanced_confirm_exit_subtitle">Напълно затваряне на приложението и освобождаване на памет при излизане. Изисква се двукратно натискане на бутона „Назад“ за потвърждение.</string>
     <string name="confirm_exit_toast">Натиснете отново бутона за изход</string>
     <string name="settings_debug">Отстраняване на грешки</string>
-    <string name="settings_account_section_subtitle">Състояние на акаунта и синхронизацията</string>
-    <string name="account_stat_addons">добавки</string>
-    <string name="account_stat_library">библиотека</string>
-    <string name="account_stat_progress">напредък</string>
-    <string name="account_stat_watched">гледано</string>
     <string name="settings_integrations_section">Интеграции</string>
     <string name="settings_tmdb_subtitle">Контроли за обогатяване на метаданни</string>
     <string name="settings_animeskip_subtitle">Времеви маркери за пропускане на интро/аутро на аниме</string>
@@ -570,28 +510,6 @@
     <string name="action_none">Няма</string>
     <string name="action_back">Назад</string>
     <string name="action_close">Затвори</string>
-    
-    <string name="supporters_contributors_back_button">Обратно към подробностите</string>
-    <string name="supporter_membership_title">Членство за поддръжници на Nuvio</string>
-    <string name="supporter_membership_description">Подкрепата за Nuvio помага за покриване на инфраструктурата и текущото развитие, като същевременно основното изживяване остава безплатно за всички.</string>
-    <string name="supporter_membership_view">Преглед на членството</string>
-    <string name="supporter_membership_manage">Управление на членството</string>
-    <string name="supporter_membership_refresh">Обновяване</string>
-    <string name="supporter_membership_refreshing">Опресняване</string>
-    <string name="supporter_membership_loading">Зареждане на членството…</string>
-    <string name="supporter_membership_unable_load">Не може да се зареди състоянието на членството. Моля, опитайте отново.</string>
-    <string name="supporter_membership_you_are">Вие сте</string>
-    <string name="supporter_membership_thank_you">Благодаря.</string>
-    <string name="supporter_membership_supporter_since">Поддръжник от %1$s.</string>
-    <string name="supporter_membership_tier_supporter">Поддръжник</string>
-    <string name="supporter_membership_tier_supporter_plus">Поддръжник Плюс</string>
-    <string name="supporter_membership_connected_title">Patreon е свързан</string>
-    <string name="supporter_membership_connected_description">В този Patreon акаунт не е намерено активно ниво в Nuvio. Вижте наличните опции или опреснете страницата, след като промените членството си в Patreon.</string>
-    <string name="supporter_membership_scan_support">Сканирайте, за да видите членството</string>
-    <string name="supporter_membership_scan_support_description">Отворете страницата за членство на поддръжници на телефона си.</string>
-    <string name="supporter_membership_scan_manage">Сканиране за управление на членството</string>
-    <string name="supporter_membership_scan_manage_description">Отворете настройките за членство в Patreon на телефона си.</string>
-    <string name="cd_membership_qr">QR код на страницата за членство</string>
     
     <string name="playback_section_player_title">Играч</string>
     <string name="playback_section_player_title_desc">Плейър по подразбиране, вътрешен енджин и резервно копие при грешка.</string>
@@ -1069,9 +987,6 @@
     <string name="web_custom_poster_loading">Зареждане…</string>
     <string name="web_custom_poster_placeholders_info">Заместители: {id} предава всички идентификатори на съдържание. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} са насочени към един тип идентификатор - ако не е наличен, се запазва оригиналният постер. {imdb_id|tmdb_id|kitsu_id} декларира поддържани типове идентификатори - използва се съответстващият или се запазва оригиналният постер. Добавете ?, за да направите заместителя по избор, като го разрешите да бъде празен, вместо да го пропуснете: {imdb_id?}. Други заместители: {id_type}, {typed_id}, {type}, {shape}.</string>
     
-    
-
-    
     <string name="debrid_disconnect">Изключване</string>
     
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
@@ -1160,16 +1075,7 @@
     
     <string name="tmdb_language_dialog_title">Език на TMDB</string>
     
-    <string name="qr_login_approved">Входът е одобрен. Влизането се завършва…</string>
-    <string name="qr_login_pending">Изчаква се одобрение на телефона ви…</string>
-    <string name="qr_login_expired">Валидността на QR кода за вход е изтекла. Генерирайте нов код.</string>
-    <string name="qr_login_preparing">Подготовка на QR вход...</string>
     <string name="qr_login_device_auth_failed">Удостоверяването на устройството не бе успешно</string>
-    <string name="qr_login_scan_prompt">Сканирайте QR кода и влезте на телефона си</string>
-    <string name="qr_login_start_failed">Неуспешно стартиране на вход с QR код</string>
-    <string name="qr_login_signing_in">Влизането ви в профила...</string>
-    <string name="qr_login_success">Влизането е осъществено успешно</string>
-    <string name="qr_login_exchange_failed">Влизането с QR код не можа да бъде завършено</string>
     
     <string name="debug_title">Отстраняване на грешки</string>
     <string name="debug_subtitle">Инструменти за разработчици и флагове на функции (само за компилации за отстраняване на грешки)</string>
@@ -1187,20 +1093,8 @@
     <string name="debug_account_tab_subtitle">Показване на раздела „Акаунт“ в навигацията „Настройки“</string>
     <string name="debug_sync_code_title">Характеристики на синхронизиращия код</string>
     <string name="debug_sync_code_subtitle">Показване на бутоните „Генериране/Въвеждане на код за синхронизация“ в настройките на акаунта</string>
-    <string name="debug_member_tier_title">Симулиране на ниво на поддръжник</string>
-    <string name="debug_member_tier_subtitle">Изберете нивото на потвърден поддръжник, върнато в тази дебъг компилация</string>
-    <string name="debug_member_tier_none">Няма</string>
-    <string name="debug_member_tier_one">Поддръжник</string>
-    <string name="debug_member_tier_two">Поддръжник+</string>
     <string name="debug_buffer_logs_title">Активиране на BUFFER Logs</string>
     <string name="debug_buffer_logs_subtitle">Изпращане на периодична диагностика на буфера на плейъра към logcat (по подразбиране е деактивирано)</string>
-    <string name="debug_section_account">Акаунт</string>
-    <string name="debug_manual_signin_title">Ръчно влизане</string>
-    <string name="debug_manual_signin_subtitle">Влезте с имейл и парола (Supabase auth)</string>
-    <string name="debug_email_placeholder">Имейл</string>
-    <string name="debug_password_placeholder">Парола</string>
-    <string name="debug_signing_in">Влизане\u2026</string>
-    <string name="debug_sign_in">Вход</string>
     <string name="debug_error_dialog_title">Грешка при възпроизвеждане</string>
     <string name="debug_error_dialog_subtitle">Възникна грешка по време на възпроизвеждане.\n\nГрешка: Тест, симулиран при грешка - това не е реална повреда. Източникът върна HTTP 503 (Услугата е недостъпна).</string>
     <string name="debug_dismiss">Отхвърляне</string>
@@ -1232,23 +1126,9 @@
     <string name="profile_confirm">Потвърди</string>
     <string name="profile_delete">Изтриване</string>
     <string name="profile_addons">добавки</string>
-    <string name="profile_choose_avatar">Избор на аватар</string>
-    <string name="profile_custom_avatar_web_panel_note">URL адресите за персонализирани аватари могат да бъдат конфигурирани от уеб панела на Nuvio.</string>
     <string name="profile_editor_tab_avatar">Аватар</string>
     <string name="profile_editor_tab_background">Фон</string>
-    <string name="profile_choose_background">Избор на фон на профила</string>
-    <string name="profile_background_member_note">Персонализираните URL адреси за фон могат да бъдат конфигурирани от уеб панела на Nuvio.</string>
-    <string name="profile_background_normal">Нормален</string>
-    <string name="profile_background_custom">Персонализирано</string>
     <string name="profile_avatar_none_selected">Няма избран аватар</string>
-    <string name="profile_avatar_focus_hint">Фокусирайте аватар, за да видите името му</string>
-    <string name="profile_avatar_category_all">Всички</string>
-    <string name="profile_avatar_category_supporter">Поддръжник</string>
-    <string name="profile_avatar_category_anime">Аниме</string>
-    <string name="profile_avatar_category_animation">Анимация</string>
-    <string name="profile_avatar_category_movie">Филм</string>
-    <string name="profile_avatar_category_tv">Телевизия</string>
-    <string name="profile_avatar_category_gaming">Игри</string>
     <string name="profile_add_new">Добавяне на профил</string>
     <string name="profile_cancel">Отказ</string>
     <string name="profile_save">Запазване</string>
@@ -1277,37 +1157,15 @@
     <string name="profile_pin_title">Заключване на профил с ПИН</string>
     <string name="profile_pin_enabled_subtitle">Този профил изисква 4-цифрен ПИН код преди превключване.</string>
     <string name="profile_pin_disabled_subtitle">Задайте 4-цифрен ПИН код, за да заключите този профил.</string>
-    <string name="profile_pin_set">Задаване на ПИН код</string>
-    <string name="profile_pin_change">Промяна на ПИН кода</string>
-    <string name="profile_pin_remove">Премахване на ПИН код</string>
     <string name="profile_pin_set_title">Задаване на ПИН код за профил</string>
     <string name="profile_pin_set_subtitle">Въведете 4-цифрен ПИН код и го потвърдете.</string>
-    <string name="profile_pin_enter">Въведете 4-цифрен ПИН код</string>
     <string name="profile_pin_confirm">Потвърдете 4-цифрения ПИН</string>
     <string name="profile_pin_mismatch">Стойностите на ПИН кода не съвпадат.</string>
     <string name="profile_pin_save">Запазване на ПИН кода</string>
     <string name="profile_pin_unlock_title">Отключи %1$s</string>
     <string name="profile_pin_unlock_subtitle">Въведете 4-цифрения ПИН код, за да продължите.</string>
-    <string name="profile_pin_verifying">Проверка…</string>
-    <string name="profile_pin_unlock_action">Отключване</string>
-    <string name="profile_pin_overlay_unlock_heading">Въведете своя ПИН код за достъп до %1$s.</string>
-    <string name="profile_pin_overlay_set_heading">Създайте 4-цифрен ПИН за %1$s.</string>
-    <string name="profile_pin_overlay_confirm_heading">Потвърдете новия си ПИН код.</string>
-    <string name="profile_pin_overlay_unlock_support">Използвайте дистанционното или клавиатурата си, за да въведете 4 цифри.</string>
     <string name="profile_pin_overlay_change_verify_kicker">Изисква се проверка за сигурност.</string>
-    <string name="profile_pin_overlay_change_verify_heading">Въведете текущия си ПИН код, за да го промените за %1$s.</string>
-    <string name="profile_pin_overlay_change_verify_support">Въведете текущия 4-цифрен ПИН код, преди да зададете нов.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Изисква се проверка за сигурност.</string>
-    <string name="profile_pin_overlay_remove_verify_heading">Въведете текущия ПИН код, за да премахнете заключването за %1$s.</string>
-    <string name="profile_pin_overlay_remove_verify_support">Въведете текущия 4-цифрен ПИН код, за да премахнете тази ключалка.</string>
-    <string name="profile_pin_overlay_delete_verify_heading">Въведете текущия ПИН код, за да изтриете %1$s.</string>
-    <string name="profile_pin_overlay_delete_verify_support">Въведете текущия 4-цифрен ПИН код, преди да изтриете този профил.</string>
-    <string name="profile_pin_overlay_set_support">Този ПИН ще бъде необходим преди отваряне на този профил.</string>
-    <string name="profile_pin_overlay_confirm_support">Въведете отново същите 4 цифри, за да завършите настройката.</string>
-    <string name="profile_pin_overlay_mismatch">ПИН кодовете не съвпадат. Въведете отново нов ПИН.</string>
-    <string name="profile_pin_overlay_forgot_hint">Забравили сте ПИН кода? Нулирайте го от вашия Nuvio акаунт на уебсайта на Nuvio.</string>
-    <string name="profile_pin_overlay_back_hint">Натиснете назад за отмяна</string>
-
 
 <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Настройване на добавки</string>
@@ -1371,7 +1229,6 @@
     <string name="catalog_order_disabled_on_home">Деактивирано на началната страница</string>
     <string name="catalog_order_enable">Активиране</string>
     <string name="catalog_order_disable">Деактивиране</string>
-    
     
     <string name="stream_retry">Повторен опит</string>
     <string name="stream_no_streams">Няма намерени потоци</string>
@@ -1453,7 +1310,6 @@
     <string name="player_more_aspect_ratio">Съотношение на страните</string>
     <string name="player_more_open_external">Отваряне във външен плейър</string>
     <string name="player_error_no_stream_url">Не е предоставен URL адрес на източника</string>
-    
     
     <string name="stream_info_section_source">ИЗТОЧНИК</string>
     <string name="stream_info_section_file">ФАЙЛ</string>
@@ -1602,7 +1458,6 @@
     <string name="display_mode_refresh">Обновяване</string>
     <string name="display_mode_resolution">Разделителна способност</string>
     
-    
     <string name="search_keyboard_hint">Натиснете „Готово“ на клавиатурата, за да търсите</string>
     <string name="search_placeholder">Търсене на филми и сериали</string>
     <string name="search_start_title">Започнете търсенето</string>
@@ -1713,118 +1568,10 @@
 <!-- Cloud library repository errors --> 
 
 <!-- AccountSettingsContent --> 
-    <string name="account_loading">Зареждане\u2026</string>
-    <string name="account_sync_description">Синхронизирайте библиотеката си, гледайте напредъка, добавките и плъгините на различни устройства.</string>
-    <string name="account_sync_restart_note">Синхронизирането не е в реално време между активните устройства. Рестартирайте това устройство след влизане или за да се включат промените, направени другаде.</string>
-    <string name="account_signin_qr_title">Вход с QR код</string>
-    <string name="account_signin_qr_subtitle">Сканирайте QR код и завършете вход в имейл акаунта си на телефона си</string>
-    <string name="account_signin_email_title">Вход</string>
-    <string name="account_signin_email_subtitle">Въведете имейл адреса и паролата за вашия самостоятелно хостван акаунт</string>
-    <string name="account_signed_in_label">Влезли сте</string>
-    <string name="account_total_label">Общо</string>
-    <string name="account_loading_sync">Зареждане на данни за синхронизиране\u2026</string>
-    <string name="account_sign_out">Изход</string>
-    <string name="account_sign_out_confirm_title">Излизане?</string>
-    <string name="account_sign_out_confirm_subtitle">Ще трябва да влезете отново, за да синхронизирате библиотеката, да гледате напредъка, добавките и плъгините на това устройство.</string>
-    <string name="account_error_signin_required">Първо влезте с акаунт.</string>
-    <string name="account_signin_create_title">Вход / Създаване на акаунт</string>
-    <string name="account_signin_create_desc">Използвайте имейл и парола, за да създадете или влезете в профила си.</string>
-    <string name="account_generate_sync_desc">Създайте код на това устройство, за да могат други устройства да се свържат с него.</string>
-    <string name="account_enter_sync_desc">Свържете това устройство с друго устройство, използвайки код за синхронизация.</string>
-    <string name="account_signed_in_as">Влезли сте като</string>
-    <string name="account_generate_sync_signed_in_desc">Създайте код, за да могат други устройства да се синхронизират с този акаунт.</string>
-    <string name="account_unknown_device">Неизвестно устройство</string>
-    
-    <string name="auth_signin_title">Вход</string>
-    <string name="auth_signin_tv_disabled">Въвеждането на имейл/парола на телевизора е деактивирано. Продължете с влизане с QR код.</string>
-    <string name="auth_signin_qr_btn">Продължете с QR</string>
-    <string name="auth_email_hint">Влезте директно с акаунта на вашия самостоятелно хостван сървър.</string>
-    <string name="auth_email_instruction">Въведете имейл адреса и паролата си, за да продължите.</string>
-    <string name="auth_email_placeholder">Имейл адрес</string>
-    <string name="auth_password_placeholder">Парола</string>
-    <string name="auth_email_sign_in">Вход</string>
-    <string name="auth_email_signing_in">Влизане\u2026</string>
-    <string name="server_options_content_description">Опции на сървъра</string>
-    <string name="server_options_connect_custom">Свързване с персонализиран сървър</string>
-    <string name="server_options_change_custom">Свързване с друг сървър</string>
-    <string name="server_options_use_official">Използване на официален сървър</string>
-    <string name="custom_server_title">Свързване с персонализиран сървър</string>
-    <string name="custom_server_description">Въведете URL адреса на бекенда, предоставен от вашия администратор на сървъра.</string>
-    <string name="custom_server_url_placeholder">https://backend.example.com</string>
-    <string name="custom_server_check">Проверка на сървъра</string>
-    <string name="custom_server_checking">Проверка\u2026</string>
-    <string name="custom_server_review_title">Преглед на персонализиран сървър</string>
-    <string name="custom_server_review_description">Документът за откриване е валиден. Свързването ще ви отпише от текущия сървър и ще рестартира приложението. Потвърдете, че това е сървър, който притежавате или на който имате доверие.</string>
-    <string name="custom_server_verified_label">Открит бекенд</string>
-    <string name="custom_server_key_label">Конфигурация на клиента</string>
-    <string name="custom_server_key_discovered">Публикуемият ключ е открит автоматично</string>
-    <string name="custom_server_warning_title">Свързвайте се само със сървър, на който имате доверие</string>
-    <string name="custom_server_warning_public">Този сървър използва публично име на хост. Приложението не може да провери кой го притежава или управлява.</string>
-    <string name="custom_server_warning_http">Този сървър е в частна мрежа, но HTTP трафикът не е криптиран. Възможно е други устройства в мрежата да могат да го четат.</string>
-    <string name="custom_server_warning_public_http">Този сървър използва публично име на хост и некриптиран HTTP. Идентификационните данни и синхронизираните данни може да бъдат разкрити при предаване.</string>
-    <string name="custom_server_warning_private">Изглежда, че това е сървър от частна мрежа, но приложението все още не може да провери кой го контролира.</string>
-    <string name="custom_server_warning_credentials">Операторът на сървъра може да получи идентификационните данни за вашия акаунт и да има достъп до данните, които синхронизирате чрез този сървър.</string>
-    <string name="custom_server_trust_action">Доверявам се на този сървър</string>
-    <string name="custom_server_switching">Превключване\u2026</string>
-    <string name="official_server_title">Да се използва официален сървър?</string>
-    <string name="official_server_description">Ще излезете от персонализирания сървър и приложението ще се рестартира с официалната услуга.</string>
-    <string name="official_server_action">Използване на официален сървър</string>
-    <string name="custom_server_error_invalid_url">Въведете валиден HTTP или HTTPS URL адрес за бекенд.</string>
-    <string name="custom_server_error_official_active">api.nuvio.tv е официалният сървър и вече е избран.</string>
-    <string name="custom_server_error_official_available">api.nuvio.tv е официалният сървър. Затворете този диалогов прозорец и изберете „Използване на официален сървър“, за да се върнете обратно.</string>
-    <string name="custom_server_error_connection">Не можа да се достигне крайната точка за откриване. Проверете URL адреса и наличността на сървъра.</string>
-    <string name="custom_server_error_http">Крайната точка за откриване върна HTTP %1$d.</string>
-    <string name="custom_server_error_response_too_large">Документът за откриване е по-голям от разрешения.</string>
-    <string name="custom_server_error_invalid_document">Сървърът върна невалиден документ за откриване.</string>
-    <string name="custom_server_error_version">Тази версия на документа за откриване не се поддържа.</string>
-    <string name="custom_server_error_service">Документът за откриване не е за това приложение.</string>
-    <string name="custom_server_error_not_self_hosted">Документът за откриване не идентифицира самостоятелно хостван сървър.</string>
-    <string name="custom_server_error_missing_configuration">В документа за откриване липсва валиден URL адрес на бекенд или публикуваем ключ.</string>
-    <string name="custom_server_error_no_auth">Сървърът не рекламира поддържан метод за влизане.</string>
-    <string name="custom_server_save_failed">Не можа да се запази конфигурацията на сървъра.</string>
-    <string name="custom_server_session_clear_failed">Не можах безопасно да изчистя текущата сесия. Сървърът не беше променен.</string>
-    <string name="custom_server_restart_failed">Сървърът беше запазен, но приложението не можа да се рестартира автоматично. Рестартирайте го ръчно.</string>
     
     <string name="auth_qr_title">Вход с QR код</string>
-    <string name="auth_qr_tagline">Гледайте библиотеката си, където и да е</string>
-    <string name="auth_qr_finishing">Влизането се завършва\u2026</string>
     <string name="auth_qr_code_label">Код: %1$s</string>
-    <string name="auth_qr_expires">Изтича след %1$s</string>
-    <string name="auth_qr_scan_instruction">Сканирайте QR кода или въведете краткия код в браузъра си.</string>
     <string name="auth_qr_code_display">Код: %1$s</string>
-    <string name="auth_qr_manual_instruction">Или отидете на %1$s и въведете</string>
-    <string name="auth_qr_refresh">Обновяване на QR код</string>
-    <string name="auth_qr_continue_without_account">Продължи без акаунт</string>
-    <string name="auth_qr_connected">Вашият акаунт е свързан с този телевизор.</string>
-    <string name="auth_qr_synced_data">Вашите синхронизирани данни</string>
-    <string name="auth_qr_generating">Генериране на QR\u2026</string>
-    <string name="auth_qr_unavailable">QR кодът не е наличен. Опреснете, за да опитате отново.</string>
-    <string name="auth_qr_please_wait">Моля, изчакайте\u2026</string>
-    <string name="auth_qr_continue">Продължи</string>
-    <string name="auth_qr_back">Назад</string>
-    <string name="auth_qr_terms_prefix">С регистрацията / влизането си, приемам</string>
-    <string name="auth_qr_terms_link">Условия</string>
-    
-    <string name="sync_generate_title">Генериране на код за синхронизация</string>
-    <string name="sync_generate_subtitle">Създайте ПИН код, за да защитите кода си за синхронизация. Споделете кода с другите си устройства.</string>
-    <string name="sync_generate_code_label">Вашият код за синхронизация</string>
-    <string name="sync_generate_instruction">Въведете този код и вашия ПИН код на другото си устройство, за да ги свържете.</string>
-    <string name="sync_generate_done">Готово</string>
-    <string name="sync_generate_pin_label">Изберете ПИН код (4-8 знака)</string>
-    <string name="sync_generate_pin_placeholder">Въведете ПИН код</string>
-    <string name="sync_generate_generating">Генериране\u2026</string>
-    <string name="sync_generate_code_btn">Генериране на код</string>
-    
-    <string name="sync_claim_title">Свързване на устройство</string>
-    <string name="sync_claim_subtitle">Въведете кода за синхронизация и ПИН кода от другото си устройство, за да свържете това устройство.</string>
-    <string name="sync_claim_success">Устройството е свързано успешно! Вашите добавки и плъгини вече ще се синхронизират.</string>
-    <string name="sync_claim_done">Готово</string>
-    <string name="sync_claim_code_label">Код за синхронизация</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">ПИН</string>
-    <string name="sync_claim_pin_placeholder">Въведете ПИН код</string>
-    <string name="sync_claim_linking">Свързване\u2026</string>
-    
     
     <string name="profile_selection_title">Кой гледа?</string>
     <string name="profile_selection_subtitle">Изберете профил, за да продължите</string>
@@ -1852,14 +1599,6 @@
     <string name="layout_selection_subtitle">Изберете оформлението на началния си екран</string>
     <string name="layout_selection_continue">Продължи</string>
     
-<!-- AccountScreen --> 
-    <string name="account_title">Акаунт</string>
-    <string name="account_sync_code_title">Код за синхронизация</string>
-    <string name="account_sync_code_description">Синхронизирайте между устройства без създаване на акаунт.</string>
-    <string name="account_linked_devices">Свързани устройства (%1$d)</string>
-    <string name="account_no_linked_devices">Няма свързани устройства</string>
-    <string name="account_unlink">Прекратяване на връзката</string>
-
 <!-- EpisodeRatingsSection --> 
     <string name="ratings_loading">Зареждане на оценките на епизодите...</string>
     <string name="ratings_unavailable">Рейтингите на епизодите не са налични.</string>
@@ -1905,16 +1644,7 @@
     <string name="settings_rounded_ui">Заоблен потребителски интерфейс</string>
     <string name="cd_expand_sidebar">Разгъване на страничната лента</string>
     
-
 <!-- Update flow errors --> 
-
-<!-- Profile PIN errors --> 
-    <string name="profile_pin_save_error">ПИН кодът не можа да бъде запазен. Опитайте отново.</string>
-    <string name="profile_pin_locked">Профилът е заключен. Опитайте отново след %1$ds.</string>
-    <string name="profile_pin_invalid">Невалиден ПИН код. Опитайте отново.</string>
-    <string name="profile_pin_verify_error">ПИН кодът не можа да бъде потвърден. Опитайте отново.</string>
-    <string name="profile_pin_incorrect">Текущият ПИН код е неправилен.</string>
-    <string name="profile_pin_current_required">Този профил вече има ПИН код. Въведете текущия ПИН код, за да го промените.</string>
 
     <!-- Account Screen -->
 
@@ -1931,8 +1661,6 @@
     <string name="error_server_ports_unavailable">Сървърът не можа да се стартира. Всички портове са заети.</string>
 
 <!-- Plugin errors --> 
-
-    
 
 <!-- General errors --> 
     <string name="error_unknown">Неизвестна грешка</string>
@@ -1991,7 +1719,6 @@
     <string name="cd_emoji_option">Емотикон %1$s</string>
     <string name="cd_trailer_controls">Управление на трейлъра</string>
     <string name="cd_seek_bar">Лента за търсене</string>
-    <string name="cd_unlink">Прекратяване на връзката</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
     <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Отваряне на Discover</string>
@@ -2000,10 +1727,7 @@
     <string name="cd_donation_qr">QR код за дарение</string>
     <string name="cd_expand">Разгъване на %1$s</string>
     <string name="cd_collapse">Свиване на %1$s</string>
-    <string name="cd_qr_login">QR код за вход</string>
-    <string name="cd_nuvio">Nuvio</string>
     
-    <string name="debug_signin_success">Влизането е осъществено успешно</string>
     <string name="debug_generate_description">Генериран от грешки %1$s елемент #%2$d</string>
     <string name="debug_generate_result_failed">Неуспешно: %1$s</string>
     <string name="debug_generate_library_result_added">Добавени са %1$d елемента към библиотеката</string>
@@ -2359,7 +2083,6 @@
     <string name="library_privacy_friends">Приятели</string>
     <string name="library_privacy_public">Публичен</string>
 
-    
     <string name="error_open_browser_failed">Неуспешно отваряне на браузъра</string>
     <string name="tracking_removal_title">Премахване от %1$s?</string>
     <string name="tracking_removal_message">Премахването на „%1$s“ от %2$s ще изчисти и неговите %3$s там. Това не може да бъде отменено.</string>
@@ -2432,16 +2155,12 @@
     <string name="stream_error_detail_addon_request_failed">заявката за добавката е неуспешна</string>
     <string name="stream_error_fetch_failed">Неуспешно извличане на потоци</string>
 
-
 <!-- Home: poster long-press list picker errors --> 
     <string name="home_poster_lists_error_load_failed">Зареждането на списъците не бе успешно</string>
     <string name="home_poster_lists_error_update_failed">Актуализирането на списъците не бе успешно</string>
 
 <!-- Profile selection: PIN overlay messages --> 
-    <string name="profile_pin_saved_for_profile">ПИН кодът е запазен за %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">Заключването с ПИН е премахнато за %1$s.</string>
 
-    
     <string name="watchlist_removed">Премахнато от списъка за наблюдение</string>
     <string name="watchlist_added">Добавено към списъка за наблюдение</string>
 

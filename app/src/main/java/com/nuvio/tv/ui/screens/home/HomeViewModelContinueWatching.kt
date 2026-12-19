@@ -2742,7 +2742,7 @@ private fun HomeViewModel.persistLocalContinueWatchingMetadata(
         val stillVisible = persistable.filter { it.contentId in visibleContentIds }
         if (stillVisible.isEmpty()) return@launch
         runCatching {
-            watchProgressRepository.saveProgressBatch(stillVisible, syncRemote = false)
+            watchProgressRepository.saveProgressBatch(stillVisible, announce = false)
         }
     }
 }

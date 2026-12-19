@@ -12,11 +12,9 @@ import com.nuvio.tv.core.recommendations.TvRecommendationManager
 import com.nuvio.tv.core.tmdb.MetaPreviewEnricher
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
-import com.nuvio.tv.data.local.AuthSessionNoticeDataStore
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.data.local.StartupAuthNotice
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.mediaserver.ServerCatalog
@@ -60,7 +58,7 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     @ApplicationContext internal val appContext: Context,
     internal val addonRepository: AddonRepository,
-    internal val startupSyncService: com.nuvio.tv.core.sync.StartupSyncService,
+    internal val addonRefreshSignal: com.nuvio.tv.core.addon.AddonRefreshSignal,
     internal val catalogRepository: CatalogRepository,
     internal val watchProgressRepository: WatchProgressRepository,
     internal val libraryRepository: LibraryRepository,
@@ -72,7 +70,6 @@ class HomeViewModel @Inject constructor(
     internal val playerSettingsDataStore: PlayerSettingsDataStore,
     internal val tmdbSettingsDataStore: TmdbSettingsDataStore,
     internal val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
-    internal val authSessionNoticeDataStore: AuthSessionNoticeDataStore,
     internal val tmdbService: TmdbService,
     internal val tmdbMetadataService: TmdbMetadataService,
     internal val imdbEpisodeRatingsRepository: com.nuvio.tv.data.repository.ImdbEpisodeRatingsRepository,
@@ -327,7 +324,6 @@ class HomeViewModel @Inject constructor(
     internal val startupStartedAtMs: Long = SystemClock.elapsedRealtime()
     @Volatile
     internal var startupGracePeriodActive: Boolean = true
-    internal var startupAuthNoticeJob: Job? = null
 
     // Lazy catalog loading
     internal val eagerCatalogLoadCount: Int = 4
@@ -372,7 +368,8 @@ class HomeViewModel @Inject constructor(
                 }
         }
 
-        observeStartupAuthNotice()
+        // Not gated on the profile: until addons load, addonsCache is empty and a refresh does nothing.
+        observeManualAddonRefresh()
         viewModelScope.launch {
             profileManager.activeProfileReady.first { it }
             observeLayoutPreferences()
@@ -391,7 +388,6 @@ class HomeViewModel @Inject constructor(
             observeBlurUnwatchedEpisodes()
             observeCollections()
             observeInstalledAddons()
-            observeManualAddonRefresh()
 
             // Clear CW state when profile changes so items don't leak between profiles.
             var previousProfileId = profileManager.activeProfileId.value
@@ -653,33 +649,6 @@ class HomeViewModel @Inject constructor(
 
     private fun observeTmdbSettings() = observeTmdbSettingsPipeline()
 
-    private fun observeStartupAuthNotice() {
-        viewModelScope.launch {
-            authSessionNoticeDataStore.pendingNotice.collect { notice ->
-                if (notice == null) return@collect
-                _uiState.update { state ->
-                    if (state.startupAuthNotice == notice) state else state.copy(startupAuthNotice = notice)
-                }
-                startupAuthNoticeJob?.cancel()
-                startupAuthNoticeJob = viewModelScope.launch {
-                    delay(3200)
-                    clearStartupAuthNotice(notice)
-                }
-                authSessionNoticeDataStore.consumeNotice(notice)
-            }
-        }
-    }
-
-    private fun clearStartupAuthNotice(notice: StartupAuthNotice) {
-        _uiState.update { state ->
-            if (state.startupAuthNotice == notice) {
-                state.copy(startupAuthNotice = null)
-            } else {
-                state
-            }
-        }
-    }
-
     fun onEvent(event: HomeEvent) {
         when (event) {
             is HomeEvent.OnItemClick -> navigateToDetail(event.itemId, event.itemType)
@@ -842,7 +811,7 @@ class HomeViewModel @Inject constructor(
      */
     private fun observeManualAddonRefresh() {
         viewModelScope.launch {
-            startupSyncService.manualAddonRefreshes.collect {
+            addonRefreshSignal.refreshes.collect {
                 if (addonsCache.isEmpty()) return@collect
                 lastHomeCatalogRefreshAtMs = android.os.SystemClock.elapsedRealtime()
                 refreshVisibleCatalogsPipeline(requestedByUser = true)
@@ -1045,7 +1014,6 @@ class HomeViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        startupAuthNoticeJob?.cancel()
         posterStatusReconcileJob?.cancel()
         movieWatchedBatchJob?.cancel()
         seriesWatchedObserverJob?.cancel()

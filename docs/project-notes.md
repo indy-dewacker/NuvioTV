@@ -66,7 +66,8 @@ If the key is lost, the app cannot be updated in place: Android rejects an APK s
 
 ## Flaky
 2026-12-12 ServerMatcherTest > slowDetailsOnlyHoldTheMatchForAFewSeconds (timing-based; failed once in a full parallel suite run, passed alone; issue #15)
-2026-12-14 LibrarySortingTest (UncaughtExceptionsBeforeTest) and LocalhostZeroCopyDataSourceTest failed once in a full run, passed alone and in the rerun.
+2026-12-14 LocalhostZeroCopyDataSourceTest failed once in a full run, passed alone and in the rerun. (LibrarySortingTest, flaky alongside it, was fixed in #74: AniListCompletedSeriesBadgeTest leaked a DataStore write.)
 2026-12-14 LocalhostZeroCopyDataSourceTest > testHttpError404 (failed in the full suite, passed when re-run alone)
 2026-12-15 AsrMatchingTest
 2026-12-15 DefaultDataSourceRoutingTest > testRoutingToLocalhostZeroCopyWhenEnabled
+2026-12-15 AniListCompletedSeriesBadgeTest (UncaughtExceptionsBeforeTest leaked from an earlier ui/screens/home test; passed alone and on a package rerun)

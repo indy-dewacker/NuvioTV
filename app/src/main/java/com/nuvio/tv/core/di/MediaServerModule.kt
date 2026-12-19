@@ -4,7 +4,7 @@ import android.os.Build
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.core.profile.ProfileScopedCredentialStore
-import com.nuvio.tv.core.sync.SyncClientIdentity
+import com.nuvio.tv.core.device.SyncClientIdentity
 import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.mediaserver.AndroidServerPersistence
 import com.nuvio.tv.data.mediaserver.ServerRepository
