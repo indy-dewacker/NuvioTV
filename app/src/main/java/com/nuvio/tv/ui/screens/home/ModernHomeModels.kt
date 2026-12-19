@@ -51,7 +51,6 @@ data class HeroPreview(
     val yearText: String?,
     val runtimeText: String? = null,
     val secondaryHighlightText: String? = null,
-    val imdbText: String?,
     val ageRatingText: String? = null,
     val statusText: String? = null,
     val countryText: String? = null,
@@ -60,7 +59,7 @@ data class HeroPreview(
     val poster: String?,
     val backdrop: String?,
     val imageUrl: String?,
-    /** Snapshot of the backdrop URL captured before TMDB enrichment.
+    /** Snapshot of the backdrop URL first captured for the card.
      *  Survives cache rebuilds so landscape cards keep their original art
      *  even after navigation away and back. */
     val frozenBackdropUrl: String? = null,
@@ -75,10 +74,7 @@ sealed class ModernPayload {
         val focusKey: String,
         val itemId: String,
         val itemType: String,
-        val addonBaseUrl: String,
-        val trailerTitle: String,
-        val trailerReleaseInfo: String?,
-        val trailerApiType: String
+        val addonBaseUrl: String
     ) : ModernPayload()
     data class CollectionFolder(
         val focusKey: String,
@@ -161,12 +157,6 @@ internal data class ModernHeroSceneState(
     val heroBackdrop: String?,
     val preview: HeroPreview?,
     val enrichmentActive: Boolean,
-    val shouldPlayTrailer: Boolean,
-    val trailerFirstFrameRendered: Boolean,
-    val trailerUrl: String?,
-    val trailerAudioUrl: String?,
-    val trailerPlaybackKey: String?,
-    val trailerMuted: Boolean,
     val fullScreenBackdrop: Boolean
 )
 
@@ -179,7 +169,7 @@ internal fun resolveHeroSceneState(
     val stableHasPreview = stable?.preview?.title?.isNotBlank() == true
     val frozenStable = when {
         // During vertical scroll: freeze stable to avoid flashing
-        // transient addon data before enrichment completes
+        // transient addon data while the row resolves
         isScrolling && stableHasPreview -> stable
         // During rapid horizontal nav: freeze to avoid backdrop flashing
         isRapidNav && stable != null -> stable
@@ -187,12 +177,6 @@ internal fun resolveHeroSceneState(
         else -> null
     }
     return frozenStable?.copy(
-        shouldPlayTrailer = currentLive.shouldPlayTrailer,
-        trailerFirstFrameRendered = currentLive.trailerFirstFrameRendered,
-        trailerUrl = currentLive.trailerUrl,
-        trailerAudioUrl = currentLive.trailerAudioUrl,
-        trailerPlaybackKey = currentLive.trailerPlaybackKey,
-        trailerMuted = currentLive.trailerMuted,
         fullScreenBackdrop = currentLive.fullScreenBackdrop
     ) ?: currentLive
 }
@@ -201,7 +185,6 @@ internal data class ModernCatalogRowBuildCacheEntry(
     val source: CatalogRow,
     val useLandscapePosters: Boolean,
     val showCatalogTypeSuffix: Boolean,
-    val showImdbRatings: Boolean,
     val localeTag: String,
     val mappedRow: HeroCarouselRow
 )
@@ -217,12 +200,10 @@ class ModernCarouselRowBuildCache {
     var continueWatchingAirsDateTemplate: String = ""
     var continueWatchingUpcomingLabel: String = ""
     var continueWatchingUseLandscapePosters: Boolean = false
-    var continueWatchingShowImdbRatings: Boolean = true
     var continueWatchingRow: HeroCarouselRow? = null
     var upcomingItems: List<ContinueWatchingItem> = emptyList()
     var upcomingTitle: String = ""
     var upcomingUseLandscapePosters: Boolean = false
-    var upcomingShowImdbRatings: Boolean = true
     var upcomingRow: HeroCarouselRow? = null
     internal val catalogRows = java.util.concurrent.ConcurrentHashMap<String, ModernCatalogRowBuildCacheEntry>()
     internal val collectionRows = java.util.concurrent.ConcurrentHashMap<String, ModernCollectionRowBuildCacheEntry>()
@@ -234,7 +215,6 @@ internal data class CachedCarouselItem(
     val source: MetaPreview,
     val useLandscapePosters: Boolean,
     val showFullReleaseDate: Boolean,
-    val showImdbRatings: Boolean,
     val carouselItem: ModernCarouselItem
 )
 
@@ -320,9 +300,6 @@ internal fun cardImageMemoryCacheKey(
 internal fun buildContinueWatchingItem(
     item: ContinueWatchingItem,
     useLandscapePosters: Boolean,
-    showImdbRatings: Boolean,
-    detailImdbRatingsVisibility: com.nuvio.tv.domain.model.DetailImdbRatingsVisibility =
-        com.nuvio.tv.domain.model.DetailImdbRatingsVisibility.SHOW_ALL,
     airsDateTemplate: String,
     upcomingLabel: String,
     context: android.content.Context
@@ -382,9 +359,6 @@ internal fun buildContinueWatchingItem(
                 isSeries = isSeries,
                 yearText = extractYearOrRange(item.releaseInfo),
                 secondaryHighlightText = secondaryHighlightText,
-                imdbText = item.episodeImdbRating
-                    ?.takeIf { !isSeries || detailImdbRatingsVisibility.showEpisodeRating(isWatched = item.progress.isCompleted()) }
-                    ?.let { String.format("%.1f", it) },
                 genres = item.genres.asStable(),
                 poster = item.progress.poster,
                 backdrop = item.progress.backdrop,
@@ -413,9 +387,6 @@ internal fun buildContinueWatchingItem(
                 isSeries = true,
                 yearText = extractYearOrRange(item.info.releaseInfo),
                 secondaryHighlightText = secondaryHighlightText,
-                imdbText = item.info.imdbRating
-                    ?.takeIf { detailImdbRatingsVisibility.showEpisodeRating(isWatched = false) }
-                    ?.let { String.format("%.1f", it) },
                 genres = item.info.genres.asStable(),
                 poster = item.info.poster,
                 backdrop = item.info.backdrop,
@@ -496,11 +467,10 @@ internal fun buildCatalogItem(
     strTypeMovie: String = "",
     strTypeSeries: String = "",
     showFullReleaseDate: Boolean = true,
-    showImdbRatings: Boolean = true,
     previousCachedItem: ModernCarouselItem? = null
 ): ModernCarouselItem {
     // Carry forward the frozen URLs from the previous cache entry so that
-    // TMDB enrichment never changes the image shown on landscape cards,
+    // Metadata updates never change the image shown on landscape cards,
     // even after the composable remember-state is lost (e.g. navigation).
     val carriedBackdrop = previousCachedItem?.heroPreview?.frozenBackdropUrl
     val carriedLogo = previousCachedItem?.heroPreview?.frozenLogoUrl
@@ -526,8 +496,6 @@ internal fun buildCatalogItem(
         isSeries = isSeriesType(item.apiType),
         yearText = extractYearText(item.type, item.releaseInfo, item.released, showFullReleaseDate),
         runtimeText = formatHeroRuntime(item.runtime),
-        imdbText = item.imdbRating
-            ?.let { String.format("%.1f", it) },
         ageRatingText = item.ageRating,
         statusText = item.status,
         countryText = item.country,
@@ -558,10 +526,7 @@ internal fun buildCatalogItem(
             focusKey = "${row.key()}::${item.id}",
             itemId = item.id,
             itemType = item.apiType,
-            addonBaseUrl = row.addonBaseUrl,
-            trailerTitle = item.name,
-            trailerReleaseInfo = item.releaseInfo,
-            trailerApiType = item.apiType
+            addonBaseUrl = row.addonBaseUrl
         ),
         metaPreview = item
     )
@@ -595,7 +560,6 @@ internal fun buildCollectionFolderItem(
             description = null,
             contentTypeText = null,
             yearText = null,
-            imdbText = null,
             genres = emptyList<String>().asStable(),
             poster = imageUrl,
             backdrop = heroBackdrop,

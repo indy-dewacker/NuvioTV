@@ -104,29 +104,6 @@ internal fun HomeViewModel.loadCustomCatalogTitlesPipeline() {
     }
 }
 
-internal fun HomeViewModel.observeTmdbSettingsPipeline() {
-    viewModelScope.launch {
-        tmdbSettingsDataStore.settings
-            .collectLatest { settings ->
-                val languageChanged = currentTmdbSettings.language != settings.language
-                currentTmdbSettings = settings
-                val tmdbEnabledForLayout = settings.enabled &&
-                    (_uiState.value.homeLayout != HomeLayout.MODERN || settings.modernHomeEnabled)
-                val enrichEnabled = tmdbEnabledForLayout || externalMetaPrefetchEnabled
-                _uiState.update { it.copy(heroEnrichmentEnabled = enrichEnabled) }
-                if (languageChanged) {
-                    // Allow re-enrichment with the updated TMDB metadata selection on next focus.
-                    prefetchedTmdbIds.clear()
-                    prefetchedExternalMetaIds.clear()
-                    _enrichedPreviews.value = emptyMap()
-                    _lastEnrichedPreview.value = null
-                    clearEnrichmentFailures()
-                }
-                scheduleUpdateCatalogRows()
-            }
-    }
-}
-
 @OptIn(FlowPreview::class)
 internal fun HomeViewModel.observeInstalledAddonsPipeline() {
     viewModelScope.launch {
@@ -184,23 +161,6 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
     reconcilePosterStatusObserversPipeline(emptyList())
     _fullCatalogRows.value = emptyList()
     hasRenderedFirstCatalog = false
-    trailerPreviewLoadingIds.clear()
-    trailerPreviewNegativeCache.clear()
-    trailerPreviewUrlsState.clear()
-    trailerPreviewAudioUrlsState.clear()
-    trailerPreviewYoutubeKeys.clear()
-    activeTrailerPreviewItemId = null
-    trailerPreviewRequestVersion = 0L
-    prefetchedExternalMetaIds.clear()
-    externalMetaPrefetchInFlightIds.clear()
-    externalMetaPrefetchJob?.cancel()
-    pendingExternalMetaPrefetchItemId = null
-    prefetchedTmdbIds.clear()
-    tmdbEnrichFocusJob?.cancel()
-    pendingTmdbEnrichItemId = null
-    clearEnrichmentFailures()
-    lastHeroEnrichmentSignature = null
-    lastHeroEnrichedItems = emptyList()
     heroItemOrder = emptyList()
 
     try {
@@ -881,7 +841,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
                     }
                 }
             }
-        }.let { replaceGridHeroItemsPipeline(it, baseHeroItems) }
+        }
     } else {
         currentGridItems
     }
@@ -904,47 +864,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         )
     }
 
-    val tmdbSettings = currentTmdbSettings
-    val tmdbEnabledForCurrentLayout = tmdbSettings.enabled &&
-        (currentLayout != HomeLayout.MODERN || tmdbSettings.modernHomeEnabled)
-    val shouldUseEnrichedHeroItems = tmdbEnabledForCurrentLayout &&
-        (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
-
-    if (shouldUseEnrichedHeroItems && baseHeroItems.isNotEmpty()) {
-        heroEnrichmentJob?.cancel()
-        heroEnrichmentJob = viewModelScope.launch {
-            val enrichmentSignature = heroEnrichmentSignaturePipeline(baseHeroItems, tmdbSettings)
-            if (lastHeroEnrichmentSignature == enrichmentSignature) {
-                val cached = lastHeroEnrichedItems
-                _uiState.update { state ->
-                    state.copy(
-                        heroItems = if (state.heroItems == cached) state.heroItems else cached,
-                        gridItems = if (currentLayout == HomeLayout.GRID) {
-                            val enrichedGrid = replaceGridHeroItemsPipeline(state.gridItems, cached)
-                            if (state.gridItems == enrichedGrid) state.gridItems else enrichedGrid
-                        } else state.gridItems
-                    )
-                }
-            } else {
-                val enrichedItems = enrichHeroItemsPipeline(baseHeroItems, tmdbSettings)
-                lastHeroEnrichmentSignature = enrichmentSignature
-                lastHeroEnrichedItems = enrichedItems
-                _uiState.update { state ->
-                    state.copy(
-                        heroItems = if (state.heroItems == enrichedItems) state.heroItems else enrichedItems,
-                        gridItems = if (currentLayout == HomeLayout.GRID) {
-                            val enrichedGrid = replaceGridHeroItemsPipeline(state.gridItems, enrichedItems)
-                            if (state.gridItems == enrichedGrid) state.gridItems else enrichedGrid
-                        } else state.gridItems
-                    )
-                }
-            }
-        }
-    } else {
-        lastHeroEnrichmentSignature = null
-        lastHeroEnrichedItems = emptyList()
-        heroItemOrder = emptyList()
-    }
+    heroItemOrder = emptyList()
 
     schedulePosterStatusReconcilePipeline(displayRows)
 }

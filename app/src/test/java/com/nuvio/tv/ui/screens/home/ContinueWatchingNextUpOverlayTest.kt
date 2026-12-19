@@ -54,8 +54,7 @@ class ContinueWatchingNextUpOverlayTest {
             name = "Sousou no Frieren",
             logo = "logo",
             backdrop = "backdrop",
-            genres = listOf("Fantasy"),
-            imdbRating = 8.9f
+            genres = listOf("Fantasy")
         )
         val moved = info(episode = 6).copy(name = "Frieren: Beyond Journey's End")
 
@@ -69,7 +68,6 @@ class ContinueWatchingNextUpOverlayTest {
         assertEquals(6, shown.episode)
         assertEquals("Episode 6", shown.episodeTitle)
         assertNull(shown.episodeDescription)
-        assertNull(shown.imdbRating)
     }
 
     @Test

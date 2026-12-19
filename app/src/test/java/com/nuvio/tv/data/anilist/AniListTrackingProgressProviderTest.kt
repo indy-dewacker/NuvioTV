@@ -351,7 +351,7 @@ class AniListTrackingProgressProviderTest {
         resolveNextUpVideoFromMeta(this, addonMeta(contentId), showUnairedNextUp = false)?.episode
 
     private fun addonMeta(contentId: String) = CwMetaSummary(
-        contentId, contentId, null, null, null, null, emptyList(), null, null, null, null,
+        contentId, contentId, null, null, null, null, emptyList(), null, null, null,
         (1..64).map { episode ->
             CwVideoSummary("kitsu:1:$episode", "Episode $episode", "2020-01-01T00:00:00Z", null, 1, episode, null)
         }
