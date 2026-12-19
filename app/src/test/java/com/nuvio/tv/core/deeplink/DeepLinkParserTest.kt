@@ -15,11 +15,12 @@ class DeepLinkParserTest {
     }
 
     @Test
-    fun parsesPartyInviteDeepLink() {
-        assertEquals(AppDeepLink.Party("ABC234"), DeepLinkParser.parse("nuvioanime://party/abc234"))
-        assertEquals(AppDeepLink.Party("ABC234"), DeepLinkParser.parse("nuvioanime://party?code=ABC-234"))
-        assertNull(DeepLinkParser.parse("nuvioanime://party/ABC10"))
-        assertNull(DeepLinkParser.parse("nuvio://party/abc234"))
+    fun partyAndAuthLinksFallThroughToTheUnknownHostResult() {
+        val unknownHost = DeepLinkParser.parse("nuvioanime://nothing")
+        assertNull(unknownHost)
+        assertEquals(unknownHost, DeepLinkParser.parse("nuvioanime://party/ABC123"))
+        assertEquals(unknownHost, DeepLinkParser.parse("nuvioanime://party?code=ABC123"))
+        assertEquals(unknownHost, DeepLinkParser.parse("nuvioanime://auth/callback"))
     }
 
     @Test
