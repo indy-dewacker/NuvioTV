@@ -1,6 +1,5 @@
 package com.nuvio.tv.core.player
 
-import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.domain.model.AddonStreams
@@ -37,9 +36,8 @@ object StreamAutoPlaySelector {
         if (stream.serverTarget != null) return true
         // Streams with a direct URL are always playable regardless of debrid cache status.
         if (stream.getStreamUrl() != null) return true
-        // A YouTube id is resolved to a playable URL on the device when the stream is played.
-        // Builds without in-app YouTube playback open the watch page instead, an external link.
-        return AppFeaturePolicy.youTubeTrailerPlaybackEnabled && stream.youTubeIdToResolve() != null
+        // A stream with only a YouTube id opens the watch page, an external link.
+        return false
     }
 
     /** Exact binge group of an addon stream. Only playable streams are considered, matching the autoplay selector. */

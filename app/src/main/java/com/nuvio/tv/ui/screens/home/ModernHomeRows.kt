@@ -1518,7 +1518,7 @@ private fun ModernCarouselCard(
  *
  * Select keys (Center / Enter) are intentionally excluded: holding them opens the
  * action menu / long-press options. Resetting the expand timer on those keys made
- * the Expanded Card collapse and re-expand (and restart trailers) while the menu
+ * the Expanded Card collapse and re-expand while the menu
  * was opening (#2574).
  */
 private fun shouldResetBackdropTimer(key: Key): Boolean {

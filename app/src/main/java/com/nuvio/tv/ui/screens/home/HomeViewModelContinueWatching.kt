@@ -79,7 +79,7 @@ private data class ContinueWatchingSettingsSnapshot(
 
 /**
  * Lightweight projection of [Meta] for CW pipeline caching.
- * Drops cast, crew, trailers, streams, release dates, and other heavy fields
+ * Drops cast, crew, streams, release dates, and other heavy fields
  * that are never read by continue-watching or badge evaluation.
  */
 internal data class CwMetaSummary(

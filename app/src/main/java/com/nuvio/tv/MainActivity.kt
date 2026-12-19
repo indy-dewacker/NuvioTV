@@ -270,12 +270,6 @@ open class MainActivity : ComponentActivity() {
     lateinit var profileManager: ProfileManager
 
     @Inject
-    lateinit var trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool
-
-    @Inject
-    lateinit var backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController
-
-    @Inject
     lateinit var externalPlaybackTracker: com.nuvio.tv.core.player.ExternalPlaybackTracker
 
     @Inject
@@ -548,8 +542,6 @@ open class MainActivity : ComponentActivity() {
                     LocalLandscapePosterMode provides mainUiPrefs.landscapePosterMode,
                     LocalAlwaysBackdropWithLogo provides mainUiPrefs.alwaysBackdropWithLogo,
                     LocalAmbientIdleController provides ambientIdleController,
-                    com.nuvio.tv.core.player.LocalTrailerPlayerPool provides trailerPlayerPool,
-                    com.nuvio.tv.core.player.LocalBackgroundTrailerController provides backgroundTrailerController,
                     LocalSplashBackground provides splashBackground,
                     LocalStartupLoadingState provides startupLoadingState,
                     LocalStartupSplashEnabled provides startupSplashEnabled
@@ -1030,16 +1022,10 @@ open class MainActivity : ComponentActivity() {
                         }
 
 
-                        val isTrailerPlaying by trailerPlayerPool.isTrailerPlaying.collectAsState()
-                        LaunchedEffect(isTrailerPlaying) {
-                            if (!isTrailerPlaying) ambientIdleController.onInteraction()
-                        }
                         AmbientModeHost(
                             controller = ambientIdleController,
                             allowed = currentRoute?.startsWith("player/") != true &&
-                                autoNextOverlay == null &&
-                                !isTrailerPlaying,
-                            onShown = { trailerPlayerPool.stop() }
+                                autoNextOverlay == null
                         )
                     }
                 } 

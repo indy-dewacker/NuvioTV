@@ -1,6 +1,5 @@
 package com.nuvio.tv.core.player
 
-import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.domain.model.AddonStreams
@@ -262,7 +261,7 @@ class StreamAutoPlaySelectorTest {
     }
 
     @Test
-    fun `first stream selects a stream that only has a YouTube id`() {
+    fun `first stream skips a stream that only has a YouTube id`() {
         // The two streams an addon such as Newsio returns for a YouTube video: the bare ytId,
         // then the watch page as an external link.
         val youTube = stream(addonName = "AddonA", name = "Play video in app", ytId = "dQw4w9WgXcQ")
@@ -281,12 +280,8 @@ class StreamAutoPlaySelectorTest {
             selectedAddons = emptySet()
         )
 
-        if (AppFeaturePolicy.youTubeTrailerPlaybackEnabled) {
-            assertEquals(youTube, selected)
-        } else {
-            // Without in-app playback the video would open externally, like the watch page.
-            assertNull(selected)
-        }
+        // The video would open externally, like the watch page.
+        assertNull(selected)
     }
 
     @Test
@@ -307,7 +302,7 @@ class StreamAutoPlaySelectorTest {
     }
 
     @Test
-    fun `regex mode selects a matching stream that only has a YouTube id`() {
+    fun `regex mode skips a matching stream that only has a YouTube id`() {
         val direct = stream(addonName = "AddonA", url = "https://example.com/direct.m3u8", name = "Mirror")
         val youTube = stream(addonName = "AddonA", name = "YouTube", ytId = "dQw4w9WgXcQ")
 
@@ -320,11 +315,7 @@ class StreamAutoPlaySelectorTest {
             selectedAddons = emptySet()
         )
 
-        if (AppFeaturePolicy.youTubeTrailerPlaybackEnabled) {
-            assertEquals(youTube, selected)
-        } else {
-            assertNull(selected)
-        }
+        assertNull(selected)
     }
 
     @Test
