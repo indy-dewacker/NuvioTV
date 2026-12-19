@@ -191,19 +191,6 @@ sealed class Screen(val route: String) {
 
     data object ProfileSelection : Screen("profile_selection")
 
-    data object CastDetail : Screen("cast_detail/{personId}/{personName}?preferCrew={preferCrew}") {
-        private fun encode(value: String): String =
-            URLEncoder.encode(value, "UTF-8").replace("+", "%20")
-
-        fun createRoute(
-            personId: Int,
-            personName: String,
-            preferCrew: Boolean = false
-        ): String {
-            return "cast_detail/$personId/${encode(personName)}?preferCrew=$preferCrew"
-        }
-    }
-
     data object TmdbEntityBrowse : Screen(
         "tmdb_entity_browse/{entityKind}/{entityId}/{entityName}?sourceType={sourceType}"
     ) {
