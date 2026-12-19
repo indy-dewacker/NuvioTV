@@ -203,7 +203,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
                 watchProgressSettingsDataStore = mockk(relaxed = true),
                 watchedItemsPreferences = mockk(relaxed = true),
                 metaRepository = mockk(relaxed = true),
-                tmdbService = mockk(relaxed = true),
                 profileManager = profileManager,
                 trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniListProvider)),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(writers),

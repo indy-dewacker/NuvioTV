@@ -1,7 +1,6 @@
 package com.nuvio.tv.data.repository
 
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.data.anilist.FakeAniListOwnership
@@ -27,13 +26,11 @@ class WatchProgressRepositoryLocalOnlyTest {
     }
     private val watchedPreferences = mockk<WatchedItemsPreferences>(relaxed = true)
     private val metaRepository = mockk<MetaRepository>(relaxed = true)
-    private val tmdbService = mockk<TmdbService>(relaxed = true)
     private val repository = WatchProgressRepositoryImpl(
         watchProgressPreferences = progressPreferences,
         watchProgressSettingsDataStore = mockk(relaxed = true),
         watchedItemsPreferences = watchedPreferences,
         metaRepository = metaRepository,
-        tmdbService = tmdbService,
         profileManager = profileManager,
         trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
         trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
@@ -82,6 +79,5 @@ class WatchProgressRepositoryLocalOnlyTest {
         coVerify(exactly = 2) { progressPreferences.removeProgress("tt0111161", null, null, 1) }
 
         verify { metaRepository wasNot Called }
-        verify { tmdbService wasNot Called }
     }
 }

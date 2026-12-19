@@ -2,7 +2,6 @@ package com.nuvio.tv.data.repository
 
 import android.util.Log
 import com.nuvio.tv.BuildConfig
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.AnimeSkipSettingsDataStore
 import com.nuvio.tv.data.remote.api.AniSkipApi
 import com.nuvio.tv.data.remote.api.AnimeSkipApi
@@ -58,8 +57,7 @@ class SkipIntroRepository @Inject constructor(
     private val aniSkipApi: AniSkipApi,
     private val animeSkipApi: AnimeSkipApi,
     private val simklResolver: SimklIdResolver,
-    private val animeSkipSettingsDataStore: AnimeSkipSettingsDataStore,
-    private val tmdbService: TmdbService
+    private val animeSkipSettingsDataStore: AnimeSkipSettingsDataStore
 ) {
     private val cache = ConcurrentHashMap<String, List<SkipInterval>>()
     private val animeSkipShowIdCache = ConcurrentHashMap<String, String>()
@@ -74,7 +72,6 @@ class SkipIntroRepository @Inject constructor(
             val parts = id.split(':')
             val value = parts.getOrNull(1) ?: return@firstNotNullOfOrNull null
             when (parts[0]) {
-                "tmdb" -> value.toIntOrNull()?.let { tmdbService.tmdbToImdb(it, "movie") }
                 "mal", "kitsu" -> simklResolver.resolveIds(parts[0], value)?.imdb
                 else -> null
             }

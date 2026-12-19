@@ -2,7 +2,6 @@ package com.nuvio.tv.data.repository
 
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
@@ -67,7 +66,6 @@ class WatchProgressMetadataRetryTest {
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
             metaRepository = metaRepository,
-            tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
@@ -141,7 +139,6 @@ class WatchProgressMetadataRetryTest {
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
             metaRepository = metaRepository,
-            tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),

@@ -1,7 +1,6 @@
 package com.nuvio.tv.data.mediaserver
 
 import android.content.Context
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingExternalIds
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
@@ -34,16 +33,12 @@ class ServerWatchedTest {
 
     private fun harness(provider: FakeServerProvider = provider()): Harness {
         val (repository, connection) = fakeServerRepository(provider)
-        val tmdbService = mockk<TmdbService> {
-            coEvery { ensureTmdbId(any(), any(), any()) } returns null
-            coEvery { tmdbToImdb(any(), any()) } returns null
-        }
         val metaRepository = mockk<MetaRepository> { every { getCachedMeta(any(), any()) } returns null }
         val addonRepository = mockk<AddonRepository> { every { getInstalledAddons() } returns flowOf(emptyList()) }
         val catalog = ServerCatalog(mockk<Context>(relaxed = true), repository, addonRepository)
         val watched = ServerWatched(
             repository = repository,
-            matcher = ServerMatcher(repository, tmdbService, metaRepository),
+            matcher = ServerMatcher(repository, metaRepository),
             catalog = catalog,
             scope = CoroutineScope(Dispatchers.Default)
         ) { failureNotices++ }
