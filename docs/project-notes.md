@@ -3,7 +3,9 @@
 ## Build and test
 
 - Build: `./gradlew :app:assembleDebug` (Gradle 8.13 wrapper; CI uses JDK 17).
-- Unit tests: `./gradlew :app:testDebugUnitTest --tests '<pattern>'`; CI subset is in `.github/workflows/pr-full-debug-build.yml`.
+- Test: `./gradlew :app:testDebugUnitTest -Pkotlin.compiler.execution.strategy=in-process`
+- Test filter[unit]: `./gradlew :app:testDebugUnitTest -Pkotlin.compiler.execution.strategy=in-process --tests '{filter}'`
+- Unit tests: CI subset is in `.github/workflows/pr-full-debug-build.yml`.
 - Needs the Android SDK: `sdk.dir` in `local.properties` (gitignored, copy from `local.example.properties`) or `ANDROID_HOME`.
 - Needs JDK 17: set `JAVA_HOME` to it.
 - Windows host: JDK 17 is at `C:/Program Files/Java/jdk-17`; a fresh worktree needs `local.properties` copied from the main checkout.
