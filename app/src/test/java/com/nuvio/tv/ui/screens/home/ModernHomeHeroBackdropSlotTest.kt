@@ -279,183 +279,6 @@ class ModernHomeHeroBackdropSlotTest {
     }
 
     @Test
-    fun `controller A-B-A revisit flips without rewriting and immediately unblocks trailer release`() {
-        val reqA1 = FakeImageRequest("https://img/a.jpg")
-        val reqB = FakeImageRequest("https://img/b.jpg")
-        val reqA2 = FakeImageRequest("https://img/a.jpg")
-        assertNotSame(reqA1, reqA2)
-
-        val controller = HeroBackdropSlotController(initialModel = reqA1)
-        val initialPlan = controller.onNewModel(reqA1, blend = 0f)
-        assertTrue(initialPlan.isNoOp)
-        assertNull(controller.loadedImageModel)
-        controller.onSuccess(0, reqA1)
-        assertEquals(reqA1, controller.loadedImageModel)
-
-        val toB = controller.onNewModel(reqB, blend = 0f)
-        assertEquals(1, toB.writeSlot)
-        assertEquals(1, controller.activeSlot)
-        assertNull(controller.loadedImageModel)
-        assertFalse(controller.isReadyForRelease("https://img/b.jpg", "https://img/a.jpg", reqB))
-        controller.onSuccess(1, reqB)
-        assertTrue(controller.isReadyForRelease("https://img/b.jpg", "https://img/a.jpg", reqB))
-
-        // Revisit A with a fresh value-equal request while B was showing trailer.
-        val backToA = controller.onNewModel(reqA2, blend = 1f)
-        assertFalse(backToA.isNoOp)
-        assertNull(backToA.writeSlot)
-        assertEquals(0, backToA.targetSlot)
-        assertEquals(0f, backToA.targetBlend, 0f)
-        assertEquals(0, controller.activeSlot)
-        assertEquals(reqA2, controller.loadedImageModel)
-        assertTrue(controller.isReadyForRelease("https://img/a.jpg", "https://img/b.jpg", reqA2))
-    }
-
-    @Test
-    fun `controller eviction and re-request blocks trailer release until new load succeeds`() {
-        val reqA1 = FakeImageRequest("https://img/a.jpg")
-        val reqB = FakeImageRequest("https://img/b.jpg")
-        val reqC = FakeImageRequest("https://img/c.jpg")
-        val reqA2 = FakeImageRequest("https://img/a.jpg")
-        assertNotSame(reqA1, reqA2)
-
-        val controller = HeroBackdropSlotController(initialModel = reqA1)
-        controller.onSuccess(0, reqA1)
-        assertEquals(reqA1, controller.loadedImageModel)
-
-        // Move to B (slot 1), never finishing B before moving to C or finishing B then moving to C.
-        // First test the stale loadedImageModel case where B never succeeded (loadedImageModel must clear!).
-        controller.onNewModel(reqB, blend = 0f)
-        assertNull(controller.loadedImageModel)
-        controller.onSuccess(1, reqB)
-        assertEquals(reqB, controller.loadedImageModel)
-
-        // Move to C -> evicts slot 0 (A1).
-        val toC = controller.onNewModel(reqC, blend = 1f)
-        assertEquals(0, toC.writeSlot)
-        assertEquals(reqC, controller.slotAModel)
-        assertNull(controller.loadedImageModel)
-        assertFalse(controller.isReadyForRelease("https://img/c.jpg", "https://img/b.jpg", reqC))
-        controller.onSuccess(0, reqC)
-        assertEquals(reqC, controller.loadedImageModel)
-
-        // Re-request A (A2 == A1) -> overwrites slot 1 (evicting B). Trailer was on C.
-        val backToA = controller.onNewModel(reqA2, blend = 0f)
-        assertEquals(1, backToA.writeSlot)
-        assertEquals(reqA2, controller.slotBModel)
-        assertEquals(1, controller.activeSlot)
-        assertNull(controller.loadedImageModel)
-        assertFalse(controller.isReadyForRelease("https://img/a.jpg", "https://img/c.jpg", reqA2))
-
-        // Unrelated/stale onSuccess on inactive slot 0 must NOT unblock release for active slot 1.
-        controller.onSuccess(0, reqC)
-        assertNull(controller.loadedImageModel)
-        assertFalse(controller.isReadyForRelease("https://img/a.jpg", "https://img/c.jpg", reqA2))
-
-        // Only onSuccess for active slot 1 with A2 unblocks trailer release.
-        controller.onSuccess(1, reqA2)
-        assertEquals(reqA2, controller.loadedImageModel)
-        assertTrue(controller.isReadyForRelease("https://img/a.jpg", "https://img/c.jpg", reqA2))
-    }
-
-    @Test
-    fun `controller clears stale loadedImageModel on active overwrite even if A was previously loaded`() {
-        val reqA1 = FakeImageRequest("https://img/a.jpg")
-        val reqB = FakeImageRequest("https://img/b.jpg")
-        val reqC = FakeImageRequest("https://img/c.jpg")
-        val reqA2 = FakeImageRequest("https://img/a.jpg")
-
-        val controller = HeroBackdropSlotController(initialModel = reqA1)
-        controller.onSuccess(0, reqA1)
-        // B assigned (unloaded), then C assigned at steady state blend=1f (evicting A1 in slot 0),
-        // then A2 requested into slot 1 before C finishes loading.
-        controller.onNewModel(reqB, blend = 0f)
-        assertNull(controller.loadedImageModel)
-        controller.onNewModel(reqC, blend = 1f)
-        assertNull(controller.loadedImageModel)
-        controller.onNewModel(reqA2, blend = 0f)
-        assertNull(controller.loadedImageModel)
-        assertFalse(controller.isReadyForRelease("https://img/a.jpg", "https://img/c.jpg", reqA2))
-    }
-
-    @Test
-    fun `controller error clears failed slot so revisit retries load and unblocks release only after retry succeeds`() {
-        val reqA = FakeImageRequest("https://img/a.jpg")
-        val reqB = FakeImageRequest("https://img/b.jpg")
-
-        val controller = HeroBackdropSlotController(initialModel = reqA)
-        controller.onError(0, reqA)
-        assertNull(controller.slotAModel)
-        assertNull(controller.loadedImageModel)
-
-        val toB = controller.onNewModel(reqB, blend = 0f)
-        assertEquals(1, toB.writeSlot)
-        controller.onSuccess(1, reqB)
-        assertEquals(reqB, controller.loadedImageModel)
-
-        val retryA = controller.onNewModel(reqA, blend = 1f)
-        assertEquals(0, retryA.writeSlot)
-        assertEquals(reqA, controller.slotAModel)
-        assertNull(controller.loadedImageModel)
-        assertFalse(controller.isReadyForRelease("https://img/a.jpg", "https://img/b.jpg", reqA))
-
-        controller.onSuccess(0, reqA)
-        assertTrue(controller.isReadyForRelease("https://img/a.jpg", "https://img/b.jpg", reqA))
-    }
-
-    @Test
-    fun `controller increments slot retry generation only on error so immediate value-equal reassignment remounts`() {
-        val reqA1 = FakeImageRequest("https://img/a.jpg")
-        val reqB = FakeImageRequest("https://img/b.jpg")
-        val reqA2 = FakeImageRequest("https://img/a.jpg")
-        assertNotSame(reqA1, reqA2)
-
-        val controller = HeroBackdropSlotController(initialModel = reqA1)
-        assertEquals(0, controller.slotAGeneration)
-        assertEquals(0, controller.slotBGeneration)
-
-        // Normal load, switch to B, and revisit A must NOT bump generation (painter stays alive).
-        controller.onSuccess(0, reqA1)
-        controller.onNewModel(reqB, blend = 0f)
-        controller.onSuccess(1, reqB)
-        controller.onNewModel(reqA2, blend = 1f)
-        assertEquals(0, controller.slotAGeneration)
-        assertEquals(0, controller.slotBGeneration)
-
-        // Move back to B so slot 0 holds A1/A2; simulate A failing after composition rendered A
-        // and immediately being re-assigned a value-equal A before an intermediate null renders.
-        controller.onNewModel(reqB, blend = 0f)
-        val genBeforeError = controller.slotAGeneration
-        controller.onError(0, reqA1)
-        assertNull(controller.slotAModel)
-        assertEquals(genBeforeError + 1, controller.slotAGeneration)
-        assertEquals(0, controller.slotBGeneration)
-
-        val retryPlan = controller.onNewModel(FakeImageRequest("https://img/a.jpg"), blend = 1f)
-        assertEquals(0, retryPlan.writeSlot)
-        assertEquals(reqA1, controller.slotAModel)
-        assertEquals(genBeforeError + 1, controller.slotAGeneration)
-        assertNull(controller.loadedImageModel)
-        assertFalse(controller.isReadyForRelease("https://img/a.jpg", "https://img/b.jpg", reqA2))
-
-        // Stale error for a non-matching model must NOT bump generation.
-        controller.onError(0, FakeImageRequest("https://img/other.jpg"))
-        assertEquals(genBeforeError + 1, controller.slotAGeneration)
-        assertEquals(reqA1, controller.slotAModel)
-
-        // Successful retry keeps the new generation without further remounts.
-        controller.onSuccess(0, reqA2)
-        assertEquals(genBeforeError + 1, controller.slotAGeneration)
-        assertTrue(controller.isReadyForRelease("https://img/a.jpg", "https://img/b.jpg", reqA2))
-
-        // Failure on slot B bumps only slot B's generation.
-        controller.onError(1, reqB)
-        assertNull(controller.slotBModel)
-        assertEquals(1, controller.slotBGeneration)
-        assertEquals(genBeforeError + 1, controller.slotAGeneration)
-    }
-
-    @Test
     fun `controller mid-fade cancellation A-B-C-B via applyTransition completes fade to B with B still in slot`() = runBlocking {
         val reqA = FakeImageRequest("https://img/a.jpg")
         val reqB = FakeImageRequest("https://img/b.jpg")
@@ -470,7 +293,6 @@ class ModernHomeHeroBackdropSlotTest {
             controller.applyTransition(
                 newModel = reqB,
                 currentBlend = { blend },
-                isTrailerOverlayVisible = { false },
                 snapBlend = { blend = it },
                 animateBlend = {
                     blend = 0.3f
@@ -492,7 +314,6 @@ class ModernHomeHeroBackdropSlotTest {
             controller.applyTransition(
                 newModel = reqC,
                 currentBlend = { blend },
-                isTrailerOverlayVisible = { false },
                 snapBlend = { target ->
                     snapCalledForC = true
                     assertEquals(0f, target, 0f)
@@ -514,7 +335,6 @@ class ModernHomeHeroBackdropSlotTest {
         val recoverB = controller.applyTransition(
             newModel = FakeImageRequest("https://img/b.jpg"),
             currentBlend = { blend },
-            isTrailerOverlayVisible = { false },
             snapBlend = { blend = it },
             animateBlend = { blend = it }
         )
@@ -528,38 +348,6 @@ class ModernHomeHeroBackdropSlotTest {
         assertEquals(reqB, controller.slotBModel)
         assertEquals(1f, blend, 0f)
         assertEquals(reqB, controller.loadedImageModel)
-    }
-
-    @Test
-    fun `controller applyTransition snaps directly to targetBlend when trailer overlay is visible`() = runBlocking {
-        val reqA = FakeImageRequest("https://img/a.jpg")
-        val reqB = FakeImageRequest("https://img/b.jpg")
-        var blend = 0f
-        var animateCalled = false
-        val snappedTargets = mutableListOf<Float>()
-
-        val controller = HeroBackdropSlotController(initialModel = reqA)
-        controller.onSuccess(0, reqA)
-
-        val plan = controller.applyTransition(
-            newModel = reqB,
-            currentBlend = { blend },
-            isTrailerOverlayVisible = { true },
-            snapBlend = { target ->
-                snappedTargets.add(target)
-                blend = target
-            },
-            animateBlend = {
-                animateCalled = true
-                blend = it
-            }
-        )
-
-        assertFalse(animateCalled)
-        assertEquals(listOf(1f), snappedTargets)
-        assertEquals(1, plan.targetSlot)
-        assertEquals(1f, blend, 0f)
-        assertEquals(reqB, controller.slotBModel)
     }
 
     @Test
@@ -605,27 +393,4 @@ class ModernHomeHeroBackdropSlotTest {
         assertFalse(loadState.isLoaded(0, revisitA))
     }
 
-    @Test
-    fun `trailer release check uses value equality rather than reference identity`() {
-        val slotLoadedA = FakeImageRequest("https://img/a.jpg")
-        val currentRevisitA = FakeImageRequest("https://img/a.jpg")
-        assertNotSame(slotLoadedA, currentRevisitA)
-
-        assertTrue(
-            isHeroBackdropReadyForTrailerRelease(
-                currentDisplayedBackdrop = "https://img/a.jpg",
-                trailerBackdrop = "https://img/b.jpg",
-                loadedImageModel = slotLoadedA,
-                currentImageModel = currentRevisitA
-            )
-        )
-        assertFalse(
-            isHeroBackdropReadyForTrailerRelease(
-                currentDisplayedBackdrop = "https://img/b.jpg",
-                trailerBackdrop = "https://img/b.jpg",
-                loadedImageModel = slotLoadedA,
-                currentImageModel = currentRevisitA
-            )
-        )
-    }
 }

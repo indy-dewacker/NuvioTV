@@ -2,10 +2,8 @@ package com.nuvio.tv.ui.screens.ambient
 
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.tmdb.MetaPreviewEnricher
 import com.nuvio.tv.core.util.filterReleasedItems
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.AmbientModeSettings
 import com.nuvio.tv.domain.model.MetaPreview
@@ -35,9 +33,7 @@ class AmbientSlideLoader @Inject constructor(
     private val addonRepository: AddonRepository,
     private val serverCatalog: ServerCatalog,
     private val catalogRepository: CatalogRepository,
-    private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
-    private val tmdbSettingsDataStore: TmdbSettingsDataStore,
-    private val metaPreviewEnricher: MetaPreviewEnricher
+    private val layoutPreferenceDataStore: LayoutPreferenceDataStore
 ) {
     suspend fun load(selectedKeys: List<String>): List<AmbientSlide> = coroutineScope {
         val addons = addonRepository.getInstalledAddons().first().enabledAddons() +
@@ -53,12 +49,7 @@ class AmbientSlideLoader @Inject constructor(
         val rows = chosen.map { entry -> async { fetchItems(entry, hideUnreleased) } }.awaitAll()
         val items = rows.interleave().distinctBy { "${it.apiType}:${it.id}" }.take(MAX_SLIDES)
 
-        val tmdbSettings = tmdbSettingsDataStore.settings.value
-        val useTmdb = tmdbSettings.enabled &&
-            (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
-        val enriched = if (useTmdb) metaPreviewEnricher.enrich(items, tmdbSettings) else items
-
-        enriched.mapNotNull { it.toSlide() }.shuffled()
+        items.mapNotNull { it.toSlide() }.shuffled()
     }
 
     private suspend fun fetchItems(entry: AmbientCatalog, hideUnreleased: Boolean): List<MetaPreview> {

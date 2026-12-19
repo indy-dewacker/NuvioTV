@@ -86,7 +86,6 @@ import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.LocalLandscapePosterMode
 import com.nuvio.tv.ui.components.GridContinueWatchingSection
-import com.nuvio.tv.core.poster.withCustomPosterUrls
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.ui.components.HeroCarousel
 import com.nuvio.tv.ui.components.LoadingIndicator
@@ -196,13 +195,9 @@ fun GridHomeContent(
     val continueWatchingItems = remember(
         uiState.continueWatchingEnabled,
         uiState.continueWatchingItems,
-        uiState.customPosterUrlPattern,
-        uiState.customPosterEnabledScreens,
     ) {
         if (uiState.continueWatchingEnabled) {
-            uiState.continueWatchingItems.withCustomPosterUrls(
-                com.nuvio.tv.core.poster.patternForScreen(uiState.customPosterUrlPattern, com.nuvio.tv.core.poster.CustomPosterScreen.CONTINUE_WATCHING, uiState.customPosterEnabledScreens)
-            )
+            uiState.continueWatchingItems
         } else {
             emptyList()
         }
@@ -498,7 +493,6 @@ fun GridHomeContent(
                             HeroCarousel(
                                 items = gridItem.items.asStable(),
                                 focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
-                                showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {
@@ -612,15 +606,7 @@ fun GridHomeContent(
                     GridContinueWatchingSection(
                         modifier = Modifier.fillMaxWidth(),
                         fullWidth = gridWidth,
-                        items = remember(
-                            uiState.upcomingItems,
-                            uiState.customPosterUrlPattern,
-                            uiState.customPosterEnabledScreens,
-                        ) {
-                            uiState.upcomingItems.withCustomPosterUrls(
-                                com.nuvio.tv.core.poster.patternForScreen(uiState.customPosterUrlPattern, com.nuvio.tv.core.poster.CustomPosterScreen.CONTINUE_WATCHING, uiState.customPosterEnabledScreens)
-                            )
-                        },
+                        items = uiState.upcomingItems,
                         title = stringResource(R.string.upcoming_section_title),
                         lastFocusedIndex = lastFocusedUpcomingIndex,
                         focusRequesters = upcomingFocusRequesters,
@@ -699,7 +685,6 @@ fun GridHomeContent(
                             HeroCarousel(
                                 items = gridItem.items.asStable(),
                                 focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
-                                showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {

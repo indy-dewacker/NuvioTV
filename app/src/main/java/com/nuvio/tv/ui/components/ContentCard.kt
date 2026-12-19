@@ -83,7 +83,6 @@ import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import kotlinx.coroutines.delay
 
 private const val BACKDROP_ASPECT_RATIO = 16f / 9f
-private const val TRAILER_PREVIEW_REQUEST_FOCUS_DEBOUNCE_MS = 140L
 private val YEAR_REGEX = Regex("""\b(19|20)\d{2}\b""")
 private val YEAR_RANGE_REGEX = Regex("""^((19|20)\d{2})\s*[-–]\s*((19|20)\d{2})?$""")
 
@@ -95,16 +94,10 @@ fun ContentCard(
     focusRequester: FocusRequester? = null,
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     showLabels: Boolean = true,
-    showImdbRatings: Boolean = true,
     placeholderShimmerOffsetState: State<Float>? = null,
     focusedPosterBackdropExpandEnabled: Boolean = false,
     focusedPosterBackdropExpandDelaySeconds: Int = 3,
-    focusedPosterBackdropTrailerEnabled: Boolean = false,
-    focusedPosterBackdropTrailerMuted: Boolean = true,
     descriptionAutoScrollEnabled: Boolean = false,
-    trailerPreviewUrl: String? = null,
-    trailerPreviewAudioUrl: String? = null,
-    onRequestTrailerPreview: (MetaPreview) -> Unit = {},
     isWatched: Boolean = false,
     isInLibrary: Boolean? = null,
     onFocus: (MetaPreview) -> Unit = {},
@@ -137,7 +130,6 @@ fun ContentCard(
     val longPressKeyTracker = rememberLongPressKeyTracker()
     var interactionNonce by remember { mutableIntStateOf(0) }
     var isBackdropExpanded by remember { mutableStateOf(false) }
-    var trailerFirstFrameRendered by remember(trailerPreviewUrl) { mutableStateOf(false) }
     val lifecycleOwner = LocalLifecycleOwner.current
 
     if (onBackdropExpandedChanged != null) {
@@ -146,7 +138,7 @@ fun ContentCard(
         }
     }
     // The card always tracks live focus so the title marquee can scroll while the card is focused,
-    // even when the backdrop-expand / trailer features (which otherwise drive isFocused) are off.
+    // even when the backdrop-expand feature (which otherwise drives isFocused) is off.
     val needsFocusState = true
     val lastFocusedRef = remember { booleanArrayOf(false) }
 
@@ -178,12 +170,6 @@ fun ContentCard(
         }
     }
 
-    if (focusedPosterBackdropTrailerEnabled) {
-        // Trailer extraction is triggered by ModernHomeContent/ClassicHomeContent
-        // based on actual user focus, not by individual cards becoming visible.
-        // ContentCard only observes trailerPreviewUrl to start playback.
-    }
-
     // Only pay the animation cost on the card that is actually focused/expanding.
     // Unfocused cards snap directly to baseCardWidth — no animation state overhead.
     val animatedCardWidth = when {
@@ -197,7 +183,7 @@ fun ContentCard(
     }
     val metaTokensContext = LocalContext.current
     val metaTokens = if (isBackdropExpanded) {
-        remember(metaTokensContext, item.type, item.rawType, item.genres, item.releaseInfo, item.imdbRating, item.seasonCount, showImdbRatings) {
+        remember(metaTokensContext, item.type, item.rawType, item.genres, item.releaseInfo, item.seasonCount) {
             buildList {
                 add(
                     item.apiType
@@ -222,9 +208,6 @@ fun ContentCard(
                         }
                     }
                     ?.let { add(it) }
-                item.imdbRating
-                    ?.takeIf { showImdbRatings }
-                    ?.let { add(String.format(java.util.Locale.US, "%.1f", it)) }
             }
         }
     } else {
@@ -285,12 +268,6 @@ fun ContentCard(
                 .size(width = requestWidthPx, height = requestHeightPx)
             if (revalidationKey > 0) {
                 builder.placeholderMemoryCacheKey("${imageUrl}_${requestWidthPx}x${requestHeightPx}_v${revalidationKey - 1}")
-            }
-            val fallbackUrl = item.rawPosterUrl
-            if (!fallbackUrl.isNullOrBlank() && fallbackUrl != imageUrl) {
-                builder.memoryCacheKeyExtras(
-                    mapOf(com.nuvio.tv.core.image.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallbackUrl)
-                )
             }
             builder.build()
         }
@@ -443,69 +420,7 @@ fun ContentCard(
                 val isLandscapeBackdropCard = globalLandscape &&
                     effectiveLandscapePoster.isNullOrBlank()
 
-                val shouldPlayTrailerPreview = isBackdropExpanded &&
-                    focusedPosterBackdropTrailerEnabled &&
-                    isFocused &&
-                    trailerPreviewUrl != null
-
-                if (focusedPosterBackdropTrailerEnabled) {
-                    LaunchedEffect(shouldPlayTrailerPreview) {
-                        if (!shouldPlayTrailerPreview) {
-                            trailerFirstFrameRendered = false
-                        }
-                    }
-                }
-
-                // Only allocate animation state when trailer is actually playing.
-                val trailerCoverAlpha = if (shouldPlayTrailerPreview) {
-                    val alpha by animateFloatAsState(
-                        targetValue = if (!trailerFirstFrameRendered) 1f else 0f,
-                        animationSpec = tween(durationMillis = 250),
-                        label = "trailerCoverAlpha"
-                    )
-                    alpha
-                } else {
-                    0f
-                }
-
-                if (shouldPlayTrailerPreview) {
-                    // Black plate under FIT-mode video so non-16:9 trailers letterbox
-                    // to black instead of revealing the expanded backdrop (#2852).
-                    // The backdrop cover above still hides load-in; it fades out after
-                    // the first frame, leaving black + trailer only.
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(Color.Black)
-                    )
-                    TrailerPlayer(
-                        trailerUrl = trailerPreviewUrl,
-                        trailerAudioUrl = trailerPreviewAudioUrl,
-                        isPlaying = true,
-                        onEnded = {
-                            trailerFirstFrameRendered = false
-                            isBackdropExpanded = false
-                        },
-                        onFirstFrameRendered = {
-                            trailerFirstFrameRendered = true
-                        },
-                        modifier = Modifier.fillMaxSize(),
-                        muted = focusedPosterBackdropTrailerMuted
-                    )
-                }
-
-                if (shouldPlayTrailerPreview && !imageUrl.isNullOrBlank()) {
-                    AsyncImage(
-                        model = imageModel,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .graphicsLayer { alpha = trailerCoverAlpha },
-                        contentScale = ContentScale.Crop
-                    )
-                }
-
-                if (isBackdropExpanded && !globalLandscape && !(useLandscapeAsExpanded && !trailerFirstFrameRendered)) {
+                if (isBackdropExpanded && !globalLandscape && !useLandscapeAsExpanded) {
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomStart)
@@ -555,11 +470,9 @@ fun ContentCard(
                     }
                 }
 
-                // Landscape overlay — rendered AFTER trailer so it stays on top.
-                // Show on backdrop cards always; also show on any landscape card when expanded
-                // (trailer playing) so the logo stays visible over the video.
+                // Landscape overlay: show on backdrop cards always; also show on any landscape card when expanded.
                 val showLandscapeOverlay = globalLandscape && (isLandscapeBackdropCard || isBackdropExpanded) &&
-                    !(useLandscapeAsExpanded && !trailerFirstFrameRendered)
+                    !useLandscapeAsExpanded
                 val showLandscapeLogoOverlay = showLandscapeOverlay &&
                     !item.logo.isNullOrBlank() && !logoLoadFailed
                 if (showLandscapeLogoOverlay && logoModel != null) {

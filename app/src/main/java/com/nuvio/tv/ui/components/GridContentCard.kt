@@ -217,12 +217,6 @@ fun GridContentCard(
                     if (revalidationKey > 0) {
                         builder.placeholderMemoryCacheKey("${effectiveImageUrl}_${requestWidthPx}x${requestHeightPx}_v${revalidationKey - 1}")
                     }
-                    val fallbackUrl = item.rawPosterUrl
-                    if (!fallbackUrl.isNullOrBlank() && fallbackUrl != effectiveImageUrl) {
-                        builder.memoryCacheKeyExtras(
-                            mapOf(com.nuvio.tv.core.image.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallbackUrl)
-                        )
-                    }
                     builder.build()
                 }
                 if (effectiveImageUrl.isNullOrBlank()) {

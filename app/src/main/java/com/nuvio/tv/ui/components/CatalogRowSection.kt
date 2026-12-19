@@ -90,17 +90,11 @@ fun CatalogRowSection(
     seeAllLabel: String? = null,
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     showPosterLabels: Boolean = true,
-    showImdbRatings: Boolean = true,
     showAddonName: Boolean = true,
     showCatalogTypeSuffix: Boolean = true,
     focusedPosterBackdropExpandEnabled: Boolean = false,
     focusedPosterBackdropExpandDelaySeconds: Int = 3,
-    focusedPosterBackdropTrailerEnabled: Boolean = false,
-    focusedPosterBackdropTrailerMuted: Boolean = true,
     descriptionAutoScrollEnabled: Boolean = false,
-    trailerPreviewUrls: Map<String, String> = emptyMap(),
-    trailerPreviewAudioUrls: Map<String, String> = emptyMap(),
-    onRequestTrailerPreview: (MetaPreview) -> Unit = {},
     onItemFocus: (MetaPreview) -> Unit = {},
     isItemWatched: (MetaPreview) -> Boolean = { false },
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
@@ -224,7 +218,6 @@ fun CatalogRowSection(
     val latestIsItemWatched by rememberUpdatedState(isItemWatched)
     val latestOnItemLongPress by rememberUpdatedState(onItemLongPress)
     val latestOnItemFocused by rememberUpdatedState(onItemFocused)
-    val latestOnRequestTrailerPreview by rememberUpdatedState(onRequestTrailerPreview)
 
     LaunchedEffect(catalogRow.items) {
         val validKeys = catalogRow.items.mapIndexedTo(mutableSetOf()) { index, item ->
@@ -427,35 +420,14 @@ fun CatalogRowSection(
                     }
                 }
 
-                val trailerPreviewUrl = if (focusedPosterBackdropTrailerEnabled) {
-                    remember(item.id, trailerPreviewUrls) {
-                        derivedStateOf { trailerPreviewUrls[item.id] }
-                    }.value
-                } else {
-                    null
-                }
-                val trailerPreviewAudioUrl = if (focusedPosterBackdropTrailerEnabled) {
-                    remember(item.id, trailerPreviewAudioUrls) {
-                        derivedStateOf { trailerPreviewAudioUrls[item.id] }
-                    }.value
-                } else {
-                    null
-                }
-
                 ContentCard(
                     item = item,
                     posterCardStyle = posterCardStyle,
                     showLabels = showPosterLabels,
-                    showImdbRatings = showImdbRatings,
                     placeholderShimmerOffsetState = placeholderShimmerOffsetState,
                     focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,
                     focusedPosterBackdropExpandDelaySeconds = focusedPosterBackdropExpandDelaySeconds,
-                    focusedPosterBackdropTrailerEnabled = focusedPosterBackdropTrailerEnabled,
-                    focusedPosterBackdropTrailerMuted = focusedPosterBackdropTrailerMuted,
                     descriptionAutoScrollEnabled = descriptionAutoScrollEnabled,
-                    trailerPreviewUrl = trailerPreviewUrl,
-                    trailerPreviewAudioUrl = trailerPreviewAudioUrl,
-                    onRequestTrailerPreview = latestOnRequestTrailerPreview,
                     isWatched = latestIsItemWatched(item),
                     onFocus = onFocusStable,
                     onBackdropExpandedChanged = null,
