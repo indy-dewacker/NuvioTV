@@ -238,7 +238,6 @@ internal const val TICKS_PER_MS = 10_000L
 
 private fun ticksToMinutes(ticks: Long): Int = (ticks / TICKS_PER_MS / 60_000L).toInt()
 
-private fun Double.formatRating(): Float = ((this * 10).roundToInt() / 10.0).toFloat()
 
 private fun resolutionLabel(stream: MediaStream): String? {
     val width = stream.width ?: 0

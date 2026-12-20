@@ -203,7 +203,6 @@ internal class SiloMapper(address: String, private val connectionId: String) {
 
     private fun seconds(value: Double?): Long = value?.takeIf { it > 0 }?.let { (it * 1_000).toLong() } ?: 0L
 
-    private fun Double.oneDecimal(): Float = ((this * 10).roundToInt() / 10.0).toFloat()
 }
 
 internal fun siloKind(type: String): ServerMediaKind? = when (type.trim().lowercase()) {

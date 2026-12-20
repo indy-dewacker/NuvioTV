@@ -31,6 +31,7 @@ data class Meta(
     val language: String?,
     val links: List<MetaLink>,
     val imdbId: String? = null,
+    val tmdbId: Int? = null,
     val slug: String? = null,
     val released: String? = null,
     val landscapePoster: String? = null,

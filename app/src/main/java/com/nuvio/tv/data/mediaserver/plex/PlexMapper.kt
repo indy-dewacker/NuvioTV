@@ -184,7 +184,6 @@ internal class PlexMapper(private val address: String, private val connectionId:
 
     private fun MetadataWire.logo(): String? = images.firstOrNull { it.type == "clearLogo" }?.url
 
-    private fun MetadataWire.rating(): Float? = (audienceRating ?: rating)?.let { ((it * 10).roundToInt() / 10.0).toFloat() }
 
     private companion object {
         const val POSTER_WIDTH = 400
