@@ -780,7 +780,6 @@ fun SearchScreen(
                                             logo = null,
                                             description = null,
                                             releaseInfo = " ",
-                                            imdbRating = null,
                                             genres = emptyList()
                                         )
                                     },
@@ -940,7 +939,6 @@ fun SearchScreen(
                                                 logo = null,
                                                 description = null,
                                                 releaseInfo = " ",
-                                                imdbRating = null,
                                                 genres = emptyList()
                                             )
                                         },

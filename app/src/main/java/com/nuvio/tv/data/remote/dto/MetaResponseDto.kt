@@ -22,7 +22,6 @@ data class MetaDto(
     @Json(name = "releaseInfo") val releaseInfo: String? = null,
     @Json(name = "released") val released: String? = null,
     @Json(name = "status") val status: String? = null,
-    @Json(name = "imdbRating") val imdbRating: String? = null,
     @Json(name = "imdb_id") val imdbId: String? = null,
     @Json(name = "slug") val slug: String? = null,
     @Json(name = "genres") val genres: List<String>? = null,
@@ -38,9 +37,7 @@ data class MetaDto(
     @Json(name = "awards") val awards: String? = null,
     @Json(name = "language") val language: String? = null,
     @Json(name = "links") val links: List<MetaLinkDto>? = null,
-    @Json(name = "trailers") val trailers: List<MetaTrailerDto>? = null,
     @Json(name = "behaviorHints") val behaviorHints: MetaBehaviorHintsDto? = null,
-    @Json(name = "trailerStreams") val trailerStreams: List<TrailerStreamDto>? = null,
     @Json(name = "app_extras") val appExtras: AppExtrasDto? = null,
     @Json(name = "_rawPosterUrl") val rawPosterUrl: String? = null,
     @Json(name = "_hasPoster") val hasPoster: Boolean? = null,
@@ -49,16 +46,6 @@ data class MetaDto(
     @Json(name = "_hasLogo") val hasLogo: Boolean? = null,
     @Json(name = "_hasLinks") val hasLinks: Boolean? = null,
     @Json(name = "_hasVideos") val hasVideos: Boolean? = null
-)
-
-@JsonClass(generateAdapter = true)
-data class TrailerStreamDto(
-    @Json(name = "ytId") val ytId: String? = null,
-    @Json(name = "url") val url: String? = null,
-    @Json(name = "name") val name: String? = null,
-    @Json(name = "title") val title: String? = null,
-    @Json(name = "description") val description: String? = null,
-    @Json(name = "thumbnail") val thumbnail: String? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -111,19 +98,6 @@ data class MetaLinkDto(
     @Json(name = "name") val name: String,
     @Json(name = "category") val category: String,
     @Json(name = "url") val url: String? = null
-)
-
-@JsonClass(generateAdapter = true)
-data class MetaTrailerDto(
-    @Json(name = "source") val source: String? = null,
-    @Json(name = "type") val type: String? = null,
-    @Json(name = "name") val name: String? = null,
-    @Json(name = "ytId") val ytId: String? = null,
-    @Json(name = "lang") val lang: String? = null,
-    @Json(name = "url") val url: String? = null,
-    @Json(name = "title") val title: String? = null,
-    @Json(name = "description") val description: String? = null,
-    @Json(name = "thumbnail") val thumbnail: String? = null
 )
 
 @JsonClass(generateAdapter = true)

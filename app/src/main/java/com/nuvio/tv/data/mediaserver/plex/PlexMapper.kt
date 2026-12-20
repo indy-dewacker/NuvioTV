@@ -54,7 +54,6 @@ internal class PlexMapper(private val address: String, private val connectionId:
             logo = artwork(item.logo(), LOGO_WIDTH, LOGO_HEIGHT),
             description = item.summary,
             releaseInfo = item.year?.toString(),
-            imdbRating = item.rating(),
             genres = item.genres.mapNotNull { it.tag },
             released = item.originallyAvailableAt
         )
@@ -77,7 +76,6 @@ internal class PlexMapper(private val address: String, private val connectionId:
             logo = null,
             description = item.summary,
             releaseInfo = null,
-            imdbRating = null,
             genres = emptyList()
         )
         return ServerTitle(preview)
@@ -98,7 +96,6 @@ internal class PlexMapper(private val address: String, private val connectionId:
             description = item.summary,
             releaseInfo = item.year?.toString(),
             status = null,
-            imdbRating = item.rating(),
             genres = item.genres.mapNotNull { it.tag },
             runtime = item.duration?.takeIf { it > 0 }?.let { "${(it / 60_000L).coerceAtLeast(1)} min" },
             director = item.directors.mapNotNull { it.tag },

@@ -9,7 +9,6 @@ data class SavedLibraryItem(
     val background: String?,
     val description: String?,
     val releaseInfo: String?,
-    val imdbRating: Float?,
     val genres: List<String>,
     val addonBaseUrl: String?,
     val logo: String? = null,
@@ -27,7 +26,6 @@ data class SavedLibraryItem(
             logo = logo,
             description = description,
             releaseInfo = releaseInfo,
-            imdbRating = imdbRating,
             genres = genres
         )
     }

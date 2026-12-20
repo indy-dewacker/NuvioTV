@@ -2,7 +2,6 @@ package com.nuvio.tv.data.repository
 
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.dto.CatalogResponseDto
 import com.squareup.moshi.Moshi
@@ -38,14 +37,9 @@ class CatalogRepositoryMalformedEntryTest {
         val response = moshi.adapter(CatalogResponseDto::class.java).fromJson(payload)!!
         val api = mockk<AddonApi>()
         coEvery { api.getCatalog(any()) } returns Response.success(response)
-        val layoutPrefs = mockk<LayoutPreferenceDataStore> {
-            every { customPosterUrlPattern } returns flowOf("")
-            every { customPosterEnabledScreens } returns flowOf(com.nuvio.tv.core.poster.CustomPosterScreen.ALL)
-        }
         val repository = CatalogRepositoryImpl(
             context = mockk<Context>(relaxed = true),
             api = api,
-            layoutPreferenceDataStore = layoutPrefs,
             serverCatalog = mockk(relaxed = true)
         )
 

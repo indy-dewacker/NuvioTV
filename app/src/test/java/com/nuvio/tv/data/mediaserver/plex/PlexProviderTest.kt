@@ -81,7 +81,6 @@ class PlexProviderTest {
         assertEquals(120, page.totalCount)
         assertEquals(ServerItemRef("c1", "10").encode(), title.preview.id)
         assertEquals(listOf("Action"), title.preview.genres)
-        assertEquals(8.7f, title.preview.imdbRating)
         assertEquals(TrackingExternalIds(imdb = "tt0133093", tmdb = 603, tvdb = "169"), title.externalIds)
         val poster = title.preview.poster.orEmpty()
         assertTrue(poster.startsWith("http://192.168.1.20:32400/photo/:/transcode?"))

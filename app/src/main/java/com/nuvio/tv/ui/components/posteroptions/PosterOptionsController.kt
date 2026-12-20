@@ -326,7 +326,6 @@ private fun MetaPreview.toLibraryEntryInput(addonBaseUrl: String?): LibraryEntry
         logo = logo,
         description = description,
         releaseInfo = releaseInfo,
-        imdbRating = imdbRating,
         genres = genres,
         addonBaseUrl = addonBaseUrl
     )

@@ -2,7 +2,6 @@ package com.nuvio.tv.data.repository
 
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.dto.CatalogResponseDto
 import com.nuvio.tv.domain.model.CatalogDescriptor
@@ -29,11 +28,7 @@ class CatalogRepositoryTypeTest {
         val requestedUrls = mutableListOf<String>()
         val api = mockk<AddonApi>()
         coEvery { api.getCatalog(capture(requestedUrls)) } returns Response.success(response)
-        val preferences = mockk<LayoutPreferenceDataStore> {
-            every { customPosterUrlPattern } returns flowOf("")
-            every { customPosterEnabledScreens } returns flowOf(emptySet())
-        }
-        val repository = CatalogRepositoryImpl(mockk<Context>(relaxed = true), api, preferences, mockk(relaxed = true))
+        val repository = CatalogRepositoryImpl(mockk<Context>(relaxed = true), api, mockk(relaxed = true))
         val descriptor = CatalogDescriptor(ContentType.SERIES, "Series", "shows.123", "My shows")
         val first = repository.getCatalog(
             addonBaseUrl = "https://example.com",

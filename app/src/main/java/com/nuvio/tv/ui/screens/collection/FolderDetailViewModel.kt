@@ -239,7 +239,6 @@ class FolderDetailViewModel @Inject constructor(
                             logo = null,
                             description = null,
                             releaseInfo = " ",
-                            imdbRating = null,
                             genres = emptyList()
                         )
                     }
@@ -397,7 +396,6 @@ class FolderDetailViewModel @Inject constructor(
                             logo = null,
                             description = null,
                             releaseInfo = " ",
-                            imdbRating = null,
                             genres = emptyList()
                         )
                     }
@@ -602,8 +600,7 @@ class FolderDetailViewModel @Inject constructor(
                 skip = 0,
                 skipStep = skipStep,
                 extraArgs = extraArgs,
-                supportsSkip = supportsSkip,
-                posterScreen = com.nuvio.tv.core.poster.CustomPosterScreen.COLLECTIONS
+                supportsSkip = supportsSkip
             ).collect { result ->
                 when (result) {
                     is NetworkResult.Success -> {
@@ -682,8 +679,7 @@ class FolderDetailViewModel @Inject constructor(
                 skip = nextSkip,
                 skipStep = row.skipStep,
                 extraArgs = row.extraArgs,
-                supportsSkip = row.supportsSkip,
-                posterScreen = com.nuvio.tv.core.poster.CustomPosterScreen.COLLECTIONS
+                supportsSkip = row.supportsSkip
             ).collect { result ->
                 when (result) {
                     is NetworkResult.Success -> {

@@ -126,7 +126,6 @@ class CalendarPremieresTest {
         logo = null,
         description = null,
         releaseInfo = releaseInfo,
-        imdbRating = null,
         genres = emptyList(),
         addonBaseUrl = null,
         listKeys = listKeys,

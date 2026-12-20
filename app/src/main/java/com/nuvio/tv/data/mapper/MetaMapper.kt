@@ -18,7 +18,6 @@ fun MetaDto.toDomain(episodeLabel: String = "Episode"): Meta {
     val writersList = coerceStringList(writer).ifEmpty { coerceStringList(writers) }
         .ifEmpty { writerMembers.map { it.name } }
     val castList = coerceStringList(cast).ifEmpty { castMembers.map { it.name } }
-    val trailersList = mapTrailers(trailers, trailerStreams)
     val videoList = videos?.map { it.toDomain(episodeLabel) } ?: emptyList()
 
     return Meta(
@@ -37,7 +36,6 @@ fun MetaDto.toDomain(episodeLabel: String = "Episode"): Meta {
         description = description,
         releaseInfo = releaseInfo,
         status = status?.trim()?.takeIf { it.isNotBlank() },
-        imdbRating = imdbRating?.toFloatOrNull(),
         genres = genres ?: emptyList(),
         runtime = runtime,
         director = directors,
@@ -57,11 +55,8 @@ fun MetaDto.toDomain(episodeLabel: String = "Episode"): Meta {
         awards = awards,
         language = language,
         links = links?.mapNotNull { it.toDomain() } ?: emptyList(),
-        trailerYtIds = trailersList.mapNotNull { it.ytId }.distinct(),
-        trailerUrls = trailersList.mapNotNull { it.url }.distinct(),
         rawPosterUrl = rawPosterUrl,
         behaviorHints = mapBehaviorHints(behaviorHints),
-        trailers = trailersList,
         releaseDates = mapReleaseDates(appExtras?.releaseDates),
         hasPoster = hasPoster,
         hasBackground = hasBackground,

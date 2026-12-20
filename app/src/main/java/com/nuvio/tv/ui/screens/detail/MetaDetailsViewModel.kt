@@ -449,22 +449,6 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
-    private fun observeOverallRatingsVisibility() {
-        viewModelScope.launch {
-            layoutPreferenceDataStore.homeImdbRatingsVisibility
-                .distinctUntilChanged()
-                .collectLatest { visibility ->
-                    _uiState.update { state ->
-                        if (state.overallRatingsVisibility == visibility) {
-                            state
-                        } else {
-                            state.copy(overallRatingsVisibility = visibility)
-                        }
-                    }
-                }
-        }
-    }
-
     private fun observeShowFullReleaseDate() {
         viewModelScope.launch {
             layoutPreferenceDataStore.showFullReleaseDate
@@ -1597,7 +1581,6 @@ class MetaDetailsViewModel @Inject constructor(
             logo = logo,
             description = description,
             releaseInfo = releaseInfo,
-            imdbRating = imdbRating,
             genres = genres,
             addonBaseUrl = preferredAddonBaseUrl
         )

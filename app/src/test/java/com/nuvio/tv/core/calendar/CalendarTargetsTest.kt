@@ -238,7 +238,6 @@ class CalendarTargetsTest {
         logo = null,
         description = null,
         releaseInfo = null,
-        imdbRating = null,
         genres = emptyList(),
         addonBaseUrl = null,
         listKeys = setOfNotNull(status),

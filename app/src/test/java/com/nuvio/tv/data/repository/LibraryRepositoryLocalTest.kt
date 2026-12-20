@@ -72,7 +72,6 @@ class LibraryRepositoryLocalTest {
         background = null,
         description = null,
         releaseInfo = null,
-        imdbRating = null,
         genres = emptyList(),
         addonBaseUrl = null
     )

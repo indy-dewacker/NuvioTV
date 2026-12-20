@@ -748,7 +748,6 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
                                     logo = null,
                                     description = null,
                                     releaseInfo = " ",
-                                    imdbRating = null,
                                     genres = emptyList()
                                 )
                             }
