@@ -256,6 +256,25 @@ class LegacyServerDataPurgeTest {
     }
 
     @Test
+    fun `a failed step leaves the done flag unset so the next launch retries`() = runTest {
+        var done = false
+        var attempts = 0
+        val purge = LegacyServerDataPurge(
+            profileIds = { listOf(1) },
+            storeFor = { _, _ -> null },
+            wipeServerCredentials = { attempts++; if (attempts == 1) error("transient") },
+            wipeSyncClientIdentity = { identityWiped++ },
+            isDone = { done },
+            markDone = { done = true }
+        )
+        purge.purgeAll()
+        assertEquals(false, done)
+        purge.purgeAll()
+        assertEquals(2, attempts)
+        assertEquals(true, done)
+    }
+
+    @Test
     fun `a finished pass is not repeated`() = runTest {
         var done = false
         val purge = LegacyServerDataPurge(

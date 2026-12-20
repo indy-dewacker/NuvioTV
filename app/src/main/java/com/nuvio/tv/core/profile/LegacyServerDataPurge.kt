@@ -85,8 +85,13 @@ class LegacyServerDataPurge internal constructor(
         }
     }
 
+    // Set by a failed step; a failed pass leaves the done flag unset so the next launch retries.
+    @Volatile
+    private var failed = false
+
     suspend fun purgeAll() {
         if (isDone()) return
+        failed = false
         step("server credentials", wipeServerCredentials)
         step("sync client identity", wipeSyncClientIdentity)
         val ids = try {
@@ -94,11 +99,12 @@ class LegacyServerDataPurge internal constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            failed = true
             Log.w(TAG, "Cannot list profiles", e)
             emptyList()
         }
         ids.distinct().forEach { purgeProfile(it) }
-        step("done flag", markDone)
+        if (!failed) step("done flag", markDone)
     }
 
     private suspend fun purgeProfile(profileId: Int) {
@@ -127,6 +133,7 @@ class LegacyServerDataPurge internal constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            failed = true
             Log.w(TAG, "Skipped $feature for profile $profileId", e)
         }
     }
@@ -135,6 +142,7 @@ class LegacyServerDataPurge internal constructor(
         try {
             block()
         } catch (e: Exception) {
+            failed = true
             Log.w(TAG, "Skipped $name", e)
         }
     }
