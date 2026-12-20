@@ -39,6 +39,22 @@ class WatchProgressPreferencesStorageTest {
     }
 
     @Test
+    fun `a srv1 row is removed like any other row when the remote omits it`() = runTest {
+        val harness = harness(
+            mapOf(
+                "srv1:abc:1" to progress("srv1:abc:1", lastWatched = 1L),
+                "tt1234567" to progress("tt1234567", lastWatched = 1L)
+            )
+        )
+
+        harness.preferences.mergeRemoteEntries(
+            remoteEntries = mapOf("tt1234567" to progress("tt1234567", lastWatched = 2L))
+        )
+
+        assertEquals(setOf("tt1234567"), harness.preferences.getAllRawEntries().keys)
+    }
+
+    @Test
     fun `first save writes only the recent store`() = runTest {
         val harness = harness(emptyMap())
         harness.preferences.getAllRawEntries()

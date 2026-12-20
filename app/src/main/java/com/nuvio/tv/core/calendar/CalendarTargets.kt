@@ -1,6 +1,5 @@
 package com.nuvio.tv.core.calendar
 
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.domain.model.LibraryEntry
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
@@ -98,4 +97,4 @@ internal fun videoSeriesId(videoId: String): String? {
 private fun String.isEpisodic(): Boolean =
     equals("series", ignoreCase = true) || equals("tv", ignoreCase = true)
 
-private fun String.isTrackable(): Boolean = isNotBlank() && !ServerItemRef.isServerId(this)
+private fun String.isTrackable(): Boolean = isNotBlank()
