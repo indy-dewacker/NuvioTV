@@ -25,6 +25,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -184,13 +185,37 @@ class WatchProgressMetadataRetryTest {
     }
 
     @Test
-    fun `a stored poster is kept unchanged when hydrating`() = runBlocking {
-        val saved = hydrate(
-            progress = watchProgress("tt-stored", poster = "stored.jpg"),
-            meta = meta("tt-stored", poster = "addon.jpg")
+    fun `a stored poster is kept unchanged and never replaced by addon artwork`() = runBlocking {
+        val progress = watchProgress("tt-stored", poster = "stored.jpg")
+        val localProgress = MutableStateFlow(listOf(progress))
+        val profileManager = mockk<ProfileManager> {
+            every { activeProfileId } returns MutableStateFlow(1)
+        }
+        val progressPreferences = mockk<WatchProgressPreferences>(relaxed = true) {
+            every { observeAllProgress(1) } returns localProgress
+        }
+        val metaRepository = mockk<MetaRepository>(relaxed = true) {
+            every { getMetaFromPrimaryAddon(any(), "tt-stored") } returns
+                flowOf(NetworkResult.Success(meta("tt-stored", poster = "addon.jpg")))
+        }
+        val repository = WatchProgressRepositoryImpl(
+            watchProgressPreferences = progressPreferences,
+            watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
+            watchedItemsPreferences = mockk<WatchedItemsPreferences>(relaxed = true),
+            metaRepository = metaRepository,
+            profileManager = profileManager,
+            trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
+            trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
+            serverWatched = mockk(relaxed = true),
+            addonEventDispatcher = mockk(relaxed = true),
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()
         )
 
-        assertEquals("stored.jpg", saved.poster)
+        val emitted = withTimeout(5_000) { repository.allProgress.first() }
+        delay(200)
+
+        assertEquals("stored.jpg", emitted.single().poster)
+        io.mockk.coVerify(exactly = 0) { progressPreferences.saveProgress(any(), any()) }
     }
 
     private suspend fun hydrate(progress: WatchProgress, meta: Meta): WatchProgress {

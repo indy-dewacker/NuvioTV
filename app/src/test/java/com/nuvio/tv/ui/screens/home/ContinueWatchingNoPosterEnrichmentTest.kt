@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import android.text.format.DateFormat
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.addon.AddonRefreshSignal
 import com.nuvio.tv.core.calendar.CalendarRepository
@@ -13,6 +14,8 @@ import com.nuvio.tv.domain.model.EpisodeShuffle
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -35,12 +38,18 @@ class ContinueWatchingNoPosterEnrichmentTest {
     private val created = mutableListOf<HomeViewModel>()
 
     @Before
-    fun setUp() = Dispatchers.setMain(Dispatchers.Unconfined)
+    fun setUp() {
+        Dispatchers.setMain(Dispatchers.Unconfined)
+        // The android.jar stub returns null for the localized pattern, which the unaired label needs.
+        mockkStatic(DateFormat::class)
+        every { DateFormat.getBestDateTimePattern(any(), any()) } returns "d MMM y"
+    }
 
     @After
     fun tearDown() = runBlocking {
         created.forEach { it.viewModelScope.coroutineContext[Job]?.cancelAndJoin() }
         created.clear()
+        unmockkStatic(DateFormat::class)
         Dispatchers.resetMain()
     }
 
