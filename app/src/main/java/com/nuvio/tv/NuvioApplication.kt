@@ -30,11 +30,6 @@ import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.core.network.imageConnectivityChecker
 import com.nuvio.tv.data.anilist.AniListStartupDrain
 import com.nuvio.tv.data.local.ImagePerformancePreferences
-import com.nuvio.tv.data.mediaserver.ServerUserStateProjection
-import com.nuvio.tv.data.mediaserver.plex.PlexArtworkInterceptor
-import com.nuvio.tv.data.mediaserver.plex.PlexArtworkSigner
-import com.nuvio.tv.data.mediaserver.silo.SiloArtworkInterceptor
-import com.nuvio.tv.data.mediaserver.silo.SiloArtworkRefresher
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import dagger.hilt.android.HiltAndroidApp
 import okhttp3.OkHttpClient
@@ -48,9 +43,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var androidTvChannelSyncService: AndroidTvChannelSyncService
     @Inject lateinit var legacyServerDataPurge: LegacyServerDataPurge
     @Inject lateinit var imagePerformancePreferences: ImagePerformancePreferences
-    @Inject lateinit var serverUserStateProjection: ServerUserStateProjection
-    @Inject lateinit var plexArtworkSigner: PlexArtworkSigner
-    @Inject lateinit var siloArtworkRefresher: SiloArtworkRefresher
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     override fun onCreate() {
@@ -60,7 +52,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         aniListStartupDrain.start()
         androidTvChannelSyncService.start()
         legacyServerDataPurge.start()
-        serverUserStateProjection.start()
         // Load locale synchronously so it's available before Activity.attachBaseContext.
         // SharedPreferences reads are fast (cached in memory after first access).
         val tag = getSharedPreferences("app_locale", Context.MODE_PRIVATE)
@@ -82,9 +73,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                 .connectTimeout(4, TimeUnit.SECONDS)
                 .readTimeout(5, TimeUnit.SECONDS)
                 .callTimeout(8, TimeUnit.SECONDS)
-                .addInterceptor(PlexArtworkInterceptor { if (::plexArtworkSigner.isInitialized) plexArtworkSigner else null })
-                .addNetworkInterceptor(PlexArtworkInterceptor.Token { if (::plexArtworkSigner.isInitialized) plexArtworkSigner else null })
-                .addInterceptor(SiloArtworkInterceptor({ if (::siloArtworkRefresher.isInitialized) siloArtworkRefresher else null }))
                 .addInterceptor { chain ->
                     try {
                         chain.proceed(chain.request())

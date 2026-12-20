@@ -73321,8 +73321,6 @@ Lcom/nuvio/tv/data/remote/dto/TorboxCheckCachedRequestDto;
 Lcom/nuvio/tv/data/remote/dto/TorboxDeviceTokenRequestDto;
 Lcom/nuvio/tv/data/remote/dto/VideoDto;
 Lcom/nuvio/tv/data/remote/dto/VideoDtoJsonAdapter;
-Lcom/nuvio/tv/data/remote/ServerDiscoveryService;
-Lcom/nuvio/tv/data/remote/ServerDiscoveryService$Companion;
 Lcom/nuvio/tv/data/remote/supabase/AvatarCatalogItem;
 HSPLcom/nuvio/tv/data/remote/supabase/AvatarCatalogItem;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Z)V
 HSPLcom/nuvio/tv/data/remote/supabase/AvatarCatalogItem;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -125826,14 +125824,6 @@ SPLcom/nuvio/tv/data/remote/dto/StremioAddonsConfigDtoJsonAdapter;-><clinit>()V
 SPLcom/nuvio/tv/data/remote/dto/StremioAddonsConfigDtoJsonAdapter;-><init>(Lcom/squareup/moshi/Moshi;)V
 SPLcom/nuvio/tv/data/remote/dto/StremioAddonsConfigDtoJsonAdapter;->fromJson(Lcom/squareup/moshi/JsonReader;)Lcom/nuvio/tv/data/remote/dto/StremioAddonsConfigDto;
 SPLcom/nuvio/tv/data/remote/dto/StremioAddonsConfigDtoJsonAdapter;->fromJson(Lcom/squareup/moshi/JsonReader;)Ljava/lang/Object;
-SPLcom/nuvio/tv/data/remote/ServerDiscoveryService;-><clinit>()V
-SPLcom/nuvio/tv/data/remote/ServerDiscoveryService;-><init>()V
-HSPLcom/nuvio/tv/data/remote/ServerDiscoveryService;-><clinit>()V
-HSPLcom/nuvio/tv/data/remote/ServerDiscoveryService;-><init>()V
-SPLcom/nuvio/tv/data/remote/ServerDiscoveryService$Companion;-><init>()V
-SPLcom/nuvio/tv/data/remote/ServerDiscoveryService$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-HSPLcom/nuvio/tv/data/remote/ServerDiscoveryService$Companion;-><init>()V
-HSPLcom/nuvio/tv/data/remote/ServerDiscoveryService$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 SPLcom/nuvio/tv/data/remote/supabase/AvatarRepository;-><clinit>()V
 SPLcom/nuvio/tv/data/remote/supabase/AvatarRepository;-><init>(Lio/github/jan/supabase/postgrest/Postgrest;Lio/github/jan/supabase/storage/Storage;Lcom/nuvio/tv/domain/model/ServerConfiguration;Lcom/nuvio/tv/data/local/MemberCatalogStorage;Landroid/content/Context;)V
 SPLcom/nuvio/tv/data/remote/supabase/AvatarRepository;->$r8$lambda$fipsQSGZFwNkcNoHKsz3znSLdrE(Lkotlinx/serialization/json/JsonBuilder;)Lkotlin/Unit;
@@ -127301,10 +127291,8 @@ HSPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel_HiltModules_KeyMod
 SPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel_HiltModules$KeyModule;->provide()Z
 HSPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel_HiltModules$KeyModule;->provide()Z
 SPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel;-><clinit>()V
-SPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel;-><init>(Lcom/nuvio/tv/data/remote/ServerDiscoveryService;Lcom/nuvio/tv/data/local/ServerConfigurationStore;Lcom/nuvio/tv/core/auth/AuthManager;Lcom/nuvio/tv/core/runtime/AppRestarter;Landroid/content/Context;Lcom/nuvio/tv/domain/model/ServerConfiguration;)V
 SPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel;->getUiState()Lkotlinx/coroutines/flow/StateFlow;
 HSPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel;-><clinit>()V
-HSPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel;-><init>(Lcom/nuvio/tv/data/remote/ServerDiscoveryService;Lcom/nuvio/tv/data/local/ServerConfigurationStore;Lcom/nuvio/tv/core/auth/AuthManager;Lcom/nuvio/tv/core/runtime/AppRestarter;Landroid/content/Context;Lcom/nuvio/tv/domain/model/ServerConfiguration;)V
 HSPLcom/nuvio/tv/ui/screens/account/ServerConnectionViewModel;->getUiState()Lkotlinx/coroutines/flow/StateFlow;
 SPLcom/nuvio/tv/ui/screens/addon/AddonManagerViewModel_HiltModules_BindsModule_Binds_LazyMapKey;-><clinit>()V
 SPLcom/nuvio/tv/ui/screens/addon/AddonManagerViewModel_HiltModules_KeyModule_Provide_LazyMapKey;-><clinit>()V

@@ -2306,20 +2306,6 @@
     <string name="stream_error_fetch_failed">Det gick inte att hämta strömmar</string>
     <!-- Home: poster long-press list picker errors -->
     <!-- Profile selection: PIN overlay messages -->
-    <string name="servers_error_forbidden">Den här användaren saknar behörighet.</string>
-    <string name="servers_error_failed">Kunde inte ansluta till servern.</string>
-    <string name="servers_failure_auth">Logga in på servern igen via Inställningar.</string>
-    <string name="servers_failure_unreachable">Servern är inte tillgänglig.</string>
-    <string name="servers_failure_not_found">Det här innehållet är inte längre tillgängligt på servern.</string>
-    <string name="servers_failure_unsupported">Servern har inte stöd för det här innehållet.</string>
-    <string name="servers_failure_incomplete">Vi kontrollerar fortfarande serverns bibliotek. Försök igen om en stund.</string>
-    <string name="servers_failure_remote_playback">För att spela upp innehåll från den här Plex-servern utanför dess hemnätverk krävs Plex Pass eller Remote Watch Pass.</string>
-    <string name="servers_playback_failed">Kunde inte starta uppspelningen från servern.</string>
-    <string name="servers_play_method_direct_play">Direktuppspelning</string>
-    <string name="servers_play_method_direct_stream">Direktströmning</string>
-    <string name="servers_play_method_transcode">Omkodning</string>
-    <string name="servers_watched_failed">Det gick inte att uppdatera visningsstatusen på servern.</string>
-    <string name="servers_resume_row">Fortsätt titta</string>
     <string name="home_empty_no_sources_title">Inga innehållskällor</string>
 
     <!-- audio_sync_strings.xml -->
