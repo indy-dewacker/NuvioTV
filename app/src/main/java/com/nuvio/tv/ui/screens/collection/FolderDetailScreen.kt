@@ -135,30 +135,14 @@ fun FolderDetailScreen(
         { item -> uiState.movieWatchedStatus[com.nuvio.tv.ui.screens.home.homeItemStatusKey(item.id, item.apiType)] == true }
     }
 
-    // Kept as State down to ModernHomeContent, like ModernHomeRoute: reading the values here would
-    // recompose the whole folder screen on every enrichment update.
-    val enrichingItemId = viewModel.enrichingItemId.collectAsStateWithLifecycle()
-    val enrichedPreviews = viewModel.enrichedPreviews.collectAsStateWithLifecycle()
-    val failedEnrichmentIds = viewModel.failedEnrichmentIds.collectAsStateWithLifecycle()
-    val trailerPreviewUrls by viewModel.trailerPreviewUrls.collectAsStateWithLifecycle()
-    val trailerPreviewAudioUrls by viewModel.trailerPreviewAudioUrls.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
-    val onNavigateToDetailWithTrailer = remember(onNavigateToDetail, viewModel) {
-        { itemId: String, itemType: String, addonBaseUrl: String ->
-            viewModel.beginTrailerHandoff(itemId)
-            onNavigateToDetail(itemId, itemType, addonBaseUrl)
-        }
-    }
 
     if (uiState.viewMode == FolderViewMode.FOLLOW_LAYOUT) {
         FollowLayoutContent(
             uiState = uiState,
             focusState = followLayoutFocusState,
             tabFocusState = tabFocusStates[uiState.selectedTabIndex] ?: FolderDetailGridFocusState(),
-            enrichingItemId = enrichingItemId,
-            enrichedPreviews = enrichedPreviews,
-            failedEnrichmentIds = failedEnrichmentIds,
-            onNavigateToDetail = onNavigateToDetailWithTrailer,
+            onNavigateToDetail = onNavigateToDetail,
             onLoadMoreCatalog = viewModel::loadMoreForCatalog,
             onSelectTab = viewModel::selectTab,
             onLoadMoreForSelectedTab = { viewModel.loadMoreItems(viewModel.uiState.value.selectedTabIndex) },
@@ -173,14 +157,6 @@ fun FolderDetailScreen(
                     focusedItemKey = focusedItemKey
                 )
             },
-            onItemFocus = viewModel::onItemFocused,
-            onPreloadAdjacentItem = viewModel::preloadAdjacentItem,
-            onCatalogItemLongPress = { item, addonBaseUrl ->
-                viewModel.posterOptions.show(item, addonBaseUrl)
-            },
-            trailerPreviewUrls = trailerPreviewUrls,
-            trailerPreviewAudioUrls = trailerPreviewAudioUrls,
-            onRequestTrailerPreview = viewModel::requestTrailerPreview,
             scrollToTopTrigger = scrollToTopTrigger
         )
     } else {
@@ -205,9 +181,6 @@ fun FolderDetailScreen(
                             verticalScrollOffset = verticalOffset,
                             focusedItemKey = focusedItemKey
                         )
-                    },
-                    onItemLongPress = { item, addonBaseUrl ->
-                        viewModel.posterOptions.show(item, addonBaseUrl)
                     }
                 )
                 FolderViewMode.ROWS -> {
@@ -221,25 +194,12 @@ fun FolderDetailScreen(
                         onSaveFocusState = { vi, vo, rk, ikm, m, ma, ri, ii ->
                             viewModel.saveRowsFocusState(vi, vo, rk, ikm, m, ma, ri, ii)
                         },
-                        onItemFocus = viewModel::onItemFocused,
-                        onItemLongPress = { item, addonBaseUrl ->
-                            viewModel.posterOptions.show(item, addonBaseUrl)
-                        }
                     )
                 }
                 FolderViewMode.FOLLOW_LAYOUT -> {} // handled above
             }
         }
     }
-
-    val posterOptionsState by viewModel.posterOptions.state.collectAsStateWithLifecycle()
-    com.nuvio.tv.ui.components.posteroptions.PosterOptionsHost(
-        state = posterOptionsState,
-        controller = viewModel.posterOptions,
-        onNavigateToDetail = { id, type, addonBaseUrl ->
-            onNavigateToDetail(id, type, addonBaseUrl)
-        }
-    )
 }
 
 @Composable
@@ -630,11 +590,7 @@ private fun RowsContent(
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     focusedPosterBackdropExpandEnabled: Boolean = false,
-    focusedPosterBackdropExpandDelaySeconds: Int = 3,
-    focusedPosterBackdropTrailerEnabled: Boolean = false,
-    focusedPosterBackdropTrailerMuted: Boolean = true,
-    trailerPreviewUrls: Map<String, String> = emptyMap(),
-    trailerPreviewAudioUrls: Map<String, String> = emptyMap()
+    focusedPosterBackdropExpandDelaySeconds: Int = 3
 ) {
     val sourceTabs = uiState.tabs.filter { tab ->
         if (tab.isAllTab) return@filter false
@@ -879,10 +835,6 @@ private fun RowsContent(
                             posterCardStyle = posterCardStyle,
                             focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,
                             focusedPosterBackdropExpandDelaySeconds = focusedPosterBackdropExpandDelaySeconds,
-                            focusedPosterBackdropTrailerEnabled = focusedPosterBackdropTrailerEnabled,
-                            focusedPosterBackdropTrailerMuted = focusedPosterBackdropTrailerMuted,
-                            trailerPreviewUrls = trailerPreviewUrls,
-                            trailerPreviewAudioUrls = trailerPreviewAudioUrls,
                             onSeeAll = {
                                 onLoadMoreCatalog(
                                     catalogRow.catalogId,
@@ -926,9 +878,6 @@ private fun FollowLayoutContent(
     uiState: FolderDetailUiState,
     focusState: HomeScreenFocusState,
     tabFocusState: FolderDetailGridFocusState = FolderDetailGridFocusState(),
-    enrichingItemId: State<String?>,
-    enrichedPreviews: State<Map<String, MetaPreview>>,
-    failedEnrichmentIds: State<Set<String>>,
     onNavigateToDetail: (String, String, String) -> Unit,
     onLoadMoreCatalog: (String, String, String) -> Unit = { _, _, _ -> },
     onSelectTab: (Int) -> Unit = {},
@@ -938,9 +887,6 @@ private fun FollowLayoutContent(
     onItemFocus: (MetaPreview) -> Unit = {},
     onPreloadAdjacentItem: (MetaPreview) -> Unit = {},
     onCatalogItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
-    trailerPreviewUrls: Map<String, String> = emptyMap(),
-    trailerPreviewAudioUrls: Map<String, String> = emptyMap(),
-    onRequestTrailerPreview: (String, String, String?, String) -> Unit = { _, _, _, _ -> },
     scrollToTopTrigger: Int = 0
 ) {
     val homeState = uiState.followLayoutHomeState
@@ -1012,11 +958,7 @@ private fun FollowLayoutContent(
                     onItemLongPress = onCatalogItemLongPress,
                     posterCardStyle = classicPosterCardStyle,
                     focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,
-                    focusedPosterBackdropExpandDelaySeconds = homeState.focusedPosterBackdropExpandDelaySeconds,
-                    focusedPosterBackdropTrailerEnabled = homeState.focusedPosterBackdropTrailerEnabled,
-                    focusedPosterBackdropTrailerMuted = homeState.focusedPosterBackdropTrailerMuted,
-                    trailerPreviewUrls = trailerPreviewUrls,
-                    trailerPreviewAudioUrls = trailerPreviewAudioUrls
+                    focusedPosterBackdropExpandDelaySeconds = homeState.focusedPosterBackdropExpandDelaySeconds
                 )
             }
         }
@@ -1039,14 +981,8 @@ private fun FollowLayoutContent(
             uiState = homeState,
             modernPresentation = homeState.modernHomePresentation,
             focusState = focusState,
-            enrichingItemId = enrichingItemId,
-            enrichedPreviews = enrichedPreviews,
-            failedEnrichmentIds = failedEnrichmentIds,
-            trailerPreviewUrls = trailerPreviewUrls,
-            trailerPreviewAudioUrls = trailerPreviewAudioUrls,
             onNavigateToDetail = onNavigateToDetail,
             onContinueWatchingClick = noOpCwClick,
-            onRequestTrailerPreview = onRequestTrailerPreview,
             onLoadMoreCatalog = onLoadMoreCatalog,
             onRemoveContinueWatching = noOpRemoveCw,
             isCatalogItemWatched = isItemWatched,

@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.library
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.core.poster.withCustomPosterUrls
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.LibraryPreferences
 import com.nuvio.tv.domain.model.LibraryEntry
@@ -87,9 +86,6 @@ data class LibraryUiState(
     val isSyncing: Boolean = false,
     val errorMessage: String? = null,
     val transientMessage: String? = null,
-    val customPosterUrlPattern: String = "",
-    val customPosterEnabledScreens: Set<com.nuvio.tv.core.poster.CustomPosterScreen> =
-        com.nuvio.tv.core.poster.CustomPosterScreen.ALL
 )
 
 @HiltViewModel
@@ -101,7 +97,6 @@ class LibraryViewModel @Inject constructor(
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     private val profileManager: com.nuvio.tv.core.profile.ProfileManager,
-    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -116,7 +111,6 @@ class LibraryViewModel @Inject constructor(
     private var selectedSortOverride: Pair<Int, LibrarySortOption>? = null
 
     init {
-        posterOptions.bind(viewModelScope)
         observeLayoutPreferences()
         observeLibraryData()
         viewModelScope.launch {
@@ -288,26 +282,6 @@ class LibraryViewModel @Inject constructor(
                 }
             }
         }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.customPosterUrlPattern
-                .distinctUntilChanged()
-                .collectLatest { pattern ->
-                    _uiState.update { current ->
-                        if (current.customPosterUrlPattern == pattern) current
-                        else current.copy(customPosterUrlPattern = pattern).withVisibleItems()
-                    }
-                }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.customPosterEnabledScreens
-                .distinctUntilChanged()
-                .collectLatest { screens ->
-                    _uiState.update { current ->
-                        if (current.customPosterEnabledScreens == screens) current
-                        else current.copy(customPosterEnabledScreens = screens).withVisibleItems()
-                    }
-                }
-        }
     }
 
     private data class DataBundle(
@@ -469,9 +443,7 @@ class LibraryViewModel @Inject constructor(
         val validYear = selectedYear?.takeIf { y -> yearOptions.any { it.key == y } }
 
         return copy(
-            visibleItems = sorted.withCustomPosterUrls(
-                com.nuvio.tv.core.poster.patternForScreen(customPosterUrlPattern, com.nuvio.tv.core.poster.CustomPosterScreen.LIBRARY, customPosterEnabledScreens)
-            ),
+            visibleItems = sorted,
             availableTypeTabs = typeTabsWithCounts,
             availableGenres = genreOptions,
             availableYears = yearOptions,

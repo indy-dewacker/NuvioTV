@@ -10,7 +10,6 @@ import com.nuvio.tv.data.mediaserver.ServerWatchMark
 import com.nuvio.tv.data.mediaserver.ServerWatched
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.RoutedTrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
 import com.nuvio.tv.core.tracking.TrackingHistoryWriter
@@ -80,7 +79,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
     private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
     private val watchedItemsPreferences: WatchedItemsPreferences,
     private val metaRepository: MetaRepository,
-    private val tmdbService: TmdbService,
     private val profileManager: com.nuvio.tv.core.profile.ProfileManager,
     private val trackingProgressProviders: TrackingProgressProviderRegistry,
     private val trackingHistoryWriters: TrackingHistoryWriterRegistry,
@@ -1053,15 +1051,8 @@ class WatchProgressRepositoryImpl @Inject constructor(
                     ?: episodeRuntimeMs.takeIf { it > 0 }
                     ?: metadata.runtimeMs
 
-                // If addon returned no backdrop or poster, fall back to TMDB
-                var backdropToSave = progress.backdrop ?: metadata.backdrop
-                var posterToSave = progress.poster ?: metadata.poster
-                if (backdropToSave == null && posterToSave == null) {
-                    val tmdbImages = tmdbService.fetchImdbImages(progress.contentId, progress.contentType)
-                    if (profileManager.activeProfileId.value != profileId) return@forEach
-                    backdropToSave = tmdbImages?.backdropUrl
-                    posterToSave = tmdbImages?.posterUrl
-                }
+                val backdropToSave = progress.backdrop ?: metadata.backdrop
+                val posterToSave = progress.poster ?: metadata.poster
 
                 val hasNewData = posterToSave != null || backdropToSave != null
                     || metadata.logo != null || durationMs > 0

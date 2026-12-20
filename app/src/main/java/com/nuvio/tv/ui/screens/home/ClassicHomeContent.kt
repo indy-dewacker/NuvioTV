@@ -64,7 +64,6 @@ import com.nuvio.tv.ui.components.CatalogRowSection
 import com.nuvio.tv.ui.components.CollectionRowSection
 import com.nuvio.tv.ui.components.ContinueWatchingSection
 import com.nuvio.tv.ui.components.LocalLandscapePosterMode
-import com.nuvio.tv.core.poster.withCustomPosterUrls
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.ui.components.HeroCarousel
 import com.nuvio.tv.ui.components.HeroCarouselBackdrop
@@ -92,8 +91,6 @@ fun ClassicHomeContent(
     uiState: HomeUiState,
     posterCardStyle: PosterCardStyle,
     focusState: HomeScreenFocusState,
-    trailerPreviewUrls: Map<String, String>,
-    trailerPreviewAudioUrls: Map<String, String>,
     onNavigateToDetail: (String, String, String) -> Unit,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = {},
@@ -105,7 +102,6 @@ fun ClassicHomeContent(
     onMarkContinueWatchingWatched: (ContinueWatchingItem) -> Unit = {},
     isCatalogItemWatched: (MetaPreview) -> Boolean = { false },
     onCatalogItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
-    onRequestTrailerPreview: (MetaPreview) -> Unit,
     onItemFocus: (MetaPreview) -> Unit = {},
     catalogSeeAllLabel: String? = null,
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
@@ -363,39 +359,17 @@ fun ClassicHomeContent(
     val isFastScrollingState = remember { mutableStateOf(false) }
     var isFastScrolling by isFastScrollingState
 
-    // Stabilize map references to avoid recomposing every row when a single trailer URL changes.
-    val stableTrailerPreviewUrls = remember { androidx.compose.runtime.mutableStateOf(trailerPreviewUrls) }
-        .apply { value = trailerPreviewUrls }
-    val stableTrailerPreviewAudioUrls = remember { androidx.compose.runtime.mutableStateOf(trailerPreviewAudioUrls) }
-        .apply { value = trailerPreviewAudioUrls }
     var focusedArtwork by remember { mutableStateOf<ClassicFocusArtwork?>(null) }
     var activeHeroItem by remember(uiState.heroItems.firstOrNull()?.id) {
         mutableStateOf(uiState.heroItems.firstOrNull())
     }
     val savedHeroIndex = rememberSaveable { mutableIntStateOf(0) }
     val latestOnItemFocus by rememberUpdatedState(onItemFocus)
-    val latestOnRequestTrailerPreview by rememberUpdatedState(onRequestTrailerPreview)
 
-    // Track focused catalog item for trailer preview requests (mirrors ModernHomeContent behavior).
-    var focusedCatalogItem by remember { mutableStateOf<MetaPreview?>(null) }
-    LaunchedEffect(uiState.focusedPosterBackdropTrailerEnabled) {
-        if (!uiState.focusedPosterBackdropTrailerEnabled) return@LaunchedEffect
-        snapshotFlow { focusedCatalogItem }.collectLatest { item ->
-            if (item == null) return@collectLatest
-            if (stableTrailerPreviewUrls.value.containsKey(item.id)) return@collectLatest
-            delay(150)
-            if (focusedCatalogItem?.id != item.id) return@collectLatest
-            latestOnRequestTrailerPreview(item)
-        }
-    }
-
-    val handleMetaFocus: (MetaPreview) -> Unit = remember(uiState.classicFocusGradientEnabled, uiState.focusedPosterBackdropExpandEnabled, uiState.focusedPosterBackdropTrailerEnabled, globalLandscape) {
+    val handleMetaFocus: (MetaPreview) -> Unit = remember(uiState.classicFocusGradientEnabled, uiState.focusedPosterBackdropExpandEnabled, globalLandscape) {
         { item ->
             if (uiState.classicFocusGradientEnabled) {
                 focusedArtwork = item.toClassicFocusArtwork(uiState.focusedPosterBackdropExpandEnabled, useLandscape = globalLandscape)
-            }
-            if (uiState.focusedPosterBackdropTrailerEnabled) {
-                focusedCatalogItem = item
             }
             latestOnItemFocus(item)
         }
@@ -596,7 +570,6 @@ fun ClassicHomeContent(
                 HeroCarousel(
                     items = uiState.heroItems.asStable(),
                     focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
-                    showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
                     descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                     onActiveItemChanged = { item ->
                         activeHeroItem = item
@@ -627,15 +600,7 @@ fun ClassicHomeContent(
                     }
                 }
                 ContinueWatchingSection(
-                    items = remember(
-                        uiState.continueWatchingItems,
-                        uiState.customPosterUrlPattern,
-                        uiState.customPosterEnabledScreens,
-                    ) {
-                        uiState.continueWatchingItems.withCustomPosterUrls(
-                            com.nuvio.tv.core.poster.patternForScreen(uiState.customPosterUrlPattern, com.nuvio.tv.core.poster.CustomPosterScreen.CONTINUE_WATCHING, uiState.customPosterEnabledScreens)
-                        )
-                    },
+                    items = uiState.continueWatchingItems,
                     onItemClick = { item ->
                         onContinueWatchingClick(item)
                     },
@@ -714,15 +679,7 @@ fun ClassicHomeContent(
                     }
                 }
                 ContinueWatchingSection(
-                    items = remember(
-                        uiState.upcomingItems,
-                        uiState.customPosterUrlPattern,
-                        uiState.customPosterEnabledScreens,
-                    ) {
-                        uiState.upcomingItems.withCustomPosterUrls(
-                            com.nuvio.tv.core.poster.patternForScreen(uiState.customPosterUrlPattern, com.nuvio.tv.core.poster.CustomPosterScreen.CONTINUE_WATCHING, uiState.customPosterEnabledScreens)
-                        )
-                    },
+                    items = uiState.upcomingItems,
                     title = stringResource(R.string.upcoming_section_title),
                     onItemClick = { item ->
                         onContinueWatchingClick(item)
@@ -853,17 +810,11 @@ fun ClassicHomeContent(
                         catalogRow = catalogRow,
                         posterCardStyle = classicCatalogPosterCardStyle,
                         showPosterLabels = uiState.posterLabelsEnabled,
-                        showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
                         showAddonName = uiState.catalogAddonNameEnabled,
                         showCatalogTypeSuffix = uiState.catalogTypeSuffixEnabled,
                         focusedPosterBackdropExpandEnabled = uiState.focusedPosterBackdropExpandEnabled,
                         focusedPosterBackdropExpandDelaySeconds = uiState.focusedPosterBackdropExpandDelaySeconds,
-                        focusedPosterBackdropTrailerEnabled = uiState.focusedPosterBackdropTrailerEnabled,
-                        focusedPosterBackdropTrailerMuted = uiState.focusedPosterBackdropTrailerMuted,
                         descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
-                        trailerPreviewUrls = stableTrailerPreviewUrls.value,
-                        trailerPreviewAudioUrls = stableTrailerPreviewAudioUrls.value,
-                        onRequestTrailerPreview = onRequestTrailerPreview,
                         onItemFocus = handleMetaFocus,
                         isItemWatched = isCatalogItemWatched,
                         onItemLongPress = onCatalogItemLongPress,

@@ -91,7 +91,6 @@
     <string name="web_import_error_invalid_tile_shape">Koleksi \"{collection}\", folder \"{folder}\": tileShape \"{shape}\" tidak valid</string>
     <string name="web_import_error_source_invalid_format">Koleksi \"{collection}\", folder \"{folder}\", sumber {index}: format tidak valid</string>
     <string name="web_import_error_source_missing_addon_fields">Koleksi \"{collection}\", folder \"{folder}\", sumber {index}: kolom wajib tidak ada (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Koleksi \"{collection}\", folder \"{folder}\", sumber {index}: tipe sumber TMDB tidak ada</string>
     <string name="web_import_success">Berhasil mengimpor {count} koleksi. Periksa dan tekan Simpan Perubahan untuk menerapkan.</string>
     <string name="web_import_invalid_json">JSON tidak valid</string>
 
@@ -184,9 +183,6 @@
     <string name="hero_remove_from_library">Hapus dari pustaka</string>
     <string name="hero_mark_watched">Tandai sudah ditonton</string>
     <string name="hero_mark_unwatched">Tandai belum ditonton</string>
-    <string name="hero_play_trailer">Putar trailer</string>
-    <string name="hero_press_back_trailer">Tekan kembali untuk keluar dari trailer</string>
-    <string name="cd_rating">Rating</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">Musim %1$d</string>
@@ -209,7 +205,6 @@
     <string name="detail_removed_from_library">Dihapus dari pustaka</string>
     <string name="detail_episode_marked_watched">Episode ditandai sudah ditonton</string>
     <string name="detail_episode_marked_unwatched">Episode ditandai belum ditonton</string>
-    <string name="detail_lists_updated">Daftar diperbarui</string>
     <string name="detail_movie_marked_watched">Ditandai sudah ditonton</string>
     <string name="detail_movie_marked_unwatched">Ditandai belum ditonton</string>
     <string name="detail_all_episodes_watched">Semua episode sudah ditonton</string>
@@ -226,44 +221,6 @@
     <string name="detail_btn_play_episode">Putar M%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Lanjutkan M%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Berikutnya M%1$d E%2$d</string>
-    <string name="detail_tab_cast">Pencipta dan Pemeran</string>
-    <string name="cast_role_creator">Pencipta</string>
-    <string name="cast_role_director">Sutradara</string>
-    <string name="cast_role_writer">Penulis</string>
-    <string name="detail_tab_ratings">Rating</string>
-    <string name="detail_tab_more_like_this">Yang Serupa</string>
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Disediakan oleh TMDB</string>
-    <string name="detail_section_network">Jaringan</string>
-    <string name="detail_section_production">Produksi</string>
-    <string name="detail_trailer_loading">Memuat trailer...</string>
-    <string name="detail_trailer_error">Tidak dapat memuat trailer saat ini.</string>
-    <string name="tmdb_entity_kind_company">Perusahaan Produksi</string>
-    <string name="tmdb_entity_kind_network">Jaringan</string>
-    <string name="tmdb_entity_rail_popular">Populer</string>
-    <string name="tmdb_entity_rail_top_rated">Rating Tertinggi</string>
-    <string name="tmdb_entity_rail_recent">Terbaru</string>
-    <string name="tmdb_entity_rail_most_voted">Vote Terbanyak</string>
-    <string name="collections_editor_tmdb_watch_region">Wilayah Tayang</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Kode negara ISO 3166-1 dimana judul dapat ditonton. Contoh: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Pintasan Wilayah Tayang</string>
-    <string name="collections_editor_tmdb_watch_providers">ID Penyedia Layanan</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Gunakan ID penyedia layanan dari TMDB. Pisahkan beberapa ID dengan koma untuk fungsi DAN, atau garis tegak untuk fungsi ATAU.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Pintasan Penyedia Layanan</string>
-    <string name="tmdb_error_load_source">Tidak dapat memuat sumber TMDB</string>
-    <string name="tmdb_error_list_not_found">Daftar TMDB tidak ditemukan</string>
-    <string name="tmdb_error_collection_not_found">Koleksi TMDB tidak ditemukan</string>
-    <string name="tmdb_error_company_not_found">Perusahaan TMDB tidak ditemukan</string>
-    <string name="tmdb_error_network_not_found">Jaringan TMDB tidak ditemukan</string>
-    <string name="tmdb_error_person_not_found">Orang TMDB tidak ditemukan</string>
-    <string name="tmdb_error_missing_list_id">ID daftar TMDB tidak ada</string>
-    <string name="tmdb_error_missing_collection_id">ID koleksi TMDB tidak ada</string>
-    <string name="tmdb_error_missing_person_id">ID orang TMDB tidak ada</string>
-    <string name="tmdb_error_person_credits_not_found">Kredit orang TMDB tidak ditemukan</string>
-    <string name="tmdb_error_discover_no_data">Penemuan TMDB tidak memperoleh data</string>
-    <string name="tmdb_entity_empty_title">Tidak ada judul ditemukan</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB saat ini tidak memiliki judul yang bisa dijelajahi untuk pilihan ini.</string>
     <string name="episodes_unavailable">Tidak Tersedia</string>
     <!-- Status labels for series -->
     <string name="series_status_ended">Tamat</string>
@@ -285,8 +242,6 @@
     <string name="movie_status_rumored">Desas-desus</string>
     <string name="movie_status_in_production">Dalam Produksi</string>
     <string name="movie_status_post_production">Pasca Produksi</string>
-    <string name="detail_lists_fallback">Daftar</string>
-    <string name="detail_lists_subtitle">Pilih daftar yang harus menyertakan judul ini.</string>
     <string name="action_save">Simpan</string>
     <string name="action_saving">Menyimpan…</string>
 
@@ -338,12 +293,8 @@
     <string name="licenses_attributions_section_playback">LISENSI PEMUTARAN ANDROID</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Kode sumber dan ketentuan lisensi tersedia di repositori proyek. Dilisensikan di bawah GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio menggunakan API TMDB untuk metadata film dan TV, poster dan latar belakang, trailer, pemeran, detail produksi, koleksi, dan rekomendasi. Produk ini menggunakan API TMDB namun tidak didukung atau disertifikasi oleh TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio menggunakan API IntroDB untuk cap waktu intro, rekap, kredit, dan pratinjau dari komunitas yang digunakan oleh kontrol lewati. Nuvio tidak berafiliasi dengan atau didukung oleh IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">Dataset Non-Komersial IMDb</string>
-    <string name="licenses_attributions_imdb_body">Nuvio menggunakan Dataset Non-Komersial IMDb, termasuk title.ratings.tsv.gz, untuk rating dan jumlah suara IMDb. Informasi atas izin IMDb (https://www.imdb.com). Digunakan dengan izin. Data IMDb untuk penggunaan pribadi dan non-komersial sesuai ketentuan IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Digunakan sebagai mesin pemutaran Android. Dilisensikan di bawah Apache License, Versi 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -424,7 +375,6 @@
     <string name="advanced_remember_last_profile_subtitle">Ingat profil terakhir yang dipilih saat startup</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_integrations_section">Integrasi</string>
-    <string name="settings_tmdb_subtitle">Kontrol pengayaan metadata</string>
     <string name="settings_animeskip_subtitle">Cap waktu lewati intro/outro anime</string>
 
     <!-- PlaybackSettingsScreen -->
@@ -492,10 +442,6 @@
     <string name="playback_engine_mvplayer_desc">Menggunakan libmpv dengan kontrol OSD Nuvio. Eksperimental.</string>
 
     <!-- PlaybackAudioSettings -->
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Putar Otomatis Trailer</string>
-    <string name="audio_autoplay_trailers_sub">Putar trailer secara otomatis di layar detail setelah periode tidak aktif</string>
-    <string name="audio_trailer_delay">Jeda Trailer</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Bawaan (file media)</string>
     <string name="audio_lang_device">Bahasa perangkat</string>
@@ -681,8 +627,6 @@
     <string name="layout_cw_sort_default_desc">Urutkan semua item berdasarkan terbaru</string>
     <string name="layout_cw_sort_streaming">Gaya Streaming</string>
     <string name="layout_cw_sort_streaming_desc">Item yang sudah dirilis lebih dulu, yang akan datang di akhir</string>
-    <string name="layout_trailer_button">Tampilkan Tombol Trailer</string>
-    <string name="layout_trailer_button_sub">Tampilkan tombol trailer di halaman detail (hanya saat trailer tersedia).</string>
     <string name="layout_prefer_external_meta">Utamakan meta dari addon eksternal</string>
     <string name="layout_prefer_external_meta_sub">Gunakan metadata dari addon eksternal alih-alih addon katalog.</string>
     <string name="layout_show_full_release_date">Tampilkan tanggal rilis lengkap</string>
@@ -693,21 +637,10 @@
     <string name="layout_expand_poster_sub">Perluas poster terfokus setelah jeda diam.</string>
     <string name="layout_expand_delay">Jeda Perluasan Backdrop</string>
     <string name="layout_expand_delay_sub">Berapa lama menunggu sebelum memperluas kartu terfokus.</string>
-    <string name="layout_autoplay_trailer">Putar Otomatis Trailer</string>
-    <string name="layout_autoplay_trailer_expanded">Putar Otomatis Trailer di Kartu Diperluas</string>
-    <string name="layout_autoplay_trailer_sub">Putar pratinjau trailer untuk konten terfokus saat tersedia.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Putar trailer di dalam backdrop yang diperluas saat tersedia.</string>
-    <string name="layout_trailer_muted">Putar Trailer Dibisukan</string>
-    <string name="layout_trailer_muted_sub_preview">Bisukan audio trailer saat pratinjau putar otomatis.</string>
-    <string name="layout_trailer_muted_sub_expanded">Bisukan audio trailer di kartu yang diperluas.</string>
     <string name="layout_section_card_style">Kartu Poster</string>
     <string name="layout_section_card_style_desc">Sesuaikan lebar kartu dan radius sudut.</string>
     <string name="layout_open">Buka</string>
     <string name="layout_closed">Tutup</string>
-    <string name="layout_trailer_location">Lokasi Pemutaran Trailer Modern</string>
-    <string name="layout_trailer_location_sub">Pilih di mana pratinjau trailer diputar di Beranda Modern.</string>
-    <string name="layout_trailer_expanded_card">Kartu Diperluas</string>
-    <string name="layout_trailer_hero_media">Media Hero</string>
     <string name="layout_preset_compact">Kompak</string>
     <string name="layout_preset_dense">Padat</string>
     <string name="layout_preset_standard">Standar</string>
@@ -744,38 +677,7 @@
     <string name="action_clear">Hapus</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_title">Pengayaan TMDB</string>
-    <string name="tmdb_subtitle">Pilih bidang metadata mana yang harus berasal dari TMDB</string>
-    <string name="tmdb_enable_title">Aktifkan Pengayaan TMDB</string>
-    <string name="tmdb_enable_subtitle">Gunakan TMDB sebagai sumber metadata untuk meningkatkan data addon</string>
-    <string name="tmdb_modern_home_title">Aktifkan di Beranda Modern</string>
-    <string name="tmdb_modern_home_subtitle">Terapkan juga pengayaan TMDB ke hero Beranda Modern dan kartu terfokus</string>
-    <string name="tmdb_enrich_continue_watching_title">Perkaya Lanjutkan Menonton</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Terapkan pengayaan TMDB ke item Lanjutkan Menonton</string>
-    <string name="tmdb_language_title">Bahasa</string>
-    <string name="tmdb_language_subtitle">Bahasa metadata TMDB untuk judul, logo, dan bidang yang diaktifkan</string>
-    <string name="tmdb_artwork_title">Gambar Visual</string>
-    <string name="tmdb_artwork_subtitle">Gambar logo dan backdrop dari TMDB</string>
-    <string name="tmdb_basic_info_title">Info Dasar</string>
-    <string name="tmdb_basic_info_subtitle">Deskripsi, genre, dan rating dari TMDB</string>
-    <string name="tmdb_details_title">Detail</string>
-    <string name="tmdb_details_subtitle">Durasi, status, negara, dan bahasa dari TMDB</string>
-    <string name="tmdb_credits_title">Kredit</string>
-    <string name="tmdb_credits_subtitle">Pemeran dengan foto, sutradara, dan penulis dari TMDB</string>
-    <string name="tmdb_productions_title">Produksi</string>
-    <string name="tmdb_productions_subtitle">Perusahaan produksi dari TMDB</string>
-    <string name="tmdb_networks_title">Jaringan</string>
-    <string name="tmdb_networks_subtitle">Jaringan dengan logo dari TMDB</string>
-    <string name="tmdb_episodes_title">Episode</string>
-    <string name="tmdb_episodes_subtitle">Judul episode, ringkasan, thumbnail, dan durasi dari TMDB</string>
-    <string name="tmdb_trailers_title">Trailer</string>
-    <string name="tmdb_trailers_subtitle">Kandidat trailer dari video TMDB untuk bagian trailer detail</string>
-    <string name="tmdb_more_like_this_title">Yang Serupa</string>
-    <string name="tmdb_more_like_this_subtitle">Backdrop rekomendasi TMDB di halaman detail</string>
-    <string name="tmdb_collections_title">Koleksi</string>
-    <string name="tmdb_collections_subtitle">Koleksi film TMDB dalam urutan rilis</string>
 
-    <string name="tmdb_language_dialog_title">Bahasa TMDB</string>
 
     <string name="qr_login_device_auth_failed">Gagal mengautentikasi perangkat</string>
 
@@ -901,7 +803,6 @@
     <string name="stream_no_streams">Tidak ada stream ditemukan</string>
     <string name="stream_no_streams_hint">Coba pasang lebih banyak addon untuk menemukan stream</string>
     <string name="stream_finding_source">Mencari sumber stream</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Eksternal</string>
     <string name="stream_player_picker_title">Pemutar apa yang harus digunakan?</string>
     <string name="stream_player_internal">Internal</string>
@@ -1066,9 +967,6 @@
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Anda sedang menonton</string>
-    <string name="pause_cast_label">Pemeran</string>
-    <string name="pause_back_to_details">Kembali ke detail</string>
-    <string name="pause_as_character">sebagai %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Episode Berikutnya</string>
@@ -1199,12 +1097,6 @@
     <string name="profile_saving">Menyimpan\u2026</string>
 
     <!-- CastDetailScreen -->
-    <string name="cast_detail_error">Terjadi kesalahan</string>
-    <string name="cast_detail_retry">Coba Lagi</string>
-    <string name="cast_detail_filmography">Filmografi</string>
-    <string name="cast_detail_born">Lahir: %1$s</string>
-    <string name="cast_detail_born_died">Lahir: %1$s — †%2$s</string>
-    <string name="cast_detail_age">usia %1$d</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">dari %1$s</string>
@@ -1219,10 +1111,6 @@
     <!-- UpdatePromptDialog -->
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Memuat rating episode...</string>
-    <string name="ratings_unavailable">Rating episode tidak tersedia.</string>
-    <string name="ratings_load_error">Tidak dapat memuat rating episode.</string>
-    <string name="ratings_season_summary">Musim %1$d - %2$d episode</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Temukan</string>
@@ -1315,8 +1203,6 @@
     <string name="stream_episode_label">M%1$d E%2$d</string>
 
     <!-- Episode ratings -->
-    <string name="ratings_season_label">M%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <!-- Content descriptions -->
     <string name="cd_play">Putar</string>
@@ -1348,7 +1234,6 @@
     <string name="cd_preview">Pratinjau</string>
     <string name="cd_test">Tes</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Buka penemuan</string>
     <string name="cd_voice_search">Pencarian suara</string>
     <string name="cd_donation_qr">Kode QR donasi</string>
@@ -1442,78 +1327,8 @@
     <string name="collections_editor_shape_wide">Lebar</string>
     <string name="collections_editor_shape_square">Kotak</string>
     <string name="collections_editor_addon_missing">Addon belum terpasang: %1$s</string>
-    <string name="collections_editor_add_tmdb_source">Tambah Sumber TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">Edit Sumber TMDB</string>
-    <string name="collections_editor_tmdb_sources">Sumber TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">ID atau URL TMDB</string>
-    <string name="collections_editor_tmdb_public_list">Daftar TMDB publik</string>
-    <string name="collections_editor_tmdb_network_id">ID Jaringan</string>
-    <string name="collections_editor_tmdb_collection_id">ID Koleksi</string>
-    <string name="collections_editor_tmdb_company_search">Nama, ID, atau URL perusahaan produksi</string>
-    <string name="collections_editor_tmdb_display_title">Judul tampilan</string>
-    <string name="collections_editor_tmdb_title_optional">Judul (opsional)</string>
-    <string name="collections_editor_tmdb_search">Cari</string>
     <string name="collections_editor_add_source">Tambah Sumber</string>
     <string name="collections_editor_save_source">Simpan Sumber</string>
-    <string name="collections_editor_tmdb_collection">Koleksi TMDB</string>
-    <string name="collections_editor_tmdb_default_list">Daftar TMDB</string>
-    <string name="collections_editor_tmdb_default_production">Produksi TMDB</string>
-    <string name="collections_editor_tmdb_default_network">Jaringan TMDB</string>
-    <string name="collections_editor_tmdb_default_discover">Penemuan TMDB</string>
-    <string name="collections_editor_tmdb_movie_collection">Koleksi Film TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">Preset</string>
-    <string name="collections_editor_tmdb_mode_public_list">Daftar Publik</string>
-    <string name="collections_editor_tmdb_mode_production">Produksi</string>
-    <string name="collections_editor_tmdb_mode_network">Jaringan</string>
-    <string name="collections_editor_tmdb_mode_person">Orang</string>
-    <string name="collections_editor_tmdb_mode_director">Sutradara</string>
-    <string name="collections_editor_tmdb_mode_custom">Kustom</string>
-    <string name="collections_editor_tmdb_person_credits">Kredit Orang</string>
-    <string name="collections_editor_tmdb_director_credits">Kredit Sutradara</string>
-    <string name="collections_editor_tmdb_company_fallback">Perusahaan TMDB %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Pilih sumber siap pakai. Anda bisa mengedit atau menghapusnya setelah ditambahkan.</string>
-    <string name="collections_editor_tmdb_help_list">Tempel URL daftar TMDB publik atau hanya angkanya dari URL.</string>
-    <string name="collections_editor_tmdb_help_production">Cari berdasarkan nama studio, atau tempel ID/URL perusahaan TMDB dan tambahkan langsung.</string>
-    <string name="collections_editor_tmdb_help_network">Masukkan ID jaringan. Jaringan umum tersedia di Preset dan filter cepat.</string>
-    <string name="collections_editor_tmdb_help_collection">Cari nama koleksi film atau tempel ID koleksi dari TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Masukkan ID atau URL orang TMDB untuk membangun baris dari kredit pemeran.</string>
-    <string name="collections_editor_tmdb_help_director">Masukkan ID atau URL orang TMDB untuk membangun baris dari kredit sutradara.</string>
-    <string name="collections_editor_tmdb_help_discover">Bangun baris TMDB langsung menggunakan filter opsional. Biarkan kolom kosong jika Anda tidak memerlukan filter tersebut.</string>
-    <string name="collections_editor_tmdb_search_helper">Contoh: Marvel Studios, 420, atau https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Contoh: Star Wars Collection, Harry Potter Collection, atau URL koleksi.</string>
-    <string name="collections_editor_tmdb_network_helper">Contoh ID: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Contoh: https://www.themoviedb.org/list/8504994 atau 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">ID Orang</string>
-    <string name="collections_editor_tmdb_person_helper">Contoh: https://www.themoviedb.org/person/31-tom-hanks atau 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Ditampilkan sebagai nama baris/tab. Jika kosong, Nuvio akan membuatnya dari sumber.</string>
-    <string name="collections_editor_tmdb_quick_genres">Pintasan Genre</string>
-    <string name="collections_editor_tmdb_quick_languages">Pintasan Bahasa</string>
-    <string name="collections_editor_tmdb_quick_countries">Pintasan Negara</string>
-    <string name="collections_editor_tmdb_quick_keywords">Pintasan Kata Kunci</string>
-    <string name="collections_editor_tmdb_quick_companies">Pintasan Studio</string>
-    <string name="collections_editor_tmdb_quick_networks">Pintasan Jaringan</string>
-    <string name="collections_editor_tmdb_genres">ID Genre</string>
-    <string name="collections_editor_tmdb_genres_helper">Gunakan nomor genre TMDB. Pisahkan beberapa nilai dengan koma untuk fungsi DAN, atau garis tegak untuk fungsi ATAU.</string>
-    <string name="collections_editor_tmdb_date_from">Tanggal rilis atau tayang dari</string>
-    <string name="collections_editor_tmdb_date_to">Tanggal rilis atau tayang hingga</string>
-    <string name="collections_editor_tmdb_date_helper">Gunakan YYYY-MM-DD, misalnya 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Rating minimum</string>
-    <string name="collections_editor_tmdb_rating_max">Rating maksimum</string>
-    <string name="collections_editor_tmdb_rating_helper">Rating TMDB dari 0 hingga 10. Contoh: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Vote minimum</string>
-    <string name="collections_editor_tmdb_votes_helper">Gunakan ini untuk menghindari judul dengan sedikit suara. Contoh: 100.</string>
-    <string name="collections_editor_tmdb_language">Bahasa asli</string>
-    <string name="collections_editor_tmdb_language_helper">Gunakan kode bahasa dua huruf, misalnya en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Negara asal</string>
-    <string name="collections_editor_tmdb_country_helper">Gunakan kode negara dua huruf, misalnya US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">ID Kata Kunci</string>
-    <string name="collections_editor_tmdb_keywords_helper">Gunakan nomor kata kunci TMDB. Chip cepat mengisi contoh umum.</string>
-    <string name="collections_editor_tmdb_companies">ID Perusahaan</string>
-    <string name="collections_editor_tmdb_companies_helper">Gunakan ID studio/perusahaan. Chip cepat mengisi contoh umum.</string>
-    <string name="collections_editor_tmdb_networks">ID Jaringan</string>
-    <string name="collections_editor_tmdb_networks_helper">Hanya untuk serial. Gunakan ID jaringan seperti Netflix 213 atau HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Tahun</string>
-    <string name="collections_editor_tmdb_year_helper">Gunakan tahun empat digit, misalnya 2024.</string>
     <string name="collections_editor_sort_original">Asli</string>
     <string name="collections_editor_sort_list_order">Urutan Daftar</string>
     <string name="collections_editor_sort_recently_added">Baru Ditambahkan</string>
@@ -1522,24 +1337,7 @@
     <string name="collections_editor_sort_votes">Vote</string>
     <string name="collections_editor_direction_asc_short">Naik</string>
     <string name="collections_editor_direction_desc_short">Turun</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Masukkan ID atau URL TMDB yang valid</string>
-    <string name="collections_editor_error_load_tmdb_source">Tidak dapat memuat sumber TMDB</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 atau 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 untuk Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, atau URL perusahaan</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 untuk Netflix, 49 untuk HBO, 2739 untuk Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 untuk Tom Hanks, atau URL orang</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Inggris</string>
     <string name="collections_editor_language_korean">Korea</string>
     <string name="collections_editor_language_japanese">Jepang</string>
@@ -1584,17 +1382,7 @@
     <string name="collection_editor_folder_count_other">%1$d item</string>
     <string name="collections_editor_delete_folder_title">Hapus Folder?</string>
     <string name="collections_editor_delete_folder_subtitle">Ini akan menghapus \"%1$s\" dan seluruh isinya secara permanen.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Film Marvel, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Film Aksi Terbaik, Drama Korea, Animasi 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Film Tom Hanks, Aktor Favorit</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Film Christopher Nolan, Sutradara Favorit</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 untuk superhero</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 untuk Marvel Studios</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 untuk Netflix</string>
     <string name="folder_detail_not_found">Folder tidak ditemukan</string>
-    <string name="cast_error_load_details_for">Tidak dapat memuat detail untuk %1$s</string>
-    <string name="tmdb_entity_error_load_named">Tidak dapat memuat %1$s</string>
-    <string name="tmdb_entity_error_load">Tidak dapat memuat entitas TMDB</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
@@ -1613,18 +1401,6 @@
     <string name="collections_editor_emoji_category_flags">Bendera</string>
     <string name="collections_editor_emoji_category_symbols">Simbol</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 untuk Netflix, 49 untuk HBO, 2739 untuk Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 untuk Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420, atau URL perusahaan</string>
-    <string name="collections_editor_tmdb_genre_action">Aksi</string>
-    <string name="collections_editor_tmdb_genre_adventure">Petualangan</string>
-    <string name="collections_editor_tmdb_genre_animation">Animasi</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedi</string>
-    <string name="collections_editor_tmdb_genre_horror">Horor</string>
-    <string name="collections_editor_tmdb_genre_scifi">Sci-Fi</string>
-    <string name="collections_editor_tmdb_genre_drama">Drama</string>
-    <string name="collections_editor_tmdb_genre_crime">Kriminal</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Semua 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -1680,7 +1456,6 @@
     <string name="collections_import_error_invalid_tile_shape">Koleksi \"%1$s\", folder \"%2$s\": tileShape \"%3$s\" tidak valid</string>
     <string name="collections_import_error_source_invalid">Koleksi \"%1$s\", folder \"%2$s\", sumber %3$d: format tidak valid</string>
     <string name="collections_import_error_source_required_fields">Koleksi \"%1$s\", folder \"%2$s\", sumber %3$d: kolom wajib tidak ada</string>
-    <string name="collections_import_error_missing_tmdb_type">Koleksi \"%1$s\", folder \"%2$s\", sumber %3$d: tipe sumber TMDB tidak ada</string>
     <string name="collections_import_error_json_parse">Error parse JSON: %1$s</string>
 
     <!-- Library messages -->
@@ -1703,12 +1478,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Gagal memperbarui pustaka</string>
-    <string name="detail_error_load_lists_failed">Gagal memuat daftar</string>
-    <string name="detail_error_update_lists_failed">Gagal memperbarui daftar</string>
     <string name="detail_error_update_watched_failed">Gagal memperbarui status tonton</string>
     <string name="detail_error_update_episode_watched_failed">Gagal memperbarui status tonton episode</string>
-    <string name="poster_options_error_load_lists_failed">Gagal memuat daftar</string>
-    <string name="poster_options_error_update_lists_failed">Gagal memperbarui daftar</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Gagal memuat addon</string>
@@ -1720,9 +1491,6 @@
     <string name="stream_embedded_fallback_name">Stream Embed</string>
     <string name="stream_quality_unknown">Tidak Diketahui</string>
     <string name="stream_addon_unknown">Tidak Diketahui</string>
-    <string name="tmdb_unknown_entity">Tidak Diketahui</string>
-    <string name="web_tmdb_company_fallback">Perusahaan TMDB %1$d</string>
-    <string name="web_tmdb_collection_fallback">Koleksi TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Isi permintaan tidak valid</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -1766,8 +1534,6 @@
     <string name="stream_error_fetch_failed">Gagal mengambil stream</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Gagal memuat daftar</string>
-    <string name="home_poster_lists_error_update_failed">Gagal memperbarui daftar</string>
 
     <!-- Profile selection: PIN overlay messages -->
 
@@ -1775,9 +1541,6 @@
     <string name="hero_synopsis_dismiss_hint">Tekan kembali untuk menutup</string>
     <string name="playback_unavailable">Pemutaran tidak tersedia</string>
     <string name="playback_unavailable_message">Pemutaran tidak tersedia untuk judul ini dengan pengaturan Anda saat ini.</string>
-    <string name="collections_editor_tmdb_without_watch_providers">ID penyedia tontonan yang dikecualikan</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Kecualikan judul yang tersedia dari nomor penyedia tontonan TMDB ini di wilayah yang dipilih.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
     <string name="appearance_startup_splash">Splash Saat Mulai</string>
     <string name="appearance_startup_splash_subtitle">Tampilkan logo dan indikator pemuatan setelah memilih profil</string>
     <string name="appearance_settings_style">Gaya Pengaturan</string>
@@ -1991,16 +1754,8 @@
     <string name="layout_section_sidebar">Bilah Samping &amp; Navigasi</string>
     <string name="layout_section_sidebar_desc">Gaya bilah samping dan lokasi Discover.</string>
     <string name="layout_section_card_depth_desc">Cahaya tepi dan kilau pada kartu gambar.</string>
-    <string name="layout_section_custom_poster_desc">Gunakan gambar dari layanan poster eksternal.</string>
     <string name="layout_hide_floating_pill">Sembunyikan Pil Melayang</string>
     <string name="layout_hide_floating_pill_sub">Sembunyikan indikator navigasi melayang di layar utama.</string>
-    <string name="layout_overall_ratings">Rating Keseluruhan</string>
-    <string name="layout_overall_ratings_sub_on">Rating standar dan TMDB ditampilkan.</string>
-    <string name="layout_episode_ratings">Rating Episode</string>
-    <string name="layout_episode_ratings_sub">Pilih rating episode mana yang terlihat.</string>
-    <string name="layout_ratings_show">Tampilkan</string>
-    <string name="layout_ratings_hide">Sembunyikan</string>
-    <string name="layout_ratings_hide_unwatched">Sembunyikan yang Belum Ditonton</string>
     <string name="layout_section_streams">Stream</string>
     <string name="layout_section_streams_desc">Pengaturan tampilan hasil stream dan panel sumber pemutar.</string>
     <string name="layout_cw_enabled">Tampilkan Lanjutkan Menonton</string>
@@ -2019,14 +1774,7 @@
     <string name="layout_cw_sort_split_upcoming">Baris Mendatang Terpisah</string>
     <string name="layout_cw_sort_split_upcoming_desc">Pindahkan episode yang belum tayang ke baris Mendatang terpisah</string>
     <string name="upcoming_section_title">Mendatang</string>
-    <string name="layout_trailer_play_in_background">Putar di Latar Belakang</string>
-    <string name="layout_trailer_play_in_background_sub">Putar trailer menggantikan latar belakang selama halaman tetap terlihat.</string>
-    <string name="layout_trailer_pause_on_scroll">Jeda Saat Menggulir</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Jeda trailer saat Anda menggulir ke bawah dan lanjutkan saat Anda kembali ke atas.</string>
-    <string name="layout_trailer_4k">Trailer 4K</string>
-    <string name="layout_trailer_4k_sub">Putar trailer di atas 1080p jika tersedia. Menggunakan lebih banyak memori; nonaktif secara default pada perangkat dengan RAM 2 GB atau kurang.</string>
     <string name="layout_detail_group_episodes">Episode</string>
-    <string name="layout_detail_group_trailers">Trailer</string>
     <string name="layout_detail_group_metadata">Metadata</string>
     <string name="settings_card_depth_title">Efek Kedalaman Kartu</string>
     <string name="settings_card_depth_description">Menambahkan tepi atas bercahaya dan kilau lembut pada kartu gambar untuk kesan kedalaman yang halus.</string>
@@ -2054,40 +1802,10 @@
     <string name="settings_card_depth_surface_continue_watching">Lanjutkan Menonton</string>
     <string name="settings_card_depth_surface_episodes">Kartu episode</string>
     <string name="settings_card_depth_surface_cast">Pemain</string>
-    <string name="settings_card_depth_surface_trailers">Trailer</string>
-    <string name="layout_custom_poster_title">Sumber Poster Kustom</string>
-    <string name="layout_custom_poster_description">Berikan pola URL poster dari layanan eksternal. Jika sebuah placeholder tidak memiliki nilai untuk judul tertentu, poster asli akan digunakan.</string>
-    <string name="layout_custom_poster_clear">Kosongkan</string>
-    <string name="layout_custom_poster_active">✓ Sumber poster kustom aktif</string>
-    <string name="layout_custom_poster_qr">Atur lewat Ponsel</string>
-    <string name="custom_poster_qr_instruction">Pindai kode QR dengan ponsel Anda untuk menempelkan pola URL poster</string>
-    <string name="layout_custom_poster_screen_home">Beranda</string>
-    <string name="layout_custom_poster_screen_continue_watching">Lanjutkan Menonton</string>
-    <string name="layout_custom_poster_screen_collections">Koleksi</string>
-    <string name="layout_custom_poster_screen_library">Pustaka</string>
-    <string name="layout_custom_poster_screen_search">Pencarian</string>
-    <string name="layout_custom_poster_screen_details">Layar Detail</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">Rekomendasi TV</string>
     <string name="layout_always_show_landscape_clearlogo">Selalu Latar Belakang dengan Logo untuk Poster Lanskap</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Abaikan poster lanskap dari add-on dan gunakan latar belakang dengan overlay clearlogo sebagai gantinya.</string>
     <string name="layout_hero_description_auto_scroll">Gulir Otomatis Deskripsi</string>
     <string name="layout_hero_description_auto_scroll_sub">Gulir perlahan deskripsi panjang di layar Beranda alih-alih memotongnya.</string>
-    <string name="web_custom_poster_title">Sumber Poster Kustom</string>
-    <string name="web_custom_poster_subtitle">Tempelkan pola URL poster di bawah dan tekan Simpan.</string>
-    <string name="web_custom_poster_label">Pola URL</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Simpan</string>
-    <string name="web_custom_poster_clear">Kosongkan</string>
-    <string name="web_custom_poster_saved">Tersimpan!</string>
-    <string name="web_custom_poster_cleared">Dikosongkan</string>
-    <string name="web_custom_poster_error_empty">Masukkan pola URL</string>
-    <string name="web_custom_poster_error_save">Gagal menyimpan</string>
-    <string name="web_custom_poster_error_clear">Gagal mengosongkan</string>
-    <string name="web_custom_poster_error_connection">Error koneksi</string>
-    <string name="web_custom_poster_current">Saat ini:</string>
-    <string name="web_custom_poster_none">Belum ada pola yang diatur</string>
-    <string name="web_custom_poster_loading">Memuat…</string>
-    <string name="web_custom_poster_placeholders_info">Placeholder: {id} meneruskan semua ID konten. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} menargetkan satu jenis ID - jika tidak tersedia, poster asli dipertahankan. {imdb_id|tmdb_id|kitsu_id} menyatakan jenis ID yang didukung - yang cocok akan digunakan, atau poster asli dipertahankan. Tambahkan ? agar placeholder bersifat opsional, menghasilkan kosong alih-alih dilewati: {imdb_id?}. Placeholder lain: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="web_subtitle_font_title">Font Subtitle</string>
     <string name="web_subtitle_font_subtitle">Pilih file .ttf atau .otf untuk digunakan sebagai subtitle di TV Anda.</string>
     <string name="web_subtitle_font_choose">Pilih File Font</string>
@@ -2194,15 +1912,6 @@
     <string name="subtitle_style_text_color_hdr">Warna Teks (HDR)</string>
     <string name="subtitle_style_text_opacity_hdr">Opasitas Teks (HDR)</string>
     <string name="subtitle_style_brightness_hdr">Kecerahan (HDR)</string>
-    <string name="player_post_play_because">Karena Anda menonton %1$s</string>
-    <string name="player_post_play_recommended">Direkomendasikan untuk Anda</string>
-    <string name="player_post_play_play">Putar</string>
-    <string name="player_post_play_previous_recommendation">Rekomendasi sebelumnya</string>
-    <string name="player_post_play_next_recommendation">Rekomendasi berikutnya</string>
-    <string name="player_post_play_return_to_player">Kembali ke pemutar</string>
-    <string name="player_post_play_trailer_countdown">Trailer dalam %1$d</string>
-    <string name="player_post_play_trailer_playing">Trailer sedang diputar</string>
-    <string name="player_post_play_trailer">Trailer</string>
     <string name="cd_remove_recent_search">Hapus %1$s dari pencarian terbaru</string>
     <string name="library_filter_watched">Sudah Ditonton</string>
     <string name="library_watched_filter_all">Semua</string>
@@ -2241,19 +1950,9 @@
     <string name="cd_enable_addon">Aktifkan %1$s</string>
     <string name="cd_color_swatch">Warna %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
-    <string name="cd_trailer_controls">Kontrol trailer</string>
     <string name="cd_seek_bar">Bilah geser</string>
     <string name="cd_clear_search">Kosongkan pencarian</string>
     <string name="collections_editor_catalog_missing">Katalog tidak tersedia</string>
-    <string name="collections_editor_tmdb_without_genres">ID genre yang dikecualikan</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Kecualikan judul yang cocok dengan nomor genre TMDB ini.</string>
-    <string name="collections_editor_tmdb_without_keywords">ID kata kunci yang dikecualikan</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Kecualikan judul yang cocok dengan nomor kata kunci TMDB ini.</string>
-    <string name="collections_editor_tmdb_without_companies">ID perusahaan yang dikecualikan</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Kecualikan judul yang terkait dengan nomor perusahaan TMDB ini.</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 untuk Animasi</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
     <string name="error_open_browser_failed">Gagal membuka browser</string>
     <string name="tracking_removal_title">Hapus dari %1$s?</string>
     <string name="tracking_removal_message">Menghapus “%1$s” dari %2$s juga akan mengosongkan %3$s di sana. Tindakan ini tidak dapat dibatalkan.</string>
@@ -2382,8 +2081,6 @@
     <string name="unit_speed_mb_s">%1$s MB/s</string>
     <string name="playback_estimated_memory_usage">Perkiraan penggunaan memori: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">Koleksi TMDB %1$d</string>
     <string name="stream_test_section_header">Diagnostik Throughput Stream</string>
     <string name="stream_test_card_title">Jalankan Uji Kecepatan Stream Terakhir</string>
     <string name="stream_test_server_label">Server: %1$s</string>

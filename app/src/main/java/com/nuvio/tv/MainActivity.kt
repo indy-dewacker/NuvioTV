@@ -169,6 +169,7 @@ import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.navigation.LocalNavViewModelStoreOwner
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.routeOrHomeIfRemoved
 import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
 import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
@@ -267,12 +268,6 @@ open class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var profileManager: ProfileManager
-
-    @Inject
-    lateinit var trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool
-
-    @Inject
-    lateinit var backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController
 
     @Inject
     lateinit var externalPlaybackTracker: com.nuvio.tv.core.player.ExternalPlaybackTracker
@@ -547,8 +542,6 @@ open class MainActivity : ComponentActivity() {
                     LocalLandscapePosterMode provides mainUiPrefs.landscapePosterMode,
                     LocalAlwaysBackdropWithLogo provides mainUiPrefs.alwaysBackdropWithLogo,
                     LocalAmbientIdleController provides ambientIdleController,
-                    com.nuvio.tv.core.player.LocalTrailerPlayerPool provides trailerPlayerPool,
-                    com.nuvio.tv.core.player.LocalBackgroundTrailerController provides backgroundTrailerController,
                     LocalSplashBackground provides splashBackground,
                     LocalStartupLoadingState provides startupLoadingState,
                     LocalStartupSplashEnabled provides startupSplashEnabled
@@ -1029,16 +1022,10 @@ open class MainActivity : ComponentActivity() {
                         }
 
 
-                        val isTrailerPlaying by trailerPlayerPool.isTrailerPlaying.collectAsState()
-                        LaunchedEffect(isTrailerPlaying) {
-                            if (!isTrailerPlaying) ambientIdleController.onInteraction()
-                        }
                         AmbientModeHost(
                             controller = ambientIdleController,
                             allowed = currentRoute?.startsWith("player/") != true &&
-                                autoNextOverlay == null &&
-                                !isTrailerPlaying,
-                            onShown = { trailerPlayerPool.stop() }
+                                autoNextOverlay == null
                         )
                     }
                 } 
@@ -1415,7 +1402,7 @@ private fun LegacySidebarScaffold(
                                         navigateToDrawerRoute(
                                             navController = navController,
                                             currentRoute = currentRoute,
-                                            targetRoute = item.route
+                                            requestedRoute = item.route
                                         )
                                         drawerState.setValue(DrawerValue.Closed)
                                         pendingContentFocusTransfer = currentRoute == item.route
@@ -1997,7 +1984,7 @@ private fun ModernSidebarScaffold(
                             navigateToDrawerRoute(
                                 navController = navController,
                                 currentRoute = currentRoute,
-                                targetRoute = targetRoute
+                                requestedRoute = targetRoute
                             )
                             pendingSidebarFocusRequest = false
                             isSidebarExpanded = false
@@ -2159,8 +2146,9 @@ private fun CollapsedSidebarPill(
 private fun navigateToDrawerRoute(
     navController: NavHostController,
     currentRoute: String?,
-    targetRoute: String
+    requestedRoute: String
 ) {
+    val targetRoute = routeOrHomeIfRemoved(requestedRoute)
     if (currentRoute == targetRoute) {
         if (targetRoute == Screen.Home.route) {
             // Scroll Home to top by clearing saved focus/scroll state on the ViewModel.

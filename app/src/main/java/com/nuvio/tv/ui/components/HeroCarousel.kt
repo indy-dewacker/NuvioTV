@@ -105,7 +105,6 @@ fun HeroCarousel(
     onItemFocus: (MetaPreview) -> Unit = {},
     onActiveItemChanged: (MetaPreview) -> Unit = {},
     focusRequester: FocusRequester? = null,
-    showImdbRatings: Boolean = true,
     showBackdrop: Boolean = true,
     fullWidth: Dp = Dp.Unspecified,
     initialActiveIndex: Int = 0,
@@ -206,7 +205,6 @@ fun HeroCarousel(
             val item = items.getOrNull(index) ?: return@Crossfade
             HeroCarouselSlide(
                 item = item,
-                showImdbRatings = showImdbRatings,
                 showBackdrop = showBackdrop,
                 descriptionAutoScrollEnabled = descriptionAutoScrollEnabled,
                 onDescriptionScrollHoldChanged = { hold ->
@@ -262,7 +260,6 @@ fun HeroCarousel(
 @Composable
 private fun HeroCarouselSlide(
     item: MetaPreview,
-    showImdbRatings: Boolean,
     showBackdrop: Boolean,
     descriptionAutoScrollEnabled: Boolean = false,
     onDescriptionScrollHoldChanged: (Boolean) -> Unit = {}
@@ -311,15 +308,7 @@ private fun HeroCarouselSlide(
         status = item.status,
         isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
     )
-    val ratingText = remember(item.imdbRating, showImdbRatings) {
-        item.imdbRating
-            ?.takeIf { showImdbRatings }
-            ?.let { String.format("%.1f", it) }
-    }
     val hasMetaBadge = ageRatingBadge != null || statusBadge != null
-    // Badges pull IMDb into the second row.
-    val showImdb = ratingText != null
-    val showImdbInPrimary = showImdb && !hasMetaBadge
 
     Box(
         modifier = Modifier
@@ -363,13 +352,13 @@ private fun HeroCarouselSlide(
                 )
             }
 
-            if (leadingMetaText.isNotBlank() || trailingMetadata.isNotEmpty() || showImdbInPrimary) {
+            if (leadingMetaText.isNotBlank() || trailingMetadata.isNotEmpty()) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val hasTrailingMeta = trailingMetadata.isNotEmpty() || showImdbInPrimary
+                    val hasTrailingMeta = trailingMetadata.isNotEmpty()
                     if (leadingMetaText.isNotBlank()) {
                         Text(
                             text = leadingMetaText,
@@ -399,10 +388,6 @@ private fun HeroCarouselSlide(
                                     maxLines = 1
                                 )
                             }
-                            if (showImdbInPrimary) {
-                                if (trailingMetadata.isNotEmpty()) HeroCarouselMetaDivider()
-                                HeroCarouselImdbMeta(ratingText.orEmpty())
-                            }
                         }
                     }
                 }
@@ -419,8 +404,6 @@ private fun HeroCarouselSlide(
                         textStyle = MaterialTheme.typography.labelMedium,
                         contentColor = NuvioTheme.colors.TextPrimary
                     )
-                    if (hasMetaBadge && showImdb) HeroCarouselMetaDivider()
-                    if (showImdb) HeroCarouselImdbMeta(ratingText.orEmpty())
                 }
             }
 
@@ -437,26 +420,6 @@ private fun HeroCarouselSlide(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun HeroCarouselImdbMeta(ratingText: String) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
-    ) {
-        ImdbRatingSourceLabel(
-            logoModifier = Modifier.size(NuvioTheme.spacing.xl),
-            textStyle = MaterialTheme.typography.labelMedium,
-            textColor = NuvioTheme.colors.TextSecondary
-        )
-        Text(
-            text = ratingText,
-            style = MaterialTheme.typography.labelMedium,
-            color = NuvioTheme.colors.TextSecondary,
-            maxLines = 1
-        )
     }
 }
 

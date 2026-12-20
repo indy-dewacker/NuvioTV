@@ -89,7 +89,6 @@
     <string name="web_import_error_invalid_tile_shape">Koleksioni \"{collection}\", dosja \"{folder}\": tileShape i pavlefshëm \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Koleksioni \"{collection}\", dosja \"{folder}\", burimi {index}: format i pavlefshëm</string>
     <string name="web_import_error_source_missing_addon_fields">Koleksioni \"{collection}\", dosja \"{folder}\", burimi {index}: mungojnë fushat e kërkuara (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Koleksioni \"{collection}\", dosja \"{folder}\", burimi {index}: mungon lloji i burimit TMDB</string>
     <string name="web_import_success">U importuan {count} koleksion(e). Rishikoni dhe zgjidhni Ruaj ndryshimet për t’i zbatuar.</string>
     <string name="web_import_invalid_json">JSON i pavlefshëm</string>
     <string name="home_no_addons">Nuk ka shtesa të instaluara. Shtoni një për të filluar.</string>
@@ -172,11 +171,8 @@
     <string name="hero_remove_from_library">Hiq nga biblioteka</string>
     <string name="hero_mark_watched">Shëno si të shikuar</string>
     <string name="hero_mark_unwatched">Shëno si të pashikuar</string>
-    <string name="hero_play_trailer">Luaj trailerin</string>
-    <string name="hero_press_back_trailer">Shtyp Kthehu për të dalë nga traileri</string>
     <string name="hero_synopsis_read_more">Lexo më shumë</string>
     <string name="hero_synopsis_dismiss_hint">Shtyp Kthehu për ta mbyllur</string>
-    <string name="cd_rating">Vlerësimi</string>
     <string name="episodes_season">Sezoni %1$d</string>
     <string name="episodes_specials">Speciale</string>
     <string name="episodes_episode">Episod</string>
@@ -195,7 +191,6 @@
     <string name="detail_removed_from_library">U hoq nga biblioteka</string>
     <string name="detail_episode_marked_watched">Episodi u shënua si i shikuar</string>
     <string name="detail_episode_marked_unwatched">Episodi u shënua si i pashikuar</string>
-    <string name="detail_lists_updated">Listat u përditësuan</string>
     <string name="detail_movie_marked_watched">U shënua si i shikuar</string>
     <string name="detail_movie_marked_unwatched">U shënua si i pashikuar</string>
     <string name="detail_all_episodes_watched">Të gjitha episodet janë shikuar tashmë</string>
@@ -210,47 +205,6 @@
     <string name="detail_btn_play_episode">Luaj S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Vazhdo S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Tjetra S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Krijuesi dhe aktorët</string>
-    <string name="cast_role_creator">Krijuesi</string>
-    <string name="cast_role_director">Regjisori</string>
-    <string name="cast_role_writer">Skenaristi</string>
-    <string name="detail_tab_ratings">Vlerësimet</string>
-    <string name="detail_tab_more_like_this">Të ngjashme me këtë</string>
-    <string name="detail_tab_trailer">Traileri</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Mundësuar nga TMDB</string>
-    <string name="detail_section_network">Rrjeti</string>
-    <string name="detail_section_production">Produksioni</string>
-    <string name="detail_trailer_loading">Duke ngarkuar trailerin...</string>
-    <string name="detail_trailer_error">Nuk mund të ngarkohet traileri tani.</string>
-    <string name="tmdb_entity_kind_company">Kompania e produksionit</string>
-    <string name="tmdb_entity_kind_network">Rrjeti</string>
-    <string name="tmdb_entity_rail_popular">Të njohura</string>
-    <string name="tmdb_entity_rail_top_rated">Më të vlerësuarat</string>
-    <string name="tmdb_entity_rail_recent">Të fundit</string>
-    <string name="tmdb_entity_rail_most_voted">Më të votuarat</string>
-    <string name="collections_editor_tmdb_watch_region">Rajoni i shikimit</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Kodi ISO 3166-1 i shtetit ku titulli është i disponueshëm. Shembull: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Rajone të shpejta shikimi</string>
-    <string name="collections_editor_tmdb_watch_providers">ID-të e ofruesve të shikimit</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Përdorni ID-të e ofruesve të shikimit TMDB. Ndani disa me presje për AND, ose me vija vertikale për OR.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">ID-të e përjashtuara të ofruesve të shikimit</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Përjashto titujt e disponueshëm nga këta numra ofruesish TMDB në rajonin e zgjedhur.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Ofrues të shpejtë shikimi</string>
-    <string name="tmdb_error_load_source">Nuk mund të ngarkohet burimi TMDB</string>
-    <string name="tmdb_error_list_not_found">Lista TMDB nuk u gjet</string>
-    <string name="tmdb_error_collection_not_found">Koleksioni TMDB nuk u gjet</string>
-    <string name="tmdb_error_company_not_found">Kompania TMDB nuk u gjet</string>
-    <string name="tmdb_error_network_not_found">Rrjeti TMDB nuk u gjet</string>
-    <string name="tmdb_error_person_not_found">Personi TMDB nuk u gjet</string>
-    <string name="tmdb_error_missing_list_id">Mungon ID-ja e listës TMDB</string>
-    <string name="tmdb_error_missing_collection_id">Mungon ID-ja e koleksionit TMDB</string>
-    <string name="tmdb_error_missing_person_id">Mungon ID-ja e personit TMDB</string>
-    <string name="tmdb_error_person_credits_not_found">Kreditet e personit TMDB nuk u gjetën</string>
-    <string name="tmdb_error_discover_no_data">Zbulimi TMDB nuk ktheu të dhëna</string>
-    <string name="tmdb_entity_empty_title">Nuk u gjetën tituj</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB aktualisht nuk ka tituj të shfletueshëm për këtë përzgjedhje.</string>
     <string name="episodes_unavailable">I padisponueshëm</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Përfunduar</string>
@@ -272,8 +226,6 @@
     <string name="movie_status_rumored">Përfolur</string>
     <string name="movie_status_in_production">Në produksion</string>
     <string name="movie_status_post_production">Pas produksionit</string>
-    <string name="detail_lists_fallback">Listat</string>
-    <string name="detail_lists_subtitle">Zgjidh cilat lista duhet ta përfshijnë këtë titull.</string>
     <string name="action_save">Ruaj</string>
     <string name="action_saving">Duke ruajtur…</string>
     <string name="appearance_language">Gjuha e aplikacionit</string>
@@ -325,12 +277,8 @@
     <string name="licenses_attributions_section_playback">LICENCAT E RIPRODHIMIT ANDROID</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Kodi burimor dhe kushtet e licencës janë të disponueshme në depon e projektit. Licencuar sipas GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio përdor API-në TMDB për metadata të filmave dhe serialeve, grafika, trailera, aktorë, detaje produksioni, koleksione dhe rekomandime. Ky produkt përdor API-në TMDB, por nuk mbështetet ose certifikohet nga TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio përdor API-në IntroDB për kohëshënuesit e hyrjes, përmbledhjes, krediteve dhe pamjes paraprake të ofruara nga komuniteti, të cilët përdoren nga kontrollet e kapërcimit. Nuvio nuk është i lidhur me dhe as i mbështetur nga IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio përdor IMDb Non-Commercial Datasets, përfshirë title.ratings.tsv.gz, për vlerësimet IMDb dhe numrin e votave. Informacioni ofrohet me mirësjellje nga IMDb (https://www.imdb.com). Përdoret me leje. Të dhënat e IMDb janë për përdorim personal dhe jokomercial sipas kushteve të IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Përdoret si motor riprodhimi në Android. Licencuar sipas Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -438,7 +386,6 @@
     <string name="advanced_remember_last_profile_subtitle">Mbaj mend profilin e fundit të zgjedhur gjatë nisjes</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_integrations_section">Integrimet</string>
-    <string name="settings_tmdb_subtitle">Kontrollet e pasurimit të metadata-ve</string>
     <string name="settings_animeskip_subtitle">Kohëshënues për kapërcimin e hyrjes/daljes së animeve</string>
     <string name="playback_title">Cilësimet e riprodhimit</string>
     <string name="playback_subtitle">Konfiguro riprodhimin e videos dhe opsionet e titrave</string>
@@ -507,10 +454,6 @@
     <string name="playback_engine_exoplayer_desc">Përputhshmëria më e mirë me veçoritë aktuale të Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Përdor libmpv me kontrollet OSD të Nuvio. Eksperimentale.</string>
     <string name="video_section">Video</string>
-    <string name="audio_trailer_section">Traileri</string>
-    <string name="audio_autoplay_trailers">Luaj automatikisht trailerat</string>
-    <string name="audio_autoplay_trailers_sub">Luaj automatikisht trailerat në ekranin e detajeve pas një periudhe pasiviteti</string>
-    <string name="audio_trailer_delay">Vonesa e trailerit</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Parazgjedhja (skedari media)</string>
     <string name="audio_lang_device">Gjuha e pajisjes</string>
@@ -712,13 +655,6 @@
     <string name="layout_hide_unreleased_sub">Fshih filmat dhe serialet që ende nuk janë publikuar.</string>
     <string name="layout_section_detail">Faqja e detajeve</string>
     <string name="layout_section_detail_desc">Cilësimet për ekranet e detajeve dhe episodeve.</string>
-    <string name="layout_overall_ratings">Vlerësimet e përgjithshme</string>
-    <string name="layout_overall_ratings_sub_on">Shfaqen vlerësimet standarde dhe TMDB.</string>
-    <string name="layout_episode_ratings">Vlerësimet e episodeve</string>
-    <string name="layout_episode_ratings_sub">Zgjidh cilat vlerësime të episodeve janë të dukshme.</string>
-    <string name="layout_ratings_show">Shfaq</string>
-    <string name="layout_ratings_hide">Fshih</string>
-    <string name="layout_ratings_hide_unwatched">Fshih të pashikuarat</string>
     <string name="layout_section_streams">Transmetimet</string>
     <string name="layout_section_streams_desc">Cilësimet e shfaqjes për rezultatet e transmetimit dhe panelet e burimeve të luajtësit.</string>
     <string name="layout_section_continue_watching">Vazhdo shikimin</string>
@@ -747,8 +683,6 @@
     <string name="layout_cw_sort_split_upcoming">Rresht i veçantë për të ardhshmet</string>
     <string name="layout_cw_sort_split_upcoming_desc">Zhvendos episodet që ende nuk janë transmetuar në një rresht të veçantë Të ardhshmet</string>
     <string name="upcoming_section_title">Së shpejti</string>
-    <string name="layout_trailer_button">Shfaq butonin e trailerit</string>
-    <string name="layout_trailer_button_sub">Shfaq butonin e trailerit në faqen e detajeve (vetëm kur traileri është i disponueshëm).</string>
     <string name="layout_prefer_external_meta">Prefero metadata nga shtesa e jashtme</string>
     <string name="layout_prefer_external_meta_sub">Përdor metadata nga shtesa e jashtme në vend të shtesës së katalogut.</string>
     <string name="layout_show_full_release_date">Shfaq datën e plotë të publikimit</string>
@@ -759,13 +693,6 @@
     <string name="layout_expand_poster_sub">Zgjero posterin e fokusuar pas vonesës së pasivitetit.</string>
     <string name="layout_expand_delay">Vonesa e zgjerimit të sfondit</string>
     <string name="layout_expand_delay_sub">Sa kohë të pritet para zgjerimit të kartave të fokusuara.</string>
-    <string name="layout_autoplay_trailer">Luaj automatikisht trailerin</string>
-    <string name="layout_autoplay_trailer_expanded">Luaj automatikisht trailerin në kartën e zgjeruar</string>
-    <string name="layout_autoplay_trailer_sub">Luaj pamjen paraprake të trailerit për përmbajtjen e fokusuar kur është e disponueshme.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Luaj trailerin brenda sfondit të zgjeruar kur është i disponueshëm.</string>
-    <string name="layout_trailer_muted">Luaj trailerin pa zë</string>
-    <string name="layout_trailer_muted_sub_preview">Çaktivizo zërin e trailerit gjatë pamjes paraprake automatike.</string>
-    <string name="layout_trailer_muted_sub_expanded">Çaktivizo zërin e trailerit në kartat e zgjeruara.</string>
     <string name="layout_section_card_style">Karta e posterit</string>
     <string name="layout_section_card_style_desc">Rregullo gjerësinë e kartës dhe rrezen e qosheve.</string>
     <string name="settings_card_depth_title">Efekti i thellësisë së kartës</string>
@@ -794,13 +721,8 @@
     <string name="settings_card_depth_surface_continue_watching">Vazhdo shikimin</string>
     <string name="settings_card_depth_surface_episodes">Kartat e episodeve</string>
     <string name="settings_card_depth_surface_cast">Aktorët</string>
-    <string name="settings_card_depth_surface_trailers">Trailerat</string>
     <string name="layout_open">Hapur</string>
     <string name="layout_closed">Mbyllur</string>
-    <string name="layout_trailer_location">Vendndodhja e riprodhimit të trailerit modern</string>
-    <string name="layout_trailer_location_sub">Zgjidh ku luhet pamja paraprake e trailerit në faqen kryesore Moderne.</string>
-    <string name="layout_trailer_expanded_card">Karta e zgjeruar</string>
-    <string name="layout_trailer_hero_media">Media e hero-s</string>
     <string name="layout_preset_compact">Kompakt</string>
     <string name="layout_preset_dense">I dendur</string>
     <string name="layout_preset_standard">Standard</string>
@@ -864,37 +786,6 @@
     <string name="animeskip_dialog_placeholder">Shkruaj Client ID</string>
     <string name="animeskip_invalid_client_id">Client ID i pavlefshëm</string>
     <string name="action_clear">Pastro</string>
-    <string name="tmdb_title">Pasurimi TMDB</string>
-    <string name="tmdb_subtitle">Zgjidh cilat fusha të metadata-ve duhet të vijnë nga TMDB</string>
-    <string name="tmdb_enable_title">Aktivizo pasurimin TMDB</string>
-    <string name="tmdb_enable_subtitle">Përdor TMDB si burim metadata-sh për të përmirësuar të dhënat e shtesave</string>
-    <string name="tmdb_modern_home_title">Aktivizo në faqen kryesore Moderne</string>
-    <string name="tmdb_modern_home_subtitle">Apliko gjithashtu pasurimin TMDB në hero-n e faqes kryesore Moderne dhe kartat e fokusuara</string>
-    <string name="tmdb_enrich_continue_watching_title">Pasuro Vazhdo shikimin</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Apliko pasurimin TMDB te artikujt e Vazhdo shikimin</string>
-    <string name="tmdb_language_title">Gjuha</string>
-    <string name="tmdb_language_subtitle">Gjuha e metadata-ve TMDB për titullin, logon dhe fushat e aktivizuara</string>
-    <string name="tmdb_artwork_title">Grafika</string>
-    <string name="tmdb_artwork_subtitle">Logo dhe imazhe sfondi nga TMDB</string>
-    <string name="tmdb_basic_info_title">Informacion bazë</string>
-    <string name="tmdb_basic_info_subtitle">Përshkrimi, zhanret dhe vlerësimi nga TMDB</string>
-    <string name="tmdb_details_title">Detajet</string>
-    <string name="tmdb_details_subtitle">Kohëzgjatja, statusi, shteti dhe gjuha nga TMDB</string>
-    <string name="tmdb_credits_title">Kreditet</string>
-    <string name="tmdb_credits_subtitle">Aktorët me fotografi, regjisori dhe skenaristi nga TMDB</string>
-    <string name="tmdb_productions_title">Produksionet</string>
-    <string name="tmdb_productions_subtitle">Kompanitë e produksionit nga TMDB</string>
-    <string name="tmdb_networks_title">Rrjetet</string>
-    <string name="tmdb_networks_subtitle">Rrjetet me logo nga TMDB</string>
-    <string name="tmdb_episodes_title">Episodet</string>
-    <string name="tmdb_episodes_subtitle">Titujt, përmbledhjet, miniaturat dhe kohëzgjatja e episodeve nga TMDB</string>
-    <string name="tmdb_trailers_title">Trailerat</string>
-    <string name="tmdb_trailers_subtitle">Kandidatë trailerësh nga videot TMDB për seksionin e trailerit te detajet</string>
-    <string name="tmdb_more_like_this_title">Të ngjashme me këtë</string>
-    <string name="tmdb_more_like_this_subtitle">Sfondet e rekomandimeve TMDB në faqen e detajeve</string>
-    <string name="tmdb_collections_title">Koleksionet</string>
-    <string name="tmdb_collections_subtitle">Koleksionet e filmave TMDB sipas rendit të publikimit</string>
-    <string name="tmdb_language_dialog_title">Gjuha TMDB</string>
     <string name="qr_login_device_auth_failed">Autentifikimi i pajisjes dështoi</string>
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Mjete zhvilluesi dhe flamuj veçorish (vetëm build-et debug)</string>
@@ -1027,7 +918,6 @@
     <string name="stream_no_streams">Nuk u gjetën transmetime</string>
     <string name="stream_no_streams_hint">Provo të instalosh më shumë shtesa për të gjetur transmetime</string>
     <string name="stream_finding_source">Duke kërkuar burimin e transmetimit</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">I jashtëm</string>
     <string name="stream_player_picker_title">Cili luajtës duhet të përdoret?</string>
     <string name="stream_player_internal">I brendshëm</string>
@@ -1193,9 +1083,6 @@
     <string name="panel_failed_load_streams">Ngarkimi i transmetimeve dështoi</string>
     <string name="panel_failed_load_episodes">Ngarkimi i episodeve dështoi</string>
     <string name="pause_you_are_watching">Po shikon</string>
-    <string name="pause_cast_label">Aktorët</string>
-    <string name="pause_back_to_details">Kthehu te detajet</string>
-    <string name="pause_as_character">si %1$s</string>
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Episodi tjetër</string>
     <string name="next_episode_finding_source">Duke kërkuar burimin…</string>
@@ -1322,12 +1209,6 @@
     <string name="profile_delete_confirm_subtitle">Kjo do ta fshijë përgjithmonë këtë profil dhe të gjitha të dhënat e tij, përfshirë bibliotekën, historikun e shikimit dhe cilësimet e shtesave. Kjo nuk mund të zhbëhet.</string>
     <string name="profile_delete_btn">Fshi profilin</string>
     <string name="profile_saving">Duke ruajtur\u2026</string>
-    <string name="cast_detail_error">Diçka shkoi keq</string>
-    <string name="cast_detail_retry">Provo përsëri</string>
-    <string name="cast_detail_filmography">Filmografia</string>
-    <string name="cast_detail_born">Lindur: %1$s</string>
-    <string name="cast_detail_born_died">Lindur: %1$s — †%2$s</string>
-    <string name="cast_detail_age">mosha %1$d</string>
     <string name="catalog_see_all_from">nga %1$s</string>
     <string name="catalog_see_all_empty_title">Nuk ka artikuj të disponueshëm</string>
     <string name="catalog_see_all_empty_subtitle">Provo një katalog tjetër ose kontrollo përsëri më vonë</string>
@@ -1335,10 +1216,6 @@
     <string name="layout_selection_subtitle">Zgjidh paraqitjen e ekranit kryesor</string>
     <string name="layout_selection_continue">Vazhdo</string>
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Duke ngarkuar vlerësimet e episodeve...</string>
-    <string name="ratings_unavailable">Vlerësimet e episodeve nuk janë të disponueshme.</string>
-    <string name="ratings_load_error">Nuk mund të ngarkohen vlerësimet e episodeve.</string>
-    <string name="ratings_season_summary">Sezoni %1$d - %2$d episode</string>
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Zbulo</string>
     <string name="discover_load_more">Ngarko më shumë</string>
@@ -1392,8 +1269,6 @@
     <string name="home_error_no_catalog_addons">Nuk ka shtesa katalogu të instaluara</string>
     <!-- Player errors -->
     <!-- Playback subtitle settings -->
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
     <string name="cd_play">Luaj</string>
     <string name="cd_pause">Pauzë</string>
     <string name="cd_subtitles">Titrat</string>
@@ -1423,7 +1298,6 @@
     <string name="cd_preview">Pamje paraprake</string>
     <string name="cd_test">Testo</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Hap Zbulo</string>
     <string name="cd_clear_search">Pastro kërkimin</string>
     <string name="cd_voice_search">Kërkimi me zë</string>
@@ -1514,84 +1388,8 @@
     <string name="collections_editor_shape_wide">E gjerë</string>
     <string name="collections_editor_shape_square">Katror</string>
     <string name="collections_editor_addon_missing">Shtesa nuk është instaluar: %1$s</string>
-    <string name="collections_editor_add_tmdb_source">Shto burim TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">Redakto burimin TMDB</string>
-    <string name="collections_editor_tmdb_sources">Burimet TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">ID ose URL TMDB</string>
-    <string name="collections_editor_tmdb_public_list">Listë publike TMDB</string>
-    <string name="collections_editor_tmdb_network_id">ID-ja e rrjetit</string>
-    <string name="collections_editor_tmdb_collection_id">ID-ja e koleksionit</string>
-    <string name="collections_editor_tmdb_company_search">Emri, ID-ja ose URL-ja e kompanisë së produksionit</string>
-    <string name="collections_editor_tmdb_display_title">Titulli i shfaqjes</string>
-    <string name="collections_editor_tmdb_title_optional">Titulli (opsional)</string>
-    <string name="collections_editor_tmdb_search">Kërko</string>
     <string name="collections_editor_add_source">Shto burim</string>
     <string name="collections_editor_save_source">Ruaj burimin</string>
-    <string name="collections_editor_tmdb_collection">Koleksion TMDB</string>
-    <string name="collections_editor_tmdb_default_list">Listë TMDB</string>
-    <string name="collections_editor_tmdb_default_production">Produksion TMDB</string>
-    <string name="collections_editor_tmdb_default_network">Rrjet TMDB</string>
-    <string name="collections_editor_tmdb_default_discover">Zbulim TMDB</string>
-    <string name="collections_editor_tmdb_movie_collection">Koleksion filmash TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">Paracaktimet</string>
-    <string name="collections_editor_tmdb_mode_public_list">Listë publike</string>
-    <string name="collections_editor_tmdb_mode_production">Produksioni</string>
-    <string name="collections_editor_tmdb_mode_network">Rrjeti</string>
-    <string name="collections_editor_tmdb_mode_person">Person</string>
-    <string name="collections_editor_tmdb_mode_director">Regjisori</string>
-    <string name="collections_editor_tmdb_mode_custom">I personalizuar</string>
-    <string name="collections_editor_tmdb_person_credits">Kreditet e personit</string>
-    <string name="collections_editor_tmdb_director_credits">Kreditet e regjisorit</string>
-    <string name="collections_editor_tmdb_company_fallback">Kompania TMDB %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Zgjidh një burim të gatshëm. Mund ta redaktosh ose heqësh pasi ta shtosh.</string>
-    <string name="collections_editor_tmdb_help_list">Ngjit një URL publike të listës TMDB ose vetëm numrin nga URL-ja.</string>
-    <string name="collections_editor_tmdb_help_production">Kërko sipas emrit të studios, ose ngjit një ID/URL kompanie TMDB dhe shtoje drejtpërdrejt.</string>
-    <string name="collections_editor_tmdb_help_network">Shkruaj një ID rrjeti. Rrjetet e zakonshme janë të disponueshme te Paracaktimet dhe filtrat e shpejtë.</string>
-    <string name="collections_editor_tmdb_help_collection">Kërko emrin e një koleksioni filmash ose ngjit ID-në e koleksionit nga TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Shkruaj një ID ose URL personi TMDB për të ndërtuar një rresht nga kreditet e aktorëve.</string>
-    <string name="collections_editor_tmdb_help_director">Shkruaj një ID ose URL personi TMDB për të ndërtuar një rresht nga kreditet e regjisorit.</string>
-    <string name="collections_editor_tmdb_help_discover">Ndërto një rresht TMDB dinamik duke përdorur filtra opsionalë. Lëri fushat bosh kur nuk të duhet ai filtër.</string>
-    <string name="collections_editor_tmdb_search_helper">Shembuj: Marvel Studios, 420, ose https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Shembull: Star Wars Collection, Harry Potter Collection, ose një URL koleksioni.</string>
-    <string name="collections_editor_tmdb_network_helper">Shembuj ID-sh: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Shembull: https://www.themoviedb.org/list/8504994 ose 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">ID-ja e personit</string>
-    <string name="collections_editor_tmdb_person_helper">Shembull: https://www.themoviedb.org/person/31-tom-hanks ose 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Shfaqet si emri i rreshtit/skedës. Nëse lihet bosh, Nuvio krijon një nga burimi.</string>
-    <string name="collections_editor_tmdb_quick_genres">Zhanre të shpejta</string>
-    <string name="collections_editor_tmdb_quick_languages">Gjuhë të shpejta</string>
-    <string name="collections_editor_tmdb_quick_countries">Shtete të shpejta</string>
-    <string name="collections_editor_tmdb_quick_keywords">Fjalë kyçe të shpejta</string>
-    <string name="collections_editor_tmdb_quick_companies">Studio të shpejta</string>
-    <string name="collections_editor_tmdb_quick_networks">Rrjete të shpejta</string>
-    <string name="collections_editor_tmdb_genres">ID-të e zhanreve</string>
-    <string name="collections_editor_tmdb_genres_helper">Përdor numrat e zhanreve TMDB. Ndaji disa me presje për AND, ose me vija vertikale për OR.</string>
-    <string name="collections_editor_tmdb_without_genres">ID-të e përjashtuara të zhanreve</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Përjashto titujt që përputhen me këta numra zhanresh TMDB.</string>
-    <string name="collections_editor_tmdb_date_from">Data e publikimit ose transmetimit nga</string>
-    <string name="collections_editor_tmdb_date_to">Data e publikimit ose transmetimit deri</string>
-    <string name="collections_editor_tmdb_date_helper">Përdor YYYY-MM-DD, për shembull 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Vlerësimi minimal</string>
-    <string name="collections_editor_tmdb_rating_max">Vlerësimi maksimal</string>
-    <string name="collections_editor_tmdb_rating_helper">Vlerësimi TMDB nga 0 deri në 10. Shembull: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Votat minimale</string>
-    <string name="collections_editor_tmdb_votes_helper">Përdore këtë për të shmangur titujt e panjohur me pak vota. Shembull: 100.</string>
-    <string name="collections_editor_tmdb_language">Gjuha origjinale</string>
-    <string name="collections_editor_tmdb_language_helper">Përdor kode gjuhësh me dy shkronja, për shembull en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Shteti i origjinës</string>
-    <string name="collections_editor_tmdb_country_helper">Përdor kode shtetesh me dy shkronja, për shembull US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">ID-të e fjalëve kyçe</string>
-    <string name="collections_editor_tmdb_keywords_helper">Përdor numrat e fjalëve kyçe TMDB. Çipet e shpejta plotësojnë shembuj të zakonshëm.</string>
-    <string name="collections_editor_tmdb_without_keywords">ID-të e përjashtuara të fjalëve kyçe</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Përjashto titujt që përputhen me këta numra fjalësh kyçe TMDB.</string>
-    <string name="collections_editor_tmdb_companies">ID-të e kompanive</string>
-    <string name="collections_editor_tmdb_companies_helper">Përdor ID-të e studiove/kompanive. Çipet e shpejta plotësojnë shembuj të zakonshëm.</string>
-    <string name="collections_editor_tmdb_without_companies">ID-të e përjashtuara të kompanive</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Përjashto titujt e lidhur me këta numra kompanish TMDB.</string>
-    <string name="collections_editor_tmdb_networks">ID-të e rrjeteve</string>
-    <string name="collections_editor_tmdb_networks_helper">Vetëm për seriale. Përdor ID rrjeti si Netflix 213 ose HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Viti</string>
-    <string name="collections_editor_tmdb_year_helper">Përdor një vit me katër shifra, për shembull 2024.</string>
     <string name="collections_editor_sort_original">Origjinal</string>
     <string name="collections_editor_sort_list_order">Renditja e listës</string>
     <string name="collections_editor_sort_recently_added">Shtuar së fundmi</string>
@@ -1600,25 +1398,7 @@
     <string name="collections_editor_sort_votes">Votat</string>
     <string name="collections_editor_direction_asc_short">Në rritje</string>
     <string name="collections_editor_direction_desc_short">Në zbritje</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Shkruaj një ID ose URL TMDB të vlefshme</string>
-    <string name="collections_editor_error_load_tmdb_source">Nuk mund të ngarkohet burimi TMDB</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 ose 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 për Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, ose URL e kompanisë</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 për Netflix, 49 për HBO, 2739 për Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 për Tom Hanks, ose URL e personit</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 për Animacion</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Anglisht</string>
     <string name="collections_editor_language_korean">Koreanisht</string>
     <string name="collections_editor_language_japanese">Japonisht</string>
@@ -1663,19 +1443,7 @@
     <string name="collection_editor_folder_count_other">%1$d artikuj</string>
     <string name="collections_editor_delete_folder_title">Të fshihet dosja?</string>
     <string name="collections_editor_delete_folder_subtitle">Kjo do ta fshijë përgjithmonë \"%1$s\" dhe përmbajtjen e saj.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel Movies, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Best Action Movies, Korean Dramas, 2024 Animation</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Tom Hanks Movies, Favorite Actors</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Christopher Nolan Movies, Favorite Directors</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 për superhero</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 për Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 për Netflix</string>
     <string name="folder_detail_not_found">Dosja nuk u gjet</string>
-    <string name="cast_error_load_details_for">Nuk mund të ngarkohen detajet për %1$s</string>
-    <string name="tmdb_entity_error_load_named">Nuk mund të ngarkohet %1$s</string>
-    <string name="tmdb_entity_error_load">Nuk mund të ngarkohet entiteti TMDB</string>
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalogu</string>
     <!-- Collection editor: emoji categories -->
@@ -1692,18 +1460,6 @@
     <string name="collections_editor_emoji_category_flags">Flamuj</string>
     <string name="collections_editor_emoji_category_symbols">Simbole</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 për Netflix, 49 për HBO, 2739 për Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 për Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420, ose URL e kompanisë</string>
-    <string name="collections_editor_tmdb_genre_action">Aksion</string>
-    <string name="collections_editor_tmdb_genre_adventure">Aventurë</string>
-    <string name="collections_editor_tmdb_genre_animation">Animacion</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedi</string>
-    <string name="collections_editor_tmdb_genre_horror">Horror</string>
-    <string name="collections_editor_tmdb_genre_scifi">Fantashkencë</string>
-    <string name="collections_editor_tmdb_genre_drama">Dramë</string>
-    <string name="collections_editor_tmdb_genre_crime">Krim</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Çdo 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -1755,7 +1511,6 @@
     <string name="collections_import_error_invalid_tile_shape">Koleksioni \"%1$s\", dosja \"%2$s\": tileShape i pavlefshëm \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Koleksioni \"%1$s\", dosja \"%2$s\", burimi %3$d: format i pavlefshëm</string>
     <string name="collections_import_error_source_required_fields">Koleksioni \"%1$s\", dosja \"%2$s\", burimi %3$d: mungojnë fushat e kërkuara</string>
-    <string name="collections_import_error_missing_tmdb_type">Koleksioni \"%1$s\", dosja \"%2$s\", burimi %3$d: mungon lloji i burimit TMDB</string>
     <string name="collections_import_error_json_parse">Gabim në analizimin e JSON: %1$s</string>
     <!-- Library messages -->
     <string name="library_synced">Biblioteka u sinkronizua</string>
@@ -1783,12 +1538,8 @@
     <string name="action_remove_anyway">Hiq gjithsesi</string>
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Përditësimi i bibliotekës dështoi</string>
-    <string name="detail_error_load_lists_failed">Ngarkimi i listave dështoi</string>
-    <string name="detail_error_update_lists_failed">Përditësimi i listave dështoi</string>
     <string name="detail_error_update_watched_failed">Përditësimi i statusit të shikimit dështoi</string>
     <string name="detail_error_update_episode_watched_failed">Përditësimi i statusit të shikimit të episodit dështoi</string>
-    <string name="poster_options_error_load_lists_failed">Ngarkimi i listave dështoi</string>
-    <string name="poster_options_error_update_lists_failed">Përditësimi i listave dështoi</string>
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Ngarkimi i shtesave dështoi</string>
     <string name="search_error_failed">Kërkimi dështoi</string>
@@ -1798,9 +1549,6 @@
     <string name="stream_embedded_fallback_name">Transmetim i integruar</string>
     <string name="stream_quality_unknown">E panjohur</string>
     <string name="stream_addon_unknown">E panjohur</string>
-    <string name="tmdb_unknown_entity">E panjohur</string>
-    <string name="web_tmdb_company_fallback">Kompania TMDB %1$d</string>
-    <string name="web_tmdb_collection_fallback">Koleksioni TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Trup kërkese i pavlefshëm</string>
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">Anglisht</string>
@@ -1834,8 +1582,6 @@
     <string name="stream_error_detail_addon_request_failed">kërkesa e shtesës dështoi</string>
     <string name="stream_error_fetch_failed">Marrja e transmetimeve dështoi</string>
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Ngarkimi i listave dështoi</string>
-    <string name="home_poster_lists_error_update_failed">Përditësimi i listave dështoi</string>
     <!-- Profile selection: PIN overlay messages -->
     <string name="watchlist_removed">U hoq nga lista e shikimit</string>
     <string name="watchlist_added">U shtua në listën e shikimit</string>
@@ -1964,8 +1710,6 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Përdorimi i vlerësuar i memories: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profili %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">Koleksioni TMDB %1$d</string>
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Diagnostikimi i throughput-it të transmetimit</string>
     <string name="stream_test_card_title">Nis testin e shpejtësisë për transmetimin e luajtur së fundi</string>

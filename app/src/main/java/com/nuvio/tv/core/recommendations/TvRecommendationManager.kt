@@ -3,10 +3,6 @@ package com.nuvio.tv.core.recommendations
 import android.content.Context
 import android.content.pm.PackageManager
 import android.util.Log
-import com.nuvio.tv.core.poster.CustomPosterScreen
-import com.nuvio.tv.core.poster.patternForScreen
-import com.nuvio.tv.core.poster.withCustomPosterArt
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -14,7 +10,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -28,8 +23,7 @@ import kotlin.math.abs
 @Singleton
 class TvRecommendationManager @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val programBuilder: ProgramBuilder,
-    private val layoutPreferenceDataStore: LayoutPreferenceDataStore
+    private val programBuilder: ProgramBuilder
 ) {
 
     private val mutex = Mutex()
@@ -92,8 +86,7 @@ class TvRecommendationManager @Inject constructor(
         mutex.withLock {
             withContext(Dispatchers.IO) {
                 try {
-                    val posterPattern = recommendationPosterPattern()
-                    val decorated = items.withCustomPosterArt(posterPattern)
+                    val decorated = items
                     val currentInternalIds = decorated.map { programBuilder.watchNextId(it) }.toSet()
                     val existingInternalIds = programBuilder.getAllWatchNextInternalIds()
 
@@ -167,7 +160,7 @@ class TvRecommendationManager @Inject constructor(
                 return@withContext
             }
             try {
-                val decorated = progress.withCustomPosterArt(recommendationPosterPattern())
+                val decorated = progress
                 val id = programBuilder.watchNextId(decorated)
                 val newFingerprint = ProgramFingerprint(
                     title = decorated.name,
@@ -198,12 +191,6 @@ class TvRecommendationManager @Inject constructor(
                 Log.w(TAG, "updateSingleWatchNextProgram failed", e)
             }
         }
-    }
-
-    private suspend fun recommendationPosterPattern(): String {
-        val pattern = layoutPreferenceDataStore.customPosterUrlPattern.first()
-        val screens = layoutPreferenceDataStore.customPosterEnabledScreens.first()
-        return patternForScreen(pattern, CustomPosterScreen.TV_RECOMMENDATIONS, screens)
     }
 
     suspend fun onProgressRemoved(contentId: String) {

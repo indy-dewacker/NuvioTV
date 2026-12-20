@@ -15,7 +15,6 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
-import com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
@@ -451,7 +450,6 @@ class SearchViewModelSuggestionsTest {
             searchHistoryDataStore = history,
             watchProgressRepository = watchProgress,
             watchedSeriesStateHolder = watchedSeries,
-            posterOptions = mockk<PosterOptionsController>(relaxed = true),
             serverCatalog = mockk { every { searchAddons } returns flowOf(emptyList()) },
             context = mockk<Context>(relaxed = true)
         )
@@ -484,8 +482,7 @@ class SearchViewModelSuggestionsTest {
             skip: Int,
             skipStep: Int,
             extraArgs: Map<String, String>,
-            supportsSkip: Boolean,
-            posterScreen: com.nuvio.tv.core.poster.CustomPosterScreen
+            supportsSkip: Boolean
         ): Flow<NetworkResult<CatalogRow>> = flow {
             val query = extraArgs["search"].orEmpty()
             val matches = ignoresQuery || (query.isNotBlank() && TITLE.contains(query, ignoreCase = true))
@@ -511,7 +508,6 @@ class SearchViewModelSuggestionsTest {
                     logo = null,
                     description = null,
                     releaseInfo = null,
-                    imdbRating = null,
                     genres = emptyList()
                 )
             }
@@ -531,8 +527,7 @@ class SearchViewModelSuggestionsTest {
             skip: Int,
             skipStep: Int,
             extraArgs: Map<String, String>,
-            supportsSkip: Boolean,
-            posterScreen: com.nuvio.tv.core.poster.CustomPosterScreen
+            supportsSkip: Boolean
         ): Flow<NetworkResult<CatalogRow>> = flow {
             emit(NetworkResult.Loading)
             if (catalogId == MATCHING_CATALOG) {
@@ -561,7 +556,6 @@ class SearchViewModelSuggestionsTest {
                     logo = null,
                     description = null,
                     releaseInfo = null,
-                    imdbRating = null,
                     genres = emptyList()
                 )
             }
@@ -585,8 +579,7 @@ class SearchViewModelSuggestionsTest {
             skip: Int,
             skipStep: Int,
             extraArgs: Map<String, String>,
-            supportsSkip: Boolean,
-            posterScreen: com.nuvio.tv.core.poster.CustomPosterScreen
+            supportsSkip: Boolean
         ): Flow<NetworkResult<CatalogRow>> = flow {
             emit(NetworkResult.Loading)
             if (catalogId in slowCatalogs) delay(100)
@@ -611,7 +604,6 @@ class SearchViewModelSuggestionsTest {
                     logo = null,
                     description = null,
                     releaseInfo = null,
-                    imdbRating = null,
                     genres = emptyList()
                 )
             }

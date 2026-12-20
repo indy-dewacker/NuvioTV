@@ -145,7 +145,6 @@ sealed class Screen(val route: String) {
     data object Calendar : Screen("calendar")
     data object Settings : Screen("settings")
     data object Tracking : Screen("tracking")
-    data object TmdbSettings : Screen("tmdb_settings")
     data object ThemeSettings : Screen("theme_settings")
     data object PlaybackSettings : Screen("playback_settings")
     data object About : Screen("about")
@@ -190,33 +189,14 @@ sealed class Screen(val route: String) {
     }
 
     data object ProfileSelection : Screen("profile_selection")
-
-    data object CastDetail : Screen("cast_detail/{personId}/{personName}?preferCrew={preferCrew}") {
-        private fun encode(value: String): String =
-            URLEncoder.encode(value, "UTF-8").replace("+", "%20")
-
-        fun createRoute(
-            personId: Int,
-            personName: String,
-            preferCrew: Boolean = false
-        ): String {
-            return "cast_detail/$personId/${encode(personName)}?preferCrew=$preferCrew"
-        }
-    }
-
-    data object TmdbEntityBrowse : Screen(
-        "tmdb_entity_browse/{entityKind}/{entityId}/{entityName}?sourceType={sourceType}"
-    ) {
-        private fun encode(value: String): String =
-            URLEncoder.encode(value, "UTF-8").replace("+", "%20")
-
-        fun createRoute(
-            entityKind: String,
-            entityId: Int,
-            entityName: String,
-            sourceType: String
-        ): String {
-            return "tmdb_entity_browse/${encode(entityKind)}/$entityId/${encode(entityName)}?sourceType=${encode(sourceType)}"
-        }
-    }
 }
+
+private val removedRoutePrefixes = listOf("tmdb_settings", "tmdb_entity_browse")
+
+/** True for a saved or deep-linked route of a screen that no longer exists (TMDB settings, TMDB entity browse). */
+internal fun isRemovedRoute(route: String?): Boolean =
+    route != null && removedRoutePrefixes.any { route == it || route.startsWith("$it/") || route.startsWith("$it?") }
+
+/** Maps a route of a removed screen to Home; every other route is returned unchanged. */
+internal fun routeOrHomeIfRemoved(route: String): String =
+    if (isRemovedRoute(route)) Screen.Home.route else route

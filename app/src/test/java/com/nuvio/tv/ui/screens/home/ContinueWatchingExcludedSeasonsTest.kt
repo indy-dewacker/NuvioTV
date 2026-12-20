@@ -42,7 +42,7 @@ class ContinueWatchingExcludedSeasonsTest {
         100, 100, 1, progressPercent = 100f
     )
     private fun metadata() = CwMetaSummary(
-        "tt1", "Series", null, null, null, null, emptyList(), null, null, null, null,
+        "tt1", "Series", null, null, null, null, emptyList(), null, null, null,
         (1..3).map { season -> CwVideoSummary("tt1:$season:1", "Episode", "2020-01-01T00:00:00Z", null, season, 1, null) }
     )
 }

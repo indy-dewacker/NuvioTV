@@ -6,12 +6,9 @@ import com.nuvio.tv.core.network.NoDelaySocketFactory
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.api.AniSkipApi
 import com.nuvio.tv.data.remote.api.AnimeSkipApi
-import com.nuvio.tv.data.remote.api.TrailerApi
 import com.nuvio.tv.data.remote.api.IntroDbApi
 import com.nuvio.tv.data.remote.api.ParentalGuideApi
 import com.nuvio.tv.data.remote.api.PlaybackIssueReportApi
-import com.nuvio.tv.data.remote.api.SeriesGraphApi
-import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.repository.SimklApiConfiguration
 import com.nuvio.tv.data.repository.defaultSimklApiConfiguration
 import com.nuvio.tv.LocaleCache
@@ -191,23 +188,8 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    @Named("tmdb")
-    fun provideTmdbRetrofit(okHttpClient: OkHttpClient, moshi: Moshi): Retrofit =
-        Retrofit.Builder()
-            .baseUrl("https://api.themoviedb.org/3/")
-            .client(okHttpClient)
-            .addConverterFactory(MoshiConverterFactory.create(moshi))
-            .build()
-
-    @Provides
-    @Singleton
     fun provideAddonApi(retrofit: Retrofit): AddonApi =
         retrofit.create(AddonApi::class.java)
-
-    @Provides
-    @Singleton
-    fun provideTmdbApi(@Named("tmdb") retrofit: Retrofit): TmdbApi =
-        retrofit.create(TmdbApi::class.java)
 
     @Provides
     @Singleton
@@ -285,45 +267,4 @@ object NetworkModule {
     @Singleton
     fun providePlaybackIssueReportApi(@Named("playbackReports") retrofit: Retrofit): PlaybackIssueReportApi =
         retrofit.create(PlaybackIssueReportApi::class.java)
-
-    // --- Trailer API ---
-
-    @Provides
-    @Singleton
-    @Named("trailer")
-    fun provideTrailerRetrofit(okHttpClient: OkHttpClient, moshi: Moshi): Retrofit =
-        Retrofit.Builder()
-            .baseUrl(BuildConfig.TRAILER_API_URL.ifEmpty { "https://localhost/" })
-            .client(okHttpClient)
-            .addConverterFactory(MoshiConverterFactory.create(moshi))
-            .build()
-
-    @Provides
-    @Singleton
-    fun provideTrailerApi(@Named("trailer") retrofit: Retrofit): TrailerApi =
-        retrofit.create(TrailerApi::class.java)
-
-    // --- SeriesGraph API ---
-
-    @Provides
-    @Singleton
-    @Named("seriesGraph")
-    fun provideSeriesGraphRetrofit(okHttpClient: OkHttpClient, moshi: Moshi): Retrofit {
-        val rawBaseUrl = BuildConfig.IMDB_RATINGS_API_BASE_URL
-        val normalizedBaseUrl = if (rawBaseUrl.isNotBlank()) {
-            if (rawBaseUrl.endsWith('/')) rawBaseUrl else "$rawBaseUrl/"
-        } else {
-            "http://localhost/"
-        }
-        return Retrofit.Builder()
-            .baseUrl(normalizedBaseUrl)
-            .client(okHttpClient)
-            .addConverterFactory(MoshiConverterFactory.create(moshi))
-            .build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideSeriesGraphApi(@Named("seriesGraph") retrofit: Retrofit): SeriesGraphApi =
-        retrofit.create(SeriesGraphApi::class.java)
 }

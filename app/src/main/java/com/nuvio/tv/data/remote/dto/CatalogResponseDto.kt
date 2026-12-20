@@ -19,7 +19,6 @@ data class MetaPreviewDto(
     @Json(name = "logo") val logo: String? = null,
     @Json(name = "description") val description: String? = null,
     @Json(name = "releaseInfo") val releaseInfo: String? = null,
-    @Json(name = "imdbRating") val imdbRating: String? = null,
     @Json(name = "genres") val genres: List<String>? = null,
     @Json(name = "runtime") val runtime: String? = null,
     @Json(name = "status") val status: String? = null,
@@ -33,7 +32,5 @@ data class MetaPreviewDto(
     @Json(name = "writer") val writer: Any? = null,
     @Json(name = "writers") val writers: Any? = null,
     @Json(name = "links") val links: List<MetaLinkDto>? = null,
-    @Json(name = "trailers") val trailers: List<MetaTrailerDto>? = null,
-    @Json(name = "behaviorHints") val behaviorHints: MetaBehaviorHintsDto? = null,
-    @Json(name = "trailerStreams") val trailerStreams: List<TrailerStreamDto>? = null
+    @Json(name = "behaviorHints") val behaviorHints: MetaBehaviorHintsDto? = null
 )

@@ -15,24 +15,12 @@ class ModernHeroSceneStateTest {
             backdrop = "https://img/stable.jpg",
             title = "Previous Movie",
             enrichmentActive = false,
-            shouldPlayTrailer = true,
-            trailerFirstFrameRendered = true,
-            trailerUrl = "https://video/stale-trailer.mp4",
-            trailerAudioUrl = "https://video/stale-audio.mp4",
-            trailerPlaybackKey = "stale-key",
-            trailerMuted = false,
             fullScreenBackdrop = false
         )
         val live = scene(
             backdrop = "https://img/live.jpg",
             title = "Next Movie",
             enrichmentActive = true,
-            shouldPlayTrailer = false,
-            trailerFirstFrameRendered = false,
-            trailerUrl = null,
-            trailerAudioUrl = null,
-            trailerPlaybackKey = null,
-            trailerMuted = true,
             fullScreenBackdrop = true
         )
 
@@ -46,12 +34,6 @@ class ModernHeroSceneStateTest {
         assertEquals("https://img/stable.jpg", resolved.heroBackdrop)
         assertEquals(stable.preview, resolved.preview)
         assertFalse(resolved.enrichmentActive)
-        assertFalse(resolved.shouldPlayTrailer)
-        assertFalse(resolved.trailerFirstFrameRendered)
-        assertNull(resolved.trailerUrl)
-        assertNull(resolved.trailerAudioUrl)
-        assertNull(resolved.trailerPlaybackKey)
-        assertTrue(resolved.trailerMuted)
         assertTrue(resolved.fullScreenBackdrop)
     }
 
@@ -61,24 +43,12 @@ class ModernHeroSceneStateTest {
             backdrop = "https://img/collection.jpg",
             title = "",
             enrichmentActive = false,
-            shouldPlayTrailer = true,
-            trailerFirstFrameRendered = true,
-            trailerUrl = "https://video/collection-loop.mp4",
-            trailerAudioUrl = "https://video/collection-audio.mp4",
-            trailerPlaybackKey = "collection:1",
-            trailerMuted = true,
             fullScreenBackdrop = true
         )
         val live = scene(
             backdrop = "https://img/next.jpg",
             title = "Next Item",
             enrichmentActive = true,
-            shouldPlayTrailer = false,
-            trailerFirstFrameRendered = false,
-            trailerUrl = "https://video/next-trailer.mp4",
-            trailerAudioUrl = null,
-            trailerPlaybackKey = "next-key",
-            trailerMuted = false,
             fullScreenBackdrop = false
         )
 
@@ -92,19 +62,13 @@ class ModernHeroSceneStateTest {
         assertEquals("https://img/collection.jpg", resolved.heroBackdrop)
         assertEquals(stable.preview, resolved.preview)
         assertFalse(resolved.enrichmentActive)
-        assertFalse(resolved.shouldPlayTrailer)
-        assertFalse(resolved.trailerFirstFrameRendered)
-        assertEquals("https://video/next-trailer.mp4", resolved.trailerUrl)
-        assertNull(resolved.trailerAudioUrl)
-        assertEquals("next-key", resolved.trailerPlaybackKey)
-        assertFalse(resolved.trailerMuted)
         assertFalse(resolved.fullScreenBackdrop)
     }
 
     @Test
     fun `normal mode returns live scene untouched`() {
         val stable = scene(backdrop = "https://img/stable.jpg", title = "Stable")
-        val live = scene(backdrop = "https://img/live.jpg", title = "Live", shouldPlayTrailer = true)
+        val live = scene(backdrop = "https://img/live.jpg", title = "Live")
 
         val resolved = resolveHeroSceneState(
             currentLive = live,
@@ -145,12 +109,6 @@ class ModernHeroSceneStateTest {
         backdrop: String? = null,
         title: String? = "Title",
         enrichmentActive: Boolean = false,
-        shouldPlayTrailer: Boolean = false,
-        trailerFirstFrameRendered: Boolean = false,
-        trailerUrl: String? = null,
-        trailerAudioUrl: String? = null,
-        trailerPlaybackKey: String? = null,
-        trailerMuted: Boolean = false,
         fullScreenBackdrop: Boolean = false
     ) = ModernHeroSceneState(
         heroBackdrop = backdrop,
@@ -161,7 +119,6 @@ class ModernHeroSceneStateTest {
                 description = null,
                 contentTypeText = null,
                 yearText = null,
-                imdbText = null,
                 genres = StableList(),
                 poster = null,
                 backdrop = backdrop,
@@ -169,12 +126,6 @@ class ModernHeroSceneStateTest {
             )
         },
         enrichmentActive = enrichmentActive,
-        shouldPlayTrailer = shouldPlayTrailer,
-        trailerFirstFrameRendered = trailerFirstFrameRendered,
-        trailerUrl = trailerUrl,
-        trailerAudioUrl = trailerAudioUrl,
-        trailerPlaybackKey = trailerPlaybackKey,
-        trailerMuted = trailerMuted,
         fullScreenBackdrop = fullScreenBackdrop
     )
 }

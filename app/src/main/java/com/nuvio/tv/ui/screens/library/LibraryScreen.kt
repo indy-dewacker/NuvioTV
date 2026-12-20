@@ -415,10 +415,6 @@ fun LibraryScreen(
                         val backdrop = viewModel.getCachedBackdrop(item.id, item.type)
                         HeroBackdropState.update(backdrop)
                         onNavigateToDetail(item.id, item.type, item.addonBaseUrl)
-                    },
-                    onLongPress = {
-                        lastFocusedPosterKey = focusKey
-                        viewModel.posterOptions.show(previewForLongPress, item.addonBaseUrl)
                     }
                 )
             }
@@ -441,8 +437,7 @@ fun LibraryScreen(
                     if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds
                 },
                 onItemClick = { itemId, itemType, addonBaseUrl -> onNavigateToDetail(itemId, itemType, addonBaseUrl) },
-                onSeeAll = { row -> onNavigateToCatalogSeeAll(row.catalogId, row.addonId, row.apiType) },
-                onItemLongPress = { item, addonBaseUrl -> viewModel.posterOptions.show(item, addonBaseUrl) }
+                onSeeAll = { row -> onNavigateToCatalogSeeAll(row.catalogId, row.addonId, row.apiType) }
             )
         }
 
@@ -467,15 +462,6 @@ fun LibraryScreen(
             )
         }
     }
-
-    val posterOptionsState by viewModel.posterOptions.state.collectAsState()
-    com.nuvio.tv.ui.components.posteroptions.PosterOptionsHost(
-        state = posterOptionsState,
-        controller = viewModel.posterOptions,
-        onNavigateToDetail = { id, type, addonBaseUrl ->
-            onNavigateToDetail(id, type, addonBaseUrl.takeIf { it.isNotBlank() })
-        }
-    )
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)

@@ -56,7 +56,7 @@ import com.nuvio.tv.R
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
-private data class HomePosterOptionsTarget(
+private data class HomePosterMenuTarget(
     val item: MetaPreview,
     val addonBaseUrl: String
 )
@@ -122,7 +122,7 @@ fun HomeScreen(
     var homeStableGateReleased by rememberSaveable { mutableStateOf(false) }
     // Track that catalog loading has started at least once (isLoading went true→false).
     var catalogLoadingStarted by rememberSaveable { mutableStateOf(false) }
-    var posterOptionsTarget by remember { mutableStateOf<HomePosterOptionsTarget?>(null) }
+    var posterMenuTarget by remember { mutableStateOf<HomePosterMenuTarget?>(null) }
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -145,14 +145,13 @@ fun HomeScreen(
     }
     val onCatalogItemLongPress: (MetaPreview, String) -> Unit = remember {
         { item, addonBaseUrl ->
-            posterOptionsTarget = HomePosterOptionsTarget(item, addonBaseUrl)
+            posterMenuTarget = HomePosterMenuTarget(item, addonBaseUrl)
             viewModel.refreshPosterLibraryStatus(item)
         }
     }
 
     val onNavigateToDetailStable = remember(onNavigateToDetail, viewModel) {
         { itemId: String, itemType: String, addonBaseUrl: String ->
-            viewModel.beginTrailerHandoff(itemId)
             onNavigateToDetail(itemId, itemType, addonBaseUrl)
         }
     }
@@ -431,25 +430,25 @@ fun HomeScreen(
         }
     }
 
-    val selectedPoster = posterOptionsTarget
+    val selectedPoster = posterMenuTarget
     if (selectedPoster != null) {
         val item = selectedPoster.item
         val statusKey = homeItemStatusKey(item.id, item.apiType)
         val isSeries = isSeriesLikeType(item.apiType)
-        HomePosterOptionsDialog(
+        HomePosterMenuDialog(
             title = item.name,
             isInLibrary = uiState.posterLibraryMembership[statusKey] == true,
             isLibraryPending = statusKey in uiState.posterLibraryPending,
             isWatched = movieWatchedStatus[statusKey] == true,
             isWatchedPending = statusKey in uiState.movieWatchedPending,
-            onDismiss = { posterOptionsTarget = null },
+            onDismiss = { posterMenuTarget = null },
             onDetails = {
                 onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
-                posterOptionsTarget = null
+                posterMenuTarget = null
             },
             onToggleLibrary = {
                 viewModel.togglePosterLibrary(item, selectedPoster.addonBaseUrl)
-                posterOptionsTarget = null
+                posterMenuTarget = null
             },
             onToggleWatched = {
                 if (isSeries) {
@@ -457,7 +456,7 @@ fun HomeScreen(
                 } else {
                     viewModel.togglePosterMovieWatched(item)
                 }
-                posterOptionsTarget = null
+                posterMenuTarget = null
             }
         )
     }
@@ -485,8 +484,6 @@ private fun ClassicHomeRoute(
         posterCardStyle = posterCardStyle,
         focusState = focusState,
         scrollToTopTrigger = scrollToTopTrigger,
-        trailerPreviewUrls = viewModel.trailerPreviewUrls,
-        trailerPreviewAudioUrls = viewModel.trailerPreviewAudioUrls,
         onNavigateToDetail = onNavigateToDetail,
         onContinueWatchingClick = onContinueWatchingClick,
         onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginning,
@@ -502,9 +499,6 @@ private fun ClassicHomeRoute(
         },
         isCatalogItemWatched = isCatalogItemWatched,
         onCatalogItemLongPress = onCatalogItemLongPress,
-        onRequestTrailerPreview = { item ->
-            viewModel.requestTrailerPreview(item)
-        },
         onItemFocus = { item ->
             viewModel.onItemFocus(item)
         },
@@ -593,16 +587,6 @@ private fun ModernHomeRoute(
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
     val modernPresentation by viewModel.modernHomePresentation.collectAsStateWithLifecycle()
-    // Passed down as State, not values: enrichment changes on most focus moves, and reading it
-    // here recomposed all of the home content for each one.
-    val enrichingItemId = viewModel.enrichingItemId.collectAsStateWithLifecycle()
-    val enrichedPreviews = viewModel.enrichedPreviews.collectAsStateWithLifecycle()
-    val failedEnrichmentIds = viewModel.failedEnrichmentIds.collectAsStateWithLifecycle()
-    val requestTrailerPreview = remember(viewModel) {
-        { itemId: String, title: String, releaseInfo: String?, apiType: String ->
-            viewModel.requestTrailerPreview(itemId, title, releaseInfo, apiType)
-        }
-    }
     val loadMoreCatalog = remember(viewModel) {
         { catalogId: String, addonId: String, type: String ->
             viewModel.onEvent(HomeEvent.OnLoadMoreCatalog(catalogId, addonId, type))
@@ -630,17 +614,11 @@ private fun ModernHomeRoute(
         modernPresentation = modernPresentation,
         focusState = focusState,
         scrollToTopTrigger = scrollToTopTrigger,
-        enrichingItemId = enrichingItemId,
-        enrichedPreviews = enrichedPreviews,
-        failedEnrichmentIds = failedEnrichmentIds,
-        trailerPreviewUrls = viewModel.trailerPreviewUrls,
-        trailerPreviewAudioUrls = viewModel.trailerPreviewAudioUrls,
         onNavigateToDetail = onNavigateToDetail,
         onContinueWatchingClick = onContinueWatchingClick,
         onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginning,
         onContinueWatchingPlayManually = onContinueWatchingPlayManually,
         showContinueWatchingManualPlayOption = showContinueWatchingManualPlayOption,
-        onRequestTrailerPreview = requestTrailerPreview,
         onLoadMoreCatalog = loadMoreCatalog,
         onMarkContinueWatchingWatched = remember(viewModel) {
             { item -> viewModel.onEvent(HomeEvent.OnMarkContinueWatchingWatched(item)) }
@@ -665,7 +643,7 @@ private fun ModernHomeRoute(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun HomePosterOptionsDialog(
+private fun HomePosterMenuDialog(
     title: String,
     isInLibrary: Boolean,
     isLibraryPending: Boolean,

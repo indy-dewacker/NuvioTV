@@ -1,7 +1,6 @@
 package com.nuvio.tv.data.repository
 
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -119,7 +118,6 @@ class WatchProgressRepositoryProfileIsolationTest {
             watchProgressSettingsDataStore = mockk<com.nuvio.tv.data.local.WatchProgressSettingsDataStore>(relaxed = true),
             watchedItemsPreferences = watchedPreferences,
             metaRepository = mockk<MetaRepository>(relaxed = true),
-            tmdbService = mockk<TmdbService>(relaxed = true),
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),

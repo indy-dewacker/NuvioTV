@@ -171,7 +171,6 @@ class WatchProgressRepositoryLocalAniListReadsTest {
                 watchProgressSettingsDataStore = layoutPreferences,
                 watchedItemsPreferences = watchedPreferences,
                 metaRepository = mockk(relaxed = true),
-                tmdbService = mockk(relaxed = true),
                 profileManager = profileManager,
                 trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniList)),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),

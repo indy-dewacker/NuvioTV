@@ -9,7 +9,6 @@ import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.EpisodeShuffle
-import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.CatalogRepository
 import io.mockk.every
 import io.mockk.mockk
@@ -106,7 +105,7 @@ class HomeAddonRefreshTest {
 
     private fun newViewModel(): HomeViewModel {
         val catalogRepository = mockk<CatalogRepository>(relaxed = true) {
-            every { getCatalog(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } answers {
+            every { getCatalog(any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } answers {
                 catalogRequests.incrementAndGet()
                 emptyFlow()
             }
@@ -131,12 +130,7 @@ class HomeAddonRefreshTest {
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),
             playerSettingsDataStore = mockk(relaxed = true),
-            tmdbSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = mockk(relaxed = true),
-            tmdbService = mockk(relaxed = true),
-            tmdbMetadataService = mockk(relaxed = true),
-            imdbEpisodeRatingsRepository = mockk(relaxed = true),
-            trailerService = mockk(relaxed = true),
             watchedSeriesStateHolder = mockk(relaxed = true),
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
@@ -145,12 +139,9 @@ class HomeAddonRefreshTest {
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
                 every { premiereRefreshIds } returns flowOf(emptySet())
-            },
-            trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
+            }
         )
         viewModel.startupGracePeriodActive = false
-        viewModel.currentTmdbSettings = TmdbSettings(enabled = false)
         created += viewModel
         return viewModel
     }

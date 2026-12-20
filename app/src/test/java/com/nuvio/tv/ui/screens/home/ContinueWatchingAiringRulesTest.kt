@@ -117,7 +117,6 @@ class ContinueWatchingAiringRulesTest {
             description = null,
             genres = emptyList(),
             releaseInfo = null,
-            imdbRating = null,
             language = null,
             country = null,
             videos = listOf(
@@ -150,7 +149,6 @@ class ContinueWatchingAiringRulesTest {
             description = null,
             genres = emptyList(),
             releaseInfo = null,
-            imdbRating = null,
             language = null,
             country = null,
             videos = listOf(
@@ -175,7 +173,6 @@ class ContinueWatchingAiringRulesTest {
             description = null,
             genres = emptyList(),
             releaseInfo = null,
-            imdbRating = null,
             language = null,
             country = null,
             videos = listOf(

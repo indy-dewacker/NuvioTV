@@ -3,10 +3,6 @@ package com.nuvio.tv.data.local
 import android.content.Context
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
-import com.nuvio.tv.domain.model.TmdbCollectionFilters
-import com.nuvio.tv.domain.model.TmdbCollectionMediaType
-import com.nuvio.tv.domain.model.TmdbCollectionSource
-import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import io.mockk.mockk
 import io.mockk.verify
 import org.junit.Assert.assertEquals
@@ -58,43 +54,60 @@ class CollectionsDataStoreSourceMigrationTest {
     }
 
     @Test
-    fun `export includes provider aware tmdb sources`() {
-        val collection = com.nuvio.tv.domain.model.Collection(
-            id = "collection",
-            title = "TMDB",
-            folders = listOf(
-                com.nuvio.tv.domain.model.CollectionFolder(
-                    id = "folder",
-                    title = "Marvel",
-                    sources = listOf(
-                        TmdbCollectionSource(
-                            sourceType = TmdbCollectionSourceType.COMPANY,
-                            title = "Marvel Studios",
-                            tmdbId = 420,
-                            mediaType = TmdbCollectionMediaType.MOVIE,
-                            filters = TmdbCollectionFilters(
-                                withoutGenres = "16",
-                                withoutKeywords = "9715",
-                                withoutCompanies = "2",
-                                withoutWatchProviders = "8|337"
-                            )
-                        )
-                    )
-                )
-            )
+    fun `import drops a tmdb source and keeps the addon catalog source`() {
+        val json = """
+            [{"id":"c","title":"Mixed","folders":[{"id":"f","title":"Mixed","sources":[
+              {"provider":"tmdb","tmdbSourceType":"LIST","title":"My list","tmdbId":1,"mediaType":"MOVIE"},
+              {"provider":"addon","addonId":"addon","type":"movie","catalogId":"top"}
+            ]}]}]
+        """.trimIndent()
+
+        val sources = store.importFromJson(json).single().folders.single().sources
+
+        assertEquals(
+            listOf(AddonCatalogCollectionSource(addonId = "addon", type = "movie", catalogId = "top")),
+            sources
         )
+    }
 
-        val json = store.exportToJson(listOf(collection))
+    @Test
+    fun `a folder with only tmdb sources is dropped while its sibling folder stays`() {
+        val json = """
+            [{"id":"c","title":"Two","folders":[
+              {"id":"tmdbOnly","title":"Marvel","sources":[
+                {"provider":"tmdb","tmdbSourceType":"COMPANY","title":"Marvel Studios","tmdbId":420}
+              ]},
+              {"id":"addonFolder","title":"Anime","sources":[
+                {"provider":"addon","addonId":"addon","type":"series","catalogId":"airing"}
+              ]}
+            ]}]
+        """.trimIndent()
 
-        assertTrue(json.contains("\"sources\""))
-        assertTrue(json.contains("\"provider\":\"tmdb\""))
-        assertTrue(json.contains("\"tmdbSourceType\":\"COMPANY\""))
-        assertTrue(json.contains("\"tmdbId\":420"))
-        val source = store.importFromJson(json).single().folders.single().sources.single() as TmdbCollectionSource
-        assertEquals("16", source.filters.withoutGenres)
-        assertEquals("9715", source.filters.withoutKeywords)
-        assertEquals("2", source.filters.withoutCompanies)
-        assertEquals("8|337", source.filters.withoutWatchProviders)
+        val folders = store.importFromJson(json).single().folders
+
+        assertEquals(listOf("addonFolder"), folders.map { it.id })
+    }
+
+    @Test
+    fun `a stored list holding only tmdb sources loads as no collections`() {
+        val json = """
+            [{"id":"c","title":"Old","folders":[{"id":"f","title":"Lists","sources":[
+              {"provider":"tmdb","tmdbSourceType":"NETWORK","title":"Netflix","tmdbId":213,"mediaType":"TV"}
+            ]}]}]
+        """.trimIndent()
+
+        assertTrue(store.importFromJson(json).isEmpty())
+    }
+
+    @Test
+    fun `validation accepts a tmdb source so it can be dropped on load`() {
+        val json = """
+            [{"id":"c","title":"Old","folders":[{"id":"f","title":"Lists","sources":[
+              {"provider":"tmdb","tmdbSourceType":"LIST","title":"X","tmdbId":1}
+            ]}]}]
+        """.trimIndent()
+
+        assertTrue(store.validateCollectionsJson(json).valid)
     }
 
     @Test
@@ -136,19 +149,6 @@ class CollectionsDataStoreSourceMigrationTest {
             listOf(AddonCatalogCollectionSource(addonId = "addon", type = "movie", catalogId = "top")),
             sources
         )
-    }
-
-    @Test
-    fun `a folder whose only source was a trakt list imports as an empty folder`() {
-        val json = """
-            [{"id":"c","title":"Old","folders":[{"id":"f","title":"Lists","sources":[
-              {"provider":"trakt","title":"X","traktListId":42,"mediaType":"TV"}
-            ]}]}]
-        """.trimIndent()
-
-        val folder = store.importFromJson(json).single().folders.single()
-
-        assertTrue(folder.sources.isEmpty())
     }
 
     @Test

@@ -58,8 +58,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.core.poster.CustomPosterScreen
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
@@ -68,7 +66,6 @@ import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.DEFAULT_CARD_DEPTH_EDGE_COVERAGE
 import com.nuvio.tv.domain.model.DEFAULT_CARD_DEPTH_EDGE_STRENGTH
 import com.nuvio.tv.domain.model.DEFAULT_CARD_DEPTH_SHEEN_STRENGTH
-import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.CardCwStylePreview
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -203,7 +200,7 @@ internal fun LayoutContinueWatchingSection(
 
 internal fun LayoutSettingsUiState.focusedPosterHasOptions(): Boolean {
     val modernLandscape = selectedLayout == HomeLayout.MODERN && modernLandscapePostersEnabled
-    return selectedLayout != HomeLayout.GRID && (!modernLandscape || AppFeaturePolicy.inAppTrailerPlaybackEnabled)
+    return selectedLayout != HomeLayout.GRID && !modernLandscape
 }
 
 @Composable
@@ -211,11 +208,7 @@ internal fun LayoutFocusedPosterSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    val isModern = uiState.selectedLayout == HomeLayout.MODERN
-    val isLandscapeActive = uiState.modernLandscapePostersEnabled
-    val isModernLandscape = isModern && isLandscapeActive
-    val showAutoplayRow = AppFeaturePolicy.inAppTrailerPlaybackEnabled &&
-        (uiState.focusedPosterBackdropExpandEnabled || isModernLandscape)
+    val isModernLandscape = uiState.selectedLayout == HomeLayout.MODERN && uiState.modernLandscapePostersEnabled
 
     if (!isModernLandscape) {
         SettingsToggleRow(
@@ -239,54 +232,6 @@ internal fun LayoutFocusedPosterSection(
                     onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropExpandDelaySeconds(seconds))
                 }
             )
-        }
-    }
-
-    if (showAutoplayRow) {
-        SettingsToggleRow(
-            title = stringResource(
-                if (isModern) R.string.layout_autoplay_trailer else R.string.layout_autoplay_trailer_expanded
-            ),
-            subtitle = stringResource(
-                when {
-                    AppFeaturePolicy.youTubeTrailerPlaybackEnabled ->
-                        if (isModern) R.string.layout_autoplay_trailer_sub else R.string.layout_autoplay_trailer_expanded_sub
-                    isModern -> R.string.layout_autoplay_trailer_sub_direct_only
-                    else -> R.string.layout_autoplay_trailer_expanded_sub_direct_only
-                }
-            ),
-            checked = uiState.focusedPosterBackdropTrailerEnabled,
-            onToggle = {
-                onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropTrailerEnabled(!uiState.focusedPosterBackdropTrailerEnabled))
-            }
-        )
-        if (uiState.focusedPosterBackdropTrailerEnabled) {
-            SettingsToggleRow(
-                title = stringResource(R.string.layout_trailer_muted),
-                subtitle = stringResource(
-                    if (isModern) R.string.layout_trailer_muted_sub_preview else R.string.layout_trailer_muted_sub_expanded
-                ),
-                checked = uiState.focusedPosterBackdropTrailerMuted,
-                onToggle = {
-                    onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropTrailerMuted(!uiState.focusedPosterBackdropTrailerMuted))
-                }
-            )
-            SettingsToggleRow(
-                title = stringResource(R.string.layout_trailer_continue_in_details),
-                subtitle = stringResource(R.string.layout_trailer_continue_in_details_sub),
-                checked = uiState.focusedPosterTrailerContinueInDetails,
-                onToggle = {
-                    onEvent(LayoutSettingsEvent.SetFocusedPosterTrailerContinueInDetails(!uiState.focusedPosterTrailerContinueInDetails))
-                }
-            )
-            if (isModern) {
-                ModernTrailerPlaybackTargetRow(
-                    selectedTarget = uiState.focusedPosterBackdropTrailerPlaybackTarget,
-                    onTargetSelected = { target ->
-                        onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropTrailerPlaybackTarget(target))
-                    }
-                )
-            }
         }
     }
 }
@@ -383,63 +328,6 @@ internal fun LayoutCardDepthSection(
             },
             onDismiss = { showFineTuneDialog = false }
         )
-    }
-}
-
-@Composable
-internal fun LayoutCustomPosterSection(
-    uiState: LayoutSettingsUiState,
-    onEvent: (LayoutSettingsEvent) -> Unit,
-    onConfigureViaPhone: () -> Unit,
-    focusRequester: FocusRequester
-) {
-    val pattern = uiState.customPosterUrlPattern
-    val isActive = pattern.isNotBlank()
-
-    SettingsNote(text = stringResource(R.string.layout_custom_poster_description))
-    if (isActive) {
-        Text(
-            text = pattern,
-            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-            color = NuvioTheme.colors.TextSecondary,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(10.dp))
-                .padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.md)
-        )
-    }
-    SettingsActionRow(
-        title = stringResource(R.string.layout_custom_poster_qr),
-        subtitle = if (isActive) stringResource(R.string.layout_custom_poster_active) else null,
-        onClick = onConfigureViaPhone,
-        modifier = Modifier.focusRequester(focusRequester)
-    )
-    if (isActive) {
-        SettingsActionRow(
-            title = stringResource(R.string.layout_custom_poster_clear),
-            subtitle = null,
-            onClick = { onEvent(LayoutSettingsEvent.ClearCustomPosterSettings) }
-        )
-        SettingsSectionLabel(text = stringResource(R.string.settings_card_depth_apply_to))
-        listOf(
-            CustomPosterScreen.HOME to R.string.layout_custom_poster_screen_home,
-            CustomPosterScreen.CONTINUE_WATCHING to R.string.layout_custom_poster_screen_continue_watching,
-            CustomPosterScreen.COLLECTIONS to R.string.layout_custom_poster_screen_collections,
-            CustomPosterScreen.LIBRARY to R.string.layout_custom_poster_screen_library,
-            CustomPosterScreen.SEARCH to R.string.layout_custom_poster_screen_search,
-            CustomPosterScreen.DETAILS to R.string.layout_custom_poster_screen_details,
-            CustomPosterScreen.TV_RECOMMENDATIONS to R.string.layout_custom_poster_screen_tv_recommendations
-        ).forEach { (screen, label) ->
-            val enabled = screen in uiState.customPosterEnabledScreens
-            SettingsToggleRow(
-                title = stringResource(label),
-                subtitle = null,
-                checked = enabled,
-                onToggle = { onEvent(LayoutSettingsEvent.SetCustomPosterScreenEnabled(screen, !enabled)) }
-            )
-        }
     }
 }
 
@@ -601,58 +489,6 @@ private fun ContinueWatchingSortModeDialog(
 }
 
 @Composable
-private fun ModernTrailerPlaybackTargetRow(
-    selectedTarget: FocusedPosterTrailerPlaybackTarget,
-    onTargetSelected: (FocusedPosterTrailerPlaybackTarget) -> Unit
-) {
-    Text(
-        text = stringResource(R.string.layout_trailer_location),
-        style = MaterialTheme.typography.labelLarge,
-        color = NuvioTheme.colors.TextSecondary
-    )
-    Text(
-        text = stringResource(R.string.layout_trailer_location_sub),
-        style = MaterialTheme.typography.bodySmall,
-        color = NuvioTheme.colors.TextTertiary
-    )
-    val firstTrailerTargetFocusRequester = remember { FocusRequester() }
-    LazyRow(
-        modifier = Modifier.settingsOptionRow(firstTrailerTargetFocusRequester),
-        contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-    ) {
-        item(key = "trailer_target_expanded_card") {
-            SettingsChoiceChip(
-                modifier = Modifier.focusRequester(firstTrailerTargetFocusRequester),
-                label = stringResource(R.string.layout_trailer_expanded_card),
-                selected = selectedTarget == FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD,
-                onClick = {
-                    onTargetSelected(FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD)
-                }
-            )
-        }
-        item(key = "trailer_target_hero_media") {
-            SettingsChoiceChip(
-                label = stringResource(R.string.layout_trailer_hero_media),
-                selected = selectedTarget == FocusedPosterTrailerPlaybackTarget.HERO_MEDIA,
-                onClick = {
-                    onTargetSelected(FocusedPosterTrailerPlaybackTarget.HERO_MEDIA)
-                }
-            )
-        }
-        item(key = "trailer_target_hero_media_no_expand") {
-            SettingsChoiceChip(
-                label = stringResource(R.string.layout_trailer_hero_media_no_expand),
-                selected = selectedTarget == FocusedPosterTrailerPlaybackTarget.HERO_MEDIA_NO_EXPAND,
-                onClick = {
-                    onTargetSelected(FocusedPosterTrailerPlaybackTarget.HERO_MEDIA_NO_EXPAND)
-                }
-            )
-        }
-    }
-}
-
-@Composable
 private fun CardDepthStyleControls(
     style: CardDepthStyle,
     onEnabledChange: (Boolean) -> Unit,
@@ -682,8 +518,7 @@ private fun CardDepthStyleControls(
         stringResource(R.string.settings_card_depth_surface_posters) to CardDepthSurface.POSTERS,
         stringResource(R.string.settings_card_depth_surface_continue_watching) to CardDepthSurface.CONTINUE_WATCHING,
         stringResource(R.string.settings_card_depth_surface_episodes) to CardDepthSurface.EPISODE_CARDS,
-        stringResource(R.string.settings_card_depth_surface_cast) to CardDepthSurface.CAST,
-        stringResource(R.string.settings_card_depth_surface_trailers) to CardDepthSurface.TRAILERS
+        stringResource(R.string.settings_card_depth_surface_cast) to CardDepthSurface.CAST
     )
 
     Column(

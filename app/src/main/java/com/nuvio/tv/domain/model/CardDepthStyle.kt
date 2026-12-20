@@ -8,8 +8,7 @@ enum class CardDepthSurface {
     POSTERS,
     CONTINUE_WATCHING,
     EPISODE_CARDS,
-    CAST,
-    TRAILERS
+    CAST
 }
 
 data class CardDepthStyle(
@@ -20,8 +19,7 @@ data class CardDepthStyle(
     val postersEnabled: Boolean = true,
     val continueWatchingEnabled: Boolean = true,
     val episodeCardsEnabled: Boolean = true,
-    val castEnabled: Boolean = true,
-    val trailersEnabled: Boolean = true
+    val castEnabled: Boolean = true
 ) {
     fun isEnabledFor(surface: CardDepthSurface): Boolean = enabled && isSurfaceEnabled(surface)
 
@@ -30,6 +28,5 @@ data class CardDepthStyle(
         CardDepthSurface.CONTINUE_WATCHING -> continueWatchingEnabled
         CardDepthSurface.EPISODE_CARDS -> episodeCardsEnabled
         CardDepthSurface.CAST -> castEnabled
-        CardDepthSurface.TRAILERS -> trailersEnabled
     }
 }

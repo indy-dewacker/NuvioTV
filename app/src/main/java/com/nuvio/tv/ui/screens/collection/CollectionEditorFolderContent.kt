@@ -82,10 +82,6 @@ import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.CollectionSource
 import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.domain.model.TmdbCollectionFilters
-import com.nuvio.tv.domain.model.TmdbCollectionMediaType
-import com.nuvio.tv.domain.model.TmdbCollectionSort
-import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
@@ -110,7 +106,6 @@ fun FolderEditorContent(
     val emojiCoverFocusRequester = remember(folder.id) { FocusRequester() }
     val imageCoverFocusRequester = remember(folder.id) { FocusRequester() }
     val addCatalogFocusRequester = remember(folder.id) { FocusRequester() }
-    val addTmdbFocusRequester = remember(folder.id) { FocusRequester() }
     val sourceGenreFocusRequesters = remember(folder.id) { mutableMapOf<String, FocusRequester>() }
     val sourceEditFocusRequesters = remember(folder.id) { mutableMapOf<String, FocusRequester>() }
     val sourceRemoveFocusRequesters = remember(folder.id) { mutableMapOf<String, FocusRequester>() }
@@ -139,7 +134,6 @@ fun FolderEditorContent(
         genrePickerCatalog != null &&
         genrePickerCatalog.genreOptions.isNotEmpty()
     val activePickerOpen = uiState.showCatalogPicker ||
-        uiState.showTmdbSourcePicker ||
         uiState.showEmojiPicker ||
         showGenrePicker
 
@@ -158,7 +152,6 @@ fun FolderEditorContent(
             FolderFocusTarget.Title -> titleFocusRequester
             FolderFocusTarget.EmojiCover -> emojiCoverFocusRequester
             FolderFocusTarget.AddCatalog -> addCatalogFocusRequester
-            FolderFocusTarget.AddTmdb -> addTmdbFocusRequester
             is FolderFocusTarget.SourceGenre -> {
                 sourceKeys.getOrNull(target.sourceIndex)
                     ?.let { sourceGenreFocusRequesters.getOrPut(it) { FocusRequester() } }
@@ -194,30 +187,6 @@ fun FolderEditorContent(
             alreadyAdded = folder.sources,
             onToggle = { viewModel.toggleCatalogSource(it) },
             onBack = { viewModel.hideCatalogPicker() }
-        )
-        return
-    }
-
-    if (uiState.showTmdbSourcePicker) {
-        BackHandler { viewModel.hideTmdbSourcePicker() }
-        TmdbSourcePickerContent(
-            uiState = uiState,
-            presets = viewModel.tmdbPresets(),
-            isEditing = uiState.editingTmdbSourceIndex != null,
-            onModeChange = { viewModel.setTmdbBuilderMode(it) },
-            onInputChange = { viewModel.setTmdbInput(it) },
-            onTitleChange = { viewModel.setTmdbTitleInput(it) },
-            onMediaTypeChange = { viewModel.setTmdbMediaType(it) },
-            onMediaBothChange = { viewModel.setTmdbMediaBoth(it) },
-            onSortChange = { viewModel.setTmdbSortBy(it) },
-            onFiltersChange = { viewModel.setTmdbFilters(it) },
-            onSearchCompanies = { viewModel.searchTmdbCompanies() },
-            onSearchCollections = { viewModel.searchTmdbCollections() },
-            onAddSource = { viewModel.addTmdbSource(it) },
-            onAddSources = { viewModel.addTmdbSources(it) },
-            onAddFromInput = { viewModel.addTmdbSourceFromInput() },
-            onAddDiscover = { viewModel.addDiscoverSource() },
-            onBack = { viewModel.hideTmdbSourcePicker() }
         )
         return
     }
@@ -279,8 +248,6 @@ fun FolderEditorContent(
         }
         val hasGenreOptions = addonSource != null && catalog?.genreOptions?.isNotEmpty() == true
         when {
-            item.source is TmdbCollectionSource ->
-                sourceEditFocusRequesters.getOrPut(item.key) { FocusRequester() }
             hasGenreOptions ->
                 sourceGenreFocusRequesters.getOrPut(item.key) { FocusRequester() }
             else ->
@@ -801,24 +768,6 @@ fun FolderEditorContent(
                     Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
                     Text(stringResource(R.string.collections_editor_add_catalog))
                 }
-                NuvioButton(
-                    onClick = {
-                        pendingFocusTarget = FolderFocusTarget.AddTmdb
-                        viewModel.showTmdbSourcePicker()
-                    },
-                    modifier = Modifier
-                        .focusRequester(addTmdbFocusRequester)
-                        .focusProperties {
-                            if (singleSourceFocusRequester != null) {
-                                up = singleSourceFocusRequester
-                            }
-                        },
-                    enabled = uiState.movingSourceKey == null
-                ) {
-                    Icon(Icons.Default.Add, null)
-                    Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                    Text(stringResource(R.string.collections_editor_add_tmdb_source))
-                }
             }
             },
         ) { item, isMoving, onStartMove, onConfirmMove ->
@@ -826,7 +775,6 @@ fun FolderEditorContent(
         val index = item.index
         val reorderActive = uiState.movingSourceKey != null
         val addonSource = source as? AddonCatalogCollectionSource
-        val tmdbSource = source as? TmdbCollectionSource
         val catalog = addonSource?.let { addon ->
             uiState.availableCatalogs.find {
                 it.addonId == addon.addonId && catalogTypesMatch(it.type, addon.type) && it.catalogId == addon.catalogId
@@ -840,7 +788,6 @@ fun FolderEditorContent(
         val isMissing = addonSource != null && catalog == null && addonCatalogInfo == null
         val sourceKey = item.key
         val genreFocusRequester = sourceGenreFocusRequesters.getOrPut(sourceKey) { FocusRequester() }
-        val editFocusRequester = sourceEditFocusRequesters.getOrPut(sourceKey) { FocusRequester() }
         val removeFocusRequester = sourceRemoveFocusRequesters.getOrPut(sourceKey) { FocusRequester() }
         val genreLabel = addonSource?.genre ?: if (catalog?.genreRequired == true) {
             stringResource(R.string.collections_editor_select_genre)
@@ -886,7 +833,6 @@ fun FolderEditorContent(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = catalog?.catalogName?.replaceFirstChar { it.uppercase() }
-                            ?: tmdbSource?.title
                             ?: addonCatalogInfo?.catalogName?.replaceFirstChar { it.uppercase() }
                             ?: addonSource?.catalogId
                             ?: stringResource(R.string.collections_editor_source),
@@ -899,7 +845,6 @@ fun FolderEditorContent(
                             isMissing -> stringResource(R.string.collections_editor_addon_missing, addonSource.addonId)
                             addonSource != null && catalog != null -> "$addonTypeLabel - ${catalog.addonName}"
                             addonSource != null && addonCatalogInfo != null -> "$addonTypeLabel - ${addonCatalogInfo.addonName}"
-                            tmdbSource != null -> tmdbSourceSubtitle(tmdbSource)
                             else -> stringResource(R.string.collections_editor_source)
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -987,32 +932,6 @@ fun FolderEditorContent(
                             contentDescription = stringResource(R.string.cd_reorder)
                         )
                     }
-                    if (tmdbSource != null) {
-                        Button(
-                            onClick = {
-                                pendingFocusTarget = FolderFocusTarget.SourceEdit(index)
-                                viewModel.editTmdbSource(index)
-                            },
-                            enabled = !reorderActive,
-                            modifier = Modifier.focusRequester(editFocusRequester),
-                            colors = ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundCard,
-                                contentColor = NuvioTheme.colors.TextSecondary,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.TextPrimary
-                            ),
-                            border = ButtonDefaults.border(
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                ),
-                                focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                            ),
-                            shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                        ) {
-                            Icon(Icons.Default.Edit, stringResource(R.string.cd_edit))
-                        }
-                    }
                     Button(
                         onClick = {
                             pendingFocusTarget = FolderFocusTarget.SourceRemove(index)
@@ -1080,7 +999,6 @@ private sealed interface FolderFocusTarget {
     data object Title : FolderFocusTarget
     data object EmojiCover : FolderFocusTarget
     data object AddCatalog : FolderFocusTarget
-    data object AddTmdb : FolderFocusTarget
     data class SourceGenre(val sourceIndex: Int) : FolderFocusTarget
     data class SourceEdit(val sourceIndex: Int) : FolderFocusTarget
     data class SourceRemove(val sourceIndex: Int) : FolderFocusTarget

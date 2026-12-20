@@ -35,10 +35,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.nuvio.tv.ui.screens.cast.CastDetailScreen
 import java.util.WeakHashMap
 import com.nuvio.tv.ui.screens.detail.MetaDetailsScreen
-import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 internal const val DETAIL_CHILD_IDLE = "detail_child_idle"
@@ -94,7 +92,7 @@ internal fun DetailChildHost(
 
     LaunchedEffect(Unit) {
         childNav.popBackStack(DETAIL_CHILD_IDLE, inclusive = false)
-        applyNestedDetailCap(savedChildRoutes).forEach { route ->
+        applyNestedDetailCap(savedChildRoutes).filterNot(::isRemovedRoute).forEach { route ->
             childNav.navigate(route)
         }
         childRoutesRestored = true
@@ -148,47 +146,6 @@ internal fun DetailChildHost(
             ) {
                 composable(DETAIL_CHILD_IDLE) {}
                 composable(
-                    route = Screen.CastDetail.route,
-                    arguments = listOf(
-                        navArgument("personId") { type = NavType.StringType },
-                        navArgument("personName") { type = NavType.StringType },
-                        navArgument("preferCrew") {
-                            type = NavType.BoolType
-                            defaultValue = false
-                        }
-                    )
-                ) {
-                    Box(modifier = Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-                        CastDetailScreen(
-                            onBackPress = { childNav.popBackStack() },
-                            onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                                childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
-                            }
-                        )
-                    }
-                }
-                composable(
-                    route = Screen.TmdbEntityBrowse.route,
-                    arguments = listOf(
-                        navArgument("entityKind") { type = NavType.StringType },
-                        navArgument("entityId") { type = NavType.IntType },
-                        navArgument("entityName") { type = NavType.StringType },
-                        navArgument("sourceType") {
-                            type = NavType.StringType
-                            defaultValue = "tv"
-                        }
-                    )
-                ) {
-                    Box(modifier = Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
-                        TmdbEntityBrowseScreen(
-                            onBackPress = { childNav.popBackStack() },
-                            onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                                childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
-                            }
-                        )
-                    }
-                }
-                composable(
                     route = Screen.Detail.route,
                     arguments = listOf(
                         navArgument("itemId") { type = NavType.StringType },
@@ -241,22 +198,6 @@ internal fun DetailChildHost(
                         playOnLoad = nestedArgs?.getString("playOnLoad")?.toBooleanStrictOrNull() == true,
                         playOnLoadManually = nestedArgs?.getString("manualSelection")?.toBooleanStrictOrNull() == true,
                         onBackPress = { childNav.popBackStack() },
-                        onNavigateToCastDetail = { personId, personName, preferCrew ->
-                            childNav.navigate(Screen.CastDetail.createRoute(personId, personName, preferCrew))
-                        },
-                        onNavigateToTmdbEntityBrowse = { entityKind, entityId, entityName, sourceType ->
-                            childNav.navigate(
-                                Screen.TmdbEntityBrowse.createRoute(
-                                    entityKind = entityKind,
-                                    entityId = entityId,
-                                    entityName = entityName,
-                                    sourceType = sourceType
-                                )
-                            )
-                        },
-                        onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                            childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
-                        },
                         onPlayClick = parentNavController::navigateToDetailStream,
                         onPlayManuallyClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
                             parentNavController.navigateToDetailStream(
@@ -284,25 +225,6 @@ private fun NavBackStackEntry.toSavedChildRoute(): String? {
     if (route == DETAIL_CHILD_IDLE) return null
     val args = arguments ?: return null
     return when (route) {
-        Screen.CastDetail.route -> {
-            val personId = args.getString("personId")?.toIntOrNull() ?: return null
-            val personName = args.getString("personName") ?: return null
-            Screen.CastDetail.createRoute(
-                personId = personId,
-                personName = personName,
-                preferCrew = args.getBoolean("preferCrew")
-            )
-        }
-        Screen.TmdbEntityBrowse.route -> {
-            val entityKind = args.getString("entityKind") ?: return null
-            val entityName = args.getString("entityName") ?: return null
-            Screen.TmdbEntityBrowse.createRoute(
-                entityKind = entityKind,
-                entityId = args.getInt("entityId"),
-                entityName = entityName,
-                sourceType = args.getString("sourceType") ?: "tv"
-            )
-        }
         Screen.Detail.route -> {
             val itemId = args.getString("itemId") ?: return null
             val itemType = args.getString("itemType") ?: return null

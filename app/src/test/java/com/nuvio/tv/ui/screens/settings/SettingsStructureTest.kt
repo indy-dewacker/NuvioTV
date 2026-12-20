@@ -53,12 +53,17 @@ class SettingsStructureTest {
                 LayoutSection.FOCUSED_POSTER,
                 LayoutSection.POSTER_CARD,
                 LayoutSection.CARD_DEPTH,
-                LayoutSection.CUSTOM_POSTERS,
                 LayoutSection.DETAIL_PAGE,
                 LayoutSection.STREAMS
             ),
             visibleLayoutSections(essentialMode = false, focusedPosterHasOptions = true)
         )
+    }
+
+    @Test
+    fun `no layout section is left for custom posters in either mode`() {
+        assertFalse(LayoutSection.entries.any { it.name.contains("CUSTOM_POSTER") })
+        assertFalse(visibleLayoutSections(essentialMode = true, focusedPosterHasOptions = true).any { it.name.contains("POSTER_") && it.name != "POSTER_CARD" })
     }
 
     @Test
@@ -85,14 +90,14 @@ class SettingsStructureTest {
     @Test
     fun `integration sections are the hub plus the remaining integrations`() {
         assertEquals(
-            listOf("Hub", "Tmdb", "AnimeSkip"),
+            listOf("Hub", "AnimeSkip"),
             IntegrationSettingsSection.entries.map { it.name }
         )
     }
 
     @Test
     fun `hub focus lands on the first remaining integration when there is nothing to return to`() {
-        assertEquals(IntegrationSettingsSection.Tmdb, integrationHubEntryTarget(IntegrationSettingsSection.Hub))
+        assertEquals(IntegrationSettingsSection.AnimeSkip, integrationHubEntryTarget(IntegrationSettingsSection.Hub))
         assertEquals(IntegrationSettingsSection.AnimeSkip, integrationHubEntryTarget(IntegrationSettingsSection.AnimeSkip))
     }
 

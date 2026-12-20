@@ -96,7 +96,7 @@ fun GridContentCard(
         PosterShape.SQUARE -> posterCardStyle.width
     }
 
-    // Items that are already landscape (e.g. More Like This, Collections, Trailers)
+    // Items that are already landscape (e.g. More Like This, Collections)
     // keep their explicit posterCardStyle width even in global landscape mode.
     // fillMaxWidth only makes sense inside a grid where cells constrain width.
     val isNativelyLandscape = item.posterShape == PosterShape.LANDSCAPE
@@ -216,12 +216,6 @@ fun GridContentCard(
                         .memoryCacheKey("${effectiveImageUrl}_${requestWidthPx}x${requestHeightPx}_v$revalidationKey")
                     if (revalidationKey > 0) {
                         builder.placeholderMemoryCacheKey("${effectiveImageUrl}_${requestWidthPx}x${requestHeightPx}_v${revalidationKey - 1}")
-                    }
-                    val fallbackUrl = item.rawPosterUrl
-                    if (!fallbackUrl.isNullOrBlank() && fallbackUrl != effectiveImageUrl) {
-                        builder.memoryCacheKeyExtras(
-                            mapOf(com.nuvio.tv.core.image.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallbackUrl)
-                        )
                     }
                     builder.build()
                 }

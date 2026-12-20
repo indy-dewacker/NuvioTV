@@ -31,8 +31,7 @@ internal fun LazyGridScope.libraryServerContent(
     onItemFocused: (String, Int) -> Unit,
     isWatched: (MetaPreview) -> Boolean,
     onItemClick: (String, String, String) -> Unit,
-    onSeeAll: (CatalogRow) -> Unit,
-    onItemLongPress: (MetaPreview, String) -> Unit
+    onSeeAll: (CatalogRow) -> Unit
 ) {
     when {
         shelves == null -> item(span = { GridItemSpan(maxLineSpan) }) {
@@ -64,7 +63,6 @@ internal fun LazyGridScope.libraryServerContent(
                         showAddonName = false,
                         showCatalogTypeSuffix = false,
                         isItemWatched = isWatched,
-                        onItemLongPress = onItemLongPress,
                         modifier = Modifier.bleed(rowInset),
                         focusedItemIndex = focusTarget?.takeIf { it.first == shelf.key }?.second ?: -1,
                         restorerFocusedIndex = focusedIndexes[shelf.key] ?: -1,

@@ -14,7 +14,6 @@ import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.EpisodeShuffle
-import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.every
 import io.mockk.mockk
@@ -198,23 +197,15 @@ class HomeLibraryPremieresStartupTest {
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             playerSettingsDataStore = mockk(relaxed = true),
-            tmdbSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = watchProgressSettingsDataStore,
-            tmdbService = mockk(relaxed = true),
-            tmdbMetadataService = mockk(relaxed = true),
-            imdbEpisodeRatingsRepository = mockk(relaxed = true),
-            trailerService = mockk(relaxed = true),
             watchedSeriesStateHolder = mockk(relaxed = true),
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
             tvRecommendationManager = mockk(relaxed = true),
             serverCatalog = mockk(relaxed = true),
             calendarRepository = calendarRepository,
-            trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
         )
         viewModel.startupGracePeriodActive = false
-        viewModel.currentTmdbSettings = TmdbSettings(enabled = false)
         created += viewModel
         return viewModel
     }

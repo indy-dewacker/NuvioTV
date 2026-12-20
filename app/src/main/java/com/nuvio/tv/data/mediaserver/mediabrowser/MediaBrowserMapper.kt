@@ -38,7 +38,6 @@ internal class MediaBrowserMapper(
             logo = item.logoImage(),
             description = item.overview,
             releaseInfo = item.productionYear?.toString(),
-            imdbRating = item.communityRating?.formatRating(),
             genres = item.genres,
             released = item.premiereDate?.take(10)
         )
@@ -65,7 +64,6 @@ internal class MediaBrowserMapper(
             logo = item.logoImage(),
             description = item.overview,
             releaseInfo = null,
-            imdbRating = null,
             genres = emptyList()
         )
     }
@@ -85,7 +83,6 @@ internal class MediaBrowserMapper(
             description = item.overview,
             releaseInfo = item.releaseInfo(kind),
             status = item.status,
-            imdbRating = item.communityRating?.formatRating(),
             genres = item.genres,
             runtime = item.runTimeTicks?.let { "${ticksToMinutes(it)} min" },
             director = item.people.filter { it.type.equals("Director", ignoreCase = true) }.mapNotNull { it.name },
@@ -241,7 +238,6 @@ internal const val TICKS_PER_MS = 10_000L
 
 private fun ticksToMinutes(ticks: Long): Int = (ticks / TICKS_PER_MS / 60_000L).toInt()
 
-private fun Double.formatRating(): Float = ((this * 10).roundToInt() / 10.0).toFloat()
 
 private fun resolutionLabel(stream: MediaStream): String? {
     val width = stream.width ?: 0

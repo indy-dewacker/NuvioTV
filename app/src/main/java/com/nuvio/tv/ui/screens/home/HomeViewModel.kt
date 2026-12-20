@@ -3,30 +3,22 @@ package com.nuvio.tv.ui.screens.home
 import android.util.Log
 import android.content.Context
 import android.os.SystemClock
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.core.player.StreamAutoPlayPolicy
 import com.nuvio.tv.core.recommendations.TvRecommendationManager
-import com.nuvio.tv.core.tmdb.MetaPreviewEnricher
-import com.nuvio.tv.core.tmdb.TmdbMetadataService
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.mediaserver.ServerCatalog
-import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
-import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
 import com.nuvio.tv.domain.repository.LibraryRepository
@@ -68,24 +60,13 @@ class HomeViewModel @Inject constructor(
     internal val collectionsDataStore: CollectionsDataStore,
     internal val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     internal val playerSettingsDataStore: PlayerSettingsDataStore,
-    internal val tmdbSettingsDataStore: TmdbSettingsDataStore,
     internal val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
-    internal val tmdbService: TmdbService,
-    internal val tmdbMetadataService: TmdbMetadataService,
-    internal val imdbEpisodeRatingsRepository: com.nuvio.tv.data.repository.ImdbEpisodeRatingsRepository,
-    internal val trailerService: TrailerService,
     internal val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     internal val cwEnrichmentCache: ContinueWatchingEnrichmentCache,
     internal val profileManager: com.nuvio.tv.core.profile.ProfileManager,
     internal val tvRecommendationManager: TvRecommendationManager,
     internal val serverCatalog: ServerCatalog,
-    internal val calendarRepository: com.nuvio.tv.core.calendar.CalendarRepository,
-    internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
-    internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
-    internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
-        tmdbService,
-        tmdbMetadataService
-    )
+    internal val calendarRepository: com.nuvio.tv.core.calendar.CalendarRepository
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"
@@ -101,7 +82,6 @@ class HomeViewModel @Inject constructor(
         private const val HOME_CATALOG_REFRESH_TTL_MS = 15L * 60L * 1000L
         internal const val EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS = 220L
         internal const val EXTERNAL_META_PREFETCH_ADJACENT_DEBOUNCE_MS = 120L
-        private const val MAX_ENRICHMENT_CACHE_SIZE = 64
         private const val MAX_PREFETCH_CACHE_SIZE = 64
         private const val MAX_CW_CACHE_SIZE = 64
 
@@ -166,57 +146,6 @@ class HomeViewModel @Inject constructor(
     internal val _loadingCatalogs = MutableStateFlow<Set<String>>(emptySet())
     val loadingCatalogs: StateFlow<Set<String>> = _loadingCatalogs.asStateFlow()
 
-    internal val _enrichingItemId = MutableStateFlow<String?>(null)
-    val enrichingItemId: StateFlow<String?> = _enrichingItemId.asStateFlow()
-    internal fun setEnrichingItemId(id: String?) { _enrichingItemId.value = id }
-
-    internal val _lastEnrichedPreview = MutableStateFlow<MetaPreview?>(null)
-    val lastEnrichedPreview: StateFlow<MetaPreview?> = _lastEnrichedPreview.asStateFlow()
-
-    internal val _enrichedPreviews = MutableStateFlow<Map<String, MetaPreview>>(emptyMap())
-    val enrichedPreviews: StateFlow<Map<String, MetaPreview>> = _enrichedPreviews.asStateFlow()
-
-    internal fun addEnrichedPreview(id: String, preview: MetaPreview) {
-        _enrichedPreviews.update { current ->
-            val updated = current + (id to preview)
-            if (updated.size <= MAX_ENRICHMENT_CACHE_SIZE) updated
-            else LinkedHashMap(updated).apply { while (size > MAX_ENRICHMENT_CACHE_SIZE) remove(keys.first()) }
-        }
-    }
-
-    /** Items for which enrichment was attempted but produced no enriched data. */
-    internal val _failedEnrichmentIds = MutableStateFlow<Set<String>>(emptySet())
-    val failedEnrichmentIds: StateFlow<Set<String>> = _failedEnrichmentIds.asStateFlow()
-
-    /**
-     * Bounded like the enrichment and prefetch caches beside it. This set is only a hint for the
-     * hero, telling it to stop waiting and render catalog data, so evicting the oldest entry costs
-     * at most one frame of the loading state the next time that item is focused.
-     *
-     * Insertion order is part of the contract even though the type is a plain Set: eviction drops
-     * the oldest entry, and both this and clearEnrichmentFailure preserve order.
-     */
-    internal fun markEnrichmentFailed(id: String) {
-        _failedEnrichmentIds.update { current ->
-            if (id in current) return@update current
-            val updated = LinkedHashSet(current).apply { add(id) }
-            while (updated.size > MAX_ENRICHMENT_CACHE_SIZE) {
-                updated.remove(updated.first())
-            }
-            updated
-        }
-    }
-
-    /** Enrichment succeeded after a previous failure, so the item is no longer a failed one. */
-    internal fun clearEnrichmentFailure(id: String) {
-        _failedEnrichmentIds.update { current -> if (id in current) current - id else current }
-    }
-
-    /** Drops every failure marker, for the resets that clear the caches beside this one. */
-    internal fun clearEnrichmentFailures() {
-        _failedEnrichmentIds.value = emptySet()
-    }
-
     internal val catalogStateLock = Any()
     internal val catalogsMap = linkedMapOf<String, CatalogRow>()
     internal val catalogItemKeyIndex = mutableMapOf<String, MutableSet<String>>()
@@ -241,30 +170,9 @@ class HomeViewModel @Inject constructor(
         val truncatedRow: CatalogRow
     )
     internal val truncatedRowCache = mutableMapOf<String, TruncatedRowCacheEntry>()
-    internal val trailerPreviewLoadingIds = mutableSetOf<String>()
-    internal val trailerPreviewNegativeCache = mutableSetOf<String>()
-    internal val trailerPreviewUrlsState = mutableStateMapOf<String, String>()
-    internal val trailerPreviewAudioUrlsState = mutableStateMapOf<String, String>()
-    internal val trailerPreviewYoutubeKeys = mutableMapOf<String, String>()
-    internal var continueTrailerInDetails = false
-    internal var activeTrailerPreviewItemId: String? = null
-    internal var trailerPreviewRequestVersion: Long = 0L
-    internal var trailerPreviewJob: Job? = null
-    internal var currentTmdbSettings: TmdbSettings = TmdbSettings()
-    internal var heroEnrichmentJob: Job? = null
-    internal var lastHeroEnrichmentSignature: String? = null
-    internal var lastHeroEnrichedItems: List<MetaPreview> = emptyList()
     internal var heroItemOrder: List<String> = emptyList()
     internal val modernCarouselRowBuildCache = ModernCarouselRowBuildCache()
-    internal val prefetchedExternalMetaIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
     internal val backgroundMetaPrefetchedIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
-    internal val externalMetaPrefetchInFlightIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
-    internal var externalMetaPrefetchJob: Job? = null
-    internal var pendingExternalMetaPrefetchItemId: String? = null
-    internal val prefetchedTmdbIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
-
-    /** Items an enrichment merge was applied for. */
-    internal val enrichmentMergedIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
 
     internal val cwMetaCache: MutableMap<String, CwMetaSummary?> = createLruMap(MAX_CW_CACHE_SIZE)
     internal val cwMetaNegativeCacheTimestamps: MutableMap<String, Long> = createLruMap(MAX_CW_CACHE_SIZE)
@@ -278,7 +186,6 @@ class HomeViewModel @Inject constructor(
     /** Cached show ID siblings from the last badge evaluation cycle (for anime ID expansion). */
     @Volatile
     internal var cwLastShowIdSiblings: Map<String, Set<String>> = emptyMap()
-    internal val cwTmdbIdCache: MutableMap<String, String?> = createLruMap(MAX_CW_CACHE_SIZE)
     internal val cwNextUpResolutionCache = Collections.synchronizedMap(mutableMapOf<String, NextUpResolution?>())
     internal val cwNextUpNegativeCacheTimestamps = ConcurrentHashMap<String, Long>()
     internal val discoveredOlderNextUpItems = Collections.synchronizedList(mutableListOf<ContinueWatchingItem.NextUp>())
@@ -306,10 +213,8 @@ class HomeViewModel @Inject constructor(
     /** Tracks the active CW pipeline coroutine so it can be cancelled on profile switch. */
     internal var cwPipelineJob: Job? = null
     internal val fullyWatchedSeriesIds get() = watchedSeriesStateHolder
-    internal var tmdbEnrichFocusJob: Job? = null
-    internal var pendingTmdbEnrichItemId: String? = null
-    /** Item that was focused during startup grace period — will be enriched once grace ends. */
-    internal var deferredEnrichItem: MetaPreview? = null
+    internal var focusPrefetchJob: Job? = null
+    internal var pendingFocusPrefetchItemId: String? = null
     internal var adjacentItemPrefetchJob: Job? = null
     internal var pendingAdjacentPrefetchItemId: String? = null
     internal val movieWatchedObserverJobs = mutableMapOf<String, Job>()
@@ -317,8 +222,6 @@ class HomeViewModel @Inject constructor(
     internal var lastMovieWatchedItemKeys: Set<String> = emptySet()
     internal var seriesWatchedObserverJob: Job? = null
     internal var libraryTabsObserverJob: Job? = null
-    @Volatile
-    internal var externalMetaPrefetchEnabled: Boolean = false
     @Volatile
     internal var continueWatchingSortMode: ContinueWatchingSortMode = ContinueWatchingSortMode.DEFAULT
     internal val startupStartedAtMs: Long = SystemClock.elapsedRealtime()
@@ -341,17 +244,8 @@ class HomeViewModel @Inject constructor(
         val displayTitle: String
     )
     internal val placeholderDescriptors = mutableListOf<PlaceholderDescriptor>()
-    val trailerPreviewUrls: Map<String, String>
-        get() = trailerPreviewUrlsState
-    val trailerPreviewAudioUrls: Map<String, String>
-        get() = trailerPreviewAudioUrlsState
 
     init {
-        viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterTrailerContinueInDetails.collect { enabled ->
-                continueTrailerInDetails = enabled
-            }
-        }
         // Accumulates individual watched status changes and flushes them as a single
         // update after 150ms of inactivity, preventing N separate recompositions.
         viewModelScope.launch {
@@ -378,13 +272,11 @@ class HomeViewModel @Inject constructor(
             observeContinueWatchingReleases()
             observeLibraryPremiereRefresh()
             watchedSeriesStateHolder.loadFromDisk()
-            observeExternalMetaPrefetchPreference()
             observeContinueWatchingSortMode()
             loadHomeCatalogOrderPreference()
             loadFollowAddonsOrder()
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
-            observeTmdbSettings()
             observeBlurUnwatchedEpisodes()
             observeCollections()
             observeInstalledAddons()
@@ -405,7 +297,6 @@ class HomeViewModel @Inject constructor(
                     cwMetaNegativeCacheTimestamps.clear()
                     cwBadgeEpisodeCache.clear()
                     cwBadgeNextSeasonMs.clear()
-                    cwTmdbIdCache.clear()
                     cwNextUpResolutionCache.clear()
                     cwNextUpNegativeCacheTimestamps.clear()
                     cwNoNextUpSeeds.clear()
@@ -438,11 +329,6 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             delay(STARTUP_GRACE_PERIOD_MS)
             startupGracePeriodActive = false
-            // Trigger enrichment for the initial focused item once grace ends.
-            deferredEnrichItem?.let { item ->
-                deferredEnrichItem = null
-                onItemFocusPipeline(item)
-            }
         }
 
         // Observe manual cache clear from Advanced settings.
@@ -464,7 +350,6 @@ class HomeViewModel @Inject constructor(
         cwMetaNegativeCacheTimestamps.clear()
         cwBadgeEpisodeCache.clear()
         cwBadgeNextSeasonMs.clear()
-        cwTmdbIdCache.clear()
         cwNextUpResolutionCache.clear()
         cwNextUpNegativeCacheTimestamps.clear()
         cwNoNextUpSeeds.clear()
@@ -498,8 +383,6 @@ class HomeViewModel @Inject constructor(
     private fun observeLayoutPreferences() = observeLayoutPreferencesPipeline()
 
     private fun observeModernHomePresentation() = observeModernHomePresentationPipeline()
-
-    private fun observeExternalMetaPrefetchPreference() = observeExternalMetaPrefetchPreferencePipeline()
 
     private fun observeContinueWatchingSortMode() {
         viewModelScope.launch {
@@ -554,32 +437,6 @@ class HomeViewModel @Inject constructor(
                     _uiState.update { it.copy(continueWatchingClickAction = action) }
                 }
         }
-        viewModelScope.launch {
-            var initialPattern = true
-            layoutPreferenceDataStore.customPosterUrlPattern
-                .distinctUntilChanged()
-                .collect { pattern ->
-                    _uiState.update { it.copy(customPosterUrlPattern = pattern) }
-                    if (initialPattern) {
-                        initialPattern = false
-                    } else {
-                        refreshVisibleCatalogsPipeline(forceReplace = true)
-                    }
-                }
-        }
-        viewModelScope.launch {
-            var initialScreens = true
-            layoutPreferenceDataStore.customPosterEnabledScreens
-                .distinctUntilChanged()
-                .collect { screens ->
-                    _uiState.update { it.copy(customPosterEnabledScreens = screens) }
-                    if (initialScreens) {
-                        initialScreens = false
-                    } else {
-                        refreshVisibleCatalogsPipeline(forceReplace = true)
-                    }
-                }
-        }
         // When "next up from furthest episode" changes, clear CW caches and retrigger pipeline
         viewModelScope.launch {
             var initial = true
@@ -607,34 +464,6 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    fun requestTrailerPreview(item: MetaPreview) = requestTrailerPreviewPipeline(item)
-
-    fun beginTrailerHandoff(itemId: String) {
-        if (!continueTrailerInDetails) return
-        val videoUrl = trailerPreviewUrlsState[itemId] ?: return
-        val audioUrl = trailerPreviewAudioUrlsState[itemId]
-        val youtubeKey = trailerPreviewYoutubeKeys[itemId]
-        if (backgroundTrailerController.beginTransfer(itemId, videoUrl, audioUrl, youtubeKey)) return
-        trailerPlayerPool.beginHandoff(
-            itemId = itemId,
-            videoUrl = videoUrl,
-            audioUrl = audioUrl,
-            youtubeKey = youtubeKey
-        )
-    }
-
-    fun requestTrailerPreview(
-        itemId: String,
-        title: String,
-        releaseInfo: String?,
-        apiType: String
-    ) = requestTrailerPreviewPipeline(
-        itemId = itemId,
-        title = title,
-        releaseInfo = releaseInfo,
-        apiType = apiType
-    )
-
     fun onItemFocus(item: MetaPreview) = onItemFocusPipeline(item)
 
     fun preloadAdjacentItem(item: MetaPreview) = preloadAdjacentItemPipeline(item)
@@ -646,8 +475,6 @@ class HomeViewModel @Inject constructor(
     private fun loadDisabledHomeCatalogPreference() = loadDisabledHomeCatalogPreferencePipeline()
 
     private fun loadCustomCatalogTitles() = loadCustomCatalogTitlesPipeline()
-
-    private fun observeTmdbSettings() = observeTmdbSettingsPipeline()
 
     fun onEvent(event: HomeEvent) {
         when (event) {
@@ -695,7 +522,6 @@ class HomeViewModel @Inject constructor(
                         ),
                         episodeThumbnail = cached.episodeThumbnail,
                         episodeDescription = cached.episodeDescription,
-                        episodeImdbRating = if (cached.ratingVisible) cached.episodeImdbRating else null,
                         genres = cached.genres,
                         releaseInfo = cached.releaseInfo
                     )
@@ -722,7 +548,6 @@ class HomeViewModel @Inject constructor(
                         hasAired = cached.hasAired,
                         airDateLabel = cached.airDateLabel,
                         lastWatched = cached.lastWatched,
-                        imdbRating = if (cached.ratingVisible) cached.imdbRating else null,
                         genres = cached.genres,
                         releaseInfo = cached.releaseInfo,
                         sortTimestamp = cached.sortTimestamp,
@@ -914,19 +739,6 @@ class HomeViewModel @Inject constructor(
     private fun navigateToDetail(itemId: String, itemType: String) {
         _uiState.update { it.copy(selectedItemId = itemId) }
     }
-
-    private suspend fun enrichHeroItems(
-        items: List<MetaPreview>,
-        settings: TmdbSettings
-    ): List<MetaPreview> = enrichHeroItemsPipeline(items, settings)
-
-    private fun replaceGridHeroItems(
-        gridItems: List<GridItem>,
-        heroItems: List<MetaPreview>
-    ): List<GridItem> = replaceGridHeroItemsPipeline(gridItems, heroItems)
-
-    private fun heroEnrichmentSignature(items: List<MetaPreview>, settings: TmdbSettings): String =
-        heroEnrichmentSignaturePipeline(items, settings)
 
     /**
      * Saves the current focus and scroll state for restoration when returning to this screen.

@@ -2,11 +2,8 @@ package com.nuvio.tv.data.mediaserver
 
 import android.util.Log
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.tmdb.TmdbMetadataService
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingExternalIds
 import com.nuvio.tv.core.tracking.parseTrackingExternalIds
-import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.repository.MetaRepository
 import java.time.LocalDate
@@ -59,27 +56,10 @@ internal fun verifiedTitleMatches(entries: List<ServerIndexEntry>, query: Server
 }
 
 @Singleton
-class ServerMatcher internal constructor(
+class ServerMatcher @Inject constructor(
     private val repository: ServerRepository,
-    private val tmdbService: TmdbService,
-    private val metaRepository: MetaRepository,
-    private val originalTitle: (tmdbId: Long, kind: ServerMediaKind) -> String? = { _, _ -> null }
+    private val metaRepository: MetaRepository
 ) {
-    @Inject
-    constructor(
-        repository: ServerRepository,
-        tmdbService: TmdbService,
-        metaRepository: MetaRepository,
-        tmdbMetadata: TmdbMetadataService
-    ) : this(
-        repository = repository,
-        tmdbService = tmdbService,
-        metaRepository = metaRepository,
-        originalTitle = { tmdbId, kind ->
-            tmdbMetadata.cachedOriginalTitle(tmdbId.toString(), ContentType.fromString(kind.contentType))
-        }
-    )
-
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lock = Any()
     private val indexes = mutableMapOf<String, IndexBuild>()
@@ -87,7 +67,6 @@ class ServerMatcher internal constructor(
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<LookupKey, TitleLookup>): Boolean =
             size > LOOKUP_CACHE_SIZE
     }
-    private val convertedImdb = mutableMapOf<Long, String>()
     private val titleNames = object : LinkedHashMap<String, TitleName>(16, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, TitleName>): Boolean =
             size > TITLE_NAME_CACHE_SIZE
@@ -140,10 +119,9 @@ class ServerMatcher internal constructor(
     }
 
     private suspend fun titleItemIds(connection: ServerConnection, request: MatchRequest, forceRefresh: Boolean): List<String> {
-        val ids = withConvertedIds(request)
+        val ids = request.ids
         val libraries = connection.selectedLibraries(request.kind)
-        val original = ids.tmdb?.let { originalTitle(it, request.kind) }?.takeIf { it.isNotBlank() }
-        val query = ServerTitleQuery(ids, request.name, request.year, original)
+        val query = ServerTitleQuery(ids, request.name, request.year)
         lookupItemIds(connection, request.kind, query, libraries, forceRefresh)?.let { return it }
         if (request.name == null) {
             fetchTitleName(request)?.let { title ->
@@ -266,28 +244,6 @@ class ServerMatcher internal constructor(
         return title
     }
 
-    private suspend fun withConvertedIds(request: MatchRequest): TrackingExternalIds {
-        val ids = withConvertedImdb(request)
-        if (ids.tmdb != null) return ids
-        val imdb = ids.imdb ?: return ids
-        val tmdb = withTimeoutOrNull(CONVERSION_TIMEOUT_MS) {
-            runCatching { tmdbService.ensureTmdbId(imdb, request.kind.contentType) }.getOrNull()
-        }?.toLongOrNull() ?: return ids
-        return ids.copy(tmdb = tmdb)
-    }
-
-    private suspend fun withConvertedImdb(request: MatchRequest): TrackingExternalIds {
-        val ids = request.ids
-        val tmdb = ids.tmdb
-        if (ids.imdb != null || tmdb == null) return ids
-        synchronized(lock) { convertedImdb[tmdb] }?.let { return ids.copy(imdb = it) }
-        val imdb = withTimeoutOrNull(CONVERSION_TIMEOUT_MS) {
-            runCatching { tmdbService.tmdbToImdb(tmdb.toInt(), request.kind.contentType) }.getOrNull()
-        }?.takeIf { it.startsWith("tt") } ?: return ids
-        synchronized(lock) { convertedImdb[tmdb] = imdb }
-        return ids.copy(imdb = imdb)
-    }
-
     private class IndexBuild(val revision: Int, val startedAtMs: Long) {
         val result = CompletableDeferred<LibraryIndex>()
 
@@ -320,7 +276,6 @@ class ServerMatcher internal constructor(
         const val LOOKUP_TTL_MS = 10 * 60_000L
         const val LOOKUP_WAIT_MS = 6_000L
         const val LOOKUP_CACHE_SIZE = 300
-        const val CONVERSION_TIMEOUT_MS = 5_000L
         const val META_WAIT_MS = 3_000L
         const val TITLE_NAME_CACHE_SIZE = 200
     }

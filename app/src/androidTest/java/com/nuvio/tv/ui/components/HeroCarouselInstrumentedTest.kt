@@ -196,7 +196,6 @@ class HeroCarouselInstrumentedTest {
         logo = null,
         description = null,
         releaseInfo = "2026",
-        imdbRating = 8.0f,
         genres = listOf("Drama")
     )
 

@@ -49,7 +49,6 @@ class LibraryRepositoryImpl @Inject constructor(
                     logo = saved.logo,
                     description = saved.description,
                     releaseInfo = saved.releaseInfo,
-                    imdbRating = saved.imdbRating,
                     genres = saved.genres,
                     addonBaseUrl = saved.addonBaseUrl,
                     listedAt = saved.addedAt,
@@ -123,7 +122,6 @@ class LibraryRepositoryImpl @Inject constructor(
             background = background,
             description = description,
             releaseInfo = releaseInfo,
-            imdbRating = imdbRating,
             genres = genres,
             addonBaseUrl = addonBaseUrl,
             logo = logo

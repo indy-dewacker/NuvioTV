@@ -97,11 +97,8 @@
     <string name="hero_remove_from_library">Ta bort från biblioteket</string>
     <string name="hero_mark_watched">Markera som sedd</string>
     <string name="hero_mark_unwatched">Markera som osedd</string>
-    <string name="hero_play_trailer">Spela upp trailern</string>
-    <string name="hero_press_back_trailer">Tryck på bakåtknappen för att stänga trailern</string>
     <string name="hero_synopsis_read_more">Läs mer</string>
     <string name="hero_synopsis_dismiss_hint">Tryck på bakåtknappen för att stänga</string>
-    <string name="cd_rating">Betyg</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">Säsong %1$d</string>
@@ -129,7 +126,6 @@
     <string name="detail_episode_marked_unwatched">Avsnittet har markerats som osett</string>
     <string name="detail_episode_marked_rewatched">Avsnittet har markerats som sett igen</string>
     <string name="detail_episode_marked_not_rewatched">Markeringen för omtittning av avsnittet har tagits bort</string>
-    <string name="detail_lists_updated">Listor uppdaterade</string>
     <string name="detail_movie_marked_watched">Markerad som sedd</string>
     <string name="detail_movie_marked_unwatched">Markerad som osedd</string>
     <string name="detail_all_episodes_watched">Alla avsnitt redan sedda</string>
@@ -148,14 +144,6 @@
     <string name="detail_btn_play_episode">Spela upp S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Återuppta S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Nästa S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Skapare och medverkande</string>
-    <string name="cast_role_creator">Skapare</string>
-    <string name="cast_role_director">Regissör</string>
-    <string name="cast_role_writer">Manusförfattare</string>
-    <string name="detail_tab_ratings">Betyg</string>
-    <string name="detail_tab_more_like_this">Mer som detta</string>
-    <string name="detail_section_network">TV-nätverk</string>
-    <string name="detail_section_production">Produktion</string>
     <string name="episodes_unavailable">Ej tillgänglig</string>
     <string name="series_status_ended">Avslutad</string>
     <string name="series_status_continuing">Pågående</string>
@@ -175,8 +163,6 @@
     <string name="movie_status_rumored">Ryktas</string>
     <string name="movie_status_in_production">I produktion</string>
     <string name="movie_status_post_production">Efterproduktion</string>
-    <string name="detail_lists_fallback">Listor</string>
-    <string name="detail_lists_subtitle">Välj vilka listor som ska inkludera denna titel.</string>
     <string name="action_save">Spara</string>
     <string name="action_saving">Sparar…</string>
 
@@ -216,12 +202,8 @@
     <string name="licenses_attributions_haze_body">Används för att göra bakgrunder suddiga. Skapat av Chris Banes. Licensierat under Apache License, version 2.0.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Källkoden och licensvillkoren finns i projektets kodarkiv. Licensierat under GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio använder TMDB:s API för metadata om filmer och serier, bilder, trailrar, rollistor, produktionsuppgifter, samlingar och rekommendationer. Produkten använder TMDB:s API men är varken godkänd eller certifierad av TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio hämtar tidskoder från IntroDB:s API för att kunna hoppa över intron, sammanfattningar, eftertexter och förhandsvisningar. Tidskoderna kommer från användarna. Nuvio har ingen anknytning till IntroDB och är inte godkänt av IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio använder IMDb Non-Commercial Datasets, däribland title.ratings.tsv.gz, för IMDb-betyg och röstantal. Informationen tillhandahålls av IMDb (https://www.imdb.com) och används med tillstånd. Enligt IMDb:s villkor får uppgifterna användas för personligt, icke-kommersiellt bruk.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Används som uppspelningsmotor på Android. Licensierad under Apache License, version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -269,7 +251,6 @@
     <string name="tracking_library_source_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta ditt bibliotek från. Det du tittar på registreras hos alla anslutna tjänster.</string>
     <string name="settings_debug">Felsökning</string>
     <string name="settings_integrations_section">Integrationer</string>
-    <string name="settings_tmdb_subtitle">Metadataberikning</string>
     <string name="settings_animeskip_subtitle">Tidsstämplar för att hoppa över anime-intro/outro</string>
 
     <!-- PlaybackSettingsScreen -->
@@ -348,10 +329,6 @@
     <string name="playback_player_ask_desc">Välj spelare varje gång</string>
 
     <!-- PlaybackAudioSettings -->
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Spela trailers automatiskt</string>
-    <string name="audio_autoplay_trailers_sub">Spela upp trailrar automatiskt på titelsidan och på skärmen som visas efter uppspelning</string>
-    <string name="audio_trailer_delay">Trailerfördröjning</string>
     <string name="audio_section">Ljud</string>
     <string name="audio_lang_default">Standard (mediefil)</string>
     <string name="audio_lang_device">Enhetens språk</string>
@@ -564,7 +541,6 @@
     <string name="layout_section_sidebar">Sidopanel och navigering</string>
     <string name="layout_section_sidebar_desc">Sidopanelens utseende och var Upptäck visas.</string>
     <string name="layout_section_card_depth_desc">Kantljus och glans på bildkort.</string>
-    <string name="layout_section_custom_poster_desc">Använd bilder från en extern omslagstjänst.</string>
     <string name="layout_collapse_sidebar">Fäll ihop sidofält</string>
     <string name="layout_collapse_sidebar_sub">Dölj sidofältet som standard; visa vid fokus.</string>
     <string name="layout_hide_floating_pill">Dölj den flytande navigeringsindikatorn</string>
@@ -594,13 +570,6 @@
     <string name="layout_hide_unreleased_sub">Dölj filmer och serier som inte har släppts ännu.</string>
     <string name="layout_section_detail">Detaljsida</string>
     <string name="layout_section_detail_desc">Inställningar för detalj- och avsnittsskärmar.</string>
-    <string name="layout_overall_ratings">Övergripande betyg</string>
-    <string name="layout_overall_ratings_sub_on">Standardbetyg och betyg från TMDB visas.</string>
-    <string name="layout_episode_ratings">Avsnittsbetyg</string>
-    <string name="layout_episode_ratings_sub">Välj vilka avsnittsbetyg som ska visas.</string>
-    <string name="layout_ratings_show">Visa</string>
-    <string name="layout_ratings_hide">Dölj</string>
-    <string name="layout_ratings_hide_unwatched">Dölj för osedda avsnitt</string>
     <string name="layout_section_streams">Strömmar</string>
     <string name="layout_section_streams_desc">Anpassa hur strömmar visas i sökresultaten och i spelarens källväljare.</string>
     <string name="layout_section_continue_watching">Fortsätt titta</string>
@@ -623,18 +592,7 @@
     <string name="layout_episode_options_overlay_artwork_desc">Visa avsnittsbilden i helskärm.</string>
     <string name="layout_episode_options_overlay_blur">Oskärpa</string>
     <string name="layout_episode_options_overlay_blur_desc">Visa avsnittsbilden med oskärpa i helskärm.</string>
-    <string name="layout_trailer_button">Visa trailerknapp</string>
-    <string name="layout_trailer_button_sub">Visa trailerknapp på detaljsidan (bara när trailer finns tillgänglig).</string>
-    <string name="layout_trailer_play_in_background">Spela upp i bakgrunden</string>
-    <string name="layout_trailer_play_in_background_sub">Spela upp trailern i stället för bakgrundsbilden medan sidan visas.</string>
-    <string name="layout_trailer_pause_on_scroll">Pausa när du rullar</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Pausa trailern när du rullar nedåt och fortsätt spela upp den när du återvänder till sidans början.</string>
-    <string name="layout_trailer_4k">Trailrar i 4K</string>
-    <string name="layout_trailer_4k_sub">Spela upp trailrar med högre upplösning än 1080p när de finns. Det kräver mycket mer minne och är avstängt som standard på enheter med högst 2 GB RAM.</string>
-    <string name="layout_trailer_subtitles">Undertexter för trailrar</string>
-    <string name="layout_trailer_subtitles_sub">Visa undertexter för trailrar när de finns på ditt valda undertextspråk.</string>
     <string name="layout_detail_group_episodes">Avsnitt</string>
-    <string name="layout_detail_group_trailers">Trailrar</string>
     <string name="layout_detail_group_metadata">Metadata</string>
     <string name="layout_prefer_external_meta">Föredra metadata från externt tillägg</string>
     <string name="layout_prefer_external_meta_sub">Använd metadata från externt tillägg istället för katalogtillägg.</string>
@@ -644,15 +602,6 @@
     <string name="layout_expand_poster_sub">Förstora det markerade omslaget när markeringen har legat kvar en stund.</string>
     <string name="layout_expand_delay">Fördröjning före förstoring</string>
     <string name="layout_expand_delay_sub">Välj hur länge det dröjer innan ett markerat kort förstoras.</string>
-    <string name="layout_autoplay_trailer">Spela upp trailern automatiskt</string>
-    <string name="layout_autoplay_trailer_expanded">Spela upp trailern automatiskt i det förstorade kortet</string>
-    <string name="layout_autoplay_trailer_sub">Spela upp en förhandsvisning av trailern för den markerade titeln när en trailer finns.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Spela upp trailern i den förstorade bakgrunden när en trailer finns.</string>
-    <string name="layout_trailer_muted">Spela upp trailern utan ljud</string>
-    <string name="layout_trailer_muted_sub_preview">Tysta trailerljud under automatisk förhandsvisning.</string>
-    <string name="layout_trailer_muted_sub_expanded">Tysta trailerljud i expanderade kort.</string>
-    <string name="layout_trailer_continue_in_details">Fortsätt spela upp trailern på detaljsidan</string>
-    <string name="layout_trailer_continue_in_details_sub">Låt trailern fortsätta spela när du öppnar detaljsidan.</string>
     <string name="layout_section_card_style">Omslagskort</string>
     <string name="layout_section_card_style_desc">Justera kortbredd och hörnradie.</string>
     <string name="settings_card_depth_title">Djupeffekt på kort</string>
@@ -681,14 +630,8 @@
     <string name="settings_card_depth_surface_continue_watching">Fortsätt titta</string>
     <string name="settings_card_depth_surface_episodes">Avsnittskort</string>
     <string name="settings_card_depth_surface_cast">Rollista</string>
-    <string name="settings_card_depth_surface_trailers">Trailrar</string>
     <string name="layout_open">Öppen</string>
     <string name="layout_closed">Stängd</string>
-    <string name="layout_trailer_location">Placering av trailern på den moderna startsidan</string>
-    <string name="layout_trailer_location_sub">Välj var trailern ska spelas upp på den moderna startsidan.</string>
-    <string name="layout_trailer_expanded_card">Expanderat kort</string>
-    <string name="layout_trailer_hero_media">I toppytan</string>
-    <string name="layout_trailer_hero_media_no_expand">I toppytan (utan förstoring)</string>
     <string name="layout_preset_compact">Kompakt</string>
     <string name="layout_preset_dense">Tät</string>
     <string name="layout_preset_standard">Standard</string>
@@ -705,41 +648,12 @@
     <string name="layout_reset_default">Återställ till standard</string>
     <string name="layout_custom">Anpassad</string>
     <!-- Custom Poster URL -->
-    <string name="layout_custom_poster_title">Egen källa för omslagsbilder</string>
-    <string name="layout_custom_poster_description">Ange en adressmall för omslagsbilder från en extern tjänst. Om en platshållare saknar värde för en titel används den ursprungliga omslagsbilden.</string>
-    <string name="layout_custom_poster_clear">Rensa</string>
-    <string name="layout_custom_poster_active">✓ Egen källa för omslagsbilder används</string>
-    <string name="layout_custom_poster_qr">Ställ in via telefonen</string>
-    <string name="custom_poster_qr_instruction">Skanna QR-koden med telefonen för att klistra in en adressmall för omslagsbilder</string>
     <!-- Custom Poster URL - Screen Toggles -->
-    <string name="layout_custom_poster_screen_home">Startsidan</string>
-    <string name="layout_custom_poster_screen_continue_watching">Fortsätt titta</string>
-    <string name="layout_custom_poster_screen_collections">Samlingar</string>
-    <string name="layout_custom_poster_screen_library">Bibliotek</string>
-    <string name="layout_custom_poster_screen_search">Sök</string>
-    <string name="layout_custom_poster_screen_details">Detaljsidan</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">TV-rekommendationer</string>
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Använd alltid bakgrundsbild med logotyp för liggande omslag</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ersätt tilläggets liggande omslagsbild med bakgrundsbilden och lägg titelns frilagda logotyp ovanpå.</string>
     <string name="layout_hero_description_auto_scroll">Rulla beskrivningar automatiskt</string>
     <string name="layout_hero_description_auto_scroll_sub">Rulla långa beskrivningar långsamt på startsidan så att hela texten går att läsa.</string>
-    <string name="web_custom_poster_title">Egen källa för omslagsbilder</string>
-    <string name="web_custom_poster_subtitle">Klistra in en adressmall för omslagsbilder nedan och välj Spara.</string>
-    <string name="web_custom_poster_label">Adressmall</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Spara</string>
-    <string name="web_custom_poster_clear">Rensa</string>
-    <string name="web_custom_poster_saved">Sparat!</string>
-    <string name="web_custom_poster_cleared">Rensat</string>
-    <string name="web_custom_poster_error_empty">Ange en adressmall</string>
-    <string name="web_custom_poster_error_save">Det gick inte att spara</string>
-    <string name="web_custom_poster_error_clear">Det gick inte att rensa</string>
-    <string name="web_custom_poster_error_connection">Anslutningsfel</string>
-    <string name="web_custom_poster_current">Aktuell mall:</string>
-    <string name="web_custom_poster_none">Ingen mall har angetts</string>
-    <string name="web_custom_poster_loading">Läser in…</string>
-    <string name="web_custom_poster_placeholders_info">Platshållaren {id} skickar alla innehålls-ID:n. Använd {imdb_id}, {tmdb_id} eller {tvdb_id} för en viss ID-typ, eller {kitsu_id} för Kitsu. Om ID:t saknas används ursprungsbilden. Med {imdb_id|tmdb_id|kitsu_id} anger du vilka ID-typer som stöds. Den matchande typen används om den finns, annars används ursprungsbilden. Lägg till ? för att göra en platshållare valfri, till exempel {imdb_id?}. Då ersätts den med ett tomt värde om ID:t saknas. Andra platshållare: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="web_subtitle_font_title">Teckensnitt för undertexter</string>
     <string name="web_subtitle_font_subtitle">Välj en .ttf- eller .otf-fil för att använda teckensnittet för undertexter på TV:n.</string>
     <string name="web_subtitle_font_choose">Välj teckensnittsfil</string>
@@ -802,34 +716,7 @@
     <string name="action_clear">Rensa</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_title">TMDB-berikning</string>
-    <string name="tmdb_subtitle">Välj vilka metadatafält som ska komma från TMDB</string>
-    <string name="tmdb_enable_title">Aktivera TMDB-berikning</string>
-    <string name="tmdb_enable_subtitle">Använd TMDB som metadatakälla för att förbättra tilläggsdata</string>
-    <string name="tmdb_language_title">Språk</string>
-    <string name="tmdb_language_subtitle">TMDB-metadataspråk för titel, logotyp och aktiverade fält</string>
-    <string name="tmdb_artwork_title">Grafik</string>
-    <string name="tmdb_artwork_subtitle">Logotyp- och bakgrundsbilder från TMDB</string>
-    <string name="tmdb_basic_info_title">Grundläggande info</string>
-    <string name="tmdb_basic_info_subtitle">Beskrivning, genrer och betyg från TMDB</string>
-    <string name="tmdb_details_title">Detaljer</string>
-    <string name="tmdb_details_subtitle">Speltid, status, land och språk från TMDB</string>
-    <string name="tmdb_credits_title">Medverkande</string>
-    <string name="tmdb_credits_subtitle">Skådespelare med foton, regissör och manusförfattare från TMDB</string>
-    <string name="tmdb_productions_title">Produktioner</string>
-    <string name="tmdb_productions_subtitle">Produktionsbolag från TMDB</string>
-    <string name="tmdb_networks_title">Nätverk</string>
-    <string name="tmdb_networks_subtitle">TV-bolag med logotyper från TMDB</string>
-    <string name="tmdb_episodes_title">Avsnitt</string>
-    <string name="tmdb_episodes_subtitle">Avsnittstitlar, sammanfattningar, miniatyrer och speltid från TMDB</string>
-    <string name="tmdb_season_posters_title">Säsongsomslag</string>
-    <string name="tmdb_season_posters_subtitle">Visa säsongsomslag från TMDB på detaljsidans säsongsflikar.</string>
-    <string name="tmdb_more_like_this_title">Mer som detta</string>
-    <string name="tmdb_more_like_this_subtitle">Visa bakgrundsbilder från TMDB för rekommendationer på detaljsidan och efter uppspelning.</string>
-    <string name="tmdb_collections_title">Samlingar</string>
-    <string name="tmdb_collections_subtitle">TMDB-filmsamlingar i premiärordning</string>
 
-    <string name="tmdb_language_dialog_title">TMDB-språk</string>
 
     <string name="qr_login_device_auth_failed">Det gick inte att autentisera enheten</string>
 
@@ -965,7 +852,6 @@
     <string name="stream_finding_source">Söker strömkälla</string>
     <string name="youtube_resolving_stream">Läser in YouTube-videon</string>
     <string name="youtube_resolution_failed">Det gick inte att läsa in den här YouTube-videon.</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Vilken spelare ska användas?</string>
     <string name="stream_player_internal">Intern</string>
@@ -1101,9 +987,6 @@
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Du tittar på</string>
-    <string name="pause_cast_label">Skådespelare</string>
-    <string name="pause_back_to_details">Tillbaka till detaljer</string>
-    <string name="pause_as_character">som %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Nästa avsnitt</string>
@@ -1114,15 +997,6 @@
     <string name="player_next_episode_prompt_message">Vill du spela upp nästa avsnitt?</string>
     <string name="player_next_episode_prompt_yes">Ja</string>
     <string name="player_next_episode_prompt_no">Nej, tillbaka till detaljsidan</string>
-    <string name="player_post_play_because">Eftersom du såg %1$s</string>
-    <string name="player_post_play_recommended">Rekommenderat för dig</string>
-    <string name="player_post_play_play">Spela upp</string>
-    <string name="player_post_play_previous_recommendation">Föregående rekommendation</string>
-    <string name="player_post_play_next_recommendation">Nästa rekommendation</string>
-    <string name="player_post_play_return_to_player">Tillbaka till spelaren</string>
-    <string name="player_post_play_trailer_countdown">Trailern startar om %1$d</string>
-    <string name="player_post_play_trailer_playing">Trailern spelas upp</string>
-    <string name="player_post_play_trailer">Trailer</string>
     <string name="next_episode_unaired">Osänd</string>
     <string name="next_episode_not_aired_yet">Nästa avsnitt har inte sänts ännu</string>
     <string name="still_watching_title">Tittar du fortfarande?</string>
@@ -1291,10 +1165,6 @@
     <string name="profile_saving">Sparar\u2026</string>
 
     <!-- CastDetailScreen -->
-    <string name="cast_detail_error">Något gick fel</string>
-    <string name="cast_detail_retry">Försök igen</string>
-    <string name="cast_detail_filmography">Filmografi</string>
-    <string name="cast_detail_filter_all">Alla</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">från %1$s</string>
@@ -1309,10 +1179,6 @@
     <!-- UpdatePromptDialog -->
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Laddar avsnittsbetyg...</string>
-    <string name="ratings_unavailable">Avsnittsbetyg är inte tillgängliga.</string>
-    <string name="ratings_load_error">Kunde inte ladda avsnittsbetyg.</string>
-    <string name="ratings_season_summary">Säsong %1$d - %2$d avsnitt</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Utforska</string>
@@ -1492,8 +1358,6 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Uppskattad minnesanvändning: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDB-samling %1$d</string>
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Hastighetstest för strömmen</string>
     <string name="stream_test_card_title">Testa hastigheten för den senast spelade strömmen</string>
@@ -1588,7 +1452,6 @@
     <string name="addon_error_invalid_scheme">Tilläggs-URL måste börja med http eller https</string>
 
     <!-- Missing: Detail comments -->
-    <string name="detail_more_like_this_powered_by_tmdb">Drivs av TMDB</string>
 
     <!-- Missing: Layout settings -->
     <string name="layout_blur_cw_next_up">Gör osedda avsnitt oskarpa i Fortsätt titta</string>
@@ -1627,39 +1490,6 @@
     <string name="layout_show_full_release_date_sub">Visa fullständigt premiärdatum istället för bara år för filmer.</string>
 
     <!-- Missing: TMDB settings -->
-    <string name="tmdb_modern_home_title">Aktivera på den moderna startsidan</string>
-    <string name="tmdb_modern_home_subtitle">Använd också metadata från TMDB i den moderna startsidans toppkarusell och på markerade kort.</string>
-    <string name="tmdb_enrich_continue_watching_title">Berika Fortsätt titta</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Tillämpa TMDB-berikning på Fortsätt titta-objekt</string>
-    <string name="tmdb_entity_kind_company">Produktionsbolag</string>
-    <string name="tmdb_entity_kind_network">TV-nätverk</string>
-    <string name="tmdb_entity_rail_popular">Populärt</string>
-    <string name="tmdb_entity_rail_top_rated">Högst betyg</string>
-    <string name="tmdb_entity_rail_recent">Senaste</string>
-    <string name="tmdb_entity_rail_most_voted">Flest röster</string>
-    <string name="collections_editor_tmdb_watch_region">Region för tillgänglighet</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Landskod enligt ISO 3166-1 för landet där titeln ska finnas tillgänglig, till exempel US eller GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Snabbval för regioner</string>
-    <string name="collections_editor_tmdb_watch_providers">ID:n för streamingtjänster</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Ange streamingtjänsternas ID:n från TMDB. Använd kommatecken för OCH eller lodstreck för ELLER när du anger flera.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">ID:n för streamingtjänster att utesluta</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Uteslut titlar som finns hos streamingtjänsterna med dessa TMDB-ID:n i den valda regionen.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Snabbval för streamingtjänster</string>
-    <string name="tmdb_error_load_source">Det gick inte att läsa in TMDB-källan</string>
-    <string name="tmdb_error_list_not_found">TMDB-listan hittades inte</string>
-    <string name="tmdb_error_collection_not_found">TMDB-samlingen hittades inte</string>
-    <string name="tmdb_error_company_not_found">Bolaget hittades inte på TMDB</string>
-    <string name="tmdb_error_network_not_found">TV-nätverket hittades inte på TMDB</string>
-    <string name="tmdb_error_person_not_found">Personen hittades inte på TMDB</string>
-    <string name="tmdb_error_missing_list_id">TMDB-listans ID saknas</string>
-    <string name="tmdb_error_missing_collection_id">TMDB-samlingens ID saknas</string>
-    <string name="tmdb_error_missing_person_id">Personens TMDB-ID saknas</string>
-    <string name="tmdb_error_person_credits_not_found">Inga uppgifter om personens medverkan hittades på TMDB</string>
-    <string name="tmdb_error_discover_no_data">TMDB:s sökfunktion gav inga resultat</string>
-    <string name="tmdb_entity_empty_title">Inga titlar hittades</string>
-    <string name="tmdb_entity_empty_subtitle">Det finns för närvarande inga titlar att visa för det här urvalet på TMDB.</string>
 
     <!-- Missing: Stream info -->
     <string name="stream_info_section_source">KÄLLA</string>
@@ -1795,9 +1625,6 @@
     <string name="debug_generating_library">Genererar\u2026</string>
 
     <!-- Missing: Cast detail -->
-    <string name="cast_detail_born">Född: %1$s</string>
-    <string name="cast_detail_born_died">Född: %1$s — †%2$s</string>
-    <string name="cast_detail_age">%1$d år</string>
 
     <!-- Missing: Update -->
     <string name="playback_player_auto">Automatiskt (Bäst för innehåll)</string>
@@ -1891,7 +1718,6 @@
     <string name="web_import_error_invalid_tile_shape">Samlingen ”{collection}”, mappen ”{folder}”: ”{shape}” är ett ogiltigt värde för tileShape</string>
     <string name="web_import_error_source_invalid_format">Samlingen ”{collection}”, mappen ”{folder}”, källa {index}: ogiltigt format</string>
     <string name="web_import_error_source_missing_addon_fields">Samlingen ”{collection}”, mappen ”{folder}”, källa {index}: obligatoriska fält saknas (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Samlingen ”{collection}”, mappen ”{folder}”, källa {index}: typ av TMDB-källa saknas</string>
     <string name="web_import_success">Antal importerade samlingar: {count}. Granska dem och välj Spara ändringar för att verkställa importen.</string>
     <string name="web_import_invalid_json">Ogiltig JSON</string>
 
@@ -1899,9 +1725,6 @@
     <string name="action_load_more">Ladda mer</string>
 
     <!-- MetaDetailsScreen -->
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_trailer_loading">Laddar trailer…</string>
-    <string name="detail_trailer_error">Kunde inte ladda trailer just nu.</string>
 
     <!-- ThemeSettingsScreen -->
     <string name="appearance_color_theme">Färgtema</string>
@@ -2032,8 +1855,6 @@
     <string name="layout_memory_only_scroll_sub">Läs inte in nya bilder medan du rullar uppåt eller nedåt.</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_trailers_title">Trailrar</string>
-    <string name="tmdb_trailers_subtitle">Hämta förslag på trailrar till detaljsidan från TMDB:s videor.</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_header">Redigera profil</string>
@@ -2143,8 +1964,6 @@
     <string name="stream_episode_label">S%1$d E%2$d</string>
 
     <!-- Episode ratings -->
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <!-- Content descriptions -->
     <string name="cd_play">Spela upp</string>
@@ -2184,10 +2003,8 @@
     <string name="cd_enable_addon">Aktivera %1$s</string>
     <string name="cd_color_swatch">Färg %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
-    <string name="cd_trailer_controls">Trailerkontroller</string>
     <string name="cd_seek_bar">Spolningsreglage</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Öppna utforska</string>
     <string name="cd_clear_search">Rensa sökningen</string>
     <string name="cd_voice_search">Röstsökning</string>
@@ -2294,84 +2111,8 @@
     <string name="collections_editor_shape_square">Kvadratisk</string>
     <string name="collections_editor_addon_missing">Tillägg ej installerat: %1$s</string>
     <string name="collections_editor_catalog_missing">Katalogen är inte tillgänglig</string>
-    <string name="collections_editor_add_tmdb_source">Lägg till TMDB-källa</string>
-    <string name="collections_editor_edit_tmdb_source">Redigera TMDB-källa</string>
-    <string name="collections_editor_tmdb_sources">TMDB-källor</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB-id eller webbadress</string>
-    <string name="collections_editor_tmdb_public_list">Offentlig TMDB-lista</string>
-    <string name="collections_editor_tmdb_network_id">Tv-bolagets id</string>
-    <string name="collections_editor_tmdb_collection_id">Samlingens id</string>
-    <string name="collections_editor_tmdb_company_search">Produktionsbolagets namn, id eller webbadress</string>
-    <string name="collections_editor_tmdb_display_title">Visningsnamn</string>
-    <string name="collections_editor_tmdb_title_optional">Titel (valfritt)</string>
-    <string name="collections_editor_tmdb_search">Sök</string>
     <string name="collections_editor_add_source">Lägg till källa</string>
     <string name="collections_editor_save_source">Spara källa</string>
-    <string name="collections_editor_tmdb_collection">TMDB-samling</string>
-    <string name="collections_editor_tmdb_default_list">TMDB-lista</string>
-    <string name="collections_editor_tmdb_default_production">TMDB-produktion</string>
-    <string name="collections_editor_tmdb_default_network">Tv-bolag på TMDB</string>
-    <string name="collections_editor_tmdb_default_discover">Upptäck på TMDB</string>
-    <string name="collections_editor_tmdb_movie_collection">Filmsamling på TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">Förval</string>
-    <string name="collections_editor_tmdb_mode_public_list">Offentlig lista</string>
-    <string name="collections_editor_tmdb_mode_production">Produktion</string>
-    <string name="collections_editor_tmdb_mode_network">Tv-bolag</string>
-    <string name="collections_editor_tmdb_mode_person">Person</string>
-    <string name="collections_editor_tmdb_mode_director">Regissör</string>
-    <string name="collections_editor_tmdb_mode_custom">Anpassad</string>
-    <string name="collections_editor_tmdb_person_credits">Medverkande i rollistan</string>
-    <string name="collections_editor_tmdb_director_credits">Verk som regissör</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB-bolag %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Välj en färdig källa. Du kan sedan redigera eller ta bort den.</string>
-    <string name="collections_editor_tmdb_help_list">Klistra in webbadressen till en offentlig TMDB-lista eller bara numret i adressen.</string>
-    <string name="collections_editor_tmdb_help_production">Sök efter studions namn eller klistra in produktionsbolagets id eller TMDB-adress för att lägga till det direkt.</string>
-    <string name="collections_editor_tmdb_help_network">Ange tv-bolagets id. Vanliga tv-bolag finns bland förvalen och snabbfiltren.</string>
-    <string name="collections_editor_tmdb_help_collection">Sök efter filmsamlingens namn eller klistra in samlingens id från TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Ange personens id eller webbadress på TMDB för att skapa en rad med titlar där personen medverkar.</string>
-    <string name="collections_editor_tmdb_help_director">Ange regissörens id eller webbadress på TMDB för att skapa en rad med titlar som personen har regisserat.</string>
-    <string name="collections_editor_tmdb_help_discover">Skapa en rad som uppdateras från TMDB. Fyll bara i de filter du vill använda.</string>
-    <string name="collections_editor_tmdb_search_helper">Exempel: Marvel Studios, 420 eller https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Exempel: Star Wars Collection, Harry Potter Collection eller en samlings webbadress.</string>
-    <string name="collections_editor_tmdb_network_helper">Exempel på id:n: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Exempel: https://www.themoviedb.org/list/8504994 eller 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">Personens id</string>
-    <string name="collections_editor_tmdb_person_helper">Exempel: https://www.themoviedb.org/person/31-tom-hanks eller 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Visas som namn på raden eller fliken. Om fältet är tomt skapar Nuvio ett namn utifrån källan.</string>
-    <string name="collections_editor_tmdb_quick_genres">Snabbval för genrer</string>
-    <string name="collections_editor_tmdb_quick_languages">Snabbval för språk</string>
-    <string name="collections_editor_tmdb_quick_countries">Snabbval för länder</string>
-    <string name="collections_editor_tmdb_quick_keywords">Snabbval för nyckelord</string>
-    <string name="collections_editor_tmdb_quick_companies">Snabbval för studior</string>
-    <string name="collections_editor_tmdb_quick_networks">Snabbval för tv-bolag</string>
-    <string name="collections_editor_tmdb_genres">Genre-id:n</string>
-    <string name="collections_editor_tmdb_genres_helper">Ange genrernas nummer på TMDB. Skilj dem åt med kommatecken för OCH eller lodstreck för ELLER.</string>
-    <string name="collections_editor_tmdb_without_genres">Genre-id:n att utesluta</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Uteslut titlar som har de här genrenumren på TMDB.</string>
-    <string name="collections_editor_tmdb_date_from">Premiär- eller sändningsdatum från</string>
-    <string name="collections_editor_tmdb_date_to">Premiär- eller sändningsdatum till</string>
-    <string name="collections_editor_tmdb_date_helper">Använd formatet ÅÅÅÅ-MM-DD, till exempel 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Lägsta betyg</string>
-    <string name="collections_editor_tmdb_rating_max">Högsta betyg</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB-betyg från 0 till 10. Exempel: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Minsta antal röster</string>
-    <string name="collections_editor_tmdb_votes_helper">Ange ett minimiantal för att undvika titlar med få röster. Exempel: 100.</string>
-    <string name="collections_editor_tmdb_language">Originalspråk</string>
-    <string name="collections_editor_tmdb_language_helper">Ange språkkoder med två bokstäver, till exempel en, ko, ja eller hi.</string>
-    <string name="collections_editor_tmdb_country">Ursprungsland</string>
-    <string name="collections_editor_tmdb_country_helper">Ange landskoder med två bokstäver, till exempel US, KR, JP eller IN.</string>
-    <string name="collections_editor_tmdb_keywords">Nyckelords-id:n</string>
-    <string name="collections_editor_tmdb_keywords_helper">Ange nyckelordens nummer på TMDB. Med snabbvalen kan du fylla i vanliga nyckelord.</string>
-    <string name="collections_editor_tmdb_without_keywords">Nyckelords-id:n att utesluta</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Uteslut titlar med de här nyckelordsnumren på TMDB.</string>
-    <string name="collections_editor_tmdb_companies">Bolags-id:n</string>
-    <string name="collections_editor_tmdb_companies_helper">Ange studions eller bolagets id. Med snabbvalen kan du fylla i vanliga bolag.</string>
-    <string name="collections_editor_tmdb_without_companies">Bolags-id:n att utesluta</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Uteslut titlar från bolag med de här numren på TMDB.</string>
-    <string name="collections_editor_tmdb_networks">Tv-bolagens id:n</string>
-    <string name="collections_editor_tmdb_networks_helper">Endast för serier. Ange tv-bolagets id, till exempel 213 för Netflix eller 49 för HBO.</string>
-    <string name="collections_editor_tmdb_year">År</string>
-    <string name="collections_editor_tmdb_year_helper">Ange ett fyrsiffrigt årtal, till exempel 2024.</string>
     <string name="collections_editor_sort_original">Ursprunglig</string>
     <string name="collections_editor_sort_list_order">Listordning</string>
     <string name="collections_editor_sort_recently_added">Senast tillagda</string>
@@ -2380,25 +2121,7 @@
     <string name="collections_editor_sort_votes">Röster</string>
     <string name="collections_editor_direction_asc_short">Stig.</string>
     <string name="collections_editor_direction_desc_short">Fall.</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Ange ett giltigt TMDB-id eller en giltig webbadress</string>
-    <string name="collections_editor_error_load_tmdb_source">Det gick inte att läsa in TMDB-källan</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 eller 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 för Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 eller bolagets webbadress</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 för Netflix, 49 för HBO, 2739 för Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 för Tom Hanks eller personens webbadress</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 för animerat</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Engelska</string>
     <string name="collections_editor_language_korean">Koreanska</string>
     <string name="collections_editor_language_japanese">Japanska</string>
@@ -2443,19 +2166,7 @@
     <string name="collection_editor_folder_count_other">%1$d objekt</string>
     <string name="collections_editor_delete_folder_title">Ta bort mappen?</string>
     <string name="collections_editor_delete_folder_subtitle">”%1$s” och dess innehåll tas bort permanent.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvelfilmer, Netflix originalproduktioner, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">De bästa actionfilmerna, koreanska dramaserier, animerat från 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Filmer med Tom Hanks, favoritskådespelare</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Filmer av Christopher Nolan, favoritregissörer</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 för superhjältar</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 för Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 för Netflix</string>
     <string name="folder_detail_not_found">Mappen hittades inte</string>
-    <string name="cast_error_load_details_for">Det gick inte att läsa in information om %1$s</string>
-    <string name="tmdb_entity_error_load_named">Det gick inte att läsa in %1$s</string>
-    <string name="tmdb_entity_error_load">Det gick inte att läsa in posten från TMDB</string>
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
     <!-- Collection editor: emoji categories -->
@@ -2472,18 +2183,6 @@
     <string name="collections_editor_emoji_category_flags">Flaggor</string>
     <string name="collections_editor_emoji_category_symbols">Symboler</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 för Netflix, 49 för HBO, 2739 för Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 för Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 eller bolagets webbadress</string>
-    <string name="collections_editor_tmdb_genre_action">Action</string>
-    <string name="collections_editor_tmdb_genre_adventure">Äventyr</string>
-    <string name="collections_editor_tmdb_genre_animation">Animerat</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedi</string>
-    <string name="collections_editor_tmdb_genre_horror">Skräck</string>
-    <string name="collections_editor_tmdb_genre_scifi">Science fiction</string>
-    <string name="collections_editor_tmdb_genre_drama">Drama</string>
-    <string name="collections_editor_tmdb_genre_crime">Kriminal</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">1080p eller 4K</string>
     <string name="autoplay_regex_preset_4k_remux">4K / remux</string>
@@ -2535,7 +2234,6 @@
     <string name="collections_import_error_invalid_tile_shape">Samling ”%1$s”, mapp ”%2$s”: ogiltigt värde för tileShape: ”%3$s”</string>
     <string name="collections_import_error_source_invalid">Samling ”%1$s”, mapp ”%2$s”, källa %3$d: ogiltigt format</string>
     <string name="collections_import_error_source_required_fields">Samling ”%1$s”, mapp ”%2$s”, källa %3$d: obligatoriska fält saknas</string>
-    <string name="collections_import_error_missing_tmdb_type">Samling ”%1$s”, mapp ”%2$s”, källa %3$d: typ av TMDB-källa saknas</string>
     <string name="collections_import_error_json_parse">Det gick inte att tolka JSON: %1$s</string>
     <!-- Library messages -->
     <string name="library_synced">Biblioteket har synkroniserats</string>
@@ -2563,12 +2261,8 @@
     <string name="action_remove_anyway">Ta bort ändå</string>
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Det gick inte att uppdatera biblioteket</string>
-    <string name="detail_error_load_lists_failed">Det gick inte att läsa in listorna</string>
-    <string name="detail_error_update_lists_failed">Det gick inte att uppdatera listorna</string>
     <string name="detail_error_update_watched_failed">Det gick inte att ändra visningsstatus</string>
     <string name="detail_error_update_episode_watched_failed">Det gick inte att ändra avsnittets visningsstatus</string>
-    <string name="poster_options_error_load_lists_failed">Det gick inte att läsa in listorna</string>
-    <string name="poster_options_error_update_lists_failed">Det gick inte att uppdatera listorna</string>
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Det gick inte att läsa in tilläggen</string>
     <string name="search_error_failed">Sökningen misslyckades</string>
@@ -2578,9 +2272,6 @@
     <string name="stream_embedded_fallback_name">Inbäddad ström</string>
     <string name="stream_quality_unknown">Okänd</string>
     <string name="stream_addon_unknown">Okänd</string>
-    <string name="tmdb_unknown_entity">Okänd</string>
-    <string name="web_tmdb_company_fallback">TMDB-bolag %1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDB-samling %1$d</string>
     <string name="web_error_invalid_request_body">Ogiltigt innehåll i begäran</string>
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">Engelska</string>
@@ -2614,8 +2305,6 @@
     <string name="stream_error_detail_addon_request_failed">förfrågan till tillägget misslyckades</string>
     <string name="stream_error_fetch_failed">Det gick inte att hämta strömmar</string>
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Det gick inte att läsa in listorna</string>
-    <string name="home_poster_lists_error_update_failed">Det gick inte att uppdatera listorna</string>
     <!-- Profile selection: PIN overlay messages -->
     <string name="settings_media_servers">Mediaservrar</string>
     <string name="settings_media_servers_subtitle">Anslut Jellyfin, Emby, Plex eller Silo för att bläddra i och spela upp ditt eget mediebibliotek.</string>
@@ -2725,25 +2414,6 @@
     <string name="silo_error_too_many_tries">För många försök. Vänta en stund och försök igen.</string>
 
     <!-- audio_sync_strings.xml -->
-    <string name="audio_sync_setting_title">Synkronisera undertexter med ljudet</string>
-    <string name="audio_sync_setting_description">Anpassar undertexterna efter dialogen när den automatiska synkroniseringen inte hittar en tillförlitlig träff.</string>
-    <string name="audio_sync_model_title">Talmodell för engelska (%1$d MB)</string>
-    <string name="audio_sync_model_description">Valfri. Känner igen engelskt tal och jämför det med externa engelska undertexter för snabbare och mer exakt synkronisering. Kräver mer processorkraft och minne.</string>
-    <string name="audio_sync_model_downloading">Hämtar… %1$d %%</string>
-    <string name="audio_sync_model_ready">Hämtad. Om uppspelningen hackar kan du ta bort modellen och synkronisera enbart genom att känna av när någon talar.</string>
-    <string name="audio_sync_model_failed">Hämtningen misslyckades. Välj för att försöka igen. Det går fortfarande att känna av när någon talar.</string>
-    <string name="audio_sync_model_download">Hämta</string>
-    <string name="audio_sync_model_delete">Ta bort</string>
-    <string name="audio_sync_sampling_title">Förhandsanalys av ljud</string>
-    <string name="audio_sync_sampling_description">Lyssnar på kommande dialog så att undertexterna kan synkroniseras snabbare.</string>
-    <string name="audio_sync_sampling_off">Av</string>
-    <string name="audio_sync_sampling_low">Låg</string>
-    <string name="audio_sync_sampling_high">Hög</string>
-    <string name="audio_sync_sampling_off_description">Lyssnar bara på det som spelas upp, så synkroniseringen tar längre tid. Fungerar inte med mpv.</string>
-    <string name="audio_sync_sampling_low_description">Lyssnar i förväg på några scener med dialog via en extra anslutning och hämtar upp till 75 MB per titel. Används även i stället för Hög på nätverk med dataprissättning.</string>
-    <string name="audio_sync_sampling_high_description">Snabbast synkronisering. Lyssnar i förväg på fler scener via flera anslutningar, hämtar vanligtvis upp till 150 MB per titel och kräver mer processorkraft. Vissa servrar begränsar antalet anslutningar.</string>
-    <string name="licenses_attributions_audio_sync_title">Synkronisering av undertexter med ljud</string>
-    <string name="licenses_attributions_audio_sync_body">För att upptäcka tal används modellvikter från Silero VAD v5 (MIT, Silero Team). Den valfria taligenkänningen använder sherpa-onnx (Apache-2.0, k2-fsa) och dess engelska modell Zipformer GigaSpeech (Apache-2.0). Fullständiga licensmeddelanden medföljer appen i licenses/audio_sync_NOTICE.md.</string>
 
     <!-- strings_ratings.xml -->
     <string name="rating_rate">Betygsätt</string>
@@ -2756,10 +2426,6 @@
     <string name="rating_removed">Betyget har tagits bort</string>
     <string name="rating_failed">Det gick inte att uppdatera ditt betyg på %1$s</string>
     <string name="rating_remove">Ta bort</string>
-    <string name="tracking_ratings_title">Betyg</string>
-    <string name="tracking_ratings_subtitle">Välj var dina betyg sparas och hämtas</string>
-    <string name="tracking_ratings_dialog_subtitle">Betygsätt en titel på dess informationssida. Betygen sparas hos och hämtas från den tjänst du väljer.</string>
-    <string name="tracking_ratings_off_description">Dölj betygsknappen.</string>
 
     <!-- usenet.xml -->
     <string name="stream_test_local_stream">Den senaste strömmen kom från den här enheten och stängdes när uppspelningen avslutades. Det finns därför ingen server att testa.</string>

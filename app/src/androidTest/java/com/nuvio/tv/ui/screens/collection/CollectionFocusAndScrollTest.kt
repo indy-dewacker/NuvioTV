@@ -43,8 +43,6 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.CollectionSource
-import com.nuvio.tv.domain.model.TmdbCollectionMediaType
-import com.nuvio.tv.domain.model.TmdbCollectionSort
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -284,58 +282,6 @@ class CollectionFocusAndScrollTest {
 
         composeRule.waitForIdle()
         composeRule.onNodeWithContentDescription(description).assertIsFocused()
-    }
-
-    @Test
-    fun tmdbPicker_editingDiscoverModeFocusesDiscoverTabAndKeepsFocusOnModeSwitch() {
-        var uiState by mutableStateOf(
-            CollectionEditorUiState(
-                isLoading = false,
-                tmdbBuilderMode = TmdbBuilderMode.DISCOVER
-            )
-        )
-
-        composeRule.setContent {
-            NuvioTheme {
-                TmdbSourcePickerContent(
-                    uiState = uiState,
-                    presets = emptyList(),
-                    isEditing = true,
-                    onModeChange = { uiState = uiState.copy(tmdbBuilderMode = it) },
-                    onInputChange = {},
-                    onTitleChange = {},
-                    onMediaTypeChange = {},
-                    onMediaBothChange = {},
-                    onSortChange = {},
-                    onFiltersChange = {},
-                    onSearchCompanies = {},
-                    onSearchCollections = {},
-                    onAddSource = {},
-                    onAddSources = {},
-                    onAddFromInput = {},
-                    onAddDiscover = {},
-                    onBack = {}
-                )
-            }
-        }
-
-        composeRule.waitForIdle()
-        val discoverLabel = context.getString(R.string.collections_editor_tmdb_mode_custom)
-        composeRule.onNodeWithText(discoverLabel).assertIsFocused()
-
-        // Navigate left to Director tab, activate via D-pad Center, and verify focus stays on Director tab
-        composeRule.onNodeWithText(discoverLabel).performKeyInput {
-            pressKey(Key.DirectionLeft)
-        }
-        composeRule.waitForIdle()
-        val directorLabel = context.getString(R.string.collections_editor_tmdb_mode_director)
-        composeRule.onNodeWithText(directorLabel).assertIsFocused()
-        composeRule.onNodeWithText(directorLabel).performKeyInput {
-            pressKey(Key.DirectionCenter)
-        }
-        composeRule.waitForIdle()
-        assertEquals(TmdbBuilderMode.DIRECTOR, uiState.tmdbBuilderMode)
-        composeRule.onNodeWithText(directorLabel).assertIsFocused()
     }
 
     @Test
@@ -640,114 +586,6 @@ class CollectionFocusAndScrollTest {
 
         val backLabel = context.getString(R.string.collections_editor_back)
         composeRule.onNodeWithText(backLabel).assertIsNotFocused()
-    }
-
-    @Test
-    fun tmdbPicker_discoverModeDpadDownLandsOnSelectedTypeAndSortNotRightmostButtons() {
-        composeRule.setContent {
-            NuvioTheme {
-                TmdbSourcePickerContent(
-                    uiState = CollectionEditorUiState(
-                        isLoading = false,
-                        tmdbBuilderMode = TmdbBuilderMode.DISCOVER,
-                        tmdbMediaType = TmdbCollectionMediaType.MOVIE,
-                        tmdbMediaBoth = false,
-                        tmdbSortBy = TmdbCollectionSort.POPULAR_DESC.value
-                    ),
-                    presets = emptyList(),
-                    isEditing = false,
-                    onModeChange = {},
-                    onInputChange = {},
-                    onTitleChange = {},
-                    onMediaTypeChange = {},
-                    onMediaBothChange = {},
-                    onSortChange = {},
-                    onFiltersChange = {},
-                    onSearchCompanies = {},
-                    onSearchCollections = {},
-                    onAddSource = {},
-                    onAddSources = {},
-                    onAddFromInput = {},
-                    onAddDiscover = {},
-                    onBack = {}
-                )
-            }
-        }
-
-        composeRule.waitForIdle()
-        val discoverLabel = context.getString(R.string.collections_editor_tmdb_mode_custom)
-        val titlePlaceholder = context.getString(R.string.collections_editor_tmdb_tv_title_placeholder)
-        val movieLabel = context.getString(R.string.type_movie)
-        val popularLabel = context.getString(R.string.tmdb_entity_rail_popular)
-
-        composeRule.onNodeWithText(discoverLabel).assertIsFocused()
-
-        // Down from mode tab -> Display Title
-        composeRule.onNodeWithText(discoverLabel).performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.waitForIdle()
-        val titleSurface = composeRule.onNode(isFocused() and hasAnyDescendant(hasText(titlePlaceholder)))
-        titleSurface.assertExists()
-
-        // Down from full-width Display Title -> selected "Movie" (NOT rightmost "Both")
-        titleSurface.performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(movieLabel).assertIsFocused()
-
-        // Down from "Movie" -> selected "Popular" (NOT rightmost "Recent")
-        composeRule.onNodeWithText(movieLabel).performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(popularLabel).assertIsFocused()
-    }
-
-    @Test
-    fun tmdbPicker_horizontalDpadAtLastModeTabDoesNotEscapeToBack() {
-        composeRule.setContent {
-            NuvioTheme {
-                TmdbSourcePickerContent(
-                    uiState = CollectionEditorUiState(
-                        isLoading = false,
-                        tmdbBuilderMode = TmdbBuilderMode.DISCOVER,
-                        tmdbMediaType = TmdbCollectionMediaType.MOVIE,
-                        tmdbMediaBoth = false,
-                        tmdbSortBy = TmdbCollectionSort.POPULAR_DESC.value
-                    ),
-                    presets = emptyList(),
-                    isEditing = false,
-                    onModeChange = {},
-                    onInputChange = {},
-                    onTitleChange = {},
-                    onMediaTypeChange = {},
-                    onMediaBothChange = {},
-                    onSortChange = {},
-                    onFiltersChange = {},
-                    onSearchCompanies = {},
-                    onSearchCollections = {},
-                    onAddSource = {},
-                    onAddSources = {},
-                    onAddFromInput = {},
-                    onAddDiscover = {},
-                    onBack = {}
-                )
-            }
-        }
-
-        composeRule.waitForIdle()
-        val discoverLabel = context.getString(R.string.collections_editor_tmdb_mode_custom)
-        val directorLabel = context.getString(R.string.collections_editor_tmdb_mode_director)
-        val backLabel = context.getString(R.string.collections_editor_back)
-
-        composeRule.onNodeWithText(discoverLabel).assertIsFocused()
-
-        // Right on last mode tab must stay on Discover (must NOT jump to Back)
-        composeRule.onNodeWithText(discoverLabel).performKeyInput { pressKey(Key.DirectionRight) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(discoverLabel).assertIsFocused()
-        composeRule.onNodeWithText(backLabel).assertIsNotFocused()
-
-        // Left on Discover must still move inside the LazyRow to Director
-        composeRule.onNodeWithText(discoverLabel).performKeyInput { pressKey(Key.DirectionLeft) }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText(directorLabel).assertIsFocused()
     }
 
     @Test

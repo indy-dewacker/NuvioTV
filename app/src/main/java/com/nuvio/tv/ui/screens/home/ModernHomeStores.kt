@@ -22,54 +22,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.domain.model.MetaPreview
 import kotlinx.coroutines.flow.first
 
-@Immutable
-internal data class CardEnrichedArt(
-    val logo: String? = null,
-    val backdropUrl: String? = null
-)
-
-@Stable
-internal class EnrichedCardArtStore(
-    initialMap: Map<String, MetaPreview> = emptyMap()
-) {
-    private var latestMap: Map<String, MetaPreview> = initialMap
-    private val subscribers = HashMap<String, MutableList<MutableState<CardEnrichedArt>>>()
-
-    fun currentArt(itemId: String): CardEnrichedArt {
-        val meta = latestMap[itemId] ?: return CardEnrichedArt()
-        return CardEnrichedArt(logo = meta.logo, backdropUrl = meta.backdropUrl)
-    }
-
-    fun register(itemId: String, state: MutableState<CardEnrichedArt>) {
-        subscribers.getOrPut(itemId) { mutableListOf() }.add(state)
-        val current = currentArt(itemId)
-        if (state.value != current) {
-            state.value = current
-        }
-    }
-
-    fun unregister(itemId: String, state: MutableState<CardEnrichedArt>) {
-        val list = subscribers[itemId] ?: return
-        list.remove(state)
-        if (list.isEmpty()) {
-            subscribers.remove(itemId)
-        }
-    }
-
-    fun publish(nextMap: Map<String, MetaPreview>) {
-        latestMap = nextMap
-        subscribers.forEach { (itemId, states) ->
-            val next = currentArt(itemId)
-            for (i in states.indices) {
-                val st = states[i]
-                if (st.value != next) {
-                    st.value = next
-                }
-            }
-        }
-    }
-}
-
 @Stable
 internal class TargetFocusStore {
     private var activeTargetA: String? = null

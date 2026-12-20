@@ -29,7 +29,6 @@ import kotlinx.coroutines.flow.collectLatest
 fun AmbientModeHost(
     controller: AmbientIdleController,
     allowed: Boolean,
-    onShown: () -> Unit,
     viewModel: AmbientModeViewModel = hiltViewModel()
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -57,7 +56,6 @@ fun AmbientModeHost(
             keyboardController?.hide()
             (localView.context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                 ?.hideSoftInputFromWindow(localView.windowToken, 0)
-            onShown()
             viewModel.onShown()
         }
     }

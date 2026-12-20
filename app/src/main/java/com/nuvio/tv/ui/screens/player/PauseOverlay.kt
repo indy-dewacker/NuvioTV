@@ -3,53 +3,34 @@ package com.nuvio.tv.ui.screens.player
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import androidx.compose.ui.platform.LocalContext
-import com.nuvio.tv.domain.model.MetaCastMember
 import android.text.format.DateFormat
 import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -69,12 +50,9 @@ fun PauseOverlay(
     year: String?,
     type: String?,
     description: String?,
-    cast: List<MetaCastMember>,
     modifier: Modifier = Modifier,
     showClock: Boolean = true
 ) {
-    var selectedCastMember by remember { mutableStateOf<MetaCastMember?>(null) }
-
     PlayerOverlayScaffold(
         visible = visible,
         onDismiss = onClose,
@@ -97,12 +75,6 @@ fun PauseOverlay(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.Bottom
         ) {
-            if (selectedCastMember != null) {
-                CastDetailView(
-                    member = selectedCastMember!!,
-                    onBack = { selectedCastMember = null }
-                )
-            } else {
                 PauseMetadataView(
                     title = title,
                     logo = logo,
@@ -112,10 +84,7 @@ fun PauseOverlay(
                     year = year,
                     type = type,
                     description = description,
-                    cast = cast,
-                    onCastSelected = { selectedCastMember = it }
                 )
-            }
         }
     }
 }
@@ -156,8 +125,6 @@ private fun PauseMetadataView(
     year: String?,
     type: String?,
     description: String?,
-    cast: List<MetaCastMember>,
-    onCastSelected: (MetaCastMember) -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -248,152 +215,6 @@ private fun PauseMetadataView(
                 )
             }
 
-            if (cast.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Text(
-                    text = stringResource(R.string.pause_cast_label),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = NuvioTheme.colors.TextTertiary
-                )
-
-                Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    content = {
-                        items(mergePauseCast(cast).take(8)) { member ->
-                            CastChip(member = member, onClick = { onCastSelected(member) })
-                        }
-                    }
-                )
-            }
         }
     }
-}
-
-@Composable
-private fun CastChip(
-    member: MetaCastMember,
-    onClick: () -> Unit
-) {
-    Card(
-        onClick = onClick,
-        colors = CardDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.1f),
-            focusedContainerColor = Color.White.copy(alpha = 0.18f)
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.md))
-    ) {
-        Text(
-            text = member.name,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Color.White,
-            modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
-
-@Composable
-private fun CastDetailView(
-    member: MetaCastMember,
-    onBack: () -> Unit
-) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onBack)
-                .semantics { role = Role.Button }
-                .padding(bottom = 28.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = null,
-                tint = NuvioTheme.colors.TextSecondary,
-                modifier = Modifier.size(NuvioTheme.spacing.xl)
-            )
-            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-            Text(
-                text = stringResource(R.string.pause_back_to_details),
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextSecondary
-            )
-        }
-
-        Row(
-            verticalAlignment = Alignment.Top
-        ) {
-            if (!member.photo.isNullOrBlank()) {
-                AsyncImage(
-                    model = ImageRequest.Builder(LocalContext.current)
-                        .data(member.photo)
-                        .crossfade(true)
-                        .build(),
-                    contentDescription = member.name,
-                    modifier = Modifier
-                        .size(width = 160.dp, height = 240.dp)
-                        .clip(RoundedCornerShape(NuvioTheme.radii.xl)),
-                    contentScale = ContentScale.Crop
-                )
-
-                Spacer(modifier = Modifier.width(28.dp))
-            }
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = member.name,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = Color.White,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                if (!member.character.isNullOrBlank()) {
-                    Text(
-                        text = stringResource(R.string.pause_as_character, member.character ?: ""),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextSecondary,
-                        modifier = Modifier.padding(top = NuvioTheme.spacing.sm),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-        }
-    }
-}
-
-/**
- * Directors, writers and actors arrive as one list, so a person credited more than once (for example
- * a director who also acts) would get one chip per credit. Keep one entry per person, in first-seen
- * order, with their roles joined.
- */
-internal fun mergePauseCast(cast: List<MetaCastMember>): List<MetaCastMember> {
-    val merged = LinkedHashMap<String, MetaCastMember>()
-    for (member in cast) {
-        val key = member.tmdbId?.let { "tmdb:$it" } ?: "name:${member.name.trim().lowercase()}"
-        val existing = merged[key]
-        if (existing == null) {
-            merged[key] = member
-            continue
-        }
-        val roles = listOfNotNull(existing.character, member.character)
-            .flatMap { it.split(" / ") }
-            .map { it.trim() }
-            .filter { it.isNotEmpty() }
-            .distinctBy { it.lowercase() }
-        merged[key] = existing.copy(
-            character = roles.joinToString(" / ").ifEmpty { null },
-            photo = existing.photo ?: member.photo
-        )
-    }
-    return merged.values.toList()
 }

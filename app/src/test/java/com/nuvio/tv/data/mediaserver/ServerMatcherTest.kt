@@ -1,7 +1,6 @@
 package com.nuvio.tv.data.mediaserver
 
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tracking.TrackingExternalIds
 import com.nuvio.tv.domain.repository.MetaRepository
 import io.mockk.coEvery
@@ -22,10 +21,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ServerMatcherTest {
-    private val tmdbService = mockk<TmdbService> {
-        coEvery { ensureTmdbId(any(), any(), any()) } returns null
-        coEvery { tmdbToImdb(any(), any()) } returns null
-    }
     private val metaRepository = mockk<MetaRepository> {
         every { getCachedMeta(any(), any()) } returns null
         every { getMetaFromAllAddons(any(), any(), any()) } returns flowOf(NetworkResult.Error("no addon"))
@@ -33,7 +28,7 @@ class ServerMatcherTest {
 
     private fun matcher(provider: FakeServerProvider = FakeServerProvider()): Triple<ServerMatcher, ServerRepository, ServerConnection> {
         val (repository, connection) = fakeServerRepository(provider)
-        return Triple(ServerMatcher(repository, tmdbService, metaRepository), repository, connection)
+        return Triple(ServerMatcher(repository, metaRepository), repository, connection)
     }
 
     @Test
@@ -124,14 +119,14 @@ class ServerMatcherTest {
     }
 
     @Test
-    fun convertsTmdbIdsBeforeMatching() = runBlocking {
+    fun aTmdbOnlyIdIsNotConvertedToImdbSoItMissesAnImdbOnlyServerItem() = runBlocking {
         val provider = FakeServerProvider().apply { indexedIds["42"] = TrackingExternalIds(imdb = "tt0111161") }
-        coEvery { tmdbService.tmdbToImdb(278, "movie") } returns "tt0111161"
         val (matcher, _, connection) = matcher(provider)
 
         val request = matcher.request("movie", "tmdb:278", null, null)!!
 
-        assertEquals(listOf(ServerItemRef(connection.id, "42")), matcher.match(connection, request, forceRefresh = false))
+        assertNull(request.ids.imdb)
+        assertTrue(matcher.match(connection, request, forceRefresh = false).isEmpty())
     }
 
     @Test
@@ -236,19 +231,17 @@ class ServerMatcherTest {
     }
 
     @Test
-    fun aMissGivesTheOriginalTitleToTheSearchAndNeverBuildsTheIndex() = runBlocking {
+    fun aMissSearchesByTitleOnlyAndNeverBuildsTheIndex() = runBlocking {
         every { metaRepository.getCachedMeta("movie", "tmdb:77338") } returns
             meta("tmdb:77338", ServerMediaKind.MOVIE, "The Intouchables").copy(releaseInfo = "2011")
         val provider = FakeServerProvider().apply { titleLookup = { _, _ -> emptyList() } }
         val (repository, connection) = fakeServerRepository(provider)
-        val matcher = ServerMatcher(repository, tmdbService, metaRepository) { tmdbId, kind ->
-            "Intouchables".takeIf { tmdbId == 77338L && kind == ServerMediaKind.MOVIE }
-        }
+        val matcher = ServerMatcher(repository, metaRepository)
         val request = matcher.request("movie", "tmdb:77338", null, null)!!
 
         assertTrue(matcher.match(connection, request, forceRefresh = false).isEmpty())
         assertEquals("The Intouchables", provider.titleQueries.single().name)
-        assertEquals("Intouchables", provider.titleQueries.single().originalName)
+        assertNull(provider.titleQueries.single().originalName)
         assertEquals(0, provider.indexRequests)
     }
 
@@ -328,7 +321,7 @@ class ServerMatcherTest {
                 token = "token"
             )
         }
-        val streams = ServerStreams(repository, ServerMatcher(repository, tmdbService, metaRepository))
+        val streams = ServerStreams(repository, ServerMatcher(repository, metaRepository))
         val sources = streams.sources("movie", "tt0078788", null, null)
         assertEquals(2, sources.size)
 

@@ -31,7 +31,6 @@ data class CachedNextUpItem(
     val hasAired: Boolean = true,
     val airDateLabel: String? = null,
     val lastWatched: Long,
-    val imdbRating: Float? = null,
     val genres: List<String> = emptyList(),
     val releaseInfo: String? = null,
     val sortTimestamp: Long,
@@ -40,8 +39,7 @@ data class CachedNextUpItem(
     val isNewSeasonRelease: Boolean = false,
     val seedSeason: Int? = null,
     val seedEpisode: Int? = null,
-    val contentLanguage: String? = null,
-    val ratingVisible: Boolean = true
+    val contentLanguage: String? = null
 )
 
 data class CachedInProgressItem(
@@ -61,11 +59,9 @@ data class CachedInProgressItem(
     val progressPercent: Float?,
     val episodeThumbnail: String? = null,
     val episodeDescription: String? = null,
-    val episodeImdbRating: Float? = null,
     val genres: List<String> = emptyList(),
     val releaseInfo: String? = null,
-    val contentLanguage: String? = null,
-    val ratingVisible: Boolean = true
+    val contentLanguage: String? = null
 )
 
 data class CachedPremiereEnrichment(
@@ -74,7 +70,6 @@ data class CachedPremiereEnrichment(
     val episodeTitle: String? = null,
     val episodeDescription: String? = null,
     val thumbnail: String? = null,
-    val imdbRating: Float? = null,
     val genres: List<String> = emptyList(),
     val releaseInfo: String? = null,
     val contentLanguage: String? = null,

@@ -1,7 +1,6 @@
 package com.nuvio.tv.data.mediaserver
 
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
-import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.domain.model.AddonStreams
@@ -33,7 +32,7 @@ class ServerPlaybackTest {
 
     private fun harness(provider: FakeServerProvider = FakeServerProvider()): Harness {
         val (repository, connection) = fakeServerRepository(provider)
-        val matcher = ServerMatcher(repository, mockk<TmdbService>(relaxed = true), metaRepository)
+        val matcher = ServerMatcher(repository, metaRepository)
         return Harness(
             provider = provider,
             repository = repository,

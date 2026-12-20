@@ -90,7 +90,6 @@
     <string name="web_import_error_invalid_tile_shape">收藏「{collection}」，資料夾「{folder}」：無效的 tileShape「{shape}」</string>
     <string name="web_import_error_source_invalid_format">收藏「{collection}」，資料夾「{folder}」，來源 {index}：格式無效</string>
     <string name="web_import_error_source_missing_addon_fields">收藏「{collection}」，資料夾「{folder}」，來源 {index}：缺少必要欄位 (addonId、type、catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">收藏「{collection}」，資料夾「{folder}」，來源 {index}：缺少 TMDB 來源類型</string>
     <string name="web_import_success">已匯入 {count} 個收藏。請檢閱並點擊「儲存變更」以套用。</string>
     <string name="web_import_invalid_json">無效的 JSON</string>
 
@@ -178,11 +177,8 @@
     <string name="hero_remove_from_library">從媒體庫移除</string>
     <string name="hero_mark_watched">標記為已觀看</string>
     <string name="hero_mark_unwatched">標記為未觀看</string>
-    <string name="hero_play_trailer">播放預告片</string>
-    <string name="hero_press_back_trailer">按下返回鍵退出預告片</string>
     <string name="hero_synopsis_read_more">閱讀更多</string>
     <string name="hero_synopsis_dismiss_hint">按返回鍵關閉</string>
-    <string name="cd_rating">評分</string>
 
     <string name="episodes_season">第 %1$d 季</string>
     <string name="episodes_specials">特別篇</string>
@@ -203,7 +199,6 @@
     <string name="detail_removed_from_library">已從媒體庫移除</string>
     <string name="detail_episode_marked_watched">集數已標記為已觀看</string>
     <string name="detail_episode_marked_unwatched">集數已標記為未觀看</string>
-    <string name="detail_lists_updated">清單已更新</string>
     <string name="detail_movie_marked_watched">已標記為已觀看</string>
     <string name="detail_movie_marked_unwatched">已標記為未觀看</string>
     <string name="detail_all_episodes_watched">所有集數均已觀看</string>
@@ -221,47 +216,6 @@
     <string name="detail_btn_play_episode">播放 S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">繼續播放 S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">下一集 S%1$d E%2$d</string>
-    <string name="detail_tab_cast">創作者與演員</string>
-    <string name="cast_role_creator">創作者</string>
-    <string name="cast_role_director">導演</string>
-    <string name="cast_role_writer">編劇</string>
-    <string name="detail_tab_ratings">評分</string>
-    <string name="detail_tab_more_like_this">更多類似內容</string>
-    <string name="detail_tab_trailer">預告片</string>
-    <string name="detail_more_like_this_powered_by_tmdb">由 TMDB 提供</string>
-    <string name="detail_section_network">頻道</string>
-    <string name="detail_section_production">製作公司</string>
-    <string name="detail_trailer_loading">正在載入預告片…</string>
-    <string name="detail_trailer_error">目前無法載入預告片。</string>
-    <string name="tmdb_entity_kind_company">製作公司</string>
-    <string name="tmdb_entity_kind_network">頻道</string>
-    <string name="tmdb_entity_rail_popular">熱門</string>
-    <string name="tmdb_entity_rail_top_rated">評分最高</string>
-    <string name="tmdb_entity_rail_recent">最新</string>
-    <string name="tmdb_entity_rail_most_voted">最多投票</string>
-    <string name="collections_editor_tmdb_watch_region">觀看地區</string>
-    <string name="collections_editor_tmdb_watch_region_helper">ISO 3166-1 國家代碼，表示該內容可觀看的地區。例如：US、GB。</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">快速觀看地區</string>
-    <string name="collections_editor_tmdb_watch_providers">觀看平台 ID</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">使用 TMDB 觀看平台 ID。多個請用逗號分隔 (AND) 或豎線分隔 (OR)。</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">排除的觀看平台 ID</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">排除在所選地區可由這些 TMDB 觀看平台編號觀看的標題。</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">快速觀看平台</string>
-    <string name="tmdb_error_load_source">無法載入 TMDB 來源</string>
-    <string name="tmdb_error_list_not_found">找不到 TMDB 清單</string>
-    <string name="tmdb_error_collection_not_found">找不到 TMDB 收藏</string>
-    <string name="tmdb_error_company_not_found">找不到 TMDB 公司</string>
-    <string name="tmdb_error_network_not_found">找不到 TMDB 頻道</string>
-    <string name="tmdb_error_person_not_found">找不到 TMDB 人物</string>
-    <string name="tmdb_error_missing_list_id">缺少 TMDB 清單 ID</string>
-    <string name="tmdb_error_missing_collection_id">缺少 TMDB 收藏 ID</string>
-    <string name="tmdb_error_missing_person_id">缺少 TMDB 人物 ID</string>
-    <string name="tmdb_error_person_credits_not_found">找不到 TMDB 人物作品</string>
-    <string name="tmdb_error_discover_no_data">TMDB 探索未回傳資料</string>
-    <string name="tmdb_entity_empty_title">找不到內容</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB 目前對此選擇沒有可瀏覽的內容。</string>
     <string name="episodes_unavailable">無法取得</string>
     <!-- 影集狀態標籤 -->
     <string name="series_status_ended">已完結</string>
@@ -283,8 +237,6 @@
     <string name="movie_status_rumored">傳聞中</string>
     <string name="movie_status_in_production">製作中</string>
     <string name="movie_status_post_production">後製中</string>
-    <string name="detail_lists_fallback">清單</string>
-    <string name="detail_lists_subtitle">選擇哪些清單應包含此標題。</string>
     <string name="action_save">儲存</string>
     <string name="action_saving">儲存中…</string>
 
@@ -360,12 +312,8 @@
     <string name="licenses_attributions_haze_body">用於背景模糊效果。由 Chris Banes 建立。基於 Apache License, Version 2.0 授權。</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">原始碼和授權條款可在專案倉庫中取得。基於 GNU General Public License v3.0 授權。</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio 使用 TMDB API 獲取電影和電視節目的中繼資料、美術圖、預告片、演員、製作細節、收藏和推薦內容。本產品使用 TMDB API，但未經 TMDB 認可或認證。</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio 使用 IntroDB API 獲取社群提供的片頭、前情提要、片尾和工作人員名單時間戳，用於跳過控制。Nuvio 與 IntroDB 無關聯或未經其認可。</string>
-    <string name="licenses_attributions_imdb_title">IMDb 非商業資料集</string>
-    <string name="licenses_attributions_imdb_body">Nuvio 使用 IMDb 非商業資料集，包括 title.ratings.tsv.gz，以獲取 IMDb 評分和投票數。資訊由 IMDb 提供 (https://www.imdb.com)。經許可使用。IMDb 資料根據 IMDb 條款僅供個人和非商業使用。</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">用作 Android 播放引擎。基於 Apache License, Version 2.0 授權。</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -481,7 +429,6 @@
     <string name="confirm_exit_toast">再按一次返回鍵退出</string>
     <string name="settings_debug">除錯</string>
     <string name="settings_integrations_section">整合</string>
-    <string name="settings_tmdb_subtitle">中繼資料增強控制</string>
     <string name="settings_animeskip_subtitle">動畫片頭/片尾跳過時間戳</string>
 
     <string name="playback_title">播放設定</string>
@@ -557,10 +504,6 @@
     <string name="playback_engine_mvplayer_desc">使用帶有 Nuvio OSD 控制的 libmpv。實驗性功能。</string>
 
     <string name="video_section">影片</string>
-    <string name="audio_trailer_section">預告片</string>
-    <string name="audio_autoplay_trailers">自動播放預告片</string>
-    <string name="audio_autoplay_trailers_sub">在詳情和播放後畫面自動播放預告片</string>
-    <string name="audio_trailer_delay">預告片延遲</string>
     <string name="audio_section">音訊</string>
     <string name="audio_lang_default">預設 (媒體檔案)</string>
     <string name="audio_lang_device">裝置語言</string>
@@ -773,13 +716,6 @@
     <string name="layout_hide_unreleased_sub">隱藏尚未發行的電影和節目。</string>
     <string name="layout_section_detail">詳情頁面</string>
     <string name="layout_section_detail_desc">詳情和集數畫面的設定。</string>
-    <string name="layout_overall_ratings">整體評分</string>
-    <string name="layout_overall_ratings_sub_on">顯示標準評分和 TMDB 評分。</string>
-    <string name="layout_episode_ratings">集數評分</string>
-    <string name="layout_episode_ratings_sub">選擇顯示哪些集數評分。</string>
-    <string name="layout_ratings_show">顯示</string>
-    <string name="layout_ratings_hide">隱藏</string>
-    <string name="layout_ratings_hide_unwatched">隱藏未觀看</string>
     <string name="layout_section_streams">串流</string>
     <string name="layout_section_streams_desc">串流結果和播放器來源面板的顯示設定。</string>
     <string name="layout_section_continue_watching">繼續觀看</string>
@@ -816,8 +752,6 @@
     <string name="layout_cw_sort_split_upcoming">分離即將播出</string>
     <string name="layout_cw_sort_split_upcoming_desc">將未播出的集數移到單獨的「即將播出」列</string>
     <string name="upcoming_section_title">即將播出</string>
-    <string name="layout_trailer_button">顯示預告片按鈕</string>
-    <string name="layout_trailer_button_sub">在詳情頁面顯示預告片按鈕 (僅當有預告片時)。</string>
     <string name="layout_prefer_external_meta">偏好使用外部擴充套件的中繼資料</string>
     <string name="layout_prefer_external_meta_sub">使用來自外部擴充套件的中繼資料，而非目錄擴充套件的。</string>
     <string name="layout_show_full_release_date">顯示完整上映日期</string>
@@ -828,13 +762,6 @@
     <string name="layout_expand_poster_sub">在閒置延遲後展開焦點海報。</string>
     <string name="layout_expand_delay">背景圖展開延遲</string>
     <string name="layout_expand_delay_sub">展開焦點卡片前的等待時間。</string>
-    <string name="layout_autoplay_trailer">自動播放預告片</string>
-    <string name="layout_autoplay_trailer_expanded">在展開的卡片中自動播放預告片</string>
-    <string name="layout_autoplay_trailer_sub">在可用時為焦點內容播放預告片預覽。</string>
-    <string name="layout_autoplay_trailer_expanded_sub">在可用時在展開的背景圖中播放預告片。</string>
-    <string name="layout_trailer_muted">靜音播放預告片</string>
-    <string name="layout_trailer_muted_sub_preview">在自動播放預覽中將預告片音訊靜音。</string>
-    <string name="layout_trailer_muted_sub_expanded">在展開的卡片中將預告片音訊靜音。</string>
     <string name="layout_section_card_style">海報卡</string>
     <string name="layout_section_card_style_desc">調整卡片寬度和圓角半徑。</string>
     <string name="settings_card_depth_title">卡片深度效果</string>
@@ -863,13 +790,8 @@
     <string name="settings_card_depth_surface_continue_watching">繼續觀看</string>
     <string name="settings_card_depth_surface_episodes">集數卡片</string>
     <string name="settings_card_depth_surface_cast">演員</string>
-    <string name="settings_card_depth_surface_trailers">預告片</string>
     <string name="layout_open">開啟</string>
     <string name="layout_closed">關閉</string>
-    <string name="layout_trailer_location">現代預告片播放位置</string>
-    <string name="layout_trailer_location_sub">選擇現代首頁中預告片預覽的播放位置。</string>
-    <string name="layout_trailer_expanded_card">展開的卡片</string>
-    <string name="layout_trailer_hero_media">焦點區塊媒體</string>
     <string name="layout_preset_compact">緊湊</string>
     <string name="layout_preset_dense">密集</string>
     <string name="layout_preset_standard">標準</string>
@@ -889,30 +811,8 @@
     <string name="layout_custom">自訂</string>
 
     <!-- Custom Poster URL -->
-    <string name="layout_custom_poster_title">自訂海報來源</string>
-    <string name="layout_custom_poster_description">提供來自外部服務的海報網址模式。如果某個佔位符對於給定標題沒有值，則改用原始海報。</string>
-    <string name="layout_custom_poster_clear">清除</string>
-    <string name="layout_custom_poster_active">✓ 自訂海報來源已啟用</string>
-    <string name="layout_custom_poster_qr">透過手機設定</string>
-    <string name="custom_poster_qr_instruction">用手機掃描 QR 碼以貼上海報網址模式</string>
 
     <!-- Custom Poster Web Page -->
-    <string name="web_custom_poster_title">自訂海報來源</string>
-    <string name="web_custom_poster_subtitle">在下方貼上海報網址模式，然後按儲存。</string>
-    <string name="web_custom_poster_label">網址模式</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">儲存</string>
-    <string name="web_custom_poster_clear">清除</string>
-    <string name="web_custom_poster_saved">已儲存！</string>
-    <string name="web_custom_poster_cleared">已清除</string>
-    <string name="web_custom_poster_error_empty">請輸入網址模式</string>
-    <string name="web_custom_poster_error_save">儲存失敗</string>
-    <string name="web_custom_poster_error_clear">清除失敗</string>
-    <string name="web_custom_poster_error_connection">連線錯誤</string>
-    <string name="web_custom_poster_current">目前：</string>
-    <string name="web_custom_poster_none">未設定模式</string>
-    <string name="web_custom_poster_loading">載入中…</string>
-    <string name="web_custom_poster_placeholders_info">佔位符：{id} 傳遞所有內容 ID。{imdb_id}、{tmdb_id}、{tvdb_id}、{kitsu_id} 針對單一 ID 類型 - 如果不可用，則保留原始海報。{imdb_id|tmdb_id|kitsu_id} 宣告支援的 ID 類型 - 使用匹配的那個，否則保留原始海報。新增 ? 使佔位符變為可選，解析為空而非跳過：{imdb_id?}。其他佔位符：{id_type}、{typed_id}、{type}、{shape}。</string>
 
     <string name="debrid_disconnect">中斷連線</string>
 
@@ -964,38 +864,7 @@
     <string name="animeskip_invalid_client_id">無效的用戶端 ID</string>
     <string name="action_clear">清除</string>
 
-    <string name="tmdb_title">TMDB 增強</string>
-    <string name="tmdb_subtitle">選擇哪些中繼資料欄位應來自 TMDB</string>
-    <string name="tmdb_enable_title">啟用 TMDB 增強</string>
-    <string name="tmdb_enable_subtitle">使用 TMDB 作為中繼資料來源以增強擴充套件資料</string>
-    <string name="tmdb_modern_home_title">在現代首頁啟用</string>
-    <string name="tmdb_modern_home_subtitle">也將 TMDB 增強套用至現代首頁的焦點區塊和焦點卡片</string>
-    <string name="tmdb_enrich_continue_watching_title">增強繼續觀看</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">將 TMDB 增強套用至繼續觀看項目</string>
-    <string name="tmdb_language_title">語言</string>
-    <string name="tmdb_language_subtitle">TMDB 中繼資料的標題、標誌和已啟用欄位的語言</string>
-    <string name="tmdb_artwork_title">美術圖</string>
-    <string name="tmdb_artwork_subtitle">來自 TMDB 的標誌和背景圖片</string>
-    <string name="tmdb_basic_info_title">基本資訊</string>
-    <string name="tmdb_basic_info_subtitle">來自 TMDB 的描述、類型和評分</string>
-    <string name="tmdb_details_title">詳細資訊</string>
-    <string name="tmdb_details_subtitle">來自 TMDB 的片長、狀態、國家和語言</string>
-    <string name="tmdb_credits_title">演職人員</string>
-    <string name="tmdb_credits_subtitle">來自 TMDB 的演員 (含照片)、導演和編劇</string>
-    <string name="tmdb_productions_title">製作公司</string>
-    <string name="tmdb_productions_subtitle">來自 TMDB 的製作公司</string>
-    <string name="tmdb_networks_title">頻道</string>
-    <string name="tmdb_networks_subtitle">來自 TMDB 的頻道及其標誌</string>
-    <string name="tmdb_episodes_title">集數</string>
-    <string name="tmdb_episodes_subtitle">來自 TMDB 的集數標題、概述、縮圖和片長</string>
-    <string name="tmdb_trailers_title">預告片</string>
-    <string name="tmdb_trailers_subtitle">來自 TMDB 影片的預告片候選，用於詳情預告片區塊</string>
-    <string name="tmdb_more_like_this_title">更多類似內容</string>
-    <string name="tmdb_more_like_this_subtitle">詳情和播放後畫面中的 TMDB 推薦背景圖</string>
-    <string name="tmdb_collections_title">收藏</string>
-    <string name="tmdb_collections_subtitle">依上映順序排列的 TMDB 電影收藏</string>
 
-    <string name="tmdb_language_dialog_title">TMDB 語言</string>
 
     <string name="qr_login_device_auth_failed">裝置驗證失敗</string>
 
@@ -1156,7 +1025,6 @@
     <string name="stream_no_streams">找不到串流</string>
     <string name="stream_no_streams_hint">嘗試安裝更多擴充套件以尋找串流</string>
     <string name="stream_finding_source">正在尋找串流來源</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">外部</string>
     <string name="stream_player_picker_title">應使用哪個播放器？</string>
     <string name="stream_player_internal">內建</string>
@@ -1334,9 +1202,6 @@
     <string name="panel_failed_load_episodes">載入集數失敗</string>
 
     <string name="pause_you_are_watching">您正在觀看</string>
-    <string name="pause_cast_label">演員</string>
-    <string name="pause_back_to_details">返回詳情</string>
-    <string name="pause_as_character">飾演 %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">下一集</string>
@@ -1347,15 +1212,6 @@
     <string name="player_next_episode_prompt_message">您要播放下一集嗎？</string>
     <string name="player_next_episode_prompt_yes">是</string>
     <string name="player_next_episode_prompt_no">否，返回詳情</string>
-    <string name="player_post_play_because">因為您觀看了 %1$s</string>
-    <string name="player_post_play_recommended">為您推薦</string>
-    <string name="player_post_play_play">播放</string>
-    <string name="player_post_play_previous_recommendation">上一個推薦</string>
-    <string name="player_post_play_next_recommendation">下一個推薦</string>
-    <string name="player_post_play_return_to_player">返回播放器</string>
-    <string name="player_post_play_trailer_countdown">%1$d 秒後播放預告片</string>
-    <string name="player_post_play_trailer_playing">正在播放預告片</string>
-    <string name="player_post_play_trailer">預告片</string>
     <string name="next_episode_unaired">尚未播出</string>
     <string name="next_episode_not_aired_yet">下一集尚未播出</string>
     <string name="still_watching_title">您還在觀看嗎？</string>
@@ -1496,12 +1352,6 @@
     <string name="profile_delete_btn">刪除個人資料</string>
     <string name="profile_saving">儲存中…</string>
 
-    <string name="cast_detail_error">發生錯誤</string>
-    <string name="cast_detail_retry">重試</string>
-    <string name="cast_detail_filmography">作品集</string>
-    <string name="cast_detail_born">出生：%1$s</string>
-    <string name="cast_detail_born_died">出生：%1$s — †%2$s</string>
-    <string name="cast_detail_age">%1$d 歲</string>
 
     <string name="catalog_see_all_from">來自 %1$s</string>
     <string name="catalog_see_all_empty_title">沒有可用的項目</string>
@@ -1512,10 +1362,6 @@
     <string name="layout_selection_continue">繼續</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">正在載入集數評分…</string>
-    <string name="ratings_unavailable">集數評分無法使用。</string>
-    <string name="ratings_load_error">無法載入集數評分。</string>
-    <string name="ratings_season_summary">第 %1$d 季 - %2$d 集</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">探索</string>
@@ -1592,8 +1438,6 @@
 
     <!-- 播放字幕設定 -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <string name="cd_play">播放</string>
     <string name="cd_pause">暫停</string>
@@ -1624,7 +1468,6 @@
     <string name="cd_preview">預覽</string>
     <string name="cd_test">測試</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">開啟探索</string>
     <string name="cd_clear_search">清除搜尋</string>
     <string name="cd_voice_search">語音搜尋</string>
@@ -1718,84 +1561,8 @@
     <string name="collections_editor_shape_wide">寬</string>
     <string name="collections_editor_shape_square">方形</string>
     <string name="collections_editor_addon_missing">未安裝擴充套件：%1$s</string>
-    <string name="collections_editor_add_tmdb_source">新增 TMDB 來源</string>
-    <string name="collections_editor_edit_tmdb_source">編輯 TMDB 來源</string>
-    <string name="collections_editor_tmdb_sources">TMDB 來源</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB ID 或網址</string>
-    <string name="collections_editor_tmdb_public_list">公開 TMDB 清單</string>
-    <string name="collections_editor_tmdb_network_id">頻道 ID</string>
-    <string name="collections_editor_tmdb_collection_id">收藏 ID</string>
-    <string name="collections_editor_tmdb_company_search">製作公司名稱、ID 或網址</string>
-    <string name="collections_editor_tmdb_display_title">顯示標題</string>
-    <string name="collections_editor_tmdb_title_optional">標題 (選填)</string>
-    <string name="collections_editor_tmdb_search">搜尋</string>
     <string name="collections_editor_add_source">新增來源</string>
     <string name="collections_editor_save_source">儲存來源</string>
-    <string name="collections_editor_tmdb_collection">TMDB 收藏</string>
-    <string name="collections_editor_tmdb_default_list">TMDB 清單</string>
-    <string name="collections_editor_tmdb_default_production">TMDB 製作公司</string>
-    <string name="collections_editor_tmdb_default_network">TMDB 頻道</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB 探索</string>
-    <string name="collections_editor_tmdb_movie_collection">TMDB 電影收藏</string>
-    <string name="collections_editor_tmdb_mode_presets">預設集</string>
-    <string name="collections_editor_tmdb_mode_public_list">公開清單</string>
-    <string name="collections_editor_tmdb_mode_production">製作公司</string>
-    <string name="collections_editor_tmdb_mode_network">頻道</string>
-    <string name="collections_editor_tmdb_mode_person">人物</string>
-    <string name="collections_editor_tmdb_mode_director">導演</string>
-    <string name="collections_editor_tmdb_mode_custom">自訂</string>
-    <string name="collections_editor_tmdb_person_credits">人物作品</string>
-    <string name="collections_editor_tmdb_director_credits">導演作品</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB 公司 %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">選擇現成的來源。新增後可以編輯或移除。</string>
-    <string name="collections_editor_tmdb_help_list">貼上公開 TMDB 清單網址，或僅貼上網址中的數字。</string>
-    <string name="collections_editor_tmdb_help_production">按工作室名稱搜尋，或貼上 TMDB 公司 ID/網址並直接新增。</string>
-    <string name="collections_editor_tmdb_help_network">輸入頻道 ID。常用頻道可在「預設集」和快速過濾器中找到。</string>
-    <string name="collections_editor_tmdb_help_collection">搜尋電影收藏名稱，或從 TMDB 貼上收藏 ID。</string>
-    <string name="collections_editor_tmdb_help_person">輸入 TMDB 人物 ID 或網址，從演員作品建立列。</string>
-    <string name="collections_editor_tmdb_help_director">輸入 TMDB 人物 ID 或網址，從導演作品建立列。</string>
-    <string name="collections_editor_tmdb_help_discover">使用選用過濾器建立即時 TMDB 列。不需要的過濾器欄位請留空。</string>
-    <string name="collections_editor_tmdb_search_helper">範例：Marvel Studios、420 或 https://www.themoviedb.org/company/420。</string>
-    <string name="collections_editor_tmdb_collection_helper">範例：Star Wars Collection、Harry Potter Collection 或收藏網址。</string>
-    <string name="collections_editor_tmdb_network_helper">範例 ID：Netflix 213、HBO 49、Disney+ 2739。</string>
-    <string name="collections_editor_tmdb_list_helper">範例：https://www.themoviedb.org/list/8504994 或 8504994。</string>
-    <string name="collections_editor_tmdb_person_id">人物 ID</string>
-    <string name="collections_editor_tmdb_person_helper">範例：https://www.themoviedb.org/person/31-tom-hanks 或 31。</string>
-    <string name="collections_editor_tmdb_title_helper">顯示為列/標籤名稱。若留空，Nuvio 會從來源自動建立。</string>
-    <string name="collections_editor_tmdb_quick_genres">快速類型</string>
-    <string name="collections_editor_tmdb_quick_languages">快速語言</string>
-    <string name="collections_editor_tmdb_quick_countries">快速國家</string>
-    <string name="collections_editor_tmdb_quick_keywords">快速關鍵字</string>
-    <string name="collections_editor_tmdb_quick_companies">快速工作室</string>
-    <string name="collections_editor_tmdb_quick_networks">快速頻道</string>
-    <string name="collections_editor_tmdb_genres">類型 ID</string>
-    <string name="collections_editor_tmdb_genres_helper">使用 TMDB 類型數字。多個請用逗號分隔 (AND) 或豎線分隔 (OR)。</string>
-    <string name="collections_editor_tmdb_without_genres">排除的類型 ID</string>
-    <string name="collections_editor_tmdb_without_genres_helper">排除匹配這些 TMDB 類型數字的標題。</string>
-    <string name="collections_editor_tmdb_date_from">上映或播出日期從</string>
-    <string name="collections_editor_tmdb_date_to">上映或播出日期到</string>
-    <string name="collections_editor_tmdb_date_helper">使用 YYYY-MM-DD，例如 2024-01-01。</string>
-    <string name="collections_editor_tmdb_rating_min">最低評分</string>
-    <string name="collections_editor_tmdb_rating_max">最高評分</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB 評分範圍 0 到 10。例如：7.0。</string>
-    <string name="collections_editor_tmdb_votes_min">最低投票數</string>
-    <string name="collections_editor_tmdb_votes_helper">使用此選項以避免冷門的低投票數標題。例如：100。</string>
-    <string name="collections_editor_tmdb_language">原始語言</string>
-    <string name="collections_editor_tmdb_language_helper">使用兩個字母的語言代碼，例如 en、ko、ja、hi。</string>
-    <string name="collections_editor_tmdb_country">製作國家</string>
-    <string name="collections_editor_tmdb_country_helper">使用兩個字母的國家代碼，例如 US、KR、JP、IN。</string>
-    <string name="collections_editor_tmdb_keywords">關鍵字 ID</string>
-    <string name="collections_editor_tmdb_keywords_helper">使用 TMDB 關鍵字數字。快速標籤填入了常見範例。</string>
-    <string name="collections_editor_tmdb_without_keywords">排除的關鍵字 ID</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">排除匹配這些 TMDB 關鍵字數字的標題。</string>
-    <string name="collections_editor_tmdb_companies">公司 ID</string>
-    <string name="collections_editor_tmdb_companies_helper">使用工作室/公司 ID。快速標籤填入了常見範例。</string>
-    <string name="collections_editor_tmdb_without_companies">排除的公司 ID</string>
-    <string name="collections_editor_tmdb_without_companies_helper">排除與這些 TMDB 公司編號相關的標題。</string>
-    <string name="collections_editor_tmdb_networks">頻道 ID</string>
-    <string name="collections_editor_tmdb_networks_helper">僅適用於影集。使用頻道 ID，如 Netflix 213 或 HBO 49。</string>
-    <string name="collections_editor_tmdb_year">年份</string>
-    <string name="collections_editor_tmdb_year_helper">使用四位數年份，例如 2024。</string>
     <string name="collections_editor_sort_original">原始</string>
     <string name="collections_editor_sort_list_order">清單順序</string>
     <string name="collections_editor_sort_recently_added">最近新增</string>
@@ -1804,25 +1571,7 @@
     <string name="collections_editor_sort_votes">投票數</string>
     <string name="collections_editor_direction_asc_short">升序</string>
     <string name="collections_editor_direction_desc_short">降序</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">請輸入有效的 TMDB ID 或網址</string>
-    <string name="collections_editor_error_load_tmdb_source">無法載入 TMDB 來源</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 或 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">星際大戰收藏為 10</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios、420 或公司網址</string>
-    <string name="collections_editor_tmdb_placeholder_network">Netflix 為 213、HBO 為 49、Disney+ 為 2739</string>
-    <string name="collections_editor_tmdb_person_placeholder">湯姆·漢克斯為 31，或人物網址</string>
     <string name="collections_editor_url_short_placeholder">https://…</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 代表動畫</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en、ko、ja、hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US、KR、JP、IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">英語</string>
     <string name="collections_editor_language_korean">韓語</string>
     <string name="collections_editor_language_japanese">日語</string>
@@ -1867,19 +1616,7 @@
     <string name="collection_editor_folder_count_other">%1$d 個項目</string>
     <string name="collections_editor_delete_folder_title">刪除資料夾？</string>
     <string name="collections_editor_delete_folder_subtitle">這將永久刪除「%1$s」及其內容。</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">漫威電影、Netflix 原創、皮克斯</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">最佳動作片、韓劇、2024 動畫</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">湯姆·漢克斯電影、喜愛演員</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">克里斯多福·諾蘭電影、喜愛導演</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 代表超級英雄</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 代表漫威影業</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 代表 Netflix</string>
     <string name="folder_detail_not_found">找不到資料夾</string>
-    <string name="cast_error_load_details_for">無法載入 %1$s 的詳細資訊</string>
-    <string name="tmdb_entity_error_load_named">無法載入 %1$s</string>
-    <string name="tmdb_entity_error_load">無法載入 TMDB 實體</string>
 
     <!-- 目錄「查看全部」備用文字 -->
     <string name="catalog_see_all_title_fallback">目錄</string>
@@ -1898,18 +1635,6 @@
     <string name="collections_editor_emoji_category_flags">旗幟</string>
     <string name="collections_editor_emoji_category_symbols">符號</string>
     <!-- 收藏編輯器：TMDB 選擇器佔位符 + 類型 -->
-    <string name="collections_editor_tmdb_network_placeholder_example">Netflix 為 213、HBO 為 49、Disney+ 為 2739</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">星際大戰收藏為 10</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios、420 或公司網址</string>
-    <string name="collections_editor_tmdb_genre_action">動作</string>
-    <string name="collections_editor_tmdb_genre_adventure">冒險</string>
-    <string name="collections_editor_tmdb_genre_animation">動畫</string>
-    <string name="collections_editor_tmdb_genre_comedy">喜劇</string>
-    <string name="collections_editor_tmdb_genre_horror">恐怖</string>
-    <string name="collections_editor_tmdb_genre_scifi">科幻</string>
-    <string name="collections_editor_tmdb_genre_drama">劇情</string>
-    <string name="collections_editor_tmdb_genre_crime">犯罪</string>
-    <string name="collections_editor_tmdb_genre_reality">實境</string>
     <!-- 自動播放正規表示式預設集 -->
     <string name="autoplay_regex_preset_any_1080p_plus">任何 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -1965,7 +1690,6 @@
     <string name="collections_import_error_invalid_tile_shape">收藏「%1$s」，資料夾「%2$s」：無效的 tileShape「%3$s」</string>
     <string name="collections_import_error_source_invalid">收藏「%1$s」，資料夾「%2$s」，來源 %3$d：格式無效</string>
     <string name="collections_import_error_source_required_fields">收藏「%1$s」，資料夾「%2$s」，來源 %3$d：缺少必要欄位</string>
-    <string name="collections_import_error_missing_tmdb_type">收藏「%1$s」，資料夾「%2$s」，來源 %3$d：缺少 TMDB 來源類型</string>
     <string name="collections_import_error_json_parse">JSON 解析錯誤：%1$s</string>
 
     <!-- 媒體庫訊息 -->
@@ -1996,12 +1720,8 @@
 
     <!-- 詳情/海報選項錯誤 -->
     <string name="detail_error_update_library_failed">更新媒體庫失敗</string>
-    <string name="detail_error_load_lists_failed">載入清單失敗</string>
-    <string name="detail_error_update_lists_failed">更新清單失敗</string>
     <string name="detail_error_update_watched_failed">更新已觀看狀態失敗</string>
     <string name="detail_error_update_episode_watched_failed">更新集數已觀看狀態失敗</string>
-    <string name="poster_options_error_load_lists_failed">載入清單失敗</string>
-    <string name="poster_options_error_update_lists_failed">更新清單失敗</string>
 
     <!-- 搜尋錯誤 -->
     <string name="search_error_load_addons_failed">載入擴充套件失敗</string>
@@ -2013,9 +1733,6 @@
     <string name="stream_embedded_fallback_name">內嵌串流</string>
     <string name="stream_quality_unknown">未知</string>
     <string name="stream_addon_unknown">未知</string>
-    <string name="tmdb_unknown_entity">未知</string>
-    <string name="web_tmdb_company_fallback">TMDB 公司 %1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDB 收藏 %1$d</string>
     <string name="web_error_invalid_request_body">無效的請求主體</string>
 
     <!-- 字幕偏好語言備用文字 -->
@@ -2059,8 +1776,6 @@
     <string name="stream_error_fetch_failed">擷取串流失敗</string>
 
     <!-- 首頁：海報長按清單選擇器錯誤 -->
-    <string name="home_poster_lists_error_load_failed">載入清單失敗</string>
-    <string name="home_poster_lists_error_update_failed">更新清單失敗</string>
 
     <!-- 個人資料選擇：PIN 覆蓋層訊息 -->
 
@@ -2211,8 +1926,6 @@
     <!-- 其他備用文字 -->
     <string name="playback_estimated_memory_usage">預估記憶體使用量：%1$d / %2$d MB</string>
     <string name="profile_default_name">個人資料 %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDB 收藏 %1$d</string>
 
     <!-- 串流吞吐量速度與區塊診斷測試 -->
     <string name="stream_test_section_header">串流吞吐量診斷</string>

@@ -1,8 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
-import com.nuvio.tv.domain.model.TmdbCollectionMediaType
-import com.nuvio.tv.domain.model.TmdbCollectionSource
-import com.nuvio.tv.domain.model.TmdbCollectionSourceType
+import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test
@@ -10,17 +8,9 @@ import org.junit.Test
 class CollectionSourceKeyTest {
 
     @Test
-    fun `tmdb sources with distinct titles keep stable keys when reordered`() {
-        val first = TmdbCollectionSource(
-            sourceType = TmdbCollectionSourceType.DISCOVER,
-            title = "Action Picks",
-            mediaType = TmdbCollectionMediaType.MOVIE
-        )
-        val second = TmdbCollectionSource(
-            sourceType = TmdbCollectionSourceType.DISCOVER,
-            title = "Sci-Fi Picks",
-            mediaType = TmdbCollectionMediaType.MOVIE
-        )
+    fun `addon sources with distinct catalogs keep stable keys when reordered`() {
+        val first = AddonCatalogCollectionSource(addonId = "addon", type = "movie", catalogId = "action")
+        val second = AddonCatalogCollectionSource(addonId = "addon", type = "movie", catalogId = "scifi")
 
         val before = collectionSourceKeys(listOf(first, second))
         val after = collectionSourceKeys(listOf(second, first))

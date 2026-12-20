@@ -57,7 +57,6 @@ class CatalogRowPaginationTest {
                     logo = null,
                     description = null,
                     releaseInfo = null,
-                    imdbRating = null,
                     genres = emptyList()
                 )
             },

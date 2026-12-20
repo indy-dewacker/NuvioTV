@@ -20,7 +20,6 @@ fun MetaPreviewDto.toDomainOrNull(catalogType: String, sourceAddonBaseUrl: Strin
         logo = logo,
         description = description,
         releaseInfo = releaseInfo,
-        imdbRating = imdbRating?.toFloatOrNull(),
         genres = genres ?: emptyList(),
         runtime = runtime,
         status = status?.trim()?.takeIf { it.isNotBlank() },
@@ -34,9 +33,6 @@ fun MetaPreviewDto.toDomainOrNull(catalogType: String, sourceAddonBaseUrl: Strin
         writer = coerceStringList(writer).ifEmpty { coerceStringList(writers) },
         links = links?.mapNotNull { it.toDomain() } ?: emptyList(),
         behaviorHints = mapBehaviorHints(behaviorHints),
-        trailers = mapTrailers(trailers, trailerStreams),
-        trailerYtIds = collectTrailerYtIds(trailers, trailerStreams),
-        trailerUrls = collectTrailerUrls(trailers, trailerStreams),
         sourceAddonBaseUrl = sourceAddonBaseUrl
     )
 }

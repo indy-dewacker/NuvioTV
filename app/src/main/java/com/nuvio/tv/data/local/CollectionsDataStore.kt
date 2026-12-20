@@ -14,11 +14,6 @@ import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.CollectionSource
 import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.domain.model.TmdbCollectionFilters
-import com.nuvio.tv.domain.model.TmdbCollectionMediaType
-import com.nuvio.tv.domain.model.TmdbCollectionSort
-import com.nuvio.tv.domain.model.TmdbCollectionSource
-import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -156,13 +151,10 @@ class CollectionsDataStore @Inject constructor(
                         val source = s as? Map<*, *>
                             ?: return ValidationResult(false, appContext.getString(com.nuvio.tv.R.string.collections_import_error_source_invalid, title, folderTitle, k + 1))
                         val provider = (source["provider"] as? String)?.lowercase()
+                        // Sources of removed providers (tmdb, trakt, ...) are accepted and dropped on load.
                         val isAddonSource = provider == null || provider == "addon"
-                        val isTmdbSource = provider == "tmdb"
                         if (isAddonSource && (source["addonId"] !is String || source["type"] !is String || source["catalogId"] !is String)) {
                             return ValidationResult(false, appContext.getString(com.nuvio.tv.R.string.collections_import_error_source_required_fields, title, folderTitle, k + 1))
-                        }
-                        if (isTmdbSource && source["tmdbSourceType"] !is String) {
-                            return ValidationResult(false, appContext.getString(com.nuvio.tv.R.string.collections_import_error_missing_tmdb_type, title, folderTitle, k + 1))
                         }
                     }
                     folderCount++
@@ -181,7 +173,7 @@ class CollectionsDataStore @Inject constructor(
             val parsed = gson.fromJson<List<SerializableCollection>>(json, type).orEmpty()
             // Deduplicate by ID at parse level to prevent duplicate LazyColumn keys
             // even if stored data contains duplicates (e.g. from sync or corrupted state).
-            parsed.map { it.toDomain() }
+            parsed.mapNotNull { it.toDomainOrNull() }
                 .associateBy { it.id }
                 .values.toList()
         } catch (_: Exception) {
@@ -224,35 +216,7 @@ class CollectionsDataStore @Inject constructor(
         val addonId: String? = null,
         val type: String? = null,
         val catalogId: String? = null,
-        val genre: String? = null,
-        val tmdbSourceType: String? = null,
-        val title: String? = null,
-        val tmdbId: Int? = null,
-        val mediaType: String? = null,
-        val sortBy: String? = null,
-        val filters: SerializableTmdbFilters? = null
-    )
-
-    @androidx.annotation.Keep
-    private data class SerializableTmdbFilters(
-        val withGenres: String? = null,
-        val withoutGenres: String? = null,
-        val releaseDateGte: String? = null,
-        val releaseDateLte: String? = null,
-        val voteAverageGte: Double? = null,
-        val voteAverageLte: Double? = null,
-        val voteCountGte: Int? = null,
-        val withOriginalLanguage: String? = null,
-        val withOriginCountry: String? = null,
-        val withKeywords: String? = null,
-        val withoutKeywords: String? = null,
-        val withCompanies: String? = null,
-        val withoutCompanies: String? = null,
-        val withNetworks: String? = null,
-        val year: Int? = null,
-        val watchRegion: String? = null,
-        val withWatchProviders: String? = null,
-        val withoutWatchProviders: String? = null
+        val genre: String? = null
     )
 
     @androidx.annotation.Keep
@@ -284,7 +248,7 @@ class CollectionsDataStore @Inject constructor(
                 heroBackdropUrl = folder.heroBackdropUrl,
                 heroVideoUrl = folder.heroVideoUrl,
                 titleLogoUrl = folder.titleLogoUrl,
-                sources = folder.sources.map { it.toSerializableSource() },
+                sources = folder.sources.filterIsInstance<AddonCatalogCollectionSource>().map { it.toSerializableSource() },
                 catalogSources = folder.catalogSources.map { source ->
                     SerializableCatalogSource(
                         addonId = source.addonId,
@@ -297,47 +261,29 @@ class CollectionsDataStore @Inject constructor(
         }
     )
 
-    private fun CollectionSource.toSerializableSource(): SerializableSource {
-        return when (this) {
-            is AddonCatalogCollectionSource -> SerializableSource(
-                provider = "addon",
-                addonId = addonId,
-                type = type,
-                catalogId = catalogId,
-                genre = genre
-            )
-            is TmdbCollectionSource -> SerializableSource(
-                provider = "tmdb",
-                tmdbSourceType = sourceType.name,
-                title = title,
-                tmdbId = tmdbId,
-                mediaType = mediaType.name,
-                sortBy = sortBy,
-                filters = filters.toSerializable()
-            )
+    private fun AddonCatalogCollectionSource.toSerializableSource() = SerializableSource(
+        provider = "addon",
+        addonId = addonId,
+        type = type,
+        catalogId = catalogId,
+        genre = genre
+    )
+
+    /**
+     * Folders whose stored sources were all of a removed provider (such as TMDB) are dropped, and
+     * so is a collection left without folders. Nothing is written back: stored data is ignored.
+     */
+    private fun SerializableCollection.toDomainOrNull(): Collection? {
+        val domain = toDomain()
+        val keptFolders = domain.folders.filterIndexed { index, folder ->
+            folder.sources.isNotEmpty() || folders[index].hadStoredSources().not()
         }
+        if (folders.isNotEmpty() && keptFolders.isEmpty()) return null
+        return domain.copy(folders = keptFolders)
     }
 
-    private fun TmdbCollectionFilters.toSerializable() = SerializableTmdbFilters(
-        withGenres = withGenres,
-        withoutGenres = withoutGenres,
-        releaseDateGte = releaseDateGte,
-        releaseDateLte = releaseDateLte,
-        voteAverageGte = voteAverageGte,
-        voteAverageLte = voteAverageLte,
-        voteCountGte = voteCountGte,
-        withOriginalLanguage = withOriginalLanguage,
-        withOriginCountry = withOriginCountry,
-        withKeywords = withKeywords,
-        withoutKeywords = withoutKeywords,
-        withCompanies = withCompanies,
-        withoutCompanies = withoutCompanies,
-        withNetworks = withNetworks,
-        year = year,
-        watchRegion = watchRegion,
-        withWatchProviders = withWatchProviders,
-        withoutWatchProviders = withoutWatchProviders
-    )
+    private fun SerializableFolder.hadStoredSources(): Boolean =
+        !sources.isNullOrEmpty() || catalogSources.isNotEmpty()
 
     private fun SerializableCollection.toDomain() = Collection(
         id = id,
@@ -374,63 +320,15 @@ class CollectionsDataStore @Inject constructor(
     )
 
     private fun SerializableSource.toDomainSource(): CollectionSource? {
-        return when (provider.lowercase()) {
-            "tmdb" -> {
-                val type = tmdbSourceType?.let { raw ->
-                    runCatching { TmdbCollectionSourceType.valueOf(raw.uppercase()) }.getOrNull()
-                } ?: return null
-                val sourceSortBy = sortBy?.takeIf { it.isNotBlank() } ?: TmdbCollectionSort.POPULAR_DESC.value
-                val normalizedSortBy = if (
-                    type in setOf(TmdbCollectionSourceType.LIST, TmdbCollectionSourceType.COLLECTION) &&
-                    sourceSortBy == TmdbCollectionSort.POPULAR_DESC.value
-                ) {
-                    TmdbCollectionSort.ORIGINAL.value
-                } else {
-                    sourceSortBy
-                }
-                TmdbCollectionSource(
-                    sourceType = type,
-                    title = title?.takeIf { it.isNotBlank() } ?: type.name.lowercase().replaceFirstChar { it.uppercase() },
-                    tmdbId = tmdbId,
-                    mediaType = mediaType?.let { raw ->
-                        runCatching { TmdbCollectionMediaType.valueOf(raw.uppercase()) }.getOrNull()
-                    } ?: TmdbCollectionMediaType.MOVIE,
-                    sortBy = normalizedSortBy,
-                    filters = filters?.toDomain() ?: TmdbCollectionFilters()
-                )
-            }
-            else -> {
-                val sourceAddonId = addonId?.takeIf { it.isNotBlank() } ?: return null
-                val sourceType = type?.takeIf { it.isNotBlank() } ?: return null
-                val sourceCatalogId = catalogId?.takeIf { it.isNotBlank() } ?: return null
-                AddonCatalogCollectionSource(
-                    addonId = sourceAddonId,
-                    type = sourceType,
-                    catalogId = sourceCatalogId,
-                    genre = genre
-                )
-            }
-        }
+        if (provider.equals("tmdb", ignoreCase = true)) return null
+        val sourceAddonId = addonId?.takeIf { it.isNotBlank() } ?: return null
+        val sourceType = type?.takeIf { it.isNotBlank() } ?: return null
+        val sourceCatalogId = catalogId?.takeIf { it.isNotBlank() } ?: return null
+        return AddonCatalogCollectionSource(
+            addonId = sourceAddonId,
+            type = sourceType,
+            catalogId = sourceCatalogId,
+            genre = genre
+        )
     }
-
-    private fun SerializableTmdbFilters.toDomain() = TmdbCollectionFilters(
-        withGenres = withGenres,
-        withoutGenres = withoutGenres,
-        releaseDateGte = releaseDateGte,
-        releaseDateLte = releaseDateLte,
-        voteAverageGte = voteAverageGte,
-        voteAverageLte = voteAverageLte,
-        voteCountGte = voteCountGte,
-        withOriginalLanguage = withOriginalLanguage,
-        withOriginCountry = withOriginCountry,
-        withKeywords = withKeywords,
-        withoutKeywords = withoutKeywords,
-        withCompanies = withCompanies,
-        withoutCompanies = withoutCompanies,
-        withNetworks = withNetworks,
-        year = year,
-        watchRegion = watchRegion,
-        withWatchProviders = withWatchProviders,
-        withoutWatchProviders = withoutWatchProviders
-    )
 }

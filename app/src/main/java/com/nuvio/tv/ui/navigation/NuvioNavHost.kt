@@ -10,9 +10,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.LocalRootContentInset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import com.nuvio.tv.core.player.LocalBackgroundTrailerController
-import com.nuvio.tv.ui.screens.home.HOME_HERO_TRAILER_OWNER
-import com.nuvio.tv.ui.components.BackgroundTrailerLayer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -48,7 +45,6 @@ import com.nuvio.tv.ui.screens.calendar.CalendarScreen
 import com.nuvio.tv.ui.screens.library.LibraryScreen
 import com.nuvio.tv.ui.screens.player.PlayerExitReason
 import com.nuvio.tv.ui.screens.player.PlayerScreen
-import com.nuvio.tv.ui.screens.player.PostPlayRecommendation
 import com.nuvio.tv.ui.screens.player.playerBackOpensCurrentEpisodeStreams
 import com.nuvio.tv.ui.screens.search.DiscoverScreen
 import com.nuvio.tv.ui.screens.search.SearchScreen
@@ -59,13 +55,10 @@ import com.nuvio.tv.ui.screens.settings.PlaybackSettingsScreen
 import com.nuvio.tv.ui.screens.settings.SettingsScreen
 import com.nuvio.tv.ui.screens.settings.ThemeSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TrackingSettingsScreen
-import com.nuvio.tv.ui.screens.settings.TmdbSettingsScreen
 import com.nuvio.tv.ui.screens.stream.StreamScreen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
-import com.nuvio.tv.ui.screens.cast.CastDetailScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
-import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 
 @Composable
@@ -82,9 +75,6 @@ fun NuvioNavHost(
             ?: checkNotNull(LocalViewModelStoreOwner.current)
         CompositionLocalProvider(LocalViewModelStoreOwner provides navViewModelStoreOwner) {
             Box(modifier = Modifier.fillMaxSize()) {
-                LocalBackgroundTrailerController.current?.let { controller ->
-                    BackgroundTrailerLayer(controller = controller)
-                }
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
             }
         }
@@ -115,14 +105,6 @@ private fun PlaybackNavHost(
 ) {
     val playbackAvailability = LocalPlaybackAvailability.current
     val context = LocalContext.current
-    val backgroundTrailerController = LocalBackgroundTrailerController.current
-    fun isLeavingFramedHeroTrailer(): Boolean {
-        val controller = backgroundTrailerController ?: return false
-        return controller.activeRequest?.bounds != null &&
-            controller.isRenderingFor(HOME_HERO_TRAILER_OWNER) &&
-            !controller.isPinned(HOME_HERO_TRAILER_OWNER)
-    }
-
     fun isStreamToPlayer(from: String, to: String): Boolean {
         return from.startsWith("stream/") && to.startsWith("player/")
     }
@@ -154,8 +136,6 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 ExitTransition.None
-            } else if (isLeavingFramedHeroTrailer()) {
-                fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium), targetAlpha = 1f)
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -404,22 +384,6 @@ private fun PlaybackNavHost(
                     } else {
                         navController.popBackStack()
                     }
-                },
-                onNavigateToCastDetail = { personId, personName, preferCrew ->
-                    childNav.navigate(Screen.CastDetail.createRoute(personId, personName, preferCrew))
-                },
-                onNavigateToTmdbEntityBrowse = { entityKind, entityId, entityName, sourceType ->
-                    childNav.navigate(
-                        Screen.TmdbEntityBrowse.createRoute(
-                            entityKind = entityKind,
-                            entityId = entityId,
-                            entityName = entityName,
-                            sourceType = sourceType
-                        )
-                    )
-                },
-                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                    childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
                 },
                 onPlayClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
                     navController.navigate(
@@ -917,32 +881,6 @@ private fun PlaybackNavHost(
                 return returnedToStream
             }
 
-            fun navigateFromPostPlay(
-                recommendation: PostPlayRecommendation,
-                playOnLoad: Boolean,
-                manualSelection: Boolean = false
-            ) {
-                val returnToHomeOnBack = backStackEntry.arguments
-                    ?.getString("returnToHomeOnBack")
-                    ?.toBooleanStrictOrNull() == true
-                val playbackRootRoute = postPlayRecommendationPopUpRoute(
-                    navController.previousBackStackEntry?.destination?.route
-                )
-                navController.navigate(
-                    Screen.Detail.createRoute(
-                        itemId = recommendation.id,
-                        itemType = recommendation.contentType,
-                        addonBaseUrl = recommendation.sourceAddonBaseUrl,
-                        returnToHomeOnBack = returnToHomeOnBack,
-                        heroBackdropUrl = recommendation.backdrop,
-                        playOnLoad = playOnLoad,
-                        manualSelection = manualSelection
-                    )
-                ) {
-                    popUpTo(playbackRootRoute) { inclusive = true }
-                }
-            }
-
             PlayerScreen(
                 onBackPress = { currentVideoId, currentSeason, currentEpisode, autoPlayEnabled, playbackCompleted ->
                     val args = backStackEntry.arguments
@@ -1173,19 +1111,6 @@ private fun PlaybackNavHost(
                         }
                     }
                 },
-                onPlayRecommendation = { recommendation, manualSelection ->
-                    navigateFromPostPlay(
-                        recommendation = recommendation,
-                        playOnLoad = true,
-                        manualSelection = manualSelection
-                    )
-                },
-                onOpenRecommendationDetails = { recommendation ->
-                    navigateFromPostPlay(
-                        recommendation = recommendation,
-                        playOnLoad = false
-                    )
-                },
                 onPlaybackErrorBack = {
                     val returnedToStream = popBackToStream()
                     if (!returnedToStream) {
@@ -1322,12 +1247,6 @@ private fun PlaybackNavHost(
 
         composable(Screen.Tracking.route) {
             TrackingSettingsScreen(
-                onBackPress = { navController.popBackStack() }
-            )
-        }
-
-        composable(Screen.TmdbSettings.route) {
-            TmdbSettingsScreen(
                 onBackPress = { navController.popBackStack() }
             )
         }
@@ -1472,45 +1391,6 @@ private fun PlaybackNavHost(
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
                 },
                 onBackPress = { navController.popBackStack() }
-            )
-        }
-
-        composable(
-            route = Screen.CastDetail.route,
-            arguments = listOf(
-                navArgument("personId") { type = NavType.StringType },
-                navArgument("personName") { type = NavType.StringType },
-                navArgument("preferCrew") {
-                    type = NavType.BoolType
-                    defaultValue = false
-                }
-            )
-        ) {
-            CastDetailScreen(
-                onBackPress = { navController.popBackStack() },
-                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                    navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
-                }
-            )
-        }
-
-        composable(
-            route = Screen.TmdbEntityBrowse.route,
-            arguments = listOf(
-                navArgument("entityKind") { type = NavType.StringType },
-                navArgument("entityId") { type = NavType.IntType },
-                navArgument("entityName") { type = NavType.StringType },
-                navArgument("sourceType") {
-                    type = NavType.StringType
-                    defaultValue = "tv"
-                }
-            )
-        ) {
-            TmdbEntityBrowseScreen(
-                onBackPress = { navController.popBackStack() },
-                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                    navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
-                }
             )
         }
     }

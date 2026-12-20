@@ -101,13 +101,12 @@ import kotlin.math.roundToInt
 
 internal enum class IntegrationSettingsSection {
     Hub,
-    Tmdb,
     AnimeSkip
 }
 
 /** The hub entry that takes focus: the section being returned from, else the first entry. */
 internal fun integrationHubEntryTarget(returnSection: IntegrationSettingsSection): IntegrationSettingsSection =
-    returnSection.takeIf { it != IntegrationSettingsSection.Hub } ?: IntegrationSettingsSection.Tmdb
+    returnSection.takeIf { it != IntegrationSettingsSection.Hub } ?: IntegrationSettingsSection.AnimeSkip
 
 internal enum class SettingsSectionDestination {
     Inline,
@@ -229,7 +228,6 @@ fun SettingsScreen(
     }
     val railContainerFocusRequester = remember { FocusRequester() }
     val integrationHubFocusRequester = remember { FocusRequester() }
-    val integrationTmdbFocusRequester = remember { FocusRequester() }
     val integrationAnimeSkipFocusRequester = remember { FocusRequester() }
     var integrationSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
     var integrationHubReturnSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
@@ -639,7 +637,6 @@ fun SettingsScreen(
                                 },
                                 integrationHubReturnSection = integrationHubReturnSection,
                                 integrationHubFocusRequester = integrationHubFocusRequester,
-                                integrationTmdbFocusRequester = integrationTmdbFocusRequester,
                                 integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
                                 onNavigateToManageProfiles = onNavigateToManageProfiles,
                                 onNavigateToAddons = onNavigateToAddons,
@@ -793,7 +790,6 @@ fun SettingsScreen(
                         },
                         integrationHubReturnSection = integrationHubReturnSection,
                         integrationHubFocusRequester = integrationHubFocusRequester,
-                        integrationTmdbFocusRequester = integrationTmdbFocusRequester,
                         integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
                         onNavigateToManageProfiles = onNavigateToManageProfiles,
                         onNavigateToAddons = onNavigateToAddons,
@@ -817,7 +813,6 @@ private fun SettingsDetailPane(
     onSelectIntegrationSection: (IntegrationSettingsSection) -> Unit,
     integrationHubReturnSection: IntegrationSettingsSection,
     integrationHubFocusRequester: FocusRequester,
-    integrationTmdbFocusRequester: FocusRequester,
     integrationAnimeSkipFocusRequester: FocusRequester,
     onNavigateToManageProfiles: () -> Unit,
     onNavigateToAddons: () -> Unit,
@@ -901,7 +896,6 @@ private fun SettingsDetailPane(
                 null
             },
             hubFocusRequester = integrationHubFocusRequester,
-            tmdbFocusRequester = integrationTmdbFocusRequester,
             animeSkipFocusRequester = integrationAnimeSkipFocusRequester,
             autoFocusEnabled = allowDetailAutofocus
         )
@@ -978,7 +972,6 @@ private fun IntegrationSettingsContent(
     hubReturnSection: IntegrationSettingsSection,
     initialFocusRequester: FocusRequester?,
     hubFocusRequester: FocusRequester,
-    tmdbFocusRequester: FocusRequester,
     animeSkipFocusRequester: FocusRequester,
     autoFocusEnabled: Boolean
 ) {
@@ -988,7 +981,6 @@ private fun IntegrationSettingsContent(
     val hubEntryFocusRequester = when (hubReturnSection) {
         IntegrationSettingsSection.Hub ->
             initialFocusRequester ?: hubFocusRequester
-        IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
         IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
     }
     val hubEntryTargetSection = integrationHubEntryTarget(hubReturnSection)
@@ -997,7 +989,6 @@ private fun IntegrationSettingsContent(
         if (!autoFocusEnabled) return@LaunchedEffect
         val requester = when (selectedSection) {
             IntegrationSettingsSection.Hub -> hubEntryFocusRequester
-            IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
             IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
         }
         runCatching { requester.requestFocus() }
@@ -1025,19 +1016,6 @@ private fun IntegrationSettingsContent(
                             state = integrationHubState,
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            item(key = "integration_hub_tmdb") {
-                                SettingsActionRow(
-                                    title = "TMDB",
-                                    subtitle = stringResource(R.string.settings_tmdb_subtitle),
-                                    leadingRawIconRes = R.raw.tmdb_logo,
-                                    onClick = { onSelectSection(IntegrationSettingsSection.Tmdb) },
-                                    modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Tmdb) {
-                                        Modifier.focusRequester(hubEntryFocusRequester)
-                                    } else {
-                                        Modifier
-                                    }
-                                )
-                            }
                             item(key = "integration_hub_animeskip") {
                                 SettingsActionRow(
                                     title = "Anime-Skip",
@@ -1056,12 +1034,6 @@ private fun IntegrationSettingsContent(
                     }
                 }
             }
-        }
-
-        IntegrationSettingsSection.Tmdb -> {
-            TmdbSettingsContent(
-                initialFocusRequester = tmdbFocusRequester
-            )
         }
 
         IntegrationSettingsSection.AnimeSkip -> {

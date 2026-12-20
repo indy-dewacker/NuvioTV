@@ -25,6 +25,14 @@ Measured with `./gradlew :app:assembleRelease` on `feature/spec-22` at `3f582dac
 - Universal APK (`app-universal-release.apk`): 170662097 bytes, 46249223 bytes smaller than R1 (-21.32%), 2922548 bytes smaller than R5 (-1.68%)
 - `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 59520783 bytes, 17516575 bytes smaller than R1 (-22.74%), 2922548 bytes smaller than R5 (-4.68%)
 
+## R6: after deleting TMDB, trailers, custom posters and the sherpa ASR fallback (#25)
+
+Measured with `./gradlew :app:assembleRelease` on `feature/spec-25-ticket-101` on top of `c1cd8ca2a110da6bfa6c1e08e75300abd6cebc9c`, with the #101 changes applied (the commit that lands them is the one that carries this section). The previous baseline is R3 (#22).
+
+- Date: 2026-12-20
+- Universal APK (`app-universal-release.apk`): 127214005 bytes, 89697315 bytes smaller than R1 (-41.35%), 43448092 bytes smaller than R3 (-25.46%)
+- `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 47652135 bytes, 29385223 bytes smaller than R1 (-38.14%), 11868648 bytes smaller than R3 (-19.94%)
+
 ## Smoke journey
 
 Every roadmap sub-project must keep this working:

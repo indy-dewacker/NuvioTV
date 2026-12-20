@@ -60,16 +60,10 @@ internal fun SubtitleSyncSidePanel(
     modifier: Modifier = Modifier
 ) {
     val status by AutoSyncSyncedSubtitle.status.collectAsState()
-    val embeddedSyncedUrls by AutoSyncSyncedSubtitle.embeddedSyncedUrls.collectAsState()
     val details by AutoSyncSyncedSubtitle.details.collectAsState()
     val currentStatus = status?.takeIf { it.url == panel.subtitleUrl }
     val currentDetails = details?.takeIf { it.url == panel.subtitleUrl && it.via == currentStatus?.via }
-    val actions = subtitleSyncActions(
-        panel = panel,
-        state = currentStatus?.state,
-        via = currentStatus?.via,
-        embeddedSynced = panel.subtitleUrl in embeddedSyncedUrls,
-    )
+    val actions = subtitleSyncActions(panel)
 
     var freshSelectPressed by remember(panel) { mutableStateOf(false) }
     val trapFocus by rememberUpdatedState(isOpen)
@@ -151,8 +145,6 @@ private fun SubtitleSyncActionItem(
     onClick: () -> Unit
 ) {
     val (title, description) = when (action) {
-        SubtitleSyncAction.FORCE_AUDIO -> R.string.subtitle_sync_force_audio to R.string.subtitle_sync_force_audio_desc
-        SubtitleSyncAction.USE_EMBEDDED -> R.string.subtitle_sync_use_embedded to R.string.subtitle_sync_use_embedded_desc
         SubtitleSyncAction.DISABLE -> R.string.subtitle_sync_disable to R.string.subtitle_sync_disable_desc
         SubtitleSyncAction.ENABLE -> R.string.subtitle_sync_enable to R.string.subtitle_sync_enable_desc
     }
@@ -199,7 +191,7 @@ private fun SubtitleSyncStats(
         via?.let {
             add(
                 stringResource(R.string.subtitle_sync_stat_source) to stringResource(
-                    if (it == AutoSyncVia.AUDIO) R.string.subtitle_sync_source_audio else R.string.subtitle_sync_source_embedded
+                    R.string.subtitle_sync_source_embedded
                 )
             )
         }

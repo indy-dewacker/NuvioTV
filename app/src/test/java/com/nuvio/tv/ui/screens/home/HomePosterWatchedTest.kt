@@ -6,7 +6,6 @@ import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coVerify
@@ -117,7 +116,6 @@ class HomePosterWatchedTest {
         logo = null,
         description = null,
         releaseInfo = null,
-        imdbRating = null,
         genres = emptyList()
     )
 
@@ -154,12 +152,7 @@ class HomePosterWatchedTest {
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),
             playerSettingsDataStore = mockk(relaxed = true),
-            tmdbSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = mockk(relaxed = true),
-            tmdbService = mockk(relaxed = true),
-            tmdbMetadataService = mockk(relaxed = true),
-            imdbEpisodeRatingsRepository = mockk(relaxed = true),
-            trailerService = mockk(relaxed = true),
             watchedSeriesStateHolder = mockk(relaxed = true),
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
@@ -168,12 +161,9 @@ class HomePosterWatchedTest {
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())
                 every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())
-            },
-            trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
+            }
         )
         viewModel.startupGracePeriodActive = false
-        viewModel.currentTmdbSettings = TmdbSettings(enabled = false)
         created += viewModel
         return viewModel
     }

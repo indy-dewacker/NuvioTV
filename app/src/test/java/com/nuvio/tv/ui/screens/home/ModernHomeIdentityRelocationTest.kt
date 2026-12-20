@@ -116,7 +116,6 @@ class ModernHomeIdentityRelocationTest {
                 description = null,
                 contentTypeText = null,
                 yearText = null,
-                imdbText = null,
                 genres = StableList(),
                 poster = null,
                 backdrop = null,
@@ -126,10 +125,7 @@ class ModernHomeIdentityRelocationTest {
                 focusKey = key,
                 itemId = id,
                 itemType = type,
-                addonBaseUrl = "https://example.test/manifest.json",
-                trailerTitle = id,
-                trailerReleaseInfo = null,
-                trailerApiType = type
+                addonBaseUrl = "https://example.test/manifest.json"
             )
         )
     }

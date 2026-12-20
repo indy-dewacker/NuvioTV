@@ -13,7 +13,6 @@ data class LibraryEntry(
     val logo: String?,
     val description: String?,
     val releaseInfo: String?,
-    val imdbRating: Float?,
     val genres: List<String>,
     val addonBaseUrl: String?,
     val listKeys: Set<String> = emptySet(),
@@ -45,7 +44,6 @@ data class LibraryEntry(
             logo = logo,
             description = description,
             releaseInfo = releaseInfo,
-            imdbRating = imdbRating,
             genres = genres,
             rawPosterUrl = rawPosterUrl,
             landscapePoster = landscapePoster
@@ -113,7 +111,6 @@ data class LibraryEntryInput(
     val logo: String? = null,
     val description: String? = null,
     val releaseInfo: String? = null,
-    val imdbRating: Float? = null,
     val genres: List<String> = emptyList(),
     val addonBaseUrl: String? = null
 )
