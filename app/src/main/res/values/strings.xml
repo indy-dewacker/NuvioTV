@@ -2314,4 +2314,20 @@
     <string name="anilist_connect_error_failed">Could not connect AniList: %1$s</string>
     <string name="anilist_connect_success">Connected as %1$s. You can close this page.</string>
     <string name="appearance_app_icon_violet">Violet</string>
+    <string name="home_empty_no_sources_title">No content sources</string>
+    <!-- Used only by data/mediaserver; delete with #111 -->
+    <string name="servers_error_forbidden">This user does not have access.</string>
+    <string name="servers_error_failed">Could not connect to the server.</string>
+    <string name="servers_failure_auth">Sign in to this server again in Settings.</string>
+    <string name="servers_failure_unreachable">The server is unavailable.</string>
+    <string name="servers_failure_not_found">This item is no longer available on the server.</string>
+    <string name="servers_failure_unsupported">The server doesn\'t support this item.</string>
+    <string name="servers_failure_incomplete">Still checking this server\'s library. Try again in a moment.</string>
+    <string name="servers_failure_remote_playback">Plex only allows playback from this server away from its home network with Plex Pass or a Remote Watch Pass.</string>
+    <string name="servers_playback_failed">Could not start playback from the server.</string>
+    <string name="servers_play_method_direct_play">Direct play</string>
+    <string name="servers_play_method_direct_stream">Direct stream</string>
+    <string name="servers_play_method_transcode">Transcoding</string>
+    <string name="servers_watched_failed">Could not update watched state on the server.</string>
+    <string name="servers_resume_row">Continue watching</string>
 </resources>
