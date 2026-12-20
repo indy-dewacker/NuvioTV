@@ -1,9 +1,6 @@
 package com.nuvio.tv.ui.components
 
 import androidx.lifecycle.ViewModelStore
-import com.nuvio.tv.data.mediaserver.ServerRepository
-import com.nuvio.tv.data.mediaserver.ServerStreams
-import com.nuvio.tv.data.mediaserver.ServersUiState
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AddonResource
 import com.nuvio.tv.domain.repository.AddonRepository
@@ -39,18 +36,7 @@ class PlaybackAvailabilityViewModelTest {
             val metaRepository = mockk<MetaRepository>()
             every { addonRepository.getInstalledAddons() } returns addons
             every { metaRepository.getCachedMeta(any(), any()) } returns null
-            val serverRepository = mockk<ServerRepository> {
-                every { uiState } returns MutableStateFlow(ServersUiState())
-            }
-            val serverStreams = mockk<ServerStreams> {
-                every { canServe(any(), any()) } returns false
-            }
-            val viewModel = PlaybackAvailabilityViewModel(
-                addonRepository,
-                metaRepository,
-                serverRepository,
-                serverStreams
-            )
+            val viewModel = PlaybackAvailabilityViewModel(addonRepository, metaRepository)
             viewModelStore.put("availability", viewModel)
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.availability.collect {}
@@ -82,31 +68,27 @@ class PlaybackAvailabilityViewModelTest {
     }
 
     @Test
-    fun `media server streams make a title playable with no addon installed`() = runTest {
+    fun `a server style id follows the ordinary non-addon path`() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val viewModelStore = ViewModelStore()
         try {
             val addonRepository = mockk<AddonRepository>()
             val metaRepository = mockk<MetaRepository>()
-            every { addonRepository.getInstalledAddons() } returns MutableStateFlow(emptyList())
-            every { metaRepository.getCachedMeta(any(), any()) } returns null
-            val serverRepository = mockk<ServerRepository> {
-                every { uiState } returns MutableStateFlow(ServersUiState())
-            }
-            val serverStreams = mockk<ServerStreams> {
-                every { canServe(any(), any()) } returns false
-                every { canServe("movie", "server-item") } returns true
-            }
-            val viewModel = PlaybackAvailabilityViewModel(
-                addonRepository, metaRepository, serverRepository, serverStreams
+            val addon = Addon(
+                id = "addon", name = "Addon", version = "1", description = null, logo = null,
+                baseUrl = "https://example.com", catalogs = emptyList(), types = emptyList(),
+                resources = listOf(AddonResource("stream", listOf("movie"), listOf("tt")))
             )
+            every { addonRepository.getInstalledAddons() } returns MutableStateFlow(listOf(addon))
+            every { metaRepository.getCachedMeta(any(), any()) } returns null
+            val viewModel = PlaybackAvailabilityViewModel(addonRepository, metaRepository)
             viewModelStore.put("availability", viewModel)
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.availability.collect {}
             }
             runCurrent()
-            assertTrue(viewModel.availability.value.canStream("movie", "server-item"))
-            assertFalse(viewModel.availability.value.canStream("movie", "tt123"))
+            assertTrue(viewModel.availability.value.canStream("movie", "tt1234567"))
+            assertFalse(viewModel.availability.value.canStream("movie", "srv1:abc"))
         } finally {
             viewModelStore.clear()
             runCurrent()
