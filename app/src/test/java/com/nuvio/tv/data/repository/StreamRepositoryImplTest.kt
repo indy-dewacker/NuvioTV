@@ -3,8 +3,6 @@ package com.nuvio.tv.data.repository
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.mediaserver.ServerStreamSource
-import com.nuvio.tv.data.mediaserver.ServerStreams
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.dto.StreamDto
 import com.nuvio.tv.data.remote.dto.StreamResponseDto
@@ -75,20 +73,6 @@ class StreamRepositoryImplTest {
     }
 
     @Test
-    fun `media server streams are returned unchanged`() = runBlocking {
-        val serverStream = Stream(
-            name = "Server 1080p", title = null, description = "from server", url = "https://server.example/v.mkv",
-            ytId = null, externalUrl = null, behaviorHints = null,
-            addonName = "My Server", addonLogo = null
-        )
-        val source = ServerStreamSource("My Server", true) { listOf(serverStream) }
-
-        val result = fetch(emptyList(), serverSources = listOf(source))
-
-        assertEquals(listOf(AddonStreams("My Server", null, listOf(serverStream))), result.filter { it.addonName == "My Server" })
-    }
-
-    @Test
     fun `the filter hides a magnet in externalUrl and keeps a stream with no handle`() {
         assertTrue(stream(externalUrl = "magnet:?xt=urn:btih:$hash").isUnplayableAddonStream())
         assertFalse(stream().isUnplayableAddonStream())
@@ -118,13 +102,11 @@ class StreamRepositoryImplTest {
     private fun stream(externalUrl: String? = null) = StreamDto(externalUrl = externalUrl)
 
     private suspend fun fetch(
-        streams: List<StreamDto>,
-        serverSources: List<ServerStreamSource> = emptyList()
-    ): List<AddonStreams> = (emissions(streams, serverSources).last { it is NetworkResult.Success } as NetworkResult.Success).data
+        streams: List<StreamDto>
+    ): List<AddonStreams> = (emissions(streams).last { it is NetworkResult.Success } as NetworkResult.Success).data
 
     private suspend fun emissions(
-        streams: List<StreamDto>,
-        serverSources: List<ServerStreamSource> = emptyList()
+        streams: List<StreamDto>
     ): List<NetworkResult<List<AddonStreams>>> {
         val addon = Addon(
             id = "addon", name = "Addon", version = "1", description = null, logo = null,
@@ -138,12 +120,7 @@ class StreamRepositoryImplTest {
         every { addonRepository.getInstalledAddons() } returns flowOf(if (streams.isEmpty()) emptyList() else listOf(addon))
         val profileManager = mockk<ProfileManager>(relaxed = true)
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
-        val servers = mockk<ServerStreams> {
-            every { isNativeRequest(any()) } returns false
-            every { revision } returns 0
-            every { sources(any(), any(), any(), any(), any()) } returns serverSources
-        }
-        val repository = StreamRepositoryImpl(mockk<Context>(relaxed = true), api, addonRepository, profileManager, servers)
+        val repository = StreamRepositoryImpl(mockk<Context>(relaxed = true), api, addonRepository, profileManager)
         return repository.getStreamsFromAllAddons("movie", "tt1341338").toList()
     }
 }

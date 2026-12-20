@@ -26,7 +26,7 @@ class CatalogRepositoryTypeTest {
         val requestedUrls = mutableListOf<String>()
         val api = mockk<AddonApi>()
         coEvery { api.getCatalog(capture(requestedUrls)) } returns Response.success(response)
-        val repository = CatalogRepositoryImpl(mockk<Context>(relaxed = true), api, mockk(relaxed = true))
+        val repository = CatalogRepositoryImpl(mockk<Context>(relaxed = true), api)
         val descriptor = CatalogDescriptor(ContentType.SERIES, "Series", "shows.123", "My shows")
         val first = repository.getCatalog(
             addonBaseUrl = "https://example.com",
