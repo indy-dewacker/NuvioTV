@@ -59,7 +59,7 @@ internal suspend fun PlayerRuntimeController.fetchAddonSubtitlesNow(
             val key = streamCacheKey
             if (key != null) {
                 val state = _uiState.value
-                if (currentStreamUrl.isNotBlank() && !isServerStream) {
+                if (currentStreamUrl.isNotBlank()) {
                     streamLinkCacheDataStore.save(
                         contentKey = key,
                         url = currentStreamUrl,
@@ -533,7 +533,7 @@ internal fun PlayerRuntimeController.loadSavedProgressFor(season: Int?, episode:
         } else {
             watchProgressRepository.getProgress(progressContentId!!, profileId).firstOrNull()
         }
-        val progress = newerServerProgress(local)
+        val progress = local
 
         progress?.let { saved ->
 
@@ -580,7 +580,7 @@ internal suspend fun PlayerRuntimeController.loadSavedProgressSuspend(season: In
     } else {
         watchProgressRepository.getProgress(progressContentId!!, profileId).firstOrNull()
     }
-    val progress = newerServerProgress(local)
+    val progress = local
 
     progress?.let { saved ->
         if (saved.isInProgress()) {

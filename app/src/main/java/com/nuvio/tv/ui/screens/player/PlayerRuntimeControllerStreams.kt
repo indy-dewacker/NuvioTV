@@ -216,7 +216,6 @@ internal fun PlayerRuntimeController.loadSourceStreams(forceRefresh: Boolean) {
         val installedAddons = streamAddonsFor(vid)
         val installedAddonOrder = installedAddons.map { it.displayName }
         val sourceOrder = streamSourceOrder(installedAddons)
-        val preferredServerNames = serverStreams.preferredSourceNames(type, vid)
 
         // On resume, skip chip reset — keep existing chip statuses
         if (!isResume) {
@@ -234,7 +233,7 @@ internal fun PlayerRuntimeController.loadSourceStreams(forceRefresh: Boolean) {
         ).collect { result ->
             when (result) {
                 is NetworkResult.Success -> {
-                    val addonStreams = StreamAutoPlaySelector.orderAddonStreams(result.data, sourceOrder, preferredServerNames)
+                    val addonStreams = StreamAutoPlaySelector.orderAddonStreams(result.data, sourceOrder)
                     val allStreams = addonStreams.flattenInSearchOrder()
                     val availableAddons = addonStreams.map { it.addonName }
                     _uiState.update {
@@ -372,7 +371,7 @@ private suspend fun PlayerRuntimeController.updateSourceChipsForFetchStart(
         .filter { it.supportsStreamResourceForChip(type, videoId) }
         .map { it.displayName }
 
-    val ordered = (serverSourceNames(type, videoId) + addonNames).distinct()
+    val ordered = addonNames.distinct()
     _uiState.update {
         it.copy(
             sourceChips = ordered.map { name -> SourceChipItem(name, SourceChipStatus.LOADING) }
@@ -437,10 +436,7 @@ private suspend fun PlayerRuntimeController.updateEpisodeSourceChipsForFetchStar
         .filter { it.supportsStreamResourceForChip(type, videoId) }
         .map { it.displayName }
 
-    val ordered = buildList {
-        addAll(serverSourceNames(type, videoId))
-        addAll(addonNames)
-    }.distinct()
+    val ordered = addonNames.distinct()
     _uiState.update {
         it.copy(
             episodeSourceChips = ordered.map { name -> SourceChipItem(name, SourceChipStatus.LOADING) }
@@ -611,7 +607,7 @@ private fun PlayerRuntimeController.persistSelectedStreamForReuse(
     url: String,
     headers: Map<String, String>
 ) {
-    if (!streamReuseLastLinkEnabled || stream.serverTarget != null) return
+    if (!streamReuseLastLinkEnabled) return
 
     val key = streamCacheKey ?: return
     val streamName = (stream.name?.takeIf { it.isNotBlank() } ?: stream.addonName)?.takeIf { it.isNotBlank() }
@@ -706,21 +702,6 @@ internal fun PlayerRuntimeController.switchToSourceStream(
     sourceStreamsScope = null
     sourceStreamsJob = null
     if (openExternalStreamInBrowser(stream = stream, fromEpisodePanel = false)) {
-        return
-    }
-
-    if (stream.serverTarget != null && stream.getStreamUrl().isNullOrBlank()) {
-        streamResolveJob?.cancel()
-        _uiState.update { it.copy(isLoadingSourceStreams = true, sourceStreamsError = null) }
-        streamResolveJob = scope.launch {
-            val prepared = prepareServerStream(stream)
-            streamResolveJob = null
-            if (prepared != null) {
-                switchToSourceStream(prepared)
-            } else {
-                _uiState.update { it.copy(isLoadingSourceStreams = false) }
-            }
-        }
         return
     }
 
@@ -1049,7 +1030,6 @@ internal fun PlayerRuntimeController.loadStreamsForEpisode(
         val installedAddons = streamAddonsFor(video.id)
         val installedAddonOrder = installedAddons.map { it.displayName }
         val sourceOrder = streamSourceOrder(installedAddons)
-        val preferredServerNames = serverStreams.preferredSourceNames(type, video.id)
 
         // The episode list and the fallback picker search every source. Plugin-only
         // continuation stays on automatic next-episode playback and prefetch.
@@ -1070,7 +1050,7 @@ internal fun PlayerRuntimeController.loadStreamsForEpisode(
         ).collect { result ->
             when (result) {
                 is NetworkResult.Success -> {
-                    val addonStreams = StreamAutoPlaySelector.orderAddonStreams(result.data, sourceOrder, preferredServerNames)
+                    val addonStreams = StreamAutoPlaySelector.orderAddonStreams(result.data, sourceOrder)
                     val allStreams = addonStreams.flattenInSearchOrder()
                     val availableAddons = addonStreams.map { it.addonName }
                     val currentFilter = _uiState.value.episodeSelectedAddonFilter?.takeIf { it in availableAddons }
@@ -1185,23 +1165,6 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     autoSelection: SourceFallbackHandoff.TriedSources? = null
 ) {
     if (openExternalStreamInBrowser(stream = stream, fromEpisodePanel = true)) {
-        return
-    }
-
-    if (stream.serverTarget != null && stream.getStreamUrl().isNullOrBlank()) {
-        streamResolveJob?.cancel()
-        _uiState.update { it.copy(isLoadingEpisodeStreams = true, episodeStreamsError = null) }
-        streamResolveJob = scope.launch {
-            val prepared = prepareServerStream(stream)
-            streamResolveJob = null
-            if (prepared != null) {
-                switchToEpisodeStream(prepared, forcedTargetVideo, isAutoPlay, autoSelection = autoSelection)
-            } else {
-                _uiState.update {
-                    it.finishEpisodeAutoPlaySearch(showStreamPicker = true).copy(isLoadingEpisodeStreams = false)
-                }
-            }
-        }
         return
     }
 
@@ -1498,7 +1461,6 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             val installedAddons = streamAddonsFor(nextVideo.id)
             val installedAddonOrder = installedAddons.map { it.displayName }
             val sourceOrder = streamSourceOrder(installedAddons)
-            val preferredServerNames = serverStreams.preferredSourceNames(type, nextVideo.id)
             val effectiveMode = if (shouldAutoSelectInManualMode) {
                 StreamAutoPlayMode.FIRST_STREAM
             } else {
@@ -1531,8 +1493,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
             fun trySelectStream(data: List<AddonStreams>): Stream? {
                 val orderedStreams = StreamAutoPlaySelector.orderAddonStreams(
                     data,
-                    sourceOrder,
-                    preferredServerNames
+                    sourceOrder
                 )
                 val allStreams = orderedStreams.flattenInSearchOrder()
                 return StreamAutoPlaySelector.selectAutoPlayStream(
@@ -1556,8 +1517,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                 if (currentStreamBingeGroup == null || !playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode) return null
                 val orderedStreams = StreamAutoPlaySelector.orderAddonStreams(
                     data,
-                    sourceOrder,
-                    preferredServerNames
+                    sourceOrder
                 )
                 val allStreams = orderedStreams.flattenInSearchOrder()
                 // Early: binge group + filename match (most precise)
@@ -1605,8 +1565,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                     ?: return null
                 val orderedStreams = StreamAutoPlaySelector.orderAddonStreams(
                     data,
-                    sourceOrder,
-                    preferredServerNames
+                    sourceOrder
                 )
                 return orderedStreams.flattenInSearchOrder().firstOrNull { stream ->
                     !stream.isExternal() &&
