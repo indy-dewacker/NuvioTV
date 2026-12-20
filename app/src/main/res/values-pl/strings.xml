@@ -81,7 +81,6 @@
     <string name="detail_removed_from_library">Usunięto z biblioteki</string>
     <string name="detail_episode_marked_watched">Odcinek oznaczony jako obejrzany</string>
     <string name="detail_episode_marked_unwatched">Odcinek oznaczony jako nieobejrzany</string>
-    <string name="detail_lists_updated">Listy zaktualizowane</string>
     <string name="detail_movie_marked_watched">Oznaczono jako obejrzane</string>
     <string name="detail_movie_marked_unwatched">Oznaczono jako nieobejrzane</string>
     <string name="detail_all_episodes_watched">Wszystkie odcinki już obejrzane</string>
@@ -97,8 +96,6 @@
     <string name="detail_btn_play_episode">Odtwórz S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Wznów S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Następny S%1$d E%2$d</string>
-    <string name="detail_lists_fallback">Listy</string>
-    <string name="detail_lists_subtitle">Wybierz listy, do których ma należeć ten tytuł.</string>
     <string name="action_save">Zapisz</string>
     <string name="action_saving">Zapisywanie…</string>
 
@@ -1599,10 +1596,8 @@
     <string name="collections_import_error_source_required_fields">Kolekcja \"%1$s\", folder \"%2$s\", źródło %3$d: brak wymaganych pól</string>
     <string name="collections_import_error_sources_array">Kolekcja \"%1$s\", folder \"%2$s\": \"sources\" musi być tablicą</string>
     <string name="detail_all_previous_seasons_watched">Wszystkie poprzednie sezony już obejrzane</string>
-    <string name="detail_error_load_lists_failed">Nie udało się załadować list</string>
     <string name="detail_error_update_episode_watched_failed">Nie udało się zaktualizować statusu obejrzenia odcinka</string>
     <string name="detail_error_update_library_failed">Nie udało się zaktualizować biblioteki</string>
-    <string name="detail_error_update_lists_failed">Nie udało się zaktualizować list</string>
     <string name="detail_error_update_watched_failed">Nie udało się zaktualizować statusu obejrzenia</string>
     <string name="episodes_mark_previous_seasons_watched">Oznacz poprzednie sezony jako obejrzane</string>
     <string name="essential_addon_continue_for_now">Kontynuuj na razie</string>
@@ -1666,8 +1661,6 @@
     <string name="library_synced">Biblioteka zsynchronizowana</string>
     <string name="licenses_attributions_exoplayer_body">Używany jako silnik odtwarzania Android. Licencjonowany na licencji Apache, wersja 2.0.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
-    <string name="licenses_attributions_imdb_body">Nuvio korzysta z niekomercyjnych zbiorów danych IMDb, w tym title.ratings.tsv.gz, do ocen i liczby głosów IMDb. Informacje dzięki uprzejmości IMDb (https://www.imdb.com). Używane za zgodą.</string>
-    <string name="licenses_attributions_imdb_title">Niekomercyjne zbiory danych IMDb</string>
     <string name="licenses_attributions_introdb_body">Nuvio korzysta z API IntroDB do znaczników czasu intro, podsumowań, napisów końcowych i podglądów dostarczanych przez społeczność. Nuvio nie jest powiązane z IntroDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_libmpv_body">Używany jako silnik odtwarzania Android. Wrapper libmpv-android jest licencjonowany na licencji MIT; mpv/libmpv i dołączone komponenty natywne zachowują warunki licencji upstream.</string>
@@ -1697,8 +1690,6 @@
     <string name="player_error_unsupported_format">Ten stream używa formatu, którego Twoje urządzenie może nie obsługiwać. Spróbuj innego źródła. [%1$s]</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Napisy %1$d</string>
-    <string name="poster_options_error_load_lists_failed">Nie udało się załadować list</string>
-    <string name="poster_options_error_update_lists_failed">Nie udało się zaktualizować list</string>
     <string name="search_error_failed">Wyszukiwanie nie powiodło się</string>
     <string name="search_error_load_addons_failed">Nie udało się załadować dodatków</string>
     <string name="still_watching_continue">Odtwarzaj</string>
@@ -1749,8 +1740,6 @@
     <string name="stream_error_detail_addon_request_failed">żądanie do dodatku nie powiodło się</string>
     <string name="stream_error_fetch_failed">Nie udało się pobrać strumieni</string>
 
-    <string name="home_poster_lists_error_load_failed">Nie udało się załadować list</string>
-    <string name="home_poster_lists_error_update_failed">Nie udało się zaktualizować list</string>
 
     <!-- Debrid -->
     <string name="addons_badge_disabled">Wyłączony</string>

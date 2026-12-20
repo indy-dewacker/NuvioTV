@@ -204,7 +204,6 @@
     <string name="detail_episode_marked_unwatched">Aflevering gemarkeerd als onbekeken</string>
     <string name="detail_episode_marked_rewatched">Aflevering gemarkeerd als opnieuw bekeken</string>
     <string name="detail_episode_marked_not_rewatched">Aflevering gemarkeerd als niet opnieuw bekeken</string>
-    <string name="detail_lists_updated">Lijsten bijgewerkt</string>
     <string name="detail_movie_marked_watched">Gemarkeerd als bekeken</string>
     <string name="detail_movie_marked_unwatched">Gemarkeerd als onbekeken</string>
     <string name="detail_all_episodes_watched">Alle afleveringen zijn al bekeken</string>
@@ -243,8 +242,6 @@
     <string name="movie_status_rumored">Gerucht</string>
     <string name="movie_status_in_production">In productie</string>
     <string name="movie_status_post_production">Postproductie</string>
-    <string name="detail_lists_fallback">Lijsten</string>
-    <string name="detail_lists_subtitle">Selecteer in welke lijsten deze titel moet worden opgenomen.</string>
     <string name="action_save">Opslaan</string>
     <string name="action_saving">Opslaan…</string>
 
@@ -336,8 +333,6 @@
     <string name="licenses_attributions_nuvio_body">De broncode en licentievoorwaarden zijn beschikbaar in de projectrepository. Gelicentieerd onder de GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio gebruikt de IntroDB-API voor door de community aangeleverde tijdstempels van intro\'s, samenvattingen, aftitelingen en previews die worden gebruikt door de overslaanknoppen. Nuvio is niet verbonden aan of onderschreven door IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">Niet-commerciële IMDb-datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio gebruikt niet-commerciële IMDb-datasets, waaronder title.ratings.tsv.gz, voor IMDb-beoordelingen en het aantal stemmen. Informatie met dank aan IMDb (https://www.imdb.com). Gebruikt met toestemming. IMDb-gegevens zijn bestemd voor persoonlijk en niet-commercieel gebruik onder de IMDb-voorwaarden.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Gebruikt als Android-afspeelengine. Gelicentieerd onder de Apache License, versie 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1918,12 +1913,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Kon de bibliotheek niet bijwerken</string>
-    <string name="detail_error_load_lists_failed">Kon de lijsten niet laden</string>
-    <string name="detail_error_update_lists_failed">Kon de lijsten niet bijwerken</string>
     <string name="detail_error_update_watched_failed">Kon de bekeken-status niet bijwerken</string>
     <string name="detail_error_update_episode_watched_failed">Kon de bekeken-status van de aflevering niet bijwerken</string>
-    <string name="poster_options_error_load_lists_failed">Kon de lijsten niet laden</string>
-    <string name="poster_options_error_update_lists_failed">Kon de lijsten niet bijwerken</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Kon de add-ons niet laden</string>
@@ -1978,8 +1969,6 @@
     <string name="stream_error_fetch_failed">Kon de streams niet ophalen</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Kon de lijsten niet laden</string>
-    <string name="home_poster_lists_error_update_failed">Kon de lijsten niet bijwerken</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

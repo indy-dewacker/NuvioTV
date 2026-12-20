@@ -161,7 +161,6 @@
     <string name="detail_removed_from_library">Uklonjeno iz biblioteke</string>
     <string name="detail_episode_marked_watched">Epizoda označena kao odgledana</string>
     <string name="detail_episode_marked_unwatched">Epizoda označena kao neodgledana</string>
-    <string name="detail_lists_updated">Liste ažurirane</string>
     <string name="detail_movie_marked_watched">Označi kao odgledano</string>
     <string name="detail_movie_marked_unwatched">Označi kao neodgledano</string>
     <string name="detail_all_episodes_watched">Sve epizode su već odgledane</string>
@@ -196,8 +195,6 @@
     <string name="movie_status_rumored">Glasine</string>
     <string name="movie_status_in_production">U produkciji</string>
     <string name="movie_status_post_production">U postprodukciji</string>
-    <string name="detail_lists_fallback">Liste</string>
-    <string name="detail_lists_subtitle">Odaberite na koje liste želite dodati ovaj naslov.</string>
     <string name="action_save">Spremi</string>
     <string name="action_saving">Spremanje…</string>
 

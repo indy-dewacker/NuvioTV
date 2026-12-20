@@ -107,7 +107,6 @@
     <string name="detail_removed_from_library">लाइब्रेरी से हटाया गया</string>
     <string name="detail_episode_marked_watched">एपिसोड को देखा हुआ मार्क किया गया</string>
     <string name="detail_episode_marked_unwatched">एपिसोड को अनदेखा मार्क किया गया</string>
-    <string name="detail_lists_updated">लिस्ट अपडेट हो गई</string>
     <string name="detail_movie_marked_watched">देखा हुआ मार्क किया गया</string>
     <string name="detail_movie_marked_unwatched">अनदेखा मार्क किया गया</string>
     <string name="detail_all_episodes_watched">सभी एपिसोड पहले ही देखे जा चुके हैं</string>
@@ -142,8 +141,6 @@
     <string name="movie_status_rumored">अफवाह</string>
     <string name="movie_status_in_production">प्रोडक्शन में</string>
     <string name="movie_status_post_production">पोस्ट प्रोडक्शन</string>
-    <string name="detail_lists_fallback">लिस्ट्स</string>
-    <string name="detail_lists_subtitle">चुनें कि इस टाइटल को किन लिस्ट्स में शामिल करना है।</string>
     <string name="action_save">सेव</string>
     <string name="action_saving">सेव हो रहा है…</string>
 

@@ -202,7 +202,6 @@
     <string name="detail_removed_from_library">Видалено з бібліотеки</string>
     <string name="detail_episode_marked_watched">Епізод позначено як переглянутий</string>
     <string name="detail_episode_marked_unwatched">Епізод позначено як непереглянутий</string>
-    <string name="detail_lists_updated">Списки оновлено</string>
     <string name="detail_movie_marked_watched">Позначено як переглянуте</string>
     <string name="detail_movie_marked_unwatched">Позначено як непереглянуте</string>
     <string name="detail_all_episodes_watched">Усі епізоди вже переглянуто</string>
@@ -239,8 +238,6 @@
     <string name="movie_status_rumored">Чутки</string>
     <string name="movie_status_in_production">У виробництві</string>
     <string name="movie_status_post_production">Пост-продакшн</string>
-    <string name="detail_lists_fallback">Списки</string>
-    <string name="detail_lists_subtitle">Оберіть списки, до яких потрібно включити цей підзаголовок.</string>
     <string name="action_save">Зберегти</string>
     <string name="action_saving">Збереження…</string>
 
@@ -290,8 +287,6 @@
     <string name="licenses_attributions_nuvio_body">Вихідний код та умови ліцензії доступні в репозиторії проєкту. Ліцензовано під GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio використовує API IntroDB для наданих спільнотою таймкодів вступів, рекапів, титрів та прев\'ю. Nuvio не афілійований з IntroDB та не схвалений ним.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio використовує некомерційні набори даних IMDb, включаючи title.ratings.tsv.gz, для рейтингів та кількості голосів. Інформація надана IMDb (https://www.imdb.com). Використовується з дозволу для особистого та некомерційного використання.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Використовується як рушій відтворення Android. Ліцензовано під Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1501,12 +1496,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Не вдалося оновити бібліотеку</string>
-    <string name="detail_error_load_lists_failed">Не вдалося завантажити списки</string>
-    <string name="detail_error_update_lists_failed">Не вдалося оновити списки</string>
     <string name="detail_error_update_watched_failed">Не вдалося оновити статус перегляду</string>
     <string name="detail_error_update_episode_watched_failed">Не вдалося оновити статус перегляду епізоду</string>
-    <string name="poster_options_error_load_lists_failed">Не вдалося завантажити списки</string>
-    <string name="poster_options_error_update_lists_failed">Не вдалося оновити списки</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Не вдалося завантажити адони</string>
@@ -1561,8 +1552,6 @@
     <string name="stream_error_fetch_failed">Не вдалося завантажити потоки</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Не вдалося завантажити списки</string>
-    <string name="home_poster_lists_error_update_failed">Не вдалося оновити списки</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

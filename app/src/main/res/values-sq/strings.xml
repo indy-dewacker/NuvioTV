@@ -191,7 +191,6 @@
     <string name="detail_removed_from_library">U hoq nga biblioteka</string>
     <string name="detail_episode_marked_watched">Episodi u shënua si i shikuar</string>
     <string name="detail_episode_marked_unwatched">Episodi u shënua si i pashikuar</string>
-    <string name="detail_lists_updated">Listat u përditësuan</string>
     <string name="detail_movie_marked_watched">U shënua si i shikuar</string>
     <string name="detail_movie_marked_unwatched">U shënua si i pashikuar</string>
     <string name="detail_all_episodes_watched">Të gjitha episodet janë shikuar tashmë</string>
@@ -227,8 +226,6 @@
     <string name="movie_status_rumored">Përfolur</string>
     <string name="movie_status_in_production">Në produksion</string>
     <string name="movie_status_post_production">Pas produksionit</string>
-    <string name="detail_lists_fallback">Listat</string>
-    <string name="detail_lists_subtitle">Zgjidh cilat lista duhet ta përfshijnë këtë titull.</string>
     <string name="action_save">Ruaj</string>
     <string name="action_saving">Duke ruajtur…</string>
     <string name="appearance_language">Gjuha e aplikacionit</string>
@@ -282,8 +279,6 @@
     <string name="licenses_attributions_nuvio_body">Kodi burimor dhe kushtet e licencës janë të disponueshme në depon e projektit. Licencuar sipas GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio përdor API-në IntroDB për kohëshënuesit e hyrjes, përmbledhjes, krediteve dhe pamjes paraprake të ofruara nga komuniteti, të cilët përdoren nga kontrollet e kapërcimit. Nuvio nuk është i lidhur me dhe as i mbështetur nga IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio përdor IMDb Non-Commercial Datasets, përfshirë title.ratings.tsv.gz, për vlerësimet IMDb dhe numrin e votave. Informacioni ofrohet me mirësjellje nga IMDb (https://www.imdb.com). Përdoret me leje. Të dhënat e IMDb janë për përdorim personal dhe jokomercial sipas kushteve të IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Përdoret si motor riprodhimi në Android. Licencuar sipas Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1543,12 +1538,8 @@
     <string name="action_remove_anyway">Hiq gjithsesi</string>
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Përditësimi i bibliotekës dështoi</string>
-    <string name="detail_error_load_lists_failed">Ngarkimi i listave dështoi</string>
-    <string name="detail_error_update_lists_failed">Përditësimi i listave dështoi</string>
     <string name="detail_error_update_watched_failed">Përditësimi i statusit të shikimit dështoi</string>
     <string name="detail_error_update_episode_watched_failed">Përditësimi i statusit të shikimit të episodit dështoi</string>
-    <string name="poster_options_error_load_lists_failed">Ngarkimi i listave dështoi</string>
-    <string name="poster_options_error_update_lists_failed">Përditësimi i listave dështoi</string>
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Ngarkimi i shtesave dështoi</string>
     <string name="search_error_failed">Kërkimi dështoi</string>
@@ -1591,8 +1582,6 @@
     <string name="stream_error_detail_addon_request_failed">kërkesa e shtesës dështoi</string>
     <string name="stream_error_fetch_failed">Marrja e transmetimeve dështoi</string>
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Ngarkimi i listave dështoi</string>
-    <string name="home_poster_lists_error_update_failed">Përditësimi i listave dështoi</string>
     <!-- Profile selection: PIN overlay messages -->
     <string name="watchlist_removed">U hoq nga lista e shikimit</string>
     <string name="watchlist_added">U shtua në listën e shikimit</string>

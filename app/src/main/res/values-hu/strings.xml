@@ -212,7 +212,6 @@
     <string name="detail_episode_marked_unwatched">Epizód megjelölve nem megtekintettként</string>
     <string name="detail_episode_marked_rewatched">Epizód megjelölve újranézettként</string>
     <string name="detail_episode_marked_not_rewatched">Epizód megjelölve nem újranézettként</string>
-    <string name="detail_lists_updated">Listák frissítve</string>
     <string name="detail_movie_marked_watched">Megjelölve megtekintettként</string>
     <string name="detail_movie_marked_unwatched">Megjelölve nem megtekintettként</string>
     <string name="detail_all_episodes_watched">Minden epizód megnézve</string>
@@ -251,8 +250,6 @@
     <string name="movie_status_rumored">Nem megerősített</string>
     <string name="movie_status_in_production">Gyártás alatt</string>
     <string name="movie_status_post_production">Utómunka alatt</string>
-    <string name="detail_lists_fallback">Listák</string>
-    <string name="detail_lists_subtitle">Válaszd ki, melyik listába kerüljön be ez a tartalom.</string>
     <string name="action_save">Mentés</string>
     <string name="action_saving">Mentés...</string>
 
@@ -344,8 +341,6 @@
     <string name="licenses_attributions_nuvio_body">A forráskód és a licencfeltételek elérhetők a projekt tárolójában. Licenc: GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">A Nuvio az IntroDB API-t használja a közösség által beküldött intró-, összefoglaló-, stáblista- és előzetes-időbélyegekhez, amelyeket az átugrási vezérlők használnak. A Nuvio nem áll kapcsolatban az IntroDB-vel, és az IntroDB nem hagyta jóvá.</string>
-    <string name="licenses_attributions_imdb_title">IMDb nem kereskedelmi adatkészletek</string>
-    <string name="licenses_attributions_imdb_body">A Nuvio az IMDb nem kereskedelmi adatkészleteit, beleértve a title.ratings.tsv.gz fájlt, az IMDb értékelésekhez és szavazatszámokhoz használja. Az információk az IMDb (https://www.imdb.com) jóvoltából származnak. Engedéllyel felhasználva. Az IMDb adatai személyes és nem kereskedelmi célokra használhatók az IMDb feltételei alapján.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Android lejátszó motorként használva. Licenc: Apache License, 2.0-s verzió.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1975,12 +1970,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">A könyvtár frissítése sikertelen</string>
-    <string name="detail_error_load_lists_failed">A listák betöltése sikertelen</string>
-    <string name="detail_error_update_lists_failed">A listák frissítése sikertelen</string>
     <string name="detail_error_update_watched_failed">A megtekintési állapot frissítése sikertelen</string>
     <string name="detail_error_update_episode_watched_failed">Az epizód megtekintési állapotának frissítése sikertelen</string>
-    <string name="poster_options_error_load_lists_failed">A listák betöltése sikertelen</string>
-    <string name="poster_options_error_update_lists_failed">A listák frissítése sikertelen</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">A kiegészítők betöltése sikertelen</string>
@@ -2035,8 +2026,6 @@
     <string name="stream_error_fetch_failed">A streamek lekérése sikertelen</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">A listák betöltése sikertelen</string>
-    <string name="home_poster_lists_error_update_failed">A listák frissítése sikertelen</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

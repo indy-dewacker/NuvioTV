@@ -207,7 +207,6 @@
     <string name="detail_episode_marked_unwatched">Episod marcat ca nevizionat</string>
     <string name="detail_episode_marked_rewatched">Episod marcat ca revizionat</string>
     <string name="detail_episode_marked_not_rewatched">Episod marcat ca nerevizionat</string>
-    <string name="detail_lists_updated">Liste actualizate</string>
     <string name="detail_movie_marked_watched">Marcat ca vizionat</string>
     <string name="detail_movie_marked_unwatched">Marcat ca nevizionat</string>
     <string name="detail_all_episodes_watched">Toate episoadele sunt deja vizionate</string>
@@ -246,8 +245,6 @@
     <string name="movie_status_rumored">Zvonit</string>
     <string name="movie_status_in_production">În producție</string>
     <string name="movie_status_post_production">Post-producție</string>
-    <string name="detail_lists_fallback">Liste</string>
-    <string name="detail_lists_subtitle">Selectează listele în care să incluzi acest titlu.</string>
     <string name="action_save">Salvează</string>
     <string name="action_saving">Se salvează…</string>
 
@@ -340,8 +337,6 @@
     <string name="licenses_attributions_nuvio_body">Codul sursă și termenii licenței sunt disponibili în repository-ul proiectului. Licențiat sub GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio folosește API-ul IntroDB pentru marcaje de intro, recapitulare, generic și previzualizare oferite de comunitate, folosite la butoanele de salt. Nuvio nu este afiliat cu și nu este aprobat de IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio folosește IMDb Non-Commercial Datasets, inclusiv title.ratings.tsv.gz, pentru notele și numărul de voturi IMDb. Informații oferite de IMDb (https://www.imdb.com). Folosite cu permisiune. Datele IMDb sunt pentru uz personal și necomercial, conform termenilor IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Folosit ca motor de redare Android. Licențiat sub Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1927,12 +1922,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Nu s-a putut actualiza biblioteca</string>
-    <string name="detail_error_load_lists_failed">Nu s-au putut încărca listele</string>
-    <string name="detail_error_update_lists_failed">Nu s-au putut actualiza listele</string>
     <string name="detail_error_update_watched_failed">Nu s-a putut actualiza starea de vizionare</string>
     <string name="detail_error_update_episode_watched_failed">Nu s-a putut actualiza starea de vizionare a episodului</string>
-    <string name="poster_options_error_load_lists_failed">Nu s-au putut încărca listele</string>
-    <string name="poster_options_error_update_lists_failed">Nu s-au putut actualiza listele</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Nu s-au putut încărca addon-urile</string>
@@ -1987,8 +1978,6 @@
     <string name="stream_error_fetch_failed">Nu s-au putut prelua stream-urile</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Nu s-au putut încărca listele</string>
-    <string name="home_poster_lists_error_update_failed">Nu s-au putut actualiza listele</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

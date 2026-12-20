@@ -206,7 +206,6 @@
     <string name="detail_episode_marked_unwatched">Epizóda označená ako nevidená</string>
     <string name="detail_episode_marked_rewatched">Epizóda označená ako opakované pozretie</string>
     <string name="detail_episode_marked_not_rewatched">Opakované pozretie zrušené</string>
-    <string name="detail_lists_updated">Zoznamy aktualizované</string>
     <string name="detail_movie_marked_watched">Označené ako videné</string>
     <string name="detail_movie_marked_unwatched">Označené ako nevidené</string>
     <string name="detail_all_episodes_watched">Všetky epizódy sú už videné</string>
@@ -243,8 +242,6 @@
     <string name="movie_status_rumored">Nepotvrdené</string>
     <string name="movie_status_in_production">Vo výrobe</string>
     <string name="movie_status_post_production">V postprodukcii</string>
-    <string name="detail_lists_fallback">Zoznamy</string>
-    <string name="detail_lists_subtitle">Vyberte, do ktorých zoznamov má byť tento titul zaradený.</string>
     <string name="action_save">Uložiť</string>
     <string name="action_saving">Ukladá sa…</string>
 
@@ -294,8 +291,6 @@
     <string name="licenses_attributions_nuvio_body">Zdrojový kód a licenčné podmienky sú dostupné v repozitári projektu. Licencované pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio používa IntroDB API pre komunitou poskytované časové značky intra, rekapitulácie, kreditov a náhľadov používané ovládacími prvkami preskočenia. Nuvio nie je pridružený k IntroDB ani ním schválený.</string>
-    <string name="licenses_attributions_imdb_title">IMDb nekomerčné datasety</string>
-    <string name="licenses_attributions_imdb_body">Nuvio používa IMDb nekomerčné datasety, vrátane title.ratings.tsv.gz, pre hodnotenia IMDb a počty hlasov. Informácie s láskavým dovolením IMDb (https://www.imdb.com). Použité s povolením. Dáta IMDb sú určené pre osobné a nekomerčné použitie podľa podmienok IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Používaný ako Android engine prehrávania. Licencovaný pod Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1396,12 +1391,8 @@
     <string name="library_privacy_public">Verejný</string>
 
     <string name="detail_error_update_library_failed">Nepodarilo sa aktualizovať knižnicu</string>
-    <string name="detail_error_load_lists_failed">Nepodarilo sa načítať zoznamy</string>
-    <string name="detail_error_update_lists_failed">Nepodarilo sa aktualizovať zoznamy</string>
     <string name="detail_error_update_watched_failed">Nepodarilo sa aktualizovať stav videnia</string>
     <string name="detail_error_update_episode_watched_failed">Nepodarilo sa aktualizovať stav videnia epizódy</string>
-    <string name="poster_options_error_load_lists_failed">Nepodarilo sa načítať zoznamy</string>
-    <string name="poster_options_error_update_lists_failed">Nepodarilo sa aktualizovať zoznamy</string>
 
     <string name="search_error_load_addons_failed">Nepodarilo sa načítať doplnky</string>
     <string name="search_error_failed">Vyhľadávanie zlyhalo</string>
@@ -1441,8 +1432,6 @@
     <string name="stream_error_detail_addon_request_failed">požiadavka doplnku zlyhala</string>
     <string name="stream_error_fetch_failed">Nepodarilo sa načítať streamy</string>
 
-    <string name="home_poster_lists_error_load_failed">Nepodarilo sa načítať zoznamy</string>
-    <string name="home_poster_lists_error_update_failed">Nepodarilo sa aktualizovať zoznamy</string>
 
 <string name="hero_synopsis_read_more">Čítať viac</string>
 <string name="hero_synopsis_dismiss_hint">Stlačiť Späť na zatvorenie</string>

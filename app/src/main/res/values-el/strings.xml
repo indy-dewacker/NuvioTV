@@ -210,7 +210,6 @@
   <string name="detail_episode_marked_unwatched">Το επεισόδιο επισημάνθηκε ως μη προβληθέν</string>
   <string name="detail_episode_marked_rewatched">Το επεισόδιο σημάνθηκε ως επαναπροβληθέν</string>
   <string name="detail_episode_marked_not_rewatched">Το επεισόδιο σημάνθηκε ως μη επαναπροβληθέν</string>
-  <string name="detail_lists_updated">Οι λίστες ενημερώθηκαν</string>
   <string name="detail_movie_marked_watched">Επισημάνθηκε ως προβληθέν</string>
   <string name="detail_movie_marked_unwatched">Επισημάνθηκε ως μη προβληθέν</string>
   <string name="detail_all_episodes_watched">Όλα τα επεισόδια έχουν ήδη προβληθεί</string>
@@ -249,8 +248,6 @@
   <string name="movie_status_rumored">Φημολογούμενο</string>
   <string name="movie_status_in_production">Σε παραγωγή</string>
   <string name="movie_status_post_production">Μετά την παραγωγή</string>
-  <string name="detail_lists_fallback">Λίστες</string>
-  <string name="detail_lists_subtitle">Επιλέξτε ποιες λίστες θα περιλαμβάνουν αυτόν τον τίτλο.</string>
   <string name="action_save">Αποθήκευση</string>
   <string name="action_saving">Αποθήκευση…</string>
   <!-- AppLanguage -->
@@ -305,8 +302,6 @@
   <string name="licenses_attributions_nuvio_body">Ο πηγαίος κώδικας και οι όροι άδειας είναι διαθέσιμοι στο αποθετήριο του έργου. Διατίθεται υπό την άδεια GNU General Public License v3.0.</string>
   <string name="licenses_attributions_introdb_title">IntroDB</string>
   <string name="licenses_attributions_introdb_body">Το Nuvio χρησιμοποιεί το API του IntroDB για χρονικές σημάνσεις εισαγωγής, περίληψης, τίτλων και προεπισκόπησης από την κοινότητα, που χρησιμοποιούνται από τα στοιχεία παράλειψης. Το Nuvio δεν συνδέεται ούτε υποστηρίζεται από το IntroDB.</string>
-  <string name="licenses_attributions_imdb_title">IMDb – Σύνολα δεδομένων μη εμπορικής χρήσης</string>
-  <string name="licenses_attributions_imdb_body">Το Nuvio χρησιμοποιεί τα μη εμπορικά σύνολα δεδομένων IMDb, συμπεριλαμβανομένου του title.ratings.tsv.gz, για βαθμολογίες και αριθμό ψήφων IMDb. Πληροφορίες με την ευγένεια του IMDb (https://www.imdb.com). Χρησιμοποιούνται με άδεια. Τα δεδομένα IMDb προορίζονται για προσωπική και μη εμπορική χρήση σύμφωνα με τους όρους του IMDb.</string>
   <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
   <string name="licenses_attributions_exoplayer_body">Χρησιμοποιείται ως μηχανή αναπαραγωγής Android. Διατίθεται υπό την άδεια Apache, έκδοση 2.0.</string>
   <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1775,12 +1770,8 @@
   <string name="library_privacy_public">Δημόσια</string>
   <!-- Detail / poster options errors -->
   <string name="detail_error_update_library_failed">Αποτυχία ενημέρωσης βιβλιοθήκης</string>
-  <string name="detail_error_load_lists_failed">Αποτυχία φόρτωσης λιστών</string>
-  <string name="detail_error_update_lists_failed">Αποτυχία ενημέρωσης λιστών</string>
   <string name="detail_error_update_watched_failed">Αποτυχία ενημέρωσης κατάστασης παρακολούθησης</string>
   <string name="detail_error_update_episode_watched_failed">Αποτυχία ενημέρωσης κατάστασης παρακολούθησης επεισοδίου</string>
-  <string name="poster_options_error_load_lists_failed">Αποτυχία φόρτωσης λιστών</string>
-  <string name="poster_options_error_update_lists_failed">Αποτυχία ενημέρωσης λιστών</string>
   <!-- Search errors -->
   <string name="search_error_load_addons_failed">Αποτυχία φόρτωσης πρόσθετων</string>
   <string name="search_error_failed">Αποτυχία αναζήτησης</string>
@@ -1823,8 +1814,6 @@
   <string name="stream_error_detail_addon_request_failed">το αίτημα προς το πρόσθετο απέτυχε</string>
   <string name="stream_error_fetch_failed">Αποτυχία ανάκτησης ροών</string>
   <!-- Home: poster long-press list picker errors -->
-  <string name="home_poster_lists_error_load_failed">Αποτυχία φόρτωσης λιστών</string>
-  <string name="home_poster_lists_error_update_failed">Αποτυχία ενημέρωσης λιστών</string>
   <!-- Profile selection: PIN overlay messages -->
   <!-- Missing Greek locale parity -->
   <string name="playback_external_forward_subtitles">Προώθηση υποτίτλων στο εξωτερικό πρόγραμμα αναπαραγωγής</string>

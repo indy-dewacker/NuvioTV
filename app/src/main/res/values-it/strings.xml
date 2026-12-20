@@ -207,7 +207,6 @@
 <string name="detail_removed_from_library">Rimosso dalla libreria</string>
 <string name="detail_episode_marked_watched">Episodio segnato come visto</string>
 <string name="detail_episode_marked_unwatched">Episodio segnato come non visto</string>
-<string name="detail_lists_updated">Liste aggiornate</string>
 <string name="detail_movie_marked_watched">Segnato come visto</string>
 <string name="detail_movie_marked_unwatched">Segnato come non visto</string>
 <string name="detail_all_episodes_watched">Hai visto tutti gli episodi</string>
@@ -244,8 +243,6 @@
 <string name="movie_status_rumored">Solo voci</string>
 <string name="movie_status_in_production">In produzione</string>
 <string name="movie_status_post_production">Post-produzione</string>
-<string name="detail_lists_fallback">Liste</string>
-<string name="detail_lists_subtitle">Seleziona in quali liste aggiungere questo titolo.</string>
 <string name="action_save">Salva</string>
 <string name="action_saving">Salvataggio…</string>
 
@@ -318,8 +315,6 @@
 <string name="licenses_attributions_nuvio_body">Il codice sorgente e i termini della licenza sono disponibili nel repository del progetto. Distribuito sotto licenza GNU General Public License v3.0.</string>
 <string name="licenses_attributions_introdb_title">IntroDB</string>
 <string name="licenses_attributions_introdb_body">Nuvio utilizza l\'API di IntroDB per i timestamp di intro, riassunti, crediti e anteprime forniti dalla community, utilizzati per i controlli di salto. Nuvio non è affiliato né approvato da IntroDB.</string>
-<string name="licenses_attributions_imdb_title">Dataset IMDb non commerciali</string>
-<string name="licenses_attributions_imdb_body">Nuvio utilizza i dataset non commerciali di IMDb per valutazioni e conteggio voti. Informazioni per gentile concessione di IMDb (https://www.imdb.com). Utilizzato con autorizzazione. I dati IMDb sono per uso personale e non commerciale secondo i termini di IMDb.</string>
 <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
 <string name="licenses_attributions_exoplayer_body">Utilizzato come motore di riproduzione Android. Distribuito sotto licenza Apache, Versione 2.0.</string>
 <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1733,12 +1728,8 @@
 
     <!-- Detail / poster options errors -->
 <string name="detail_error_update_library_failed">Aggiornamento libreria fallito</string>
-<string name="detail_error_load_lists_failed">Caricamento liste fallito</string>
-<string name="detail_error_update_lists_failed">Aggiornamento liste fallito</string>
 <string name="detail_error_update_watched_failed">Aggiornamento stato \"visto\" fallito</string>
 <string name="detail_error_update_episode_watched_failed">Aggiornamento stato \"visto\" episodio fallito</string>
-<string name="poster_options_error_load_lists_failed">Caricamento liste fallito</string>
-<string name="poster_options_error_update_lists_failed">Aggiornamento liste fallito</string>
 
     <!-- Search errors -->
 <string name="search_error_load_addons_failed">Caricamento add-on fallito</string>
@@ -1793,8 +1784,6 @@
 <string name="stream_error_fetch_failed">Recupero flussi streaming fallito</string>
 
     <!-- Home: poster long-press list picker errors -->
-<string name="home_poster_lists_error_load_failed">Caricamento liste fallito</string>
-<string name="home_poster_lists_error_update_failed">Aggiornamento liste fallito</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

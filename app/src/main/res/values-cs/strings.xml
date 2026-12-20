@@ -203,7 +203,6 @@
     <string name="detail_removed_from_library">Odebráno z knihovny</string>
     <string name="detail_episode_marked_watched">Epizoda označena jako zhlédnutá</string>
     <string name="detail_episode_marked_unwatched">Epizoda označena jako nezhlédnutá</string>
-    <string name="detail_lists_updated">Seznamy aktualizovány</string>
     <string name="detail_movie_marked_watched">Označeno jako zhlédnuté</string>
     <string name="detail_movie_marked_unwatched">Označeno jako nezhlédnuté</string>
     <string name="detail_all_episodes_watched">Všechny epizody již zhlédnuty</string>
@@ -240,8 +239,6 @@
     <string name="movie_status_rumored">Fáma</string>
     <string name="movie_status_in_production">Ve výrobě</string>
     <string name="movie_status_post_production">Postprodukce</string>
-    <string name="detail_lists_fallback">Seznamy</string>
-    <string name="detail_lists_subtitle">Vyberte, které seznamy by měly obsahovat tento titul.</string>
     <string name="action_save">Uložit</string>
     <string name="action_saving">Ukládání…</string>
 
@@ -299,8 +296,6 @@
     <string name="licenses_attributions_nuvio_body">Zdrojový kód a licenční podmínky jsou dostupné v repozitáři projektu. Licencováno pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio používá API IntroDB pro komunitně poskytované časové značky intra, rekapitulace, titulků a náhledů používané ovládacími prvky přeskočení. Nuvio není spojen ani schválen IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb nekomerční datové sady</string>
-    <string name="licenses_attributions_imdb_body">Nuvio používá IMDb nekomerční datové sady, včetně title.ratings.tsv.gz, pro hodnocení IMDb a počty hlasů. Informace s laskavým svolením IMDb (https://www.imdb.com). Použito se svolením. Data IMDb jsou pro osobní a nekomerční použití podle podmínek IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Používá se jako přehrávací engine Android. Licencováno pod Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1578,12 +1573,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Aktualizace knihovny selhala</string>
-    <string name="detail_error_load_lists_failed">Načtení seznamů selhalo</string>
-    <string name="detail_error_update_lists_failed">Aktualizace seznamů selhala</string>
     <string name="detail_error_update_watched_failed">Aktualizace stavu zhlédnutí selhala</string>
     <string name="detail_error_update_episode_watched_failed">Aktualizace stavu zhlédnutí epizody selhala</string>
-    <string name="poster_options_error_load_lists_failed">Načtení seznamů selhalo</string>
-    <string name="poster_options_error_update_lists_failed">Aktualizace seznamů selhala</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Načtení doplňků selhalo</string>
@@ -1638,8 +1629,6 @@
     <string name="stream_error_fetch_failed">Načtení streamů selhalo</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Načtení seznamů selhalo</string>
-    <string name="home_poster_lists_error_update_failed">Aktualizace seznamů selhala</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

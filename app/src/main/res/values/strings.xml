@@ -214,7 +214,6 @@
     <string name="detail_episode_marked_unwatched">Episode marked as unwatched</string>
     <string name="detail_episode_marked_rewatched">Episode marked as rewatched</string>
     <string name="detail_episode_marked_not_rewatched">Episode marked as not rewatched</string>
-    <string name="detail_lists_updated">Lists updated</string>
     <string name="detail_movie_marked_watched">Marked as watched</string>
     <string name="detail_movie_marked_unwatched">Marked as unwatched</string>
     <string name="detail_all_episodes_watched">All episodes already watched</string>
@@ -253,8 +252,6 @@
     <string name="movie_status_rumored">Rumored</string>
     <string name="movie_status_in_production">In Production</string>
     <string name="movie_status_post_production">Post Production</string>
-    <string name="detail_lists_fallback">Lists</string>
-    <string name="detail_lists_subtitle">Select which lists should include this title.</string>
     <string name="action_save">Save</string>
     <string name="action_saving">Saving…</string>
 
@@ -346,8 +343,6 @@
     <string name="licenses_attributions_nuvio_body">Source code and license terms are available in the project repository. Licensed under the GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio uses the IntroDB API for community-provided intro, recap, credits, and preview timestamps used by skip controls. Nuvio is not affiliated with or endorsed by IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio uses IMDb Non-Commercial Datasets, including title.ratings.tsv.gz, for IMDb ratings and vote counts. Information courtesy of IMDb (https://www.imdb.com). Used with permission. IMDb data is for personal and non-commercial use under IMDb terms.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Used as an Android playback engine. Licensed under the Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1985,12 +1980,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Failed to update library</string>
-    <string name="detail_error_load_lists_failed">Failed to load lists</string>
-    <string name="detail_error_update_lists_failed">Failed to update lists</string>
     <string name="detail_error_update_watched_failed">Failed to update watched status</string>
     <string name="detail_error_update_episode_watched_failed">Failed to update episode watched status</string>
-    <string name="poster_options_error_load_lists_failed">Failed to load lists</string>
-    <string name="poster_options_error_update_lists_failed">Failed to update lists</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Failed to load addons</string>
@@ -2045,8 +2036,6 @@
     <string name="stream_error_fetch_failed">Failed to fetch streams</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Failed to load lists</string>
-    <string name="home_poster_lists_error_update_failed">Failed to update lists</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

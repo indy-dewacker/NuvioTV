@@ -199,7 +199,6 @@
     <string name="detail_removed_from_library">已從媒體庫移除</string>
     <string name="detail_episode_marked_watched">集數已標記為已觀看</string>
     <string name="detail_episode_marked_unwatched">集數已標記為未觀看</string>
-    <string name="detail_lists_updated">清單已更新</string>
     <string name="detail_movie_marked_watched">已標記為已觀看</string>
     <string name="detail_movie_marked_unwatched">已標記為未觀看</string>
     <string name="detail_all_episodes_watched">所有集數均已觀看</string>
@@ -238,8 +237,6 @@
     <string name="movie_status_rumored">傳聞中</string>
     <string name="movie_status_in_production">製作中</string>
     <string name="movie_status_post_production">後製中</string>
-    <string name="detail_lists_fallback">清單</string>
-    <string name="detail_lists_subtitle">選擇哪些清單應包含此標題。</string>
     <string name="action_save">儲存</string>
     <string name="action_saving">儲存中…</string>
 
@@ -317,8 +314,6 @@
     <string name="licenses_attributions_nuvio_body">原始碼和授權條款可在專案倉庫中取得。基於 GNU General Public License v3.0 授權。</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio 使用 IntroDB API 獲取社群提供的片頭、前情提要、片尾和工作人員名單時間戳，用於跳過控制。Nuvio 與 IntroDB 無關聯或未經其認可。</string>
-    <string name="licenses_attributions_imdb_title">IMDb 非商業資料集</string>
-    <string name="licenses_attributions_imdb_body">Nuvio 使用 IMDb 非商業資料集，包括 title.ratings.tsv.gz，以獲取 IMDb 評分和投票數。資訊由 IMDb 提供 (https://www.imdb.com)。經許可使用。IMDb 資料根據 IMDb 條款僅供個人和非商業使用。</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">用作 Android 播放引擎。基於 Apache License, Version 2.0 授權。</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1725,12 +1720,8 @@
 
     <!-- 詳情/海報選項錯誤 -->
     <string name="detail_error_update_library_failed">更新媒體庫失敗</string>
-    <string name="detail_error_load_lists_failed">載入清單失敗</string>
-    <string name="detail_error_update_lists_failed">更新清單失敗</string>
     <string name="detail_error_update_watched_failed">更新已觀看狀態失敗</string>
     <string name="detail_error_update_episode_watched_failed">更新集數已觀看狀態失敗</string>
-    <string name="poster_options_error_load_lists_failed">載入清單失敗</string>
-    <string name="poster_options_error_update_lists_failed">更新清單失敗</string>
 
     <!-- 搜尋錯誤 -->
     <string name="search_error_load_addons_failed">載入擴充套件失敗</string>
@@ -1785,8 +1776,6 @@
     <string name="stream_error_fetch_failed">擷取串流失敗</string>
 
     <!-- 首頁：海報長按清單選擇器錯誤 -->
-    <string name="home_poster_lists_error_load_failed">載入清單失敗</string>
-    <string name="home_poster_lists_error_update_failed">更新清單失敗</string>
 
     <!-- 個人資料選擇：PIN 覆蓋層訊息 -->
 

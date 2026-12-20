@@ -112,7 +112,6 @@
     <string name="detail_removed_from_library">Fjernet fra biblioteket</string>
     <string name="detail_episode_marked_watched">Episode markert som sett</string>
     <string name="detail_episode_marked_unwatched">Episode markert som usett</string>
-    <string name="detail_lists_updated">Lister oppdatert</string>
     <string name="detail_movie_marked_watched">Merket som sett</string>
     <string name="detail_movie_marked_unwatched">Merket som usett</string>
     <string name="detail_all_episodes_watched">Alle episoder allerede sett</string>
@@ -147,8 +146,6 @@
     <string name="movie_status_rumored">Ryktet</string>
     <string name="movie_status_in_production">I produksjon</string>
     <string name="movie_status_post_production">Postproduksjon</string>
-    <string name="detail_lists_fallback">Lister</string>
-    <string name="detail_lists_subtitle">Velg hvilke lister som skal inneholde denne tittelen.</string>
     <string name="action_save">Lagre</string>
     <string name="action_saving">Lagrer…</string>
 

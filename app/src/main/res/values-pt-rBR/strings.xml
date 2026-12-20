@@ -199,7 +199,6 @@
     <string name="detail_removed_from_library">Removido da biblioteca</string>
     <string name="detail_episode_marked_watched">Episódio marcado como assistido</string>
     <string name="detail_episode_marked_unwatched">Episódio marcado como não assistido</string>
-    <string name="detail_lists_updated">Listas atualizadas</string>
     <string name="detail_movie_marked_watched">Marcado como assistido</string>
     <string name="detail_movie_marked_unwatched">Marcado como não assistido</string>
     <string name="detail_all_episodes_watched">Todos os episódios já assistidos</string>
@@ -238,8 +237,6 @@
     <string name="movie_status_rumored">Rumores</string>
     <string name="movie_status_in_production">Em Produção</string>
     <string name="movie_status_post_production">Pós-Produção</string>
-    <string name="detail_lists_fallback">Listas</string>
-    <string name="detail_lists_subtitle">Selecione quais listas devem incluir este título.</string>
     <string name="action_save">Salvar</string>
     <string name="action_saving">Salvando…</string>
 
@@ -331,8 +328,6 @@
     <string name="licenses_attributions_nuvio_body">Código-fonte e os termos de licença estão disponíveis no repositório do projeto. Licenciado sob a GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">O Nuvio utiliza a API do IntroDB para introduções, recaps, créditos e marcações de prévias fornecidas pela comunidade, usadas nos controles de pular. O Nuvio não é afiliado nem endossado pelo IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">O Nuvio utiliza conjuntos de dados não-comerciais do IMDb, incluindo title.ratings.tsv.gz, para avaliações e contagem de votos do IMDb. Informações cortesia do IMDb (https://www.imdb.com). Usado com permissão. Os dados do IMDb são para uso pessoal e não-comercial sob os termos do IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Usado como motor de reprodução Android. Licenciado sob a Apache License, Versão 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1831,12 +1826,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Falha ao atualizar biblioteca</string>
-    <string name="detail_error_load_lists_failed">Falha ao carregar listas</string>
-    <string name="detail_error_update_lists_failed">Falha ao atualizar listas</string>
     <string name="detail_error_update_watched_failed">Falha ao atualizar status de assistido</string>
     <string name="detail_error_update_episode_watched_failed">Falha ao atualizar status de episódio assistido</string>
-    <string name="poster_options_error_load_lists_failed">Falha ao carregar listas</string>
-    <string name="poster_options_error_update_lists_failed">Falha ao atualizar listas</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Falha ao carregar addons</string>
@@ -1891,8 +1882,6 @@
     <string name="stream_error_fetch_failed">Falha ao buscar fontes</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Falha ao carregar listas</string>
-    <string name="home_poster_lists_error_update_failed">Falha ao atualizar listas</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

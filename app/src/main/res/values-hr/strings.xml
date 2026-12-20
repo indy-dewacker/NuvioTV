@@ -216,7 +216,6 @@
     <string name="detail_episode_marked_unwatched">Epizoda označena kao nepogledana</string>
     <string name="detail_episode_marked_rewatched">Epizoda označena kao ponovno pogledana</string>
     <string name="detail_episode_marked_not_rewatched">Epizoda označena kao nije ponovno pogledana</string>
-    <string name="detail_lists_updated">Popisi ažurirani</string>
     <string name="detail_movie_marked_watched">Označeno kao pogledano</string>
     <string name="detail_movie_marked_unwatched">Označeno kao nepogledano</string>
     <string name="detail_all_episodes_watched">Sve epizode su već pogledane</string>
@@ -255,8 +254,6 @@
     <string name="movie_status_rumored">Najavljen (glasine)</string>
     <string name="movie_status_in_production">U produkciji</string>
     <string name="movie_status_post_production">Postprodukcija</string>
-    <string name="detail_lists_fallback">Popisi</string>
-    <string name="detail_lists_subtitle">Odaberi koji popisi trebaju sadržavati ovaj naslov.</string>
     <string name="action_save">Spremi</string>
     <string name="action_saving">Spremanje…</string>
 
@@ -349,8 +346,6 @@
     <string name="licenses_attributions_nuvio_body">Izvorni kôd i uvjeti licence dostupni su u repozitoriju projekta. Licencirano pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio koristi IntroDB API za vremenske oznake uvoda, sažetaka, odjavne špice i pretpregleda koje pruža zajednica, a koriste ih kontrole preskakanja. Nuvio nije povezan s IntroDB-om niti ga IntroDB podržava.</string>
-    <string name="licenses_attributions_imdb_title">IMDb nekomercijalni skupovi podataka</string>
-    <string name="licenses_attributions_imdb_body">Nuvio koristi IMDb nekomercijalne skupove podataka, uključujući title.ratings.tsv.gz, za IMDb ocjene i broj glasova. Informacije ljubaznošću IMDb-a (https://www.imdb.com). Korišteno uz dopuštenje. IMDb podaci namijenjeni su osobnoj i nekomercijalnoj upotrebi prema IMDb uvjetima.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Koristi se kao Android pogon za reprodukciju. Licencirano pod Apache licencom, verzija 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1953,12 +1948,8 @@
 
     <!-- Pogreške detalja / opcija postera -->
     <string name="detail_error_update_library_failed">Ažuriranje biblioteke nije uspjelo</string>
-    <string name="detail_error_load_lists_failed">Učitavanje popisa nije uspjelo</string>
-    <string name="detail_error_update_lists_failed">Ažuriranje popisa nije uspjelo</string>
     <string name="detail_error_update_watched_failed">Ažuriranje statusa gledanja nije uspjelo</string>
     <string name="detail_error_update_episode_watched_failed">Ažuriranje statusa gledanja epizode nije uspjelo</string>
-    <string name="poster_options_error_load_lists_failed">Učitavanje popisa nije uspjelo</string>
-    <string name="poster_options_error_update_lists_failed">Ažuriranje popisa nije uspjelo</string>
 
     <!-- Pogreške pretraživanja -->
     <string name="search_error_load_addons_failed">Učitavanje dodataka nije uspjelo</string>
@@ -2013,8 +2004,6 @@
     <string name="stream_error_fetch_failed">Dohvaćanje streamova nije uspjelo</string>
 
     <!-- Početna: pogreške odabira popisa pri dugom pritisku postera -->
-    <string name="home_poster_lists_error_load_failed">Učitavanje popisa nije uspjelo</string>
-    <string name="home_poster_lists_error_update_failed">Ažuriranje popisa nije uspjelo</string>
 
     <!-- Odabir profila: poruke PIN sloja -->
 

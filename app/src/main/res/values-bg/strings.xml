@@ -198,7 +198,6 @@
     <string name="detail_removed_from_library">Премахнато от библиотеката</string>
     <string name="detail_episode_marked_watched">Епизодът е маркиран като гледан</string>
     <string name="detail_episode_marked_unwatched">Епизодът е маркиран като негледан</string>
-    <string name="detail_lists_updated">Списъците са актуализирани</string>
     <string name="detail_movie_marked_watched">Маркирано като гледано</string>
     <string name="detail_movie_marked_unwatched">Маркирано като негледано</string>
     <string name="detail_all_episodes_watched">Всички епизоди вече са гледани</string>
@@ -237,8 +236,6 @@
     <string name="movie_status_rumored">Слух</string>
     <string name="movie_status_in_production">В процес на продукция</string>
     <string name="movie_status_post_production">Постпродукция</string>
-    <string name="detail_lists_fallback">Списъци</string>
-    <string name="detail_lists_subtitle">Изберете кои списъци да включват това заглавие.</string>
     <string name="action_save">Запазване</string>
     <string name="action_saving">Запазване…</string>
     
@@ -330,8 +327,6 @@
     <string name="licenses_attributions_nuvio_body">Изходният код и лицензионните условия са достъпни в хранилището на проекта. Лицензиран под GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio използва IntroDB API за предоставяни от общността интро, резюме, надписи и времеви отпечатъци за предварителен преглед, използвани от контролите за пропускане. Nuvio не е свързан с или одобрен от IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb некомерсиални набори от данни</string>
-    <string name="licenses_attributions_imdb_body">Nuvio използва некомерсиални набори от данни на IMDb, включително title.ratings.tsv.gz, за оценки и брой гласове в IMDb. Информацията е предоставена от IMDb (https://www.imdb.com). Използва се с разрешение. Данните от IMDb са за лична и некомерсиална употреба съгласно условията на IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Използва се като енджин за възпроизвеждане на Android. Лицензиран под Apache License, версия 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1806,12 +1801,8 @@
 
 <!-- Detail / poster options errors --> 
     <string name="detail_error_update_library_failed">Актуализирането на библиотеката не бе успешно</string>
-    <string name="detail_error_load_lists_failed">Зареждането на списъци не бе успешно</string>
-    <string name="detail_error_update_lists_failed">Актуализирането на списъците не бе успешно</string>
     <string name="detail_error_update_watched_failed">Неуспешно актуализиране на състоянието на гледане</string>
     <string name="detail_error_update_episode_watched_failed">Актуализирането на състоянието на гледания епизод не бе успешно</string>
-    <string name="poster_options_error_load_lists_failed">Зареждането на списъци не бе успешно</string>
-    <string name="poster_options_error_update_lists_failed">Неуспешно актуализиране на списъците</string>
 
 <!-- Search errors --> 
     <string name="search_error_load_addons_failed">Зареждането на добавките не бе успешно</string>
@@ -1866,8 +1857,6 @@
     <string name="stream_error_fetch_failed">Неуспешно извличане на потоци</string>
 
 <!-- Home: poster long-press list picker errors --> 
-    <string name="home_poster_lists_error_load_failed">Зареждането на списъците не бе успешно</string>
-    <string name="home_poster_lists_error_update_failed">Актуализирането на списъците не бе успешно</string>
 
 <!-- Profile selection: PIN overlay messages --> 
 

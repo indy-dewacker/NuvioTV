@@ -183,7 +183,6 @@
     <string name="detail_removed_from_library">লাইব্রেরি থেকে সরিয়ে নেওয়া হয়েছে</string>
     <string name="detail_episode_marked_watched">এপিসোডটি দেখা হয়েছে হিসেবে মার্ক করা হয়েছে</string>
     <string name="detail_episode_marked_unwatched">এপিসোডটি দেখা হয়নি হিসেবে মার্ক করা হয়েছে</string>
-    <string name="detail_lists_updated">লিস্ট আপডেট করা হয়েছে</string>
     <string name="detail_movie_marked_watched">দেখা হয়েছে হিসেবে মার্ক করা হয়েছে</string>
     <string name="detail_movie_marked_unwatched">দেখা হয়নি হিসেবে মার্ক করা হয়েছে</string>
     <string name="detail_all_episodes_watched">সবগুলো এপিসোড আগেই দেখা হয়েছে</string>
@@ -219,8 +218,6 @@
     <string name="movie_status_rumored">গুজব</string>
     <string name="movie_status_in_production">প্রোডাকশনে</string>
     <string name="movie_status_post_production">পোস্ট-প্রোডাকশনে</string>
-    <string name="detail_lists_fallback">লিস্ট</string>
-    <string name="detail_lists_subtitle">এই টাইটেলটি কোন লিস্টে থাকবে তা বেছে নিন।</string>
     <string name="action_save">সেভ</string>
     <string name="action_saving">সেভ করা হচ্ছে…</string>
     <string name="appearance_language">অ্যাপের ভাষা</string>
@@ -294,8 +291,6 @@
     <string name="licenses_attributions_nuvio_body">প্রজেক্ট রিপোজিটরিতে সোর্স কোড এবং লাইসেন্সের শর্তাবলী পাওয়া যাবে। GNU General Public License v3.0-এর অধীনে লাইসেন্সকৃত।</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio স্কিপ কন্ট্রোলের মাধ্যমে ইন্ট্রো, রিক্যাপ, ক্রেডিট এবং প্রিভিউ টাইমস্ট্যাম্পের জন্য IntroDB API ব্যবহার করে। Nuvio IntroDB দ্বারা অনুমোদিত বা প্রত্যয়িত নয়।</string>
-    <string name="licenses_attributions_imdb_title">IMDb অ-বাণিজ্যিক ডেটাসেট</string>
-    <string name="licenses_attributions_imdb_body">Nuvio IMDb রেটিং এবং ভোট কাউন্টের জন্য title.ratings.tsv.gz-সহ IMDb নন-কমার্শিয়াল ডেটাসেট ব্যবহার করে। তথ্যগুলো IMDb (https://www.imdb.com)-এর সৌজন্যে প্রাপ্ত। অনুমতিক্রমে ব্যবহৃত। IMDb-র শর্ত অনুযায়ী IMDb-র ডেটা ব্যক্তিগত এবং নন-কমার্শিয়াল ব্যবহারের জন্য।</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Android প্লেব্যাক ইঞ্জিন হিসেবে ব্যবহৃত হয়। Apache License, Version 2.0-এর অধীনে লাইসেন্সকৃত।</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1610,12 +1605,8 @@
     <string name="tracking_removal_impact_history_rating">দেখা হিস্ট্রি এবং রেটিং</string>
     <string name="action_remove_anyway">যেভাবেই হোক সরান</string>
     <string name="detail_error_update_library_failed">লাইব্রেরি আপডেট করতে ব্যর্থ</string>
-    <string name="detail_error_load_lists_failed">লিস্ট লোড করতে ব্যর্থ</string>
-    <string name="detail_error_update_lists_failed">লিস্ট আপডেট করতে ব্যর্থ</string>
     <string name="detail_error_update_watched_failed">ওয়াচড স্ট্যাটাস আপডেট করতে ব্যর্থ</string>
     <string name="detail_error_update_episode_watched_failed">এপিসোড ওয়াচড স্ট্যাটাস আপডেট করতে ব্যর্থ</string>
-    <string name="poster_options_error_load_lists_failed">লিস্ট লোড করতে ব্যর্থ</string>
-    <string name="poster_options_error_update_lists_failed">লিস্ট আপডেট করতে ব্যর্থ</string>
     <string name="search_error_load_addons_failed">অ্যাডন লোড করতে ব্যর্থ</string>
     <string name="search_error_failed">সার্চ ব্যর্থ</string>
     <string name="stream_unknown">আননোন স্ট্রীম</string>
@@ -1646,8 +1637,6 @@
     <string name="stream_error_detail_addon_cleartext_blocked">অ্যাডনটি একটি ইনসিকিউর HTTP কানেকশন ব্যবহার করে যা Android দ্বারা ব্লক করা হয়েছে</string>
     <string name="stream_error_detail_addon_request_failed">অ্যাডন রিকোয়েস্ট ব্যর্থ হয়েছে</string>
     <string name="stream_error_fetch_failed">স্ট্রীম ফেচ করতে ব্যর্থ</string>
-    <string name="home_poster_lists_error_load_failed">লিস্ট লোড করতে ব্যর্থ</string>
-    <string name="home_poster_lists_error_update_failed">লিস্ট আপডেট করতে ব্যর্থ</string>
     <string name="watchlist_removed">ওয়াচলিস্ট থেকে রিমুভ করা হয়েছে</string>
     <string name="watchlist_added">ওয়াচলিস্টে যোগ করা হয়েছে</string>
     <string name="subtitle_language_unknown">অজানা</string>

@@ -98,7 +98,6 @@
     <string name="detail_removed_from_library">Pašalinta iš bibliotekos</string>
     <string name="detail_episode_marked_watched">Serija pažymėta kaip žiūrėta</string>
     <string name="detail_episode_marked_unwatched">Serija pažymėta kaip nežiūrėta</string>
-    <string name="detail_lists_updated">Sąrašai atnaujinti</string>
     <string name="detail_movie_marked_watched">Pažymėta kaip žiūrėta</string>
     <string name="detail_movie_marked_unwatched">Pažymėta kaip nežiūrėta</string>
     <string name="detail_all_episodes_watched">Visos serijos jau žiūrėtos</string>
@@ -133,8 +132,6 @@
     <string name="movie_status_rumored">Sklinda gandai</string>
     <string name="movie_status_in_production">Gaminamas</string>
     <string name="movie_status_post_production">Po gamybos (Post Production)</string>
-    <string name="detail_lists_fallback">Sąrašai</string>
-    <string name="detail_lists_subtitle">Pasirinkite, į kuriuos sąrašus įtraukti šį pavadinimą.</string>
     <string name="action_save">Išsaugoti</string>
     <string name="action_saving">Išsaugoma…</string>
 
@@ -865,8 +862,6 @@
     <string name="licenses_attributions_nuvio_body">Pirminis kodas ir licencijos sąlygos pateikiami projekto repozitorijoje. Licencijuota pagal „GNU General Public License v3.0“.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">„Nuvio“ naudoja „IntroDB“ API bendruomenės pateiktoms pradžios, santraukos, titrų ir peržiūros laiko žymoms, naudojamoms praleidimo valdikliuose. „Nuvio“ nėra susijusi su „IntroDB“ ar jos patvirtinta.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">„Nuvio“ naudoja IMDb nekomercinius duomenų rinkinius, įskaitant title.ratings.tsv.gz, IMDb įvertinimams ir balsų skaičiui. Informaciją suteikė IMDb (https://www.imdb.com). Naudojama gavus leidimą. Pagal IMDb sąlygas duomenys skirti asmeniniam ir nekomerciniam naudojimui.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Naudojamas kaip „Android“ atkūrimo variklis. Licencijuotas pagal „Apache License“, 2.0 versiją.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1807,12 +1802,8 @@
     <string name="tracking_removal_impact_history_rating">peržiūrų istorija ir įvertinimas</string>
     <string name="action_remove_anyway">Vis tiek pašalinti</string>
     <string name="detail_error_update_library_failed">Nepavyko atnaujinti bibliotekos</string>
-    <string name="detail_error_load_lists_failed">Nepavyko įkelti sąrašų</string>
-    <string name="detail_error_update_lists_failed">Nepavyko atnaujinti sąrašų</string>
     <string name="detail_error_update_watched_failed">Nepavyko atnaujinti peržiūros būsenos</string>
     <string name="detail_error_update_episode_watched_failed">Nepavyko atnaujinti epizodo peržiūros būsenos</string>
-    <string name="poster_options_error_load_lists_failed">Nepavyko įkelti sąrašų</string>
-    <string name="poster_options_error_update_lists_failed">Nepavyko atnaujinti sąrašų</string>
     <string name="search_error_load_addons_failed">Nepavyko įkelti priedų</string>
     <string name="search_error_failed">Paieška nepavyko</string>
     <string name="stream_unknown">Nežinomas srautas</string>
@@ -1843,8 +1834,6 @@
     <string name="stream_error_detail_addon_cleartext_blocked">priedas naudoja nesaugų HTTP ryšį, kurį blokuoja Android</string>
     <string name="stream_error_detail_addon_request_failed">priedo užklausa nepavyko</string>
     <string name="stream_error_fetch_failed">Nepavyko gauti srautų</string>
-    <string name="home_poster_lists_error_load_failed">Nepavyko įkelti sąrašų</string>
-    <string name="home_poster_lists_error_update_failed">Nepavyko atnaujinti sąrašų</string>
     <string name="subtitle_language_unknown">Nežinoma</string>
     <string name="external_playback_notification_text">Atkuriama išoriniame leistuve</string>
     <string name="external_playback_channel_description">Palaiko programą aktyvią atkuriant išoriniame leistuve</string>

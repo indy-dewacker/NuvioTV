@@ -213,7 +213,6 @@
     <string name="detail_episode_marked_unwatched">Épisode marqué comme non vu.</string>
     <string name="detail_episode_marked_rewatched">Épisode marqué comme revu.</string>
     <string name="detail_episode_marked_not_rewatched">Épisode marqué comme non revu.</string>
-    <string name="detail_lists_updated">Listes mises à jour.</string>
     <string name="detail_movie_marked_watched">Marqué comme vu.</string>
     <string name="detail_movie_marked_unwatched">Marqué comme non vu.</string>
     <string name="detail_all_episodes_watched">Tous les épisodes sont déjà marqués comme vus.</string>
@@ -252,8 +251,6 @@
     <string name="movie_status_rumored">Rumeur</string>
     <string name="movie_status_in_production">En production</string>
     <string name="movie_status_post_production">En post-production</string>
-    <string name="detail_lists_fallback">Listes</string>
-    <string name="detail_lists_subtitle">Sélectionnez les listes auxquelles ajouter ce titre.</string>
     <string name="action_save">Enregistrer</string>
     <string name="action_saving">Enregistrement…</string>
 
@@ -345,8 +342,6 @@
     <string name="licenses_attributions_nuvio_body">Le code source et les conditions de licence sont disponibles dans le dépôt du projet. Distribué sous licence GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio utilise l’API IntroDB pour les repères temporels d’intro, de résumé, de générique et d’aperçu fournis par la communauté et utilisés par les commandes de saut. Nuvio n’est ni affilié à IntroDB ni approuvé par IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">Jeux de données non commerciaux d’IMDb</string>
-    <string name="licenses_attributions_imdb_body">Nuvio utilise les jeux de données non commerciaux d’IMDb, dont title.ratings.tsv.gz, pour les notes et le nombre de votes IMDb. Informations fournies par IMDb (https://www.imdb.com). Utilisées avec autorisation. Les données d’IMDb sont destinées à un usage personnel et non commercial, conformément aux conditions d’IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Utilisé comme moteur de lecture Android. Distribué sous licence Apache, version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1982,12 +1977,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Échec de la mise à jour de la bibliothèque.</string>
-    <string name="detail_error_load_lists_failed">Échec du chargement des listes.</string>
-    <string name="detail_error_update_lists_failed">Échec de la mise à jour des listes.</string>
     <string name="detail_error_update_watched_failed">Échec de la mise à jour du statut de visionnage.</string>
     <string name="detail_error_update_episode_watched_failed">Échec de la mise à jour du statut de visionnage de l’épisode.</string>
-    <string name="poster_options_error_load_lists_failed">Échec du chargement des listes.</string>
-    <string name="poster_options_error_update_lists_failed">Échec de la mise à jour des listes.</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Échec du chargement des addons.</string>
@@ -2042,8 +2033,6 @@
     <string name="stream_error_fetch_failed">Échec de la récupération des flux.</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Échec du chargement des listes.</string>
-    <string name="home_poster_lists_error_update_failed">Échec de la mise à jour des listes.</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

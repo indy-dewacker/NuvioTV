@@ -205,7 +205,6 @@
     <string name="detail_removed_from_library">Dihapus dari pustaka</string>
     <string name="detail_episode_marked_watched">Episode ditandai sudah ditonton</string>
     <string name="detail_episode_marked_unwatched">Episode ditandai belum ditonton</string>
-    <string name="detail_lists_updated">Daftar diperbarui</string>
     <string name="detail_movie_marked_watched">Ditandai sudah ditonton</string>
     <string name="detail_movie_marked_unwatched">Ditandai belum ditonton</string>
     <string name="detail_all_episodes_watched">Semua episode sudah ditonton</string>
@@ -243,8 +242,6 @@
     <string name="movie_status_rumored">Desas-desus</string>
     <string name="movie_status_in_production">Dalam Produksi</string>
     <string name="movie_status_post_production">Pasca Produksi</string>
-    <string name="detail_lists_fallback">Daftar</string>
-    <string name="detail_lists_subtitle">Pilih daftar yang harus menyertakan judul ini.</string>
     <string name="action_save">Simpan</string>
     <string name="action_saving">Menyimpan…</string>
 
@@ -298,8 +295,6 @@
     <string name="licenses_attributions_nuvio_body">Kode sumber dan ketentuan lisensi tersedia di repositori proyek. Dilisensikan di bawah GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio menggunakan API IntroDB untuk cap waktu intro, rekap, kredit, dan pratinjau dari komunitas yang digunakan oleh kontrol lewati. Nuvio tidak berafiliasi dengan atau didukung oleh IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">Dataset Non-Komersial IMDb</string>
-    <string name="licenses_attributions_imdb_body">Nuvio menggunakan Dataset Non-Komersial IMDb, termasuk title.ratings.tsv.gz, untuk rating dan jumlah suara IMDb. Informasi atas izin IMDb (https://www.imdb.com). Digunakan dengan izin. Data IMDb untuk penggunaan pribadi dan non-komersial sesuai ketentuan IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Digunakan sebagai mesin pemutaran Android. Dilisensikan di bawah Apache License, Versi 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1483,12 +1478,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Gagal memperbarui pustaka</string>
-    <string name="detail_error_load_lists_failed">Gagal memuat daftar</string>
-    <string name="detail_error_update_lists_failed">Gagal memperbarui daftar</string>
     <string name="detail_error_update_watched_failed">Gagal memperbarui status tonton</string>
     <string name="detail_error_update_episode_watched_failed">Gagal memperbarui status tonton episode</string>
-    <string name="poster_options_error_load_lists_failed">Gagal memuat daftar</string>
-    <string name="poster_options_error_update_lists_failed">Gagal memperbarui daftar</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Gagal memuat addon</string>
@@ -1543,8 +1534,6 @@
     <string name="stream_error_fetch_failed">Gagal mengambil stream</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Gagal memuat daftar</string>
-    <string name="home_poster_lists_error_update_failed">Gagal memperbarui daftar</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

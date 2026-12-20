@@ -228,7 +228,6 @@
     <string name="detail_episode_marked_unwatched">تم تعليم الحلقة كغير مشاهَدة</string>
     <string name="detail_episode_marked_rewatched">تم تعليم الحلقة كمُعاد مشاهدتها</string>
     <string name="detail_episode_marked_not_rewatched">تم تعليم الحلقة كغير مُعاد مشاهدتها</string>
-    <string name="detail_lists_updated">تم تحديث القوائم</string>
     <string name="detail_movie_marked_watched">تم التعليم كمشاهَد</string>
     <string name="detail_movie_marked_unwatched">تم التعليم كغير مشاهَد</string>
     <string name="detail_all_episodes_watched">كل الحلقات مشاهَدة مسبقًا</string>
@@ -268,8 +267,6 @@
     <string name="movie_status_rumored">مُشاع</string>
     <string name="movie_status_in_production">قيد الإنتاج</string>
     <string name="movie_status_post_production">ما بعد الإنتاج</string>
-    <string name="detail_lists_fallback">القوائم</string>
-    <string name="detail_lists_subtitle">اختر القوائم التي تريد إدراج هذا العمل فيها.</string>
     <string name="action_save">حفظ</string>
     <string name="action_saving">جارٍ الحفظ…</string>
 
@@ -328,8 +325,6 @@
     <string name="licenses_attributions_nuvio_body">الكود المصدري وشروط الترخيص متاحة في مستودع المشروع، وهو مرخّص بموجب رخصة جنو العمومية الإصدار 3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">يستخدم Nuvio واجهة IntroDB البرمجية لطوابع زمنية مقدمة من المجتمع للمقدمات والملخصات وشارات النهاية والمعاينات التي تستخدمها أزرار التخطي. Nuvio غير تابع لـ IntroDB ولا معتمد منه.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">يستخدم Nuvio مجموعات بيانات IMDb غير التجارية، بما فيها title.ratings.tsv.gz، لتقييمات IMDb وعدد الأصوات. المعلومات مقدمة من IMDb (https://www.imdb.com). تُستخدم بإذن. بيانات IMDb للاستخدام الشخصي وغير التجاري وفق شروط IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">يُستخدم كمحرك تشغيل على Android. مرخّص بموجب رخصة Apache الإصدار 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1834,12 +1829,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">تعذر تحديث المكتبة</string>
-    <string name="detail_error_load_lists_failed">تعذر تحميل القوائم</string>
-    <string name="detail_error_update_lists_failed">تعذر تحديث القوائم</string>
     <string name="detail_error_update_watched_failed">تعذر تحديث حالة المشاهدة</string>
     <string name="detail_error_update_episode_watched_failed">تعذر تحديث حالة مشاهدة الحلقة</string>
-    <string name="poster_options_error_load_lists_failed">تعذر تحميل القوائم</string>
-    <string name="poster_options_error_update_lists_failed">تعذر تحديث القوائم</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">تعذر تحميل الإضافات</string>
@@ -1894,8 +1885,6 @@
     <string name="stream_error_fetch_failed">تعذّر جلب المصادر</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">فشل تحميل القوائم</string>
-    <string name="home_poster_lists_error_update_failed">فشل تحديث القوائم</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

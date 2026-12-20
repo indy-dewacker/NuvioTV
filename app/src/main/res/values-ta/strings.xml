@@ -189,7 +189,6 @@
     <string name="detail_removed_from_library">நூலகத்திலிருந்து நீக்கப்பட்டது</string>
     <string name="detail_episode_marked_watched">அத்தியாயம் பார்த்ததாக குறிக்கப்பட்டது</string>
     <string name="detail_episode_marked_unwatched">அத்தியாயம் பார்க்காததாக குறிக்கப்பட்டது</string>
-    <string name="detail_lists_updated">பட்டியல்கள் புதுப்பிக்கப்பட்டன</string>
     <string name="detail_movie_marked_watched">பார்த்ததாக குறிக்கப்பட்டது</string>
     <string name="detail_movie_marked_unwatched">பார்க்காததாக குறிக்கப்பட்டது</string>
     <string name="detail_all_episodes_watched">அனைத்து அத்தியாயங்களும் ஏற்கனவே பார்க்கப்பட்டுள்ளன</string>
@@ -227,8 +226,6 @@
     <string name="movie_status_rumored">வதந்தி</string>
     <string name="movie_status_in_production">தயாரிப்பில்</string>
     <string name="movie_status_post_production">பிந்தைய தயாரிப்பு</string>
-    <string name="detail_lists_fallback">பட்டியல்கள்</string>
-    <string name="detail_lists_subtitle">இந்த தலைப்பை சேர்க்க வேண்டிய பட்டியல்களை தேர்வு செய்யவும்.</string>
     <string name="action_save">சேமி</string>
     <string name="action_saving">சேமிக்கப்படுகிறது…</string>
 
@@ -282,8 +279,6 @@
     <string name="licenses_attributions_nuvio_body">மூலக் குறியீடு மற்றும் உரிம நிபந்தனைகள் திட்ட களஞ்சியத்தில் கிடைக்கின்றன. GNU பொது உரிமம் v3.0 கீழ் வழங்கப்படுகிறது.</string>
     <string name="licenses_attributions_introdb_title">இன்ட்ரோடிபி</string>
     <string name="licenses_attributions_introdb_body">நுவியோ தொடக்க பகுதி, சுருக்கம், கிரெடிட்ஸ் மற்றும் முன்காட்சி நேரங்களுக்காக IntroDB API-ஐ பயன்படுத்துகிறது.</string>
-    <string name="licenses_attributions_imdb_title">IMDb வணிகமற்ற தரவுத்தொகுப்புகள்</string>
-    <string name="licenses_attributions_imdb_body">நுவியோ IMDb மதிப்பீடுகள் மற்றும் வாக்கு எண்ணிக்கைகளுக்காக IMDb தரவுத்தொகுப்புகளை பயன்படுத்துகிறது.</string>
     <string name="licenses_attributions_exoplayer_title">ஆண்ட்ராய்ட்எக்ஸ் மீடியா3 எக்ஸோபிளேயர் 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">ஆண்ட்ராய்டு இயக்க இயந்திரமாக பயன்படுத்தப்படுகிறது. அபாச்சி உரிமம் 2.0 கீழ் வழங்கப்படுகிறது.</string>
     <string name="licenses_attributions_libmpv_title">லிப்எம்பிவி / லிப்எம்பிவி-ஆண்ட்ராய்டு</string>
@@ -1449,12 +1444,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">நூலகத்தைப் புதுப்பிக்க முடியவில்லை</string>
-    <string name="detail_error_load_lists_failed">பட்டியல்களை ஏற்ற முடியவில்லை</string>
-    <string name="detail_error_update_lists_failed">பட்டியல்களைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="detail_error_update_watched_failed">பார்த்த நிலையைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="detail_error_update_episode_watched_failed">அத்தியாயம் பார்த்த நிலையைப் புதுப்பிக்க முடியவில்லை</string>
-    <string name="poster_options_error_load_lists_failed">பட்டியல்களை ஏற்ற முடியவில்லை</string>
-    <string name="poster_options_error_update_lists_failed">பட்டியல்களைப் புதுப்பிக்க முடியவில்லை</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">ஆடான்களை ஏற்ற முடியவில்லை</string>
@@ -1509,8 +1500,6 @@
     <string name="stream_error_fetch_failed">ஸ்ட்ரீம்களைப் பெற முடியவில்லை</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">பட்டியல்களை ஏற்ற முடியவில்லை</string>
-    <string name="home_poster_lists_error_update_failed">பட்டியல்களைப் புதுப்பிக்க முடியவில்லை</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

@@ -199,7 +199,6 @@
     <string name="detail_removed_from_library">ライブラリから削除しました</string>
     <string name="detail_episode_marked_watched">エピソードを視聴済みにしました</string>
     <string name="detail_episode_marked_unwatched">エピソードを未視聴にしました</string>
-    <string name="detail_lists_updated">リストを更新しました</string>
     <string name="detail_movie_marked_watched">視聴済みにしました</string>
     <string name="detail_movie_marked_unwatched">未視聴にしました</string>
     <string name="detail_all_episodes_watched">すべてのエピソードは視聴済みです</string>
@@ -238,8 +237,6 @@
     <string name="movie_status_rumored">噂</string>
     <string name="movie_status_in_production">製作中</string>
     <string name="movie_status_post_production">ポストプロダクション</string>
-    <string name="detail_lists_fallback">リスト</string>
-    <string name="detail_lists_subtitle">このタイトルを含めるリストを選択してください</string>
     <string name="action_save">保存</string>
     <string name="action_saving">保存中…</string>
 
@@ -331,8 +328,6 @@
     <string name="licenses_attributions_nuvio_body">ソースコードとライセンス条項はプロジェクトリポジトリで入手可能です。GNU General Public License v3.0 の下でライセンスされています。</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvioはコミュニティ提供のイントロ、リキャップ、クレジット、プレビューのタイムスタンプにIntroDB APIを使用します(スキップコントロール用)。NuvioはIntroDBと提携または承認されていません。</string>
-    <string name="licenses_attributions_imdb_title">IMDb非商用データセット</string>
-    <string name="licenses_attributions_imdb_body">NuvioはIMDb非商用データセット(title.ratings.tsv.gzを含む)を使用し、IMDb評価と投票数を取得します。情報提供: IMDb (https://www.imdb.com)。許可を得て使用。IMDbデータは個人・非商用利用に限ります。</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Android再生エンジンとして使用。Apache License, Version 2.0 の下でライセンスされています。</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1833,12 +1828,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">ライブラリの更新に失敗しました</string>
-    <string name="detail_error_load_lists_failed">リストの読み込みに失敗しました</string>
-    <string name="detail_error_update_lists_failed">リストの更新に失敗しました</string>
     <string name="detail_error_update_watched_failed">視聴状態の更新に失敗しました</string>
     <string name="detail_error_update_episode_watched_failed">エピソードの視聴状態更新に失敗しました</string>
-    <string name="poster_options_error_load_lists_failed">リストの読み込みに失敗しました</string>
-    <string name="poster_options_error_update_lists_failed">リストの更新に失敗しました</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">アドオンの読み込みに失敗しました</string>
@@ -1893,8 +1884,6 @@
     <string name="stream_error_fetch_failed">ストリームの取得に失敗しました</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">リストの読み込みに失敗しました</string>
-    <string name="home_poster_lists_error_update_failed">リストの更新に失敗しました</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

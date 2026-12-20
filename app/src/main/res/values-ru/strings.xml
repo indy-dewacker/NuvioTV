@@ -175,7 +175,6 @@
     <string name="detail_removed_from_library">Удалено из библиотеки</string>
     <string name="detail_episode_marked_watched">Эпизод отмечен как просмотренный</string>
     <string name="detail_episode_marked_unwatched">Эпизод отмечен как непросмотренный</string>
-    <string name="detail_lists_updated">Списки обновлены</string>
     <string name="detail_movie_marked_watched">Отмечено как просмотренное</string>
     <string name="detail_movie_marked_unwatched">Отмечено как непросмотренное</string>
     <string name="detail_all_episodes_watched">Все эпизоды уже просмотрены</string>
@@ -210,8 +209,6 @@
     <string name="movie_status_rumored">Слухи</string>
     <string name="movie_status_in_production">В производстве</string>
     <string name="movie_status_post_production">Пост-продакшн</string>
-    <string name="detail_lists_fallback">Списки</string>
-    <string name="detail_lists_subtitle">Выберите списки, в которые нужно включить этот тайтл.</string>
     <string name="action_save">Сохранить</string>
     <string name="action_saving">Сохранение…</string>
 
@@ -1309,8 +1306,6 @@
     <string name="licenses_attributions_nuvio_body">Исходный код и условия лицензии доступны в репозитории проекта. Лицензировано под GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio использует API IntroDB для предоставленных сообществом таймкодов вступлений, рекапов, титров и превью. Nuvio не аффилирован с IntroDB и не одобрен им.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio использует некоммерческие наборы данных IMDb, включая title.ratings.tsv.gz, для рейтингов и количества голосов. Информация предоставлена IMDb (https://www.imdb.com). Используется с разрешения для личного и некоммерческого использования.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Используется как движок воспроизведения Android. Лицензировано под Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1725,12 +1720,8 @@
     <string name="tracking_removal_impact_history_rating">историю просмотра и рейтинг</string>
     <string name="action_remove_anyway">Всё равно удалить</string>
     <string name="detail_error_update_library_failed">Не удалось обновить библиотеку</string>
-    <string name="detail_error_load_lists_failed">Не удалось загрузить списки</string>
-    <string name="detail_error_update_lists_failed">Не удалось обновить списки</string>
     <string name="detail_error_update_watched_failed">Не удалось обновить статус просмотра</string>
     <string name="detail_error_update_episode_watched_failed">Не удалось обновить статус просмотра эпизода</string>
-    <string name="poster_options_error_load_lists_failed">Не удалось загрузить списки</string>
-    <string name="poster_options_error_update_lists_failed">Не удалось обновить списки</string>
     <string name="search_error_load_addons_failed">Не удалось загрузить аддоны</string>
     <string name="search_error_failed">Поиск не удался</string>
     <string name="stream_unknown">Неизвестный поток</string>
@@ -1779,8 +1770,6 @@
     <string name="stream_error_detail_addon_timeout">запрос к аддону превысил время ожидания</string>
     <string name="stream_error_detail_addon_cleartext_blocked">аддон использует незащищённое HTTP-соединение, заблокированное Android</string>
     <string name="stream_error_detail_addon_request_failed">запрос к аддону не выполнен</string>
-    <string name="home_poster_lists_error_load_failed">Не удалось загрузить списки</string>
-    <string name="home_poster_lists_error_update_failed">Не удалось обновить списки</string>
     <string name="subtitle_language_unknown">Неизвестный</string>
     <string name="external_playback_notification_text">Воспроизведение во внешнем плеере</string>
     <string name="external_playback_channel_description">Поддерживает работу приложения во время воспроизведения во внешнем плеере</string>

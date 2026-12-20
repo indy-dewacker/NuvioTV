@@ -126,7 +126,6 @@
     <string name="detail_episode_marked_unwatched">Avsnittet har markerats som osett</string>
     <string name="detail_episode_marked_rewatched">Avsnittet har markerats som sett igen</string>
     <string name="detail_episode_marked_not_rewatched">Markeringen för omtittning av avsnittet har tagits bort</string>
-    <string name="detail_lists_updated">Listor uppdaterade</string>
     <string name="detail_movie_marked_watched">Markerad som sedd</string>
     <string name="detail_movie_marked_unwatched">Markerad som osedd</string>
     <string name="detail_all_episodes_watched">Alla avsnitt redan sedda</string>
@@ -164,8 +163,6 @@
     <string name="movie_status_rumored">Ryktas</string>
     <string name="movie_status_in_production">I produktion</string>
     <string name="movie_status_post_production">Efterproduktion</string>
-    <string name="detail_lists_fallback">Listor</string>
-    <string name="detail_lists_subtitle">Välj vilka listor som ska inkludera denna titel.</string>
     <string name="action_save">Spara</string>
     <string name="action_saving">Sparar…</string>
 
@@ -207,8 +204,6 @@
     <string name="licenses_attributions_nuvio_body">Källkoden och licensvillkoren finns i projektets kodarkiv. Licensierat under GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio hämtar tidskoder från IntroDB:s API för att kunna hoppa över intron, sammanfattningar, eftertexter och förhandsvisningar. Tidskoderna kommer från användarna. Nuvio har ingen anknytning till IntroDB och är inte godkänt av IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio använder IMDb Non-Commercial Datasets, däribland title.ratings.tsv.gz, för IMDb-betyg och röstantal. Informationen tillhandahålls av IMDb (https://www.imdb.com) och används med tillstånd. Enligt IMDb:s villkor får uppgifterna användas för personligt, icke-kommersiellt bruk.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Används som uppspelningsmotor på Android. Licensierad under Apache License, version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -2266,12 +2261,8 @@
     <string name="action_remove_anyway">Ta bort ändå</string>
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Det gick inte att uppdatera biblioteket</string>
-    <string name="detail_error_load_lists_failed">Det gick inte att läsa in listorna</string>
-    <string name="detail_error_update_lists_failed">Det gick inte att uppdatera listorna</string>
     <string name="detail_error_update_watched_failed">Det gick inte att ändra visningsstatus</string>
     <string name="detail_error_update_episode_watched_failed">Det gick inte att ändra avsnittets visningsstatus</string>
-    <string name="poster_options_error_load_lists_failed">Det gick inte att läsa in listorna</string>
-    <string name="poster_options_error_update_lists_failed">Det gick inte att uppdatera listorna</string>
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Det gick inte att läsa in tilläggen</string>
     <string name="search_error_failed">Sökningen misslyckades</string>
@@ -2314,8 +2305,6 @@
     <string name="stream_error_detail_addon_request_failed">förfrågan till tillägget misslyckades</string>
     <string name="stream_error_fetch_failed">Det gick inte att hämta strömmar</string>
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Det gick inte att läsa in listorna</string>
-    <string name="home_poster_lists_error_update_failed">Det gick inte att uppdatera listorna</string>
     <!-- Profile selection: PIN overlay messages -->
     <string name="settings_media_servers">Mediaservrar</string>
     <string name="settings_media_servers_subtitle">Anslut Jellyfin, Emby, Plex eller Silo för att bläddra i och spela upp ditt eget mediebibliotek.</string>

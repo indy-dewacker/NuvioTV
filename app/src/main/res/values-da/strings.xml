@@ -197,7 +197,6 @@
     <string name="detail_removed_from_library">Fjernet fra bibliotek</string>
     <string name="detail_episode_marked_watched">Episode markeret som set</string>
     <string name="detail_episode_marked_unwatched">Episode markeret som ikke set</string>
-    <string name="detail_lists_updated">Lister opdateret</string>
     <string name="detail_movie_marked_watched">Markeret som set</string>
     <string name="detail_movie_marked_unwatched">Markeret som ikke set</string>
     <string name="detail_all_episodes_watched">Alle episoder er allerede set</string>
@@ -234,8 +233,6 @@
     <string name="movie_status_rumored">Rygtet</string>
     <string name="movie_status_in_production">I produktion</string>
     <string name="movie_status_post_production">Post-produktion</string>
-    <string name="detail_lists_fallback">Lister</string>
-    <string name="detail_lists_subtitle">Vælg hvilke lister der skal inkludere denne titel.</string>
     <string name="action_save">Gem</string>
     <string name="action_saving">Gemmer…</string>
 
@@ -285,8 +282,6 @@
     <string name="licenses_attributions_nuvio_body">Kildekode og licensvilkår er tilgængelige i projektets repository. Licenseret under GNU General Public License v3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio bruger IntroDB API til fællesskabsleverede intro-, recap-, credits- og preview-tidsstempler brugt af spring-over-kontrolelementer. Nuvio er ikke tilknyttet eller godkendt af IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio bruger IMDb Non-Commercial Datasets, herunder title.ratings.tsv.gz, til IMDb-vurderinger og stemmeantal. Information venligst stillet til rådighed af IMDb (https://www.imdb.com). Brugt med tilladelse. IMDb-data er til personlig og ikke-kommerciel brug under IMDb\'s vilkår.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Brugt som Android-afspilningsmotor. Licenseret under Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1506,12 +1501,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Opdatering af bibliotek mislykkedes</string>
-    <string name="detail_error_load_lists_failed">Indlæsning af lister mislykkedes</string>
-    <string name="detail_error_update_lists_failed">Opdatering af lister mislykkedes</string>
     <string name="detail_error_update_watched_failed">Opdatering af set-status mislykkedes</string>
     <string name="detail_error_update_episode_watched_failed">Opdatering af episodens set-status mislykkedes</string>
-    <string name="poster_options_error_load_lists_failed">Indlæsning af lister mislykkedes</string>
-    <string name="poster_options_error_update_lists_failed">Opdatering af lister mislykkedes</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Indlæsning af addons mislykkedes</string>
@@ -1566,8 +1557,6 @@
     <string name="stream_error_fetch_failed">Hentning af streams mislykkedes</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Indlæsning af lister mislykkedes</string>
-    <string name="home_poster_lists_error_update_failed">Opdatering af lister mislykkedes</string>
 
     <!-- Profile selection: PIN overlay messages -->
 

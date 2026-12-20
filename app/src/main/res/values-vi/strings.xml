@@ -213,7 +213,6 @@
     <string name="detail_episode_marked_unwatched">Đã đánh dấu chưa xem tập này</string>
     <string name="detail_episode_marked_rewatched">Đã đánh dấu tập phim đã xem lại</string>
     <string name="detail_episode_marked_not_rewatched">Đã đánh dấu tập phim chưa xem lại</string>
-    <string name="detail_lists_updated">Đã cập nhật danh sách</string>
     <string name="detail_movie_marked_watched">Đã đánh dấu đã xem</string>
     <string name="detail_movie_marked_unwatched">Đã đánh dấu chưa xem</string>
     <string name="detail_all_episodes_watched">Tất cả tập đã được xem</string>
@@ -252,8 +251,6 @@
     <string name="movie_status_rumored">Đang đồn đoán</string>
     <string name="movie_status_in_production">Đang sản xuất</string>
     <string name="movie_status_post_production">Hậu kỳ</string>
-    <string name="detail_lists_fallback">Danh sách</string>
-    <string name="detail_lists_subtitle">Chọn danh sách để thêm nội dung này.</string>
     <string name="action_save">Lưu</string>
     <string name="action_saving">Đang lưu…</string>
 
@@ -345,8 +342,6 @@
     <string name="licenses_attributions_nuvio_body">Mã nguồn và các điều khoản cấp phép có sẵn trong kho lưu trữ của dự án. Phần mềm được cấp phép theo Giấy phép Công cộng GNU phiên bản 3.0.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio sử dụng API IntroDB để cung cấp các mốc thời gian do cộng đồng đóng góp cho phần giới thiệu, tóm tắt, danh đề và xem trước, được dùng bởi các điều khiển bỏ qua. Nuvio không liên kết hoặc được xác nhận bởi IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">Bộ dữ liệu IMDb phi thương mại</string>
-    <string name="licenses_attributions_imdb_body">Nuvio sử dụng Bộ dữ liệu phi thương mại của IMDb, bao gồm title.ratings.tsv.gz, để cung cấp điểm đánh giá và số lượt bình chọn trên IMDb. Thông tin do IMDb cung cấp (https://www.imdb.com). Được sử dụng với sự cho phép. Dữ liệu IMDb chỉ dành cho mục đích cá nhân và phi thương mại theo điều khoản của IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Được dùng làm lõi trình phát lại trên Android. Được cấp phép theo Giấy phép Apache, Phiên bản 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1982,12 +1977,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Không thể cập nhật thư viện</string>
-    <string name="detail_error_load_lists_failed">Không thể tải danh sách</string>
-    <string name="detail_error_update_lists_failed">Không thể cập nhật danh sách</string>
     <string name="detail_error_update_watched_failed">Không thể cập nhật trạng thái đã xem</string>
     <string name="detail_error_update_episode_watched_failed">Không thể cập nhật trạng thái đã xem của tập phim</string>
-    <string name="poster_options_error_load_lists_failed">Không thể tải danh sách</string>
-    <string name="poster_options_error_update_lists_failed">Không thể cập nhật danh sách</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Không thể tải các tiện ích</string>
@@ -2042,8 +2033,6 @@
     <string name="stream_error_fetch_failed">Không thể tải các luồng phát</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Không thể tải danh sách</string>
-    <string name="home_poster_lists_error_update_failed">Không thể cập nhật danh sách</string>
 
     <!-- Profile selection: PIN overlay messages -->
 
