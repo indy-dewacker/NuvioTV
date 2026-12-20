@@ -111,10 +111,6 @@ import com.nuvio.tv.R
 
 private const val KEY_REPEAT_THROTTLE_MS = 80L
 
-private enum class LibraryViewMode {
-    Saved
-}
-
 @Composable
 private fun localizedTypeLabel(key: String): String = when (key.lowercase()) {
     LibraryTypeTab.ALL_KEY -> stringResource(R.string.library_type_all)
@@ -126,8 +122,7 @@ private fun localizedTypeLabel(key: String): String = when (key.lowercase()) {
 fun LibraryScreen(
     viewModel: LibraryViewModel = hiltViewModel(),
     showBuiltInHeader: Boolean = true,
-    onNavigateToDetail: (String, String, String?) -> Unit,
-    onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> }
+    onNavigateToDetail: (String, String, String?) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
@@ -135,9 +130,6 @@ fun LibraryScreen(
     val activityContext = LocalContext.current
     val scope = rememberCoroutineScope()
     var expandedPicker by remember { mutableStateOf<String?>(null) }
-    var selectedViewMode by rememberSaveable { mutableStateOf(LibraryViewMode.Saved) }
-    val viewModes = LibraryViewMode.entries
-    val viewMode = selectedViewMode
     val primaryFocusRequester = remember { FocusRequester() }
     val selectorFocusRequester = remember { FocusRequester() }
     val gridState = rememberLazyGridState()
@@ -309,97 +301,87 @@ fun LibraryScreen(
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) {
-            LibraryViewModeRow(
-                modes = viewModes,
-                selectedMode = viewMode,
-                primaryFocusRequester = primaryFocusRequester,
-                onSelected = { mode ->
-                    selectedViewMode = mode
+            LibrarySavedTabRow(primaryFocusRequester = primaryFocusRequester)
+        }
+
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            LibrarySelectorsRow(
+                typeTabs = uiState.availableTypeTabs,
+                sortOptions = uiState.availableSortOptions,
+                genres = uiState.availableGenres,
+                years = uiState.availableYears,
+                selectedTypeTab = uiState.selectedTypeTab,
+                selectedSortOption = uiState.selectedSortOption,
+                selectedGenre = uiState.selectedGenre,
+                selectedYear = uiState.selectedYear,
+                selectedWatchedFilter = uiState.selectedWatchedFilter,
+                primaryFocusRequester = selectorFocusRequester,
+                upFocusRequester = primaryFocusRequester,
+                expandedPicker = expandedPicker,
+                onExpandedChange = { picker, shouldExpand ->
+                    expandedPicker = if (shouldExpand) picker else null
+                },
+                onSelectType = { type ->
+                    viewModel.onSelectTypeTab(type)
+                    expandedPicker = null
+                },
+                onSelectSort = { sort ->
+                    viewModel.onSelectSortOption(sort)
+                    expandedPicker = null
+                },
+                onSelectGenre = { key ->
+                    viewModel.onSelectGenre(key)
+                    expandedPicker = null
+                },
+                onSelectYear = { key ->
+                    viewModel.onSelectYear(key)
+                    expandedPicker = null
+                },
+                onSelectWatchedFilter = { filter ->
+                    viewModel.onSelectWatchedFilter(filter)
                     expandedPicker = null
                 }
             )
         }
 
-        if (viewMode == LibraryViewMode.Saved) {
+        if (uiState.visibleItems.isEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                LibrarySelectorsRow(
-                    typeTabs = uiState.availableTypeTabs,
-                    sortOptions = uiState.availableSortOptions,
-                    genres = uiState.availableGenres,
-                    years = uiState.availableYears,
-                    selectedTypeTab = uiState.selectedTypeTab,
-                    selectedSortOption = uiState.selectedSortOption,
-                    selectedGenre = uiState.selectedGenre,
-                    selectedYear = uiState.selectedYear,
-                    selectedWatchedFilter = uiState.selectedWatchedFilter,
-                    primaryFocusRequester = selectorFocusRequester,
-                    upFocusRequester = primaryFocusRequester,
-                    expandedPicker = expandedPicker,
-                    onExpandedChange = { picker, shouldExpand ->
-                        expandedPicker = if (shouldExpand) picker else null
-                    },
-                    onSelectType = { type ->
-                        viewModel.onSelectTypeTab(type)
-                        expandedPicker = null
-                    },
-                    onSelectSort = { sort ->
-                        viewModel.onSelectSortOption(sort)
-                        expandedPicker = null
-                    },
-                    onSelectGenre = { key ->
-                        viewModel.onSelectGenre(key)
-                        expandedPicker = null
-                    },
-                    onSelectYear = { key ->
-                        viewModel.onSelectYear(key)
-                        expandedPicker = null
-                    },
-                    onSelectWatchedFilter = { filter ->
-                        viewModel.onSelectWatchedFilter(filter)
-                        expandedPicker = null
-                    }
+                val title = stringResource(R.string.library_empty_title)
+                val subtitle = stringResource(R.string.library_empty_local_hint)
+                EmptyScreenState(
+                    title = title,
+                    subtitle = subtitle,
+                    icon = Icons.Default.BookmarkBorder,
+                    modifier = Modifier.padding(vertical = NuvioTheme.spacing.xl),
+                    height = Dp.Unspecified
                 )
             }
+        }
 
-            if (uiState.visibleItems.isEmpty()) {
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    val title = stringResource(R.string.library_empty_title)
-                    val subtitle = stringResource(R.string.library_empty_local_hint)
-                    EmptyScreenState(
-                        title = title,
-                        subtitle = subtitle,
-                        icon = Icons.Default.BookmarkBorder,
-                        modifier = Modifier.padding(vertical = NuvioTheme.spacing.xl),
-                        height = Dp.Unspecified
-                    )
-                }
+        items(uiState.visibleItems, key = { "${it.type}:${it.id}" }) { item ->
+            val focusKey = "${item.type}:${item.id}"
+            val isSeries = item.type.equals("series", ignoreCase = true) || item.type.equals("tv", ignoreCase = true)
+            val previewForLongPress = remember(item) {
+                item.toMetaPreview().copy(posterShape = PosterShape.POSTER)
             }
-
-            items(uiState.visibleItems, key = { "${it.type}:${it.id}" }) { item ->
-                val focusKey = "${item.type}:${item.id}"
-                val isSeries = item.type.equals("series", ignoreCase = true) || item.type.equals("tv", ignoreCase = true)
-                val previewForLongPress = remember(item) {
-                    item.toMetaPreview().copy(posterShape = PosterShape.POSTER)
+            GridContentCard(
+                item = previewForLongPress,
+                posterCardStyle = posterCardStyle,
+                isWatched = if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds,
+                isInLibrary = false,
+                focusRequester = posterFocusRequesters[focusKey],
+                showLabel = true,
+                onFocused = {
+                    lastFocusedPosterKey = focusKey
+                    viewModel.prefetchMetaOnFocus(item.id, item.type)
+                },
+                onClick = {
+                    lastFocusedPosterKey = focusKey
+                    val backdrop = viewModel.getCachedBackdrop(item.id, item.type)
+                    HeroBackdropState.update(backdrop)
+                    onNavigateToDetail(item.id, item.type, item.addonBaseUrl)
                 }
-                GridContentCard(
-                    item = previewForLongPress,
-                    posterCardStyle = posterCardStyle,
-                    isWatched = if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds,
-                    isInLibrary = false,
-                    focusRequester = posterFocusRequesters[focusKey],
-                    showLabel = true,
-                    onFocused = {
-                        lastFocusedPosterKey = focusKey
-                        viewModel.prefetchMetaOnFocus(item.id, item.type)
-                    },
-                    onClick = {
-                        lastFocusedPosterKey = focusKey
-                        val backdrop = viewModel.getCachedBackdrop(item.id, item.type)
-                        HeroBackdropState.update(backdrop)
-                        onNavigateToDetail(item.id, item.type, item.addonBaseUrl)
-                    }
-                )
-            }
+            )
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) { Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm)) }
@@ -427,40 +409,28 @@ fun LibraryScreen(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun LibraryViewModeRow(
-    modes: List<LibraryViewMode>,
-    selectedMode: LibraryViewMode,
+private fun LibrarySavedTabRow(
     primaryFocusRequester: FocusRequester,
-    onSelected: (LibraryViewMode) -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            modes.forEach { mode ->
-                val selected = mode == selectedMode
-                Button(
-                    onClick = { onSelected(mode) },
-                    modifier = Modifier
-                        .then(if (selected) Modifier.focusRequester(primaryFocusRequester) else Modifier)
-                        .semantics {
-                            role = Role.Tab
-                            this.selected = selected
-                        },
-                    colors = ButtonDefaults.colors(
-                        containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    )
-                ) {
-                    Text(
-                        text = when (mode) {
-                            LibraryViewMode.Saved -> stringResource(R.string.library_source_saved)
-                        }
-                    )
-                }
-            }
+        Button(
+            onClick = {},
+            modifier = Modifier
+                .focusRequester(primaryFocusRequester)
+                .semantics {
+                    role = Role.Tab
+                    this.selected = true
+                },
+            colors = ButtonDefaults.colors(
+                containerColor = NuvioTheme.colors.FocusBackground,
+                contentColor = NuvioTheme.colors.TextPrimary
+            )
+        ) {
+            Text(text = stringResource(R.string.library_source_saved))
         }
     }
 }
