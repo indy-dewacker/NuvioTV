@@ -73,6 +73,17 @@ class StreamRepositoryImplTest {
     }
 
     @Test
+    fun `an srv1 id queries the addons like any id and returns what they return`() = runBlocking {
+        val result = (emissions(
+            listOf(StreamDto(name = "A", url = "https://cdn.example/a.mkv")),
+            videoId = "srv1:conn:item",
+            idPrefixes = listOf("srv1:")
+        ).last { it is NetworkResult.Success } as NetworkResult.Success).data
+
+        assertEquals(listOf("A"), result.single().streams.map { it.name })
+    }
+
+    @Test
     fun `the filter hides a magnet in externalUrl and keeps a stream with no handle`() {
         assertTrue(stream(externalUrl = "magnet:?xt=urn:btih:$hash").isUnplayableAddonStream())
         assertFalse(stream().isUnplayableAddonStream())
@@ -106,12 +117,14 @@ class StreamRepositoryImplTest {
     ): List<AddonStreams> = (emissions(streams).last { it is NetworkResult.Success } as NetworkResult.Success).data
 
     private suspend fun emissions(
-        streams: List<StreamDto>
+        streams: List<StreamDto>,
+        videoId: String = "tt1341338",
+        idPrefixes: List<String> = listOf("tt")
     ): List<NetworkResult<List<AddonStreams>>> {
         val addon = Addon(
             id = "addon", name = "Addon", version = "1", description = null, logo = null,
             baseUrl = "https://addon.example", catalogs = emptyList(), types = emptyList(),
-            resources = listOf(AddonResource(name = "stream", types = listOf("movie"), idPrefixes = listOf("tt")))
+            resources = listOf(AddonResource(name = "stream", types = listOf("movie"), idPrefixes = idPrefixes))
         )
         val api = mockk<AddonApi>()
         coEvery { api.getStreams(any()) } returns Response.success(StreamResponseDto(streams = streams))
@@ -121,6 +134,6 @@ class StreamRepositoryImplTest {
         val profileManager = mockk<ProfileManager>(relaxed = true)
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
         val repository = StreamRepositoryImpl(mockk<Context>(relaxed = true), api, addonRepository, profileManager)
-        return repository.getStreamsFromAllAddons("movie", "tt1341338").toList()
+        return repository.getStreamsFromAllAddons("movie", videoId).toList()
     }
 }

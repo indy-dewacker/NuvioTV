@@ -59,4 +59,22 @@ class CatalogRepositoryTypeTest {
         assertEquals(ContentType.SERIES, row.type)
         assertEquals("series", row.items.single().apiType)
     }
+
+    @Test
+    fun `a nuvio-server base url is requested like any addon url and fails like an unreachable addon`() = runTest {
+        val requestedUrls = mutableListOf<String>()
+        val api = mockk<AddonApi>()
+        coEvery { api.getCatalog(capture(requestedUrls)) } throws java.io.IOException("unreachable")
+        val context = mockk<Context>(relaxed = true)
+        val repository = CatalogRepositoryImpl(context, api)
+
+        val result = repository.getCatalog(
+            addonBaseUrl = "nuvio-server://conn1",
+            addonId = "srv", addonName = "Server", catalogId = "movies", catalogName = "Movies",
+            type = "movie", skip = 0, skipStep = 100, extraArgs = emptyMap(), supportsSkip = true
+        ).last()
+
+        assertEquals(listOf("nuvio-server://conn1/catalog/movie/movies.json"), requestedUrls)
+        assertTrue(result is NetworkResult.Error)
+    }
 }
