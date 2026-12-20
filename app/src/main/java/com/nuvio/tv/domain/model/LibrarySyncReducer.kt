@@ -1,6 +1,5 @@
 package com.nuvio.tv.domain.model
 
-
 object LibrarySyncReducer {
     fun sanitize(state: LibrarySyncState): LibrarySyncState {
         val items = state.items.toItemMap()
