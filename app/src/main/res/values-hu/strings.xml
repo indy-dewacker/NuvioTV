@@ -2232,4 +2232,5 @@
         <item quantity="other">%d klip</item>
     </plurals>
 
+    <string name="home_empty_no_sources_title">Nincsenek tartalomforrások</string>
 </resources>
