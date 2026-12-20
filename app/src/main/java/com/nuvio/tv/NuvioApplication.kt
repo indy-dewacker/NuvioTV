@@ -23,6 +23,7 @@ import coil3.bitmapFactoryMaxParallelism
 
 import okio.Path.Companion.toOkioPath
 import com.nuvio.tv.core.image.StaleWhileRevalidateCacheStrategy
+import com.nuvio.tv.core.profile.LegacyServerDataPurge
 import com.nuvio.tv.core.sync.androidtv.AndroidTvChannelSyncService
 import com.nuvio.tv.core.network.IPv4FirstDns
 import com.nuvio.tv.core.network.NoDelaySocketFactory
@@ -45,6 +46,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
 
     @Inject lateinit var aniListStartupDrain: AniListStartupDrain
     @Inject lateinit var androidTvChannelSyncService: AndroidTvChannelSyncService
+    @Inject lateinit var legacyServerDataPurge: LegacyServerDataPurge
     @Inject lateinit var imagePerformancePreferences: ImagePerformancePreferences
     @Inject lateinit var serverUserStateProjection: ServerUserStateProjection
     @Inject lateinit var plexArtworkSigner: PlexArtworkSigner
@@ -57,6 +59,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         aniListStartupDrain.start()
         androidTvChannelSyncService.start()
+        legacyServerDataPurge.start()
         serverUserStateProjection.start()
         // Load locale synchronously so it's available before Activity.attachBaseContext.
         // SharedPreferences reads are fast (cached in memory after first access).
