@@ -222,7 +222,7 @@ fun CatalogSeeAllScreen(
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
         val hasItems = catalogRow?.items?.isNotEmpty() == true
-        val isCatalogLoading = if (catalogRow == null) true else catalogRow.isLoading
+        val isCatalogLoading = catalogRow?.isLoading ?: true
 
         if (hasItems) {
             val seeAllItemKeys = remember(catalogRow?.items) {

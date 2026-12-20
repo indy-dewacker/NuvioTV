@@ -422,4 +422,15 @@ class CatalogOrderViewModelTest {
 
         assertEquals(listOf(keyA1), h.vm.uiState.value.items.map { it.key })
     }
+
+    @Test
+    fun `an addon with a server style id is listed like any other addon`() = runTest {
+        val serverStyle = testAddon("srv1:lib", catalogIds = listOf("movies"))
+        val keyS = catalogRowLegacyKey("srv1:lib", "movie", "movies")
+
+        val h = createHarness(addons = listOf(serverStyle))
+        runCurrent()
+
+        assertEquals(listOf(keyS), h.vm.uiState.value.items.map { it.key })
+    }
 }

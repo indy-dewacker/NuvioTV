@@ -1111,8 +1111,8 @@ class StreamScreenViewModel @Inject constructor(
     }
 
     /**
-     * Prepares [stream] for playback. A YouTube id is resolved on the device; every other stream goes to the player as the addon
-     * sent it, with its URL unchanged.
+     * Prepares [stream] for playback. A YouTube id is resolved on the device; every other stream
+     * goes to the player as the addon sent it, with its URL unchanged.
      */
     suspend fun resolveStreamForPlayback(
         stream: Stream,
