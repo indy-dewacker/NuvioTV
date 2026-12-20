@@ -575,6 +575,30 @@ class WatchProgressRepositoryImpl @Inject constructor(
         }
     }
 
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    override fun observeAniListCompletedSeries(): Flow<Set<String>> =
+        aniListState.flatMapLatest { aniList ->
+            if (aniList == null) {
+                flowOf(emptySet())
+            } else {
+                watchedItems
+                    .map { items ->
+                        items.filter { it.season != null && isAniListContent(it.contentId) }
+                            .mapTo(linkedSetOf()) { it.contentId }
+                    }
+                    .distinctUntilChanged()
+                    .flatMapLatest { ids ->
+                        if (ids.isEmpty()) {
+                            flowOf(emptySet())
+                        } else {
+                            combine(ids.map { id ->
+                                aniList.isWatched(id, null, null, null).map { watched -> id to watched }
+                            }) { pairs -> pairs.filter { it.second }.mapTo(linkedSetOf()) { it.first } }
+                        }
+                    }
+            }
+        }.distinctUntilChanged()
+
     override fun isWatched(contentId: String, videoId: String?, season: Int?, episode: Int?): Flow<Boolean> {
         return aniListState.flatMapLatest { aniList ->
             if (aniList != null && isAniListContent(contentId)) {

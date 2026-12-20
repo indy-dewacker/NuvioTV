@@ -244,6 +244,7 @@ class HomeViewModel @Inject constructor(
     internal val placeholderDescriptors = mutableListOf<PlaceholderDescriptor>()
 
     init {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { observeAniListCompletions() }
         // Accumulates individual watched status changes and flushes them as a single
         // update after 150ms of inactivity, preventing N separate recompositions.
         viewModelScope.launch {
