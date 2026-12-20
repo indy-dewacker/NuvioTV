@@ -9,8 +9,4 @@
     <string name="rating_removed">Calificación eliminada</string>
     <string name="rating_failed">No se pudo actualizar tu calificación en %1$s</string>
     <string name="rating_remove">Eliminar</string>
-    <string name="tracking_ratings_title">Calificaciones</string>
-    <string name="tracking_ratings_subtitle">Dónde se guardan y desde qué servicio se muestran tus calificaciones.</string>
-    <string name="tracking_ratings_dialog_subtitle">Califica cada título desde la página de detalles. La calificación se guarda y se muestra en el servicio que elijas.</string>
-    <string name="tracking_ratings_off_description">Oculta el botón para calificar.</string>
 </resources>

@@ -90,7 +90,6 @@
     <string name="web_import_error_invalid_tile_shape">Kolekcia \"{collection}\", priečinok \"{folder}\": neplatný tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Kolekcia \"{collection}\", priečinok \"{folder}\", zdroj {index}: neplatný formát</string>
     <string name="web_import_error_source_missing_addon_fields">Kolekcia \"{collection}\", priečinok \"{folder}\", zdroj {index}: chýbajú povinné polia (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Kolekcia \"{collection}\", priečinok \"{folder}\", zdroj {index}: chýba typ TMDB zdroja</string>
     <string name="web_import_success">Importovaných {count} kolekcií. Skontrolujte a stlačte Uložiť zmeny pre použitie.</string>
     <string name="web_import_invalid_json">Neplatný JSON</string>
 
@@ -182,9 +181,6 @@
     <string name="hero_remove_from_library">Odstrániť z knižnice</string>
     <string name="hero_mark_watched">Označiť ako videné</string>
     <string name="hero_mark_unwatched">Označiť ako nevidené</string>
-    <string name="hero_play_trailer">Prehrať Trailer</string>
-    <string name="hero_press_back_trailer">Stlačte späť pre ukončenie Traileru</string>
-    <string name="cd_rating">Hodnotenie</string>
 
     <string name="episodes_season">Séria %1$d</string>
     <string name="episodes_specials">Špeciály</string>
@@ -226,44 +222,6 @@
     <string name="detail_btn_play_episode">Prehrať S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Pokračovať S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Ďalší S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Tvorcovia a herci</string>
-    <string name="cast_role_creator">Tvorca</string>
-    <string name="cast_role_director">Režisér</string>
-    <string name="cast_role_writer">Scenárista</string>
-    <string name="detail_tab_ratings">Hodnotenia</string>
-    <string name="detail_tab_more_like_this">Podobné tituly</string>
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Zabezpečuje TMDB</string>
-    <string name="detail_section_network">Stanica</string>
-    <string name="detail_section_production">Produkcia</string>
-    <string name="detail_trailer_loading">Načítava sa trailer...</string>
-    <string name="detail_trailer_error">Trailer sa momentálne nepodarilo načítať.</string>
-    <string name="tmdb_entity_kind_company">Produkčná spoločnosť</string>
-    <string name="tmdb_entity_kind_network">Stanica</string>
-    <string name="tmdb_entity_rail_popular">Populárne</string>
-    <string name="tmdb_entity_rail_top_rated">Najlepšie hodnotené</string>
-    <string name="tmdb_entity_rail_recent">Nedávne</string>
-    <string name="tmdb_entity_rail_most_voted">Najviac hodnotené</string>
-    <string name="collections_editor_tmdb_watch_region">Región sledovania</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Kód krajiny ISO 3166-1, kde je titul dostupný. Príklad: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Rýchle regióny sledovania</string>
-    <string name="collections_editor_tmdb_watch_providers">ID poskytovateľov sledovania</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Použite ID poskytovateľov sledovania TMDB. Oddeľte viacero čiarkami pre AND alebo zvislou čiarou pre OR.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Rýchli poskytovatelia sledovania</string>
-    <string name="tmdb_error_load_source">Nepodarilo sa načítať zdroj TMDB</string>
-    <string name="tmdb_error_list_not_found">Zoznam TMDB sa nenašiel</string>
-    <string name="tmdb_error_collection_not_found">Kolekcia TMDB sa nenašla</string>
-    <string name="tmdb_error_company_not_found">Spoločnosť TMDB sa nenašla</string>
-    <string name="tmdb_error_network_not_found">Stanica TMDB sa nenašla</string>
-    <string name="tmdb_error_person_not_found">Osoba TMDB sa nenašla</string>
-    <string name="tmdb_error_missing_list_id">Chýba ID zoznamu TMDB</string>
-    <string name="tmdb_error_missing_collection_id">Chýba ID kolekcie TMDB</string>
-    <string name="tmdb_error_missing_person_id">Chýba ID osoby TMDB</string>
-    <string name="tmdb_error_person_credits_not_found">Kredity osoby TMDB sa nenašli</string>
-    <string name="tmdb_error_discover_no_data">TMDB discover nevrátil žiadne dáta</string>
-    <string name="tmdb_entity_empty_title">Nenašli sa žiadne tituly</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB momentálne nemá prehliadateľné tituly pre tento výber.</string>
     <string name="episodes_unavailable">Nedostupné</string>
         
     <string name="series_status_ended">Ukončené</string>
@@ -334,8 +292,6 @@
     <string name="licenses_attributions_section_playback">ANDROID LICENCIE PREHRÁVANIA</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Zdrojový kód a licenčné podmienky sú dostupné v repozitári projektu. Licencované pod GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio používa TMDB API pre metadáta filmov a TV, grafiku, trailery, obsadenie, produkčné detaily, kolekcie a odporúčania. Tento produkt používa TMDB API, ale nie je schválený ani certifikovaný TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio používa IntroDB API pre komunitou poskytované časové značky intra, rekapitulácie, kreditov a náhľadov používané ovládacími prvkami preskočenia. Nuvio nie je pridružený k IntroDB ani ním schválený.</string>
     <string name="licenses_attributions_imdb_title">IMDb nekomerčné datasety</string>
@@ -419,7 +375,6 @@
     <string name="advanced_remember_last_profile_subtitle">Zapamätať posledný vybraný profil pri spustení</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_integrations_section">Integrácie</string>
-    <string name="settings_tmdb_subtitle">Ovládanie obohatenia metadát</string>
     <string name="settings_animeskip_subtitle">Časové značky preskočenia intra/outra anime</string>
 
     <string name="playback_title">Nastavenia prehrávania</string>
@@ -484,10 +439,6 @@
     <string name="playback_engine_exoplayer_desc">Najlepšia kompatibilita s aktuálnymi funkciami Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Používa libmpv s ovládaním Nuvio OSD. Experimentálne.</string>
 
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Automaticky prehrávať trailery</string>
-    <string name="audio_autoplay_trailers_sub">Automaticky prehrať trailery na detailnej obrazovke po čase nečinnosti</string>
-    <string name="audio_trailer_delay">Oneskorenie traileru</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Predvolené (mediálny súbor)</string>
     <string name="audio_lang_device">Jazyk zariadenia</string>
@@ -671,8 +622,6 @@
     <string name="layout_cw_sort_default_desc">Zoradiť všetky položky podľa aktuálnosti</string>
     <string name="layout_cw_sort_streaming">Štýl streamovania</string>
     <string name="layout_cw_sort_streaming_desc">Vydané položky ako prvé, nadchádzajúce na konci</string>
-    <string name="layout_trailer_button">Zobraziť tlačidlo traileru</string>
-    <string name="layout_trailer_button_sub">Zobraziť tlačidlo traileru na detailnej stránke (iba ak je dostupný).</string>
     <string name="layout_prefer_external_meta">Preferovať externé metadáta</string>
     <string name="layout_prefer_external_meta_sub">Použiť metadáta z externého doplnku namiesto katalógového.</string>
     <string name="layout_show_full_release_date">Zobraziť úplný dátum vydania</string>
@@ -683,21 +632,10 @@
     <string name="layout_expand_poster_sub">Rozšíriť zameraný poster po oneskorení.</string>
     <string name="layout_expand_delay">Oneskorenie rozšírenia</string>
     <string name="layout_expand_delay_sub">Ako dlho čakať pred rozšírením zameraných kariet.</string>
-    <string name="layout_autoplay_trailer">Automaticky prehrať trailer</string>
-    <string name="layout_autoplay_trailer_expanded">Automaticky prehrať trailer v rozšírenej karte</string>
-    <string name="layout_autoplay_trailer_sub">Prehrať trailer pre zameraný obsah, ak je dostupný.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Prehrať trailer v rozšírenom pozadí, ak je dostupný.</string>
-    <string name="layout_trailer_muted">Prehrať trailer bez zvuku</string>
-    <string name="layout_trailer_muted_sub_preview">Stlmiť zvuk traileru počas náhľadu.</string>
-    <string name="layout_trailer_muted_sub_expanded">Stlmiť zvuk traileru v rozšírených kartách.</string>
     <string name="layout_section_card_style">Plagáty</string>
     <string name="layout_section_card_style_desc">Upraviť šírku a zaoblenie rohov kariet.</string>
     <string name="layout_open">Otvorené</string>
     <string name="layout_closed">Zatvorené</string>
-    <string name="layout_trailer_location">Umiestnenie traileru v modernom zobrazení</string>
-    <string name="layout_trailer_location_sub">Vyberte, kde sa prehráva trailer v modernom rozložení.</string>
-    <string name="layout_trailer_expanded_card">Rozšírená karta</string>
-    <string name="layout_trailer_hero_media">Hero médiá</string>
     <string name="layout_preset_compact">Kompaktné</string>
     <string name="layout_preset_dense">Husté</string>
     <string name="layout_preset_standard">Štandardné</string>
@@ -730,38 +668,7 @@
     <string name="animeskip_invalid_client_id">Neplatný Client ID</string>
     <string name="action_clear">Vymazať</string>
 
-    <string name="tmdb_title">TMDB obohatenie</string>
-    <string name="tmdb_subtitle">Vyberte, ktoré polia metadát majú pochádzať z TMDB</string>
-    <string name="tmdb_enable_title">Povoliť TMDB obohatenie</string>
-    <string name="tmdb_enable_subtitle">Použiť TMDB ako zdroj metadát na obohatenie údajov doplnkov</string>
-    <string name="tmdb_modern_home_title">Povoliť na modernej domovskej obrazovke</string>
-    <string name="tmdb_modern_home_subtitle">Použiť TMDB obohatenie aj na hero sekciu a zamerané karty modernej domovskej obrazovky</string>
-    <string name="tmdb_enrich_continue_watching_title">Obohatiť Pokračovať v sledovaní</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Použiť TMDB obohatenie na položky Pokračovať v sledovaní</string>
-    <string name="tmdb_language_title">Jazyk</string>
-    <string name="tmdb_language_subtitle">Jazyk TMDB metadát pre názov, logo a zapnuté polia</string>
-    <string name="tmdb_artwork_title">Grafika</string>
-    <string name="tmdb_artwork_subtitle">Logo a obrázky pozadia z TMDB</string>
-    <string name="tmdb_basic_info_title">Základné informácie</string>
-    <string name="tmdb_basic_info_subtitle">Popis, žánre a hodnotenie z TMDB</string>
-    <string name="tmdb_details_title">Detaily</string>
-    <string name="tmdb_details_subtitle">Dĺžka, stav, krajina a jazyk z TMDB</string>
-    <string name="tmdb_credits_title">Obsadenie a tvorcovia</string>
-    <string name="tmdb_credits_subtitle">Obsadenie s fotkami, režisér a scenárista z TMDB</string>
-    <string name="tmdb_productions_title">Produkcie</string>
-    <string name="tmdb_productions_subtitle">Produkčné spoločnosti z TMDB</string>
-    <string name="tmdb_networks_title">Stanice</string>
-    <string name="tmdb_networks_subtitle">Stanice s logami z TMDB</string>
-    <string name="tmdb_episodes_title">Epizódy</string>
-    <string name="tmdb_episodes_subtitle">Názvy epizód, popisy, miniatúry a dĺžka z TMDB</string>
-    <string name="tmdb_trailers_title">Trailery</string>
-    <string name="tmdb_trailers_subtitle">Kandidáti na trailer z TMDB videí pre trailer sekciu v detaile</string>
-    <string name="tmdb_more_like_this_title">Podobné tituly</string>
-    <string name="tmdb_more_like_this_subtitle">Pozadia odporúčaní z TMDB na detailnej stránke</string>
-    <string name="tmdb_collections_title">Kolekcie</string>
-    <string name="tmdb_collections_subtitle">TMDB filmové kolekcie v poradí vydania</string>
 
-    <string name="tmdb_language_dialog_title">Jazyk TMDB</string>
 
     <string name="qr_login_device_auth_failed">Nepodarilo sa autentifikovať zariadenie</string>
 
@@ -882,7 +789,6 @@
     <string name="stream_no_streams">Nenašli sa žiadne streamy</string>
     <string name="stream_no_streams_hint">Skúste nainštalovať viac doplnkov</string>
     <string name="stream_finding_source">Hľadá sa zdroj streamu</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Externý</string>
     <string name="stream_player_picker_title">Ktorý prehrávač sa má použiť?</string>
     <string name="stream_player_internal">Interný</string>
@@ -1039,9 +945,6 @@
     <string name="panel_failed_load_episodes">Nepodarilo sa načítať epizódy</string>
 
     <string name="pause_you_are_watching">Sledujete</string>
-    <string name="pause_cast_label">Obsadenie</string>
-    <string name="pause_back_to_details">Späť na detaily</string>
-    <string name="pause_as_character">ako %1$s</string>
 
     <string name="next_episode_label">Ďalšia epizóda</string>
     <string name="next_episode_finding_source">Hľadá sa zdroj…</string>
@@ -1156,12 +1059,6 @@
     <string name="profile_delete_btn">Odstrániť profil</string>
     <string name="profile_saving">Ukladá sa…</string>
 
-    <string name="cast_detail_error">Niečo sa pokazilo</string>
-    <string name="cast_detail_retry">Skúsiť znova</string>
-    <string name="cast_detail_filmography">Filmografia</string>
-    <string name="cast_detail_born">Narodený: %1$s</string>
-    <string name="cast_detail_born_died">Narodený: %1$s — †%2$s</string>
-    <string name="cast_detail_age">vek %1$d</string>
 
     <string name="catalog_see_all_from">z %1$s</string>
     <string name="catalog_see_all_empty_title">Žiadne položky nie sú dostupné</string>
@@ -1171,10 +1068,6 @@
     <string name="layout_selection_subtitle">Vyberte rozloženie domovskej obrazovky</string>
     <string name="layout_selection_continue">Pokračovať</string>
 
-    <string name="ratings_loading">Načítavajú sa hodnotenia epizód...</string>
-    <string name="ratings_unavailable">Hodnotenia epizód nie sú dostupné.</string>
-    <string name="ratings_load_error">Hodnotenia epizód sa nepodarilo načítať.</string>
-    <string name="ratings_season_summary">Séria %1$d - %2$d epizód</string>
 
     <string name="discover_title">Objavovať</string>
     <string name="discover_load_more">Načítať viac</string>
@@ -1240,8 +1133,6 @@
 
     <string name="stream_episode_label">S%1$d E%2$d</string>
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <string name="cd_play">Prehrať</string>
     <string name="cd_pause">Pozastaviť</string>
@@ -1272,7 +1163,6 @@
     <string name="cd_preview">Náhľad</string>
     <string name="cd_test">Testovať</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Otvoriť Objavovanie</string>
     <string name="cd_voice_search">Hlasové vyhľadávanie</string>
     <string name="cd_donation_qr">QR kód darovania</string>
@@ -1363,78 +1253,8 @@
     <string name="collections_editor_shape_wide">Široký</string>
     <string name="collections_editor_shape_square">Štvorec</string>
     <string name="collections_editor_addon_missing">Doplnok nie je nainštalovaný: %1$s</string>
-    <string name="collections_editor_add_tmdb_source">Pridať zdroj TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">Upraviť zdroj TMDB</string>
-    <string name="collections_editor_tmdb_sources">Zdroje TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB ID alebo URL</string>
-    <string name="collections_editor_tmdb_public_list">Verejný TMDB zoznam</string>
-    <string name="collections_editor_tmdb_network_id">ID stanice</string>
-    <string name="collections_editor_tmdb_collection_id">ID kolekcie</string>
-    <string name="collections_editor_tmdb_company_search">Názov produkčnej spoločnosti, ID alebo URL</string>
-    <string name="collections_editor_tmdb_display_title">Zobrazovaný názov</string>
-    <string name="collections_editor_tmdb_title_optional">Názov (voliteľné)</string>
-    <string name="collections_editor_tmdb_search">Hľadať</string>
     <string name="collections_editor_add_source">Pridať zdroj</string>
     <string name="collections_editor_save_source">Uložiť zdroj</string>
-    <string name="collections_editor_tmdb_collection">TMDB kolekcia</string>
-    <string name="collections_editor_tmdb_default_list">TMDB zoznam</string>
-    <string name="collections_editor_tmdb_default_production">TMDB produkcia</string>
-    <string name="collections_editor_tmdb_default_network">TMDB stanica</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB objavovanie</string>
-    <string name="collections_editor_tmdb_movie_collection">TMDB filmová kolekcia</string>
-    <string name="collections_editor_tmdb_mode_presets">Predvoľby</string>
-    <string name="collections_editor_tmdb_mode_public_list">Verejný zoznam</string>
-    <string name="collections_editor_tmdb_mode_production">Produkcia</string>
-    <string name="collections_editor_tmdb_mode_network">Stanica</string>
-    <string name="collections_editor_tmdb_mode_person">Osoba</string>
-    <string name="collections_editor_tmdb_mode_director">Režisér</string>
-    <string name="collections_editor_tmdb_mode_custom">Vlastné</string>
-    <string name="collections_editor_tmdb_person_credits">Kredity osoby</string>
-    <string name="collections_editor_tmdb_director_credits">Kredity režiséra</string>
-    <string name="collections_editor_tmdb_company_fallback">Spoločnosť TMDB %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Vyberte predpripravený zdroj. Po pridaní ho môžete upraviť alebo odstrániť.</string>
-    <string name="collections_editor_tmdb_help_list">Vložte URL verejného TMDB zoznamu alebo iba číslo z URL.</string>
-    <string name="collections_editor_tmdb_help_production">Vyhľadajte podľa názvu štúdia alebo vložte TMDB ID/URL spoločnosti a pridajte ju priamo.</string>
-    <string name="collections_editor_tmdb_help_network">Zadajte ID stanice. Bežné stanice sú dostupné v Predvoľbách a rýchlych filtroch.</string>
-    <string name="collections_editor_tmdb_help_collection">Vyhľadajte názov filmovej kolekcie alebo vložte ID kolekcie z TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Zadajte TMDB ID osoby alebo URL na vytvorenie riadku z hereckých kreditov.</string>
-    <string name="collections_editor_tmdb_help_director">Zadajte TMDB ID osoby alebo URL na vytvorenie riadku z režijných kreditov.</string>
-    <string name="collections_editor_tmdb_help_discover">Vytvorte živý TMDB riadok pomocou voliteľných filtrov. Polia, ktoré nepotrebujete, nechajte prázdne.</string>
-    <string name="collections_editor_tmdb_search_helper">Príklady: Marvel Studios, 420 alebo https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Príklad: Star Wars Collection, Harry Potter Collection alebo URL kolekcie.</string>
-    <string name="collections_editor_tmdb_network_helper">Príklady ID: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Príklad: https://www.themoviedb.org/list/8504994 alebo 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">ID osoby</string>
-    <string name="collections_editor_tmdb_person_helper">Príklad: https://www.themoviedb.org/person/31-tom-hanks alebo 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Zobrazí sa ako názov riadku/karty. Ak zostane prázdne, Nuvio ho vytvorí zo zdroja.</string>
-    <string name="collections_editor_tmdb_quick_genres">Rýchle žánre</string>
-    <string name="collections_editor_tmdb_quick_languages">Rýchle jazyky</string>
-    <string name="collections_editor_tmdb_quick_countries">Rýchle krajiny</string>
-    <string name="collections_editor_tmdb_quick_keywords">Rýchle kľúčové slová</string>
-    <string name="collections_editor_tmdb_quick_companies">Rýchle štúdiá</string>
-    <string name="collections_editor_tmdb_quick_networks">Rýchle stanice</string>
-    <string name="collections_editor_tmdb_genres">ID žánrov</string>
-    <string name="collections_editor_tmdb_genres_helper">Použite čísla žánrov TMDB. Viaceré oddeľte čiarkami pre AND alebo zvislou čiarou pre OR.</string>
-    <string name="collections_editor_tmdb_date_from">Dátum vydania alebo vysielania od</string>
-    <string name="collections_editor_tmdb_date_to">Dátum vydania alebo vysielania do</string>
-    <string name="collections_editor_tmdb_date_helper">Použite formát YYYY-MM-DD, napríklad 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Minimálne hodnotenie</string>
-    <string name="collections_editor_tmdb_rating_max">Maximálne hodnotenie</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB hodnotenie od 0 do 10. Príklad: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Minimálny počet hlasov</string>
-    <string name="collections_editor_tmdb_votes_helper">Použite to na odfiltrovanie málo známych titulov s nízkym počtom hlasov. Príklad: 100.</string>
-    <string name="collections_editor_tmdb_language">Pôvodný jazyk</string>
-    <string name="collections_editor_tmdb_language_helper">Použite dvojpísmenové jazykové kódy, napríklad en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Krajina pôvodu</string>
-    <string name="collections_editor_tmdb_country_helper">Použite dvojpísmenové kódy krajín, napríklad US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">ID kľúčových slov</string>
-    <string name="collections_editor_tmdb_keywords_helper">Použite čísla kľúčových slov TMDB. Rýchle čipy vyplnia bežné príklady.</string>
-    <string name="collections_editor_tmdb_companies">ID spoločností</string>
-    <string name="collections_editor_tmdb_companies_helper">Použite ID štúdií/spoločností. Rýchle čipy vyplnia bežné príklady.</string>
-    <string name="collections_editor_tmdb_networks">ID staníc</string>
-    <string name="collections_editor_tmdb_networks_helper">Iba pre seriály. Použite ID staníc ako Netflix 213 alebo HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Rok</string>
-    <string name="collections_editor_tmdb_year_helper">Použite štvormiestny rok, napríklad 2024.</string>
     <string name="collections_editor_sort_original">Pôvodné</string>
     <string name="collections_editor_sort_list_order">Poradie zoznamu</string>
     <string name="collections_editor_sort_recently_added">Nedávno pridané</string>
@@ -1443,24 +1263,7 @@
     <string name="collections_editor_sort_votes">Hlasy</string>
     <string name="collections_editor_direction_asc_short">Vzost.</string>
     <string name="collections_editor_direction_desc_short">Zost.</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Zadajte platné TMDB ID alebo URL</string>
-    <string name="collections_editor_error_load_tmdb_source">Nepodarilo sa načítať zdroj TMDB</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 alebo 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 pre Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 alebo URL spoločnosti</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 pre Netflix, 49 pre HBO, 2739 pre Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 pre Tom Hanks alebo URL osoby</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Angličtina</string>
     <string name="collections_editor_language_korean">Kórejčina</string>
     <string name="collections_editor_language_japanese">Japončina</string>
@@ -1505,17 +1308,7 @@
     <string name="collection_editor_folder_count_other">%1$d položiek</string>
     <string name="collections_editor_delete_folder_title">Odstrániť priečinok?</string>
     <string name="collections_editor_delete_folder_subtitle">Týmto sa natrvalo odstráni „%1$s“ aj jeho obsah.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel filmy, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Najlepšie akčné filmy, Kórejské drámy, Animácia 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Filmy Toma Hanksa, Obľúbení herci</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Filmy Christophera Nolana, Obľúbení režiséri</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 pre superhrdinu</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 pre Marvel Studios</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 pre Netflix</string>
     <string name="folder_detail_not_found">Priečinok sa nenašiel</string>
-    <string name="cast_error_load_details_for">Nepodarilo sa načítať detaily pre %1$s</string>
-    <string name="tmdb_entity_error_load_named">Nepodarilo sa načítať %1$s</string>
-    <string name="tmdb_entity_error_load">Nepodarilo sa načítať TMDB entitu</string>
 
     <string name="catalog_see_all_title_fallback">Katalóg</string>
 
@@ -1532,18 +1325,6 @@
     <string name="collections_editor_emoji_category_flags">Vlajky</string>
     <string name="collections_editor_emoji_category_symbols">Symboly</string>
     
-    <string name="collections_editor_tmdb_network_placeholder_example">213 pre Netflix, 49 pre HBO, 2739 pre Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 pre Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 alebo URL spoločnosti</string>
-    <string name="collections_editor_tmdb_genre_action">Akčný</string>
-    <string name="collections_editor_tmdb_genre_adventure">Dobrodružný</string>
-    <string name="collections_editor_tmdb_genre_animation">Animovaný</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komédia</string>
-    <string name="collections_editor_tmdb_genre_horror">Horor</string>
-    <string name="collections_editor_tmdb_genre_scifi">Sci-Fi</string>
-    <string name="collections_editor_tmdb_genre_drama">Dráma</string>
-    <string name="collections_editor_tmdb_genre_crime">Krimi</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     
     <string name="autoplay_regex_preset_any_1080p_plus">Akékoľvek 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -1595,7 +1376,6 @@
     <string name="collections_import_error_invalid_tile_shape">Kolekcia „%1$s“, priečinok „%2$s“: neplatný tileShape „%3$s“</string>
     <string name="collections_import_error_source_invalid">Kolekcia „%1$s“, priečinok „%2$s“, zdroj %3$d: neplatný formát</string>
     <string name="collections_import_error_source_required_fields">Kolekcia „%1$s“, priečinok „%2$s“, zdroj %3$d: chýbajú povinné polia</string>
-    <string name="collections_import_error_missing_tmdb_type">Kolekcia „%1$s“, priečinok „%2$s“, zdroj %3$d: chýba typ zdroja TMDB</string>
     <string name="collections_import_error_json_parse">Chyba spracovania JSON: %1$s</string>
 
     <string name="library_synced">Knižnica synchronizovaná</string>
@@ -1631,9 +1411,6 @@
     <string name="stream_embedded_fallback_name">Vstavaný stream</string>
     <string name="stream_quality_unknown">Neznáme</string>
     <string name="stream_addon_unknown">Neznáme</string>
-    <string name="tmdb_unknown_entity">Neznáme</string>
-    <string name="web_tmdb_company_fallback">Spoločnosť TMDB %1$d</string>
-    <string name="web_tmdb_collection_fallback">Kolekcia TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Neplatné telo požiadavky</string>
 
     <string name="language_english">Angličtina</string>
@@ -1762,7 +1539,6 @@
 <string name="settings_card_depth_surface_continue_watching">Pokračovať v sledovaní</string>
 <string name="settings_card_depth_surface_episodes">Karty epizód</string>
 <string name="settings_card_depth_surface_cast">Obsadenie</string>
-<string name="settings_card_depth_surface_trailers">Trailery</string>
 <string name="settings_stream_badges_section">Štýl Fusion</string>
 <string name="settings_stream_size_badges_title">Odznaky veľkosti</string>
 <string name="settings_stream_size_badges_description">Zobrazovať odznaky veľkosti súboru vo výsledkoch streamov a paneloch zdrojov prehrávača.</string>
@@ -1925,8 +1701,6 @@
 <string name="unit_speed_mb_s">%1$s MB/s</string>
 <string name="playback_estimated_memory_usage">Odhadované využitie pamäte: %1$d / %2$d MB</string>
 <string name="profile_default_name">Profil %1$d</string>
-<string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-<string name="collections_editor_tmdb_collection_fallback">Kolekcia TMDB %1$d</string>
 <string name="stream_test_section_header">Diagnostika priepustnosti streamu</string>
 <string name="stream_test_card_title">Spustiť test rýchlosti naposledy prehrávaného streamu</string>
 <string name="stream_test_server_label">Server: %1$s</string>
@@ -1987,21 +1761,11 @@
 <string name="tracking_removal_impact_history_rating">história sledovania a hodnotenie</string>
 <string name="action_remove_anyway">Aj tak odstrániť</string>
 
-    <string name="collections_editor_tmdb_without_watch_providers">Vylúčené ID poskytovateľov obsahu</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Vylúčiť tituly dostupné od týchto čísel poskytovateľov TMDB vo vybranom regióne.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
     <string name="audio_enable_downmix_subtitle">Používa trasu downmixu cez FFmpeg. Vyžaduje Uprednostniť dekodéry aplikácie (FFmpeg). Keď je funkcia vypnutá, zvuk sa riadi pôvodnou trasou zariadenia/Androidu.</string>
     <string name="sub_strip_sdh">Odstrániť SDH titulky</string>
     <string name="sub_strip_sdh_desc">Skryť opisy zvukov a označenia rečníkov z textových titulkov</string>
     <string name="autoplay_next_episode_fallback">Záložná možnosť pri zlyhaní binge skupiny</string>
     <string name="autoplay_next_episode_fallback_sub">Automaticky vybrať prvý dostupný stream, ak sa nenájde binge skupina; keď je možnosť vypnutá, zobrazí sa namiesto toho výber streamu.</string>
-    <string name="layout_overall_ratings">Celkové hodnotenia</string>
-    <string name="layout_overall_ratings_sub_on">Zobrazujú sa štandardné hodnotenia a hodnotenia TMDB.</string>
-    <string name="layout_episode_ratings">Hodnotenia epizód</string>
-    <string name="layout_episode_ratings_sub">Vyberte, ktoré hodnotenia epizód budú viditeľné.</string>
-    <string name="layout_ratings_show">Zobraziť</string>
-    <string name="layout_ratings_hide">Skryť</string>
-    <string name="layout_ratings_hide_unwatched">Skryť nepozerané</string>
     <string name="layout_cw_enabled">Zobraziť Pokračovať v sledovaní</string>
     <string name="layout_cw_enabled_sub">Zobraziť riadok Pokračovať v sledovaní na domovskej obrazovke.</string>
     <string name="layout_episode_options_overlay">Prekrytie možností epizódy</string>
@@ -2046,15 +1810,6 @@
     <string name="library_status_on_hold">Pozastavené</string>
     <string name="library_status_completed">Dokončené</string>
     <string name="library_status_dropped">Zanechané</string>
-    <string name="collections_editor_tmdb_without_genres">Vylúčené ID žánrov</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Vylúčiť tituly zodpovedajúce týmto číslam žánrov TMDB.</string>
-    <string name="collections_editor_tmdb_without_keywords">Vylúčené ID kľúčových slov</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Vylúčiť tituly zodpovedajúce týmto číslam kľúčových slov TMDB.</string>
-    <string name="collections_editor_tmdb_without_companies">Vylúčené ID spoločností</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Vylúčiť tituly spojené s týmito číslami spoločností TMDB.</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 pre Animované</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
 
     <string name="advanced_player_stats_hud">Prekrytie štatistík prehrávania</string>
     <string name="advanced_confirm_exit">Úplné ukončenie pri zavretí</string>
@@ -2067,15 +1822,6 @@
     <string name="player_live_watched">NAŽIVO %1$s</string>
     <string name="stream_info_bitrate_file">Dátový tok (súbor)</string>
     <string name="stream_info_hud">HUD</string>
-    <string name="player_post_play_because">Keďže ste pozerali %1$s</string>
-    <string name="player_post_play_recommended">Odporúčané pre vás</string>
-    <string name="player_post_play_play">Prehrať</string>
-    <string name="player_post_play_previous_recommendation">Predchádzajúce odporúčanie</string>
-    <string name="player_post_play_next_recommendation">Nasledujúce odporúčanie</string>
-    <string name="player_post_play_return_to_player">Späť do prehrávača</string>
-    <string name="player_post_play_trailer_countdown">Trailer o %1$d</string>
-    <string name="player_post_play_trailer_playing">Prehráva sa Trailer</string>
-    <string name="player_post_play_trailer">Trailer</string>
 
     <string name="appearance_launcher_artwork">Obrázok spúšťača</string>
     <string name="appearance_launcher_artwork_subtitle">Vyberte, ako sa Nuvio zobrazí na domovskej obrazovke TV</string>
@@ -2135,34 +1881,6 @@
     <string name="auto_skip_movie_credits_sub">Automaticky preskakovať záverečné titulky filmov so zachovaním medzititulkových a potitulkových scén.</string>
     <string name="skip_movie_credits">Preskočiť titulky</string>
     <string name="skip_to_post_credits">Preskočiť na potitulkovú scénu</string>
-    <string name="layout_custom_poster_title">Vlastný zdroj plagátov</string>
-    <string name="layout_custom_poster_description">Zadajte vzor URL adresy pre plagát z externej služby. Ak zástupný znak nemá pre daný titul žiadnu hodnotu, použije sa namiesto neho pôvodný plagát.</string>
-    <string name="layout_custom_poster_clear">Vymazať</string>
-    <string name="layout_custom_poster_active">✓ Vlastný zdroj plagátov je aktívny</string>
-    <string name="layout_custom_poster_qr">Konfigurovať cez telefón</string>
-    <string name="custom_poster_qr_instruction">Naskenujte QR kód telefónom pre vloženie vzoru URL adresy plagátu</string>
-    <string name="layout_custom_poster_screen_home">Domov</string>
-    <string name="layout_custom_poster_screen_continue_watching">Pokračovať v sledovaní</string>
-    <string name="layout_custom_poster_screen_collections">Kolekcie</string>
-    <string name="layout_custom_poster_screen_library">Knižnica</string>
-    <string name="layout_custom_poster_screen_search">Hľadať</string>
-    <string name="layout_custom_poster_screen_details">Obrazovka podrobností</string>
-    <string name="web_custom_poster_title">Vlastný zdroj plagátov</string>
-    <string name="web_custom_poster_subtitle">Vložte nižšie vzor URL adresy plagátu a stlačte Uložiť.</string>
-    <string name="web_custom_poster_label">Vzor URL adresy</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Uložiť</string>
-    <string name="web_custom_poster_clear">Vymazať</string>
-    <string name="web_custom_poster_saved">Uložené!</string>
-    <string name="web_custom_poster_cleared">Vymazané</string>
-    <string name="web_custom_poster_error_empty">Zadajte vzor URL adresy</string>
-    <string name="web_custom_poster_error_save">Ukladanie zlyhalo</string>
-    <string name="web_custom_poster_error_clear">Vymazanie zlyhalo</string>
-    <string name="web_custom_poster_error_connection">Chyba pripojenia</string>
-    <string name="web_custom_poster_current">Aktuálne:</string>
-    <string name="web_custom_poster_none">Nenastavený žiadny vzor</string>
-    <string name="web_custom_poster_loading">Načítava sa…</string>
-    <string name="web_custom_poster_placeholders_info">Zástupné znaky: {id} prenáša všetky ID obsahu. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} cielia na jeden typ ID - ak nie je dostupný, ponechá sa pôvodný plagát. {imdb_id|tmdb_id|kitsu_id} deklaruje podporované typy ID - použije sa ten, ktorý sa zhoduje, inak sa ponechá pôvodný plagát. Pridaním ? urobíte zástupný znak voliteľným (namiesto preskočenia zostane prázdny): {imdb_id?}. Ďalšie zástupné znaky: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="player_switch_to_mpv">Prepnúť na prehrávač MPV</string>
     <string name="library_error_sort_failed">Nepodarilo sa načítať poradie triedenia. Zobrazuje sa poradie poskytovateľa.</string>
     <string name="playback_cache_write_warning">Na zariadeniach so vstavaným úložiskom je aktivita zápisu neustála a môže časom spôsobiť jeho opotrebenie.</string>
@@ -2204,13 +1922,7 @@
     <string name="layout_section_sidebar">Bočný panel a navigácia</string>
     <string name="layout_section_sidebar_desc">Štýl bočného panela a umiestnenie záložky Objaviť.</string>
     <string name="layout_section_card_depth_desc">Svetlo okrajov a odlesk na kartách obrázkov.</string>
-    <string name="layout_section_custom_poster_desc">Použiť plagáty z externej služby.</string>
-    <string name="layout_trailer_play_in_background">Prehrať na pozadí</string>
-    <string name="layout_trailer_play_in_background_sub">Prehrať Trailer namiesto pozadia, zatiaľ čo stránka zostáva viditeľná.</string>
-    <string name="layout_trailer_pause_on_scroll">Pozastaviť pri posúvaní</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Pozastaviť Trailer pri posúvaní nadol a obnoviť ho po návrate nahor.</string>
     <string name="layout_detail_group_episodes">Epizódy</string>
-    <string name="layout_detail_group_trailers">Trailery</string>
     <string name="layout_detail_group_metadata">Metadáta</string>
     <string name="layout_always_show_landscape_clearlogo">Vždy pozadie s logom pre plagáty na šírku</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignorovať plagát na šírku z doplnku a namiesto neho použiť pozadie s prekrytím priesvitného loga.</string>
@@ -2272,9 +1984,6 @@
     <string name="sub_hdr_style_sub">Použiť odlišnú farbu textu a nižší jas pre titulky pri videách v HDR a Dolby Vision</string>
     <string name="sub_hdr_text_color">Farba textu pre HDR</string>
     <string name="sub_hdr_brightness">Jas titulkov pre HDR</string>
-    <string name="layout_trailer_4k">Trailery v 4K</string>
-    <string name="layout_trailer_4k_sub">Prehrávať Trailery vo vyššom rozlíšení ako 1080p, ak sú dostupné. Spotrebováva výrazne viac pamäte; štandardne vypnuté na zariadeniach s 2 GB RAM alebo menej.</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">Odporúčania na TV</string>
     <string name="settings_stream_badges_in_player_title">Zobraziť v prehrávači</string>
     <string name="settings_stream_badges_in_player_description">Zobrazovať odznaky s informáciami o videu a zvuku pod názvom v prehrávači.</string>
     <string name="player_engine_switch_title">Prepnúť na %1$s?</string>
@@ -2305,7 +2014,6 @@
     <string name="cd_enable_addon">Povoliť %1$s</string>
     <string name="cd_color_swatch">Farba %1$s</string>
     <string name="cd_emoji_option">Emodži %1$s</string>
-    <string name="cd_trailer_controls">Ovládacie prvky Traileru</string>
     <string name="cd_seek_bar">Časová os</string>
 
     <string name="audio_night_mode">Nočný režim</string>
@@ -2397,18 +2105,10 @@
     <string name="advanced_hardware_bitmaps_subtitle">Ponecháva dekódované obrázky iba v grafickej pamäti. Šetrí pamäť RAM, no načítavanie nových obrázkov môže na slabších grafických čipoch trhať.</string>
     <string name="layout_season_posters">Plagáty sérií</string>
     <string name="layout_season_posters_sub">Zobrazovať série ako plagáty namiesto textových kariet, ak sú k dispozícii.</string>
-    <string name="layout_trailer_subtitles">Titulky upútaviek</string>
-    <string name="layout_trailer_subtitles_sub">Zobrazovať titulky pri upútavkách vo vašom preferovanom jazyku titulkov, ak sú k dispozícii.</string>
-    <string name="layout_trailer_continue_in_details">Pokračovať v upútavke v detailoch</string>
-    <string name="layout_trailer_continue_in_details_sub">Ponechať prehrávanie upútavky po otvorení stránky s detailmi.</string>
-    <string name="layout_trailer_hero_media_no_expand">Médiá na úvodnom banneri (bez rozbalenia)</string>
-    <string name="tmdb_season_posters_title">Plagáty sérií</string>
-    <string name="tmdb_season_posters_subtitle">Plagáty sérií z TMDB pre karty sérií na stránke s detailmi</string>
     <string name="catalog_order_pinned">Pripnuté</string>
     <string name="catalog_order_pinned_to_top">Pripnuté navrchu</string>
     <string name="catalog_order_pin_to_move_toast">Ak chcete kolekciu presunúť, zrušte jej pripnutie navrchu</string>
     <string name="subtitle_style_customize_ass">Prispôsobiť štýlovanie ASS/SSA</string>
-    <string name="cast_detail_filter_all">Všetko</string>
     <string name="cd_reorder">Zmeniť poradie</string>
     <string name="collections_pinned">Pripnuté</string>
     <string name="collections_editor_unsaved_title">Uložiť zmeny?</string>
@@ -2469,11 +2169,8 @@
     <string name="calendar_next_airing">Ďalšie: %1$s</string>
     <string name="nav_calendar">Kalendár</string>
 
-    <string name="audio_autoplay_trailers_sub_direct_only">Automaticky prehrávať upútavky na obrazovkách detailov a po prehratí. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>
     <string name="layout_hide_calendar">Skryť kalendár</string>
     <string name="layout_hide_calendar_sub">Odstrániť kalendár z bočného panela.</string>
     <string name="layout_show_premieres_in_cw">Zobrazovať premiéry v sekcii Pokračovať v sledovaní</string>
     <string name="layout_show_premieres_in_cw_sub">Zobrazí prvú epizódu nových seriálov z vašej knižnice v sekcii Pokračovať v sledovaní.</string>
-    <string name="layout_autoplay_trailer_sub_direct_only">Prehrávať ukážku upútavky pre označený obsah, ak je k dispozícii. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>
-    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Prehrávať upútavku v rozbalenom pozadí, ak je k dispozícii. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>
 </resources>

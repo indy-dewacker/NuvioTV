@@ -91,7 +91,6 @@
     <string name="web_import_error_invalid_tile_shape">Колекція «{collection}», папка «{folder}»: невірний tileShape «{shape}»</string>
     <string name="web_import_error_source_invalid_format">Колекція «{collection}», папка «{folder}», джерело {index}: невірний формат</string>
     <string name="web_import_error_source_missing_addon_fields">Колекція «{collection}», папка «{folder}», джерело {index}: відсутні обов\'язкові поля (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Колекція «{collection}», папка «{folder}», джерело {index}: відсутній тип джерела TMDB</string>
     <string name="web_import_success">Імпортовано {count} колекцій(і). Перевірте та натисніть «Зберегти зміни».</string>
     <string name="web_import_invalid_json">Невірний JSON</string>
 
@@ -183,9 +182,6 @@
     <string name="hero_remove_from_library">Видалити з бібліотеки</string>
     <string name="hero_mark_watched">Позначити як переглянуте</string>
     <string name="hero_mark_unwatched">Позначити як непереглянуте</string>
-    <string name="hero_play_trailer">Трейлер</string>
-    <string name="hero_press_back_trailer">Натисніть «Назад» для виходу з трейлера</string>
-    <string name="cd_rating">Рейтинг</string>
 
     <string name="episodes_season">Сезон %1$d</string>
     <string name="episodes_specials">Спецвипуски</string>
@@ -222,44 +218,6 @@
     <string name="detail_btn_play_episode">Дивитися С%1$dЕ%2$d</string>
     <string name="detail_btn_resume_episode">Продовжити С%1$dЕ%2$d</string>
     <string name="detail_btn_next_episode">Наступний С%1$dЕ%2$d</string>
-    <string name="detail_tab_cast">Творці та актори</string>
-    <string name="cast_role_creator">Автор</string>
-    <string name="cast_role_director">Режисер</string>
-    <string name="cast_role_writer">Сценарист</string>
-    <string name="detail_tab_ratings">Рейтинги</string>
-    <string name="detail_tab_more_like_this">Схожі</string>
-    <string name="detail_tab_trailer">Трейлер</string>
-    <string name="detail_more_like_this_powered_by_tmdb">На основі даних TMDB</string>
-    <string name="detail_section_network">Телемережа</string>
-    <string name="detail_section_production">Виробництво</string>
-    <string name="detail_trailer_loading">Завантаження трейлера...</string>
-    <string name="detail_trailer_error">Не вдалося завантажити трейлер.</string>
-    <string name="tmdb_entity_kind_company">Виробнича компанія</string>
-    <string name="tmdb_entity_kind_network">Телемережа</string>
-    <string name="tmdb_entity_rail_popular">Популярне</string>
-    <string name="tmdb_entity_rail_top_rated">Високий рейтинг</string>
-    <string name="tmdb_entity_rail_recent">Нещодавнє</string>
-    <string name="tmdb_entity_rail_most_voted">З найбільшою кількістю голосів</string>
-    <string name="collections_editor_tmdb_watch_region">Регіон перегляду</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Код країни ISO 3166-1, де доступний тайтл. Приклад: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Швидкі регіони перегляду</string>
-    <string name="collections_editor_tmdb_watch_providers">ID провайдерів перегляду</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Використовуйте ID провайдерів TMDB. Коми — AND, вертикальна риска — OR.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Швидкі провайдери перегляду</string>
-    <string name="tmdb_error_load_source">Не вдалося завантажити джерело TMDB</string>
-    <string name="tmdb_error_list_not_found">Список TMDB не знайдено</string>
-    <string name="tmdb_error_collection_not_found">Колекцію TMDB не знайдено</string>
-    <string name="tmdb_error_company_not_found">Компанію TMDB не знайдено</string>
-    <string name="tmdb_error_network_not_found">Мережу TMDB не знайдено</string>
-    <string name="tmdb_error_person_not_found">Персону TMDB не знайдено</string>
-    <string name="tmdb_error_missing_list_id">Відсутній ID списку TMDB</string>
-    <string name="tmdb_error_missing_collection_id">Відсутній ID колекції TMDB</string>
-    <string name="tmdb_error_missing_person_id">Відсутній ID персони TMDB</string>
-    <string name="tmdb_error_person_credits_not_found">Фільмографію персони TMDB не знайдено</string>
-    <string name="tmdb_error_discover_no_data">TMDB Discover не повернув даних</string>
-    <string name="tmdb_entity_empty_title">Нічого не знайдено</string>
-    <string name="tmdb_entity_empty_subtitle">У TMDB зараз немає доступних підзаголовків для цього вибору.</string>
     <string name="episodes_unavailable">Недоступно</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Завершено</string>
@@ -330,8 +288,6 @@
     <string name="licenses_attributions_section_playback">ЛІЦЕНЗІЇ ВІДТВОРЕННЯ ANDROID</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Вихідний код та умови ліцензії доступні в репозиторії проєкту. Ліцензовано під GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio використовує API TMDB для метаданих фільмів та ТВ, ілюстрацій, трейлерів, акторів, виробничих деталей, колекцій та рекомендацій. Цей продукт використовує API TMDB, але не схвалений та не сертифікований TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio використовує API IntroDB для наданих спільнотою таймкодів вступів, рекапів, титрів та прев\'ю. Nuvio не афілійований з IntroDB та не схвалений ним.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -418,7 +374,6 @@
     <string name="advanced_remember_last_profile_subtitle">Запам\'ятовувати останній обраний профіль при запуску</string>
     <string name="settings_debug">Налагодження</string>
     <string name="settings_integrations_section">Інтеграції</string>
-    <string name="settings_tmdb_subtitle">Налаштування збагачення метаданими</string>
     <string name="settings_animeskip_subtitle">Таймкоди пропуску інтро/аутро для аніме</string>
 
     <string name="playback_title">Налаштування відтворення</string>
@@ -486,10 +441,6 @@
     <string name="playback_engine_mvplayer_desc">Використовує libmpv з інтерфейсом керування Nuvio. Експериментальний.</string>
 
     <string name="video_section">Відео</string>
-    <string name="audio_trailer_section">Трейлер</string>
-    <string name="audio_autoplay_trailers">Автовідтворення трейлерів</string>
-    <string name="audio_autoplay_trailers_sub">Автоматично відтворювати трейлери на сторінці опису після періоду бездіяльності</string>
-    <string name="audio_trailer_delay">Затримка трейлера</string>
     <string name="audio_section">Аудіо</string>
     <string name="audio_lang_default">За замовчуванням (з медіафайлу)</string>
     <string name="audio_lang_device">Мова пристрою</string>
@@ -705,8 +656,6 @@
     <string name="layout_cw_sort_default_desc">Сортувати всі елементи за датою</string>
     <string name="layout_cw_sort_streaming">Стиль стримінгу</string>
     <string name="layout_cw_sort_streaming_desc">Випущені спочатку, майбутні в кінці</string>
-    <string name="layout_trailer_button">Показувати кнопку трейлера</string>
-    <string name="layout_trailer_button_sub">Показувати кнопку трейлера на сторінці опису (тільки якщо він доступний).</string>
     <string name="layout_prefer_external_meta">Надавати перевагу метаданим зовнішнього адона</string>
     <string name="layout_prefer_external_meta_sub">Використовувати метадані із зовнішнього адона замість адона каталогу.</string>
     <string name="layout_show_full_release_date">Показувати повну дату виходу</string>
@@ -717,21 +666,10 @@
     <string name="layout_expand_poster_sub">Розгортати постер у фокусі після затримки.</string>
     <string name="layout_expand_delay">Затримка розгортання фону</string>
     <string name="layout_expand_delay_sub">Скільки чекати перед розгортанням картки у фокусі.</string>
-    <string name="layout_autoplay_trailer">Автовідтворення трейлера</string>
-    <string name="layout_autoplay_trailer_expanded">Автовідтворення трейлера в розгорнутій картці</string>
-    <string name="layout_autoplay_trailer_sub">Відтворювати прев\'ю трейлера для контенту у фокусі, якщо доступно.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Відтворювати трейлер всередині розгорнутого фону, якщо доступно.</string>
-    <string name="layout_trailer_muted">Відтворювати трейлер без звуку</string>
-    <string name="layout_trailer_muted_sub_preview">Вимкнути звук трейлера під час автовідтворення прев\'ю.</string>
-    <string name="layout_trailer_muted_sub_expanded">Вимкнути звук трейлера в розгорнутих картках.</string>
     <string name="layout_section_card_style">Картка постера</string>
     <string name="layout_section_card_style_desc">Налаштування ширини картки та радіуса кутів.</string>
     <string name="layout_open">Відкрити</string>
     <string name="layout_closed">Закрити</string>
-    <string name="layout_trailer_location">Розташування відтворення трейлера (Сучасний вигляд)</string>
-    <string name="layout_trailer_location_sub">Оберіть, де відтворюватиметься трейлер у Сучасному макеті.</string>
-    <string name="layout_trailer_expanded_card">Розгорнута картка</string>
-    <string name="layout_trailer_hero_media">Медіа головного блоку</string>
     <string name="layout_preset_compact">Компактний</string>
     <string name="layout_preset_dense">Щільний</string>
     <string name="layout_preset_standard">Стандартний</string>
@@ -797,38 +735,7 @@
     <string name="animeskip_invalid_client_id">Невірний Client ID</string>
     <string name="action_clear">Очистити</string>
 
-    <string name="tmdb_title">Збагачення через TMDB</string>
-    <string name="tmdb_subtitle">Оберіть, які поля метаданих повинні завантажуватися з TMDB</string>
-    <string name="tmdb_enable_title">Увімкнути збагачення TMDB</string>
-    <string name="tmdb_enable_subtitle">Використовувати TMDB як джерело метаданих для покращення даних адона</string>
-    <string name="tmdb_modern_home_title">Увімкнути на Сучасному головному екрані</string>
-    <string name="tmdb_modern_home_subtitle">Також застосовувати збагачення TMDB до головного блоку та карток у фокусі</string>
-    <string name="tmdb_enrich_continue_watching_title">Збагачувати розділ «Продовжити перегляд»</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Застосовувати збагачення TMDB до елементів розділу «Продовжити перегляд»</string>
-    <string name="tmdb_language_title">Мова</string>
-    <string name="tmdb_language_subtitle">Мова метаданих TMDB для назви, логотипу та увімкнених полів</string>
-    <string name="tmdb_artwork_title">Зображення</string>
-    <string name="tmdb_artwork_subtitle">Логотипи та фони з TMDB</string>
-    <string name="tmdb_basic_info_title">Базова інформація</string>
-    <string name="tmdb_basic_info_subtitle">Опис, жанри та рейтинг з TMDB</string>
-    <string name="tmdb_details_title">Деталі</string>
-    <string name="tmdb_details_subtitle">Тривалість, статус, країна та мова з TMDB</string>
-    <string name="tmdb_credits_title">Творці</string>
-    <string name="tmdb_credits_subtitle">Актори з фото, режисер та сценарист з TMDB</string>
-    <string name="tmdb_productions_title">Виробництво</string>
-    <string name="tmdb_productions_subtitle">Виробничі компанії з TMDB</string>
-    <string name="tmdb_networks_title">Телемережі</string>
-    <string name="tmdb_networks_subtitle">Мережі з логотипами з TMDB</string>
-    <string name="tmdb_episodes_title">Епізоди</string>
-    <string name="tmdb_episodes_subtitle">Назви епізодів, описи, прев\'ю та тривалість з TMDB</string>
-    <string name="tmdb_trailers_title">Трейлери</string>
-    <string name="tmdb_trailers_subtitle">Кандидати на трейлери з відео TMDB для розділу трейлерів на сторінці деталей</string>
-    <string name="tmdb_more_like_this_title">Схоже</string>
-    <string name="tmdb_more_like_this_subtitle">Фони рекомендацій TMDB на сторінці деталей</string>
-    <string name="tmdb_collections_title">Колекції</string>
-    <string name="tmdb_collections_subtitle">Колекції фільмів TMDB у порядку виходу</string>
 
-    <string name="tmdb_language_dialog_title">Мова TMDB</string>
 
     <string name="qr_login_device_auth_failed">Не вдалося аутентифікувати пристрій</string>
 
@@ -955,7 +862,6 @@
     <string name="stream_no_streams">Потоки не знайдено</string>
     <string name="stream_no_streams_hint">Спробуйте встановити більше адонів для пошуку потоків</string>
     <string name="stream_finding_source">Пошук джерела потоку</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Зовнішній</string>
     <string name="stream_player_picker_title">Який плеєр використовувати?</string>
     <string name="stream_player_internal">Вбудований</string>
@@ -1116,9 +1022,6 @@
     <string name="panel_failed_load_episodes">Не вдалося завантажити епізоди</string>
 
     <string name="pause_you_are_watching">Ви дивитесь</string>
-    <string name="pause_cast_label">У ролях</string>
-    <string name="pause_back_to_details">Назад до деталей</string>
-    <string name="pause_as_character">роль: %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Наступний епізод</string>
@@ -1243,12 +1146,6 @@
     <string name="profile_delete_btn">Видалити профіль</string>
     <string name="profile_saving">Збереження\u2026</string>
 
-    <string name="cast_detail_error">Щось пішло не так</string>
-    <string name="cast_detail_retry">Повторити</string>
-    <string name="cast_detail_filmography">Фільмографія</string>
-    <string name="cast_detail_born">Народився: %1$s</string>
-    <string name="cast_detail_born_died">Роки життя: %1$s — †%2$s</string>
-    <string name="cast_detail_age">вік %1$d</string>
 
     <string name="catalog_see_all_from">з %1$s</string>
     <string name="catalog_see_all_empty_title">Немає доступних елементів</string>
@@ -1259,10 +1156,6 @@
     <string name="layout_selection_continue">Продовжити</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Завантаження рейтингів епізоду...</string>
-    <string name="ratings_unavailable">Рейтинги епізоду недоступні.</string>
-    <string name="ratings_load_error">Не вдалося завантажити рейтинги епізоду.</string>
-    <string name="ratings_season_summary">Сезон %1$d - %2$d епізодів</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Навігатор</string>
@@ -1335,8 +1228,6 @@
 
     <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">С%1$d</string>
-    <string name="ratings_episode_label">Е%1$d</string>
 
     <string name="cd_play">Відтворити</string>
     <string name="cd_pause">Пауза</string>
@@ -1367,7 +1258,6 @@
     <string name="cd_preview">Попередній перегляд</string>
     <string name="cd_test">Тест</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Відкрити Навігатор</string>
     <string name="cd_voice_search">Голосовий пошук</string>
     <string name="cd_donation_qr">QR-код для донату</string>
@@ -1460,78 +1350,8 @@
     <string name="collections_editor_shape_wide">Широкий</string>
     <string name="collections_editor_shape_square">Квадрат</string>
     <string name="collections_editor_addon_missing">Адон не встановлено: %1$s</string>
-    <string name="collections_editor_add_tmdb_source">Додати джерело TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">Редагувати джерело TMDB</string>
-    <string name="collections_editor_tmdb_sources">Джерела TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">ID TMDB або URL</string>
-    <string name="collections_editor_tmdb_public_list">Публічний список TMDB</string>
-    <string name="collections_editor_tmdb_network_id">ID мережі</string>
-    <string name="collections_editor_tmdb_collection_id">ID колекції</string>
-    <string name="collections_editor_tmdb_company_search">Назва, ID або URL студії</string>
-    <string name="collections_editor_tmdb_display_title">Назва для відображення</string>
-    <string name="collections_editor_tmdb_title_optional">Назва (необов\'язково)</string>
-    <string name="collections_editor_tmdb_search">Пошук</string>
     <string name="collections_editor_add_source">Додати джерело</string>
     <string name="collections_editor_save_source">Зберегти джерело</string>
-    <string name="collections_editor_tmdb_collection">Колекція TMDB</string>
-    <string name="collections_editor_tmdb_default_list">Список TMDB</string>
-    <string name="collections_editor_tmdb_default_production">Виробництво TMDB</string>
-    <string name="collections_editor_tmdb_default_network">Мережа TMDB</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB Discover</string>
-    <string name="collections_editor_tmdb_movie_collection">Колекція фільмів TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">Пресети</string>
-    <string name="collections_editor_tmdb_mode_public_list">Публічний список</string>
-    <string name="collections_editor_tmdb_mode_production">Виробництво</string>
-    <string name="collections_editor_tmdb_mode_network">Мережа</string>
-    <string name="collections_editor_tmdb_mode_person">Персона</string>
-    <string name="collections_editor_tmdb_mode_director">Режисер</string>
-    <string name="collections_editor_tmdb_mode_custom">Користувацький</string>
-    <string name="collections_editor_tmdb_person_credits">Фільмографія персони</string>
-    <string name="collections_editor_tmdb_director_credits">Фільмографія режисера</string>
-    <string name="collections_editor_tmdb_company_fallback">Компанія TMDB %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Оберіть готове джерело. Після додавання його можна змінити або видалити.</string>
-    <string name="collections_editor_tmdb_help_list">Вставте публічний URL списку TMDB або тільки число з URL.</string>
-    <string name="collections_editor_tmdb_help_production">Знайдіть за назвою студії або вставте ID/URL компанії TMDB.</string>
-    <string name="collections_editor_tmdb_help_network">Введіть ID мережі. Поширені мережі доступні в пресетах і швидких фільтрах.</string>
-    <string name="collections_editor_tmdb_help_collection">Знайдіть назву кінематографічної колекції або вставте її ID з TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Введіть ID персони TMDB або URL для створення рядка з акторських робіт.</string>
-    <string name="collections_editor_tmdb_help_director">Введіть ID персони TMDB або URL для створення рядка з режисерських робіт.</string>
-    <string name="collections_editor_tmdb_help_discover">Створіть живий рядок TMDB з фільтрами. Залиште поля порожніми, якщо фільтр не потрібен.</string>
-    <string name="collections_editor_tmdb_search_helper">Приклади: Marvel Studios, 420 або https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Приклад: Колекція Зоряних воєн, Колекція Гаррі Поттера або URL колекції.</string>
-    <string name="collections_editor_tmdb_network_helper">Приклади ID: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Приклад: https://www.themoviedb.org/list/8504994 або 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">ID персони</string>
-    <string name="collections_editor_tmdb_person_helper">Приклад: https://www.themoviedb.org/person/31-tom-hanks або 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Відображається як назва рядка/вкладки. Якщо порожньо, Nuvio створить назву з джерела.</string>
-    <string name="collections_editor_tmdb_quick_genres">Швидкі жанри</string>
-    <string name="collections_editor_tmdb_quick_languages">Швидкі мови</string>
-    <string name="collections_editor_tmdb_quick_countries">Швидкі країни</string>
-    <string name="collections_editor_tmdb_quick_keywords">Швидкі ключові слова</string>
-    <string name="collections_editor_tmdb_quick_companies">Швидкі студії</string>
-    <string name="collections_editor_tmdb_quick_networks">Швидкі мережі</string>
-    <string name="collections_editor_tmdb_genres">ID жанрів</string>
-    <string name="collections_editor_tmdb_genres_helper">Використовуйте номери жанрів TMDB. Коми — AND, вертикальна риска — OR.</string>
-    <string name="collections_editor_tmdb_date_from">Дата виходу від</string>
-    <string name="collections_editor_tmdb_date_to">Дата виходу до</string>
-    <string name="collections_editor_tmdb_date_helper">Використовуйте формат РРРР-ММ-ДД, наприклад 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Мінімальний рейтинг</string>
-    <string name="collections_editor_tmdb_rating_max">Максимальний рейтинг</string>
-    <string name="collections_editor_tmdb_rating_helper">Рейтинг TMDB від 0 до 10. Приклад: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Мінімальна кількість голосів</string>
-    <string name="collections_editor_tmdb_votes_helper">Використовуйте, щоб уникнути маловідомі назви. Приклад: 100.</string>
-    <string name="collections_editor_tmdb_language">Оригінальна мова</string>
-    <string name="collections_editor_tmdb_language_helper">Використовуйте двобуквені коди мови, наприклад en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Країна походження</string>
-    <string name="collections_editor_tmdb_country_helper">Використовуйте двобуквені коди країн, наприклад US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">ID ключових слів</string>
-    <string name="collections_editor_tmdb_keywords_helper">Використовуйте номери ключових слів TMDB. Швидкі чипи заповнюють приклади.</string>
-    <string name="collections_editor_tmdb_companies">ID компаній</string>
-    <string name="collections_editor_tmdb_companies_helper">Використовуйте ID студій/компаній. Швидкі чипи заповнюють приклади.</string>
-    <string name="collections_editor_tmdb_networks">ID мереж</string>
-    <string name="collections_editor_tmdb_networks_helper">Тільки для серіалів. Використовуйте ID мереж: Netflix 213, HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Рік</string>
-    <string name="collections_editor_tmdb_year_helper">Використовуйте чотиризначний рік, наприклад 2024.</string>
     <string name="collections_editor_sort_original">Вихідний</string>
     <string name="collections_editor_sort_list_order">Порядок у списку</string>
     <string name="collections_editor_sort_recently_added">Нещодавно додані</string>
@@ -1540,24 +1360,7 @@
     <string name="collections_editor_sort_votes">За голосами</string>
     <string name="collections_editor_direction_asc_short">За зрост.</string>
     <string name="collections_editor_direction_desc_short">За спад.</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Введіть коректний ID або URL TMDB</string>
-    <string name="collections_editor_error_load_tmdb_source">Не вдалося завантажити джерело TMDB</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 або 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 для колекції Зоряних воєн</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 або URL компанії</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 для Netflix, 49 для HBO, 2739 для Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 для Tom Hanks або URL персони</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Англійська</string>
     <string name="collections_editor_language_korean">Корейська</string>
     <string name="collections_editor_language_japanese">Японська</string>
@@ -1602,17 +1405,7 @@
     <string name="collection_editor_folder_count_other">%1$d елементів</string>
     <string name="collections_editor_delete_folder_title">Видалити папку?</string>
     <string name="collections_editor_delete_folder_subtitle">Це безповоротно видалить \"%1$s\" та її вміст.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel Movies, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Найкращі бойовики, Корейські дорами, Аніме 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Фільми з Tom Hanks, Улюблені актори</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Фільми Christopher Nolan, Улюблені режисери</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 для супергероїв</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 для Marvel Studios</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 для Netflix</string>
     <string name="folder_detail_not_found">Папку не знайдено</string>
-    <string name="cast_error_load_details_for">Не вдалося завантажити деталі для %1$s</string>
-    <string name="tmdb_entity_error_load_named">Не вдалося завантажити %1$s</string>
-    <string name="tmdb_entity_error_load">Не вдалося завантажити об\'єкт TMDB</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Каталог</string>
@@ -1631,18 +1424,6 @@
     <string name="collections_editor_emoji_category_flags">Прапори</string>
     <string name="collections_editor_emoji_category_symbols">Символи</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 для Netflix, 49 для HBO, 2739 для Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 для колекції Зоряних воєн</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 або URL компанії</string>
-    <string name="collections_editor_tmdb_genre_action">Бойовик</string>
-    <string name="collections_editor_tmdb_genre_adventure">Пригоди</string>
-    <string name="collections_editor_tmdb_genre_animation">Мультфільм</string>
-    <string name="collections_editor_tmdb_genre_comedy">Комедія</string>
-    <string name="collections_editor_tmdb_genre_horror">Жахи</string>
-    <string name="collections_editor_tmdb_genre_scifi">Фантастика</string>
-    <string name="collections_editor_tmdb_genre_drama">Драма</string>
-    <string name="collections_editor_tmdb_genre_crime">Кримінал</string>
-    <string name="collections_editor_tmdb_genre_reality">Реаліті</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Будь-яке 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -1698,7 +1479,6 @@
     <string name="collections_import_error_invalid_tile_shape">Колекція \"%1$s\", папка \"%2$s\": невірний tileShape \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Колекція \"%1$s\", папка \"%2$s\", джерело %3$d: невірний формат</string>
     <string name="collections_import_error_source_required_fields">Колекція \"%1$s\", папка \"%2$s\", джерело %3$d: відсутні обов\'язкові поля</string>
-    <string name="collections_import_error_missing_tmdb_type">Колекція \"%1$s\", папка \"%2$s\", джерело %3$d: відсутній тип джерела TMDB</string>
     <string name="collections_import_error_json_parse">Помилка розбору JSON: %1$s</string>
 
     <!-- Library messages -->
@@ -1738,9 +1518,6 @@
     <string name="stream_embedded_fallback_name">Вбудований потік</string>
     <string name="stream_quality_unknown">Невідомо</string>
     <string name="stream_addon_unknown">Невідомо</string>
-    <string name="tmdb_unknown_entity">Невідомо</string>
-    <string name="web_tmdb_company_fallback">Компанія TMDB %1$d</string>
-    <string name="web_tmdb_collection_fallback">Колекція TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Невірне тіло запиту</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -1954,6 +1731,4 @@
     <string name="unit_speed_mb_s">%1$s МБ/с</string>
     <string name="playback_estimated_memory_usage">Орієнтовне використання пам’яті: %1$d / %2$d МБ</string>
     <string name="profile_default_name">Профіль %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">Колекція TMDB %1$d</string>
 </resources>

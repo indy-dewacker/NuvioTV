@@ -91,7 +91,6 @@
     <string name="web_import_error_invalid_tile_shape">தொகுப்பு \"{collection}\", கோப்புறை \"{folder}\": தவறான tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">தொகுப்பு \"{collection}\", கோப்புறை \"{folder}\", மூலம் {index}: தவறான வடிவம்</string>
     <string name="web_import_error_source_missing_addon_fields">தொகுப்பு \"{collection}\", கோப்புறை \"{folder}\", மூலம் {index}: தேவையான புலங்கள் இல்லை (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">தொகுப்பு \"{collection}\", கோப்புறை \"{folder}\", மூலம் {index}: TMDB source type இல்லை</string>
     <string name="web_import_success">{count} தொகுப்பு(கள்) இறக்குமதி செய்யப்பட்டன. சரிபார்த்து மாற்றங்களை சேமிக்கவும்.</string>
     <string name="web_import_invalid_json">தவறான JSON</string>
 
@@ -168,9 +167,6 @@
     <string name="hero_remove_from_library">நூலகத்திலிருந்து நீக்கு</string>
     <string name="hero_mark_watched">பார்த்ததாக குறி</string>
     <string name="hero_mark_unwatched">பார்க்காததாக குறி</string>
-    <string name="hero_play_trailer">ட்ரெய்லர் இயக்கு</string>
-    <string name="hero_press_back_trailer">ட்ரெய்லரிலிருந்து வெளியேற பின் அழுத்தவும்</string>
-    <string name="cd_rating">மதிப்பீடு</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">சீசன் %1$d</string>
@@ -210,44 +206,6 @@
     <string name="detail_btn_play_episode">இயக்கு S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">தொடர்க S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">அடுத்து S%1$d E%2$d</string>
-    <string name="detail_tab_cast">உருவாக்கியவர் மற்றும் நடிகர்கள்</string>
-    <string name="cast_role_creator">உருவாக்கியவர்</string>
-    <string name="cast_role_director">இயக்குனர்</string>
-    <string name="cast_role_writer">எழுத்தாளர்</string>
-    <string name="detail_tab_ratings">மதிப்பீடுகள்</string>
-    <string name="detail_tab_more_like_this">இதை போன்றவை</string>
-    <string name="detail_tab_trailer">ட்ரெய்லர்</string>
-    <string name="detail_more_like_this_powered_by_tmdb">TMDB வழங்கியது</string>
-    <string name="detail_section_network">நெட்வொர்க்</string>
-    <string name="detail_section_production">தயாரிப்பு</string>
-    <string name="detail_trailer_loading">ட்ரெய்லர் ஏற்றப்படுகிறது...</string>
-    <string name="detail_trailer_error">ட்ரெய்லரை இப்போது ஏற்ற முடியவில்லை.</string>
-    <string name="tmdb_entity_kind_company">தயாரிப்பு நிறுவனம்</string>
-    <string name="tmdb_entity_kind_network">நெட்வொர்க்</string>
-    <string name="tmdb_entity_rail_popular">பிரபலமானவை</string>
-    <string name="tmdb_entity_rail_top_rated">அதிக மதிப்பீடு</string>
-    <string name="tmdb_entity_rail_recent">சமீபத்திய</string>
-    <string name="tmdb_entity_rail_most_voted">அதிக வாக்குகள்</string>
-    <string name="collections_editor_tmdb_watch_region">பார்க்கும் பகுதி</string>
-    <string name="collections_editor_tmdb_watch_region_helper">தலைப்பு கிடைக்கும் ISO 3166-1 நாடு குறியீடு. உதாரணம்: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">விரைவு பார்க்கும் பகுதிகள்</string>
-    <string name="collections_editor_tmdb_watch_providers">பார்க்கும் வழங்குநர் ஐடிகள்</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">TMDB வழங்குநர் ஐடிகளை பயன்படுத்தவும். AND க்கு கமா, OR க்கு பைப் பயன்படுத்தவும்.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">விரைவு வழங்குநர்கள்</string>
-    <string name="tmdb_error_load_source">TMDB மூலத்தை ஏற்ற முடியவில்லை</string>
-    <string name="tmdb_error_list_not_found">TMDB பட்டியல் கிடைக்கவில்லை</string>
-    <string name="tmdb_error_collection_not_found">TMDB தொகுப்பு கிடைக்கவில்லை</string>
-    <string name="tmdb_error_company_not_found">TMDB நிறுவனம் கிடைக்கவில்லை</string>
-    <string name="tmdb_error_network_not_found">TMDB நெட்வொர்க் கிடைக்கவில்லை</string>
-    <string name="tmdb_error_person_not_found">TMDB நபர் கிடைக்கவில்லை</string>
-    <string name="tmdb_error_missing_list_id">TMDB பட்டியல் ஐடி இல்லை</string>
-    <string name="tmdb_error_missing_collection_id">TMDB தொகுப்பு ஐடி இல்லை</string>
-    <string name="tmdb_error_missing_person_id">TMDB நபர் ஐடி இல்லை</string>
-    <string name="tmdb_error_person_credits_not_found">TMDB நபர் கிரெடிட்ஸ் கிடைக்கவில்லை</string>
-    <string name="tmdb_error_discover_no_data">TMDB கண்டறிதலில் தரவு இல்லை</string>
-    <string name="tmdb_entity_empty_title">தலைப்புகள் இல்லை</string>
-    <string name="tmdb_entity_empty_subtitle">இந்த தேர்வுக்கு TMDB இல் உலாவக்கூடிய தலைப்புகள் இல்லை.</string>
     <string name="episodes_unavailable">கிடைக்கவில்லை</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">முடிந்தது</string>
@@ -322,8 +280,6 @@
     <string name="licenses_attributions_section_playback">ஆண்ட்ராய்டு இயக்க உரிமங்கள்</string>
     <string name="licenses_attributions_nuvio_title">நுவியோ டிவி</string>
     <string name="licenses_attributions_nuvio_body">மூலக் குறியீடு மற்றும் உரிம நிபந்தனைகள் திட்ட களஞ்சியத்தில் கிடைக்கின்றன. GNU பொது உரிமம் v3.0 கீழ் வழங்கப்படுகிறது.</string>
-    <string name="licenses_attributions_tmdb_title">தி மூவி டேட்டாபேஸ் (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">நுவியோ திரைப்படம் மற்றும் டிவி தகவல்கள், கலைப்படங்கள், முன்னோட்டங்கள், நடிகர்கள், தயாரிப்பு விவரங்கள், தொகுப்புகள் மற்றும் பரிந்துரைகளுக்காக TMDB API-ஐ பயன்படுத்துகிறது. இந்த தயாரிப்பு TMDB API-ஐ பயன்படுத்தினாலும் TMDB ஆதரவு அல்லது சான்றளிப்பு பெறவில்லை.</string>
     <string name="licenses_attributions_introdb_title">இன்ட்ரோடிபி</string>
     <string name="licenses_attributions_introdb_body">நுவியோ தொடக்க பகுதி, சுருக்கம், கிரெடிட்ஸ் மற்றும் முன்காட்சி நேரங்களுக்காக IntroDB API-ஐ பயன்படுத்துகிறது.</string>
     <string name="licenses_attributions_imdb_title">IMDb வணிகமற்ற தரவுத்தொகுப்புகள்</string>
@@ -408,7 +364,6 @@
     <string name="advanced_remember_last_profile_subtitle">தொடக்கத்தில் கடைசியாக தேர்ந்தெடுத்த புரொஃபைலை நினைவில் வைத்திரு</string>
     <string name="settings_debug">பிழைத்திருத்தம்</string>
     <string name="settings_integrations_section">ஒருங்கிணைப்புகள்</string>
-    <string name="settings_tmdb_subtitle">மெட்டாடேட்டா மேம்பாட்டு கட்டுப்பாடுகள்</string>
     <string name="settings_animeskip_subtitle">அனிமே தொடக்கம்/முடிவு தவிர்ப்பு நேரங்கள்</string>
 
     <!-- PlaybackSettingsScreen -->
@@ -476,10 +431,6 @@
     <string name="playback_engine_mvplayer_desc">Nuvio OSD கட்டுப்பாடுகளுடன் libmpv பயன்படுத்துகிறது. சோதனை நிலையில் உள்ளது.</string>
 
         <!-- PlaybackAudioSettings -->
-    <string name="audio_trailer_section">ட்ரெய்லர்</string>
-    <string name="audio_autoplay_trailers">தானியங்கு ட்ரெய்லர் இயக்கம்</string>
-    <string name="audio_autoplay_trailers_sub">செயலற்ற நிலையில் சில நேரம் கழித்து விவரத் திரையில் ட்ரெய்லர்களை தானாக இயக்கவும்</string>
-    <string name="audio_trailer_delay">ட்ரெய்லர் தாமதம்</string>
     <string name="audio_section">ஒலி</string>
     <string name="audio_lang_default">இயல்புநிலை (மீடியா கோப்பு)</string>
     <string name="audio_lang_device">சாதன மொழி</string>
@@ -660,8 +611,6 @@
     <string name="layout_cw_sort_default_desc">அனைத்து உருப்படிகளையும் சமீபத்தியதன் அடிப்படையில் வரிசைப்படுத்து</string>
     <string name="layout_cw_sort_streaming">ஒளிபரப்பு நடை</string>
     <string name="layout_cw_sort_streaming_desc">வெளியானவை முதலில், வரவிருப்பவை இறுதியில்</string>
-    <string name="layout_trailer_button">டிரெய்லர் பொத்தானை காட்டு</string>
-    <string name="layout_trailer_button_sub">விவரப் பக்கத்தில் டிரெய்லர் பொத்தானை காட்டு (டிரெய்லர் கிடைத்தால் மட்டும்).</string>
     <string name="layout_prefer_external_meta">வெளிப்புற அடானிலிருந்து மேட்டா தரவை விரும்பு</string>
     <string name="layout_prefer_external_meta_sub">கேட்டலாக் அடானுக்கு பதிலாக வெளிப்புற அடானிலிருந்து மேட்டாடேட்டாவை பயன்படுத்து.</string>
     <string name="layout_show_full_release_date">முழு வெளியீட்டு தேதியை காட்டு</string>
@@ -672,21 +621,10 @@
     <string name="layout_expand_poster_sub">செயலற்ற தாமதத்திற்குப் பிறகு கவனிக்கப்பட்ட போஸ்டரை விரிவாக்கு.</string>
     <string name="layout_expand_delay">பின்னணி விரிவாக்க தாமதம்</string>
     <string name="layout_expand_delay_sub">கவனிக்கப்பட்ட அட்டைகளை விரிவாக்குவதற்கு முன் எவ்வளவு நேரம் காத்திருக்க வேண்டும்.</string>
-    <string name="layout_autoplay_trailer">தானியங்கி டிரெய்லர் இயக்கம்</string>
-    <string name="layout_autoplay_trailer_expanded">விரிவாக்கப்பட்ட அட்டையில் தானியங்கி டிரெய்லர் இயக்கம்</string>
-    <string name="layout_autoplay_trailer_sub">கிடைத்தால் கவனிக்கப்பட்ட உள்ளடக்கத்திற்கான டிரெய்லர் முன்னோட்டத்தை இயக்கு.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">கிடைத்தால் விரிவாக்கப்பட்ட பின்னணிக்குள் டிரெய்லரை இயக்கு.</string>
-    <string name="layout_trailer_muted">ஒலியின்றி டிரெய்லரை இயக்கு</string>
-    <string name="layout_trailer_muted_sub_preview">தானியங்கி முன்னோட்டத்தின் போது டிரெய்லர் ஒலியை அமைதிப்படுத்து.</string>
-    <string name="layout_trailer_muted_sub_expanded">விரிவாக்கப்பட்ட அட்டைகளில் டிரெய்லர் ஒலியை அமைதிப்படுத்து.</string>
     <string name="layout_section_card_style">போஸ்டர் அட்டை</string>
     <string name="layout_section_card_style_desc">அட்டையின் அகலம் மற்றும் மூலை வளைவை அமை.</string>
     <string name="layout_open">திறந்த</string>
     <string name="layout_closed">மூடிய</string>
-    <string name="layout_trailer_location">நவீன டிரெய்லர் இயக்க இடம்</string>
-    <string name="layout_trailer_location_sub">நவீன முகப்பில் டிரெய்லர் முன்னோட்டம் எங்கு இயக்கப்பட வேண்டும் என்பதை தேர்வு செய்.</string>
-    <string name="layout_trailer_expanded_card">விரிவாக்கப்பட்ட அட்டை</string>
-    <string name="layout_trailer_hero_media">முக்கிய ஊடகம்</string>
     <string name="layout_preset_compact">சுருக்கமான</string>
     <string name="layout_preset_dense">அடர்த்தியான</string>
     <string name="layout_preset_standard">தரநிலை</string>
@@ -719,38 +657,7 @@
     <string name="action_clear">அழி</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_title">டிஎம்டிபி மேம்படுத்தல்</string>
-    <string name="tmdb_subtitle">எந்த மேட்டாடேட்டா புலங்கள் டிஎம்டிபியிலிருந்து வர வேண்டும் என்பதை தேர்வு செய்</string>
-    <string name="tmdb_enable_title">டிஎம்டிபி மேம்படுத்தலை இயக்கு</string>
-    <string name="tmdb_enable_subtitle">அடான் தரவை மேம்படுத்த டிஎம்டிபியை மேட்டாடேட்டா மூலமாக பயன்படுத்து</string>
-    <string name="tmdb_modern_home_title">நவீன முகப்பில் இயக்கு</string>
-    <string name="tmdb_modern_home_subtitle">நவீன முகப்பு முக்கியப்பகுதி மற்றும் கவனிக்கப்பட்ட அட்டைகளிலும் டிஎம்டிபி மேம்படுத்தலை பயன்படுத்து</string>
-    <string name="tmdb_enrich_continue_watching_title">தொடர்ந்து பார்ப்பதை மேம்படுத்து</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">தொடர்ந்து பார்ப்பது உருப்படிகளுக்கு டிஎம்டிபி மேம்படுத்தலை பயன்படுத்து</string>
-    <string name="tmdb_language_title">மொழி</string>
-    <string name="tmdb_language_subtitle">தலைப்பு, சின்னம் மற்றும் இயங்கும் புலங்களுக்கு டிஎம்டிபி மேட்டாடேட்டா மொழி</string>
-    <string name="tmdb_artwork_title">கலைப்படங்கள்</string>
-    <string name="tmdb_artwork_subtitle">டிஎம்டிபியிலிருந்து சின்னம் மற்றும் பின்னணிப் படங்கள்</string>
-    <string name="tmdb_basic_info_title">அடிப்படை தகவல்</string>
-    <string name="tmdb_basic_info_subtitle">விளக்கம், வகைகள் மற்றும் மதிப்பீடு டிஎம்டிபியிலிருந்து</string>
-    <string name="tmdb_details_title">விவரங்கள்</string>
-    <string name="tmdb_details_subtitle">இயக்க நேரம், நிலை, நாடு மற்றும் மொழி டிஎம்டிபியிலிருந்து</string>
-    <string name="tmdb_credits_title">பங்களிப்புகள்</string>
-    <string name="tmdb_credits_subtitle">புகைப்படங்களுடன் நடிகர்கள், இயக்குநர் மற்றும் எழுத்தாளர் டிஎம்டிபியிலிருந்து</string>
-    <string name="tmdb_productions_title">தயாரிப்புகள்</string>
-    <string name="tmdb_productions_subtitle">டிஎம்டிபியிலிருந்து தயாரிப்பு நிறுவனங்கள்</string>
-    <string name="tmdb_networks_title">வலையமைப்புகள்</string>
-    <string name="tmdb_networks_subtitle">டிஎம்டிபியிலிருந்து சின்னங்களுடன் வலையமைப்புகள்</string>
-    <string name="tmdb_episodes_title">அத்தியாயங்கள்</string>
-    <string name="tmdb_episodes_subtitle">அத்தியாய தலைப்புகள், சுருக்கங்கள், சிறுபடங்கள் மற்றும் இயக்க நேரம் டிஎம்டிபியிலிருந்து</string>
-    <string name="tmdb_trailers_title">டிரெய்லர்கள்</string>
-    <string name="tmdb_trailers_subtitle">விவர டிரெய்லர் பகுதிக்கான டிஎம்டிபி காணொளிகளிலிருந்து டிரெய்லர் தேர்வுகள்</string>
-    <string name="tmdb_more_like_this_title">இதைப் போன்ற மேலும்</string>
-    <string name="tmdb_more_like_this_subtitle">விவரப் பக்கத்தில் டிஎம்டிபி பரிந்துரை பின்னணிகள்</string>
-    <string name="tmdb_collections_title">தொகுப்புகள்</string>
-    <string name="tmdb_collections_subtitle">வெளியீட்டு வரிசையில் டிஎம்டிபி திரைப்பட தொகுப்புகள்</string>
 
-    <string name="tmdb_language_dialog_title">டிஎம்டிபி மொழி</string>
 
     <string name="qr_login_device_auth_failed">சாதனத்தை அங்கீகரிக்க முடியவில்லை</string>
 
@@ -875,7 +782,6 @@
     <string name="stream_no_streams">ஸ்ட்ரீம்கள் எதுவும் கிடைக்கவில்லை</string>
     <string name="stream_no_streams_hint">ஸ்ட்ரீம்களை கண்டுபிடிக்க மேலும் ஆடான்களை நிறுவ முயற்சிக்கவும்</string>
     <string name="stream_finding_source">ஸ்ட்ரீம் மூலத்தை கண்டுபிடிக்கிறது</string>
-    <string name="stream_type_youtube">யூடியூப்</string>
     <string name="stream_type_external">வெளிப்புறம்</string>
     <string name="stream_player_picker_title">எந்த பிளேயர் பயன்படுத்தப்பட வேண்டும்?</string>
     <string name="stream_player_internal">உள்ளமைவு</string>
@@ -1034,9 +940,6 @@
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">நீங்கள் பார்க்கிறது</string>
-    <string name="pause_cast_label">நடிகர்கள்</string>
-    <string name="pause_back_to_details">விவரங்களுக்கு திரும்பு</string>
-    <string name="pause_as_character">%1$s ஆக</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">அடுத்த எபிசோடு</string>
@@ -1165,12 +1068,6 @@
     <string name="profile_saving">சேமிக்கப்படுகிறது\u2026</string>
 
     <!-- CastDetailScreen -->
-    <string name="cast_detail_error">ஏதோ தவறு ஏற்பட்டது</string>
-    <string name="cast_detail_retry">மீண்டும் முயற்சி</string>
-    <string name="cast_detail_filmography">திரைப்பட பட்டியல்</string>
-    <string name="cast_detail_born">பிறப்பு: %1$s</string>
-    <string name="cast_detail_born_died">பிறப்பு: %1$s — †%2$s</string>
-    <string name="cast_detail_age">வயது %1$d</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">%1$s இலிருந்து</string>
@@ -1185,10 +1082,6 @@
     <!-- UpdatePromptDialog -->
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">எபிசோட் மதிப்பீடுகள் ஏற்றப்படுகின்றன...</string>
-    <string name="ratings_unavailable">எபிசோட் மதிப்பீடுகள் கிடைக்கவில்லை.</string>
-    <string name="ratings_load_error">எபிசோட் மதிப்பீடுகளை ஏற்ற முடியவில்லை.</string>
-    <string name="ratings_season_summary">சீசன் %1$d - %2$d எபிசோட்கள்</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">கண்டறிதல்</string>
@@ -1281,8 +1174,6 @@
     <string name="stream_episode_label">S%1$d E%2$d</string>
 
     <!-- Episode ratings -->
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <!-- Content descriptions -->
     <string name="cd_play">இயக்கு</string>
@@ -1314,7 +1205,6 @@
     <string name="cd_preview">முன்னோட்டம்</string>
     <string name="cd_test">சோதனை</string>
     <string name="cd_nuvio_logo">நுவியோடிவி</string>
-    <string name="cd_imdb">ஐஎம்டிபி</string>
     <string name="cd_open_discover">டிஸ்கவரை திற</string>
     <string name="cd_voice_search">குரல் தேடல்</string>
     <string name="cd_donation_qr">நன்கொடை க்யூஆர் குறியீடு</string>
@@ -1408,78 +1298,8 @@
     <string name="collections_editor_shape_wide">அகலம்</string>
     <string name="collections_editor_shape_square">சதுரம்</string>
     <string name="collections_editor_addon_missing">அடான் நிறுவப்படவில்லை: %1$s</string>
-    <string name="collections_editor_add_tmdb_source">டிஎம்டிபி மூலம் சேர்</string>
-    <string name="collections_editor_edit_tmdb_source">டிஎம்டிபி மூலத்தைத் திருத்து</string>
-    <string name="collections_editor_tmdb_sources">டிஎம்டிபி மூலங்கள்</string>
-    <string name="collections_editor_tmdb_id_or_url">டிஎம்டிபி ஐடி அல்லது யுஆர்எல்</string>
-    <string name="collections_editor_tmdb_public_list">பொது டிஎம்டிபி பட்டியல்</string>
-    <string name="collections_editor_tmdb_network_id">நெட்வொர்க் ஐடி</string>
-    <string name="collections_editor_tmdb_collection_id">தொகுப்பு ஐடி</string>
-    <string name="collections_editor_tmdb_company_search">தயாரிப்பு நிறுவனம் பெயர், ஐடி, அல்லது யுஆர்எல்</string>
-    <string name="collections_editor_tmdb_display_title">காட்சி தலைப்பு</string>
-    <string name="collections_editor_tmdb_title_optional">தலைப்பு (விருப்பம்)</string>
-    <string name="collections_editor_tmdb_search">தேடு</string>
     <string name="collections_editor_add_source">மூலம் சேர்</string>
     <string name="collections_editor_save_source">மூலத்தை சேமி</string>
-    <string name="collections_editor_tmdb_collection">டிஎம்டிபி தொகுப்பு</string>
-    <string name="collections_editor_tmdb_default_list">டிஎம்டிபி பட்டியல்</string>
-    <string name="collections_editor_tmdb_default_production">டிஎம்டிபி தயாரிப்பு</string>
-    <string name="collections_editor_tmdb_default_network">டிஎம்டிபி நெட்வொர்க்</string>
-    <string name="collections_editor_tmdb_default_discover">டிஎம்டிபி டிஸ்கவர்</string>
-    <string name="collections_editor_tmdb_movie_collection">டிஎம்டிபி திரைப்பட தொகுப்பு</string>
-    <string name="collections_editor_tmdb_mode_presets">முன்னமைப்புகள்</string>
-    <string name="collections_editor_tmdb_mode_public_list">பொது பட்டியல்</string>
-    <string name="collections_editor_tmdb_mode_production">தயாரிப்பு</string>
-    <string name="collections_editor_tmdb_mode_network">நெட்வொர்க்</string>
-    <string name="collections_editor_tmdb_mode_person">நபர்</string>
-    <string name="collections_editor_tmdb_mode_director">இயக்குநர்</string>
-    <string name="collections_editor_tmdb_mode_custom">தனிப்பயன்</string>
-    <string name="collections_editor_tmdb_person_credits">நபர் கிரெடிட்ஸ்</string>
-    <string name="collections_editor_tmdb_director_credits">இயக்குநர் கிரெடிட்ஸ்</string>
-    <string name="collections_editor_tmdb_company_fallback">டிஎம்டிபி நிறுவனம் %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">தயாரான மூலத்தைத் தேர்ந்தெடுக்கவும். சேர்த்த பிறகு திருத்தவோ நீக்கவோலாம்.</string>
-    <string name="collections_editor_tmdb_help_list">பொது டிஎம்டிபி பட்டியல் யுஆர்எல் அல்லது அதிலுள்ள எண்ணை மட்டும் ஒட்டுங்கள்.</string>
-    <string name="collections_editor_tmdb_help_production">ஸ்டுடியோ பெயரால் தேடுங்கள், அல்லது டிஎம்டிபி நிறுவனம் ஐடி/யுஆர்எல் ஒட்டி நேரடியாக சேர்.</string>
-    <string name="collections_editor_tmdb_help_network">நெட்வொர்க் ஐடி உள்ளிடுங்கள். பொதுவான நெட்வொர்க்குகள் முன்னமைப்புகள் மற்றும் விரைவு வடிகட்டிகளில் உள்ளன.</string>
-    <string name="collections_editor_tmdb_help_collection">திரைப்பட தொகுப்பு பெயரைத் தேடுங்கள் அல்லது டிஎம்டிபி தொகுப்பு ஐடியை ஒட்டுங்கள்.</string>
-    <string name="collections_editor_tmdb_help_person">நடிப்பு கிரெடிட்ஸிலிருந்து வரிசை உருவாக்க டிஎம்டிபி நபர் ஐடி அல்லது யுஆர்எல் உள்ளிடுங்கள்.</string>
-    <string name="collections_editor_tmdb_help_director">இயக்குநர் கிரெடிட்ஸிலிருந்து வரிசை உருவாக்க டிஎம்டிபி நபர் ஐடி அல்லது யுஆர்எல் உள்ளிடுங்கள்.</string>
-    <string name="collections_editor_tmdb_help_discover">விருப்ப வடிகட்டிகளுடன் நேரடி டிஎம்டிபி வரிசை உருவாக்குங்கள். தேவையில்லாத புலங்களை காலியாக விடுங்கள்.</string>
-    <string name="collections_editor_tmdb_search_helper">எடுத்துக்காட்டுகள்: மார்வெல் ஸ்டுடியோஸ், 420, அல்லது https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">எடுத்துக்காட்டு: ஸ்டார் வார்ஸ் தொகுப்பு, ஹாரி பாட்டர் தொகுப்பு, அல்லது தொகுப்பு யுஆர்எல்.</string>
-    <string name="collections_editor_tmdb_network_helper">எடுத்துக்காட்டு ஐடிகள்: நெட்ப்ளிக்ஸ் 213, எச்பிஓ 49, டிஸ்னி+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">எடுத்துக்காட்டு: https://www.themoviedb.org/list/8504994 அல்லது 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">நபர் ஐடி</string>
-    <string name="collections_editor_tmdb_person_helper">எடுத்துக்காட்டு: https://www.themoviedb.org/person/31-tom-hanks அல்லது 31.</string>
-    <string name="collections_editor_tmdb_title_helper">இது வரிசை/தாவல் பெயராக காட்டப்படும். காலியாக இருந்தால், நுவியோ மூலத்திலிருந்து ஒன்றை உருவாக்கும்.</string>
-    <string name="collections_editor_tmdb_quick_genres">விரைவு வகைகள்</string>
-    <string name="collections_editor_tmdb_quick_languages">விரைவு மொழிகள்</string>
-    <string name="collections_editor_tmdb_quick_countries">விரைவு நாடுகள்</string>
-    <string name="collections_editor_tmdb_quick_keywords">விரைவு முக்கியச்சொற்கள்</string>
-    <string name="collections_editor_tmdb_quick_companies">விரைவு ஸ்டுடியோக்கள்</string>
-    <string name="collections_editor_tmdb_quick_networks">விரைவு நெட்வொர்க்குகள்</string>
-    <string name="collections_editor_tmdb_genres">வகை ஐடிகள்</string>
-    <string name="collections_editor_tmdb_genres_helper">டிஎம்டிபி வகை எண்களைப் பயன்படுத்துங்கள். பலவற்றை AND க்கு கமாவாலும், OR க்கு பைப் குறியாலும் பிரிக்கவும்.</string>
-    <string name="collections_editor_tmdb_date_from">வெளியீடு அல்லது ஒளிபரப்பு தேதி முதல்</string>
-    <string name="collections_editor_tmdb_date_to">வெளியீடு அல்லது ஒளிபரப்பு தேதி வரை</string>
-    <string name="collections_editor_tmdb_date_helper">YYYY-MM-DD வடிவத்தைப் பயன்படுத்துங்கள், எடுத்துக்காட்டு 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">குறைந்தபட்ச மதிப்பீடு</string>
-    <string name="collections_editor_tmdb_rating_max">அதிகபட்ச மதிப்பீடு</string>
-    <string name="collections_editor_tmdb_rating_helper">டிஎம்டிபி மதிப்பீடு 0 முதல் 10 வரை. எடுத்துக்காட்டு: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">குறைந்தபட்ச வாக்குகள்</string>
-    <string name="collections_editor_tmdb_votes_helper">அறியப்படாத குறைந்த வாக்கு தலைப்புகளைத் தவிர்க்க இதைப் பயன்படுத்துங்கள். எடுத்துக்காட்டு: 100.</string>
-    <string name="collections_editor_tmdb_language">அசல் மொழி</string>
-    <string name="collections_editor_tmdb_language_helper">இரண்டு எழுத்து மொழி குறியீடுகளைப் பயன்படுத்துங்கள், எடுத்துக்காட்டு en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">தோற்ற நாடு</string>
-    <string name="collections_editor_tmdb_country_helper">இரண்டு எழுத்து நாடு குறியீடுகளைப் பயன்படுத்துங்கள், எடுத்துக்காட்டு US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">முக்கியச்சொல் ஐடிகள்</string>
-    <string name="collections_editor_tmdb_keywords_helper">டிஎம்டிபி முக்கியச்சொல் எண்களைப் பயன்படுத்துங்கள். விரைவு சிப்கள் பொதுவான எடுத்துக்காட்டுகளை நிரப்பும்.</string>
-    <string name="collections_editor_tmdb_companies">நிறுவன ஐடிகள்</string>
-    <string name="collections_editor_tmdb_companies_helper">ஸ்டுடியோ/நிறுவன ஐடிகளைப் பயன்படுத்துங்கள். விரைவு சிப்கள் பொதுவான எடுத்துக்காட்டுகளை நிரப்பும்.</string>
-    <string name="collections_editor_tmdb_networks">நெட்வொர்க் ஐடிகள்</string>
-    <string name="collections_editor_tmdb_networks_helper">தொடர்களுக்கு மட்டும். நெட்வொர்க் ஐடிகள், உதாரணம் நெட்ப்ளிக்ஸ் 213 அல்லது எச்பிஓ 49.</string>
-    <string name="collections_editor_tmdb_year">ஆண்டு</string>
-    <string name="collections_editor_tmdb_year_helper">நான்கு இலக்க ஆண்டைப் பயன்படுத்துங்கள், எடுத்துக்காட்டு 2024.</string>
     <string name="collections_editor_sort_original">அசல்</string>
     <string name="collections_editor_sort_list_order">பட்டியல் வரிசை</string>
     <string name="collections_editor_sort_recently_added">சமீபத்தில் சேர்க்கப்பட்டது</string>
@@ -1488,24 +1308,7 @@
     <string name="collections_editor_sort_votes">வாக்குகள்</string>
     <string name="collections_editor_direction_asc_short">ஏறு</string>
     <string name="collections_editor_direction_desc_short">இறு</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">செல்லுபடியான டிஎம்டிபி ஐடி அல்லது யுஆர்எல் உள்ளிடுங்கள்</string>
-    <string name="collections_editor_error_load_tmdb_source">டிஎம்டிபி மூலத்தை ஏற்ற முடியவில்லை</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 அல்லது 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">ஸ்டார் வார்ஸ் தொகுப்புக்கு 10</string>
-    <string name="collections_editor_tmdb_placeholder_company">மார்வெல் ஸ்டுடியோஸ், 420, அல்லது நிறுவனம் யுஆர்எல்</string>
-    <string name="collections_editor_tmdb_placeholder_network">நெட்ப்ளிக்ஸுக்கு 213, எச்பிஓக்கு 49, டிஸ்னி+க்கு 2739</string>
-    <string name="collections_editor_tmdb_person_placeholder">டாம் ஹாங்க்ஸுக்கு 31, அல்லது நபர் யுஆர்எல்</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">ஆங்கிலம்</string>
     <string name="collections_editor_language_korean">கொரியன்</string>
     <string name="collections_editor_language_japanese">ஜப்பானியம்</string>
@@ -1550,17 +1353,7 @@
     <string name="collection_editor_folder_count_other">%1$d உருப்படிகள்</string>
     <string name="collections_editor_delete_folder_title">கோப்புறையை நீக்கவா?</string>
     <string name="collections_editor_delete_folder_subtitle">இது \"%1$s\" மற்றும் அதன் உள்ளடக்கங்களை நிரந்தரமாக நீக்கும்.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">மார்வெல் திரைப்படங்கள், நெட்ப்ளிக்ஸ் ஒரிஜினல்ஸ், பிக்சார்</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">சிறந்த ஆக்ஷன் திரைப்படங்கள், கொரியன் டிராமாக்கள், 2024 அனிமேஷன்</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">டாம் ஹாங்க்ஸ் திரைப்படங்கள், பிடித்த நடிகர்கள்</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">கிரிஸ்டோபர் நோலன் திரைப்படங்கள், பிடித்த இயக்குநர்கள்</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">சூப்பர்ஹீரோக்கு 9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">மார்வெல் ஸ்டுடியோஸுக்கு 420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">நெட்ப்ளிக்ஸுக்கு 213</string>
     <string name="folder_detail_not_found">கோப்புறை கிடைக்கவில்லை</string>
-    <string name="cast_error_load_details_for">%1$s-க்கான விவரங்களை ஏற்ற முடியவில்லை</string>
-    <string name="tmdb_entity_error_load_named">%1$s-ஐ ஏற்ற முடியவில்லை</string>
-    <string name="tmdb_entity_error_load">டிஎம்டிபி உருப்படியை ஏற்ற முடியவில்லை</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">கேட்டலாக்</string>
@@ -1579,18 +1372,6 @@
     <string name="collections_editor_emoji_category_flags">கொடிகள்</string>
     <string name="collections_editor_emoji_category_symbols">குறியீடுகள்</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">நெட்ஃப்ளிக்ஸ்க்கு 213, எச்பிஓக்கு 49, டிஸ்னி+க்கு 2739</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">ஸ்டார் வார்ஸ் தொகுப்பிற்கு 10</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">மார்வெல் ஸ்டுடியோஸ், 420, அல்லது கம்பெனி யுஆர்எல்</string>
-    <string name="collections_editor_tmdb_genre_action">அதிரடி</string>
-    <string name="collections_editor_tmdb_genre_adventure">சாகசம்</string>
-    <string name="collections_editor_tmdb_genre_animation">அசைவூட்டம்</string>
-    <string name="collections_editor_tmdb_genre_comedy">நகைச்சுவை</string>
-    <string name="collections_editor_tmdb_genre_horror">திகில்</string>
-    <string name="collections_editor_tmdb_genre_scifi">அறிவியல் புனைகதை</string>
-    <string name="collections_editor_tmdb_genre_drama">நாடகம்</string>
-    <string name="collections_editor_tmdb_genre_crime">குற்றம்</string>
-    <string name="collections_editor_tmdb_genre_reality">யதார்த்தம்</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">ஏதேனும் 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / ரீமக்ஸ்</string>
@@ -1646,7 +1427,6 @@
     <string name="collections_import_error_invalid_tile_shape">தொகுப்பு \"%1$s\", கோப்புறை \"%2$s\": தவறான tileShape \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">தொகுப்பு \"%1$s\", கோப்புறை \"%2$s\", மூலம் %3$d: தவறான வடிவம்</string>
     <string name="collections_import_error_source_required_fields">தொகுப்பு \"%1$s\", கோப்புறை \"%2$s\", மூலம் %3$d: தேவையான புலங்கள் இல்லை</string>
-    <string name="collections_import_error_missing_tmdb_type">தொகுப்பு \"%1$s\", கோப்புறை \"%2$s\", மூலம் %3$d: TMDB மூல வகை இல்லை</string>
     <string name="collections_import_error_json_parse">JSON பகுப்பாய்வு பிழை: %1$s</string>
 
     <!-- Library messages -->
@@ -1686,9 +1466,6 @@
     <string name="stream_embedded_fallback_name">உட்பொதி ஸ்ட்ரீம்</string>
     <string name="stream_quality_unknown">அறியப்படாதது</string>
     <string name="stream_addon_unknown">அறியப்படாதது</string>
-    <string name="tmdb_unknown_entity">அறியப்படாதது</string>
-    <string name="web_tmdb_company_fallback">டிஎம்டிபி நிறுவனம் %1$d</string>
-    <string name="web_tmdb_collection_fallback">டிஎம்டிபி தொகுப்பு %1$d</string>
     <string name="web_error_invalid_request_body">தவறான கோரிக்கை உட்பொருள்</string>
 
     <!-- Subtitle preferred language fallback -->

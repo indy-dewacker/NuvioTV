@@ -90,7 +90,6 @@
     <string name="web_import_error_invalid_tile_shape">Bộ sưu tập \"{collection}\", thư mục \"{folder}\": không hợp lệ tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Bộ sưu tập \"{collection}\", thư mục \"{folder}\", nguồn {index}: sai định dạng</string>
     <string name="web_import_error_source_missing_addon_fields">Bộ sưu tập \"{collection}\", thư mục \"{folder}\", nguồn {index}: thiếu trường bắt buộc (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Bộ sưu tập \"{collection}\", thư mục \"{folder}\", nguồn {index}: thiếu loại nguồn TMDB</string>
     <string name="web_import_success">Đã nhập {count} bộ sưu tập. Đánh giá và nhấn Lưu thay đổi để áp dụng..</string>
     <string name="web_import_invalid_json">JSON không hợp lệ</string>
 
@@ -186,11 +185,8 @@
     <string name="hero_remove_from_library">Xóa khỏi thư viện</string>
     <string name="hero_mark_watched">Đánh dấu đã xem</string>
     <string name="hero_mark_unwatched">Đánh dấu chưa xem</string>
-    <string name="hero_play_trailer">Xem trailer</string>
-    <string name="hero_press_back_trailer">Nhấn quay lại để thoát trailer</string>
     <string name="hero_synopsis_read_more">Đọc thêm</string>
     <string name="hero_synopsis_dismiss_hint">Nhấn quay lại để đóng</string>
-    <string name="cd_rating">Phân loại độ tuổi</string>
 
     <string name="episodes_season">Mùa %1$d</string>
     <string name="episodes_specials">Tập đặc biệt</string>
@@ -235,47 +231,6 @@
     <string name="detail_btn_play_episode">Phát M%1$dT%2$d</string>
     <string name="detail_btn_resume_episode">Xem tiếp M%1$dT%2$d</string>
     <string name="detail_btn_next_episode">Tập tiếp theo M%1$dT%2$d</string>
-    <string name="detail_tab_cast">Nhà sáng tạo &amp; Diễn viên</string>
-    <string name="cast_role_creator">Nhà sáng tạo</string>
-    <string name="cast_role_director">Đạo diễn</string>
-    <string name="cast_role_writer">Biên kịch</string>
-    <string name="detail_tab_ratings">Điểm đánh giá</string>
-    <string name="detail_tab_more_like_this">Nội dung tương tự</string>
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Cung cấp bởi TMDB</string>
-    <string name="detail_section_network">Đơn vị phát sóng</string>
-    <string name="detail_section_production">Hãng sản xuất</string>
-    <string name="detail_trailer_loading">Đang tải trailer...</string>
-    <string name="detail_trailer_error">Không thể tải trailer lúc này.</string>
-    <string name="tmdb_entity_kind_company">Hãng sản xuất</string>
-    <string name="tmdb_entity_kind_network">Đơn vị phát sóng</string>
-    <string name="tmdb_entity_rail_popular">Phổ biến</string>
-    <string name="tmdb_entity_rail_top_rated">Đánh giá cao nhất</string>
-    <string name="tmdb_entity_rail_recent">Mới nhất</string>
-    <string name="tmdb_entity_rail_most_voted">Bình chọn nhiều nhất</string>
-    <string name="collections_editor_tmdb_watch_region">Khu vực xem</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Mã quốc gia ISO 3166-1 nơi nội dung có sẵn. Ví dụ: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Khu vực xem nhanh</string>
-    <string name="collections_editor_tmdb_watch_providers">ID nền tảng</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Sử dụng ID nền tảng xem của TMDB. Dùng dấu phẩy cho VÀ hoặc dấu gạch đứng cho HOẶC.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">Đã loại trừ ID nền tảng xem</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Loại trừ nội dung trên các nền tảng TMDB có sẵn trong khu vực đã chọn.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Nền tảng xem nhanh</string>
-    <string name="tmdb_error_load_source">Không thể tải nguồn TMDB</string>
-    <string name="tmdb_error_list_not_found">Không tìm thấy danh sách TMDB</string>
-    <string name="tmdb_error_collection_not_found">Không tìm thấy bộ sưu tập TMDB</string>
-    <string name="tmdb_error_company_not_found">Không tìm thấy hãng sản xuất trên TMDB</string>
-    <string name="tmdb_error_network_not_found">Không tìm thấy đơn vị phát sóng trên TMDB</string>
-    <string name="tmdb_error_person_not_found">Không tìm thấy hồ sơ trên TMDB</string>
-    <string name="tmdb_error_missing_list_id">Thiếu ID danh sách TMDB</string>
-    <string name="tmdb_error_missing_collection_id">Thiếu ID bộ sưu tập TMDB</string>
-    <string name="tmdb_error_missing_person_id">Thiếu ID hồ sơ TMDB</string>
-    <string name="tmdb_error_person_credits_not_found">Không có danh sách phim người này trên TMDB</string>
-    <string name="tmdb_error_discover_no_data">Khám Phá TMDB không trả về dữ liệu</string>
-    <string name="tmdb_entity_empty_title">Không tìm thấy nội dung</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB hiện chưa có nội dung để duyệt cho mục này.</string>
     <string name="episodes_unavailable">Không có sẵn</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Đã kết thúc</string>
@@ -388,8 +343,6 @@
     <string name="licenses_attributions_haze_body">Dùng cho hiệu ứng làm mờ nền. Được tạo bởi Chris Banes. Được cấp phép theo Giấy phép Apache, Phiên bản 2.0.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Mã nguồn và các điều khoản cấp phép có sẵn trong kho lưu trữ của dự án. Phần mềm được cấp phép theo Giấy phép Công cộng GNU phiên bản 3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio sử dụng API TMDB để lấy dữ liệu phim và TV, ảnh hiển thị, trailer, diễn viên, thông tin sản xuất, bộ sưu tập và đề xuất. Sản phẩm này sử dụng API TMDB nhưng không được TMDB xác thực hoặc chứng nhận.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio sử dụng API IntroDB để cung cấp các mốc thời gian do cộng đồng đóng góp cho phần giới thiệu, tóm tắt, danh đề và xem trước, được dùng bởi các điều khiển bỏ qua. Nuvio không liên kết hoặc được xác nhận bởi IntroDB.</string>
     <string name="licenses_attributions_imdb_title">Bộ dữ liệu IMDb phi thương mại</string>
@@ -528,7 +481,6 @@
     <string name="confirm_exit_toast">Nhấn quay lại lần nữa để thoát</string>
     <string name="settings_debug">Gỡ lỗi</string>
     <string name="settings_integrations_section">Tích hợp</string>
-    <string name="settings_tmdb_subtitle">Kiểm soát việc bổ sung siêu dữ liệu</string>
     <string name="settings_animeskip_subtitle">Mốc thời gian bỏ qua phần mở đầu/kết thúc anime</string>
 
     <string name="playback_title">Cài đặt phát lại</string>
@@ -643,11 +595,6 @@
     <string name="playback_exo_chapters_sub">Đọc các chương của tệp MKV để đánh dấu trên thanh tiến trình và chuyển đổi qua lại giữa chúng.</string>
     <string name="playback_chapter_title_title">Hiển thị tên chương</string>
     <string name="playback_chapter_title_sub">Hiển thị tên chương hiện tại phía trên thanh tiến trình.</string>
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Tự động phát trailer</string>
-    <string name="audio_autoplay_trailers_sub">Tự động phát trailer trong màn hình chi tiết và sau khi phát xong</string>
-    <string name="audio_autoplay_trailers_sub_direct_only">Tự động phát trailer trong màn hình chi tiết và sau khi phát xong. Yêu cầu tiện ích siêu dữ liệu trả về luồng trailer trực tiếp; phiên bản này chưa hỗ trợ trailer từ YouTube.</string>
-    <string name="audio_trailer_delay">Độ trễ trailer</string>
     <string name="audio_section">Âm thanh</string>
     <string name="audio_lang_default">Mặc định (tệp phương tiện)</string>
     <string name="audio_lang_device">Ngôn ngữ thiết bị</string>
@@ -886,7 +833,6 @@
     <string name="layout_section_sidebar">Thanh bên &amp; Điều hướng</string>
     <string name="layout_section_sidebar_desc">Kiểu thanh bên và vị trí hiển thị của mục Khám phá.</string>
     <string name="layout_section_card_depth_desc">Ánh sáng viền và độ bóng trên các thẻ hình ảnh.</string>
-    <string name="layout_section_custom_poster_desc">Sử dụng ảnh hiển thị từ dịch vụ poster bên ngoài.</string>
     <string name="layout_collapse_sidebar">Thu gọn thanh bên</string>
     <string name="layout_collapse_sidebar_sub">Ẩn thanh bên theo mặc định; hiển thị khi đang chọn.</string>
     <string name="layout_hide_calendar">Ẩn Lịch</string>
@@ -922,13 +868,6 @@
     <string name="layout_hide_unreleased_sub">Ẩn phim và chương trình chưa được phát hành.</string>
     <string name="layout_section_detail">Trang chi tiết</string>
     <string name="layout_section_detail_desc">Cài đặt cho màn hình chi tiết và tập phim.</string>
-    <string name="layout_overall_ratings">Điểm đánh giá tổng thể</string>
-    <string name="layout_overall_ratings_sub_on">Điểm đánh giá Tiêu chuẩn và TMDB đang được hiển thị.</string>
-    <string name="layout_episode_ratings">Điểm đánh giá tập phim</string>
-    <string name="layout_episode_ratings_sub">Chọn các điểm đánh giá tập phim được hiển thị.</string>
-    <string name="layout_ratings_show">Hiển thị</string>
-    <string name="layout_ratings_hide">Ẩn</string>
-    <string name="layout_ratings_hide_unwatched">Ẩn mục Chưa xem</string>
     <string name="layout_section_streams">Luồng</string>
     <string name="layout_section_streams_desc">Cài đặt hiển thị kết quả luồng và bảng nguồn trình phát.</string>
     <string name="layout_section_continue_watching">Tiếp tục xem</string>
@@ -981,18 +920,7 @@
     <string name="layout_cw_click_details_upcoming">Chỉ chi tiết cho mục Sắp phát sóng</string>
     <string name="layout_cw_click_details_upcoming_desc">Mở chi tiết cho tập chưa phát sóng, mở luồng phát cho các tập còn lại.</string>
     <string name="upcoming_section_title">Sắp phát sóng</string>
-    <string name="layout_trailer_button">Hiển thị nút Trailer</string>
-    <string name="layout_trailer_button_sub">Hiển thị nút trailer trên trang chi tiết (chỉ khi có trailer).</string>
-    <string name="layout_trailer_play_in_background">Phát ở phông nền</string>
-    <string name="layout_trailer_play_in_background_sub">Phát trailer thay cho phông nền trong khi trang vẫn hiển thị.</string>
-    <string name="layout_trailer_pause_on_scroll">Tạm dừng khi cuộn</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Tạm dừng trailer khi cuộn xuống và tiếp tục phát khi quay lại đầu trang.</string>
-    <string name="layout_trailer_4k">Trailer 4K</string>
-    <string name="layout_trailer_4k_sub">Phát trailer trên 1080p khi có thể. Tùy chọn này sử dụng nhiều bộ nhớ hơn; mặc định tắt trên các thiết bị có 2 GB RAM trở xuống.</string>
-    <string name="layout_trailer_subtitles">Phụ đề trailer</string>
-    <string name="layout_trailer_subtitles_sub">Hiển thị phụ đề trên trailer bằng ngôn ngữ ưu tiên của bạn khi có sẵn.</string>
     <string name="layout_detail_group_episodes">Tập phim</string>
-    <string name="layout_detail_group_trailers">Trailer</string>
     <string name="layout_detail_group_metadata">Siêu dữ liệu</string>
     <string name="layout_prefer_external_meta">Ưu tiên siêu dữ liệu từ tiện ích bên ngoài</string>
     <string name="layout_prefer_external_meta_sub">Dùng siêu dữ liệu từ tiện ích bên ngoài thay vì tiện ích danh mục.</string>
@@ -1004,17 +932,6 @@
     <string name="layout_expand_poster_sub">Mở rộng poster đang chọn sau thời gian chờ.</string>
     <string name="layout_expand_delay">Độ trễ mở rộng phông nền</string>
     <string name="layout_expand_delay_sub">Thời gian chờ trước khi mở rộng các thẻ đang chọn.</string>
-    <string name="layout_autoplay_trailer">Tự động phát trailer</string>
-    <string name="layout_autoplay_trailer_expanded">Tự động phát trailer trong Thẻ mở rộng</string>
-    <string name="layout_autoplay_trailer_sub">Phát bản xem trước trailer cho nội dung đang chọn khi có sẵn.</string>
-    <string name="layout_autoplay_trailer_sub_direct_only">Phát bản xem trước trailer cho nội dung đang chọn khi có sẵn. Yêu cầu tiện ích siêu dữ liệu trả về luồng trailer trực tiếp; phiên bản này chưa hỗ trợ trailer từ YouTube.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Phát trailer bên trong phông nền mở rộng khi có sẵn.</string>
-    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Phát trailer trong phông nền mở rộng khi có sẵn. Yêu cầu tiện ích siêu dữ liệu trả về luồng trailer trực tiếp; phiên bản này chưa hỗ trợ trailer từ YouTube.</string>
-    <string name="layout_trailer_muted">Phát trailer đã tắt tiếng</string>
-    <string name="layout_trailer_muted_sub_preview">Tắt âm thanh trailer khi tự động phát bản xem trước.</string>
-    <string name="layout_trailer_muted_sub_expanded">Tắt âm thanh trailer trong thẻ mở rộng.</string>
-    <string name="layout_trailer_continue_in_details">Tiếp tục trailer trong Chi tiết</string>
-    <string name="layout_trailer_continue_in_details_sub">Tiếp tục phát trailer khi bạn mở trang chi tiết.</string>
     <string name="layout_section_card_style">Thẻ poster</string>
     <string name="layout_section_card_style_desc">Điều chỉnh độ rộng và bo tròn góc của thẻ.</string>
     <string name="settings_card_depth_title">Hiệu ứng chiều sâu thẻ</string>
@@ -1043,14 +960,8 @@
     <string name="settings_card_depth_surface_continue_watching">Tiếp tục xem</string>
     <string name="settings_card_depth_surface_episodes">Thẻ tập phim</string>
     <string name="settings_card_depth_surface_cast">Diễn viên</string>
-    <string name="settings_card_depth_surface_trailers">Trailer</string>
     <string name="layout_open">Mở</string>
     <string name="layout_closed">Đã đóng</string>
-    <string name="layout_trailer_location">Vị trí phát trailer (Hiện đại)</string>
-    <string name="layout_trailer_location_sub">Chọn nơi phát bản xem trước trailer trong Trang chủ Hiện đại.</string>
-    <string name="layout_trailer_expanded_card">Thẻ mở rộng</string>
-    <string name="layout_trailer_hero_media">Khu vực Nổi bật</string>
-    <string name="layout_trailer_hero_media_no_expand">Khu vực Nổi bật (Không Mở rộng)</string>
     <string name="layout_preset_compact">Thu gọn</string>
     <string name="layout_preset_dense">Dày đặc</string>
     <string name="layout_preset_standard">Tiêu chuẩn</string>
@@ -1070,21 +981,8 @@
     <string name="layout_custom">Tùy chỉnh</string>
 
     <!-- Custom Poster URL -->
-    <string name="layout_custom_poster_title">Nguồn poster tùy chỉnh</string>
-    <string name="layout_custom_poster_description">Cung cấp mẫu URL poster từ một dịch vụ bên ngoài. Nếu một biến giữ chỗ không có giá trị cho tiêu đề cụ thể, poster gốc sẽ được sử dụng thay thế.</string>
-    <string name="layout_custom_poster_clear">Xóa</string>
-    <string name="layout_custom_poster_active">✓ Nguồn poster tùy chỉnh đang hoạt động</string>
-    <string name="layout_custom_poster_qr">Thiết lập qua điện thoại</string>
-    <string name="custom_poster_qr_instruction">Quét mã QR bằng điện thoại để dán mẫu URL poster</string>
 
     <!-- Custom Poster URL - Screen Toggles -->
-    <string name="layout_custom_poster_screen_home">Trang chủ</string>
-    <string name="layout_custom_poster_screen_continue_watching">Tiếp tục xem</string>
-    <string name="layout_custom_poster_screen_collections">Bộ sưu tập</string>
-    <string name="layout_custom_poster_screen_library">Thư viện</string>
-    <string name="layout_custom_poster_screen_search">Tìm kiếm</string>
-    <string name="layout_custom_poster_screen_details">Màn hình chi tiết</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">Đề xuất TV</string>
 
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Luôn dùng phông nền kèm logo cho poster ngang</string>
@@ -1093,22 +991,6 @@
     <string name="layout_show_library_badge_sub">Đánh dấu poster các nội dung trong thư viện của bạn bằng biểu tượng dấu trang.</string>
     <string name="layout_hero_description_auto_scroll">Tự động cuộn phần mô tả</string>
     <string name="layout_hero_description_auto_scroll_sub">Cuộn chậm các phần mô tả dài trên Trang chủ thay vì cắt ngắn.</string>
-    <string name="web_custom_poster_title">Nguồn poster tùy chỉnh</string>
-    <string name="web_custom_poster_subtitle">Dán mẫu URL poster vào bên dưới và nhấn Lưu.</string>
-    <string name="web_custom_poster_label">Mẫu URL</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Lưu</string>
-    <string name="web_custom_poster_clear">Xóa</string>
-    <string name="web_custom_poster_saved">Đã lưu!</string>
-    <string name="web_custom_poster_cleared">Đã xóa</string>
-    <string name="web_custom_poster_error_empty">Nhập mẫu URL</string>
-    <string name="web_custom_poster_error_save">Không thể lưu</string>
-    <string name="web_custom_poster_error_clear">Không thể xóa</string>
-    <string name="web_custom_poster_error_connection">Lỗi kết nối</string>
-    <string name="web_custom_poster_current">Hiện tại:</string>
-    <string name="web_custom_poster_none">Chưa thiết lập mẫu</string>
-    <string name="web_custom_poster_loading">Đang tải…</string>
-    <string name="web_custom_poster_placeholders_info">Các biến giữ chỗ: {id} truyền tất cả ID nội dung. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} nhắm đến một loại ID duy nhất — nếu không có, poster gốc sẽ được giữ lại. {imdb_id|tmdb_id|kitsu_id} khai báo các loại ID được hỗ trợ — loại phù hợp sẽ được sử dụng, nếu không có thì poster gốc sẽ được giữ lại. Thêm ? để biến giữ chỗ trở thành tùy chọn, khi đó biến sẽ được thay bằng giá trị trống thay vì bỏ qua: {imdb_id?}. Các biến giữ chỗ khác: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="web_subtitle_font_title">Phông chữ phụ đề</string>
     <string name="web_subtitle_font_subtitle">Chọn tệp .ttf hoặc .otf để sử dụng làm phông chữ phụ đề trên TV.</string>
     <string name="web_subtitle_font_choose">Chọn tệp phông chữ</string>
@@ -1172,40 +1054,7 @@
     <string name="animeskip_invalid_client_id">ID máy khách không hợp lệ</string>
     <string name="action_clear">Xóa</string>
 
-    <string name="tmdb_title">Bổ sung dữ liệu TMDB</string>
-    <string name="tmdb_subtitle">Chọn trường dữ liệu nào sẽ lấy từ TMDB</string>
-    <string name="tmdb_enable_title">Bật bổ sung dữ liệu TMDB</string>
-    <string name="tmdb_enable_subtitle">Dùng TMDB làm nguồn siêu dữ liệu để bổ sung dữ liệu cho tiện ích</string>
-    <string name="tmdb_modern_home_title">Bật trên Trang chủ Hiện đại</string>
-    <string name="tmdb_modern_home_subtitle">Đồng thời áp dụng bổ sung dữ liệu TMDB cho Khu vực Nổi bật Trang chủ Hiện đại và các thẻ đang chọn</string>
-    <string name="tmdb_enrich_continue_watching_title">Bổ sung dữ liệu cho Tiếp tục Xem</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Áp dụng bổ sung dữ liệu TMDB cho các mục Tiếp tục Xem</string>
-    <string name="tmdb_language_title">Ngôn ngữ</string>
-    <string name="tmdb_language_subtitle">Ngôn ngữ dữ liệu TMDB cho tiêu đề, logo và các trường đã bật</string>
-    <string name="tmdb_artwork_title">Ảnh hiển thị</string>
-    <string name="tmdb_artwork_subtitle">Logo và phông nền hình ảnh từ TMDB</string>
-    <string name="tmdb_basic_info_title">Thông tin cơ bản</string>
-    <string name="tmdb_basic_info_subtitle">Mô tả, thể loại và điểm đánh giá từ TMDB</string>
-    <string name="tmdb_details_title">Chi tiết</string>
-    <string name="tmdb_details_subtitle">Thời lượng, trạng thái, quốc gia và ngôn ngữ từ TMDB</string>
-    <string name="tmdb_credits_title">Danh đề</string>
-    <string name="tmdb_credits_subtitle">Diễn viên kèm ảnh, đạo diễn và biên kịch từ TMDB</string>
-    <string name="tmdb_productions_title">Hãng sản xuất</string>
-    <string name="tmdb_productions_subtitle">Các hãng sản xuất từ TMDB</string>
-    <string name="tmdb_networks_title">Đơn vị phát sóng</string>
-    <string name="tmdb_networks_subtitle">Đơn vị phát sóng kèm logo từ TMDB</string>
-    <string name="tmdb_episodes_title">Tập phim</string>
-    <string name="tmdb_episodes_subtitle">Tiêu đề, mô tả, ảnh thu nhỏ và thời lượng tập phim từ TMDB</string>
-    <string name="tmdb_season_posters_title">Poster từng mùa</string>
-    <string name="tmdb_season_posters_subtitle">Poster từng mùa từ TMDB cho các thẻ mùa trên trang chi tiết.</string>
-    <string name="tmdb_trailers_title">Trailer</string>
-    <string name="tmdb_trailers_subtitle">Đề xuất trailer từ TMDB cho mục trailer chi tiết</string>
-    <string name="tmdb_more_like_this_title">Nội dung tương tự</string>
-    <string name="tmdb_more_like_this_subtitle">Phông nền phim đề xuất từ TMDB trên trang chi tiết</string>
-    <string name="tmdb_collections_title">Bộ sưu tập</string>
-    <string name="tmdb_collections_subtitle">Bộ sưu tập phim TMDB theo thứ tự phát hành</string>
 
-    <string name="tmdb_language_dialog_title">Ngôn ngữ TMDB</string>
 
     <string name="qr_login_device_auth_failed">Không thể xác thực thiết bị</string>
 
@@ -1378,7 +1227,6 @@
     <string name="stream_finding_source">Đang tìm nguồn phát</string>
     <string name="youtube_resolving_stream">Đang tải video YouTube</string>
     <string name="youtube_resolution_failed">Không thể tải video YouTube này.</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Bên ngoài</string>
     <string name="stream_player_picker_title">Dùng trình phát nào?</string>
     <string name="stream_player_internal">Bên trong</string>
@@ -1572,9 +1420,6 @@
     <string name="panel_failed_load_episodes">Không thể tải các tập phim</string>
 
     <string name="pause_you_are_watching">Bạn đang xem</string>
-    <string name="pause_cast_label">Diễn viên</string>
-    <string name="pause_back_to_details">Quay lại chi tiết</string>
-    <string name="pause_as_character">vai %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Tập tiếp theo</string>
@@ -1585,15 +1430,6 @@
     <string name="player_next_episode_prompt_message">Bạn có muốn phát tập tiếp theo không?</string>
     <string name="player_next_episode_prompt_yes">Có</string>
     <string name="player_next_episode_prompt_no">Không, quay lại phần chi tiết</string>
-    <string name="player_post_play_because">Vì bạn đã xem %1$s</string>
-    <string name="player_post_play_recommended">Đề xuất cho bạn</string>
-    <string name="player_post_play_play">Phát</string>
-    <string name="player_post_play_previous_recommendation">Đề xuất trước đó</string>
-    <string name="player_post_play_next_recommendation">Đề xuất tiếp theo</string>
-    <string name="player_post_play_return_to_player">Quay lại trình phát</string>
-    <string name="player_post_play_trailer_countdown">Trailer sẽ phát sau %1$d</string>
-    <string name="player_post_play_trailer_playing">Đang phát trailer</string>
-    <string name="player_post_play_trailer">Trailer</string>
     <string name="next_episode_unaired">Chưa phát sóng</string>
     <string name="next_episode_not_aired_yet">Tập tiếp theo chưa phát sóng</string>
     <string name="still_watching_title">Bạn vẫn đang xem chứ?</string>
@@ -1759,13 +1595,6 @@
     <string name="profile_delete_btn">Xóa hồ sơ</string>
     <string name="profile_saving">Đang lưu…</string>
 
-    <string name="cast_detail_error">Đã xảy ra lỗi</string>
-    <string name="cast_detail_retry">Thử lại</string>
-    <string name="cast_detail_filmography">Sự nghiệp</string>
-    <string name="cast_detail_filter_all">Tất cả</string>
-    <string name="cast_detail_born">Sinh: %1$s</string>
-    <string name="cast_detail_born_died">Sinh: %1$s — †%2$s</string>
-    <string name="cast_detail_age">%1$d tuổi</string>
 
     <string name="catalog_see_all_from">từ %1$s</string>
     <string name="catalog_see_all_empty_title">Không có mục nào</string>
@@ -1776,10 +1605,6 @@
     <string name="layout_selection_continue">Tiếp tục</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Đang tải điểm đánh giá các tập phim...</string>
-    <string name="ratings_unavailable">Điểm đánh giá tập phim không có sẵn.</string>
-    <string name="ratings_load_error">Không thể tải điểm đánh giá các tập phim.</string>
-    <string name="ratings_season_summary">Mùa %1$d - %2$d tập</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Khám phá</string>
@@ -1853,8 +1678,6 @@
 
     <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">M%1$d</string>
-    <string name="ratings_episode_label">T%1$d</string>
 
     <string name="cd_play">Phát</string>
     <string name="cd_pause">Tạm dừng</string>
@@ -1893,10 +1716,8 @@
     <string name="cd_enable_addon">Bật %1$s</string>
     <string name="cd_color_swatch">Màu %1$s</string>
     <string name="cd_emoji_option">Biểu tượng cảm xúc %1$s</string>
-    <string name="cd_trailer_controls">Nút điều khiển trailer</string>
     <string name="cd_seek_bar">Thanh tua</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Mở mục khám phá</string>
     <string name="cd_clear_search">Xóa tìm kiếm</string>
     <string name="cd_voice_search">Tìm kiếm bằng giọng nói</string>
@@ -2002,84 +1823,8 @@
     <string name="collections_editor_shape_square">Vuông</string>
     <string name="collections_editor_addon_missing">Tiện ích chưa cài đặt: %1$s</string>
     <string name="collections_editor_catalog_missing">Danh mục không có sẵn</string>
-    <string name="collections_editor_add_tmdb_source">Thêm nguồn TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">Chỉnh sửa nguồn TMDB</string>
-    <string name="collections_editor_tmdb_sources">Nguồn TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">ID hoặc URL TMDB</string>
-    <string name="collections_editor_tmdb_public_list">Danh sách TMDB công khai</string>
-    <string name="collections_editor_tmdb_network_id">ID đơn vị phát sóng</string>
-    <string name="collections_editor_tmdb_collection_id">ID bộ sưu tập</string>
-    <string name="collections_editor_tmdb_company_search">Tên, ID hoặc URL của hãng sản xuất</string>
-    <string name="collections_editor_tmdb_display_title">Tên hiển thị</string>
-    <string name="collections_editor_tmdb_title_optional">Tên (tùy chọn)</string>
-    <string name="collections_editor_tmdb_search">Tìm kiếm</string>
     <string name="collections_editor_add_source">Thêm nguồn</string>
     <string name="collections_editor_save_source">Lưu nguồn</string>
-    <string name="collections_editor_tmdb_collection">Bộ sưu tập TMDB</string>
-    <string name="collections_editor_tmdb_default_list">Danh sách TMDB</string>
-    <string name="collections_editor_tmdb_default_production">Hãng sản xuất TMDB</string>
-    <string name="collections_editor_tmdb_default_network">Đơn vị phát sóng TMDB</string>
-    <string name="collections_editor_tmdb_default_discover">Khám phá TMDB</string>
-    <string name="collections_editor_tmdb_movie_collection">Bộ sưu tập phim TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">Mẫu có sẵn</string>
-    <string name="collections_editor_tmdb_mode_public_list">Danh sách công khai</string>
-    <string name="collections_editor_tmdb_mode_production">Hãng sản xuất</string>
-    <string name="collections_editor_tmdb_mode_network">Đơn vị phát sóng</string>
-    <string name="collections_editor_tmdb_mode_person">Diễn viên</string>
-    <string name="collections_editor_tmdb_mode_director">Đạo diễn</string>
-    <string name="collections_editor_tmdb_mode_custom">Tùy chỉnh</string>
-    <string name="collections_editor_tmdb_person_credits">Tác phẩm đã tham gia</string>
-    <string name="collections_editor_tmdb_director_credits">Tác phẩm đã đạo diễn</string>
-    <string name="collections_editor_tmdb_company_fallback">Hãng sản xuất TMDB %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Chọn nguồn có sẵn. Bạn có thể sửa hoặc xóa sau khi thêm</string>
-    <string name="collections_editor_tmdb_help_list">Dán URL danh sách TMDB công khai hoặc chỉ nhập số trong URL.</string>
-    <string name="collections_editor_tmdb_help_production">Tìm theo tên hãng sản xuất hoặc nhập ID/URL từ TMDB để thêm trực tiếp</string>
-    <string name="collections_editor_tmdb_help_network">Nhập ID đơn vị phát sóng. Các đơn vị phổ biến có trong phần Mẫu có sẵn và Bộ lọc nhanh</string>
-    <string name="collections_editor_tmdb_help_collection">Tìm tên bộ sưu tập phim hoặc nhập ID bộ sưu tập từ TMDB</string>
-    <string name="collections_editor_tmdb_help_person">Nhập ID hoặc URL người trong TMDB để tạo một hàng từ các tác phẩm có người đó tham gia diễn xuất.</string>
-    <string name="collections_editor_tmdb_help_director">Nhập ID hoặc URL người trong TMDB để tạo một hàng từ các tác phẩm do người đó đạo diễn.</string>
-    <string name="collections_editor_tmdb_help_discover">Tạo một hàng TMDB trực tiếp bằng bộ lọc tùy chọn. Để trống những trường bạn không cần lọc.</string>
-    <string name="collections_editor_tmdb_search_helper">Ví dụ: Marvel Studios, 420 hoặc https://www.themoviedb.org/company/420</string>
-    <string name="collections_editor_tmdb_collection_helper">Ví dụ: Star Wars Collection, Harry Potter Collection hoặc URL bộ sưu tập</string>
-    <string name="collections_editor_tmdb_network_helper">Ví dụ: Netflix 213, HBO 49, Disney+ 2739</string>
-    <string name="collections_editor_tmdb_list_helper">Ví dụ: https://www.themoviedb.org/list/8504994 hoặc 8504994</string>
-    <string name="collections_editor_tmdb_person_id">ID cá nhân</string>
-    <string name="collections_editor_tmdb_person_helper">Ví dụ: https://www.themoviedb.org/person/31-tom-hanks hoặc 31</string>
-    <string name="collections_editor_tmdb_title_helper">Tên hiển thị của hàng/thẻ. Nếu để trống, Nuvio sẽ tự tạo tên từ nguồn.</string>
-    <string name="collections_editor_tmdb_quick_genres">Thể loại</string>
-    <string name="collections_editor_tmdb_quick_languages">Ngôn ngữ</string>
-    <string name="collections_editor_tmdb_quick_countries">Quốc gia</string>
-    <string name="collections_editor_tmdb_quick_keywords">Từ khóa</string>
-    <string name="collections_editor_tmdb_quick_companies">Hãng sản xuất</string>
-    <string name="collections_editor_tmdb_quick_networks">Đơn vị phát sóng</string>
-    <string name="collections_editor_tmdb_genres">ID thể loại</string>
-    <string name="collections_editor_tmdb_genres_helper">Dùng mã số thể loại của TMDB. Phân tách nhiều mã bằng dấu phẩy để lọc đồng thời (VÀ), hoặc bằng dấu gạch đứng để lọc một trong các thể loại (HOẶC).</string>
-    <string name="collections_editor_tmdb_without_genres">ID thể loại loại trừ</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Loại trừ các tên khớp với những mã số thể loại TMDB này.</string>
-    <string name="collections_editor_tmdb_date_from">Ngày phát hành hoặc phát sóng từ</string>
-    <string name="collections_editor_tmdb_date_to">Ngày phát hành hoặc phát sóng đến</string>
-    <string name="collections_editor_tmdb_date_helper">Định dạng YYYY-MM-DD, ví dụ 2024-01-01</string>
-    <string name="collections_editor_tmdb_rating_min">Điểm đánh giá tối thiểu</string>
-    <string name="collections_editor_tmdb_rating_max">Điểm đánh giá tối đa</string>
-    <string name="collections_editor_tmdb_rating_helper">Điểm đánh giá TMDB từ 0 đến 10, ví dụ 7.0</string>
-    <string name="collections_editor_tmdb_votes_min">Lượt đánh giá tối thiểu</string>
-    <string name="collections_editor_tmdb_votes_helper">Dùng để tránh các nội dung ít phổ biến và có lượt bình chọn thấp. Ví dụ: 100.</string>
-    <string name="collections_editor_tmdb_language">Ngôn ngữ gốc</string>
-    <string name="collections_editor_tmdb_language_helper">Dùng mã ngôn ngữ gồm 2 ký tự, ví dụ en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country">Quốc gia sản xuất</string>
-    <string name="collections_editor_tmdb_country_helper">Dùng mã quốc gia gồm 2 ký tự, ví dụ US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_keywords">ID từ khóa</string>
-    <string name="collections_editor_tmdb_keywords_helper">Dùng mã số từ khóa của TMDB. Các nút chọn nhanh sẽ điền sẵn một số ví dụ phổ biến.</string>
-    <string name="collections_editor_tmdb_without_keywords">ID từ khóa loại trừ</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Loại trừ các tên khớp với những mã số từ khóa TMDB này.</string>
-    <string name="collections_editor_tmdb_companies">ID hãng sản xuất</string>
-    <string name="collections_editor_tmdb_companies_helper">Dùng ID của xưởng phim/hãng sản xuất. Các nút chọn nhanh sẽ điền sẵn một số ví dụ phổ biến.</string>
-    <string name="collections_editor_tmdb_without_companies">ID hãng sản xuất loại trừ</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Loại trừ các tên liên quan đến những mã số hãng sản xuất TMDB này.</string>
-    <string name="collections_editor_tmdb_networks">ID đơn vị phát sóng</string>
-    <string name="collections_editor_tmdb_networks_helper">Chỉ áp dụng cho loạt phim. Dùng cho ID đơn vị phát sóng như Netflix 213 hoặc HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Năm</string>
-    <string name="collections_editor_tmdb_year_helper">Nhập năm gồm 4 chữ số, ví dụ 2024</string>
     <string name="collections_editor_sort_original">Gốc</string>
     <string name="collections_editor_sort_list_order">Thứ tự danh sách</string>
     <string name="collections_editor_sort_recently_added">Mới thêm gần đây</string>
@@ -2088,25 +1833,7 @@
     <string name="collections_editor_sort_votes">Lượt bình chọn</string>
     <string name="collections_editor_direction_asc_short">Tăng dần</string>
     <string name="collections_editor_direction_desc_short">Giảm dần</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Nhập ID hoặc URL TMDB hợp lệ.</string>
-    <string name="collections_editor_error_load_tmdb_source">Không thể tải nguồn TMDB</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 hoặc 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 cho Bộ sưu tập Star Wars</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 hoặc URL hãng sản xuất</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 cho Netflix, 49 cho HBO, 2739 cho Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 cho Tom Hanks hoặc URL cá nhân</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 cho Hoạt hình</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Tiếng Anh</string>
     <string name="collections_editor_language_korean">Tiếng Hàn</string>
     <string name="collections_editor_language_japanese">Tiếng Nhật</string>
@@ -2151,19 +1878,7 @@
     <string name="collection_editor_folder_count_other">%1$d mục</string>
     <string name="collections_editor_delete_folder_title">Xóa thư mục?</string>
     <string name="collections_editor_delete_folder_subtitle">Thao tác này sẽ xóa vĩnh viễn \"%1$s\" và nội dung của nó.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Phim Marvel, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Phim hành động hay nhất, Phim Hàn Quốc, Hoạt hình 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Phim Tom Hanks, Diễn viên yêu thích</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Phim Christopher Nolan, Đạo diễn yêu thích</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 cho Siêu anh hùng</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 cho Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 cho Netflix</string>
     <string name="folder_detail_not_found">Không tìm thấy thư mục</string>
-    <string name="cast_error_load_details_for">Không thể tải chi tiết của %1$s</string>
-    <string name="tmdb_entity_error_load_named">Không thể tải %1$s</string>
-    <string name="tmdb_entity_error_load">Không thể tải dữ liệu TMDB.</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Danh mục</string>
@@ -2182,18 +1897,6 @@
     <string name="collections_editor_emoji_category_flags">Cờ</string>
     <string name="collections_editor_emoji_category_symbols">Ký hiệu</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 cho Netflix, 49 cho HBO, 2739 cho Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 cho Bộ sưu tập Star Wars</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 hoặc URL hãng sản xuất</string>
-    <string name="collections_editor_tmdb_genre_action">Hành động</string>
-    <string name="collections_editor_tmdb_genre_adventure">Phiêu lưu</string>
-    <string name="collections_editor_tmdb_genre_animation">Hoạt hình</string>
-    <string name="collections_editor_tmdb_genre_comedy">Hài</string>
-    <string name="collections_editor_tmdb_genre_horror">Kinh dị</string>
-    <string name="collections_editor_tmdb_genre_scifi">Viễn tưởng</string>
-    <string name="collections_editor_tmdb_genre_drama">Chính kịch</string>
-    <string name="collections_editor_tmdb_genre_crime">Tội phạm</string>
-    <string name="collections_editor_tmdb_genre_reality">Thực tế</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Từ 1080p trở lên</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -2249,7 +1952,6 @@
     <string name="collections_import_error_invalid_tile_shape">Bộ sưu tập \"%1$s\", thư mục \"%2$s\": không hợp lệ tileShape \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Bộ sưu tập \"%1$s\", thư mục \"%2$s\", nguồn %3$d: định dạng không hợp lệ</string>
     <string name="collections_import_error_source_required_fields">Bộ sưu tập \"%1$s\", thư mục \"%2$s\", nguồn %3$d: thiếu các trường yêu cầu</string>
-    <string name="collections_import_error_missing_tmdb_type">Bộ sưu tập \"%1$s\", thư mục \"%2$s\", nguồn %3$d: thiếu loại nguồn TMDB</string>
     <string name="collections_import_error_json_parse">Lỗi phân tích cú pháp JSON: %1$s</string>
 
     <!-- Library messages -->
@@ -2297,9 +1999,6 @@
     <string name="stream_embedded_fallback_name">Luồng nhúng</string>
     <string name="stream_quality_unknown">Không xác định</string>
     <string name="stream_addon_unknown">Không xác định</string>
-    <string name="tmdb_unknown_entity">Không xác định</string>
-    <string name="web_tmdb_company_fallback">Hãng sản xuất TMDB %1$d</string>
-    <string name="web_tmdb_collection_fallback">Bộ sưu tập TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Phần chứa dữ liệu yêu cầu không hợp lệ</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -2495,8 +2194,6 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Mức sử dụng bộ nhớ ước tính: %1$d / %2$d MB</string>
     <string name="profile_default_name">Hồ sơ %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">Bộ sưu tập TMDB %1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Chẩn đoán thông lượng luồng</string>

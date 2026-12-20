@@ -10,8 +10,4 @@
     <string name="rating_removed">Ocena je uklonjena</string>
     <string name="rating_failed">Ažuriranje vaše ocene na %1$s nije uspelo</string>
     <string name="rating_remove">Ukloni</string>
-    <string name="tracking_ratings_title">Ocene</string>
-    <string name="tracking_ratings_subtitle">Gde se vaše ocene čuvaju i odakle se prikazuju</string>
-    <string name="tracking_ratings_dialog_subtitle">Ocenjujte naslove sa njihove stranice sa detaljima. Vaše ocene se čuvaju u usluzi koju izaberete i prikazuju se iz nje.</string>
-    <string name="tracking_ratings_off_description">Sakrij dugme za ocenjivanje.</string>
 </resources>

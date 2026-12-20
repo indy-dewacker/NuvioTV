@@ -10,8 +10,4 @@
     <string name="rating_removed">Ocena usunięta</string>
     <string name="rating_failed">Nie udało się zaktualizować Twojej oceny w %1$s</string>
     <string name="rating_remove">Usuń</string>
-    <string name="tracking_ratings_title">Oceny</string>
-    <string name="tracking_ratings_subtitle">Gdzie zapisywane są Twoje oceny i skąd są wyświetlane</string>
-    <string name="tracking_ratings_dialog_subtitle">Oceniaj tytuły na ich stronie szczegółów. Twoje oceny są zapisywane i wyświetlane z wybranej usługi.</string>
-    <string name="tracking_ratings_off_description">Ukryj przycisk oceniania.</string>
 </resources>

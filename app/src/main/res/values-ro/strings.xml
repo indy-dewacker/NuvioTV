@@ -91,7 +91,6 @@
     <string name="web_import_error_invalid_tile_shape">Colecția \"{collection}\", dosarul \"{folder}\": tileShape invalid \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Colecția \"{collection}\", dosarul \"{folder}\", sursa {index}: format invalid</string>
     <string name="web_import_error_source_missing_addon_fields">Colecția \"{collection}\", dosarul \"{folder}\", sursa {index}: lipsesc câmpuri obligatorii (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Colecția \"{collection}\", dosarul \"{folder}\", sursa {index}: lipsește tipul sursei TMDB</string>
     <string name="web_import_success">S-au importat {count} colecții. Verifică și apasă Salvează modificările pentru a aplica.</string>
     <string name="web_import_invalid_json">JSON invalid</string>
 
@@ -181,11 +180,8 @@
     <string name="hero_remove_from_library">Elimină din bibliotecă</string>
     <string name="hero_mark_watched">Marchează ca vizionat</string>
     <string name="hero_mark_unwatched">Marchează ca nevizionat</string>
-    <string name="hero_play_trailer">Redă trailerul</string>
-    <string name="hero_press_back_trailer">Apasă Înapoi pentru a ieși din trailer</string>
     <string name="hero_synopsis_read_more">Citește mai mult</string>
     <string name="hero_synopsis_dismiss_hint">Apasă Înapoi pentru a închide</string>
-    <string name="cd_rating">Notă</string>
 
     <string name="episodes_season">Sezonul %1$d</string>
     <string name="episodes_specials">Speciale</string>
@@ -229,47 +225,6 @@
     <string name="detail_btn_play_episode">Redă S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Continuă S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Următorul S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Creator și distribuție</string>
-    <string name="cast_role_creator">Creator</string>
-    <string name="cast_role_director">Regizor</string>
-    <string name="cast_role_writer">Scenarist</string>
-    <string name="detail_tab_ratings">Note</string>
-    <string name="detail_tab_more_like_this">Similare</string>
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Oferit de TMDB</string>
-    <string name="detail_section_network">Rețea</string>
-    <string name="detail_section_production">Producție</string>
-    <string name="detail_trailer_loading">Se încarcă trailerul...</string>
-    <string name="detail_trailer_error">Nu s-a putut încărca trailerul acum.</string>
-    <string name="tmdb_entity_kind_company">Casă de producție</string>
-    <string name="tmdb_entity_kind_network">Rețea</string>
-    <string name="tmdb_entity_rail_popular">Populare</string>
-    <string name="tmdb_entity_rail_top_rated">Cele mai apreciate</string>
-    <string name="tmdb_entity_rail_recent">Recente</string>
-    <string name="tmdb_entity_rail_most_voted">Cele mai votate</string>
-    <string name="collections_editor_tmdb_watch_region">Regiune de vizionare</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Cod de țară ISO 3166-1 unde titlul este disponibil. Exemplu: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Regiuni rapide</string>
-    <string name="collections_editor_tmdb_watch_providers">ID-uri furnizori de streaming</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Folosește ID-uri de furnizori TMDB. Separă mai multe cu virgulă pentru ȘI, sau bară verticală pentru SAU.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">ID-uri furnizori excluși</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Exclude titlurile disponibile la acești furnizori TMDB în regiunea selectată.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Furnizori rapizi</string>
-    <string name="tmdb_error_load_source">Nu s-a putut încărca sursa TMDB</string>
-    <string name="tmdb_error_list_not_found">Lista TMDB nu a fost găsită</string>
-    <string name="tmdb_error_collection_not_found">Colecția TMDB nu a fost găsită</string>
-    <string name="tmdb_error_company_not_found">Compania TMDB nu a fost găsită</string>
-    <string name="tmdb_error_network_not_found">Rețeaua TMDB nu a fost găsită</string>
-    <string name="tmdb_error_person_not_found">Persoana TMDB nu a fost găsită</string>
-    <string name="tmdb_error_missing_list_id">Lipsește ID-ul listei TMDB</string>
-    <string name="tmdb_error_missing_collection_id">Lipsește ID-ul colecției TMDB</string>
-    <string name="tmdb_error_missing_person_id">Lipsește ID-ul persoanei TMDB</string>
-    <string name="tmdb_error_person_credits_not_found">Filmografia persoanei TMDB nu a fost găsită</string>
-    <string name="tmdb_error_discover_no_data">TMDB Descoperă nu a returnat date</string>
-    <string name="tmdb_entity_empty_title">Niciun titlu găsit</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB nu are momentan titluri disponibile pentru această selecție.</string>
     <string name="episodes_unavailable">Indisponibil</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Încheiat</string>
@@ -383,8 +338,6 @@
     <string name="licenses_attributions_haze_body">Folosit pentru efecte de blur de fundal. Creat de Chris Banes. Licențiat sub Apache License, Version 2.0.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Codul sursă și termenii licenței sunt disponibili în repository-ul proiectului. Licențiat sub GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio folosește API-ul TMDB pentru metadate de filme și seriale, imagini, trailere, distribuție, detalii de producție, colecții și recomandări. Acest produs folosește API-ul TMDB, dar nu este aprobat sau certificat de TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio folosește API-ul IntroDB pentru marcaje de intro, recapitulare, generic și previzualizare oferite de comunitate, folosite la butoanele de salt. Nuvio nu este afiliat cu și nu este aprobat de IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -522,7 +475,6 @@
     <string name="confirm_exit_toast">Apasă din nou Înapoi pentru a ieși</string>
     <string name="settings_debug">Depanare</string>
     <string name="settings_integrations_section">Integrări</string>
-    <string name="settings_tmdb_subtitle">Detalii și imagini în plus de pe TMDB</string>
     <string name="settings_animeskip_subtitle">Marcaje pentru omiterea intro-ului și outro-ului la anime</string>
 
     <string name="playback_title">Setări de redare</string>
@@ -637,10 +589,6 @@
     <string name="playback_exo_chapters_sub">Citește capitolele fișierelor MKV pentru a le marca pe bara de progres și a sări între ele.</string>
     <string name="playback_chapter_title_title">Afișează titlul capitolului</string>
     <string name="playback_chapter_title_sub">Afișează numele capitolului curent deasupra barei de progres.</string>
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Redare automată trailere</string>
-    <string name="audio_autoplay_trailers_sub">Redă automat trailerele pe ecranele de detalii și după redare</string>
-    <string name="audio_trailer_delay">Întârziere trailer</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Implicit (fișier media)</string>
     <string name="audio_lang_device">Limba dispozitivului</string>
@@ -864,7 +812,6 @@
     <string name="layout_section_sidebar">Bară laterală și navigare</string>
     <string name="layout_section_sidebar_desc">Stilul barei laterale și unde apare Descoperă.</string>
     <string name="layout_section_card_depth_desc">Lumină de contur și luciu pe cardurile cu imagini.</string>
-    <string name="layout_section_custom_poster_desc">Folosește grafică de la un serviciu extern de postere.</string>
     <string name="layout_collapse_sidebar">Restrânge bara laterală</string>
     <string name="layout_collapse_sidebar_sub">Ascunde bara laterală implicit; o afișează când primește focus.</string>
     <string name="layout_hide_floating_pill">Ascunde bara plutitoare</string>
@@ -898,13 +845,6 @@
     <string name="layout_hide_unreleased_sub">Ascunde filmele și serialele care nu au fost lansate încă.</string>
     <string name="layout_section_detail">Pagina de detalii</string>
     <string name="layout_section_detail_desc">Setări pentru ecranele de detalii și episoade.</string>
-    <string name="layout_overall_ratings">Note generale</string>
-    <string name="layout_overall_ratings_sub_on">Notele standard și TMDB sunt afișate.</string>
-    <string name="layout_episode_ratings">Note episoade</string>
-    <string name="layout_episode_ratings_sub">Alege ce note ale episoadelor să fie vizibile.</string>
-    <string name="layout_ratings_show">Afișează</string>
-    <string name="layout_ratings_hide">Ascunde</string>
-    <string name="layout_ratings_hide_unwatched">Ascunde cele nevăzute</string>
     <string name="layout_section_streams">Stream-uri</string>
     <string name="layout_section_streams_desc">Setări de afișare pentru rezultatele de stream-uri și panourile de surse din player.</string>
     <string name="layout_section_continue_watching">Continuă vizionarea</string>
@@ -951,18 +891,7 @@
     <string name="layout_cw_click_details_upcoming">Detalii doar pentru În curând</string>
     <string name="layout_cw_click_details_upcoming_desc">Deschide detaliile pentru episoadele nedifuzate încă și stream-ul pentru restul</string>
     <string name="upcoming_section_title">În curând</string>
-    <string name="layout_trailer_button">Afișează butonul de trailer</string>
-    <string name="layout_trailer_button_sub">Afișează butonul de trailer pe pagina de detalii (doar când există un trailer disponibil).</string>
-    <string name="layout_trailer_play_in_background">Redă în fundal</string>
-    <string name="layout_trailer_play_in_background_sub">Redă trailerul în locul imaginii de fundal în timp ce pagina rămâne vizibilă.</string>
-    <string name="layout_trailer_pause_on_scroll">Pauză la derulare</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Pune trailerul pe pauză când derulezi în jos și reia redarea când revii sus.</string>
-    <string name="layout_trailer_4k">Trailere 4K</string>
-    <string name="layout_trailer_4k_sub">Redă trailere peste 1080p când sunt disponibile. Consumă mult mai multă memorie; dezactivat implicit pe dispozitive cu 2 GB RAM sau mai puțin.</string>
-    <string name="layout_trailer_subtitles">Subtitrări pentru trailere</string>
-    <string name="layout_trailer_subtitles_sub">Afișează subtitrări la trailere în limba ta preferată, când sunt disponibile.</string>
     <string name="layout_detail_group_episodes">Episoade</string>
-    <string name="layout_detail_group_trailers">Trailere</string>
     <string name="layout_detail_group_metadata">Metadate</string>
     <string name="layout_prefer_external_meta">Preferă metadate din addon extern</string>
     <string name="layout_prefer_external_meta_sub">Folosește metadatele din addon-ul extern în locul celor din addon-ul de catalog.</string>
@@ -974,15 +903,6 @@
     <string name="layout_expand_poster_sub">Extinde posterul selectat după o scurtă pauză.</string>
     <string name="layout_expand_delay">Întârziere extindere fundal</string>
     <string name="layout_expand_delay_sub">Cât timp să aștepte înainte de a extinde cardurile selectate.</string>
-    <string name="layout_autoplay_trailer">Redare automată trailer</string>
-    <string name="layout_autoplay_trailer_expanded">Redare automată trailer în cardul extins</string>
-    <string name="layout_autoplay_trailer_sub">Redă previzualizarea trailerului pentru conținutul selectat, când este disponibilă.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Redă trailerul în interiorul fundalului extins, când este disponibil.</string>
-    <string name="layout_trailer_muted">Redă trailerul fără sunet</string>
-    <string name="layout_trailer_muted_sub_preview">Oprește sunetul trailerului în timpul previzualizării automate.</string>
-    <string name="layout_trailer_muted_sub_expanded">Oprește sunetul trailerului în cardurile extinse.</string>
-    <string name="layout_trailer_continue_in_details">Continuă trailerul în detalii</string>
-    <string name="layout_trailer_continue_in_details_sub">Păstrează trailerul în redare când deschizi pagina de detalii.</string>
     <string name="layout_section_card_style">Card poster</string>
     <string name="layout_section_card_style_desc">Ajustează lățimea cardului și rotunjirea colțurilor.</string>
     <string name="settings_card_depth_title">Efect de profunzime card</string>
@@ -1011,14 +931,8 @@
     <string name="settings_card_depth_surface_continue_watching">Continuă vizionarea</string>
     <string name="settings_card_depth_surface_episodes">Carduri episoade</string>
     <string name="settings_card_depth_surface_cast">Distribuție</string>
-    <string name="settings_card_depth_surface_trailers">Trailere</string>
     <string name="layout_open">Deschis</string>
     <string name="layout_closed">Închis</string>
-    <string name="layout_trailer_location">Locație redare trailer în Acasă Modern</string>
-    <string name="layout_trailer_location_sub">Alege unde să se redea previzualizarea trailerului în Acasă Modern.</string>
-    <string name="layout_trailer_expanded_card">Card extins</string>
-    <string name="layout_trailer_hero_media">Secțiunea principală (Hero)</string>
-    <string name="layout_trailer_hero_media_no_expand">Secțiunea principală (Fără extindere)</string>
     <string name="layout_preset_compact">Compact</string>
     <string name="layout_preset_dense">Dens</string>
     <string name="layout_preset_standard">Standard</string>
@@ -1038,43 +952,14 @@
     <string name="layout_custom">Personalizat</string>
 
     <!-- Custom Poster URL -->
-    <string name="layout_custom_poster_title">Sursă personalizată de postere</string>
-    <string name="layout_custom_poster_description">Introdu un model URL de poster de la un serviciu extern. Dacă un câmp nu are valoare pentru un titlu, se folosește posterul original.</string>
-    <string name="layout_custom_poster_clear">Șterge</string>
-    <string name="layout_custom_poster_active">✓ Sursă personalizată de postere activă</string>
-    <string name="layout_custom_poster_qr">Configurează de pe telefon</string>
-    <string name="custom_poster_qr_instruction">Scanează codul QR cu telefonul pentru a lipi un model URL de poster</string>
 
     <!-- Custom Poster URL - Screen Toggles -->
-    <string name="layout_custom_poster_screen_home">Acasă</string>
-    <string name="layout_custom_poster_screen_continue_watching">Continuă vizionarea</string>
-    <string name="layout_custom_poster_screen_collections">Colecții</string>
-    <string name="layout_custom_poster_screen_library">Bibliotecă</string>
-    <string name="layout_custom_poster_screen_search">Căutare</string>
-    <string name="layout_custom_poster_screen_details">Pagina de detalii</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">Recomandări TV</string>
 
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Mereu fundal cu logo pentru postere landscape</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignoră posterul landscape din addon și folosește imaginea de fundal cu logo suprapus.</string>
     <string name="layout_hero_description_auto_scroll">Derulare automată descrieri</string>
     <string name="layout_hero_description_auto_scroll_sub">Derulează lent descrierile lungi pe ecranul Acasă în loc să le taie.</string>
-    <string name="web_custom_poster_title">Sursă personalizată de postere</string>
-    <string name="web_custom_poster_subtitle">Lipește un model URL de poster mai jos și apasă Salvează.</string>
-    <string name="web_custom_poster_label">Model URL</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Salvează</string>
-    <string name="web_custom_poster_clear">Șterge</string>
-    <string name="web_custom_poster_saved">Salvat!</string>
-    <string name="web_custom_poster_cleared">Șters</string>
-    <string name="web_custom_poster_error_empty">Introdu un model URL</string>
-    <string name="web_custom_poster_error_save">Salvarea a eșuat</string>
-    <string name="web_custom_poster_error_clear">Ștergerea a eșuat</string>
-    <string name="web_custom_poster_error_connection">Eroare de conexiune</string>
-    <string name="web_custom_poster_current">Actual:</string>
-    <string name="web_custom_poster_none">Niciun model setat</string>
-    <string name="web_custom_poster_loading">Se încarcă…</string>
-    <string name="web_custom_poster_placeholders_info">Variabile: {id} trimite toate ID-urile de conținut. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} folosesc un singur tip de ID - dacă lipsește, se păstrează posterul original. {imdb_id|tmdb_id|kitsu_id} indică tipurile de ID suportate - se folosește cel potrivit sau se păstrează posterul original. Adaugă ? ca să faci o variabilă opțională, care rămâne goală în loc să fie ignorată: {imdb_id?}. Alte variabile: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="web_subtitle_font_title">Fonturi subtitrări</string>
     <string name="web_subtitle_font_subtitle">Alege un fișier .ttf sau .otf pentru a-l folosi la subtitrări pe TV.</string>
     <string name="web_subtitle_font_choose">Alege fișierul de font</string>
@@ -1138,40 +1023,7 @@
     <string name="animeskip_invalid_client_id">Client ID invalid</string>
     <string name="action_clear">Șterge</string>
 
-    <string name="tmdb_title">Detalii TMDB</string>
-    <string name="tmdb_subtitle">Alege ce câmpuri de metadate să provină de la TMDB</string>
-    <string name="tmdb_enable_title">Activează detaliile TMDB</string>
-    <string name="tmdb_enable_subtitle">Folosește TMDB ca sursă de metadate pentru a completa datele din addon</string>
-    <string name="tmdb_modern_home_title">Activează pe Acasă Modern</string>
-    <string name="tmdb_modern_home_subtitle">Folosește detaliile TMDB și pentru secțiunea principală și cardurile selectate din Acasă Modern</string>
-    <string name="tmdb_enrich_continue_watching_title">Îmbogățește Continuă vizionarea</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Folosește detaliile TMDB și în Continuă vizionarea</string>
-    <string name="tmdb_language_title">Limbă</string>
-    <string name="tmdb_language_subtitle">Limba metadatelor TMDB pentru titlu, logo și câmpurile activate</string>
-    <string name="tmdb_artwork_title">Grafică</string>
-    <string name="tmdb_artwork_subtitle">Imagini de logo și fundal de la TMDB</string>
-    <string name="tmdb_basic_info_title">Informații de bază</string>
-    <string name="tmdb_basic_info_subtitle">Descriere, genuri și notă de la TMDB</string>
-    <string name="tmdb_details_title">Detalii</string>
-    <string name="tmdb_details_subtitle">Durată, stare, țară și limbă de la TMDB</string>
-    <string name="tmdb_credits_title">Distribuție și echipă</string>
-    <string name="tmdb_credits_subtitle">Distribuție cu poze, regizor și scenarist de la TMDB</string>
-    <string name="tmdb_productions_title">Producție</string>
-    <string name="tmdb_productions_subtitle">Companii de producție de la TMDB</string>
-    <string name="tmdb_networks_title">Rețele</string>
-    <string name="tmdb_networks_subtitle">Rețele TV cu logo-uri de la TMDB</string>
-    <string name="tmdb_episodes_title">Episoade</string>
-    <string name="tmdb_episodes_subtitle">Titluri, descrieri, miniaturi și durate ale episoadelor de la TMDB</string>
-    <string name="tmdb_season_posters_title">Postere sezoane</string>
-    <string name="tmdb_season_posters_subtitle">Postere de sezon de la TMDB pentru filele de sezoane din pagina de detalii</string>
-    <string name="tmdb_trailers_title">Trailere</string>
-    <string name="tmdb_trailers_subtitle">Trailere de la TMDB pentru secțiunea de trailere din detalii</string>
-    <string name="tmdb_more_like_this_title">Similar cu acesta</string>
-    <string name="tmdb_more_like_this_subtitle">Imagini de recomandări TMDB pe pagina de detalii și după redare</string>
-    <string name="tmdb_collections_title">Colecții</string>
-    <string name="tmdb_collections_subtitle">Colecții de filme TMDB în ordinea lansării</string>
 
-    <string name="tmdb_language_dialog_title">Limbă TMDB</string>
 
     <string name="qr_login_device_auth_failed">Autentificarea dispozitivului a eșuat</string>
 
@@ -1344,7 +1196,6 @@
     <string name="stream_finding_source">Se caută sursa stream-ului</string>
     <string name="youtube_resolving_stream">Se încarcă videoclipul YouTube</string>
     <string name="youtube_resolution_failed">Nu s-a putut încărca acest videoclip YouTube.</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Ce player vrei să folosești?</string>
     <string name="stream_player_internal">Intern</string>
@@ -1535,9 +1386,6 @@
     <string name="panel_failed_load_episodes">Nu s-au putut încărca episoadele</string>
 
     <string name="pause_you_are_watching">Vizionezi</string>
-    <string name="pause_cast_label">Distribuție</string>
-    <string name="pause_back_to_details">Înapoi la detalii</string>
-    <string name="pause_as_character">în rolul %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Episodul următor</string>
@@ -1548,15 +1396,6 @@
     <string name="player_next_episode_prompt_message">Vrei să redai episodul următor?</string>
     <string name="player_next_episode_prompt_yes">Da</string>
     <string name="player_next_episode_prompt_no">Nu, înapoi la detalii</string>
-    <string name="player_post_play_because">Pentru că ai vizionat %1$s</string>
-    <string name="player_post_play_recommended">Recomandat pentru tine</string>
-    <string name="player_post_play_play">Redă</string>
-    <string name="player_post_play_previous_recommendation">Recomandarea anterioară</string>
-    <string name="player_post_play_next_recommendation">Recomandarea următoare</string>
-    <string name="player_post_play_return_to_player">Înapoi la player</string>
-    <string name="player_post_play_trailer_countdown">Trailer în %1$d</string>
-    <string name="player_post_play_trailer_playing">Se redă trailerul</string>
-    <string name="player_post_play_trailer">Trailer</string>
     <string name="next_episode_unaired">Nedifuzat</string>
     <string name="next_episode_not_aired_yet">Episodul următor nu a fost difuzat încă</string>
     <string name="still_watching_title">Încă vizionezi?</string>
@@ -1702,13 +1541,6 @@
     <string name="profile_delete_btn">Șterge profilul</string>
     <string name="profile_saving">Se salvează\u2026</string>
 
-    <string name="cast_detail_error">Ceva nu a mers bine</string>
-    <string name="cast_detail_retry">Reîncearcă</string>
-    <string name="cast_detail_filmography">Filmografie</string>
-    <string name="cast_detail_filter_all">Toate</string>
-    <string name="cast_detail_born">Născut(ă): %1$s</string>
-    <string name="cast_detail_born_died">Născut(ă): %1$s — †%2$s</string>
-    <string name="cast_detail_age">%1$d ani</string>
 
     <string name="catalog_see_all_from">din %1$s</string>
     <string name="catalog_see_all_empty_title">Nu există elemente disponibile</string>
@@ -1719,10 +1551,6 @@
     <string name="layout_selection_continue">Continuă</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Se încarcă notele episoadelor...</string>
-    <string name="ratings_unavailable">Notele episoadelor nu sunt disponibile.</string>
-    <string name="ratings_load_error">Nu s-au putut încărca notele episoadelor.</string>
-    <string name="ratings_season_summary">Sezonul %1$d - %2$d episoade</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Descoperă</string>
@@ -1795,8 +1623,6 @@
 
     <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <string name="cd_play">Redă</string>
     <string name="cd_pause">Pauză</string>
@@ -1835,10 +1661,8 @@
     <string name="cd_enable_addon">Activează %1$s</string>
     <string name="cd_color_swatch">Culoare %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
-    <string name="cd_trailer_controls">Controale trailer</string>
     <string name="cd_seek_bar">Bară de derulare</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Deschide Descoperă</string>
     <string name="cd_clear_search">Șterge căutarea</string>
     <string name="cd_voice_search">Căutare vocală</string>
@@ -1944,84 +1768,8 @@
     <string name="collections_editor_shape_square">Pătrat</string>
     <string name="collections_editor_addon_missing">Addon neinstalat: %1$s</string>
     <string name="collections_editor_catalog_missing">Catalog indisponibil</string>
-    <string name="collections_editor_add_tmdb_source">Adaugă sursă TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">Editează sursa TMDB</string>
-    <string name="collections_editor_tmdb_sources">Surse TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">ID sau URL TMDB</string>
-    <string name="collections_editor_tmdb_public_list">Listă publică TMDB</string>
-    <string name="collections_editor_tmdb_network_id">ID rețea</string>
-    <string name="collections_editor_tmdb_collection_id">ID colecție</string>
-    <string name="collections_editor_tmdb_company_search">Nume studio de producție, ID sau URL</string>
-    <string name="collections_editor_tmdb_display_title">Titlu afișat</string>
-    <string name="collections_editor_tmdb_title_optional">Titlu (opțional)</string>
-    <string name="collections_editor_tmdb_search">Caută</string>
     <string name="collections_editor_add_source">Adaugă sursă</string>
     <string name="collections_editor_save_source">Salvează sursa</string>
-    <string name="collections_editor_tmdb_collection">Colecție TMDB</string>
-    <string name="collections_editor_tmdb_default_list">Listă TMDB</string>
-    <string name="collections_editor_tmdb_default_production">Producție TMDB</string>
-    <string name="collections_editor_tmdb_default_network">Rețea TMDB</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB Descoperă</string>
-    <string name="collections_editor_tmdb_movie_collection">Colecție de filme TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">Presetări</string>
-    <string name="collections_editor_tmdb_mode_public_list">Listă publică</string>
-    <string name="collections_editor_tmdb_mode_production">Producție</string>
-    <string name="collections_editor_tmdb_mode_network">Rețea</string>
-    <string name="collections_editor_tmdb_mode_person">Persoană</string>
-    <string name="collections_editor_tmdb_mode_director">Regizor</string>
-    <string name="collections_editor_tmdb_mode_custom">Personalizat</string>
-    <string name="collections_editor_tmdb_person_credits">Filmografie persoană</string>
-    <string name="collections_editor_tmdb_director_credits">Filmografie regizor</string>
-    <string name="collections_editor_tmdb_company_fallback">Companie TMDB %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Alege o sursă gata pregătită. O poți edita sau elimina după adăugare.</string>
-    <string name="collections_editor_tmdb_help_list">Lipește un URL de listă publică TMDB sau doar numărul din URL.</string>
-    <string name="collections_editor_tmdb_help_production">Caută după numele studioului sau lipește un ID/URL de companie TMDB și adaugă-l direct.</string>
-    <string name="collections_editor_tmdb_help_network">Introdu un ID de rețea. Rețelele populare sunt disponibile în Presetări și filtre rapide.</string>
-    <string name="collections_editor_tmdb_help_collection">Caută numele unei colecții de filme sau lipește ID-ul colecției de pe TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Introdu un ID sau URL TMDB al unei persoane pentru a crea un rând din rolurile jucate.</string>
-    <string name="collections_editor_tmdb_help_director">Introdu un ID sau URL TMDB al unei persoane pentru a crea un rând din filmele regizate.</string>
-    <string name="collections_editor_tmdb_help_discover">Creează un rând TMDB dinamic folosind filtre opționale. Lasă câmpurile goale dacă nu ai nevoie de filtrul respectiv.</string>
-    <string name="collections_editor_tmdb_search_helper">Exemple: Marvel Studios, 420 sau https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Exemplu: Star Wars Collection, Harry Potter Collection sau un URL de colecție.</string>
-    <string name="collections_editor_tmdb_network_helper">Exemple de ID-uri: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Exemplu: https://www.themoviedb.org/list/8504994 sau 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">ID persoană</string>
-    <string name="collections_editor_tmdb_person_helper">Exemplu: https://www.themoviedb.org/person/31-tom-hanks sau 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Afișat ca nume al rândului/filei. Dacă e gol, Nuvio generează unul din sursă.</string>
-    <string name="collections_editor_tmdb_quick_genres">Genuri rapide</string>
-    <string name="collections_editor_tmdb_quick_languages">Limbi rapide</string>
-    <string name="collections_editor_tmdb_quick_countries">Țări rapide</string>
-    <string name="collections_editor_tmdb_quick_keywords">Cuvinte-cheie rapide</string>
-    <string name="collections_editor_tmdb_quick_companies">Studiouri rapide</string>
-    <string name="collections_editor_tmdb_quick_networks">Rețele rapide</string>
-    <string name="collections_editor_tmdb_genres">ID-uri genuri</string>
-    <string name="collections_editor_tmdb_genres_helper">Folosește numerele de gen TMDB. Separă mai multe cu virgulă pentru ȘI, sau bară verticală (|) pentru SAU.</string>
-    <string name="collections_editor_tmdb_without_genres">ID-uri genuri excluse</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Exclude titlurile care corespund acestor numere de gen TMDB.</string>
-    <string name="collections_editor_tmdb_date_from">Data lansării sau difuzării de la</string>
-    <string name="collections_editor_tmdb_date_to">Data lansării sau difuzării până la</string>
-    <string name="collections_editor_tmdb_date_helper">Folosește AAAA-LL-ZZ, de exemplu 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Notă minimă</string>
-    <string name="collections_editor_tmdb_rating_max">Notă maximă</string>
-    <string name="collections_editor_tmdb_rating_helper">Notă TMDB de la 0 la 10. Exemplu: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Număr minim de voturi</string>
-    <string name="collections_editor_tmdb_votes_helper">Folosește această opțiune pentru a evita titlurile obscure cu puține voturi. Exemplu: 100.</string>
-    <string name="collections_editor_tmdb_language">Limbă originală</string>
-    <string name="collections_editor_tmdb_language_helper">Folosește coduri de limbă din două litere, de exemplu en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Țară de origine</string>
-    <string name="collections_editor_tmdb_country_helper">Folosește coduri de țară din două litere, de exemplu US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">ID-uri cuvinte-cheie</string>
-    <string name="collections_editor_tmdb_keywords_helper">Folosește numerele de cuvinte-cheie TMDB. Butoanele rapide completează exemple comune.</string>
-    <string name="collections_editor_tmdb_without_keywords">ID-uri cuvinte-cheie excluse</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Exclude titlurile care corespund acestor numere de cuvinte-cheie TMDB.</string>
-    <string name="collections_editor_tmdb_companies">ID-uri companii</string>
-    <string name="collections_editor_tmdb_companies_helper">Folosește ID-uri de studiouri/companii. Butoanele rapide completează exemple comune.</string>
-    <string name="collections_editor_tmdb_without_companies">ID-uri companii excluse</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Exclude titlurile asociate cu aceste numere de companii TMDB.</string>
-    <string name="collections_editor_tmdb_networks">ID-uri rețele</string>
-    <string name="collections_editor_tmdb_networks_helper">Doar pentru seriale. Folosește ID-uri de rețele precum Netflix 213 sau HBO 49.</string>
-    <string name="collections_editor_tmdb_year">An</string>
-    <string name="collections_editor_tmdb_year_helper">Folosește un an din patru cifre, de exemplu 2024.</string>
     <string name="collections_editor_sort_original">Original</string>
     <string name="collections_editor_sort_list_order">Ordinea listei</string>
     <string name="collections_editor_sort_recently_added">Adăugate recent</string>
@@ -2030,25 +1778,7 @@
     <string name="collections_editor_sort_votes">Voturi</string>
     <string name="collections_editor_direction_asc_short">Cresc.</string>
     <string name="collections_editor_direction_desc_short">Desc.</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Introdu un ID sau URL TMDB valid</string>
-    <string name="collections_editor_error_load_tmdb_source">Nu s-a putut încărca sursa TMDB</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 sau 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 pentru Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 sau URL-ul companiei</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 pentru Netflix, 49 pentru HBO, 2739 pentru Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 pentru Tom Hanks sau URL-ul persoanei</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 pentru Animație</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Engleză</string>
     <string name="collections_editor_language_korean">Coreeană</string>
     <string name="collections_editor_language_japanese">Japoneză</string>
@@ -2093,19 +1823,7 @@
     <string name="collection_editor_folder_count_other">%1$d elemente</string>
     <string name="collections_editor_delete_folder_title">Ștergi folderul?</string>
     <string name="collections_editor_delete_folder_subtitle">Această acțiune va șterge permanent \"%1$s\" și conținutul său.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Filme Marvel, Originale Netflix, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Cele mai bune filme de acțiune, Drame coreene, Animații 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Filme cu Tom Hanks, Actori preferați</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Filme de Christopher Nolan, Regizori preferați</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 pentru supereroi</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 pentru Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 pentru Netflix</string>
     <string name="folder_detail_not_found">Folderul nu a fost găsit</string>
-    <string name="cast_error_load_details_for">Nu s-au putut încărca detaliile pentru %1$s</string>
-    <string name="tmdb_entity_error_load_named">Nu s-a putut încărca %1$s</string>
-    <string name="tmdb_entity_error_load">Nu s-a putut încărca entitatea TMDB</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Catalog</string>
@@ -2124,18 +1842,6 @@
     <string name="collections_editor_emoji_category_flags">Steaguri</string>
     <string name="collections_editor_emoji_category_symbols">Simboluri</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 pentru Netflix, 49 pentru HBO, 2739 pentru Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 pentru Colecția Star Wars</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 sau URL-ul companiei</string>
-    <string name="collections_editor_tmdb_genre_action">Acțiune</string>
-    <string name="collections_editor_tmdb_genre_adventure">Aventură</string>
-    <string name="collections_editor_tmdb_genre_animation">Animație</string>
-    <string name="collections_editor_tmdb_genre_comedy">Comedie</string>
-    <string name="collections_editor_tmdb_genre_horror">Horror</string>
-    <string name="collections_editor_tmdb_genre_scifi">SF</string>
-    <string name="collections_editor_tmdb_genre_drama">Dramă</string>
-    <string name="collections_editor_tmdb_genre_crime">Crimă</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Orice 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -2191,7 +1897,6 @@
     <string name="collections_import_error_invalid_tile_shape">Colecția \"%1$s\", folderul \"%2$s\": tileShape invalid \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Colecția \"%1$s\", folderul \"%2$s\", sursa %3$d: format invalid</string>
     <string name="collections_import_error_source_required_fields">Colecția \"%1$s\", folderul \"%2$s\", sursa %3$d: lipsesc câmpuri obligatorii</string>
-    <string name="collections_import_error_missing_tmdb_type">Colecția \"%1$s\", folderul \"%2$s\", sursa %3$d: lipsește tipul sursei TMDB</string>
     <string name="collections_import_error_json_parse">Eroare de parsare JSON: %1$s</string>
 
     <!-- Library messages -->
@@ -2239,9 +1944,6 @@
     <string name="stream_embedded_fallback_name">Stream integrat</string>
     <string name="stream_quality_unknown">Necunoscută</string>
     <string name="stream_addon_unknown">Necunoscut</string>
-    <string name="tmdb_unknown_entity">Necunoscut</string>
-    <string name="web_tmdb_company_fallback">Companie TMDB %1$d</string>
-    <string name="web_tmdb_collection_fallback">Colecție TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Conținutul cererii este invalid</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -2437,8 +2139,6 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Consum estimat de memorie: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">Colecție TMDB %1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Diagnostic debit stream</string>

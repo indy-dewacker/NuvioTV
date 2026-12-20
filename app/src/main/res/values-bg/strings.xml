@@ -89,7 +89,6 @@
     <string name="web_import_error_invalid_tile_shape">Колекция \"{collection}\", папка \"{folder}\": невалидна форма на плочката \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Колекция \"{collection}\", папка \"{folder}\", източник {index}: невалиден формат</string>
     <string name="web_import_error_source_missing_addon_fields">Колекция \"{collection}\", папка \"{folder}\", източник {index}: липсват задължителни полета (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Колекция \"{collection}\", папка \"{folder}\", източник {index}: липсва тип източник TMDB</string>
     <string name="web_import_success">Импортирани са {count} колекции. Прегледайте ги и натиснете „Запазване на промените“, за да ги приложите.</string>
     <string name="web_import_invalid_json">Невалиден JSON</string>
     
@@ -177,11 +176,8 @@
     <string name="hero_remove_from_library">Премахване от библиотеката</string>
     <string name="hero_mark_watched">Маркирай като гледано</string>
     <string name="hero_mark_unwatched">Маркирай като негледано</string>
-    <string name="hero_play_trailer">Пусни трейлъра</string>
-    <string name="hero_press_back_trailer">Натиснете назад, за да излезете от трейлъра</string>
     <string name="hero_synopsis_read_more">Прочетете още</string>
     <string name="hero_synopsis_dismiss_hint">Натиснете назад, за да затворите</string>
-    <string name="cd_rating">Рейтинг</string>
     
     <string name="episodes_season">Сезон %1$d</string>
     <string name="episodes_specials">Специални епизоди</string>
@@ -220,47 +216,6 @@
     <string name="detail_btn_play_episode">Пусни Сезон %1$d еп. %2$d</string>
     <string name="detail_btn_resume_episode">Възобновяване на Сезон %1$d еп. %2$d</string>
     <string name="detail_btn_next_episode">Следва Сезон %1$d еп. %2$d</string>
-    <string name="detail_tab_cast">Създател и актьорски състав</string>
-    <string name="cast_role_creator">Създател</string>
-    <string name="cast_role_director">Режисьор</string>
-    <string name="cast_role_writer">Автор</string>
-    <string name="detail_tab_ratings">Оценки</string>
-    <string name="detail_tab_more_like_this">Още подобни</string>
-    <string name="detail_tab_trailer">Трейлър</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Задвижвано от TMDB</string>
-    <string name="detail_section_network">Мрежа</string>
-    <string name="detail_section_production">Продукция</string>
-    <string name="detail_trailer_loading">Зареждане на трейлъра...</string>
-    <string name="detail_trailer_error">Трейлърът не можа да се зареди в момента.</string>
-    <string name="tmdb_entity_kind_company">Продуцентска компания</string>
-    <string name="tmdb_entity_kind_network">Мрежа</string>
-    <string name="tmdb_entity_rail_popular">Популярни</string>
-    <string name="tmdb_entity_rail_top_rated">Най-високо оценени</string>
-    <string name="tmdb_entity_rail_recent">Последни</string>
-    <string name="tmdb_entity_rail_most_voted">Най-оценен</string>
-    <string name="collections_editor_tmdb_watch_region">Регион за наблюдение</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Код на държавата по ISO 3166-1, където е налично заглавието. Пример: САЩ, Великобритания.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Региони за бързо наблюдение</string>
-    <string name="collections_editor_tmdb_watch_providers">Идентификатори на доставчици на услуги за гледане</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Използвайте идентификатори на доставчици на наблюдение в TMDB. Разделете няколкото със запетаи за И или с вертикална черта за ИЛИ.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">Изключени идентификатори на доставчици на наблюдение</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Изключете заглавия, достъпни от тези номера на доставчици на наблюдение в TMDB в избрания регион.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Доставчици за бързо гледане</string>
-    <string name="tmdb_error_load_source">Не можа да се зареди TMDB изходният код</string>
-    <string name="tmdb_error_list_not_found">Списъкът TMDB не е намерен</string>
-    <string name="tmdb_error_collection_not_found">TMDB колекцията не е намерена</string>
-    <string name="tmdb_error_company_not_found">Компанията в TMDB не е намерена</string>
-    <string name="tmdb_error_network_not_found">TMDB мрежата не е намерена</string>
-    <string name="tmdb_error_person_not_found">Лице в TMDB не е намерено</string>
-    <string name="tmdb_error_missing_list_id">Липсващ идентификатор на списъка TMDB</string>
-    <string name="tmdb_error_missing_collection_id">Липсващ идентификатор на TMDB колекция</string>
-    <string name="tmdb_error_missing_person_id">Липсва TMDB идентификационен номер на лице</string>
-    <string name="tmdb_error_person_credits_not_found">Не са намерени данни за лица в TMDB</string>
-    <string name="tmdb_error_discover_no_data">TMDB discover не върна данни</string>
-    <string name="tmdb_entity_empty_title">Няма намерени заглавия</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB в момента не предлага заглавия за тази селекция, които могат да се преглеждат.</string>
     <string name="episodes_unavailable">Не е налично</string>
 <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Приключи</string>
@@ -373,8 +328,6 @@
     <string name="licenses_attributions_haze_body">Използва се за ефекти на размазване на фона. Създадено от Крис Бейнс. Лицензирано под Apache License, версия 2.0.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio телевизор</string>
     <string name="licenses_attributions_nuvio_body">Изходният код и лицензионните условия са достъпни в хранилището на проекта. Лицензиран под GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">Базата данни за филми (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio използва TMDB API за метаданни за филми и телевизионни предавания, произведения на изкуството, трейлъри, актьорски състав, подробности за продукцията, колекции и препоръки. Този продукт използва TMDB API, но не е одобрен или сертифициран от TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio използва IntroDB API за предоставяни от общността интро, резюме, надписи и времеви отпечатъци за предварителен преглед, използвани от контролите за пропускане. Nuvio не е свързан с или одобрен от IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb некомерсиални набори от данни</string>
@@ -496,7 +449,6 @@
     <string name="confirm_exit_toast">Натиснете отново бутона за изход</string>
     <string name="settings_debug">Отстраняване на грешки</string>
     <string name="settings_integrations_section">Интеграции</string>
-    <string name="settings_tmdb_subtitle">Контроли за обогатяване на метаданни</string>
     <string name="settings_animeskip_subtitle">Времеви маркери за пропускане на интро/аутро на аниме</string>
     
     <string name="playback_title">Настройки за възпроизвеждане</string>
@@ -597,10 +549,6 @@
     <string name="playback_true_black_letterbox_sub">Оставете лентите около картината неоцветени, за да остане HDR истински черен. Изключете тази опция, ако върху лентите се появява ярка линия.</string>
     <string name="playback_exo_chapters_title">Показване на глави</string>
     <string name="playback_exo_chapters_sub">Чете главите на MKV файловете, за да ги маркира в лентата за напредък и да прескача между тях.</string>
-    <string name="audio_trailer_section">Трейлър</string>
-    <string name="audio_autoplay_trailers">Автоматично пускане на трейлъри</string>
-    <string name="audio_autoplay_trailers_sub">Автоматично възпроизвеждане на трейлъри на екраните с подробности и след възпроизвеждане</string>
-    <string name="audio_trailer_delay">Забавяне на трейлъра</string>
     <string name="audio_section">Аудио</string>
     <string name="audio_lang_default">По подразбиране (медиен файл)</string>
     <string name="audio_lang_device">Език на устройството</string>
@@ -793,7 +741,6 @@
     <string name="layout_section_sidebar">Странична лента и навигация</string>
     <string name="layout_section_sidebar_desc">Стил на страничната лента и къде се показва Discover.</string>
     <string name="layout_section_card_depth_desc">Осветление и блясък по ръбовете на картите с изображения.</string>
-    <string name="layout_section_custom_poster_desc">Използвайте илюстрации от външна услуга за плакати.</string>
     <string name="layout_collapse_sidebar">Свиване на страничната лента</string>
     <string name="layout_collapse_sidebar_sub">Скриване на страничната лента по подразбиране; показване при фокус.</string>
     <string name="layout_hide_floating_pill">Скриване на плаващото хапче</string>
@@ -826,13 +773,6 @@
     <string name="layout_hide_unreleased_sub">Скриване на филми и предавания, които все още не са издадени.</string>
     <string name="layout_section_detail">Страница с подробности</string>
     <string name="layout_section_detail_desc">Настройки за екраните с подробности и епизоди.</string>
-    <string name="layout_overall_ratings">Общи оценки</string>
-    <string name="layout_overall_ratings_sub_on">Показват се стандартни и TMDB оценки.</string>
-    <string name="layout_episode_ratings">Рейтинги на епизодите</string>
-    <string name="layout_episode_ratings_sub">Изберете кои оценки на епизодите да са видими.</string>
-    <string name="layout_ratings_show">Покажи</string>
-    <string name="layout_ratings_hide">Скриване</string>
-    <string name="layout_ratings_hide_unwatched">Скриване на негледаните</string>
     <string name="layout_section_streams">Източници</string>
     <string name="layout_section_streams_desc">Настройки за показване на резултати от стрийминг и панели с изходни данни на плейъра.</string>
     <string name="layout_section_continue_watching">Продължи гледането</string>
@@ -869,16 +809,7 @@
     <string name="layout_cw_sort_split_upcoming">Отделен предстоящ ред</string>
     <string name="layout_cw_sort_split_upcoming_desc">Преместване на неизлъчените епизоди в отделен ред „Предстоящи“</string>
     <string name="upcoming_section_title">Предстоящи</string>
-    <string name="layout_trailer_button">Бутон „Покажи трейлъра“</string>
-    <string name="layout_trailer_button_sub">Показване на бутона за трейлър на страницата с подробности (само когато има наличен трейлър).</string>
-    <string name="layout_trailer_play_in_background">Възпроизвеждане във фонов режим</string>
-    <string name="layout_trailer_play_in_background_sub">Възпроизвеждане на трейлъра вместо фона, докато страницата остава видима.</string>
-    <string name="layout_trailer_pause_on_scroll">Пауза при превъртане</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Паузирайте трейлъра, когато превъртате надолу, и го възобновете, когато се върнете горе.</string>
-    <string name="layout_trailer_4k">4K Трейлъри</string>
-    <string name="layout_trailer_4k_sub">Възпроизвежда трейлъри с резолюция над 1080p, когато са налични. Използва много повече памет; изключено по подразбиране на устройства с 2 GB RAM или по-малко.</string>
     <string name="layout_detail_group_episodes">Епизоди</string>
-    <string name="layout_detail_group_trailers">Трейлъри</string>
     <string name="layout_detail_group_metadata">Метаданни</string>
     <string name="layout_prefer_external_meta">Предпочитане на мета данни от външен аддон</string>
     <string name="layout_prefer_external_meta_sub">Използване на метаданни от външен аддон вместо аддон от каталог.</string>
@@ -890,13 +821,6 @@
     <string name="layout_expand_poster_sub">Разгъване на фокусирания плакат след забавяне поради неактивност.</string>
     <string name="layout_expand_delay">Забавяне на разгъването на фона</string>
     <string name="layout_expand_delay_sub">Колко време да се изчака преди разгъване на фокусираните карти.</string>
-    <string name="layout_autoplay_trailer">Трейлър за автоматично пускане</string>
-    <string name="layout_autoplay_trailer_expanded">Автоматично пускане на трейлър в разгъната карта</string>
-    <string name="layout_autoplay_trailer_sub">Пуснете предварителен преглед на трейлъра за фокусирано съдържание, когато е наличен.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Пусни трейлъра в разгънат фон, когато е наличен.</string>
-    <string name="layout_trailer_muted">Пусни трейлъра без звук</string>
-    <string name="layout_trailer_muted_sub_preview">Изключване на звука на трейлъра по време на автоматично възпроизвеждане на предварителен преглед.</string>
-    <string name="layout_trailer_muted_sub_expanded">Изключване на звука на трейлъра в разширените карти.</string>
     <string name="layout_section_card_style">Картичка с плакат</string>
     <string name="layout_section_card_style_desc">Настройте ширината на картата и радиуса на ъглите.</string>
     <string name="settings_card_depth_title">Ефект на дълбочината на картата</string>
@@ -925,13 +849,8 @@
     <string name="settings_card_depth_surface_continue_watching">Продължи гледането</string>
     <string name="settings_card_depth_surface_episodes">Карти с епизоди</string>
     <string name="settings_card_depth_surface_cast">Прехвърляне</string>
-    <string name="settings_card_depth_surface_trailers">Трейлъри</string>
     <string name="layout_open">Отвори</string>
     <string name="layout_closed">Затворено</string>
-    <string name="layout_trailer_location">Местоположение за възпроизвеждане на модерен трейлър</string>
-    <string name="layout_trailer_location_sub">Изберете къде да се възпроизвежда предварителен преглед на трейлъра в Modern Home.</string>
-    <string name="layout_trailer_expanded_card">Разгъната карта</string>
-    <string name="layout_trailer_hero_media">Hero Media</string>
     <string name="layout_preset_compact">Компактен</string>
     <string name="layout_preset_dense">Плътен</string>
     <string name="layout_preset_standard">Стандартен</string>
@@ -951,41 +870,12 @@
     <string name="layout_custom">Персонализирано</string>
 
 <!-- Custom Poster URL -->
-    <string name="layout_custom_poster_title">Източник на персонализиран плакат</string>
-    <string name="layout_custom_poster_description">Предоставете шаблон за URL адрес на плакат от външна услуга. Ако заместителят няма стойност за дадено заглавие, вместо това се използва оригиналният плакат.</string>
-    <string name="layout_custom_poster_clear">Изчистване</string>
-    <string name="layout_custom_poster_active">✓ Източникът на персонализирани плакати е активен</string>
-    <string name="layout_custom_poster_qr">Конфигуриране чрез телефон</string>
-    <string name="custom_poster_qr_instruction">Сканирайте QR кода с телефона си, за да поставите шаблон за URL адрес на плакат</string>
 
 <!-- Custom Poster URL - Screen Toggles -->
-    <string name="layout_custom_poster_screen_home">Начало</string>
-    <string name="layout_custom_poster_screen_continue_watching">Продължи гледането</string>
-    <string name="layout_custom_poster_screen_collections">Колекции</string>
-    <string name="layout_custom_poster_screen_library">Библиотека</string>
-    <string name="layout_custom_poster_screen_search">Търсене</string>
-    <string name="layout_custom_poster_screen_details">Екран с подробности</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">Телевизионни препоръки</string>
 
 <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Фон Always с лого за пейзажни постери</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Игнорирайте плаката с пейзажен режим от добавката и използвайте фон с наслагване на clearlogo.</string>
-    <string name="web_custom_poster_title">Източник на персонализиран плакат</string>
-    <string name="web_custom_poster_subtitle">Поставете шаблон за URL адрес на плакат по-долу и натиснете „Запазване“.</string>
-    <string name="web_custom_poster_label">URL шаблон</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Запазване</string>
-    <string name="web_custom_poster_clear">Изчистване</string>
-    <string name="web_custom_poster_saved">Запазено!</string>
-    <string name="web_custom_poster_cleared">Изчистено</string>
-    <string name="web_custom_poster_error_empty">Въведете URL шаблон</string>
-    <string name="web_custom_poster_error_save">Запазването не бе успешно</string>
-    <string name="web_custom_poster_error_clear">Изчистването не бе успешно</string>
-    <string name="web_custom_poster_error_connection">Грешка при свързване</string>
-    <string name="web_custom_poster_current">Текущо:</string>
-    <string name="web_custom_poster_none">Няма зададен шаблон</string>
-    <string name="web_custom_poster_loading">Зареждане…</string>
-    <string name="web_custom_poster_placeholders_info">Заместители: {id} предава всички идентификатори на съдържание. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} са насочени към един тип идентификатор - ако не е наличен, се запазва оригиналният постер. {imdb_id|tmdb_id|kitsu_id} декларира поддържани типове идентификатори - използва се съответстващият или се запазва оригиналният постер. Добавете ?, за да направите заместителя по избор, като го разрешите да бъде празен, вместо да го пропуснете: {imdb_id?}. Други заместители: {id_type}, {typed_id}, {type}, {shape}.</string>
     
     <string name="debrid_disconnect">Изключване</string>
     
@@ -1042,38 +932,7 @@
     <string name="animeskip_invalid_client_id">Невалиден клиентски идентификатор</string>
     <string name="action_clear">Изчистване</string>
     
-    <string name="tmdb_title">Обогатяване на TMDB</string>
-    <string name="tmdb_subtitle">Изберете кои полета за метаданни да идват от TMDB</string>
-    <string name="tmdb_enable_title">Активиране на обогатяване на TMDB</string>
-    <string name="tmdb_enable_subtitle">Използване на TMDB като източник на метаданни за подобряване на данните за добавки</string>
-    <string name="tmdb_modern_home_title">Активиране в Modern Home</string>
-    <string name="tmdb_modern_home_subtitle">Прилагайте и обогатяване на TMDB към герои и фокусирани карти на Modern Home</string>
-    <string name="tmdb_enrich_continue_watching_title">Обогати Продължи гледането</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Прилагане на обогатяване на TMDB към елементи от „Продължи да гледаш“</string>
-    <string name="tmdb_language_title">Език</string>
-    <string name="tmdb_language_subtitle">Език на метаданните на TMDB за заглавие, лого и активирани полета</string>
-    <string name="tmdb_artwork_title">Произведение на изкуството</string>
-    <string name="tmdb_artwork_subtitle">Лого и фонови изображения от TMDB</string>
-    <string name="tmdb_basic_info_title">Основна информация</string>
-    <string name="tmdb_basic_info_subtitle">Описание, жанрове и рейтинг от TMDB</string>
-    <string name="tmdb_details_title">Подробности</string>
-    <string name="tmdb_details_subtitle">Време на изпълнение, статус, държава и език от TMDB</string>
-    <string name="tmdb_credits_title">Кредити</string>
-    <string name="tmdb_credits_subtitle">Актьорски състав със снимки, режисьор и сценарист от TMDB</string>
-    <string name="tmdb_productions_title">Продукции</string>
-    <string name="tmdb_productions_subtitle">Продуцентски компании от TMDB</string>
-    <string name="tmdb_networks_title">Мрежи</string>
-    <string name="tmdb_networks_subtitle">Мрежи с лога от TMDB</string>
-    <string name="tmdb_episodes_title">Епизоди</string>
-    <string name="tmdb_episodes_subtitle">Заглавия на епизоди, общи прегледи, миниатюри и време на изпълнение от TMDB</string>
-    <string name="tmdb_trailers_title">Трейлъри</string>
-    <string name="tmdb_trailers_subtitle">Кандидати за трейлъри от видеоклипове на TMDB за секцията с подробни трейлъри</string>
-    <string name="tmdb_more_like_this_title">Още подобни</string>
-    <string name="tmdb_more_like_this_subtitle">Фонове с препоръки от TMDB на екраните с подробности и след игра</string>
-    <string name="tmdb_collections_title">Колекции</string>
-    <string name="tmdb_collections_subtitle">Колекции от филми на TMDB по ред на издаване</string>
     
-    <string name="tmdb_language_dialog_title">Език на TMDB</string>
     
     <string name="qr_login_device_auth_failed">Удостоверяването на устройството не бе успешно</string>
     
@@ -1236,7 +1095,6 @@
     <string name="stream_finding_source">Търсене на източник на източник</string>
     <string name="youtube_resolving_stream">Зареждане на YouTube видео</string>
     <string name="youtube_resolution_failed">Не можа да се зареди това видео в YouTube.</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Външен</string>
     <string name="stream_player_picker_title">Какъв плейър трябва да се използва?</string>
     <string name="stream_player_internal">Вътрешен</string>
@@ -1419,9 +1277,6 @@
     <string name="panel_failed_load_episodes">Зареждането на епизодите не бе успешно</string>
     
     <string name="pause_you_are_watching">Вие гледате</string>
-    <string name="pause_cast_label">Предаване</string>
-    <string name="pause_back_to_details">Обратно към подробностите</string>
-    <string name="pause_as_character">като %1$s</string>
 
 <!-- PostPlayOverlay --> 
     <string name="next_episode_label">Следващ епизод</string>
@@ -1432,15 +1287,6 @@
     <string name="player_next_episode_prompt_message">Искате ли да пуснете следващия епизод?</string>
     <string name="player_next_episode_prompt_yes">Да</string>
     <string name="player_next_episode_prompt_no">Не, връщане към подробностите</string>
-    <string name="player_post_play_because">Защото гледахте %1$s</string>
-    <string name="player_post_play_recommended">Препоръчано за вас</string>
-    <string name="player_post_play_play">Играй</string>
-    <string name="player_post_play_previous_recommendation">Предишна препоръка</string>
-    <string name="player_post_play_next_recommendation">Следваща препоръка</string>
-    <string name="player_post_play_return_to_player">Връщане към играча</string>
-    <string name="player_post_play_trailer_countdown">Трейлър след %1$d</string>
-    <string name="player_post_play_trailer_playing">Трейлърът се възпроизвежда</string>
-    <string name="player_post_play_trailer">Трейлър</string>
     <string name="next_episode_unaired">Неизлъчен</string>
     <string name="next_episode_not_aired_yet">Следващият епизод все още не е излъчен</string>
     <string name="still_watching_title">Все още ли гледате?</string>
@@ -1584,12 +1430,6 @@
     <string name="profile_delete_btn">Изтриване на профил</string>
     <string name="profile_saving">Запазване\u2026</string>
     
-    <string name="cast_detail_error">Нещо се обърка</string>
-    <string name="cast_detail_retry">Повторен опит</string>
-    <string name="cast_detail_filmography">Филмография</string>
-    <string name="cast_detail_born">Роден: %1$s</string>
-    <string name="cast_detail_born_died">Роден: %1$s — †%2$s</string>
-    <string name="cast_detail_age">възраст %1$d</string>
     
     <string name="catalog_see_all_from">от %1$s</string>
     <string name="catalog_see_all_empty_title">Няма налични артикули</string>
@@ -1600,10 +1440,6 @@
     <string name="layout_selection_continue">Продължи</string>
     
 <!-- EpisodeRatingsSection --> 
-    <string name="ratings_loading">Зареждане на оценките на епизодите...</string>
-    <string name="ratings_unavailable">Рейтингите на епизодите не са налични.</string>
-    <string name="ratings_load_error">Не може да се заредят оценките на епизодите.</string>
-    <string name="ratings_season_summary">Сезон %1$d - %2$d епизода</string>
 
 <!-- SearchDiscoverSection --> 
     <string name="discover_title">Открийте</string>
@@ -1678,8 +1514,6 @@
 
 <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
     
     <string name="cd_play">Възпроизвеждане</string>
     <string name="cd_pause">Пауза</string>
@@ -1717,10 +1551,8 @@
     <string name="cd_enable_addon">Активиране на %1$s</string>
     <string name="cd_color_swatch">Цвят %1$s</string>
     <string name="cd_emoji_option">Емотикон %1$s</string>
-    <string name="cd_trailer_controls">Управление на трейлъра</string>
     <string name="cd_seek_bar">Лента за търсене</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Отваряне на Discover</string>
     <string name="cd_clear_search">Изчистване на търсенето</string>
     <string name="cd_voice_search">Гласово търсене</string>
@@ -1815,84 +1647,8 @@
     <string name="collections_editor_shape_square">Квадрат</string>
     <string name="collections_editor_addon_missing">Добавката не е инсталирана: %1$s</string>
     <string name="collections_editor_catalog_missing">Каталогът не е наличен</string>
-    <string name="collections_editor_add_tmdb_source">Добавяне на TMDB източник</string>
-    <string name="collections_editor_edit_tmdb_source">Редактиране на TMDB изходния код</string>
-    <string name="collections_editor_tmdb_sources">Източници на TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB ID или URL адрес</string>
-    <string name="collections_editor_tmdb_public_list">Публичен списък с TMDB</string>
-    <string name="collections_editor_tmdb_network_id">Идентификатор на мрежата</string>
-    <string name="collections_editor_tmdb_collection_id">Идентификационен номер на колекцията</string>
-    <string name="collections_editor_tmdb_company_search">Име, идентификационен номер или URL адрес на продуцентската компания</string>
-    <string name="collections_editor_tmdb_display_title">Заглавие за показване</string>
-    <string name="collections_editor_tmdb_title_optional">Заглавие (по избор)</string>
-    <string name="collections_editor_tmdb_search">Търсене</string>
     <string name="collections_editor_add_source">Добавяне на източник</string>
     <string name="collections_editor_save_source">Запазване на изходния код</string>
-    <string name="collections_editor_tmdb_collection">TMDB колекция</string>
-    <string name="collections_editor_tmdb_default_list">Списък с TMDB</string>
-    <string name="collections_editor_tmdb_default_production">TMDB продукция</string>
-    <string name="collections_editor_tmdb_default_network">TMDB мрежа</string>
-    <string name="collections_editor_tmdb_default_discover">Откриване на TMDB</string>
-    <string name="collections_editor_tmdb_movie_collection">Колекция от филми на TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">Предварителни настройки</string>
-    <string name="collections_editor_tmdb_mode_public_list">Публичен списък</string>
-    <string name="collections_editor_tmdb_mode_production">Продукция</string>
-    <string name="collections_editor_tmdb_mode_network">Мрежа</string>
-    <string name="collections_editor_tmdb_mode_person">Лице</string>
-    <string name="collections_editor_tmdb_mode_director">Режисьор</string>
-    <string name="collections_editor_tmdb_mode_custom">Персонализирано</string>
-    <string name="collections_editor_tmdb_person_credits">Люди, които са получили признание</string>
-    <string name="collections_editor_tmdb_director_credits">Информация за режисьора</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB компания %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Изберете готов източник. Можете да го редактирате или премахнете след добавянето му.</string>
-    <string name="collections_editor_tmdb_help_list">Поставете URL адрес на публичен TMDB списък или само номера от URL адреса.</string>
-    <string name="collections_editor_tmdb_help_production">Търсете по име на студио или поставете идентификационен номер/URL адрес на фирма от TMDB и го добавете директно.</string>
-    <string name="collections_editor_tmdb_help_network">Въведете мрежов идентификатор. Често срещани мрежи са налични в предварително зададени настройки и бързи филтри.</string>
-    <string name="collections_editor_tmdb_help_collection">Търсете име на колекция от филми или поставете идентификационния номер на колекцията от TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Въведете идентификатор или URL адрес на лице от TMDB, за да създадете ред от надписите на актьорите.</string>
-    <string name="collections_editor_tmdb_help_director">Въведете идентификатор или URL адрес на лице от TMDB, за да създадете ред от информация за режисьора.</string>
-    <string name="collections_editor_tmdb_help_discover">Създайте активен TMDB ред, използвайки опционални филтри. Оставете полетата празни, когато не ви е необходим този филтър.</string>
-    <string name="collections_editor_tmdb_search_helper">Примери: Marvel Studios, 420 или https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Пример: Колекция „Междузвездни войни“, Колекция „Хари Потър“ или URL адрес на колекция.</string>
-    <string name="collections_editor_tmdb_network_helper">Примерни идентификатори: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Пример: https://www.themoviedb.org/list/8504994 или 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">Идентификационен номер на лице</string>
-    <string name="collections_editor_tmdb_person_helper">Пример: https://www.themoviedb.org/person/31-tom-hanks или 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Показва се като име на ред/табл. Ако е празно, Nuvio създава такъв от източника.</string>
-    <string name="collections_editor_tmdb_quick_genres">Бързи жанрове</string>
-    <string name="collections_editor_tmdb_quick_languages">Бързи езици</string>
-    <string name="collections_editor_tmdb_quick_countries">Бърз избор на държави</string>
-    <string name="collections_editor_tmdb_quick_keywords">Бързи ключови думи</string>
-    <string name="collections_editor_tmdb_quick_companies">Бързи студия</string>
-    <string name="collections_editor_tmdb_quick_networks">Бързи мрежи</string>
-    <string name="collections_editor_tmdb_genres">Идентификатори на жанрове</string>
-    <string name="collections_editor_tmdb_genres_helper">Използвайте номера на жанрове от TMDB. Разделяйте кратните числа със запетаи за „И“ или с вертикална черта за „ИЛИ“.</string>
-    <string name="collections_editor_tmdb_without_genres">Изключени идентификатори на жанрове</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Изключете заглавия, съответстващи на тези номера на жанрове в TMDB.</string>
-    <string name="collections_editor_tmdb_date_from">Дата на издаване или излъчване от</string>
-    <string name="collections_editor_tmdb_date_to">Дата на издаване или излъчване до</string>
-    <string name="collections_editor_tmdb_date_helper">Използвайте ГГГГ-ММ-ДД, например 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Минимална оценка</string>
-    <string name="collections_editor_tmdb_rating_max">Максимална оценка</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB рейтинг от 0 до 10. Пример: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Минимален брой гласове</string>
-    <string name="collections_editor_tmdb_votes_helper">Използвайте това, за да избегнете неясни заглавия с нисък брой гласове. Пример: 100.</string>
-    <string name="collections_editor_tmdb_language">Оригинален език</string>
-    <string name="collections_editor_tmdb_language_helper">Използвайте двубуквени езикови кодове, например en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Държава на произход</string>
-    <string name="collections_editor_tmdb_country_helper">Използвайте двубуквени кодове на държави, например US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">Идентификатори на ключови думи</string>
-    <string name="collections_editor_tmdb_keywords_helper">Използвайте номера на ключови думи от TMDB. Бързите чипове попълват често срещани примери.</string>
-    <string name="collections_editor_tmdb_without_keywords">Изключени идентификатори на ключови думи</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Изключете заглавия, съответстващи на тези номера на ключови думи от TMDB.</string>
-    <string name="collections_editor_tmdb_companies">Идентификационни номера на компании</string>
-    <string name="collections_editor_tmdb_companies_helper">Използвайте идентификатори на студиа/компании. Бързите чипове попълват често срещани примери.</string>
-    <string name="collections_editor_tmdb_without_companies">Изключени фирмени идентификатори</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Изключете заглавията, свързани с тези фирмени номера от TMDB.</string>
-    <string name="collections_editor_tmdb_networks">Идентификатори на мрежи</string>
-    <string name="collections_editor_tmdb_networks_helper">Само за сериали. Използвайте мрежови идентификатори като Netflix 213 или HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Година</string>
-    <string name="collections_editor_tmdb_year_helper">Използвайте четирицифрена година, например 2024.</string>
     <string name="collections_editor_sort_original">Оригинал</string>
     <string name="collections_editor_sort_list_order">Подреждане на списъка</string>
     <string name="collections_editor_sort_recently_added">Наскоро добавени</string>
@@ -1901,25 +1657,7 @@
     <string name="collections_editor_sort_votes">Гласове</string>
     <string name="collections_editor_direction_asc_short">Възходящо</string>
     <string name="collections_editor_direction_desc_short">Описание</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Въведете валиден TMDB ID или URL адрес</string>
-    <string name="collections_editor_error_load_tmdb_source">Не можа да се зареди TMDB изходният код</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 или 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 за колекцията „Междузвездни войни“</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 или URL адрес на компанията</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 за Netflix, 49 за HBO, 2739 за Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 за Том Ханкс или URL адрес на лицето</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 за анимация</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">31.12.2024</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">ен, ко, да, здравей</string>
-    <string name="collections_editor_tmdb_country_placeholder">САЩ, Южна Корея, Япония, Индиана</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Английски</string>
     <string name="collections_editor_language_korean">Корейски</string>
     <string name="collections_editor_language_japanese">Японски</string>
@@ -1964,19 +1702,7 @@
     <string name="collection_editor_folder_count_other">%1$d елемента</string>
     <string name="collections_editor_delete_folder_title">Да се изтрие ли папката?</string>
     <string name="collections_editor_delete_folder_subtitle">Това ще изтрие завинаги \"%1$s\" и неговото съдържание.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Филми на Marvel, оригинални филми на Netflix, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Най-добрите екшън филми, корейски драми, анимация 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Филми с Том Ханкс, Любими актьори</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Филми на Кристофър Нолан, Любими режисьори</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 за супергерой</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 за Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 за Netflix</string>
     <string name="folder_detail_not_found">Папката не е намерена</string>
-    <string name="cast_error_load_details_for">Не можаха да се заредят подробности за %1$s</string>
-    <string name="tmdb_entity_error_load_named">Не можа да се зареди %1$s</string>
-    <string name="tmdb_entity_error_load">Не можа да се зареди TMDB обектът</string>
 
 <!-- Catalog see-all fallback --> 
     <string name="catalog_see_all_title_fallback">Каталог</string>
@@ -1995,18 +1721,6 @@
     <string name="collections_editor_emoji_category_flags">Флагове</string>
     <string name="collections_editor_emoji_category_symbols">Символи</string>
 <!-- Collection editor: TMDB picker placeholders + genres --> 
-    <string name="collections_editor_tmdb_network_placeholder_example">213 за Netflix, 49 за HBO, 2739 за Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 за колекцията „Междузвездни войни“</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 или URL адрес на компанията</string>
-    <string name="collections_editor_tmdb_genre_action">Действие</string>
-    <string name="collections_editor_tmdb_genre_adventure">Приключение</string>
-    <string name="collections_editor_tmdb_genre_animation">Анимация</string>
-    <string name="collections_editor_tmdb_genre_comedy">Комедия</string>
-    <string name="collections_editor_tmdb_genre_horror">Ужас</string>
-    <string name="collections_editor_tmdb_genre_scifi">Научна фантастика</string>
-    <string name="collections_editor_tmdb_genre_drama">Драма</string>
-    <string name="collections_editor_tmdb_genre_crime">Криминале</string>
-    <string name="collections_editor_tmdb_genre_reality">Реалност</string>
 <!-- Auto-play regex presets --> 
     <string name="autoplay_regex_preset_any_1080p_plus">Всяка 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Ремултиплексиране</string>
@@ -2062,7 +1776,6 @@
     <string name="collections_import_error_invalid_tile_shape">Колекция \"%1$s\", папка \"%2$s\": невалидна форма на плочката \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Колекция \"%1$s\", папка \"%2$s\", източник %3$d: невалиден формат</string>
     <string name="collections_import_error_source_required_fields">Колекция \"%1$s\", папка \"%2$s\", източник %3$d: липсват задължителни полета</string>
-    <string name="collections_import_error_missing_tmdb_type">Колекция \"%1$s\", папка \"%2$s\", източник %3$d: липсва тип източник TMDB</string>
     <string name="collections_import_error_json_parse">Грешка при синтактичен анализ на JSON: %1$s</string>
 
 <!-- Library messages --> 
@@ -2110,9 +1823,6 @@
     <string name="stream_embedded_fallback_name">Вграждане на източник</string>
     <string name="stream_quality_unknown">Неизвестно</string>
     <string name="stream_addon_unknown">Неизвестен</string>
-    <string name="tmdb_unknown_entity">Неизвестен</string>
-    <string name="web_tmdb_company_fallback">TMDB компания %1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDB колекция %1$d</string>
     <string name="web_error_invalid_request_body">Невалидно тяло на заявката</string>
 
 <!-- Subtitle preferred language fallback --> 
@@ -2308,8 +2018,6 @@
 <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Приблизително използване на паметта: %1$d / %2$d MB</string>
     <string name="profile_default_name">Профил %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDB колекция %1$d</string>
 
 <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Диагностика на пропускателната способност на източника</string>

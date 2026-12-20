@@ -90,7 +90,6 @@
     <string name="web_import_error_invalid_tile_shape">Samling \"{collection}\", mappe \"{folder}\": ugyldig tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Samling \"{collection}\", mappe \"{folder}\", kilde {index}: ugyldigt format</string>
     <string name="web_import_error_source_missing_addon_fields">Samling \"{collection}\", mappe \"{folder}\", kilde {index}: manglende påkrævede felter (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Samling \"{collection}\", mappe \"{folder}\", kilde {index}: manglende TMDB-kildetype</string>
     <string name="web_import_success">Importerede {count} samling(er). Gennemgå og tryk Gem ændringer for at anvende.</string>
     <string name="web_import_invalid_json">Ugyldig JSON</string>
 
@@ -178,9 +177,6 @@
     <string name="hero_remove_from_library">Fjern fra bibliotek</string>
     <string name="hero_mark_watched">Markér som set</string>
     <string name="hero_mark_unwatched">Markér som ikke set</string>
-    <string name="hero_play_trailer">Afspil trailer</string>
-    <string name="hero_press_back_trailer">Tryk tilbage for at lukke traileren</string>
-    <string name="cd_rating">Bedømmelse</string>
 
     <string name="episodes_season">Sæson %1$d</string>
     <string name="episodes_specials">Specials</string>
@@ -217,44 +213,6 @@
     <string name="detail_btn_play_episode">Afspil S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Genoptag S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Næste S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Skabere og medvirkende</string>
-    <string name="cast_role_creator">Skaber</string>
-    <string name="cast_role_director">Instruktør</string>
-    <string name="cast_role_writer">Forfatter</string>
-    <string name="detail_tab_ratings">Bedømmelser</string>
-    <string name="detail_tab_more_like_this">Mere som dette</string>
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Drevet af TMDB</string>
-    <string name="detail_section_network">Netværk</string>
-    <string name="detail_section_production">Produktion</string>
-    <string name="detail_trailer_loading">Indlæser trailer...</string>
-    <string name="detail_trailer_error">Kunne ikke indlæse traileren lige nu.</string>
-    <string name="tmdb_entity_kind_company">Produktionsselskab</string>
-    <string name="tmdb_entity_kind_network">Netværk</string>
-    <string name="tmdb_entity_rail_popular">Populær</string>
-    <string name="tmdb_entity_rail_top_rated">Topbedømt</string>
-    <string name="tmdb_entity_rail_recent">Nylig</string>
-    <string name="tmdb_entity_rail_most_voted">Mest stemt</string>
-    <string name="collections_editor_tmdb_watch_region">Visningsregion</string>
-    <string name="collections_editor_tmdb_watch_region_helper">ISO 3166-1 landekode for det land, titlen er tilgængelig i. Eksempel: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Hurtige visningsregioner</string>
-    <string name="collections_editor_tmdb_watch_providers">Watch provider-ID\'er</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Brug TMDB watch provider-ID\'er. Adskil flere med kommaer for OG, eller pipe for ELLER.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Hurtige watch providers</string>
-    <string name="tmdb_error_load_source">Kunne ikke indlæse TMDB-kilde</string>
-    <string name="tmdb_error_list_not_found">TMDB-liste ikke fundet</string>
-    <string name="tmdb_error_collection_not_found">TMDB-samling ikke fundet</string>
-    <string name="tmdb_error_company_not_found">TMDB-selskab ikke fundet</string>
-    <string name="tmdb_error_network_not_found">TMDB-netværk ikke fundet</string>
-    <string name="tmdb_error_person_not_found">TMDB-person ikke fundet</string>
-    <string name="tmdb_error_missing_list_id">Manglende TMDB-liste-ID</string>
-    <string name="tmdb_error_missing_collection_id">Manglende TMDB-samlings-ID</string>
-    <string name="tmdb_error_missing_person_id">Manglende TMDB-person-ID</string>
-    <string name="tmdb_error_person_credits_not_found">TMDB-personers credits ikke fundet</string>
-    <string name="tmdb_error_discover_no_data">TMDB opdag returnerede ingen data</string>
-    <string name="tmdb_entity_empty_title">Ingen titler fundet</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB har i øjeblikket ingen gennembladsbare titler for dette valg.</string>
     <string name="episodes_unavailable">Ikke tilgængelig</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Afsluttet</string>
@@ -325,8 +283,6 @@
     <string name="licenses_attributions_section_playback">ANDROID-AFSPILNINGSLICENSER</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Kildekode og licensvilkår er tilgængelige i projektets repository. Licenseret under GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio bruger TMDB API til film- og TV-metadata, artwork, trailere, cast, produktionsdetaljer, samlinger og anbefalinger. Dette produkt bruger TMDB API, men er ikke godkendt eller certificeret af TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio bruger IntroDB API til fællesskabsleverede intro-, recap-, credits- og preview-tidsstempler brugt af spring-over-kontrolelementer. Nuvio er ikke tilknyttet eller godkendt af IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
@@ -416,7 +372,6 @@
     <string name="advanced_remember_last_profile_subtitle">Husk senest valgte profil ved opstart</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_integrations_section">Integrationer</string>
-    <string name="settings_tmdb_subtitle">Kontrol af metadataberigelse</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro spring-over-tidsstempler</string>
 
     <string name="playback_title">Afspilningsindstillinger</string>
@@ -484,10 +439,6 @@
     <string name="playback_engine_mvplayer_desc">Bruger libmpv med Nuvio OSD-kontrol. Eksperimentel.</string>
 
     <string name="video_section">Video</string>
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Afspil Trailere Automatisk</string>
-    <string name="audio_autoplay_trailers_sub">Afspil automatisk trailere på detaljesiden efter en periode uden aktivitet</string>
-    <string name="audio_trailer_delay">Trailer-forsinkelse</string>
     <string name="audio_section">Lyd</string>
     <string name="audio_lang_default">Standard (mediefil)</string>
     <string name="audio_lang_device">Enhedssprog</string>
@@ -707,8 +658,6 @@
     <string name="layout_cw_sort_default_desc">Sortér alle elementer efter aktualitet</string>
     <string name="layout_cw_sort_streaming">Streamingtjenestestil</string>
     <string name="layout_cw_sort_streaming_desc">Udgivne elementer først, kommende til sidst</string>
-    <string name="layout_trailer_button">Vis trailer-knap</string>
-    <string name="layout_trailer_button_sub">Vis trailer-knap på detaljesiden (kun når en trailer er tilgængelig).</string>
     <string name="layout_prefer_external_meta">Foretræk metadata fra eksternt addon</string>
     <string name="layout_prefer_external_meta_sub">Brug metadata fra eksternt addon i stedet for katalog-addon.</string>
     <string name="layout_show_full_release_date">Vis fuld udgivelsesdato</string>
@@ -719,21 +668,10 @@
     <string name="layout_expand_poster_sub">Udvid fokuseret poster efter inaktivitetsforsinkelse.</string>
     <string name="layout_expand_delay">Forsinkelse for udvidelse af baggrundsbilled</string>
     <string name="layout_expand_delay_sub">Hvor længe der skal ventes før fokuserede kort udvides.</string>
-    <string name="layout_autoplay_trailer">Afspil trailer automatisk</string>
-    <string name="layout_autoplay_trailer_expanded">Afspil trailer automatisk i udvidet kort</string>
-    <string name="layout_autoplay_trailer_sub">Afspil trailer-forhåndsvisning for fokuseret indhold når tilgængeligt.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Afspil trailer inde i udvidet baggrundsbillede når tilgængeligt.</string>
-    <string name="layout_trailer_muted">Afspil trailer uden lyd</string>
-    <string name="layout_trailer_muted_sub_preview">Slå trailer-lyd fra under automatisk afspilningsforhåndsvisning.</string>
-    <string name="layout_trailer_muted_sub_expanded">Slå trailer-lyd fra i udvidede kort.</string>
     <string name="layout_section_card_style">Posterkort</string>
     <string name="layout_section_card_style_desc">Justér kortbredde og hjørneradius.</string>
     <string name="layout_open">Åben</string>
     <string name="layout_closed">Lukket</string>
-    <string name="layout_trailer_location">Moderne trailer-afspilningsplacering</string>
-    <string name="layout_trailer_location_sub">Vælg hvor trailer-forhåndsvisning afspilles i Moderne Hjem.</string>
-    <string name="layout_trailer_expanded_card">Udvidet kort</string>
-    <string name="layout_trailer_hero_media">Hero-medie</string>
     <string name="layout_preset_compact">Kompakt</string>
     <string name="layout_preset_dense">Tæt</string>
     <string name="layout_preset_standard">Standard</string>
@@ -802,38 +740,7 @@
     <string name="animeskip_invalid_client_id">Ugyldigt Client ID</string>
     <string name="action_clear">Ryd</string>
 
-    <string name="tmdb_title">TMDB-berigelse</string>
-    <string name="tmdb_subtitle">Vælg hvilke metadatafelter der skal hentes fra TMDB</string>
-    <string name="tmdb_enable_title">Aktivér TMDB-berigelse</string>
-    <string name="tmdb_enable_subtitle">Brug TMDB som metadatakilde til at forbedre addon-data</string>
-    <string name="tmdb_modern_home_title">Aktivér på Moderne Hjem</string>
-    <string name="tmdb_modern_home_subtitle">Anvend også TMDB-berigelse på Moderne Hjems hero- og fokuskort</string>
-    <string name="tmdb_enrich_continue_watching_title">Berig fortsæt med at se</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Anvend TMDB-berigelse på elementer i fortsæt med at se</string>
-    <string name="tmdb_language_title">Sprog</string>
-    <string name="tmdb_language_subtitle">TMDB-metadatasprog for titel, logo og aktiverede felter</string>
-    <string name="tmdb_artwork_title">Grafik</string>
-    <string name="tmdb_artwork_subtitle">Logo- og baggrundsbilleder fra TMDB</string>
-    <string name="tmdb_basic_info_title">Grundoplysninger</string>
-    <string name="tmdb_basic_info_subtitle">Beskrivelse, genrer og bedømmelse fra TMDB</string>
-    <string name="tmdb_details_title">Detaljer</string>
-    <string name="tmdb_details_subtitle">Varighed, status, land og sprog fra TMDB</string>
-    <string name="tmdb_credits_title">Credits</string>
-    <string name="tmdb_credits_subtitle">Medvirkende med fotos, instruktør og manuskriptforfatter fra TMDB</string>
-    <string name="tmdb_productions_title">Produktioner</string>
-    <string name="tmdb_productions_subtitle">Produktionsselskaber fra TMDB</string>
-    <string name="tmdb_networks_title">Netværk</string>
-    <string name="tmdb_networks_subtitle">Netværk med logoer fra TMDB</string>
-    <string name="tmdb_episodes_title">Afsnit</string>
-    <string name="tmdb_episodes_subtitle">Afsnitstitel, resumé, miniaturebilleder og varighed fra TMDB</string>
-    <string name="tmdb_trailers_title">Trailere</string>
-    <string name="tmdb_trailers_subtitle">Trailerkandidater fra TMDB-videoer til detaljesidernes trailersektionen</string>
-    <string name="tmdb_more_like_this_title">Mere som dette</string>
-    <string name="tmdb_more_like_this_subtitle">TMDB-anbefalingsbaggrunde på detaljesiden</string>
-    <string name="tmdb_collections_title">Samlinger</string>
-    <string name="tmdb_collections_subtitle">TMDB-filmsamlinger i udgivelsesrækkefølge</string>
 
-    <string name="tmdb_language_dialog_title">TMDB-sprog</string>
 
     <string name="qr_login_device_auth_failed">Kunne ikke godkende enheden</string>
 
@@ -960,7 +867,6 @@
     <string name="stream_no_streams">Ingen streams fundet</string>
     <string name="stream_no_streams_hint">Prøv at installere flere addons for at finde streams</string>
     <string name="stream_finding_source">Finder stream-kilde</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Ekstern</string>
     <string name="stream_player_picker_title">Hvilken afspiller skal bruges?</string>
     <string name="stream_player_internal">Intern</string>
@@ -1121,9 +1027,6 @@
     <string name="panel_failed_load_episodes">Kunne ikke indlæse episoder</string>
 
     <string name="pause_you_are_watching">Du ser</string>
-    <string name="pause_cast_label">Medvirkende</string>
-    <string name="pause_back_to_details">Tilbage til detaljer</string>
-    <string name="pause_as_character">som %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Næste episode</string>
@@ -1248,12 +1151,6 @@
     <string name="profile_delete_btn">Slet profil</string>
     <string name="profile_saving">Gemmer\u2026</string>
 
-    <string name="cast_detail_error">Noget gik galt</string>
-    <string name="cast_detail_retry">Prøv igen</string>
-    <string name="cast_detail_filmography">Filmografi</string>
-    <string name="cast_detail_born">Født: %1$s</string>
-    <string name="cast_detail_born_died">Født: %1$s — †%2$s</string>
-    <string name="cast_detail_age">alder %1$d</string>
 
     <string name="catalog_see_all_from">fra %1$s</string>
     <string name="catalog_see_all_empty_title">Ingen indhold tilgængeligt</string>
@@ -1264,10 +1161,6 @@
     <string name="layout_selection_continue">Fortsæt</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Indlæser episodebedømmelser...</string>
-    <string name="ratings_unavailable">Episodebedømmelser er ikke tilgængelige.</string>
-    <string name="ratings_load_error">Kan ikke indlæse episodebedømmelser.</string>
-    <string name="ratings_season_summary">Sæson %1$d - %2$d episoder</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Opdag</string>
@@ -1340,8 +1233,6 @@
 
     <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <string name="cd_play">Afspil</string>
     <string name="cd_pause">Pause</string>
@@ -1372,7 +1263,6 @@
     <string name="cd_preview">Forhåndsvisning</string>
     <string name="cd_test">Test</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Åbn Opdag</string>
     <string name="cd_voice_search">Stemmesøgning</string>
     <string name="cd_donation_qr">Donerings-QR-kode</string>
@@ -1465,78 +1355,8 @@
     <string name="collections_editor_shape_wide">Bred</string>
     <string name="collections_editor_shape_square">Kvadrat</string>
     <string name="collections_editor_addon_missing">Addon ikke installeret: %1$s</string>
-    <string name="collections_editor_add_tmdb_source">Tilføj TMDB-kilde</string>
-    <string name="collections_editor_edit_tmdb_source">Rediger TMDB-kilde</string>
-    <string name="collections_editor_tmdb_sources">TMDB-kilder</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB-ID eller URL</string>
-    <string name="collections_editor_tmdb_public_list">Offentlig TMDB-liste</string>
-    <string name="collections_editor_tmdb_network_id">Netværks-ID</string>
-    <string name="collections_editor_tmdb_collection_id">Samlings-ID</string>
-    <string name="collections_editor_tmdb_company_search">Produktionsselskabsnavn, ID eller URL</string>
-    <string name="collections_editor_tmdb_display_title">Visningstitel</string>
-    <string name="collections_editor_tmdb_title_optional">Titel (valgfri)</string>
-    <string name="collections_editor_tmdb_search">Søg</string>
     <string name="collections_editor_add_source">Tilføj kilde</string>
     <string name="collections_editor_save_source">Gem kilde</string>
-    <string name="collections_editor_tmdb_collection">TMDB-samling</string>
-    <string name="collections_editor_tmdb_default_list">TMDB-liste</string>
-    <string name="collections_editor_tmdb_default_production">TMDB-produktion</string>
-    <string name="collections_editor_tmdb_default_network">TMDB-netværk</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB Opdag</string>
-    <string name="collections_editor_tmdb_movie_collection">TMDB-filmsamling</string>
-    <string name="collections_editor_tmdb_mode_presets">Forudindstillinger</string>
-    <string name="collections_editor_tmdb_mode_public_list">Offentlig liste</string>
-    <string name="collections_editor_tmdb_mode_production">Produktion</string>
-    <string name="collections_editor_tmdb_mode_network">Netværk</string>
-    <string name="collections_editor_tmdb_mode_person">Person</string>
-    <string name="collections_editor_tmdb_mode_director">Instruktør</string>
-    <string name="collections_editor_tmdb_mode_custom">Brugerdefineret</string>
-    <string name="collections_editor_tmdb_person_credits">Persons kreditter</string>
-    <string name="collections_editor_tmdb_director_credits">Instruktørs kreditter</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB-selskab %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Vælg en færdiglavet kilde. Du kan redigere eller fjerne den efter tilføjelse.</string>
-    <string name="collections_editor_tmdb_help_list">Indsæt en offentlig TMDB-liste-URL eller kun nummeret fra URL\'en.</string>
-    <string name="collections_editor_tmdb_help_production">Søg efter studienavn, eller indsæt et TMDB-selskabs-ID/URL og tilføj det direkte.</string>
-    <string name="collections_editor_tmdb_help_network">Indtast et netværks-ID. Almindelige netværk er tilgængelige i Forudindstillinger og hurtigfiltre.</string>
-    <string name="collections_editor_tmdb_help_collection">Søg efter et filmsamlingsnavn eller indsæt samlings-ID\'et fra TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Indtast et TMDB-person-ID eller URL for at bygge en række fra skuespillerkreditter.</string>
-    <string name="collections_editor_tmdb_help_director">Indtast et TMDB-person-ID eller URL for at bygge en række fra instruktørkreditter.</string>
-    <string name="collections_editor_tmdb_help_discover">Byg en dynamisk TMDB-række med valgfrie filtre. Lad felter stå tomme, hvis du ikke har brug for det pågældende filter.</string>
-    <string name="collections_editor_tmdb_search_helper">Eksempler: Marvel Studios, 420, eller https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Eksempel: Star Wars Collection, Harry Potter Collection, eller en samlings-URL.</string>
-    <string name="collections_editor_tmdb_network_helper">Eksempel-ID\'er: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Eksempel: https://www.themoviedb.org/list/8504994 eller 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">Person-ID</string>
-    <string name="collections_editor_tmdb_person_helper">Eksempel: https://www.themoviedb.org/person/31-tom-hanks eller 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Vises som række-/fanenavn. Hvis tomt, opretter Nuvio et navn fra kilden.</string>
-    <string name="collections_editor_tmdb_quick_genres">Hurtige valg til genrer</string>
-    <string name="collections_editor_tmdb_quick_languages">Hurtige valg til sprog</string>
-    <string name="collections_editor_tmdb_quick_countries">Hurtige valg til lande</string>
-    <string name="collections_editor_tmdb_quick_keywords">Hurtige valg til nøgleord</string>
-    <string name="collections_editor_tmdb_quick_companies">Hurtige valg til studier</string>
-    <string name="collections_editor_tmdb_quick_networks">Hurtige valg til netværk</string>
-    <string name="collections_editor_tmdb_genres">Genre-ID\'er</string>
-    <string name="collections_editor_tmdb_genres_helper">Brug TMDB-genrenumre. Adskil flere med kommaer for OG, eller lodrette streger for ELLER.</string>
-    <string name="collections_editor_tmdb_date_from">Udgivelses- eller sendedato fra</string>
-    <string name="collections_editor_tmdb_date_to">Udgivelses- eller sendedato til</string>
-    <string name="collections_editor_tmdb_date_helper">Brug ÅÅÅÅ-MM-DD, for eksempel 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Minimumskarakter</string>
-    <string name="collections_editor_tmdb_rating_max">Maksimumskarakter</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB-karakter fra 0 til 10. Eksempel: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Minimumsantal stemmer</string>
-    <string name="collections_editor_tmdb_votes_helper">Brug dette for at undgå obskure titler med få stemmer. Eksempel: 100.</string>
-    <string name="collections_editor_tmdb_language">Originalsprog</string>
-    <string name="collections_editor_tmdb_language_helper">Brug tocifrede sprogkoder, for eksempel en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Oprindelsesland</string>
-    <string name="collections_editor_tmdb_country_helper">Brug tocifrede landekoder, for eksempel US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">Nøgleords-ID\'er</string>
-    <string name="collections_editor_tmdb_keywords_helper">Brug TMDB-nøgleordsnumre. Hurtige chips udfylder almindelige eksempler.</string>
-    <string name="collections_editor_tmdb_companies">Selskabs-ID\'er</string>
-    <string name="collections_editor_tmdb_companies_helper">Brug studie-/selskabs-ID\'er. Hurtige chips udfylder almindelige eksempler.</string>
-    <string name="collections_editor_tmdb_networks">Netværks-ID\'er</string>
-    <string name="collections_editor_tmdb_networks_helper">Kun for serier. Brug netværks-ID\'er som Netflix 213 eller HBO 49.</string>
-    <string name="collections_editor_tmdb_year">År</string>
-    <string name="collections_editor_tmdb_year_helper">Brug et firecifret årstal, for eksempel 2024.</string>
     <string name="collections_editor_sort_original">Original</string>
     <string name="collections_editor_sort_list_order">Listeorden</string>
     <string name="collections_editor_sort_recently_added">Senest tilføjet</string>
@@ -1545,24 +1365,7 @@
     <string name="collections_editor_sort_votes">Stemmer</string>
     <string name="collections_editor_direction_asc_short">Stig.</string>
     <string name="collections_editor_direction_desc_short">Fald.</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Indtast et gyldigt TMDB-ID eller URL</string>
-    <string name="collections_editor_error_load_tmdb_source">Kunne ikke indlæse TMDB-kilde</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 or 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 for Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, or company URL</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 for Netflix, 49 for HBO, 2739 for Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 for Tom Hanks, or person URL</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Engelsk</string>
     <string name="collections_editor_language_korean">Koreansk</string>
     <string name="collections_editor_language_japanese">Japansk</string>
@@ -1607,17 +1410,7 @@
     <string name="collection_editor_folder_count_other">%1$d elementer</string>
     <string name="collections_editor_delete_folder_title">Slet mappe?</string>
     <string name="collections_editor_delete_folder_subtitle">Dette vil permanent slette \"%1$s\" og dens indhold.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel Movies, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Bedste actionfilm, Koreanske dramaer, 2024 Animation</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Tom Hanks-film, Yndlingsskuespillere</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Christopher Nolan-film, Yndlingsinstruktører</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 for superhero</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 for Marvel Studios</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 for Netflix</string>
     <string name="folder_detail_not_found">Mappe ikke fundet</string>
-    <string name="cast_error_load_details_for">Kunne ikke indlæse detaljer for %1$s</string>
-    <string name="tmdb_entity_error_load_named">Kunne ikke indlæse %1$s</string>
-    <string name="tmdb_entity_error_load">Kunne ikke indlæse TMDB-entitet</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
@@ -1636,18 +1429,6 @@
     <string name="collections_editor_emoji_category_flags">Flag</string>
     <string name="collections_editor_emoji_category_symbols">Symboler</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 for Netflix, 49 for HBO, 2739 for Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 for Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420, or company URL</string>
-    <string name="collections_editor_tmdb_genre_action">Action</string>
-    <string name="collections_editor_tmdb_genre_adventure">Eventyr</string>
-    <string name="collections_editor_tmdb_genre_animation">Animation</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedie</string>
-    <string name="collections_editor_tmdb_genre_horror">Gyser</string>
-    <string name="collections_editor_tmdb_genre_scifi">Sci-Fi</string>
-    <string name="collections_editor_tmdb_genre_drama">Drama</string>
-    <string name="collections_editor_tmdb_genre_crime">Krimi</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Any 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -1703,7 +1484,6 @@
     <string name="collections_import_error_invalid_tile_shape">Samling \"%1$s\", mappe \"%2$s\": ugyldig tileShape \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Samling \"%1$s\", mappe \"%2$s\", kilde %3$d: ugyldigt format</string>
     <string name="collections_import_error_source_required_fields">Samling \"%1$s\", mappe \"%2$s\", kilde %3$d: manglende påkrævede felter</string>
-    <string name="collections_import_error_missing_tmdb_type">Samling \"%1$s\", mappe \"%2$s\", kilde %3$d: manglende TMDB-kildetype</string>
     <string name="collections_import_error_json_parse">JSON-parse-fejl: %1$s</string>
 
     <!-- Library messages -->
@@ -1743,9 +1523,6 @@
     <string name="stream_embedded_fallback_name">Indlejret stream</string>
     <string name="stream_quality_unknown">Ukendt</string>
     <string name="stream_addon_unknown">Ukendt</string>
-    <string name="tmdb_unknown_entity">Ukendt</string>
-    <string name="web_tmdb_company_fallback">TMDB Company %1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDB Collection %1$d</string>
     <string name="web_error_invalid_request_body">Ugyldig forespørgselstekst</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -1928,6 +1705,4 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Estimeret hukommelsesforbrug: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDB Collection %1$d</string>
 </resources>
