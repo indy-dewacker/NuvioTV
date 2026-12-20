@@ -45,8 +45,6 @@ class StreamScreenViewModelPlaybackTest {
             externalPlaybackTracker = mockk(relaxed = true),
             subtitleRepository = mockk(relaxed = true),
             subtitleFileCache = mockk(relaxed = true),
-            serverStreams = mockk(relaxed = true),
-            serverPlayback = mockk(relaxed = true),
             profileManager = profiles,
             savedStateHandle = SavedStateHandle(mapOf("videoId" to "tt1", "contentType" to "movie", "title" to "Movie"))
         )
