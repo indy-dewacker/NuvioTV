@@ -42,7 +42,9 @@ class LegacyServerDataPurge internal constructor(
     private val profileIds: suspend () -> List<Int>,
     private val storeFor: (profileId: Int, feature: String) -> DataStore<Preferences>?,
     private val wipeServerCredentials: () -> Unit,
-    private val wipeSyncClientIdentity: () -> Unit
+    private val wipeSyncClientIdentity: () -> Unit,
+    private val isDone: () -> Boolean = { false },
+    private val markDone: () -> Unit = {}
 ) {
     @Inject
     constructor(
@@ -58,12 +60,15 @@ class LegacyServerDataPurge internal constructor(
             if (file.exists()) factory.get(profileId, feature) else null
         },
         wipeServerCredentials = {
-            ProtectedProfilePreferences(context, SERVER_PREFS_NAME, SERVER_KEY_ALIAS).clear()
-            deleteKeystoreAlias(SERVER_KEY_ALIAS)
+            if (clearSharedPrefsIfPresent(context, SERVER_PREFS_NAME)) deleteKeystoreAlias(SERVER_KEY_ALIAS)
         },
-        wipeSyncClientIdentity = {
-            val preferences = context.getSharedPreferences(SYNC_IDENTITY_PREFS_NAME, Context.MODE_PRIVATE)
-            if (!preferences.edit().clear().commit()) error("Unable to clear $SYNC_IDENTITY_PREFS_NAME")
+        wipeSyncClientIdentity = { clearSharedPrefsIfPresent(context, SYNC_IDENTITY_PREFS_NAME) },
+        isDone = {
+            context.getSharedPreferences(STATE_PREFS_NAME, Context.MODE_PRIVATE).getBoolean(STATE_DONE_KEY, false)
+        },
+        markDone = {
+            context.getSharedPreferences(STATE_PREFS_NAME, Context.MODE_PRIVATE)
+                .edit().putBoolean(STATE_DONE_KEY, true).apply()
         }
     )
 
@@ -81,6 +86,7 @@ class LegacyServerDataPurge internal constructor(
     }
 
     suspend fun purgeAll() {
+        if (isDone()) return
         step("server credentials", wipeServerCredentials)
         step("sync client identity", wipeSyncClientIdentity)
         val ids = try {
@@ -92,6 +98,7 @@ class LegacyServerDataPurge internal constructor(
             emptyList()
         }
         ids.distinct().forEach { purgeProfile(it) }
+        step("done flag", markDone)
     }
 
     private suspend fun purgeProfile(profileId: Int) {
@@ -116,9 +123,6 @@ class LegacyServerDataPurge internal constructor(
     ) {
         try {
             val store = storeFor(profileId, feature) ?: return
-            val current = store.data.first()
-            val preview = current.toMutablePreferences().also(transform)
-            if (preview.asMap() == current.asMap()) return
             store.edit(transform)
         } catch (e: CancellationException) {
             throw e
@@ -211,6 +215,15 @@ class LegacyServerDataPurge internal constructor(
     companion object {
         private const val TAG = "LegacyServerDataPurge"
 
+        /** True when the file existed and was cleared; never creates a preferences file. */
+        private fun clearSharedPrefsIfPresent(context: Context, name: String): Boolean {
+            if (!File(File(context.dataDir, "shared_prefs"), "$name.xml").exists()) return false
+            if (!context.getSharedPreferences(name, Context.MODE_PRIVATE).edit().clear().commit()) {
+                error("Unable to clear $name")
+            }
+            return true
+        }
+
         private fun deleteKeystoreAlias(alias: String) {
             try {
                 KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(alias)
@@ -226,6 +239,8 @@ class LegacyServerDataPurge internal constructor(
         private const val SERVER_PREFS_NAME = "media_servers"
         private const val SERVER_KEY_ALIAS = "com.nuvio.tv.mediaservers.v1"
         private const val SYNC_IDENTITY_PREFS_NAME = "nuvio_sync_client_identity"
+        private const val STATE_PREFS_NAME = "legacy_server_purge"
+        private const val STATE_DONE_KEY = "done"
 
         private val WATCH_PROGRESS_FEATURES = listOf(
             "watch_progress_preferences",

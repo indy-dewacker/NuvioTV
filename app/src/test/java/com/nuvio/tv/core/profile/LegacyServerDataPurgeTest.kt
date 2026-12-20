@@ -5,7 +5,15 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.nuvio.tv.TestPreferencesStore
+import android.content.Context
+import android.content.SharedPreferences
+import com.nuvio.tv.data.local.ProfileDataStore
+import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import io.mockk.coVerify
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verify
+import java.nio.file.Files
 import io.mockk.spyk
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -194,5 +202,73 @@ class LegacyServerDataPurgeTest {
     fun `purge source has no import from data mediaserver`() {
         val source = File("src/main/java/com/nuvio/tv/core/profile/LegacyServerDataPurge.kt").readText()
         assertFalse(source.lines().any { it.startsWith("import") && "data.mediaserver" in it })
+    }
+
+    private fun prefsMock(): Pair<SharedPreferences, SharedPreferences.Editor> {
+        val editor = mockk<SharedPreferences.Editor>(relaxed = true)
+        every { editor.clear() } returns editor
+        every { editor.putBoolean(any(), any()) } returns editor
+        every { editor.commit() } returns true
+        val prefs = mockk<SharedPreferences>(relaxed = true)
+        every { prefs.edit() } returns editor
+        return prefs to editor
+    }
+
+    private fun realWiring(createFiles: Boolean): Triple<LegacyServerDataPurge, Map<String, SharedPreferences.Editor>, SharedPreferences> {
+        val dir = Files.createTempDirectory("purge").toFile()
+        val shared = File(dir, "shared_prefs").apply { mkdirs() }
+        val editors = mutableMapOf<String, SharedPreferences.Editor>()
+        val state = mockk<SharedPreferences>(relaxed = true)
+        every { state.getBoolean(any(), any()) } returns false
+        val stateEditor = mockk<SharedPreferences.Editor>(relaxed = true)
+        every { stateEditor.putBoolean(any(), any()) } returns stateEditor
+        every { state.edit() } returns stateEditor
+        val context = mockk<Context>(relaxed = true)
+        every { context.dataDir } returns dir
+        every { context.filesDir } returns File(dir, "files")
+        for (name in listOf("media_servers", "nuvio_sync_client_identity")) {
+            if (createFiles) File(shared, "$name.xml").writeText("<map/>")
+            val (prefs, editor) = prefsMock()
+            editors[name] = editor
+            every { context.getSharedPreferences(name, any()) } returns prefs
+        }
+        every { context.getSharedPreferences("legacy_server_purge", any()) } returns state
+        val profileDataStore = mockk<ProfileDataStore>(relaxed = true)
+        every { profileDataStore.profilesList } returns kotlinx.coroutines.flow.flowOf(emptyList())
+        val purge = LegacyServerDataPurge(context, profileDataStore, mockk<ProfileDataStoreFactory>(relaxed = true))
+        return Triple(purge, editors, state)
+    }
+
+    @Test
+    fun `real wiring clears media_servers and the sync identity prefs by name`() = runTest {
+        val (purge, editors, state) = realWiring(createFiles = true)
+        purge.purgeAll()
+        verify(exactly = 1) { editors.getValue("media_servers").clear() }
+        verify(exactly = 1) { editors.getValue("nuvio_sync_client_identity").clear() }
+        verify(exactly = 1) { state.edit() }
+    }
+
+    @Test
+    fun `real wiring touches no preferences file that does not exist`() = runTest {
+        val (purge, editors, _) = realWiring(createFiles = false)
+        purge.purgeAll()
+        editors.values.forEach { verify(exactly = 0) { it.clear() } }
+    }
+
+    @Test
+    fun `a finished pass is not repeated`() = runTest {
+        var done = false
+        val purge = LegacyServerDataPurge(
+            profileIds = { listOf(1) },
+            storeFor = { _, _ -> null },
+            wipeServerCredentials = { credentialsWiped++ },
+            wipeSyncClientIdentity = { identityWiped++ },
+            isDone = { done },
+            markDone = { done = true }
+        )
+        purge.purgeAll()
+        purge.purgeAll()
+        assertEquals(1, credentialsWiped)
+        assertEquals(1, identityWiped)
     }
 }
