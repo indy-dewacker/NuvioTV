@@ -1,7 +1,6 @@
 package com.nuvio.tv.domain.model
 
 import androidx.compose.runtime.Immutable
-import com.nuvio.tv.data.mediaserver.ServerPlaybackTarget
 import kotlin.io.encoding.Base64
 import kotlin.math.roundToInt
 import kotlinx.serialization.Serializable
@@ -25,7 +24,6 @@ data class Stream(
     val qualityValue: Int = -1,
     val badges: List<StreamBadge> = emptyList(),
     val subtitles: List<Subtitle> = emptyList(),
-    val serverTarget: ServerPlaybackTarget? = null,
     val declaredType: String? = null,
     val addonGroupNameOverride: String? = null
 ) {
@@ -85,7 +83,7 @@ data class Stream(
     fun stableKey(occurrence: Int = 0): String = buildString {
         append(addonName)
         append('\u0000')
-        append(url ?: ytId ?: externalUrl ?: serverTarget?.key() ?: "")
+        append(url ?: ytId ?: externalUrl ?: "")
         append('\u0000')
         append(name ?: "")
         append('\u0000')
