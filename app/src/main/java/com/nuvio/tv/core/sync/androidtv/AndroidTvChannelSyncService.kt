@@ -184,7 +184,7 @@ class AndroidTvChannelSyncService @Inject constructor(
 /**
  * Converts a [CachedInProgressItem] to [WatchProgress] for the launcher channel.
  */
-private fun CachedInProgressItem.toWatchProgress(useEpisodeThumbnails: Boolean): WatchProgress {
+internal fun CachedInProgressItem.toWatchProgress(useEpisodeThumbnails: Boolean): WatchProgress {
     val image = if (useEpisodeThumbnails) {
         episodeThumbnail ?: backdrop
     } else {
@@ -213,7 +213,7 @@ private fun CachedInProgressItem.toWatchProgress(useEpisodeThumbnails: Boolean):
  * Next-up items don't have playback position, so they appear as "0% watched"
  * which launchers typically render without a progress bar.
  */
-private fun CachedNextUpItem.toWatchProgress(useEpisodeThumbnails: Boolean): WatchProgress {
+internal fun CachedNextUpItem.toWatchProgress(useEpisodeThumbnails: Boolean): WatchProgress {
     val image = if (useEpisodeThumbnails) {
         thumbnail ?: backdrop
     } else {

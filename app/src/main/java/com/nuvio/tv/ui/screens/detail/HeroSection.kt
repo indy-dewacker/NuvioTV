@@ -610,9 +610,7 @@ private fun MetaInfoRow(
             formatYearRange(meta.releaseInfo)
         }
     }
-    val imdbRating = meta.imdbRating
-    val reserveRatingHeight = meta.imdbRating != null
-    val shouldShowRating = imdbRating != null
+    val hasRating = meta.imdbRating != null
     val ageRatingBadge = remember(meta.ageRating) {
         meta.ageRating?.trim()?.takeIf { it.isNotBlank() }
     }
@@ -652,7 +650,7 @@ private fun MetaInfoRow(
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         // Primary row: Genres, Release, Ratings
         Row(
-            modifier = if (reserveRatingHeight) Modifier.height(30.dp) else Modifier,
+            modifier = if (hasRating) Modifier.height(30.dp) else Modifier,
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -665,7 +663,7 @@ private fun MetaInfoRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (yearText != null || shouldShowRating) {
+                if (yearText != null || hasRating) {
                     MetaInfoDivider()
                 }
             }
@@ -676,12 +674,12 @@ private fun MetaInfoRow(
                     style = MaterialTheme.typography.labelLarge,
                     color = NuvioTheme.extendedColors.textSecondary
                 )
-                if (shouldShowRating) {
+                if (hasRating) {
                     MetaInfoDivider()
                 }
             }
 
-            imdbRating?.let { rating ->
+            meta.imdbRating?.let { rating ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
