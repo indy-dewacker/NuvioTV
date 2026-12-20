@@ -57,7 +57,6 @@ class SearchViewModel @Inject constructor(
     private val searchHistoryDataStore: SearchHistoryDataStore,
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
-    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     private val serverCatalog: ServerCatalog,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
@@ -119,7 +118,6 @@ class SearchViewModel @Inject constructor(
     }
 
     init {
-        posterOptions.bind(viewModelScope)
         viewModelScope.launch {
             watchProgressRepository.observeWatchedMovieIds()
                 .collect { ids -> _watchedMovieIds.value = ids }
@@ -424,8 +422,7 @@ class SearchViewModel @Inject constructor(
                             skip = 0,
                             skipStep = 100,
                             extraArgs = mapOf("search" to query),
-                            supportsSkip = false,
-                            posterScreen = com.nuvio.tv.core.poster.CustomPosterScreen.SEARCH
+                            supportsSkip = false
                         ).collect { result ->
                             if (result is NetworkResult.Success && _uiState.value.query.trim() == query) {
                                 val names = result.data.items.map { it.name }
@@ -768,8 +765,7 @@ class SearchViewModel @Inject constructor(
             skip = 0,
             skipStep = skipStep,
             extraArgs = mapOf("search" to query),
-            supportsSkip = supportsSkip,
-            posterScreen = com.nuvio.tv.core.poster.CustomPosterScreen.SEARCH
+            supportsSkip = supportsSkip
         ).collect { result ->
             when (result) {
                 is NetworkResult.Success -> {
@@ -845,8 +841,7 @@ class SearchViewModel @Inject constructor(
                 skip = nextSkip,
                 skipStep = currentRow.skipStep,
                 extraArgs = mapOf("search" to query),
-                supportsSkip = currentRow.supportsSkip,
-                posterScreen = com.nuvio.tv.core.poster.CustomPosterScreen.SEARCH
+                supportsSkip = currentRow.supportsSkip
             ).collect { result ->
                 when (result) {
                     is NetworkResult.Success -> {
@@ -1122,8 +1117,7 @@ class SearchViewModel @Inject constructor(
                 skip = skip,
                 skipStep = selectedCatalog.skipStep,
                 extraArgs = extraArgs,
-                supportsSkip = selectedCatalog.supportsSkip,
-                posterScreen = com.nuvio.tv.core.poster.CustomPosterScreen.SEARCH
+                supportsSkip = selectedCatalog.supportsSkip
             ).collect { result ->
                 if (_uiState.value.discoverLocation == DiscoverLocation.OFF) return@collect
                 when (result) {

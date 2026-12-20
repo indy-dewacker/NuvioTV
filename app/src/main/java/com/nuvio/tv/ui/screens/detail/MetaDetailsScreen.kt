@@ -131,7 +131,6 @@ import androidx.compose.ui.platform.LocalDensity
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
-import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.resolveContentLanguage
 import com.nuvio.tv.domain.model.NextToWatch
@@ -756,7 +755,6 @@ fun MetaDetailsScreen(
                     onEpisodeShuffleChange = viewModel::setEpisodeShuffle,
                     episodeOptionsOverlayStyle = uiState.episodeOptionsOverlayStyle,
                     showFullReleaseDate = uiState.showFullReleaseDate,
-                    overallRatingsVisibility = uiState.overallRatingsVisibility,
                     isMovieWatched = uiState.isMovieWatched,
                     isMovieWatchedPending = uiState.isMovieWatchedPending,
                     posterCardCornerRadiusDp = posterCardCornerRadiusDp,
@@ -898,7 +896,6 @@ private fun MetaDetailsContent(
     onEpisodeShuffleChange: suspend (com.nuvio.tv.domain.model.EpisodeShuffleSettings) -> Boolean,
     episodeOptionsOverlayStyle: EpisodeOptionsOverlayStyle,
     showFullReleaseDate: Boolean,
-    overallRatingsVisibility: HomeImdbRatingsVisibility,
     isMovieWatched: Boolean,
     isMovieWatchedPending: Boolean,
     posterCardCornerRadiusDp: Int = 12,
@@ -1322,7 +1319,6 @@ private fun MetaDetailsContent(
         }
     }
 
-    val showStandardOverallRatings = overallRatingsVisibility.showRatings
     var seasonOptionsDialogSeason by remember { mutableStateOf<Int?>(null) }
     val seasonPosterStyle = remember(seasonPostersEnabled, meta, seasons) {
         if (!seasonPostersEnabled) {
@@ -1703,7 +1699,6 @@ private fun MetaDetailsContent(
                         onToggleMovieWatched = onToggleMovieWatched,
                         ratingState = titleRatingState,
                         onRateClick = { showRatingDialog = true },
-                        hideMetaInfoImdb = !showStandardOverallRatings,
                         showFullReleaseDate = showFullReleaseDate,
                         showRandomEpisodeButton = showRandomEpisodeButton,
                         onRandomEpisodeClick = {

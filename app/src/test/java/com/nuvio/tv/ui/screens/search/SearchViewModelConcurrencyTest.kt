@@ -15,7 +15,6 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
-import com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
 import io.mockk.every
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -141,7 +140,6 @@ class SearchViewModelConcurrencyTest {
             searchHistoryDataStore = history,
             watchProgressRepository = watchProgress,
             watchedSeriesStateHolder = watchedSeries,
-            posterOptions = mockk<PosterOptionsController>(relaxed = true),
             serverCatalog = mockk { every { searchAddons } returns flowOf(emptyList()) },
             context = mockk<Context>(relaxed = true)
         )
@@ -182,8 +180,7 @@ class SearchViewModelConcurrencyTest {
             skip: Int,
             skipStep: Int,
             extraArgs: Map<String, String>,
-            supportsSkip: Boolean,
-            posterScreen: com.nuvio.tv.core.poster.CustomPosterScreen
+            supportsSkip: Boolean
         ): Flow<NetworkResult<CatalogRow>> = flow {
             val query = extraArgs.getValue("search")
             queries += query

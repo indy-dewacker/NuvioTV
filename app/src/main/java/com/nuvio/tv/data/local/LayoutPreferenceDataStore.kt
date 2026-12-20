@@ -21,9 +21,7 @@ import com.nuvio.tv.domain.model.DEFAULT_CARD_DEPTH_EDGE_STRENGTH
 import com.nuvio.tv.domain.model.DEFAULT_CARD_DEPTH_SHEEN_STRENGTH
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
-import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
-import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -97,8 +95,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val alwaysShowLandscapeClearlogoKey = booleanPreferencesKey("always_show_landscape_clearlogo")
     private val heroDescriptionAutoScrollEnabledKey = booleanPreferencesKey("hero_description_auto_scroll_enabled")
     private val episodeOptionsOverlayStyleKey = stringPreferencesKey("episode_options_overlay_style")
-    private val homeImdbRatingsVisibilityKey = stringPreferencesKey("home_imdb_ratings_visibility")
-    private val detailImdbRatingsVisibilityKey = stringPreferencesKey("detail_imdb_ratings_visibility")
     private val useEpisodeThumbnailsInCwKey = booleanPreferencesKey("use_episode_thumbnails_in_cw")
     private val continueWatchingEnabledKey = booleanPreferencesKey("continue_watching_enabled")
     private val continueWatchingCardStyleKey = stringPreferencesKey("continue_watching_card_style")
@@ -118,9 +114,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val fastHorizontalNavigationEnabledKey = booleanPreferencesKey("fast_horizontal_navigation_enabled")
     private val followAddonsOrderKey = booleanPreferencesKey("follow_addons_order")
     private val composeHighlighterEnabledKey = booleanPreferencesKey("compose_highlighter_enabled")
-
-    private val customPosterUrlPatternKey = stringPreferencesKey("custom_poster_url_pattern")
-    private val customPosterEnabledScreensKey = stringPreferencesKey("custom_poster_enabled_screens")
 
     private fun <T> profileFlow(extract: (prefs: androidx.datastore.preferences.core.Preferences) -> T): Flow<T> =
         profileManager.activeProfileId.flatMapLatest { pid ->
@@ -353,18 +346,6 @@ class LayoutPreferenceDataStore @Inject constructor(
             .getOrDefault(EpisodeOptionsOverlayStyle.BLUR)
     }
 
-    val homeImdbRatingsVisibility: Flow<HomeImdbRatingsVisibility> = profileFlow { prefs ->
-        val stored = prefs[homeImdbRatingsVisibilityKey] ?: HomeImdbRatingsVisibility.SHOW_ALL.name
-        runCatching { HomeImdbRatingsVisibility.valueOf(stored) }
-            .getOrDefault(HomeImdbRatingsVisibility.SHOW_ALL)
-    }
-
-    val detailImdbRatingsVisibility: Flow<DetailImdbRatingsVisibility> = profileFlow { prefs ->
-        val stored = prefs[detailImdbRatingsVisibilityKey] ?: DetailImdbRatingsVisibility.SHOW_ALL.name
-        runCatching { DetailImdbRatingsVisibility.valueOf(stored) }
-            .getOrDefault(DetailImdbRatingsVisibility.SHOW_ALL)
-            .asEpisodeVisibility()
-    }
 
     val useEpisodeThumbnailsInCw: Flow<Boolean> = profileFlow { prefs ->
         prefs[useEpisodeThumbnailsInCwKey] ?: true
@@ -430,15 +411,6 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[composeHighlighterEnabledKey] ?: false
     }
 
-    /** Custom poster URL pattern with `{placeholder}` tokens. Empty string means disabled. */
-    val customPosterUrlPattern: Flow<String> = profileFlow { prefs ->
-        prefs[customPosterUrlPatternKey] ?: ""
-    }
-
-    val customPosterEnabledScreens: Flow<Set<com.nuvio.tv.core.poster.CustomPosterScreen>> = profileFlow { prefs ->
-        com.nuvio.tv.core.poster.CustomPosterScreen.fromStorageValue(prefs[customPosterEnabledScreensKey])
-    }
-
     suspend fun setMemoryOnlyVerticalScroll(enabled: Boolean) {
         store().edit { prefs ->
             prefs[memoryOnlyVerticalScrollKey] = enabled
@@ -466,34 +438,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setComposeHighlighterEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[composeHighlighterEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setCustomPosterUrlPattern(pattern: String) {
-        store().edit { prefs ->
-            if (pattern.isBlank()) {
-                prefs.remove(customPosterUrlPatternKey)
-            } else {
-                prefs[customPosterUrlPatternKey] = pattern.trim()
-            }
-        }
-    }
-
-    suspend fun clearCustomPosterSettings() {
-        store().edit { prefs ->
-            prefs.remove(customPosterUrlPatternKey)
-            prefs.remove(customPosterEnabledScreensKey)
-        }
-    }
-
-    suspend fun setCustomPosterEnabledScreens(screens: Set<com.nuvio.tv.core.poster.CustomPosterScreen>) {
-        store().edit { prefs ->
-            val stored = com.nuvio.tv.core.poster.CustomPosterScreen.toStorageValue(screens)
-            if (stored == null) {
-                prefs.remove(customPosterEnabledScreensKey)
-            } else {
-                prefs[customPosterEnabledScreensKey] = stored
-            }
         }
     }
 
@@ -739,18 +683,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setEpisodeOptionsOverlayStyle(style: EpisodeOptionsOverlayStyle) {
         store().edit { prefs ->
             prefs[episodeOptionsOverlayStyleKey] = style.name
-        }
-    }
-
-    suspend fun setHomeImdbRatingsVisibility(visibility: HomeImdbRatingsVisibility) {
-        store().edit { prefs ->
-            prefs[homeImdbRatingsVisibilityKey] = visibility.name
-        }
-    }
-
-    suspend fun setDetailImdbRatingsVisibility(visibility: DetailImdbRatingsVisibility) {
-        store().edit { prefs ->
-            prefs[detailImdbRatingsVisibilityKey] = visibility.asEpisodeVisibility().name
         }
     }
 

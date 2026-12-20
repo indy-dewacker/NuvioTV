@@ -342,7 +342,6 @@ fun SearchScreen(
     // so its values cannot drive recomposition of the Back handler.
     val focusedResultItemIndex = remember { mutableIntStateOf(viewModel.savedFocusItemIndex.coerceAtLeast(0)) }
     var lastFocusedRowKey by remember { mutableStateOf(viewModel.savedFocusRowKey) }
-    var posterOptionsRowKey by remember { mutableStateOf<String?>(null) }
 
     val saveSearchFocusForDetail: (String) -> Unit = { rowKey ->
         viewModel.savedFocusRowKey = rowKey
@@ -904,10 +903,6 @@ fun SearchScreen(
                                     HeroBackdropState.update(backdrop)
                                     onNavigateToDetail(id, type, addonBaseUrl)
                                 },
-                                onItemLongPress = { item, addonBaseUrl ->
-                                    posterOptionsRowKey = catalogKey
-                                    viewModel.posterOptions.show(item, addonBaseUrl)
-                                },
                                 onSeeAll = {
                                     onNavigateToSeeAll(
                                         catalogRow.catalogId,
@@ -961,23 +956,6 @@ fun SearchScreen(
             }
         }
     }
-
-    val posterOptionsState by viewModel.posterOptions.state.collectAsState()
-    com.nuvio.tv.ui.components.posteroptions.PosterOptionsHost(
-        state = posterOptionsState,
-        controller = viewModel.posterOptions,
-        onNavigateToDetail = { id, type, addonBaseUrl ->
-            // Consume it, so a later navigation cannot reuse this row.
-            posterOptionsRowKey?.let(saveSearchFocusForDetail)
-            posterOptionsRowKey = null
-            val clickedItem = uiState.catalogRows
-                .flatMap { it.items }
-                .firstOrNull { it.id == id }
-                ?: uiState.discoverResults.firstOrNull { it.id == id }
-            HeroBackdropState.update(clickedItem?.backdropUrl)
-            onNavigateToDetail(id, type, addonBaseUrl)
-        }
-    )
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)

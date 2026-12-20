@@ -2,9 +2,6 @@ package com.nuvio.tv.core.sync.androidtv
 
 import android.content.Context
 import android.util.Log
-import com.nuvio.tv.core.poster.CustomPosterScreen
-import com.nuvio.tv.core.poster.patternForScreen
-import com.nuvio.tv.core.poster.withCustomPosterArt
 import com.nuvio.tv.core.recommendations.TvRecommendationManager
 import com.nuvio.tv.data.local.CachedInProgressItem
 import com.nuvio.tv.data.local.CachedNextUpItem
@@ -98,13 +95,7 @@ class AndroidTvChannelSyncService @Inject constructor(
         val nextUpItems = runCatching { cwEnrichmentCache.getNextUpSnapshot() }
             .getOrDefault(emptyList())
 
-        val posterPattern = patternForScreen(
-            layoutPreferenceDataStore.customPosterUrlPattern.first(),
-            CustomPosterScreen.TV_RECOMMENDATIONS,
-            layoutPreferenceDataStore.customPosterEnabledScreens.first()
-        )
         val channelItems = buildChannelItems(inProgressItems, nextUpItems, resolvedSettings)
-            .withCustomPosterArt(posterPattern)
 
         Log.d(
             TAG,
@@ -193,7 +184,7 @@ class AndroidTvChannelSyncService @Inject constructor(
 /**
  * Converts a [CachedInProgressItem] to [WatchProgress] for the launcher channel.
  */
-private fun CachedInProgressItem.toWatchProgress(useEpisodeThumbnails: Boolean): WatchProgress {
+internal fun CachedInProgressItem.toWatchProgress(useEpisodeThumbnails: Boolean): WatchProgress {
     val image = if (useEpisodeThumbnails) {
         episodeThumbnail ?: backdrop
     } else {
@@ -222,7 +213,7 @@ private fun CachedInProgressItem.toWatchProgress(useEpisodeThumbnails: Boolean):
  * Next-up items don't have playback position, so they appear as "0% watched"
  * which launchers typically render without a progress bar.
  */
-private fun CachedNextUpItem.toWatchProgress(useEpisodeThumbnails: Boolean): WatchProgress {
+internal fun CachedNextUpItem.toWatchProgress(useEpisodeThumbnails: Boolean): WatchProgress {
     val image = if (useEpisodeThumbnails) {
         thumbnail ?: backdrop
     } else {
