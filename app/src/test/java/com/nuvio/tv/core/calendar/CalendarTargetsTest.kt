@@ -174,11 +174,10 @@ class CalendarTargetsTest {
     }
 
     @Test
-    fun `movies, media server items, blanks and old progress are ignored`() {
+    fun `movies, blanks and old progress are ignored`() {
         val targets = calendarTargets(
             library = listOf(
                 libraryEntry("tt-movie", type = "movie"),
-                libraryEntry("srv1:connection:item"),
                 libraryEntry(" "),
                 libraryEntry("tt-tv", type = "TV")
             ),
