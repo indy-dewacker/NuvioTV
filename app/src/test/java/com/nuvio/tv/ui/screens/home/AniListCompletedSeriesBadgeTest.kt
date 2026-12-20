@@ -8,7 +8,10 @@ import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -20,6 +23,7 @@ import org.junit.Test
  * A series once judged "not fully watched" keeps that verdict until a new release. When it is
  * completed on AniList afterwards (spec #2), the title must show as watched.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class AniListCompletedSeriesBadgeTest {
 
     private lateinit var holder: WatchedSeriesStateHolder
@@ -62,6 +66,32 @@ class AniListCompletedSeriesBadgeTest {
         // STILL_WATCHING keeps its verdict.
         assertTrue(holder.isSeriesValidationFresh(STILL_WATCHING))
         assertFalse(STILL_WATCHING in holder.fullyWatchedSeriesIds.value)
+    }
+
+    @Test
+    fun `a mid-session completion badges only the newly completed series`() = runTest {
+        holder.updateWithValidation(
+            ids = emptySet(),
+            validatedIds = setOf(COMPLETED, STILL_WATCHING),
+            revalidateAt = mapOf(COMPLETED to Long.MAX_VALUE, STILL_WATCHING to Long.MAX_VALUE)
+        )
+        val completedSet = MutableStateFlow(emptySet<String>())
+        val repository = mockk<WatchProgressRepository> {
+            every { observeAniListCompletedSeries() } returns completedSet
+            coEvery { aniListCompletedSeries(any()) } answers {
+                firstArg<Collection<String>>().filterTo(linkedSetOf()) { it in completedSet.value }
+            }
+        }
+        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
+            observeAniListCompletions(holder, repository)
+        }
+
+        assertTrue(holder.fullyWatchedSeriesIds.value.isEmpty())
+        completedSet.value = setOf(COMPLETED)
+
+        assertEquals(setOf(COMPLETED), holder.fullyWatchedSeriesIds.value)
+        assertTrue(holder.isSeriesValidationFresh(STILL_WATCHING))
+        job.cancel()
     }
 
     private companion object {
