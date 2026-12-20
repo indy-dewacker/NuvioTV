@@ -91,7 +91,6 @@
     <string name="web_import_error_invalid_tile_shape">المجموعة \"{collection}\"، مجلد \"{folder}\": قيمة tileShape غير صالحة \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">المجموعة \"{collection}\", مجلد \"{folder}\", المصدر {index}: تنسيق غير صالح</string>
     <string name="web_import_error_source_missing_addon_fields">المجموعة \"{collection}\", مجلد \"{folder}\", المصدر {index}: حقول مطلوبة مفقودة (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">المجموعة \"{collection}\", مجلد \"{folder}\", المصدر {index}: نوع مصدر TMDB مفقود</string>
     <string name="web_import_success">تم استيراد {count} من المجموعات. راجعها واضغط زر حفظ التغييرات للتطبيق.</string>
     <string name="web_import_invalid_json">تنسيق JSON غير صالح</string>
     
@@ -201,9 +200,6 @@
     <string name="hero_remove_from_library">إزالة من المكتبة</string>
     <string name="hero_mark_watched">تعليم كمشاهَد</string>
     <string name="hero_mark_unwatched">تعليم كغير مشاهَد</string>
-    <string name="hero_play_trailer">تشغيل الإعلان</string>
-    <string name="hero_press_back_trailer">اضغط زر الرجوع للخروج من الإعلان</string>
-    <string name="cd_rating">التقييم</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">الموسم %1$d</string>
@@ -232,7 +228,6 @@
     <string name="detail_episode_marked_unwatched">تم تعليم الحلقة كغير مشاهَدة</string>
     <string name="detail_episode_marked_rewatched">تم تعليم الحلقة كمُعاد مشاهدتها</string>
     <string name="detail_episode_marked_not_rewatched">تم تعليم الحلقة كغير مُعاد مشاهدتها</string>
-    <string name="detail_lists_updated">تم تحديث القوائم</string>
     <string name="detail_movie_marked_watched">تم التعليم كمشاهَد</string>
     <string name="detail_movie_marked_unwatched">تم التعليم كغير مشاهَد</string>
     <string name="detail_all_episodes_watched">كل الحلقات مشاهَدة مسبقًا</string>
@@ -251,44 +246,6 @@
     <string name="detail_btn_play_episode">تشغيل الموسم %1$d الحلقة %2$d</string>
     <string name="detail_btn_resume_episode">استئناف الموسم %1$d الحلقة %2$d</string>
     <string name="detail_btn_next_episode">التالي: الموسم %1$d الحلقة %2$d</string>
-    <string name="detail_tab_cast">المؤلف وطاقم العمل</string>
-    <string name="cast_role_creator">المؤلف</string>
-    <string name="cast_role_director">المخرج</string>
-    <string name="cast_role_writer">الكاتب</string>
-    <string name="detail_tab_ratings">التقييمات</string>
-    <string name="detail_tab_more_like_this">مقترحات مشابهة</string>
-    <string name="detail_tab_trailer">الإعلان</string>
-    <string name="detail_more_like_this_powered_by_tmdb">بدعم من TMDB</string>
-    <string name="detail_section_network">شبكة العرض</string>
-    <string name="detail_section_production">جهة الإنتاج</string>
-    <string name="detail_trailer_loading">جارٍ تحميل الإعلان...</string>
-    <string name="detail_trailer_error">تعذّر تحميل الإعلان الآن.</string>
-    <string name="tmdb_entity_kind_company">شركة الإنتاج</string>
-    <string name="tmdb_entity_kind_network">شبكة العرض</string>
-    <string name="tmdb_entity_rail_popular">رائج</string>
-    <string name="tmdb_entity_rail_top_rated">الأعلى تقييمًا</string>
-    <string name="tmdb_entity_rail_recent">الأحدث</string>
-    <string name="tmdb_entity_rail_most_voted">الأكثر تصويتًا</string>
-    <string name="collections_editor_tmdb_watch_region">منطقة التوفر</string>
-    <string name="collections_editor_tmdb_watch_region_helper">رمز الدولة وفق ISO 3166-1 التي يتوفر فيها العمل. مثال: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">مناطق شائعة</string>
-    <string name="collections_editor_tmdb_watch_providers">مُعرِّفات مزوّدي المشاهدة</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">استخدم مُعرِّفات مزوّدي المشاهدة من TMDB. افصل بينها بفاصلة للجمع (AND)، أو بخط عمودي (|) للاختيار بينها (OR).</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">مزودون شائعون</string>
-    <string name="tmdb_error_load_source">تعذر تحميل مصدر TMDB</string>
-    <string name="tmdb_error_list_not_found">قائمة TMDB غير موجودة</string>
-    <string name="tmdb_error_collection_not_found">مجموعة TMDB غير موجودة</string>
-    <string name="tmdb_error_company_not_found">شركة TMDB غير موجودة</string>
-    <string name="tmdb_error_network_not_found">شبكة العرض TMDB غير موجودة</string>
-    <string name="tmdb_error_person_not_found">الشخص غير موجود في TMDB</string>
-    <string name="tmdb_error_missing_list_id">مُعرّف قائمة TMDB مفقود</string>
-    <string name="tmdb_error_missing_collection_id">مُعرّف مجموعة TMDB مفقود</string>
-    <string name="tmdb_error_missing_person_id">مُعرِّف الشخص في TMDB مفقود</string>
-    <string name="tmdb_error_person_credits_not_found">أعمال الشخص غير موجودة في TMDB</string>
-    <string name="tmdb_error_discover_no_data">لم تُرجع خدمة استكشاف TMDB أي بيانات</string>
-    <string name="tmdb_entity_empty_title">لا توجد عناوين</string>
-    <string name="tmdb_entity_empty_subtitle">لا تتوفر في TMDB حاليًا عناوين قابلة للتصفح لهذا التحديد.</string>
     <string name="episodes_unavailable">غير متاح</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">مكتمل</string>
@@ -310,8 +267,6 @@
     <string name="movie_status_rumored">مُشاع</string>
     <string name="movie_status_in_production">قيد الإنتاج</string>
     <string name="movie_status_post_production">ما بعد الإنتاج</string>
-    <string name="detail_lists_fallback">القوائم</string>
-    <string name="detail_lists_subtitle">اختر القوائم التي تريد إدراج هذا العمل فيها.</string>
     <string name="action_save">حفظ</string>
     <string name="action_saving">جارٍ الحفظ…</string>
 
@@ -368,12 +323,8 @@
     <string name="licenses_attributions_haze_body">يُستخدم لتأثيرات تمويه الخلفية. من إنشاء Chris Banes. مرخّص بموجب رخصة Apache، الإصدار 2.0.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">الكود المصدري وشروط الترخيص متاحة في مستودع المشروع، وهو مرخّص بموجب رخصة جنو العمومية الإصدار 3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">يستخدم Nuvio واجهة TMDB البرمجية لبيانات الأفلام والمسلسلات الوصفية والصور والإعلانات وطاقم العمل وتفاصيل الإنتاج والمجموعات والتوصيات. هذا المنتج يستخدم واجهة TMDB البرمجية، لكن TMDB لا تعتمده ولا تصادق عليه.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">يستخدم Nuvio واجهة IntroDB البرمجية لطوابع زمنية مقدمة من المجتمع للمقدمات والملخصات وشارات النهاية والمعاينات التي تستخدمها أزرار التخطي. Nuvio غير تابع لـ IntroDB ولا معتمد منه.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">يستخدم Nuvio مجموعات بيانات IMDb غير التجارية، بما فيها title.ratings.tsv.gz، لتقييمات IMDb وعدد الأصوات. المعلومات مقدمة من IMDb (https://www.imdb.com). تُستخدم بإذن. بيانات IMDb للاستخدام الشخصي وغير التجاري وفق شروط IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">يُستخدم كمحرك تشغيل على Android. مرخّص بموجب رخصة Apache الإصدار 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -464,7 +415,6 @@
     <string name="confirm_exit_toast">اضغط زر الرجوع مرة أخرى للخروج</string>
     <string name="settings_debug">تصحيح الأخطاء</string>
     <string name="settings_integrations_section">الخدمات المرتبطة</string>
-    <string name="settings_tmdb_subtitle">عناصر التحكم في إثراء البيانات الوصفية</string>
     <string name="settings_animeskip_subtitle">أوقات تخطي مقدمة الأنمي والخاتمة</string>
 
     <string name="playback_title">إعدادات التشغيل</string>
@@ -575,11 +525,6 @@
     <string name="playback_exo_chapters_sub">قراءة فصول ملفات MKV لتمييزها على شريط التقدم والتنقل بينها.</string>
     <string name="playback_chapter_title_title">إظهار عنوان الفصل</string>
     <string name="playback_chapter_title_sub">إظهار اسم الفصل الحالي فوق شريط التقدم.</string>
-    <string name="audio_trailer_section">الإعلان</string>
-    <string name="audio_autoplay_trailers">تشغيل الإعلانات تلقائيًا</string>
-    <string name="audio_autoplay_trailers_sub">تشغيل الإعلانات تلقائيًا في شاشتي التفاصيل وما بعد التشغيل.</string>
-    <string name="audio_autoplay_trailers_sub_direct_only">تشغيل الإعلانات تلقائيًا في شاشتي التفاصيل وما بعد التشغيل. يتطلب استخدام إضافة للبيانات الوصفية توفّر بثًا مباشرًا للإعلانات، ولا يمكن تشغيل إعلانات YouTube في هذه النسخة.</string>
-    <string name="audio_trailer_delay">تأخير بدء الإعلان</string>
     <string name="audio_section">الصوت</string>
     <string name="audio_lang_default">الافتراضي (من ملف الوسائط)</string>
     <string name="audio_lang_device">لغة الجهاز</string>
@@ -809,7 +754,6 @@
     <string name="layout_section_sidebar">الشريط الجانبي والتنقل</string>
     <string name="layout_section_sidebar_desc">نمط الشريط الجانبي وموضع ظهور استكشاف.</string>
     <string name="layout_section_card_depth_desc">إضاءة الحواف واللمعان على بطاقات الصور.</string>
-    <string name="layout_section_custom_poster_desc">استخدام صور من خدمة ملصقات خارجية.</string>
     <string name="layout_collapse_sidebar">طي الشريط الجانبي</string>
     <string name="layout_collapse_sidebar_sub">إخفاء الشريط الجانبي تلقائيًا؛ وإظهاره عند التركيز.</string>
     <string name="layout_hide_calendar_sub">إزالة التقويم من الشريط الجانبي.</string>
@@ -881,18 +825,7 @@
     <string name="layout_cw_sort_default_desc">فرز جميع العناصر حسب الأحدث</string>
     <string name="layout_cw_sort_streaming">نمط منصات المشاهدة</string>
     <string name="layout_cw_sort_streaming_desc">العناصر الصادرة أولًا، والقادمة في النهاية.</string>
-    <string name="layout_trailer_button">إظهار زر الإعلان</string>
-    <string name="layout_trailer_button_sub">إظهار زر الإعلان في صفحة التفاصيل (عند توفره فقط).</string>
-    <string name="layout_trailer_play_in_background">التشغيل في الخلفية</string>
-    <string name="layout_trailer_play_in_background_sub">تشغيل الإعلان مكان الخلفية مع بقاء الصفحة ظاهرة.</string>
-    <string name="layout_trailer_pause_on_scroll">الإيقاف المؤقت عند التمرير</string>
-    <string name="layout_trailer_pause_on_scroll_sub">إيقاف الإعلان مؤقتًا عند التمرير لأسفل واستئنافه عند العودة إلى الأعلى.</string>
-    <string name="layout_trailer_4k">إعلانات 4K</string>
-    <string name="layout_trailer_4k_sub">تشغيل الإعلانات بدقة أعلى من 1080p عند توفرها. يستخدم ذاكرة أكبر بكثير؛ معطّل افتراضيًا على الأجهزة ذات ذاكرة 2 غ.ب أو أقل.</string>
-    <string name="layout_trailer_subtitles">ترجمة الإعلانات</string>
-    <string name="layout_trailer_subtitles_sub">اعرض التسميات التوضيحية على الإعلانات بلغة الترجمة المفضلة لديك، عند توفرها.</string>
     <string name="layout_detail_group_episodes">الحلقات</string>
-    <string name="layout_detail_group_trailers">الإعلانات</string>
     <string name="layout_detail_group_metadata">البيانات الوصفية</string>
     <string name="layout_prefer_external_meta">تفضيل البيانات الوصفية من الإضافة الخارجية</string>
     <string name="layout_prefer_external_meta_sub">استخدام البيانات الوصفية من إضافة خارجية بدلًا من إضافة القوائم.</string>
@@ -904,26 +837,10 @@
     <string name="layout_expand_poster_sub">تكبير البطاقة المُركَّز عليها تلقائيًا بعد فترة من عدم التفاعل.</string>
     <string name="layout_expand_delay">مهلة تكبير الخلفية</string>
     <string name="layout_expand_delay_sub">المدة قبل تكبير البطاقة المُركَّز عليها.</string>
-    <string name="layout_autoplay_trailer">تشغيل الإعلان تلقائيًا</string>
-    <string name="layout_autoplay_trailer_expanded">تشغيل الإعلان تلقائيًا في البطاقة الممتدة</string>
-    <string name="layout_autoplay_trailer_sub">تشغيل الإعلان تلقائيًا للمحتوى المُركَّز عليه عند توفره.</string>
-    <string name="layout_autoplay_trailer_sub_direct_only">تشغيل معاينة الإعلان للمحتوى المُركَّز عليه عند توفره. يتطلب استخدام إضافة للبيانات الوصفية توفّر بثًا مباشرًا للإعلانات، ولا يمكن تشغيل إعلانات YouTube في هذه النسخة.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">تشغيل الإعلان داخل البطاقة الممتدة عند توفره.</string>
-    <string name="layout_autoplay_trailer_expanded_sub_direct_only">تشغيل الإعلان داخل البطاقة الممتدة عند توفره. يتطلب استخدام إضافة للبيانات الوصفية توفّر بثًا مباشرًا للإعلانات، ولا يمكن تشغيل إعلانات YouTube في هذه النسخة.</string>
-    <string name="layout_trailer_muted">تشغيل الإعلان بدون صوت</string>
-    <string name="layout_trailer_muted_sub_preview">كتم صوت الإعلان أثناء المعاينة التلقائية.</string>
-    <string name="layout_trailer_muted_sub_expanded">كتم صوت الإعلان في البطاقات الممتدة.</string>
-    <string name="layout_trailer_continue_in_details">متابعة الإعلان في التفاصيل</string>
-    <string name="layout_trailer_continue_in_details_sub">أبقِ الإعلان مشغّلًا عند فتح صفحة التفاصيل.</string>
     <string name="layout_section_card_style">بطاقة الملصق</string>
     <string name="layout_section_card_style_desc">ضبط عرض البطاقة وانحناء زواياها.</string>
     <string name="layout_open">مفتوح</string>
     <string name="layout_closed">مغلق</string>
-    <string name="layout_trailer_location">موقع تشغيل الإعلان في الواجهة الحديثة</string>
-    <string name="layout_trailer_location_sub">اختر مكان تشغيل معاينة الإعلان في الواجهة الحديثة.</string>
-    <string name="layout_trailer_expanded_card">البطاقة الممتدة</string>
-    <string name="layout_trailer_hero_media">وسائط المحتوى المميز</string>
-    <string name="layout_trailer_hero_media_no_expand">وسائط المحتوى المميز (بدون توسيع)</string>
     <string name="layout_preset_compact">مدمج</string>
     <string name="layout_preset_dense">كثيف</string>
     <string name="layout_preset_standard">قياسي</string>
@@ -941,41 +858,12 @@
     <string name="layout_card_radius">نصف قطر الزاوية</string>
     <string name="layout_reset_default">استعادة الإعدادات الافتراضية</string>
     <string name="layout_custom">مخصص</string>
-    <string name="layout_custom_poster_title">مصدر الملصقات المخصصة</string>
-    <string name="layout_custom_poster_description">قدّم نمط رابط ملصق من خدمة خارجية. وإذا لم تتوفر قيمة لأي عنصر نائب لعنوان معيّن، يُستخدم الملصق الأصلي.</string>
-    <string name="layout_custom_poster_clear">مسح</string>
-    <string name="layout_custom_poster_active">✓ مصدر الملصقات المخصصة مفعّل</string>
-    <string name="layout_custom_poster_qr">الإعداد عبر الهاتف</string>
-    <string name="custom_poster_qr_instruction">امسح رمز QR بهاتفك للصق نمط رابط الملصق</string>
-    <string name="layout_custom_poster_screen_home">الرئيسية</string>
-    <string name="layout_custom_poster_screen_continue_watching">متابعة المشاهدة</string>
-    <string name="layout_custom_poster_screen_collections">المجموعات</string>
-    <string name="layout_custom_poster_screen_library">المكتبة</string>
-    <string name="layout_custom_poster_screen_search">بحث</string>
-    <string name="layout_custom_poster_screen_details">شاشة التفاصيل</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">توصيات التلفاز</string>
     <string name="layout_always_show_landscape_clearlogo">إظهار الخلفية مع الشعار دائمًا للملصقات الأفقية</string>
     <string name="layout_always_show_landscape_clearlogo_sub">تجاهل الملصق الأفقي من الإضافة واستخدام الخلفية مع الشعار الشفاف بدلًا منه.</string>
     <string name="layout_show_library_badge_sub">وضع شارة على شكل إشارة مرجعية على ملصقات العناوين الموجودة في مكتبتك.</string>
     <string name="layout_show_library_badge">إظهار شارة \"في المكتبة\"</string>
     <string name="layout_hero_description_auto_scroll">التمرير التلقائي للأوصاف</string>
     <string name="layout_hero_description_auto_scroll_sub">تمرير الأوصاف الطويلة ببطء في الشاشة الرئيسية بدلًا من قصّها.</string>
-    <string name="web_custom_poster_title">مصدر الملصقات المخصصة</string>
-    <string name="web_custom_poster_subtitle">الصق نمط رابط الملصق أدناه ثم اضغط زر حفظ.</string>
-    <string name="web_custom_poster_label">نمط الرابط</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">حفظ</string>
-    <string name="web_custom_poster_clear">مسح</string>
-    <string name="web_custom_poster_saved">تم الحفظ!</string>
-    <string name="web_custom_poster_cleared">تم المسح</string>
-    <string name="web_custom_poster_error_empty">أدخل نمط رابط</string>
-    <string name="web_custom_poster_error_save">تعذّر الحفظ</string>
-    <string name="web_custom_poster_error_clear">تعذّر المسح</string>
-    <string name="web_custom_poster_error_connection">خطأ في الاتصال</string>
-    <string name="web_custom_poster_current">الحالي:</string>
-    <string name="web_custom_poster_none">لم يُعيَّن نمط بعد</string>
-    <string name="web_custom_poster_loading">جارٍ التحميل…</string>
-    <string name="web_custom_poster_placeholders_info">العناصر النائبة: {id} يُستبدل بجميع معرّفات المحتوى. {imdb_id} و{tmdb_id} و{tvdb_id} و{kitsu_id} تستهدف نوع معرّف واحد — وإن لم يتوفّر يُحتفظ بالملصق الأصلي. {imdb_id|tmdb_id|kitsu_id} تعلن أنواع المعرّفات المدعومة — يُستخدم النوع المطابق، أو يُحتفظ بالملصق الأصلي. أضف «؟» لجعل العنصر النائب اختياريًا، فيُستبدل بفراغ بدلًا من التخطي: {imdb_id?}. عناصر نائبة أخرى: {id_type} و{typed_id} و{type} و{shape}.</string>
     <string name="web_subtitle_font_title">خطوط الترجمة</string>
     <string name="web_subtitle_font_subtitle">اختر ملف .ttf أو .otf لاستخدامه للترجمة على التلفاز.</string>
     <string name="web_subtitle_font_choose">اختيار ملف خط</string>
@@ -1031,40 +919,7 @@
     <string name="action_clear">مسح</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_title">إثراء بيانات TMDB</string>
-    <string name="tmdb_subtitle">اختر حقول البيانات الوصفية التي تُجلَب من TMDB</string>
-    <string name="tmdb_enable_title">تفعيل إثراء TMDB</string>
-    <string name="tmdb_enable_subtitle">استخدام TMDB كمصدر للبيانات الوصفية لإثراء بيانات الإضافات</string>
-    <string name="tmdb_modern_home_title">تفعيل في الواجهة الحديثة</string>
-    <string name="tmdb_modern_home_subtitle">تطبيق إثراء TMDB أيضًا على المحتوى المميز والبطاقات المُركَّز عليها في الواجهة الحديثة</string>
-    <string name="tmdb_enrich_continue_watching_title">إثراء متابعة المشاهدة</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">تطبيق إثراء TMDB على عناصر متابعة المشاهدة</string>
-    <string name="tmdb_language_title">اللغة</string>
-    <string name="tmdb_language_subtitle">لغة بيانات TMDB للعناوين والشعارات والحقول المفعّلة</string>
-    <string name="tmdb_artwork_title">الصور الفنية</string>
-    <string name="tmdb_artwork_subtitle">الشعارات وصور الخلفية من TMDB</string>
-    <string name="tmdb_basic_info_title">معلومات أساسية</string>
-    <string name="tmdb_basic_info_subtitle">الوصف، التصنيفات، والتقييم من TMDB</string>
-    <string name="tmdb_details_title">التفاصيل</string>
-    <string name="tmdb_details_subtitle">مدة العرض، الحالة، الدولة، واللغة من TMDB</string>
-    <string name="tmdb_credits_title">طاقم العمل</string>
-    <string name="tmdb_credits_subtitle">الممثلون مع الصور، المخرج، والكاتب من TMDB</string>
-    <string name="tmdb_productions_title">شركات الإنتاج</string>
-    <string name="tmdb_productions_subtitle">شركات الإنتاج من TMDB</string>
-    <string name="tmdb_networks_title">القنوات</string>
-    <string name="tmdb_networks_subtitle">القنوات مع الشعارات من TMDB</string>
-    <string name="tmdb_episodes_title">الحلقات</string>
-    <string name="tmdb_episodes_subtitle">عناوين الحلقات، الملخصات، الصور المصغرة، ومدة العرض من TMDB</string>
-    <string name="tmdb_season_posters_subtitle">ملصقات مواسم من TMDB لتبويبات المواسم في صفحة التفاصيل</string>
-    <string name="tmdb_season_posters_title">ملصقات المواسم</string>
-    <string name="tmdb_trailers_title">الإعلانات</string>
-    <string name="tmdb_trailers_subtitle">الإعلانات المقترحة من فيديوهات TMDB لقسم الإعلانات في صفحة التفاصيل</string>
-    <string name="tmdb_more_like_this_title">مقترحات مشابهة</string>
-    <string name="tmdb_more_like_this_subtitle">خلفيات توصيات TMDB في صفحة التفاصيل وشاشات ما بعد التشغيل</string>
-    <string name="tmdb_collections_title">سلاسل الأفلام</string>
-    <string name="tmdb_collections_subtitle">سلاسل أفلام TMDB بترتيب الإصدار</string>
     
-    <string name="tmdb_language_dialog_title">لغة TMDB</string>
 
     <string name="qr_login_device_auth_failed">فشلت مصادقة الجهاز</string>
 
@@ -1233,7 +1088,6 @@
     <string name="stream_finding_source">جارٍ البحث عن مصدر</string>
     <string name="youtube_resolving_stream">جارٍ تحميل فيديو YouTube</string>
     <string name="youtube_resolution_failed">تعذّر تحميل فيديو YouTube هذا.</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">خارجي</string>
     <string name="stream_player_picker_title">أي مشغل تريد استخدامه؟</string>
     <string name="stream_player_internal">داخلي</string>
@@ -1421,9 +1275,6 @@
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">أنت تشاهد</string>
-    <string name="pause_cast_label">طاقم العمل</string>
-    <string name="pause_back_to_details">العودة للتفاصيل</string>
-    <string name="pause_as_character">بدور %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">الحلقة التالية</string>
@@ -1434,15 +1285,6 @@
     <string name="player_next_episode_prompt_message">هل تريد تشغيل الحلقة التالية؟</string>
     <string name="player_next_episode_prompt_yes">نعم</string>
     <string name="player_next_episode_prompt_no">كلا، العودة إلى صفحة التفاصيل</string>
-    <string name="player_post_play_because">لأنك شاهدت %1$s</string>
-    <string name="player_post_play_recommended">مقترح لك</string>
-    <string name="player_post_play_play">تشغيل</string>
-    <string name="player_post_play_previous_recommendation">التوصية السابقة</string>
-    <string name="player_post_play_next_recommendation">التوصية التالية</string>
-    <string name="player_post_play_return_to_player">العودة إلى المشغّل</string>
-    <string name="player_post_play_trailer_countdown">يبدأ الإعلان بعد %1$d ثوانٍ</string>
-    <string name="player_post_play_trailer_playing">يُعرض الإعلان الآن</string>
-    <string name="player_post_play_trailer">الإعلان</string>
     <string name="next_episode_unaired">لم يعرض بعد</string>
     <string name="next_episode_not_aired_yet">الحلقة التالية لم تُعرض بعد</string>
     <string name="still_watching_title">هل ما زلت تشاهد؟</string>
@@ -1616,13 +1458,6 @@
     <string name="profile_saving">جارٍ الحفظ…</string>
 
     <!-- CastDetailScreen -->
-    <string name="cast_detail_error">حدث خطأ ما</string>
-    <string name="cast_detail_retry">إعادة المحاولة</string>
-    <string name="cast_detail_filmography">قائمة الأعمال</string>
-    <string name="cast_detail_filter_all">الكل</string>
-    <string name="cast_detail_born">تاريخ الميلاد: %1$s</string>
-    <string name="cast_detail_born_died">تاريخ الميلاد: %1$s — الوفاة: %2$s</string>
-    <string name="cast_detail_age">العمر %1$d</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">من %1$s</string>
@@ -1637,10 +1472,6 @@
     <!-- UpdatePromptDialog -->
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">جارٍ تحميل تقييمات الحلقة…</string>
-    <string name="ratings_unavailable">تقييمات الحلقة غير متوفرة.</string>
-    <string name="ratings_load_error">تعذر تحميل تقييمات الحلقة.</string>
-    <string name="ratings_season_summary">الموسم %1$d - %2$d حلقة</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">استكشاف</string>
@@ -1701,8 +1532,6 @@
     <!-- Playback subtitle settings -->
 
     <!-- Episode ratings -->
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <!-- Content descriptions -->
     <string name="cd_play">تشغيل</string>
@@ -1742,10 +1571,8 @@
     <string name="cd_enable_addon">تفعيل %1$s</string>
     <string name="cd_color_swatch">اللون %1$s</string>
     <string name="cd_emoji_option">إيموجي %1$s</string>
-    <string name="cd_trailer_controls">عناصر تحكم الإعلان</string>
     <string name="cd_seek_bar">شريط التقدم</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">فتح الاستكشاف</string>
     <string name="cd_voice_search">بحث صوتي</string>
     <string name="cd_donation_qr">رمز QR للتبرع</string>
@@ -1851,78 +1678,8 @@
     <string name="collections_editor_shape_square">مربع</string>
     <string name="collections_editor_addon_missing">الإضافة غير مثبتة: %1$s</string>
     <string name="collections_editor_catalog_missing">القائمة غير متاحة</string>
-    <string name="collections_editor_add_tmdb_source">إضافة مصدر TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">تعديل مصدر TMDB</string>
-    <string name="collections_editor_tmdb_sources">مصادر TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">مُعرِّف أو رابط TMDB</string>
-    <string name="collections_editor_tmdb_public_list">قائمة TMDB عامة</string>
-    <string name="collections_editor_tmdb_network_id">مُعرِّف الشبكة</string>
-    <string name="collections_editor_tmdb_collection_id">مُعرِّف المجموعة</string>
-    <string name="collections_editor_tmdb_company_search">اسم أو مُعرِّف أو رابط شركة الإنتاج</string>
-    <string name="collections_editor_tmdb_display_title">العنوان المعروض</string>
-    <string name="collections_editor_tmdb_title_optional">العنوان (اختياري)</string>
-    <string name="collections_editor_tmdb_search">بحث</string>
     <string name="collections_editor_add_source">إضافة مصدر</string>
     <string name="collections_editor_save_source">حفظ المصدر</string>
-    <string name="collections_editor_tmdb_collection">مجموعة TMDB</string>
-    <string name="collections_editor_tmdb_default_list">قائمة TMDB</string>
-    <string name="collections_editor_tmdb_default_production">إنتاج TMDB</string>
-    <string name="collections_editor_tmdb_default_network">شبكة TMDB</string>
-    <string name="collections_editor_tmdb_default_discover">استكشاف TMDB</string>
-    <string name="collections_editor_tmdb_movie_collection">مجموعة أفلام TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">إعدادات مسبقة</string>
-    <string name="collections_editor_tmdb_mode_public_list">قائمة عامة</string>
-    <string name="collections_editor_tmdb_mode_production">إنتاج</string>
-    <string name="collections_editor_tmdb_mode_network">شبكة</string>
-    <string name="collections_editor_tmdb_mode_person">شخص</string>
-    <string name="collections_editor_tmdb_mode_director">مخرج</string>
-    <string name="collections_editor_tmdb_mode_custom">مخصص</string>
-    <string name="collections_editor_tmdb_person_credits">أعمال الشخص</string>
-    <string name="collections_editor_tmdb_director_credits">أعمال المخرج</string>
-    <string name="collections_editor_tmdb_company_fallback">شركة TMDB رقم %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">اختر مصدرًا جاهزًا. يمكنك تعديله أو حذفه لاحقًا.</string>
-    <string name="collections_editor_tmdb_help_list">الصق رابط قائمة TMDB عامة أو رقمها فقط.</string>
-    <string name="collections_editor_tmdb_help_production">ابحث باسم الاستوديو، أو الصق مُعرِّف شركة TMDB أو رابطها وأضِفها مباشرةً.</string>
-    <string name="collections_editor_tmdb_help_network">أدخل مُعرِّف الشبكة. الشبكات الشائعة متاحة في الإعدادات المسبقة والفلاتر السريعة.</string>
-    <string name="collections_editor_tmdb_help_collection">ابحث عن اسم مجموعة أفلام أو الصق مُعرِّفها من TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">أدخل مُعرِّف شخص أو رابطه في TMDB لإنشاء صف يعرض أعماله.</string>
-    <string name="collections_editor_tmdb_help_director">أدخل مُعرِّف شخص أو رابطه في TMDB لإنشاء صف يعرض الأعمال التي أخرجها.</string>
-    <string name="collections_editor_tmdb_help_discover">أنشئ صفًا مباشرًا من TMDB باستخدام فلاتر اختيارية. اترك الحقول التي لا تحتاج إليها فارغة.</string>
-    <string name="collections_editor_tmdb_search_helper">أمثلة: Marvel Studios أو 420 أو https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">أمثلة: مجموعة Star Wars أو مجموعة Harry Potter أو رابط مجموعة.</string>
-    <string name="collections_editor_tmdb_network_helper">أمثلة على المُعرِّفات: 213 لـ Netflix، و49 لـ HBO، و2739 لـ Disney+.</string>
-    <string name="collections_editor_tmdb_list_helper">مثال: https://www.themoviedb.org/list/8504994 أو 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">مُعرِّف الشخص</string>
-    <string name="collections_editor_tmdb_person_helper">مثال: https://www.themoviedb.org/person/31-tom-hanks أو 31.</string>
-    <string name="collections_editor_tmdb_title_helper">يُعرض كاسم الصف أو علامة التبويب. إذا تُرك فارغًا، سينشئ Nuvio اسمًا من المصدر.</string>
-    <string name="collections_editor_tmdb_quick_genres">تصنيفات شائعة</string>
-    <string name="collections_editor_tmdb_quick_languages">لغات شائعة</string>
-    <string name="collections_editor_tmdb_quick_countries">بلدان شائعة</string>
-    <string name="collections_editor_tmdb_quick_keywords">كلمات مفتاحية شائعة</string>
-    <string name="collections_editor_tmdb_quick_companies">استوديوهات شائعة</string>
-    <string name="collections_editor_tmdb_quick_networks">شبكات شائعة</string>
-    <string name="collections_editor_tmdb_genres">مُعرِّفات التصنيف</string>
-    <string name="collections_editor_tmdb_genres_helper">استخدم أرقام تصنيفات TMDB. افصل بينها بفواصل للجمع (و)، أو بخط عمودي للاختيار (أو).</string>
-    <string name="collections_editor_tmdb_date_from">من تاريخ الإصدار أو البث</string>
-    <string name="collections_editor_tmdb_date_to">إلى تاريخ الإصدار أو البث</string>
-    <string name="collections_editor_tmdb_date_helper">استخدم صيغة YYYY-MM-DD مثل 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">التقييم الأدنى</string>
-    <string name="collections_editor_tmdb_rating_max">التقييم الأقصى</string>
-    <string name="collections_editor_tmdb_rating_helper">تقييم TMDB من 0 إلى 10. مثال: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">الحد الأدنى للأصوات</string>
-    <string name="collections_editor_tmdb_votes_helper">لتجنّب العناوين المغمورة قليلة الأصوات. مثال: 100.</string>
-    <string name="collections_editor_tmdb_language">اللغة الأصلية</string>
-    <string name="collections_editor_tmdb_language_helper">رموز اللغات من حرفين، مثال: en, ar.</string>
-    <string name="collections_editor_tmdb_country">بلد المنشأ</string>
-    <string name="collections_editor_tmdb_country_helper">رموز البلدان من حرفين، مثال: US, SA.</string>
-    <string name="collections_editor_tmdb_keywords">مُعرِّفات الكلمات المفتاحية</string>
-    <string name="collections_editor_tmdb_keywords_helper">استخدم أرقام الكلمات المفتاحية في TMDB. تملأ الشرائح السريعة الأمثلة الشائعة.</string>
-    <string name="collections_editor_tmdb_companies">مُعرِّفات الشركات</string>
-    <string name="collections_editor_tmdb_companies_helper">استخدم مُعرِّفات الاستوديوهات أو الشركات. تملأ الشرائح السريعة الأمثلة الشائعة.</string>
-    <string name="collections_editor_tmdb_networks">مُعرِّفات الشبكات</string>
-    <string name="collections_editor_tmdb_networks_helper">للمسلسلات فقط. استخدم مُعرِّفات الشبكات، مثل 213 لـ Netflix أو 49 لـ HBO.</string>
-    <string name="collections_editor_tmdb_year">السنة</string>
-    <string name="collections_editor_tmdb_year_helper">سنة من 4 أرقام، مثال: 2024.</string>
     <string name="collections_editor_sort_original">الترتيب الأصلي</string>
     <string name="collections_editor_sort_list_order">ترتيب القائمة</string>
     <string name="collections_editor_sort_recently_added">المضافة حديثًا</string>
@@ -1931,24 +1688,7 @@
     <string name="collections_editor_sort_votes">عدد الأصوات</string>
     <string name="collections_editor_direction_asc_short">تصاعدي</string>
     <string name="collections_editor_direction_desc_short">تنازلي</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">أدخل مُعرِّف أو رابط TMDB صالح</string>
-    <string name="collections_editor_error_load_tmdb_source">تعذر تحميل مصدر TMDB</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 أو 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 لـ Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios أو 420 أو رابط الشركة</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 لـ Netflix، 49 لـ HBO، 2739 لـ Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 لـ Tom Hanks، أو رابط الشخص</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, ar</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, SA</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">الإنجليزية</string>
     <string name="collections_editor_language_korean">الكورية</string>
     <string name="collections_editor_language_japanese">اليابانية</string>
@@ -1993,17 +1733,7 @@
     <string name="collection_editor_folder_count_other">%1$d عنصر</string>
     <string name="collections_editor_delete_folder_title">حذف المجلد؟</string>
     <string name="collections_editor_delete_folder_subtitle">سيتم حذف \"%1$s\" ومحتوياته نهائيًا.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">أفلام Marvel، إنتاجات Netflix، Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">أفضل أفلام الأكشن، دراما كورية، رسوم متحركة 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">أفلام توم هانكس، الممثلون المفضلون</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">أفلام كريستوفر نولان، مخرجون مفضلون</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 لـ «بطل خارق»</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 لـ Marvel Studios</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 لـ Netflix</string>
     <string name="folder_detail_not_found">المجلد غير موجود</string>
-    <string name="cast_error_load_details_for">تعذر تحميل تفاصيل %1$s</string>
-    <string name="tmdb_entity_error_load_named">تعذر تحميل %1$s</string>
-    <string name="tmdb_entity_error_load">تعذر تحميل عنصر TMDB</string>
     
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">القائمة</string>
@@ -2022,18 +1752,6 @@
     <string name="collections_editor_emoji_category_flags">الأعلام</string>
     <string name="collections_editor_emoji_category_symbols">الرموز</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 لـ Netflix، و49 لـ HBO، و2739 لـ Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 لـ Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios أو 420 أو رابط الشركة</string>
-    <string name="collections_editor_tmdb_genre_action">أكشن</string>
-    <string name="collections_editor_tmdb_genre_adventure">مغامرة</string>
-    <string name="collections_editor_tmdb_genre_animation">رسوم متحركة</string>
-    <string name="collections_editor_tmdb_genre_comedy">كوميديا</string>
-    <string name="collections_editor_tmdb_genre_horror">رعب</string>
-    <string name="collections_editor_tmdb_genre_scifi">خيال علمي</string>
-    <string name="collections_editor_tmdb_genre_drama">دراما</string>
-    <string name="collections_editor_tmdb_genre_crime">جريمة</string>
-    <string name="collections_editor_tmdb_genre_reality">تلفزيون الواقع</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">أي 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -2089,7 +1807,6 @@
     <string name="collections_import_error_invalid_tile_shape">المجموعة \"%1$s\"، المجلد \"%2$s\": شكل البطاقة \"%3$s\" غير صالح</string>
     <string name="collections_import_error_source_invalid">المجموعة "%1$s"، المجلد "%2$s"، المصدر %3$d: تنسيق غير صالح</string>
     <string name="collections_import_error_source_required_fields">المجموعة "%1$s"، المجلد "%2$s"، المصدر %3$d: حقول مطلوبة مفقودة</string>
-    <string name="collections_import_error_missing_tmdb_type">المجموعة "%1$s"، المجلد "%2$s"، المصدر %3$d: نوع مصدر TMDB مفقود</string>
     <string name="collections_import_error_json_parse">خطأ في تحليل JSON: %1$s</string>
 
     <!-- Library messages -->
@@ -2112,12 +1829,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">تعذر تحديث المكتبة</string>
-    <string name="detail_error_load_lists_failed">تعذر تحميل القوائم</string>
-    <string name="detail_error_update_lists_failed">تعذر تحديث القوائم</string>
     <string name="detail_error_update_watched_failed">تعذر تحديث حالة المشاهدة</string>
     <string name="detail_error_update_episode_watched_failed">تعذر تحديث حالة مشاهدة الحلقة</string>
-    <string name="poster_options_error_load_lists_failed">تعذر تحميل القوائم</string>
-    <string name="poster_options_error_update_lists_failed">تعذر تحديث القوائم</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">تعذر تحميل الإضافات</string>
@@ -2129,9 +1842,6 @@
     <string name="stream_embedded_fallback_name">بث مضمّن</string>
     <string name="stream_quality_unknown">غير معروف</string>
     <string name="stream_addon_unknown">غير معروف</string>
-    <string name="tmdb_unknown_entity">غير معروف</string>
-    <string name="web_tmdb_company_fallback">شركة TMDB رقم %1$d</string>
-    <string name="web_tmdb_collection_fallback">مجموعة TMDB رقم %1$d</string>
     <string name="web_error_invalid_request_body">جسم الطلب غير صالح</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -2175,8 +1885,6 @@
     <string name="stream_error_fetch_failed">تعذّر جلب المصادر</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">فشل تحميل القوائم</string>
-    <string name="home_poster_lists_error_update_failed">فشل تحديث القوائم</string>
 
     <!-- Profile selection: PIN overlay messages -->
 
@@ -2247,26 +1955,12 @@
     <string name="buffer_safe_status">آمن: ضمن الحد الموصى به لجهازك.</string>
     <string name="buffer_unsafe_warning">تحذير: يتجاوز الحد الآمن الموصى به (%1$d م.ب) لجهازك %2$s. قد يسبب تعطل التطبيق.</string>
     <string name="cd_clear_search">مسح البحث</string>
-    <string name="collections_editor_tmdb_collection_fallback">مجموعة TMDB ‏%1$d</string>
-    <string name="collections_editor_tmdb_without_companies">مُعرِّفات الشركات المستثناة</string>
-    <string name="collections_editor_tmdb_without_companies_helper">استثنِ العناوين المرتبطة بأرقام هذه الشركات في TMDB.</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_without_genres">مُعرِّفات التصنيفات المستثناة</string>
-    <string name="collections_editor_tmdb_without_genres_helper">استثنِ العناوين المطابقة لأرقام هذه التصنيفات في TMDB.</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 للرسوم المتحركة</string>
-    <string name="collections_editor_tmdb_without_keywords">مُعرِّفات الكلمات المفتاحية المستثناة</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">استثنِ العناوين المطابقة لأرقام هذه الكلمات المفتاحية في TMDB.</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_without_watch_providers">مُعرِّفات مزودي المشاهدة المستثناة</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">استثنِ العناوين المتاحة عبر أرقام مزودي المشاهدة في TMDB ضمن المنطقة المحددة.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
     <string name="debug_progress_indicator_default">افتراضي</string>
     <string name="debug_progress_indicator_large">كبير</string>
     <string name="debug_progress_indicator_small">صغير</string>
     <string name="debug_progress_indicator_subtitle">معاينة حركة التحميل المشتركة بأحجام الواجهة الشائعة</string>
     <string name="debug_progress_indicator_title">مؤشر التحميل</string>
     <string name="debug_section_progress">مؤشر التقدم</string>
-    <string name="detail_tmdb_fallback_title">TMDB ‏%1$d</string>
     <string name="diag_label_auto_decision">قرار AUTO</string>
     <string name="diag_label_bridge_reason">سبب الجسر</string>
     <string name="diag_label_bridge_version">إصدار الجسر</string>
@@ -2335,13 +2029,6 @@
     <string name="layout_cw_click_details_desc">فتح صفحة التفاصيل</string>
     <string name="layout_cw_click_details_upcoming">التفاصيل للحلقات القادمة فقط</string>
     <string name="layout_cw_click_details_upcoming_desc">يفتح التفاصيل للحلقات التي لم تُعرض بعد، والمصدر لبقية الحلقات</string>
-    <string name="layout_episode_ratings">تقييمات الحلقات</string>
-    <string name="layout_episode_ratings_sub">اختر تقييمات الحلقات الظاهرة.</string>
-    <string name="layout_overall_ratings">التقييمات العامة</string>
-    <string name="layout_overall_ratings_sub_on">التقييمات القياسية وتقييمات TMDB ظاهرة.</string>
-    <string name="layout_ratings_hide">إخفاء</string>
-    <string name="layout_ratings_hide_unwatched">إخفاء ما لم يُشاهد</string>
-    <string name="layout_ratings_show">إظهار</string>
     <string name="library_filter_watched">تمت مشاهدته</string>
     <string name="library_sort_provider_order">ترتيب المزود</string>
     <string name="library_status_completed">مكتمل</string>
@@ -2453,7 +2140,6 @@
     <string name="settings_card_depth_surface_continue_watching">متابعة المشاهدة</string>
     <string name="settings_card_depth_surface_episodes">بطاقات الحلقات</string>
     <string name="settings_card_depth_surface_posters">الملصقات</string>
-    <string name="settings_card_depth_surface_trailers">الإعلانات</string>
     <string name="settings_card_depth_title">تأثير عمق البطاقات</string>
     <string name="settings_content_discovery">المحتوى والاكتشاف</string>
     <string name="settings_content_discovery_addons_subtitle">إدارة الإضافات وترتيب القوائم والمجموعات</string>

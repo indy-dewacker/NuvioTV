@@ -90,7 +90,6 @@
     <string name="web_import_error_invalid_tile_shape">Kolekce \"{collection}\", složka \"{folder}\": neplatný tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Kolekce \"{collection}\", složka \"{folder}\", zdroj {index}: neplatný formát</string>
     <string name="web_import_error_source_missing_addon_fields">Kolekce \"{collection}\", složka \"{folder}\", zdroj {index}: chybějící povinná pole (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Kolekce \"{collection}\", složka \"{folder}\", zdroj {index}: chybějící typ zdroje TMDB</string>
     <string name="web_import_success">Importováno {count} kolekcí. Zkontrolujte a stiskněte Uložit změny pro aplikování.</string>
     <string name="web_import_invalid_json">Neplatný JSON</string>
 
@@ -182,11 +181,8 @@
     <string name="hero_remove_from_library">Odebrat z knihovny</string>
     <string name="hero_mark_watched">Označit jako zhlédnuté</string>
     <string name="hero_mark_unwatched">Označit jako nezhlédnuté</string>
-    <string name="hero_play_trailer">Přehrát trailer</string>
-    <string name="hero_press_back_trailer">Stiskněte zpět pro ukončení traileru</string>
     <string name="hero_synopsis_read_more">Zobrazit více</string>
     <string name="hero_synopsis_dismiss_hint">Zavřete stisknutím tlačítka zpět</string>
-    <string name="cd_rating">Hodnocení</string>
 
     <string name="episodes_season">Sezóna %1$d</string>
     <string name="episodes_specials">Speciály</string>
@@ -207,7 +203,6 @@
     <string name="detail_removed_from_library">Odebráno z knihovny</string>
     <string name="detail_episode_marked_watched">Epizoda označena jako zhlédnutá</string>
     <string name="detail_episode_marked_unwatched">Epizoda označena jako nezhlédnutá</string>
-    <string name="detail_lists_updated">Seznamy aktualizovány</string>
     <string name="detail_movie_marked_watched">Označeno jako zhlédnuté</string>
     <string name="detail_movie_marked_unwatched">Označeno jako nezhlédnuté</string>
     <string name="detail_all_episodes_watched">Všechny epizody již zhlédnuty</string>
@@ -223,44 +218,6 @@
     <string name="detail_btn_play_episode">Přehrát S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Pokračovat S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Další S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Tvůrci a obsazení</string>
-    <string name="cast_role_creator">Tvůrce</string>
-    <string name="cast_role_director">Režisér</string>
-    <string name="cast_role_writer">Scenárista</string>
-    <string name="detail_tab_ratings">Hodnocení</string>
-    <string name="detail_tab_more_like_this">Podobné</string>
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Běží na TMDB</string>
-    <string name="detail_section_network">Síť</string>
-    <string name="detail_section_production">Produkce</string>
-    <string name="detail_trailer_loading">Načítání traileru...</string>
-    <string name="detail_trailer_error">Nepodařilo se načíst trailer.</string>
-    <string name="tmdb_entity_kind_company">Produkční společnost</string>
-    <string name="tmdb_entity_kind_network">Síť</string>
-    <string name="tmdb_entity_rail_popular">Populární</string>
-    <string name="tmdb_entity_rail_top_rated">Nejlépe hodnocené</string>
-    <string name="tmdb_entity_rail_recent">Nedávné</string>
-    <string name="tmdb_entity_rail_most_voted">Nejhodnocenější</string>
-    <string name="collections_editor_tmdb_watch_region">Region sledování</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Kód země ISO 3166-1, kde je titul dostupný. Příklad: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Rychlé regiony sledování</string>
-    <string name="collections_editor_tmdb_watch_providers">ID poskytovatelů sledování</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Použijte ID poskytovatelů sledování TMDB. Více hodnot oddělte čárkou pro AND nebo svislítkem pro OR.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Rychlí poskytovatelé sledování</string>
-    <string name="tmdb_error_load_source">Nepodařilo se načíst zdroj TMDB</string>
-    <string name="tmdb_error_list_not_found">Seznam TMDB nenalezen</string>
-    <string name="tmdb_error_collection_not_found">Kolekce TMDB nenalezena</string>
-    <string name="tmdb_error_company_not_found">Společnost TMDB nenalezena</string>
-    <string name="tmdb_error_network_not_found">Síť TMDB nenalezena</string>
-    <string name="tmdb_error_person_not_found">Osoba TMDB nenalezena</string>
-    <string name="tmdb_error_missing_list_id">Chybí ID seznamu TMDB</string>
-    <string name="tmdb_error_missing_collection_id">Chybí ID kolekce TMDB</string>
-    <string name="tmdb_error_missing_person_id">Chybí ID osoby TMDB</string>
-    <string name="tmdb_error_person_credits_not_found">Filmografie osoby TMDB nenalezena</string>
-    <string name="tmdb_error_discover_no_data">TMDB objevování nevrátilo žádná data</string>
-    <string name="tmdb_entity_empty_title">Žádné tituly nenalezeny</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB aktuálně nemá pro tento výběr žádné procházetelné tituly.</string>
     <string name="episodes_unavailable">Nedostupné</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Ukončeno</string>
@@ -282,8 +239,6 @@
     <string name="movie_status_rumored">Fáma</string>
     <string name="movie_status_in_production">Ve výrobě</string>
     <string name="movie_status_post_production">Postprodukce</string>
-    <string name="detail_lists_fallback">Seznamy</string>
-    <string name="detail_lists_subtitle">Vyberte, které seznamy by měly obsahovat tento titul.</string>
     <string name="action_save">Uložit</string>
     <string name="action_saving">Ukládání…</string>
 
@@ -339,12 +294,8 @@
     <string name="licenses_attributions_section_playback">LICENCE PRO PŘEHRÁVÁNÍ ANDROID</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Zdrojový kód a licenční podmínky jsou dostupné v repozitáři projektu. Licencováno pod GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio používá API TMDB pro metadata filmů a seriálů, artwork, trailery, obsazení, produkční detaily, kolekce a doporučení. Tento produkt používá API TMDB, ale není schválen ani certifikován TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio používá API IntroDB pro komunitně poskytované časové značky intra, rekapitulace, titulků a náhledů používané ovládacími prvky přeskočení. Nuvio není spojen ani schválen IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">IMDb nekomerční datové sady</string>
-    <string name="licenses_attributions_imdb_body">Nuvio používá IMDb nekomerční datové sady, včetně title.ratings.tsv.gz, pro hodnocení IMDb a počty hlasů. Informace s laskavým svolením IMDb (https://www.imdb.com). Použito se svolením. Data IMDb jsou pro osobní a nekomerční použití podle podmínek IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Používá se jako přehrávací engine Android. Licencováno pod Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -439,7 +390,6 @@
     <string name="advanced_remember_last_profile_subtitle">Pamatovat si poslední vybraný profil při spuštění</string>
     <string name="settings_debug">Ladění</string>
     <string name="settings_integrations_section">Integrace</string>
-    <string name="settings_tmdb_subtitle">Ovládací prvky obohacení metadat</string>
     <string name="settings_animeskip_subtitle">Časové značky přeskočení intra/outra anime</string>
 
     <string name="playback_title">Nastavení přehrávání</string>
@@ -510,10 +460,6 @@
     <string name="playback_engine_mvplayer_desc">Používá libmpv s OSD ovládacími prvky Nuvio. Experimentální.</string>
 
     <string name="video_section">Video</string>
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Automaticky přehrávat trailery</string>
-    <string name="audio_autoplay_trailers_sub">Automaticky přehrát trailery na detailní obrazovce po chvíli nečinnosti</string>
-    <string name="audio_trailer_delay">Zpoždění traileru</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Výchozí (podle souboru)</string>
     <string name="audio_lang_device">Jazyk zařízení</string>
@@ -733,8 +679,6 @@
     <string name="layout_cw_sort_default_desc">Seřadit všechny položky podle aktuálnosti</string>
     <string name="layout_cw_sort_streaming">Styl streamování</string>
     <string name="layout_cw_sort_streaming_desc">Nejprve vydané položky, nadcházející na konci</string>
-    <string name="layout_trailer_button">Zobrazit tlačítko traileru</string>
-    <string name="layout_trailer_button_sub">Zobrazit tlačítko traileru na stránce podrobností (pouze pokud je trailer k dispozici).</string>
     <string name="layout_prefer_external_meta">Preferovat metadata z externího doplňku</string>
     <string name="layout_prefer_external_meta_sub">Použít metadata z externího doplňku místo z katalogového doplňku.</string>
     <string name="layout_show_full_release_date">Zobrazit úplné datum vydání</string>
@@ -745,13 +689,6 @@
     <string name="layout_expand_poster_sub">Rozšířit zaměřený plakát po prodlevě nečinnosti.</string>
     <string name="layout_expand_delay">Prodleva rozšíření pozadí</string>
     <string name="layout_expand_delay_sub">Jak dlouho čekat před rozšířením zaměřených karet.</string>
-    <string name="layout_autoplay_trailer">Automaticky přehrát trailer</string>
-    <string name="layout_autoplay_trailer_expanded">Automaticky přehrát trailer v rozšířené kartě</string>
-    <string name="layout_autoplay_trailer_sub">Přehrát náhled traileru pro zaměřený obsah, když je k dispozici.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Přehrát trailer uvnitř rozšířeného pozadí, když je k dispozici.</string>
-    <string name="layout_trailer_muted">Přehrát trailer ztlumený</string>
-    <string name="layout_trailer_muted_sub_preview">Ztlumit zvuk traileru během automatického náhledu.</string>
-    <string name="layout_trailer_muted_sub_expanded">Ztlumit zvuk traileru v rozšířených kartách.</string>
     <string name="layout_section_card_style">Karta plakátu</string>
     <string name="layout_section_card_style_desc">Vyladit šířku karty a poloměr rohů.</string>
     <string name="settings_card_depth_title">Efekt hloubky karty</string>
@@ -780,13 +717,8 @@
     <string name="settings_card_depth_surface_continue_watching">Pokračovat ve sledování</string>
     <string name="settings_card_depth_surface_episodes">Karty epizod</string>
     <string name="settings_card_depth_surface_cast">Obsazení</string>
-    <string name="settings_card_depth_surface_trailers">Trailery</string>
     <string name="layout_open">Otevřeno</string>
     <string name="layout_closed">Zavřeno</string>
-    <string name="layout_trailer_location">Umístění přehrávání traileru v Moderním</string>
-    <string name="layout_trailer_location_sub">Vyberte, kde se přehrává náhled traileru v Moderním domově.</string>
-    <string name="layout_trailer_expanded_card">Rozšířená karta</string>
-    <string name="layout_trailer_hero_media">Média hrdiny</string>
     <string name="layout_preset_compact">Kompaktní</string>
     <string name="layout_preset_dense">Husté</string>
     <string name="layout_preset_standard">Standardní</string>
@@ -855,38 +787,7 @@
     <string name="animeskip_invalid_client_id">Neplatné Client ID</string>
     <string name="action_clear">Vymazat</string>
 
-    <string name="tmdb_title">Obohacení TMDB</string>
-    <string name="tmdb_subtitle">Vyberte, která pole metadat by měla pocházet z TMDB</string>
-    <string name="tmdb_enable_title">Povolit obohacení TMDB</string>
-    <string name="tmdb_enable_subtitle">Použít TMDB jako zdroj metadat pro vylepšení dat doplňku</string>
-    <string name="tmdb_modern_home_title">Povolit na Moderním domově</string>
-    <string name="tmdb_modern_home_subtitle">Aplikovat obohacení TMDB také na hrdinu Moderního domova a zaměřené karty</string>
-    <string name="tmdb_enrich_continue_watching_title">Obohacovat Pokračovat ve sledování</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Aplikovat obohacení TMDB na položky Pokračovat ve sledování</string>
-    <string name="tmdb_language_title">Jazyk</string>
-    <string name="tmdb_language_subtitle">Jazyk metadat TMDB pro název, logo a povolená pole</string>
-    <string name="tmdb_artwork_title">Artwork</string>
-    <string name="tmdb_artwork_subtitle">Obrázky loga a pozadí z TMDB</string>
-    <string name="tmdb_basic_info_title">Základní informace</string>
-    <string name="tmdb_basic_info_subtitle">Popis, žánry a hodnocení z TMDB</string>
-    <string name="tmdb_details_title">Podrobnosti</string>
-    <string name="tmdb_details_subtitle">Délka, stav, země a jazyk z TMDB</string>
-    <string name="tmdb_credits_title">Titulky</string>
-    <string name="tmdb_credits_subtitle">Obsazení s fotografiemi, režisér a scenárista z TMDB</string>
-    <string name="tmdb_productions_title">Produkce</string>
-    <string name="tmdb_productions_subtitle">Produkční společnosti z TMDB</string>
-    <string name="tmdb_networks_title">Sítě</string>
-    <string name="tmdb_networks_subtitle">Sítě s logy z TMDB</string>
-    <string name="tmdb_episodes_title">Epizody</string>
-    <string name="tmdb_episodes_subtitle">Názvy epizod, přehledy, miniatury a délka z TMDB</string>
-    <string name="tmdb_trailers_title">Trailery</string>
-    <string name="tmdb_trailers_subtitle">Kandidáti na trailer z videí TMDB pro sekci traileru podrobností</string>
-    <string name="tmdb_more_like_this_title">Podobné</string>
-    <string name="tmdb_more_like_this_subtitle">Pozadí doporučení TMDB na stránce podrobností</string>
-    <string name="tmdb_collections_title">Kolekce</string>
-    <string name="tmdb_collections_subtitle">Filmové kolekce TMDB v pořadí vydání</string>
 
-    <string name="tmdb_language_dialog_title">Jazyk TMDB</string>
 
     <string name="qr_login_device_auth_failed">Ověření zařízení selhalo</string>
 
@@ -1019,7 +920,6 @@
     <string name="stream_no_streams">Nenalezeny žádné streamy</string>
     <string name="stream_no_streams_hint">Zkuste nainstalovat více doplňků pro nalezení streamů</string>
     <string name="stream_finding_source">Hledání zdroje streamu</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Externí</string>
     <string name="stream_player_picker_title">Jaký přehrávač by měl být použit?</string>
     <string name="stream_player_internal">Interní</string>
@@ -1194,9 +1094,6 @@
     <string name="panel_failed_load_episodes">Nepodařilo se načíst epizody</string>
 
     <string name="pause_you_are_watching">Právě sledujete</string>
-    <string name="pause_cast_label">Obsazení</string>
-    <string name="pause_back_to_details">Zpět na podrobnosti</string>
-    <string name="pause_as_character">jako %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Další epizoda</string>
@@ -1321,12 +1218,6 @@
     <string name="profile_delete_btn">Smazat profil</string>
     <string name="profile_saving">Ukládání…</string>
 
-    <string name="cast_detail_error">Něco se pokazilo</string>
-    <string name="cast_detail_retry">Opakovat</string>
-    <string name="cast_detail_filmography">Filmografie</string>
-    <string name="cast_detail_born">Narozen/a: %1$s</string>
-    <string name="cast_detail_born_died">Narozen/a: %1$s — †%2$s</string>
-    <string name="cast_detail_age">věk %1$d</string>
 
     <string name="catalog_see_all_from">od %1$s</string>
     <string name="catalog_see_all_empty_title">Žádné položky nejsou k dispozici</string>
@@ -1337,10 +1228,6 @@
     <string name="layout_selection_continue">Pokračovat</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Načítání hodnocení epizod...</string>
-    <string name="ratings_unavailable">Hodnocení epizod nejsou k dispozici.</string>
-    <string name="ratings_load_error">Nepodařilo se načíst hodnocení epizod.</string>
-    <string name="ratings_season_summary">Sezóna %1$d - %2$d epizod</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Objevovat</string>
@@ -1413,8 +1300,6 @@
 
     <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <string name="cd_play">Přehrát</string>
     <string name="cd_pause">Pozastavit</string>
@@ -1445,7 +1330,6 @@
     <string name="cd_preview">Náhled</string>
     <string name="cd_test">Test</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Otevřít objevování</string>
     <string name="cd_voice_search">Hlasové vyhledávání</string>
     <string name="cd_donation_qr">QR kód pro darování</string>
@@ -1538,78 +1422,8 @@
     <string name="collections_editor_shape_wide">Širokoúhlý</string>
     <string name="collections_editor_shape_square">Čtverec</string>
     <string name="collections_editor_addon_missing">Doplněk není nainstalován: %1$s</string>
-    <string name="collections_editor_add_tmdb_source">Přidat zdroj TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">Upravit zdroj TMDB</string>
-    <string name="collections_editor_tmdb_sources">Zdroje TMDB</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB ID nebo URL</string>
-    <string name="collections_editor_tmdb_public_list">Veřejný seznam TMDB</string>
-    <string name="collections_editor_tmdb_network_id">ID sítě</string>
-    <string name="collections_editor_tmdb_collection_id">ID kolekce</string>
-    <string name="collections_editor_tmdb_company_search">Název produkční společnosti, ID nebo URL</string>
-    <string name="collections_editor_tmdb_display_title">Zobrazovaný název</string>
-    <string name="collections_editor_tmdb_title_optional">Název (volitelný)</string>
-    <string name="collections_editor_tmdb_search">Hledat</string>
     <string name="collections_editor_add_source">Přidat zdroj</string>
     <string name="collections_editor_save_source">Uložit zdroj</string>
-    <string name="collections_editor_tmdb_collection">Kolekce TMDB</string>
-    <string name="collections_editor_tmdb_default_list">Seznam TMDB</string>
-    <string name="collections_editor_tmdb_default_production">Produkce TMDB</string>
-    <string name="collections_editor_tmdb_default_network">Síť TMDB</string>
-    <string name="collections_editor_tmdb_default_discover">Objevování TMDB</string>
-    <string name="collections_editor_tmdb_movie_collection">Filmová kolekce TMDB</string>
-    <string name="collections_editor_tmdb_mode_presets">Předvolby</string>
-    <string name="collections_editor_tmdb_mode_public_list">Veřejný seznam</string>
-    <string name="collections_editor_tmdb_mode_production">Produkce</string>
-    <string name="collections_editor_tmdb_mode_network">Síť</string>
-    <string name="collections_editor_tmdb_mode_person">Osoba</string>
-    <string name="collections_editor_tmdb_mode_director">Režisér</string>
-    <string name="collections_editor_tmdb_mode_custom">Vlastní</string>
-    <string name="collections_editor_tmdb_person_credits">Filmografie osoby</string>
-    <string name="collections_editor_tmdb_director_credits">Filmografie režiséra</string>
-    <string name="collections_editor_tmdb_company_fallback">Společnost TMDB %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Vyberte hotový zdroj. Po přidání jej můžete upravit nebo odebrat.</string>
-    <string name="collections_editor_tmdb_help_list">Vložte URL veřejného seznamu TMDB nebo pouze číslo z URL.</string>
-    <string name="collections_editor_tmdb_help_production">Hledejte podle názvu studia nebo vložte ID/URL společnosti TMDB a přidejte ji přímo.</string>
-    <string name="collections_editor_tmdb_help_network">Zadejte ID sítě. Běžné sítě jsou k dispozici v Předvolbách a rychlých filtrech.</string>
-    <string name="collections_editor_tmdb_help_collection">Hledejte název filmové kolekce nebo vložte ID kolekce z TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Zadejte ID osoby TMDB nebo URL pro vytvoření řádku z herecké filmografie.</string>
-    <string name="collections_editor_tmdb_help_director">Zadejte ID osoby TMDB nebo URL pro vytvoření řádku z režijní filmografie.</string>
-    <string name="collections_editor_tmdb_help_discover">Vytvořte živý řádek TMDB pomocí volitelných filtrů. Ponechte pole prázdná, pokud daný filtr nepotřebujete.</string>
-    <string name="collections_editor_tmdb_search_helper">Příklady: Marvel Studios, 420, nebo https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Příklad: Star Wars kolekce, Harry Potter kolekce, nebo URL kolekce.</string>
-    <string name="collections_editor_tmdb_network_helper">Příklady ID: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Příklad: https://www.themoviedb.org/list/8504994 nebo 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">ID osoby</string>
-    <string name="collections_editor_tmdb_person_helper">Příklad: https://www.themoviedb.org/person/31-tom-hanks nebo 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Zobrazuje se jako název řádku/karty. Pokud je prázdné, Nuvio jej vytvoří ze zdroje.</string>
-    <string name="collections_editor_tmdb_quick_genres">Rychlé žánry</string>
-    <string name="collections_editor_tmdb_quick_languages">Rychlé jazyky</string>
-    <string name="collections_editor_tmdb_quick_countries">Rychlé země</string>
-    <string name="collections_editor_tmdb_quick_keywords">Rychlá klíčová slova</string>
-    <string name="collections_editor_tmdb_quick_companies">Rychlá studia</string>
-    <string name="collections_editor_tmdb_quick_networks">Rychlé sítě</string>
-    <string name="collections_editor_tmdb_genres">ID žánrů</string>
-    <string name="collections_editor_tmdb_genres_helper">Použijte čísla žánrů TMDB. Více oddělte čárkami pro AND, nebo svislítky pro OR.</string>
-    <string name="collections_editor_tmdb_date_from">Datum vydání nebo vysílání od</string>
-    <string name="collections_editor_tmdb_date_to">Datum vydání nebo vysílání do</string>
-    <string name="collections_editor_tmdb_date_helper">Použijte RRRR-MM-DD, například 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Minimální hodnocení</string>
-    <string name="collections_editor_tmdb_rating_max">Maximální hodnocení</string>
-    <string name="collections_editor_tmdb_rating_helper">Hodnocení TMDB od 0 do 10. Příklad: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Minimální počet hlasů</string>
-    <string name="collections_editor_tmdb_votes_helper">Použijte toto pro vyhnutí se obskurním titulům s nízkým počtem hlasů. Příklad: 100.</string>
-    <string name="collections_editor_tmdb_language">Původní jazyk</string>
-    <string name="collections_editor_tmdb_language_helper">Použijte dvoupísmenné jazykové kódy, například en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Země původu</string>
-    <string name="collections_editor_tmdb_country_helper">Použijte dvoupísmenné kódy zemí, například US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">ID klíčových slov</string>
-    <string name="collections_editor_tmdb_keywords_helper">Použijte čísla klíčových slov TMDB. Rychlé čipy vyplňují běžné příklady.</string>
-    <string name="collections_editor_tmdb_companies">ID společností</string>
-    <string name="collections_editor_tmdb_companies_helper">Použijte ID studií/společností. Rychlé čipy vyplňují běžné příklady.</string>
-    <string name="collections_editor_tmdb_networks">ID sítí</string>
-    <string name="collections_editor_tmdb_networks_helper">Pouze pro seriály. Použijte ID sítí jako Netflix 213 nebo HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Rok</string>
-    <string name="collections_editor_tmdb_year_helper">Použijte čtyřmístný rok, například 2024.</string>
     <string name="collections_editor_sort_original">Původní</string>
     <string name="collections_editor_sort_list_order">Pořadí seznamu</string>
     <string name="collections_editor_sort_recently_added">Nedávno přidané</string>
@@ -1618,24 +1432,7 @@
     <string name="collections_editor_sort_votes">Hlasy</string>
     <string name="collections_editor_direction_asc_short">Vzest</string>
     <string name="collections_editor_direction_desc_short">Sest</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Zadejte platné TMDB ID nebo URL</string>
-    <string name="collections_editor_error_load_tmdb_source">Nepodařilo se načíst zdroj TMDB</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 nebo 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 pro kolekci Star Wars</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, nebo URL společnosti</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 pro Netflix, 49 pro HBO, 2739 pro Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 pro Toma Hankse, nebo URL osoby</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Angličtina</string>
     <string name="collections_editor_language_korean">Korejština</string>
     <string name="collections_editor_language_japanese">Japonština</string>
@@ -1680,17 +1477,7 @@
     <string name="collection_editor_folder_count_other">%1$d položek</string>
     <string name="collections_editor_delete_folder_title">Odstranit složku?</string>
     <string name="collections_editor_delete_folder_subtitle">Toto trvale odstraní \"%1$s\" a její obsah.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel filmy, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Nejlepší akční filmy, Korejská dramata, Animace 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Filmy Toma Hankse, Oblíbení herci</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Filmy Christophera Nolana, Oblíbení režiséři</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 pro superhrdina</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 pro Marvel Studios</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 pro Netflix</string>
     <string name="folder_detail_not_found">Složka nenalezena</string>
-    <string name="cast_error_load_details_for">Nepodařilo se načíst podrobnosti pro %1$s</string>
-    <string name="tmdb_entity_error_load_named">Nepodařilo se načíst %1$s</string>
-    <string name="tmdb_entity_error_load">Nepodařilo se načíst entitu TMDB</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
@@ -1709,18 +1496,6 @@
     <string name="collections_editor_emoji_category_flags">Vlajky</string>
     <string name="collections_editor_emoji_category_symbols">Symboly</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 pro Netflix, 49 pro HBO, 2739 pro Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 pro kolekci Star Wars</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420, nebo URL společnosti</string>
-    <string name="collections_editor_tmdb_genre_action">Akční</string>
-    <string name="collections_editor_tmdb_genre_adventure">Dobrodružný</string>
-    <string name="collections_editor_tmdb_genre_animation">Animovaný</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedie</string>
-    <string name="collections_editor_tmdb_genre_horror">Horor</string>
-    <string name="collections_editor_tmdb_genre_scifi">Sci-Fi</string>
-    <string name="collections_editor_tmdb_genre_drama">Drama</string>
-    <string name="collections_editor_tmdb_genre_crime">Krimi</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Jakékoli 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -1776,7 +1551,6 @@
     <string name="collections_import_error_invalid_tile_shape">Kolekce \"%1$s\", složka \"%2$s\": neplatný tileShape \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Kolekce \"%1$s\", složka \"%2$s\", zdroj %3$d: neplatný formát</string>
     <string name="collections_import_error_source_required_fields">Kolekce \"%1$s\", složka \"%2$s\", zdroj %3$d: chybí povinná pole</string>
-    <string name="collections_import_error_missing_tmdb_type">Kolekce \"%1$s\", složka \"%2$s\", zdroj %3$d: chybí typ zdroje TMDB</string>
     <string name="collections_import_error_json_parse">Chyba parsování JSON: %1$s</string>
 
     <!-- Library messages -->
@@ -1799,12 +1573,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Aktualizace knihovny selhala</string>
-    <string name="detail_error_load_lists_failed">Načtení seznamů selhalo</string>
-    <string name="detail_error_update_lists_failed">Aktualizace seznamů selhala</string>
     <string name="detail_error_update_watched_failed">Aktualizace stavu zhlédnutí selhala</string>
     <string name="detail_error_update_episode_watched_failed">Aktualizace stavu zhlédnutí epizody selhala</string>
-    <string name="poster_options_error_load_lists_failed">Načtení seznamů selhalo</string>
-    <string name="poster_options_error_update_lists_failed">Aktualizace seznamů selhala</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Načtení doplňků selhalo</string>
@@ -1816,9 +1586,6 @@
     <string name="stream_embedded_fallback_name">Vložený stream</string>
     <string name="stream_quality_unknown">Neznámá</string>
     <string name="stream_addon_unknown">Neznámý</string>
-    <string name="tmdb_unknown_entity">Neznámé</string>
-    <string name="web_tmdb_company_fallback">Společnost TMDB %1$d</string>
-    <string name="web_tmdb_collection_fallback">Kolekce TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Neplatné tělo požadavku</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -1862,8 +1629,6 @@
     <string name="stream_error_fetch_failed">Načtení streamů selhalo</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Načtení seznamů selhalo</string>
-    <string name="home_poster_lists_error_update_failed">Aktualizace seznamů selhala</string>
 
     <!-- Profile selection: PIN overlay messages -->
 
@@ -2006,8 +1771,6 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Odhadované využití paměti: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">Kolekce TMDB %1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Diagnostika propustnosti streamu</string>

@@ -91,9 +91,6 @@
     <string name="hero_remove_from_library">Fjern fra biblioteket</string>
     <string name="hero_mark_watched">Merk som sett</string>
     <string name="hero_mark_unwatched">Merk som usett</string>
-    <string name="hero_play_trailer">Spill av trailer</string>
-    <string name="hero_press_back_trailer">Trykk tilbake for å avslutte trailer</string>
-    <string name="cd_rating">Vurdering</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">Sesong %1$d</string>
@@ -115,7 +112,6 @@
     <string name="detail_removed_from_library">Fjernet fra biblioteket</string>
     <string name="detail_episode_marked_watched">Episode markert som sett</string>
     <string name="detail_episode_marked_unwatched">Episode markert som usett</string>
-    <string name="detail_lists_updated">Lister oppdatert</string>
     <string name="detail_movie_marked_watched">Merket som sett</string>
     <string name="detail_movie_marked_unwatched">Merket som usett</string>
     <string name="detail_all_episodes_watched">Alle episoder allerede sett</string>
@@ -131,21 +127,6 @@
     <string name="detail_btn_play_episode">Spill av S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Gjenoppta S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Neste S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Forfatter og skuespillere</string>
-    <string name="cast_role_creator">Forfatter</string>
-    <string name="cast_role_director">Regissør</string>
-    <string name="cast_role_writer">Skribent</string>
-    <string name="detail_tab_ratings">Vurderinger</string>
-    <string name="detail_tab_more_like_this">Mer som dette</string>
-    <string name="detail_section_network">Nettverk</string>
-    <string name="detail_section_production">Produksjon</string>
-    <string name="tmdb_entity_kind_company">Produksjonsfirma</string>
-    <string name="tmdb_entity_kind_network">Nettverk</string>
-    <string name="tmdb_entity_rail_popular">Populært</string>
-    <string name="tmdb_entity_rail_top_rated">Toppvurdert</string>
-    <string name="tmdb_entity_rail_recent">Nylig</string>
-    <string name="tmdb_entity_empty_title">Ingen titler funnet</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB har ingen titler man kan bla gjennom akkurat nå, for dette valget.</string>
     <string name="episodes_unavailable">Utilgjengelig</string>
     <string name="series_status_ended">Avsluttet</string>
     <string name="series_status_continuing">Pågår</string>
@@ -165,8 +146,6 @@
     <string name="movie_status_rumored">Ryktet</string>
     <string name="movie_status_in_production">I produksjon</string>
     <string name="movie_status_post_production">Postproduksjon</string>
-    <string name="detail_lists_fallback">Lister</string>
-    <string name="detail_lists_subtitle">Velg hvilke lister som skal inneholde denne tittelen.</string>
     <string name="action_save">Lagre</string>
     <string name="action_saving">Lagrer…</string>
 
@@ -219,7 +198,6 @@
     <string name="network_connection_offline">Frakoblet</string>
     <string name="settings_debug">Feilsøking</string>
     <string name="settings_integrations_section">Integrasjoner</string>
-    <string name="settings_tmdb_subtitle">Kontroller for metadataberikelse</string>
     <string name="settings_animeskip_subtitle">Tidsmerker for anime intro/outro</string>
 
     <!-- PlaybackSettingsScreen -->
@@ -258,10 +236,6 @@
     <string name="playback_player_ask_desc">Velg spilleren hver gang</string>
 
     <!-- PlaybackAudioSettings -->
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Autoavspill trailere</string>
-    <string name="audio_autoplay_trailers_sub">Spill automatisk av trailere på detaljeskjermen etter en periode med inaktivitet</string>
-    <string name="audio_trailer_delay">Trailer forsinkelse</string>
     <string name="audio_section">Lyd</string>
     <string name="audio_lang_default">Standard (mediefil)</string>
     <string name="audio_lang_device">Enhetsspråk</string>
@@ -397,8 +371,6 @@
     <string name="layout_section_detail_desc">Innstillinger for detalj- og episodesidene.</string>
     <string name="layout_blur_unwatched">Uskarpe usette episoder</string>
     <string name="layout_blur_unwatched_sub">Uskarp episodenminiatyrer til de er sett for å unngå spoilers.</string>
-    <string name="layout_trailer_button">Vis trailerknapp</string>
-    <string name="layout_trailer_button_sub">Vis trailerknapp på detaljerside (bare når trailer er tilgjengelig).</string>
     <string name="layout_prefer_external_meta">Foretrekk meta fra ekstern tillegg</string>
     <string name="layout_prefer_external_meta_sub">Bruk metadata fra ekstern tillegg i stedet for katalogtilegget.</string>
     <string name="layout_show_full_release_date">Vise full utgivelsesdato</string>
@@ -409,21 +381,10 @@
     <string name="layout_expand_poster_sub">Utvid fokusert plakat etter inaktivitetsforsinkelse.</string>
     <string name="layout_expand_delay">Utvidelsestid for bakgrunnstap</string>
     <string name="layout_expand_delay_sub">Hvor lenge skal ventes før fokuserte kort utvides.</string>
-    <string name="layout_autoplay_trailer">Autoavspill trailer</string>
-    <string name="layout_autoplay_trailer_expanded">Autoavspill trailer i utvidet kort</string>
-    <string name="layout_autoplay_trailer_sub">Spill trailerforhåndsvisning for fokusert innhold når tilgjengelig.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Spill trailer inni utvidet bakgrunnstap når tilgjengelig.</string>
-    <string name="layout_trailer_muted">Spill trailer uten lyd</string>
-    <string name="layout_trailer_muted_sub_preview">Dempet trailerlyd under autoavspillingsforhåndsvisning.</string>
-    <string name="layout_trailer_muted_sub_expanded">Dempet trailerlyd i utvidede kort.</string>
     <string name="layout_section_card_style">Plakatkort</string>
     <string name="layout_section_card_style_desc">Juster kortbredde og hjørneradius.</string>
     <string name="layout_open">Åpne</string>
     <string name="layout_closed">Stengt</string>
-    <string name="layout_trailer_location">Moderne traileravspilling-plassering</string>
-    <string name="layout_trailer_location_sub">Velg hvor trailerforhåndsvisning avspilles i moderne hjemmet.</string>
-    <string name="layout_trailer_expanded_card">Utvidet kort</string>
-    <string name="layout_trailer_hero_media">Heltemedier</string>
     <string name="layout_preset_compact">Kompakt</string>
     <string name="layout_preset_dense">Tett</string>
     <string name="layout_preset_standard">Standard</string>
@@ -454,36 +415,7 @@
     <string name="action_clear">Tøm</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_title">TMDB-berikelse</string>
-    <string name="tmdb_subtitle">Velg hvilke metadatafelt som skal komme fra TMDB</string>
-    <string name="tmdb_enable_title">Aktiver TMDB-berikelse</string>
-    <string name="tmdb_enable_subtitle">Bruk TMDB som en metadatakilde for å forbedre tileggsdata</string>
-    <string name="tmdb_modern_home_title">Aktiver på moderne hjem</string>
-    <string name="tmdb_modern_home_subtitle">Bruk også TMDB-berikelse på moderne hjem-helt og fokuserte kort</string>
-    <string name="tmdb_enrich_continue_watching_title">Berik fortsett å se</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Bruk TMDB-berikelse på fortsett å se-elementer</string>
-    <string name="tmdb_language_title">Språk</string>
-    <string name="tmdb_language_subtitle">TMDB-metadataspråk for tittel, logo og aktiverte felt</string>
-    <string name="tmdb_artwork_title">Kunstverk</string>
-    <string name="tmdb_artwork_subtitle">Logo- og bakgrunnsbilder fra TMDB</string>
-    <string name="tmdb_basic_info_title">Grunnleggende informasjon</string>
-    <string name="tmdb_basic_info_subtitle">Beskrivelse, sjangre og vurdering fra TMDB</string>
-    <string name="tmdb_details_title">Detaljer</string>
-    <string name="tmdb_details_subtitle">Kjøretid, utgivelsesdato, land og språk fra TMDB</string>
-    <string name="tmdb_credits_title">Kreditter</string>
-    <string name="tmdb_credits_subtitle">Kast med bilder, regissør og skribent fra TMDB</string>
-    <string name="tmdb_productions_title">Produksjoner</string>
-    <string name="tmdb_productions_subtitle">Produksjonsfirmaer fra TMDB</string>
-    <string name="tmdb_networks_title">Nettverk</string>
-    <string name="tmdb_networks_subtitle">Nettverk med logoer fra TMDB</string>
-    <string name="tmdb_episodes_title">Episoder</string>
-    <string name="tmdb_episodes_subtitle">Episodetitler, oversikter, miniatyrer og kjøretid fra TMDB</string>
-    <string name="tmdb_more_like_this_title">Mer som dette</string>
-    <string name="tmdb_more_like_this_subtitle">TMDB-anbefalings bakgrunner på detaljerside</string>
-    <string name="tmdb_collections_title">Samlinger</string>
-    <string name="tmdb_collections_subtitle">TMDB filmsamlinger i utgivelsesrekkefølge</string>
 
-    <string name="tmdb_language_dialog_title">TMDB-språk</string>
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Feilsøking</string>
@@ -587,7 +519,6 @@
     <string name="stream_no_streams">Ingen strømmer funnet</string>
     <string name="stream_no_streams_hint">Prøv å installer flere tillegg for å finne strømmer</string>
     <string name="stream_finding_source">Finner strømkilde</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Ekstern</string>
     <string name="stream_player_picker_title">Hvilken spiller skal brukes?</string>
     <string name="stream_player_internal">Intern</string>
@@ -688,9 +619,6 @@
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Du ser</string>
-    <string name="pause_cast_label">Kast</string>
-    <string name="pause_back_to_details">Tilbake til detaljer</string>
-    <string name="pause_as_character">som %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Neste episode</string>
@@ -770,12 +698,6 @@
     <string name="profile_saving">Lagrer\u2026</string>
 
     <!-- CastDetailScreen -->
-    <string name="cast_detail_error">Noe gikk galt</string>
-    <string name="cast_detail_retry">Prøv igjen</string>
-    <string name="cast_detail_filmography">Filmografi</string>
-    <string name="cast_detail_born">Født: %1$s</string>
-    <string name="cast_detail_born_died">Født: %1$s — †%2$s</string>
-    <string name="cast_detail_age">alder %1$d</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">fra %1$s</string>
@@ -790,10 +712,6 @@
     <!-- UpdatePromptDialog -->
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Laster episodevurderinger...</string>
-    <string name="ratings_unavailable">Episodevurderinger er utilgjengelige.</string>
-    <string name="ratings_load_error">Kunne ikke laste episodevurderinger.</string>
-    <string name="ratings_season_summary">Sesong %1$d - %2$d episoder</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Oppdagelse</string>

@@ -90,7 +90,6 @@
     <string name="web_import_error_invalid_tile_shape">Collectie \"{collection}\", map \"{folder}\": ongeldige tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Collectie \"{collection}\", map \"{folder}\", bron {index}: ongeldige indeling</string>
     <string name="web_import_error_source_missing_addon_fields">Collectie \"{collection}\", map \"{folder}\", bron {index}: verplichte velden ontbreken (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Collectie \"{collection}\", map \"{folder}\", bron {index}: TMDB-brontype ontbreekt</string>
     <string name="web_import_success">{count} collectie(s) geïmporteerd. Controleer ze en druk op Wijzigingen opslaan om ze toe te passen.</string>
     <string name="web_import_invalid_json">Ongeldige JSON</string>
 
@@ -178,11 +177,8 @@
     <string name="hero_remove_from_library">Verwijderen uit bibliotheek</string>
     <string name="hero_mark_watched">Markeren als bekeken</string>
     <string name="hero_mark_unwatched">Markeren als onbekeken</string>
-    <string name="hero_play_trailer">Trailer bekijken</string>
-    <string name="hero_press_back_trailer">Druk op terug om de trailer af te sluiten</string>
     <string name="hero_synopsis_read_more">Meer lezen</string>
     <string name="hero_synopsis_dismiss_hint">Druk op terug om te sluiten</string>
-    <string name="cd_rating">Beoordeling</string>
 
     <string name="episodes_season">Seizoen %1$d</string>
     <string name="episodes_specials">Specials</string>
@@ -208,7 +204,6 @@
     <string name="detail_episode_marked_unwatched">Aflevering gemarkeerd als onbekeken</string>
     <string name="detail_episode_marked_rewatched">Aflevering gemarkeerd als opnieuw bekeken</string>
     <string name="detail_episode_marked_not_rewatched">Aflevering gemarkeerd als niet opnieuw bekeken</string>
-    <string name="detail_lists_updated">Lijsten bijgewerkt</string>
     <string name="detail_movie_marked_watched">Gemarkeerd als bekeken</string>
     <string name="detail_movie_marked_unwatched">Gemarkeerd als onbekeken</string>
     <string name="detail_all_episodes_watched">Alle afleveringen zijn al bekeken</string>
@@ -226,47 +221,6 @@
     <string name="detail_btn_play_episode">Speel S%1$d A%2$d</string>
     <string name="detail_btn_resume_episode">Hervat S%1$d A%2$d</string>
     <string name="detail_btn_next_episode">Volgende S%1$d A%2$d</string>
-    <string name="detail_tab_cast">Maker en cast</string>
-    <string name="cast_role_creator">Maker</string>
-    <string name="cast_role_director">Regisseur</string>
-    <string name="cast_role_writer">Schrijver</string>
-    <string name="detail_tab_ratings">Beoordelingen</string>
-    <string name="detail_tab_more_like_this">Vergelijkbare titels</string>
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Mogelijk gemaakt door TMDB</string>
-    <string name="detail_section_network">Netwerk</string>
-    <string name="detail_section_production">Productie</string>
-    <string name="detail_trailer_loading">Trailer laden...</string>
-    <string name="detail_trailer_error">De trailer kon nu niet worden geladen.</string>
-    <string name="tmdb_entity_kind_company">Productiebedrijf</string>
-    <string name="tmdb_entity_kind_network">Netwerk</string>
-    <string name="tmdb_entity_rail_popular">Populair</string>
-    <string name="tmdb_entity_rail_top_rated">Best beoordeeld</string>
-    <string name="tmdb_entity_rail_recent">Recent</string>
-    <string name="tmdb_entity_rail_most_voted">Meest gestemd</string>
-    <string name="collections_editor_tmdb_watch_region">Kijkregio</string>
-    <string name="collections_editor_tmdb_watch_region_helper">ISO 3166-1-landcode waar de titel beschikbaar is. Bijvoorbeeld: NL, BE.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Snelle kijkregio\'s</string>
-    <string name="collections_editor_tmdb_watch_providers">ID\'s van kijkaanbieders</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Gebruik TMDB-ID\'s van kijkaanbieders. Scheid meerdere met komma\'s voor EN, of met pipes voor OF.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">Uitgesloten ID\'s van kijkaanbieders</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Sluit titels uit die in de gekozen regio beschikbaar zijn bij deze TMDB-kijkaanbiedernummers.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Snelle kijkaanbieders</string>
-    <string name="tmdb_error_load_source">TMDB-bron kon niet worden geladen</string>
-    <string name="tmdb_error_list_not_found">TMDB-lijst niet gevonden</string>
-    <string name="tmdb_error_collection_not_found">TMDB-collectie niet gevonden</string>
-    <string name="tmdb_error_company_not_found">TMDB-bedrijf niet gevonden</string>
-    <string name="tmdb_error_network_not_found">TMDB-netwerk niet gevonden</string>
-    <string name="tmdb_error_person_not_found">TMDB-persoon niet gevonden</string>
-    <string name="tmdb_error_missing_list_id">TMDB-lijst-ID ontbreekt</string>
-    <string name="tmdb_error_missing_collection_id">TMDB-collectie-ID ontbreekt</string>
-    <string name="tmdb_error_missing_person_id">TMDB-persoon-ID ontbreekt</string>
-    <string name="tmdb_error_person_credits_not_found">TMDB-credits van persoon niet gevonden</string>
-    <string name="tmdb_error_discover_no_data">TMDB Discover heeft geen gegevens geretourneerd</string>
-    <string name="tmdb_entity_empty_title">Geen titels gevonden</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB heeft momenteel geen doorzoekbare titels voor deze selectie.</string>
     <string name="episodes_unavailable">Niet beschikbaar</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Afgelopen</string>
@@ -288,8 +242,6 @@
     <string name="movie_status_rumored">Gerucht</string>
     <string name="movie_status_in_production">In productie</string>
     <string name="movie_status_post_production">Postproductie</string>
-    <string name="detail_lists_fallback">Lijsten</string>
-    <string name="detail_lists_subtitle">Selecteer in welke lijsten deze titel moet worden opgenomen.</string>
     <string name="action_save">Opslaan</string>
     <string name="action_saving">Opslaan…</string>
 
@@ -379,12 +331,8 @@
     <string name="licenses_attributions_haze_body">Gebruikt voor vervagingseffecten op de achtergrond. Gemaakt door Chris Banes. Gelicentieerd onder de Apache License, versie 2.0.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">De broncode en licentievoorwaarden zijn beschikbaar in de projectrepository. Gelicentieerd onder de GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio gebruikt de TMDB-API voor metadata, illustraties, trailers, cast, productiedetails, collecties en aanbevelingen van films en series. Dit product gebruikt de TMDB-API, maar wordt niet onderschreven of gecertificeerd door TMDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio gebruikt de IntroDB-API voor door de community aangeleverde tijdstempels van intro\'s, samenvattingen, aftitelingen en previews die worden gebruikt door de overslaanknoppen. Nuvio is niet verbonden aan of onderschreven door IntroDB.</string>
-    <string name="licenses_attributions_imdb_title">Niet-commerciële IMDb-datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio gebruikt niet-commerciële IMDb-datasets, waaronder title.ratings.tsv.gz, voor IMDb-beoordelingen en het aantal stemmen. Informatie met dank aan IMDb (https://www.imdb.com). Gebruikt met toestemming. IMDb-gegevens zijn bestemd voor persoonlijk en niet-commercieel gebruik onder de IMDb-voorwaarden.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Gebruikt als Android-afspeelengine. Gelicentieerd onder de Apache License, versie 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -518,7 +466,6 @@
     <string name="confirm_exit_toast">Druk nogmaals op terug om af te sluiten</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_integrations_section">Integraties</string>
-    <string name="settings_tmdb_subtitle">Instellingen voor metadata-verrijking</string>
     <string name="settings_animeskip_subtitle">Tijdstempels voor intro-/outro-overslaan bij anime</string>
 
     <string name="playback_title">Afspeelinstellingen</string>
@@ -634,10 +581,6 @@
     <string name="playback_exo_chapters_sub">Leest hoofdstukken uit MKV-bestanden om ze op de voortgangsbalk te markeren en ertussen te springen.</string>
     <string name="playback_chapter_title_title">Hoofdstuktitel tonen</string>
     <string name="playback_chapter_title_sub">Toon de naam van het huidige hoofdstuk boven de voortgangsbalk.</string>
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Trailers automatisch afspelen</string>
-    <string name="audio_autoplay_trailers_sub">Speel trailers automatisch af op het detailscherm en na afloop van een film of aflevering</string>
-    <string name="audio_trailer_delay">Trailervertraging</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Standaard (mediabestand)</string>
     <string name="audio_lang_device">Apparaattaal</string>
@@ -861,7 +804,6 @@
     <string name="layout_section_sidebar">Zijbalk &amp; navigatie</string>
     <string name="layout_section_sidebar_desc">Stijl van de zijbalk en waar Ontdekken verschijnt.</string>
     <string name="layout_section_card_depth_desc">Randlicht en glans op afbeeldingskaarten.</string>
-    <string name="layout_section_custom_poster_desc">Gebruik illustraties van een externe posterservice.</string>
     <string name="layout_collapse_sidebar">Zijbalk inklappen</string>
     <string name="layout_collapse_sidebar_sub">Verberg de zijbalk standaard; toon bij focus.</string>
     <string name="layout_hide_floating_pill">Zwevende pil verbergen</string>
@@ -895,13 +837,6 @@
     <string name="layout_hide_unreleased_sub">Verberg films en series die nog niet zijn uitgebracht.</string>
     <string name="layout_section_detail">Detailpagina</string>
     <string name="layout_section_detail_desc">Instellingen voor detail- en afleveringsschermen.</string>
-    <string name="layout_overall_ratings">Algemene beoordelingen</string>
-    <string name="layout_overall_ratings_sub_on">Standaard- en TMDB-beoordelingen worden getoond.</string>
-    <string name="layout_episode_ratings">Beoordelingen van afleveringen</string>
-    <string name="layout_episode_ratings_sub">Kies welke beoordelingen van afleveringen zichtbaar zijn.</string>
-    <string name="layout_ratings_show">Tonen</string>
-    <string name="layout_ratings_hide">Verbergen</string>
-    <string name="layout_ratings_hide_unwatched">Onbekeken verbergen</string>
     <string name="layout_section_streams">Streams</string>
     <string name="layout_section_streams_desc">Weergave-instellingen voor streamresultaten en bronpanelen in de speler.</string>
     <string name="layout_section_continue_watching">Verder kijken</string>
@@ -948,18 +883,7 @@
     <string name="layout_cw_click_details_upcoming">Details alleen bij komende afleveringen</string>
     <string name="layout_cw_click_details_upcoming_desc">Open de details voor afleveringen die nog niet zijn uitgezonden, en de stream voor de rest</string>
     <string name="upcoming_section_title">Binnenkort</string>
-    <string name="layout_trailer_button">Trailerknop tonen</string>
-    <string name="layout_trailer_button_sub">Toon trailerknop op detailpagina (alleen indien beschikbaar).</string>
-    <string name="layout_trailer_play_in_background">Afspelen als achtergrond</string>
-    <string name="layout_trailer_play_in_background_sub">Speel de trailer af in plaats van de achtergrond terwijl de pagina zichtbaar blijft.</string>
-    <string name="layout_trailer_pause_on_scroll">Pauzeren bij scrollen</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Pauzeer de trailer wanneer je omlaag scrolt en hervat hem zodra je weer bovenaan bent.</string>
-    <string name="layout_trailer_4k">4K-trailers</string>
-    <string name="layout_trailer_4k_sub">Speel trailers boven 1080p af wanneer beschikbaar. Gebruikt veel meer geheugen; standaard uit op apparaten met 2 GB RAM of minder.</string>
-    <string name="layout_trailer_subtitles">Ondertitels bij trailers</string>
-    <string name="layout_trailer_subtitles_sub">Toon ondertitels bij trailers in je voorkeurstaal voor ondertitels, indien beschikbaar.</string>
     <string name="layout_detail_group_episodes">Afleveringen</string>
-    <string name="layout_detail_group_trailers">Trailers</string>
     <string name="layout_detail_group_metadata">Metadata</string>
     <string name="layout_prefer_external_meta">Externe metadata verkiezen</string>
     <string name="layout_prefer_external_meta_sub">Gebruik metadata van een externe add-on in plaats van de catalogus-add-on.</string>
@@ -971,15 +895,6 @@
     <string name="layout_expand_poster_sub">Vouw de poster met focus uit na inactiviteit.</string>
     <string name="layout_expand_delay">Vertraging voor uitvouwen naar achtergrond</string>
     <string name="layout_expand_delay_sub">Hoe lang er wordt gewacht voordat de kaart met focus wordt uitgevouwen.</string>
-    <string name="layout_autoplay_trailer">Trailer automatisch afspelen</string>
-    <string name="layout_autoplay_trailer_expanded">Trailer automatisch afspelen in uitgevouwen kaart</string>
-    <string name="layout_autoplay_trailer_sub">Speel een trailerpreview af voor inhoud met focus, indien beschikbaar.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Speel de trailer af binnen de uitgevouwen achtergrond, indien beschikbaar.</string>
-    <string name="layout_trailer_muted">Trailer gedempt afspelen</string>
-    <string name="layout_trailer_muted_sub_preview">Demp het trailergeluid tijdens de automatische preview.</string>
-    <string name="layout_trailer_muted_sub_expanded">Demp het trailergeluid in uitgevouwen kaarten.</string>
-    <string name="layout_trailer_continue_in_details">Trailer doorspelen in details</string>
-    <string name="layout_trailer_continue_in_details_sub">Laat de trailer doorspelen wanneer je de detailpagina opent.</string>
     <string name="layout_section_card_style">Posterkaart</string>
     <string name="layout_section_card_style_desc">Pas kaartbreedte en hoekradius aan.</string>
     <string name="settings_card_depth_title">Diepte-effect van kaarten</string>
@@ -1008,14 +923,8 @@
     <string name="settings_card_depth_surface_continue_watching">Verder kijken</string>
     <string name="settings_card_depth_surface_episodes">Afleveringskaarten</string>
     <string name="settings_card_depth_surface_cast">Cast</string>
-    <string name="settings_card_depth_surface_trailers">Trailers</string>
     <string name="layout_open">Open</string>
     <string name="layout_closed">Gesloten</string>
-    <string name="layout_trailer_location">Locatie trailerweergave (modern startscherm)</string>
-    <string name="layout_trailer_location_sub">Kies waar de trailerpreview wordt afgespeeld in het moderne startscherm.</string>
-    <string name="layout_trailer_expanded_card">Uitgevouwen kaart</string>
-    <string name="layout_trailer_hero_media">Hero-media</string>
-    <string name="layout_trailer_hero_media_no_expand">Hero-media (niet uitvouwen)</string>
     <string name="layout_preset_compact">Compact</string>
     <string name="layout_preset_dense">Dicht</string>
     <string name="layout_preset_standard">Standaard</string>
@@ -1033,39 +942,10 @@
     <string name="layout_card_radius">Hoekradius</string>
     <string name="layout_reset_default">Herstellen naar standaard</string>
     <string name="layout_custom">Aangepast</string>
-    <string name="layout_custom_poster_title">Aangepaste posterbron</string>
-    <string name="layout_custom_poster_description">Geef een poster-URL-patroon op van een externe service. Als een placeholder voor een titel geen waarde heeft, wordt de originele poster gebruikt.</string>
-    <string name="layout_custom_poster_clear">Wissen</string>
-    <string name="layout_custom_poster_active">✓ Aangepaste posterbron actief</string>
-    <string name="layout_custom_poster_qr">Instellen via telefoon</string>
-    <string name="custom_poster_qr_instruction">Scan de QR-code met je telefoon om een poster-URL-patroon te plakken</string>
-    <string name="layout_custom_poster_screen_home">Startscherm</string>
-    <string name="layout_custom_poster_screen_continue_watching">Verder kijken</string>
-    <string name="layout_custom_poster_screen_collections">Collecties</string>
-    <string name="layout_custom_poster_screen_library">Bibliotheek</string>
-    <string name="layout_custom_poster_screen_search">Zoeken</string>
-    <string name="layout_custom_poster_screen_details">Detailpagina</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">Tv-aanbevelingen</string>
     <string name="layout_always_show_landscape_clearlogo">Altijd achtergrond met logo voor liggende posters</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Negeer de liggende poster van de add-on en gebruik in plaats daarvan de achtergrond met een clearlogo-overlay.</string>
     <string name="layout_hero_description_auto_scroll">Beschrijvingen automatisch scrollen</string>
     <string name="layout_hero_description_auto_scroll_sub">Scrol lange beschrijvingen op het startscherm langzaam door in plaats van ze af te kappen.</string>
-    <string name="web_custom_poster_title">Aangepaste posterbron</string>
-    <string name="web_custom_poster_subtitle">Plak hieronder een poster-URL-patroon en druk op Opslaan.</string>
-    <string name="web_custom_poster_label">URL-patroon</string>
-    <string name="web_custom_poster_placeholder">https://voorbeeld.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Opslaan</string>
-    <string name="web_custom_poster_clear">Wissen</string>
-    <string name="web_custom_poster_saved">Opgeslagen!</string>
-    <string name="web_custom_poster_cleared">Gewist</string>
-    <string name="web_custom_poster_error_empty">Voer een URL-patroon in</string>
-    <string name="web_custom_poster_error_save">Opslaan mislukt</string>
-    <string name="web_custom_poster_error_clear">Wissen mislukt</string>
-    <string name="web_custom_poster_error_connection">Verbindingsfout</string>
-    <string name="web_custom_poster_current">Huidig:</string>
-    <string name="web_custom_poster_none">Geen patroon ingesteld</string>
-    <string name="web_custom_poster_loading">Laden…</string>
-    <string name="web_custom_poster_placeholders_info">Placeholders: {id} geeft alle ID\'s van de titel door. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} richten zich op één ID-type - als dat niet beschikbaar is, blijft de originele poster staan. {imdb_id|tmdb_id|kitsu_id} geeft aan welke ID-typen worden ondersteund - het overeenkomende type wordt gebruikt, anders blijft de originele poster staan. Voeg ? toe om een placeholder optioneel te maken: zonder waarde wordt die leeg ingevuld in plaats van overgeslagen, bijvoorbeeld {imdb_id?}. Andere placeholders: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="web_subtitle_font_title">Lettertypen voor ondertitels</string>
     <string name="web_subtitle_font_subtitle">Kies een .ttf- of .otf-bestand om het voor ondertitels op je tv te gebruiken.</string>
     <string name="web_subtitle_font_choose">Lettertypebestand kiezen</string>
@@ -1129,40 +1009,7 @@
     <string name="animeskip_invalid_client_id">Ongeldig client-ID</string>
     <string name="action_clear">Wissen</string>
 
-    <string name="tmdb_title">TMDB-verrijking</string>
-    <string name="tmdb_subtitle">Kies welke metadata van TMDB moet komen</string>
-    <string name="tmdb_enable_title">TMDB-verrijking inschakelen</string>
-    <string name="tmdb_enable_subtitle">Gebruik TMDB als metadatabron om add-ongegevens te verrijken</string>
-    <string name="tmdb_modern_home_title">Inschakelen op Modern startscherm</string>
-    <string name="tmdb_modern_home_subtitle">Pas TMDB-verrijking ook toe op de hero en kaarten met focus van het Moderne startscherm</string>
-    <string name="tmdb_enrich_continue_watching_title">Verder kijken verrijken</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Pas TMDB-verrijking toe op items in Verder kijken</string>
-    <string name="tmdb_language_title">Taal</string>
-    <string name="tmdb_language_subtitle">TMDB-metadatataal voor titel, logo en ingeschakelde velden</string>
-    <string name="tmdb_artwork_title">Afbeeldingen</string>
-    <string name="tmdb_artwork_subtitle">Logo- en backdropafbeeldingen van TMDB</string>
-    <string name="tmdb_basic_info_title">Basisinformatie</string>
-    <string name="tmdb_basic_info_subtitle">Beschrijving, genres en beoordeling van TMDB</string>
-    <string name="tmdb_details_title">Details</string>
-    <string name="tmdb_details_subtitle">Speelduur, status, land en taal van TMDB</string>
-    <string name="tmdb_credits_title">Credits</string>
-    <string name="tmdb_credits_subtitle">Cast met foto\'s, regisseur en schrijver van TMDB</string>
-    <string name="tmdb_productions_title">Producties</string>
-    <string name="tmdb_productions_subtitle">Productiebedrijven van TMDB</string>
-    <string name="tmdb_networks_title">Netwerken</string>
-    <string name="tmdb_networks_subtitle">Netwerken met logo\'s van TMDB</string>
-    <string name="tmdb_episodes_title">Afleveringen</string>
-    <string name="tmdb_episodes_subtitle">Afleveringstitels, beschrijvingen, miniaturen en speelduur van TMDB</string>
-    <string name="tmdb_season_posters_title">Seizoensposters</string>
-    <string name="tmdb_season_posters_subtitle">Seizoensposters van TMDB voor de seizoenstabbladen op de detailpagina</string>
-    <string name="tmdb_trailers_title">Trailers</string>
-    <string name="tmdb_trailers_subtitle">Mogelijke trailers uit TMDB-video\'s voor het trailergedeelte op de detailpagina</string>
-    <string name="tmdb_more_like_this_title">Vergelijkbare titels</string>
-    <string name="tmdb_more_like_this_subtitle">Achtergronden van TMDB-aanbevelingen op de detailpagina en na afloop van het afspelen</string>
-    <string name="tmdb_collections_title">Collecties</string>
-    <string name="tmdb_collections_subtitle">TMDB-filmcollecties in releasevolgorde</string>
 
-    <string name="tmdb_language_dialog_title">TMDB-taal</string>
 
     <string name="qr_login_device_auth_failed">Verificatie van het apparaat is mislukt</string>
 
@@ -1335,7 +1182,6 @@
     <string name="stream_finding_source">Streambron zoeken</string>
     <string name="youtube_resolving_stream">YouTube-video laden</string>
     <string name="youtube_resolution_failed">Kon deze YouTube-video niet laden.</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Welke speler moet worden gebruikt?</string>
     <string name="stream_player_internal">Intern</string>
@@ -1526,9 +1372,6 @@
     <string name="panel_failed_load_episodes">Afleveringen laden mislukt</string>
 
     <string name="pause_you_are_watching">Je kijkt naar</string>
-    <string name="pause_cast_label">Cast</string>
-    <string name="pause_back_to_details">Terug naar details</string>
-    <string name="pause_as_character">als %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Volgende aflevering</string>
@@ -1539,15 +1382,6 @@
     <string name="player_next_episode_prompt_message">Wil je de volgende aflevering afspelen?</string>
     <string name="player_next_episode_prompt_yes">Ja</string>
     <string name="player_next_episode_prompt_no">Nee, terug naar details</string>
-    <string name="player_post_play_because">Omdat je %1$s hebt gekeken</string>
-    <string name="player_post_play_recommended">Aanbevolen voor jou</string>
-    <string name="player_post_play_play">Afspelen</string>
-    <string name="player_post_play_previous_recommendation">Vorige aanbeveling</string>
-    <string name="player_post_play_next_recommendation">Volgende aanbeveling</string>
-    <string name="player_post_play_return_to_player">Terug naar de speler</string>
-    <string name="player_post_play_trailer_countdown">Trailer over %1$d</string>
-    <string name="player_post_play_trailer_playing">Trailer wordt afgespeeld</string>
-    <string name="player_post_play_trailer">Trailer</string>
     <string name="next_episode_unaired">Nog niet uitgezonden</string>
     <string name="next_episode_not_aired_yet">De volgende aflevering is nog niet uitgezonden</string>
     <string name="still_watching_title">Ben je er nog?</string>
@@ -1693,13 +1527,6 @@
     <string name="profile_delete_btn">Profiel verwijderen</string>
     <string name="profile_saving">Opslaan\u2026</string>
 
-    <string name="cast_detail_error">Er is iets misgegaan</string>
-    <string name="cast_detail_retry">Opnieuw proberen</string>
-    <string name="cast_detail_filmography">Filmografie</string>
-    <string name="cast_detail_filter_all">Alles</string>
-    <string name="cast_detail_born">Geboren: %1$s</string>
-    <string name="cast_detail_born_died">Geboren: %1$s — †%2$s</string>
-    <string name="cast_detail_age">%1$d jaar</string>
 
     <string name="catalog_see_all_from">van %1$s</string>
     <string name="catalog_see_all_empty_title">Geen items beschikbaar</string>
@@ -1710,10 +1537,6 @@
     <string name="layout_selection_continue">Doorgaan</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Afleveringsbeoordelingen laden\u2026</string>
-    <string name="ratings_unavailable">Afleveringsbeoordelingen zijn niet beschikbaar.</string>
-    <string name="ratings_load_error">Kan de beoordelingen van afleveringen niet laden.</string>
-    <string name="ratings_season_summary">Seizoen %1$d - %2$d afleveringen</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Ontdekken</string>
@@ -1786,8 +1609,6 @@
 
     <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">A%1$d</string>
 
     <string name="cd_play">Afspelen</string>
     <string name="cd_pause">Pauzeren</string>
@@ -1826,10 +1647,8 @@
     <string name="cd_enable_addon">%1$s inschakelen</string>
     <string name="cd_color_swatch">Kleur %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
-    <string name="cd_trailer_controls">Trailerbediening</string>
     <string name="cd_seek_bar">Voortgangsbalk</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Ontdekken openen</string>
     <string name="cd_clear_search">Zoekopdracht wissen</string>
     <string name="cd_voice_search">Spraakzoeken</string>
@@ -1935,84 +1754,8 @@
     <string name="collections_editor_shape_square">Vierkant</string>
     <string name="collections_editor_addon_missing">Add-on niet geïnstalleerd: %1$s</string>
     <string name="collections_editor_catalog_missing">Catalogus niet beschikbaar</string>
-    <string name="collections_editor_add_tmdb_source">TMDB-bron toevoegen</string>
-    <string name="collections_editor_edit_tmdb_source">TMDB-bron bewerken</string>
-    <string name="collections_editor_tmdb_sources">TMDB-bronnen</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB-ID of URL</string>
-    <string name="collections_editor_tmdb_public_list">Openbare TMDB-lijst</string>
-    <string name="collections_editor_tmdb_network_id">Netwerk-ID</string>
-    <string name="collections_editor_tmdb_collection_id">Collectie-ID</string>
-    <string name="collections_editor_tmdb_company_search">Naam, ID of URL van productiebedrijf</string>
-    <string name="collections_editor_tmdb_display_title">Weergavetitel</string>
-    <string name="collections_editor_tmdb_title_optional">Titel (optioneel)</string>
-    <string name="collections_editor_tmdb_search">Zoeken</string>
     <string name="collections_editor_add_source">Bron toevoegen</string>
     <string name="collections_editor_save_source">Bron opslaan</string>
-    <string name="collections_editor_tmdb_collection">TMDB-collectie</string>
-    <string name="collections_editor_tmdb_default_list">TMDB-lijst</string>
-    <string name="collections_editor_tmdb_default_production">TMDB-productie</string>
-    <string name="collections_editor_tmdb_default_network">TMDB-netwerk</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB Discover</string>
-    <string name="collections_editor_tmdb_movie_collection">TMDB-filmcollectie</string>
-    <string name="collections_editor_tmdb_mode_presets">Voorinstellingen</string>
-    <string name="collections_editor_tmdb_mode_public_list">Openbare lijst</string>
-    <string name="collections_editor_tmdb_mode_production">Productie</string>
-    <string name="collections_editor_tmdb_mode_network">Netwerk</string>
-    <string name="collections_editor_tmdb_mode_person">Persoon</string>
-    <string name="collections_editor_tmdb_mode_director">Regisseur</string>
-    <string name="collections_editor_tmdb_mode_custom">Aangepast</string>
-    <string name="collections_editor_tmdb_person_credits">Credits van persoon</string>
-    <string name="collections_editor_tmdb_director_credits">Credits van regisseur</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB-bedrijf %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Kies een kant-en-klare bron. Je kunt die na het toevoegen bewerken of verwijderen.</string>
-    <string name="collections_editor_tmdb_help_list">Plak de URL van een openbare TMDB-lijst of alleen het nummer uit de URL.</string>
-    <string name="collections_editor_tmdb_help_production">Zoek op studionaam, of plak een TMDB-bedrijfs-ID/URL en voeg die direct toe.</string>
-    <string name="collections_editor_tmdb_help_network">Voer een netwerk-ID in. Veelgebruikte netwerken vind je bij Voorinstellingen en snelfilters.</string>
-    <string name="collections_editor_tmdb_help_collection">Zoek op de naam van een filmcollectie of plak het collectie-ID van TMDB.</string>
-    <string name="collections_editor_tmdb_help_person">Voer een TMDB-persoon-ID of URL in om een rij op te bouwen uit castcredits.</string>
-    <string name="collections_editor_tmdb_help_director">Voer een TMDB-persoon-ID of URL in om een rij op te bouwen uit regisseurscredits.</string>
-    <string name="collections_editor_tmdb_help_discover">Bouw een live TMDB-rij met optionele filters. Laat velden leeg als je dat filter niet nodig hebt.</string>
-    <string name="collections_editor_tmdb_search_helper">Voorbeelden: Marvel Studios, 420 of https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Voorbeeld: Star Wars Collection, Harry Potter Collection of een collectie-URL.</string>
-    <string name="collections_editor_tmdb_network_helper">Voorbeeld-ID\'s: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Voorbeeld: https://www.themoviedb.org/list/8504994 of 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">Persoon-ID</string>
-    <string name="collections_editor_tmdb_person_helper">Voorbeeld: https://www.themoviedb.org/person/31-tom-hanks of 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Wordt getoond als naam van de rij/het tabblad. Bij leeg laten maakt Nuvio er zelf een op basis van de bron.</string>
-    <string name="collections_editor_tmdb_quick_genres">Snelle genres</string>
-    <string name="collections_editor_tmdb_quick_languages">Snelle talen</string>
-    <string name="collections_editor_tmdb_quick_countries">Snelle landen</string>
-    <string name="collections_editor_tmdb_quick_keywords">Snelle trefwoorden</string>
-    <string name="collections_editor_tmdb_quick_companies">Snelle studio\'s</string>
-    <string name="collections_editor_tmdb_quick_networks">Snelle netwerken</string>
-    <string name="collections_editor_tmdb_genres">Genre-ID\'s</string>
-    <string name="collections_editor_tmdb_genres_helper">Gebruik TMDB-genrenummers. Scheid meerdere met komma\'s voor EN, of met pipes voor OF.</string>
-    <string name="collections_editor_tmdb_without_genres">Uitgesloten genre-ID\'s</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Sluit titels uit die overeenkomen met deze TMDB-genrenummers.</string>
-    <string name="collections_editor_tmdb_date_from">Release- of uitzenddatum vanaf</string>
-    <string name="collections_editor_tmdb_date_to">Release- of uitzenddatum tot</string>
-    <string name="collections_editor_tmdb_date_helper">Gebruik JJJJ-MM-DD, bijvoorbeeld 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Minimale beoordeling</string>
-    <string name="collections_editor_tmdb_rating_max">Maximale beoordeling</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB-beoordeling van 0 tot 10. Voorbeeld: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Minimum aantal stemmen</string>
-    <string name="collections_editor_tmdb_votes_helper">Gebruik dit om obscure titels met weinig stemmen te vermijden. Voorbeeld: 100.</string>
-    <string name="collections_editor_tmdb_language">Oorspronkelijke taal</string>
-    <string name="collections_editor_tmdb_language_helper">Gebruik taalcodes van twee letters, bijvoorbeeld en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Land van herkomst</string>
-    <string name="collections_editor_tmdb_country_helper">Gebruik landcodes van twee letters, bijvoorbeeld US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">Trefwoord-ID\'s</string>
-    <string name="collections_editor_tmdb_keywords_helper">Gebruik TMDB-trefwoordnummers. Snelchips vullen veelgebruikte voorbeelden in.</string>
-    <string name="collections_editor_tmdb_without_keywords">Uitgesloten trefwoord-ID\'s</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Sluit titels uit die overeenkomen met deze TMDB-trefwoordnummers.</string>
-    <string name="collections_editor_tmdb_companies">Bedrijfs-ID\'s</string>
-    <string name="collections_editor_tmdb_companies_helper">Gebruik studio-/bedrijfs-ID\'s. Snelchips vullen veelgebruikte voorbeelden in.</string>
-    <string name="collections_editor_tmdb_without_companies">Uitgesloten bedrijfs-ID\'s</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Sluit titels uit die aan deze TMDB-bedrijfsnummers zijn gekoppeld.</string>
-    <string name="collections_editor_tmdb_networks">Netwerk-ID\'s</string>
-    <string name="collections_editor_tmdb_networks_helper">Alleen voor series. Gebruik netwerk-ID\'s zoals Netflix 213 of HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Jaar</string>
-    <string name="collections_editor_tmdb_year_helper">Gebruik een jaartal van vier cijfers, bijvoorbeeld 2024.</string>
     <string name="collections_editor_sort_original">Origineel</string>
     <string name="collections_editor_sort_list_order">Lijstvolgorde</string>
     <string name="collections_editor_sort_recently_added">Onlangs toegevoegd</string>
@@ -2021,25 +1764,7 @@
     <string name="collections_editor_sort_votes">Stemmen</string>
     <string name="collections_editor_direction_asc_short">Oplopend</string>
     <string name="collections_editor_direction_desc_short">Aflopend</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Voer een geldig TMDB-ID of URL in</string>
-    <string name="collections_editor_error_load_tmdb_source">Kon de TMDB-bron niet laden</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 of 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 voor Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 of bedrijfs-URL</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 voor Netflix, 49 voor HBO, 2739 voor Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 voor Tom Hanks, of persoons-URL</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 voor Animatie</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Engels</string>
     <string name="collections_editor_language_korean">Koreaans</string>
     <string name="collections_editor_language_japanese">Japans</string>
@@ -2084,19 +1809,7 @@
     <string name="collection_editor_folder_count_other">%1$d items</string>
     <string name="collections_editor_delete_folder_title">Map verwijderen?</string>
     <string name="collections_editor_delete_folder_subtitle">Hiermee worden \"%1$s\" en de inhoud ervan permanent verwijderd.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel-films, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Beste actiefilms, Koreaanse drama\'s, animatie 2024</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Films van Tom Hanks, favoriete acteurs</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Films van Christopher Nolan, favoriete regisseurs</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 voor superheld</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 voor Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 voor Netflix</string>
     <string name="folder_detail_not_found">Map niet gevonden</string>
-    <string name="cast_error_load_details_for">Kon de details voor %1$s niet laden</string>
-    <string name="tmdb_entity_error_load_named">Kon %1$s niet laden</string>
-    <string name="tmdb_entity_error_load">Kon de TMDB-entiteit niet laden</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Catalogus</string>
@@ -2115,18 +1828,6 @@
     <string name="collections_editor_emoji_category_flags">Vlaggen</string>
     <string name="collections_editor_emoji_category_symbols">Symbolen</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 voor Netflix, 49 voor HBO, 2739 voor Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 voor Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 of bedrijfs-URL</string>
-    <string name="collections_editor_tmdb_genre_action">Actie</string>
-    <string name="collections_editor_tmdb_genre_adventure">Avontuur</string>
-    <string name="collections_editor_tmdb_genre_animation">Animatie</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedie</string>
-    <string name="collections_editor_tmdb_genre_horror">Horror</string>
-    <string name="collections_editor_tmdb_genre_scifi">Sciencefiction</string>
-    <string name="collections_editor_tmdb_genre_drama">Drama</string>
-    <string name="collections_editor_tmdb_genre_crime">Misdaad</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Elke 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -2182,7 +1883,6 @@
     <string name="collections_import_error_invalid_tile_shape">Collectie \"%1$s\", map \"%2$s\": ongeldige tileShape \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Collectie \"%1$s\", map \"%2$s\", bron %3$d: ongeldige indeling</string>
     <string name="collections_import_error_source_required_fields">Collectie \"%1$s\", map \"%2$s\", bron %3$d: vereiste velden ontbreken</string>
-    <string name="collections_import_error_missing_tmdb_type">Collectie \"%1$s\", map \"%2$s\", bron %3$d: TMDB-brontype ontbreekt</string>
     <string name="collections_import_error_json_parse">Fout bij verwerken van JSON: %1$s</string>
 
     <!-- Library messages -->
@@ -2213,12 +1913,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Kon de bibliotheek niet bijwerken</string>
-    <string name="detail_error_load_lists_failed">Kon de lijsten niet laden</string>
-    <string name="detail_error_update_lists_failed">Kon de lijsten niet bijwerken</string>
     <string name="detail_error_update_watched_failed">Kon de bekeken-status niet bijwerken</string>
     <string name="detail_error_update_episode_watched_failed">Kon de bekeken-status van de aflevering niet bijwerken</string>
-    <string name="poster_options_error_load_lists_failed">Kon de lijsten niet laden</string>
-    <string name="poster_options_error_update_lists_failed">Kon de lijsten niet bijwerken</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Kon de add-ons niet laden</string>
@@ -2230,9 +1926,6 @@
     <string name="stream_embedded_fallback_name">Ingesloten stream</string>
     <string name="stream_quality_unknown">Onbekend</string>
     <string name="stream_addon_unknown">Onbekend</string>
-    <string name="tmdb_unknown_entity">Onbekend</string>
-    <string name="web_tmdb_company_fallback">TMDB-bedrijf %1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDB-collectie %1$d</string>
     <string name="web_error_invalid_request_body">Ongeldige verzoekinhoud</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -2276,8 +1969,6 @@
     <string name="stream_error_fetch_failed">Kon de streams niet ophalen</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Kon de lijsten niet laden</string>
-    <string name="home_poster_lists_error_update_failed">Kon de lijsten niet bijwerken</string>
 
     <!-- Profile selection: PIN overlay messages -->
 
@@ -2428,8 +2119,6 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Geschat geheugengebruik: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profiel %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDB-collectie %1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Diagnostiek van streamdoorvoer</string>

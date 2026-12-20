@@ -59,9 +59,6 @@
     <string name="hero_remove_from_library">Usuń z biblioteki</string>
     <string name="hero_mark_watched">Oznacz jako obejrzane</string>
     <string name="hero_mark_unwatched">Oznacz jako nieobejrzane</string>
-    <string name="hero_play_trailer">Odtwórz zwiastun</string>
-    <string name="hero_press_back_trailer">Naciśnij wstecz, aby wyjść ze zwiastuna</string>
-    <string name="cd_rating">Ocena</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">Sezon %1$d</string>
@@ -84,7 +81,6 @@
     <string name="detail_removed_from_library">Usunięto z biblioteki</string>
     <string name="detail_episode_marked_watched">Odcinek oznaczony jako obejrzany</string>
     <string name="detail_episode_marked_unwatched">Odcinek oznaczony jako nieobejrzany</string>
-    <string name="detail_lists_updated">Listy zaktualizowane</string>
     <string name="detail_movie_marked_watched">Oznaczono jako obejrzane</string>
     <string name="detail_movie_marked_unwatched">Oznaczono jako nieobejrzane</string>
     <string name="detail_all_episodes_watched">Wszystkie odcinki już obejrzane</string>
@@ -100,16 +96,6 @@
     <string name="detail_btn_play_episode">Odtwórz S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Wznów S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Następny S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Twórcy i obsada</string>
-    <string name="cast_role_creator">Twórca</string>
-    <string name="cast_role_director">Reżyser</string>
-    <string name="cast_role_writer">Scenarzysta</string>
-    <string name="detail_tab_ratings">Oceny</string>
-    <string name="detail_tab_more_like_this">Podobne</string>
-    <string name="detail_section_network">Stacja</string>
-    <string name="detail_section_production">Produkcja</string>
-    <string name="detail_lists_fallback">Listy</string>
-    <string name="detail_lists_subtitle">Wybierz listy, do których ma należeć ten tytuł.</string>
     <string name="action_save">Zapisz</string>
     <string name="action_saving">Zapisywanie…</string>
 
@@ -149,7 +135,6 @@
     <string name="settings_playback">Odtwarzanie</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_integrations_section">Integracje</string>
-    <string name="settings_tmdb_subtitle">Kontrolki wzbogacania metadanych</string>
 
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">Ustawienia odtwarzania</string>
@@ -222,11 +207,6 @@
     <string name="playback_cache_write_warning">Na urządzeniach z pamięcią wbudowaną ciągły zapis może z czasem powodować zużycie nośnika.</string>
 
     <!-- PlaybackAudioSettings -->
-    <string name="audio_trailer_section">Zwiastun</string>
-    <string name="audio_autoplay_trailers">Auto-odtwarzanie zwiastunów</string>
-    <string name="audio_autoplay_trailers_sub">Automatycznie odtwarzaj zwiastuny na ekranie szczegółów po okresie bezczynności</string>
-    <string name="audio_autoplay_trailers_sub_direct_only">Automatycznie odtwarzaj zwiastuny na ekranie szczegółów i po zakończeniu odcinka. Wymaga addonu meta, który zwraca bezpośrednie strumienie zwiastunów, zwiastuny z YouTube nie są obsługiwane w tej wersji.</string>
-    <string name="audio_trailer_delay">Opóźnienie zwiastuna</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Domyślny (plik multimedialny)</string>
     <string name="audio_lang_device">Język urządzenia</string>
@@ -462,8 +442,6 @@
     <string name="layout_cw_card_style_card">Karta</string>
     <string name="layout_cw_card_style_wide">Szeroka</string>
     <string name="layout_cw_card_style_poster">Plakat</string>
-    <string name="layout_trailer_button">Pokaż przycisk zwiastuna</string>
-    <string name="layout_trailer_button_sub">Pokaż przycisk zwiastuna na stronie szczegółów (tylko gdy zwiastun jest dostępny).</string>
     <string name="layout_prefer_external_meta">Preferuj metadane z zewnętrznego dodatku</string>
     <string name="layout_prefer_external_meta_sub">Używaj metadanych z zewnętrznego dodatku zamiast dodatku katalogowego.</string>
     <string name="layout_show_full_release_date">Pokaż pełną datę premiery</string>
@@ -474,32 +452,15 @@
     <string name="layout_expand_poster_sub">Rozwiń zaznaczony plakat po opóźnieniu bezczynności.</string>
     <string name="layout_expand_delay">Opóźnienie rozwinięcia tła</string>
     <string name="layout_expand_delay_sub">Jak długo czekać przed rozwinięciem zaznaczonych kart.</string>
-    <string name="layout_autoplay_trailer">Auto-odtwarzanie zwiastuna</string>
-    <string name="layout_autoplay_trailer_expanded">Auto-odtwarzanie zwiastuna w rozszerzonej karcie</string>
     <string name="layout_fullscreen_hero_backdrop">Pełnoekranowe tło hero</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Rozciągnij tło hero na cały ekran.</string>
-    <string name="layout_autoplay_trailer_sub">Odtwarzaj podgląd zwiastuna dla zaznaczonej treści gdy dostępny.</string>
-    <string name="layout_autoplay_trailer_sub_direct_only">Odtwarzaj podgląd zwiastuna dla zaznaczonej treści gdy dostępny. Wymaga addonu meta, który zwraca bezpośrednie strumienie zwiastunów, zwiastuny z YouTube nie są obsługiwane w tej wersji.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Odtwarzaj zwiastun w rozszerzonym tle gdy dostępny.</string>
-    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Odtwarzaj zwiastun w rozszerzonym tle gdy dostępny. Wymaga addonu meta, który zwraca bezpośrednie strumienie zwiastunów, zwiastuny z YouTube nie są obsługiwane w tej wersji.</string>
-    <string name="layout_trailer_muted">Odtwarzaj zwiastun bez dźwięku</string>
-    <string name="layout_trailer_muted_sub_preview">Wycisz audio zwiastuna podczas podglądu auto-play.</string>
-    <string name="layout_trailer_muted_sub_expanded">Wycisz audio zwiastuna w rozszerzonych kartach.</string>
-    <string name="layout_trailer_continue_in_details">Kontynuuj zwiastun w szczegółach</string>
-    <string name="layout_trailer_continue_in_details_sub">Zwiastun gra dalej po otwarciu strony szczegółów.</string>
     <string name="layout_section_sidebar">Pasek boczny i nawigacja</string>
     <string name="layout_section_sidebar_desc">Styl paska bocznego i lokalizacja sekcji Odkrywaj.</string>
     <string name="layout_section_card_depth_desc">Efekt krawędzi światła i połysku na kartach obrazów.</string>
-    <string name="layout_section_custom_poster_desc">Używaj grafik z zewnętrznej usługi plakatów.</string>
     <string name="layout_section_card_style">Karta plakatu</string>
     <string name="layout_section_card_style_desc">Dostosuj szerokość karty i promień narożnika.</string>
     <string name="layout_open">Otwarte</string>
     <string name="layout_closed">Zamknięte</string>
-    <string name="layout_trailer_location">Lokalizacja odtwarzania zwiastuna Modern</string>
-    <string name="layout_trailer_location_sub">Wybierz gdzie odtwarzać podgląd zwiastuna w Modern Home.</string>
-    <string name="layout_trailer_expanded_card">Rozszerzona karta</string>
-    <string name="layout_trailer_hero_media">Media hero</string>
-    <string name="layout_trailer_hero_media_no_expand">Media hero (bez rozszerzania)</string>
     <string name="layout_preset_compact">Kompaktowy</string>
     <string name="layout_preset_dense">Gęsty</string>
     <string name="layout_preset_standard">Standardowy</string>
@@ -519,20 +480,8 @@
     <string name="layout_custom">Niestandardowy</string>
 
     <!-- Custom Poster URL -->
-    <string name="layout_custom_poster_title">Niestandardowe źródło plakatów</string>
-    <string name="layout_custom_poster_description">Podaj wzorzec URL z zewnętrznego serwisu. Jeśli symbol zastępczy nie ma wartości dla danego tytułu, zostanie użyty oryginalny plakat.</string>
-    <string name="layout_custom_poster_clear">Wyczyść</string>
-    <string name="layout_custom_poster_active">✓ Niestandardowe źródło plakatów aktywne</string>
-    <string name="layout_custom_poster_qr">Skonfiguruj przez telefon</string>
-    <string name="custom_poster_qr_instruction">Zeskanuj kod QR telefonem, aby wkleić wzorzec URL plakatów</string>
 
     <!-- Custom Poster URL - Screen Toggles -->
-    <string name="layout_custom_poster_screen_home">Strona główna</string>
-    <string name="layout_custom_poster_screen_continue_watching">Kontynuuj oglądanie</string>
-    <string name="layout_custom_poster_screen_collections">Kolekcje</string>
-    <string name="layout_custom_poster_screen_library">Biblioteka</string>
-    <string name="layout_custom_poster_screen_search">Wyszukiwanie</string>
-    <string name="layout_custom_poster_screen_details">Strona szczegółów</string>
 
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Zawsze tło z logo dla poziomych plakatów</string>
@@ -541,22 +490,6 @@
     <string name="layout_show_library_badge_sub">Oznaczaj plakaty tytułów z biblioteki znacznikiem zakładki.</string>
     <string name="layout_hero_description_auto_scroll">Automatyczne przewijanie opisów</string>
     <string name="layout_hero_description_auto_scroll_sub">Powoli przewijaj długie opisy na ekranie głównym zamiast je ucinać.</string>
-    <string name="web_custom_poster_title">Niestandardowe źródło plakatów</string>
-    <string name="web_custom_poster_subtitle">Wklej wzorzec URL poniżej i naciśnij Zapisz.</string>
-    <string name="web_custom_poster_label">Wzorzec URL</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Zapisz</string>
-    <string name="web_custom_poster_clear">Wyczyść</string>
-    <string name="web_custom_poster_saved">Zapisano!</string>
-    <string name="web_custom_poster_cleared">Wyczyszczono</string>
-    <string name="web_custom_poster_error_empty">Wpisz wzorzec URL</string>
-    <string name="web_custom_poster_error_save">Zapis nie powiódł się</string>
-    <string name="web_custom_poster_error_clear">Czyszczenie nie powiodło się</string>
-    <string name="web_custom_poster_error_connection">Błąd połączenia</string>
-    <string name="web_custom_poster_current">Aktualny:</string>
-    <string name="web_custom_poster_none">Brak wzorca</string>
-    <string name="web_custom_poster_loading">Ładowanie…</string>
-    <string name="web_custom_poster_placeholders_info">Symbole: {id} przekazuje wszystkie ID treści. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} celują w jeden typ ID - jeśli niedostępny, oryginalny plakat zostaje. {imdb_id|tmdb_id|kitsu_id} deklaruje wspierane typy ID - pasujący zostanie użyty, lub oryginalny plakat zostaje. Dodaj ? aby symbol był opcjonalny, rozwiązując do pustego zamiast pomijania: {imdb_id?}. Inne symbole: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="web_subtitle_font_title">Czcionki napisów</string>
     <string name="web_subtitle_font_subtitle">Wybierz plik .ttf lub .otf, aby używać go w napisach na TV.</string>
     <string name="web_subtitle_font_choose">Wybierz plik czcionki</string>
@@ -581,33 +514,6 @@
     <string name="settings_animeskip_subtitle">Znaczniki czasu czołówek i napisów końcowych anime</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_title">Wzbogacanie TMDB</string>
-    <string name="tmdb_subtitle">Wybierz, które pola metadanych mają pochodzić z TMDB</string>
-    <string name="tmdb_enable_title">Włącz wzbogacanie TMDB</string>
-    <string name="tmdb_enable_subtitle">Używaj TMDB jako źródła metadanych do uzupełniania danych z dodatków</string>
-    <string name="tmdb_language_title">Język</string>
-    <string name="tmdb_language_subtitle">Język metadanych TMDB dla tytułu, logo i włączonych pól</string>
-    <string name="tmdb_artwork_title">Grafiki</string>
-    <string name="tmdb_artwork_subtitle">Logo i obrazy tła z TMDB</string>
-    <string name="tmdb_basic_info_title">Podstawowe informacje</string>
-    <string name="tmdb_basic_info_subtitle">Opis, gatunki i ocena z TMDB</string>
-    <string name="tmdb_details_title">Szczegóły</string>
-    <string name="tmdb_details_subtitle">Czas trwania, status, kraj i język z TMDB</string>
-    <string name="tmdb_credits_title">Obsada</string>
-    <string name="tmdb_credits_subtitle">Obsada ze zdjęciami, reżyser i scenarzysta z TMDB</string>
-    <string name="tmdb_productions_title">Produkcje</string>
-    <string name="tmdb_productions_subtitle">Firmy produkcyjne z TMDB</string>
-    <string name="tmdb_networks_title">Sieci</string>
-    <string name="tmdb_networks_subtitle">Sieci z logo z TMDB</string>
-    <string name="tmdb_episodes_title">Odcinki</string>
-    <string name="tmdb_episodes_subtitle">Tytuły, opisy, miniatury i czas trwania odcinków z TMDB</string>
-    <string name="tmdb_season_posters_title">Plakaty sezonów</string>
-    <string name="tmdb_season_posters_subtitle">Plakaty sezonów z TMDB w zakładkach sezonów na stronie szczegółów</string>
-    <string name="tmdb_more_like_this_title">Podobne</string>
-    <string name="tmdb_more_like_this_subtitle">Tła rekomendacji TMDB na stronie szczegółów</string>
-    <string name="tmdb_collections_title">Kolekcje</string>
-    <string name="tmdb_collections_subtitle">Kolekcje filmów TMDB w kolejności wydania</string>
-    <string name="tmdb_language_dialog_title">Język TMDB</string>
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Debug</string>
@@ -702,7 +608,6 @@
     <string name="stream_no_streams">Nie znaleziono źródeł</string>
     <string name="stream_no_streams_hint">Spróbuj zainstalować więcej dodatków, aby znaleźć źródła</string>
     <string name="stream_finding_source">Wyszukiwanie źródła strumienia</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Zewnętrzny</string>
     <string name="stream_player_picker_title">Którego odtwarzacza użyć?</string>
     <string name="stream_player_internal">Wbudowany</string>
@@ -829,9 +734,6 @@
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Oglądasz</string>
-    <string name="pause_cast_label">Obsada</string>
-    <string name="pause_back_to_details">Wróć do szczegółów</string>
-    <string name="pause_as_character">jako %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Następny odcinek</string>
@@ -937,12 +839,6 @@
     <string name="profile_selection_primary_badge">GŁÓWNY</string>
 
     <!-- CastDetailScreen -->
-    <string name="cast_detail_error">Coś poszło nie tak</string>
-    <string name="cast_detail_retry">Ponów</string>
-    <string name="cast_detail_filmography">Filmografia</string>
-    <string name="cast_detail_born">Urodziny: %1$s</string>
-    <string name="cast_detail_born_died">Urodziny: %1$s — †%2$s</string>
-    <string name="cast_detail_age">%1$d lat</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">z %1$s</string>
@@ -957,10 +853,6 @@
     <!-- UpdatePromptDialog -->
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Ladowanie ocen odcinkow...</string>
-    <string name="ratings_unavailable">Oceny odcinkow sa niedostepne.</string>
-    <string name="ratings_load_error">Nie udało się załadować ocen odcinków.</string>
-    <string name="ratings_season_summary">Sezon %1$d - %2$d odcinkow</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Odkrywaj</string>
@@ -1076,18 +968,6 @@
         <item quantity="other">Premiera za %d dni</item>
     </plurals>
 
-    <string name="tmdb_modern_home_title">Włącz w Modern Home</string>
-    <string name="tmdb_modern_home_subtitle">Stosuj wzbogacanie TMDB również w Modern Home hero i zaznaczonych kartach</string>
-    <string name="tmdb_enrich_continue_watching_title">Wzbogacaj Kontynuuj oglądanie</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Stosuj wzbogacanie TMDB dla elementów Kontynuuj oglądanie</string>
-    <string name="tmdb_entity_kind_company">Firma produkcyjna</string>
-    <string name="tmdb_entity_kind_network">Stacja</string>
-    <string name="tmdb_entity_rail_popular">Popularne</string>
-    <string name="tmdb_entity_rail_top_rated">Najwyżej oceniane</string>
-    <string name="tmdb_entity_rail_recent">Ostatnie</string>
-    <string name="tmdb_entity_rail_most_voted">Najwięcej głosów</string>
-    <string name="tmdb_entity_empty_title">Nie znaleziono tytułów</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB nie ma obecnie przeglądanych tytułów dla tego wyboru.</string>
 
     <string name="network_speed_test_run">Uruchom test prędkości</string>
     <string name="network_speed_test_running">Trwa test prędkości</string>
@@ -1144,7 +1024,6 @@
     <string name="debug_generate_library_button">Generuj</string>
     <string name="debug_generating_library">Generowanie\u2026</string>
 
-    <string name="detail_more_like_this_powered_by_tmdb">Na podstawie danych TMDB</string>
     <string name="library_filter_genre">Gatunek</string>
     <string name="library_filter_year">Rok</string>
     <string name="library_filter_watched">Obejrzane</string>
@@ -1215,7 +1094,6 @@
     <string name="cd_preview">Podgląd</string>
     <string name="cd_test">Test</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Otwórz odkrywaj</string>
     <string name="cd_voice_search">Wyszukiwanie głosowe</string>
     <string name="cd_donation_qr">Kod QR darowizny</string>
@@ -1246,8 +1124,6 @@
 
     <string name="profile_edit_header">Edytuj profil</string>
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <string name="search_no_results_title">Brak wyników</string>
     <string name="search_no_results_subtitle">Spróbuj wyszukać z innymi słowami kluczowymi</string>
@@ -1468,13 +1344,8 @@
     <string name="advanced_nuvio_focus_scroll_subtitle">Używaj niestandardowej globalnej animacji przewijania i pozycjonowania fokusa Nuvio.</string>
     <string name="advanced_memory_only_vertical_scroll">Przewijanie pionowe tylko z pamięci</string>
     <string name="advanced_memory_only_vertical_scroll_subtitle">Pomijaj żądania obrazów z dysku i sieci podczas pionowego przewijania wierszy strony głównej.</string>
-    <string name="detail_tab_trailer">Zwiastun</string>
-    <string name="detail_trailer_error">Nie udało się załadować zwiastuna.</string>
-    <string name="detail_trailer_loading">Ładowanie zwiastuna…</string>
     <string name="season_episode_format">S%1$d E%2$d</string>
     <string name="stream_info_player_engine">Silnik odtwarzacza</string>
-    <string name="tmdb_trailers_subtitle">Kandydaci na zwiastuny z filmów TMDB dla sekcji zwiastunów</string>
-    <string name="tmdb_trailers_title">Zwiastuny</string>
 
     <!-- Missing translations -->
     <string name="advanced_remember_last_profile">Zapamiętaj ostatni profil</string>
@@ -1527,67 +1398,10 @@
     <string name="theme_color_rose">Róż</string>
     <string name="theme_color_white">Biel</string>
     <string name="collections_editor_add_source">Dodaj źródło</string>
-    <string name="collections_editor_add_tmdb_source">Dodaj źródło TMDB</string>
-    <string name="collections_editor_edit_tmdb_source">Edytuj źródło TMDB</string>
     <string name="collections_editor_save_source">Zapisz źródło</string>
     <string name="collections_editor_source">Źródło</string>
     <string name="collections_editor_source_count">%1$d źródeł</string>
     <string name="collections_editor_sources">Źródła</string>
-    <string name="collections_editor_tmdb_collection">Kolekcja TMDB</string>
-    <string name="collections_editor_tmdb_collection_helper">Przykład: Star Wars Collection, Harry Potter Collection lub URL kolekcji.</string>
-    <string name="collections_editor_tmdb_collection_id">ID kolekcji</string>
-    <string name="collections_editor_tmdb_companies">ID firm</string>
-    <string name="collections_editor_tmdb_companies_helper">Użyj ID studia/firmy. Szybkie chipy wypełniają popularne przykłady.</string>
-    <string name="collections_editor_tmdb_without_companies">Wykluczone ID firm</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Wyklucz tytuły powiązane z tymi numerami firm TMDB.</string>
-    <string name="collections_editor_tmdb_company_search">Nazwa firmy produkcyjnej, ID lub URL</string>
-    <string name="collections_editor_tmdb_country">Kraj pochodzenia</string>
-    <string name="collections_editor_tmdb_country_helper">Użyj dwuliterowych kodów krajów, np. US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_date_from">Data premiery od</string>
-    <string name="collections_editor_tmdb_date_helper">Użyj formatu RRRR-MM-DD, np. 2024-01-01.</string>
-    <string name="collections_editor_tmdb_date_to">Data premiery do</string>
-    <string name="collections_editor_tmdb_display_title">Wyświetlany tytuł</string>
-    <string name="collections_editor_tmdb_genres">ID gatunków</string>
-    <string name="collections_editor_tmdb_genres_helper">Użyj numerów gatunków TMDB. Oddziel przecinkami (AND) lub kreską pionową (OR).</string>
-    <string name="collections_editor_tmdb_without_genres">Wykluczone ID gatunków</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Wyklucz tytuły pasujące do tych numerów gatunków TMDB.</string>
-    <string name="collections_editor_tmdb_help_collection">Wyszukaj nazwę kolekcji filmów lub wklej ID kolekcji z TMDB.</string>
-    <string name="collections_editor_tmdb_help_discover">Zbuduj dynamiczny wiersz TMDB z opcjonalnymi filtrami. Zostaw puste pola, których nie potrzebujesz.</string>
-    <string name="collections_editor_tmdb_help_list">Wklej publiczny URL listy TMDB lub sam numer z adresu.</string>
-    <string name="collections_editor_tmdb_help_network">Wpisz ID sieci. Popularne sieci są dostępne w Presetach i szybkich filtrach.</string>
-    <string name="collections_editor_tmdb_help_presets">Wybierz gotowe źródło. Możesz je edytować lub usunąć po dodaniu.</string>
-    <string name="collections_editor_tmdb_help_production">Wyszukaj po nazwie studia lub wklej ID/URL firmy z TMDB.</string>
-    <string name="collections_editor_tmdb_id_or_url">ID lub URL TMDB</string>
-    <string name="collections_editor_tmdb_keywords">ID słów kluczowych</string>
-    <string name="collections_editor_tmdb_keywords_helper">Użyj numerów słów kluczowych TMDB. Szybkie chipy wypełniają popularne przykłady.</string>
-    <string name="collections_editor_tmdb_without_keywords">Wykluczone ID słów kluczowych</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Wyklucz tytuły pasujące do tych numerów słów kluczowych TMDB.</string>
-    <string name="collections_editor_tmdb_language">Język oryginału</string>
-    <string name="collections_editor_tmdb_language_helper">Użyj dwuliterowych kodów języków, np. en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_list_helper">Przykład: https://www.themoviedb.org/list/8504994 lub 8504994.</string>
-    <string name="collections_editor_tmdb_network_helper">Przykładowe ID: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_network_id">ID sieci</string>
-    <string name="collections_editor_tmdb_networks">ID sieci</string>
-    <string name="collections_editor_tmdb_networks_helper">Tylko dla seriali. Użyj ID sieci, np. Netflix 213 lub HBO 49.</string>
-    <string name="collections_editor_tmdb_public_list">Publiczna lista TMDB</string>
-    <string name="collections_editor_tmdb_quick_companies">Szybkie studia</string>
-    <string name="collections_editor_tmdb_quick_countries">Szybkie kraje</string>
-    <string name="collections_editor_tmdb_quick_genres">Szybkie gatunki</string>
-    <string name="collections_editor_tmdb_quick_keywords">Szybkie słowa kluczowe</string>
-    <string name="collections_editor_tmdb_quick_languages">Szybkie języki</string>
-    <string name="collections_editor_tmdb_quick_networks">Szybkie sieci</string>
-    <string name="collections_editor_tmdb_rating_helper">Ocena TMDB od 0 do 10. Przykład: 7.0.</string>
-    <string name="collections_editor_tmdb_rating_max">Maksymalna ocena</string>
-    <string name="collections_editor_tmdb_rating_min">Minimalna ocena</string>
-    <string name="collections_editor_tmdb_search">Szukaj</string>
-    <string name="collections_editor_tmdb_search_helper">Przykłady: Marvel Studios, 420 lub https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_sources">Źródła TMDB</string>
-    <string name="collections_editor_tmdb_title_helper">Wyświetlane jako nazwa wiersza/zakładki. Jeśli puste, Nuvio utworzy nazwę ze źródła.</string>
-    <string name="collections_editor_tmdb_title_optional">Tytuł (opcjonalnie)</string>
-    <string name="collections_editor_tmdb_votes_helper">Użyj, aby uniknąć mało znanych tytułów z małą liczbą głosów. Przykład: 100.</string>
-    <string name="collections_editor_tmdb_votes_min">Minimalna liczba głosów</string>
-    <string name="collections_editor_tmdb_year">Rok</string>
-    <string name="collections_editor_tmdb_year_helper">Użyj czterocyfrowego roku, np. 2024.</string>
     <string name="layout_classic_focus_gradient">Gradient zaznaczonego elementu</string>
     <string name="layout_classic_focus_gradient_sub">Wmieszaj kolory grafiki w prawą stronę klasycznego ekranu głównego.</string>
 
@@ -1615,7 +1429,6 @@
     <string name="auto_skip_recap_sub">Automatycznie pomijaj segmenty podsumowań.</string>
     <string name="auto_skip_movie_credits">Napisy końcowe</string>
     <string name="auto_skip_movie_credits_sub">Automatycznie pomijaj napisy końcowe filmów, zachowując sceny po napisach.</string>
-    <string name="cast_error_load_details_for">Nie udało się załadować szczegółów dla %1$s</string>
     <string name="collection_editor_choice_both">Oba</string>
     <string name="collection_editor_folder_count_one">%1$d element</string>
     <string name="collection_editor_folder_count_other">%1$d elementów</string>
@@ -1629,8 +1442,6 @@
     <string name="collections_editor_country_us">Stany Zjednoczone</string>
     <string name="collections_editor_direction_asc_short">Rosn.</string>
     <string name="collections_editor_direction_desc_short">Malej.</string>
-    <string name="collections_editor_error_load_tmdb_source">Nie udało się załadować źródła TMDB</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Podaj prawidłowe ID lub URL TMDB</string>
     <string name="collections_editor_filter_active_sources_placeholder">Filtruj aktywne źródła...</string>
     <string name="collections_editor_hero_video">Wideo główne (Modern Home)</string>
     <string name="collections_editor_keyword_based_on_novel">Na podstawie powieści</string>
@@ -1653,51 +1464,6 @@
     <string name="collections_editor_sort_released">Data premiery</string>
     <string name="collections_editor_sort_title">Tytuł</string>
     <string name="collections_editor_sort_votes">Głosy</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 dla Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_company_fallback">Firma TMDB %1$d</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB Discover</string>
-    <string name="collections_editor_tmdb_default_list">Lista TMDB</string>
-    <string name="collections_editor_tmdb_default_network">Sieć TMDB</string>
-    <string name="collections_editor_tmdb_default_production">Produkcja TMDB</string>
-    <string name="collections_editor_tmdb_director_credits">Filmografia reżysera</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 dla Animacji</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 dla superhero</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_mode_custom">Niestandardowy</string>
-    <string name="collections_editor_tmdb_mode_network">Sieć</string>
-    <string name="collections_editor_tmdb_mode_presets">Presety</string>
-    <string name="collections_editor_tmdb_mode_production">Produkcja</string>
-    <string name="collections_editor_tmdb_mode_public_list">Lista publiczna</string>
-    <string name="collections_editor_tmdb_movie_collection">Kolekcja filmów TMDB</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel Movies, Netflix Originals, Pixar</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 dla Netflix</string>
-    <string name="collections_editor_tmdb_person_credits">Filmografia osoby</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 dla Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 lub URL firmy</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 lub 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 dla Netflix, 49 dla HBO, 2739 dla Disney+</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Best Action Movies, Korean Dramas, 2024 Animation</string>
-    <string name="collections_editor_tmdb_watch_region">Region oglądania</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Kod kraju ISO 3166-1, w którym tytuł jest dostępny. Przykład: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Szybki wybór regionu</string>
-    <string name="collections_editor_tmdb_watch_providers">ID dostawców oglądania</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Użyj ID dostawców TMDB. Oddziel przecinkami dla AND lub pionowymi kreskami dla OR.</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">Wykluczone ID dostawców oglądania</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Wyklucz tytuły dostępne u tych dostawców TMDB w wybranym regionie.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Szybki wybór platformy</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
     <string name="collections_import_failed_fetch_http">Nie udało się pobrać: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Nie udało się pobrać URL: %1$s</string>
@@ -1747,19 +1513,6 @@
     <string name="subtitle_timing_press_sync">Naciśnij Synchronizuj, gdy usłyszysz linię dialogową.</string>
     <string name="subtitle_timing_select_addon_first">Najpierw wybierz ścieżkę napisów z dodatku.</string>
     <string name="subtitle_timing_sync_button">Synchronizuj</string>
-    <string name="tmdb_entity_error_load">Nie udało się załadować elementu TMDB</string>
-    <string name="tmdb_entity_error_load_named">Nie udało się załadować %1$s</string>
-    <string name="tmdb_error_collection_not_found">Nie znaleziono kolekcji TMDB</string>
-    <string name="tmdb_error_company_not_found">Nie znaleziono firmy TMDB</string>
-    <string name="tmdb_error_discover_no_data">TMDB Discover nie zwrócił danych</string>
-    <string name="tmdb_error_list_not_found">Nie znaleziono listy TMDB</string>
-    <string name="tmdb_error_load_source">Nie udało się załadować źródła TMDB</string>
-    <string name="tmdb_error_missing_collection_id">Brak ID kolekcji TMDB</string>
-    <string name="tmdb_error_missing_list_id">Brak ID listy TMDB</string>
-    <string name="tmdb_error_missing_person_id">Brak ID osoby TMDB</string>
-    <string name="tmdb_error_network_not_found">Nie znaleziono sieci TMDB</string>
-    <string name="tmdb_error_person_credits_not_found">Nie znaleziono filmografii osoby TMDB</string>
-    <string name="tmdb_error_person_not_found">Nie znaleziono osoby TMDB</string>
     <string name="type_movies">Filmy</string>
     <string name="type_series_plural">Seriale</string>
     <string name="web_import_empty_array">Pusta tablica: nie znaleziono kolekcji</string>
@@ -1773,7 +1526,6 @@
     <string name="web_import_error_invalid_tile_shape">Kolekcja \"{collection}\", folder \"{folder}\": nieprawidłowy tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Kolekcja \"{collection}\", folder \"{folder}\", źródło {index}: nieprawidłowy format</string>
     <string name="web_import_error_source_missing_addon_fields">Kolekcja \"{collection}\", folder \"{folder}\", źródło {index}: brakujące wymagane pola (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Kolekcja \"{collection}\", folder \"{folder}\", źródło {index}: brakujący typ źródła TMDB</string>
     <string name="web_import_error_sources_array">Kolekcja \"{collection}\", folder \"{folder}\": \"sources\" musi być tablicą</string>
     <string name="web_import_expected_array">Oczekiwano tablicy JSON z kolekcjami</string>
     <string name="web_import_failed_fetch_url">Nie udało się pobrać URL</string>
@@ -1796,15 +1548,6 @@
     <string name="web_title_show">Pokaż</string>
 
     <string name="tv_channel_continue_watching">Kontynuuj oglądanie</string>
-    <string name="collections_editor_tmdb_mode_person">Osoba</string>
-    <string name="collections_editor_tmdb_mode_director">Reżyser</string>
-    <string name="collections_editor_tmdb_help_person">Wpisz ID osoby z TMDB lub URL, aby zbudować wiersz z obsady.</string>
-    <string name="collections_editor_tmdb_help_director">Wpisz ID osoby z TMDB lub URL, aby zbudować wiersz z reżyserii.</string>
-    <string name="collections_editor_tmdb_person_id">ID osoby</string>
-    <string name="collections_editor_tmdb_person_helper">Przykład: https://www.themoviedb.org/person/31-tom-hanks lub 31.</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 dla Tom Hanks, lub URL osoby</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Filmy z Tom Hanks, Ulubieni aktorzy</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Filmy Christophera Nolana, Ulubieni reżyserzy</string>
 
     <string name="about_licenses_attributions">Licencje i atrybucje</string>
     <string name="about_licenses_attributions_subtitle">Źródła danych, podziękowania i licencje Android</string>
@@ -1838,18 +1581,6 @@
     <string name="collections_editor_emoji_category_streaming">Streaming</string>
     <string name="collections_editor_emoji_category_symbols">Symbole</string>
     <string name="collections_editor_emoji_category_travel">Podróże</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 dla kolekcji Star Wars</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420, lub URL firmy</string>
-    <string name="collections_editor_tmdb_genre_action">Akcja</string>
-    <string name="collections_editor_tmdb_genre_adventure">Przygodowy</string>
-    <string name="collections_editor_tmdb_genre_animation">Animacja</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedia</string>
-    <string name="collections_editor_tmdb_genre_crime">Kryminał</string>
-    <string name="collections_editor_tmdb_genre_drama">Dramat</string>
-    <string name="collections_editor_tmdb_genre_horror">Horror</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
-    <string name="collections_editor_tmdb_genre_scifi">Sci-Fi</string>
-    <string name="collections_editor_tmdb_network_placeholder_example">213 dla Netflix, 49 dla HBO, 2739 dla Disney+</string>
     <string name="collections_import_error_empty_array">Pusta tablica: nie znaleziono kolekcji</string>
     <string name="collections_import_error_empty_input">Puste dane wejściowe</string>
     <string name="collections_import_error_expected_array">Nieprawidłowy format: oczekiwano tablicy</string>
@@ -1861,15 +1592,12 @@
     <string name="collections_import_error_json_parse">Błąd parsowania JSON: %1$s</string>
     <string name="collections_import_error_missing_id">Kolekcja %1$d: brak lub nieprawidłowe \"id\"</string>
     <string name="collections_import_error_missing_title">Kolekcja \"%1$s\": brak lub nieprawidłowy \"title\"</string>
-    <string name="collections_import_error_missing_tmdb_type">Kolekcja \"%1$s\", folder \"%2$s\", źródło %3$d: brak typu źródła TMDB</string>
     <string name="collections_import_error_source_invalid">Kolekcja \"%1$s\", folder \"%2$s\", źródło %3$d: nieprawidłowy format</string>
     <string name="collections_import_error_source_required_fields">Kolekcja \"%1$s\", folder \"%2$s\", źródło %3$d: brak wymaganych pól</string>
     <string name="collections_import_error_sources_array">Kolekcja \"%1$s\", folder \"%2$s\": \"sources\" musi być tablicą</string>
     <string name="detail_all_previous_seasons_watched">Wszystkie poprzednie sezony już obejrzane</string>
-    <string name="detail_error_load_lists_failed">Nie udało się załadować list</string>
     <string name="detail_error_update_episode_watched_failed">Nie udało się zaktualizować statusu obejrzenia odcinka</string>
     <string name="detail_error_update_library_failed">Nie udało się zaktualizować biblioteki</string>
-    <string name="detail_error_update_lists_failed">Nie udało się zaktualizować list</string>
     <string name="detail_error_update_watched_failed">Nie udało się zaktualizować statusu obejrzenia</string>
     <string name="episodes_mark_previous_seasons_watched">Oznacz poprzednie sezony jako obejrzane</string>
     <string name="essential_addon_continue_for_now">Kontynuuj na razie</string>
@@ -1933,8 +1661,6 @@
     <string name="library_synced">Biblioteka zsynchronizowana</string>
     <string name="licenses_attributions_exoplayer_body">Używany jako silnik odtwarzania Android. Licencjonowany na licencji Apache, wersja 2.0.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
-    <string name="licenses_attributions_imdb_body">Nuvio korzysta z niekomercyjnych zbiorów danych IMDb, w tym title.ratings.tsv.gz, do ocen i liczby głosów IMDb. Informacje dzięki uprzejmości IMDb (https://www.imdb.com). Używane za zgodą.</string>
-    <string name="licenses_attributions_imdb_title">Niekomercyjne zbiory danych IMDb</string>
     <string name="licenses_attributions_introdb_body">Nuvio korzysta z API IntroDB do znaczników czasu intro, podsumowań, napisów końcowych i podglądów dostarczanych przez społeczność. Nuvio nie jest powiązane z IntroDB.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_libmpv_body">Używany jako silnik odtwarzania Android. Wrapper libmpv-android jest licencjonowany na licencji MIT; mpv/libmpv i dołączone komponenty natywne zachowują warunki licencji upstream.</string>
@@ -1949,8 +1675,6 @@
     <string name="licenses_attributions_haze_body">Używany do efektów rozmycia tła. Stworzony przez Chrisa Banesa. Licencjonowany na licencji Apache, wersja 2.0.</string>
     <string name="licenses_attributions_subtitle">Dostawcy danych, podziękowania i licencje odtwarzania Android używane przez Nuvio TV.</string>
     <string name="licenses_attributions_title">Licencje i atrybucje</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio korzysta z API TMDB do metadanych filmów i seriali, grafik, zwiastunów, obsady, szczegółów produkcji, kolekcji i rekomendacji. Ten produkt korzysta z API TMDB, ale nie jest zatwierdzony ani certyfikowany przez TMDB.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="playback_player_internal_desc">Użyj wbudowanego odtwarzacza NuvioTV</string>
     <string name="player_error_decoder">Błąd dekodera</string>
     <string name="player_error_initialize_failed">Nie udało się zainicjalizować odtwarzacza</string>
@@ -1966,8 +1690,6 @@
     <string name="player_error_unsupported_format">Ten stream używa formatu, którego Twoje urządzenie może nie obsługiwać. Spróbuj innego źródła. [%1$s]</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Napisy %1$d</string>
-    <string name="poster_options_error_load_lists_failed">Nie udało się załadować list</string>
-    <string name="poster_options_error_update_lists_failed">Nie udało się zaktualizować list</string>
     <string name="search_error_failed">Wyszukiwanie nie powiodło się</string>
     <string name="search_error_load_addons_failed">Nie udało się załadować dodatków</string>
     <string name="still_watching_continue">Odtwarzaj</string>
@@ -1990,10 +1712,7 @@
     <string name="subtitle_download_failed_http">Pobieranie napisów nie powiodło się (HTTP %1$d)</string>
     <string name="subtitle_timing_file_no_lines">Nie znaleziono linii napisów w tym pliku.</string>
     <string name="subtitle_timing_load_lines_failed">Nie udało się załadować linii napisów.</string>
-    <string name="tmdb_unknown_entity">Nieznany</string>
     <string name="web_error_invalid_request_body">Nieprawidłowa treść żądania</string>
-    <string name="web_tmdb_collection_fallback">Kolekcja TMDB %1$d</string>
-    <string name="web_tmdb_company_fallback">Firma TMDB %1$d</string>
 
     <string name="network_error_empty_response_body">Pusta treść odpowiedzi</string>
     <string name="network_error_unknown">Wystąpił nieznany błąd</string>
@@ -2021,8 +1740,6 @@
     <string name="stream_error_detail_addon_request_failed">żądanie do dodatku nie powiodło się</string>
     <string name="stream_error_fetch_failed">Nie udało się pobrać strumieni</string>
 
-    <string name="home_poster_lists_error_load_failed">Nie udało się załadować list</string>
-    <string name="home_poster_lists_error_update_failed">Nie udało się zaktualizować list</string>
 
     <!-- Debrid -->
     <string name="addons_badge_disabled">Wyłączony</string>
@@ -2225,8 +1942,6 @@
     <string name="unit_speed_mb_s">%1$s MB/s</string>
     <string name="playback_estimated_memory_usage">Szacowane zużycie pamięci: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">Kolekcja TMDB %1$d</string>
 
     <!-- Content & Discovery -->
     <string name="settings_content_discovery">Treści i odkrywanie</string>
@@ -2358,7 +2073,6 @@
     <string name="settings_card_depth_surface_episodes">Karty odcinków</string>
     <string name="settings_card_depth_surface_cast">Obsada</string>
     <string name="settings_card_depth_surface_continue_watching">Kontynuuj oglądanie</string>
-    <string name="settings_card_depth_surface_trailers">Zwiastuny</string>
 
     <!-- Stream test -->
     <string name="stream_test_section_header">Diagnostyka przepustowości strumienia</string>
@@ -2415,13 +2129,6 @@
     <string name="addon_delete_no">Nie</string>
     <string name="addon_delete_yes">Tak</string>
 
-    <string name="layout_overall_ratings">Ogólne oceny</string>
-    <string name="layout_overall_ratings_sub_on">Standardowe oceny i TMDB są wyświetlane.</string>
-    <string name="layout_episode_ratings">Oceny odcinków</string>
-    <string name="layout_episode_ratings_sub">Wybierz, które oceny odcinków mają być widoczne.</string>
-    <string name="layout_ratings_show">Pokaż</string>
-    <string name="layout_ratings_hide">Ukryj</string>
-    <string name="layout_ratings_hide_unwatched">Ukryj nieobejrzane</string>
 
     <string name="profile_editor_tab_avatar">Awatar</string>
     <string name="profile_editor_tab_background">Tło</string>
@@ -2431,15 +2138,6 @@
     <string name="autoplay_post_play_recommendations_sub">Pokaż rekomendowane filmy i seriale po zakończeniu odtwarzania.</string>
     <string name="autoplay_post_play_movie_threshold">Czas rekomendacji filmowych</string>
     <string name="autoplay_post_play_movie_threshold_sub">Wybierz kiedy pojawiają się rekomendacje filmowe. Odcinki korzystają z ustawienia progu następnego odcinka.</string>
-    <string name="player_post_play_because">Ponieważ obejrzałeś %1$s</string>
-    <string name="player_post_play_next_recommendation">Następna rekomendacja</string>
-    <string name="player_post_play_play">Odtwórz</string>
-    <string name="player_post_play_previous_recommendation">Poprzednia rekomendacja</string>
-    <string name="player_post_play_recommended">Rekomendowane dla Ciebie</string>
-    <string name="player_post_play_return_to_player">Wróć do odtwarzacza</string>
-    <string name="player_post_play_trailer_countdown">Zwiastun za %1$d</string>
-    <string name="player_post_play_trailer_playing">Zwiastun jest odtwarzany</string>
-    <string name="player_post_play_trailer">Zwiastun</string>
 
     <string name="layout_episode_options_overlay">Styl opcji odcinka</string>
     <string name="layout_episode_options_overlay_sub">Wybierz wygląd ekranu po przytrzymaniu odcinka.</string>
@@ -2550,17 +2248,12 @@
     <string name="autosync_status_failed">Nieudana</string>
     <string name="autosync_status_disabled">Wyłączona</string>
     <string name="subtitle_sync_panel_title">Synchronizacja napisów</string>
-    <string name="subtitle_sync_force_audio">Synchronizuj z dźwiękiem</string>
-    <string name="subtitle_sync_force_audio_desc">Pomija napisy w wideo i dopasowuje te napisy do dialogów</string>
-    <string name="subtitle_sync_use_embedded">Synchronizuj z napisami w wideo</string>
-    <string name="subtitle_sync_use_embedded_desc">Wraca do czasu dopasowanego do napisów w wideo</string>
     <string name="subtitle_sync_disable">Wyłącz automatyczną synchronizację</string>
     <string name="subtitle_sync_disable_desc">Pokazuje te napisy z ich oryginalnym czasem</string>
     <string name="subtitle_sync_enable">Włącz automatyczną synchronizację</string>
     <string name="subtitle_sync_enable_desc">Synchronizuje te napisy ponownie</string>
     <string name="subtitle_sync_stat_source">Dopasowano do</string>
     <string name="subtitle_sync_source_embedded">Napisów w wideo</string>
-    <string name="subtitle_sync_source_audio">Dźwięku</string>
     <string name="subtitle_sync_stat_offset">Aktualne przesunięcie</string>
     <string name="subtitle_sync_stat_offset_kept">Zmierzone przesunięcie (niezastosowane)</string>
     <string name="subtitle_sync_stat_speed">Korekta tempa</string>
@@ -2570,22 +2263,12 @@
     <string name="player_subtitles_turned_on">Napisy włączone</string>
     <string name="player_subtitles_turned_off">Napisy wyłączone</string>
 
-    <string name="layout_trailer_4k">Zwiastuny 4K</string>
-    <string name="layout_trailer_4k_sub">Odtwarzaj zwiastuny w rozdzielczości powyżej 1080p, gdy są dostępne. Zużywa znacznie więcej pamięci; domyślnie wyłączone na urządzeniach z 2 GB RAM lub mniej.</string>
-    <string name="layout_trailer_subtitles">Napisy w zwiastunach</string>
-    <string name="layout_trailer_subtitles_sub">Pokazuj napisy w zwiastunach w preferowanym języku napisów, jeśli są dostępne.</string>
 
     <string name="layout_detail_group_episodes">Odcinki</string>
     <string name="layout_detail_group_metadata">Metadane</string>
-    <string name="layout_detail_group_trailers">Zwiastuny</string>
-    <string name="layout_trailer_pause_on_scroll">Pauza przy przewijaniu</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Wstrzymaj zwiastun podczas przewijania i wznów po powrocie na górę.</string>
-    <string name="layout_trailer_play_in_background">Odtwarzaj w tle</string>
-    <string name="layout_trailer_play_in_background_sub">Odtwarzaj zwiastun w miejscu tła, gdy strona jest widoczna.</string>
     <string name="library_sort_released_asc">Premiera ↑</string>
     <string name="library_sort_released_desc">Premiera ↓</string>
 
-    <string name="layout_custom_poster_screen_tv_recommendations">Rekomendacje TV</string>
 
     <string name="playback_exo_chapters_title">Pokaż rozdziały</string>
     <string name="playback_exo_chapters_sub">Odczytuj rozdziały z plików MKV, aby oznaczać je na pasku postępu i przeskakiwać między nimi.</string>
@@ -2638,6 +2321,5 @@
     <string name="cd_enable_addon">Włącz %1$s</string>
     <string name="cd_color_swatch">Kolor %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
-    <string name="cd_trailer_controls">Sterowanie zwiastunem</string>
     <string name="cd_seek_bar">Pasek przewijania</string>
 </resources>

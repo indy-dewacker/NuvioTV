@@ -86,9 +86,6 @@
     <string name="hero_remove_from_library">लाइब्रेरी से हटाएँ</string>
     <string name="hero_mark_watched">देख लिया</string>
     <string name="hero_mark_unwatched">नहीं देखा</string>
-    <string name="hero_play_trailer">ट्रेलर चलाएँ</string>
-    <string name="hero_press_back_trailer">ट्रेलर से बाहर निकलने के लिए बैक दबाएँ</string>
-    <string name="cd_rating">रेटिंग</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">सीज़न %1$d</string>
@@ -110,7 +107,6 @@
     <string name="detail_removed_from_library">लाइब्रेरी से हटाया गया</string>
     <string name="detail_episode_marked_watched">एपिसोड को देखा हुआ मार्क किया गया</string>
     <string name="detail_episode_marked_unwatched">एपिसोड को अनदेखा मार्क किया गया</string>
-    <string name="detail_lists_updated">लिस्ट अपडेट हो गई</string>
     <string name="detail_movie_marked_watched">देखा हुआ मार्क किया गया</string>
     <string name="detail_movie_marked_unwatched">अनदेखा मार्क किया गया</string>
     <string name="detail_all_episodes_watched">सभी एपिसोड पहले ही देखे जा चुके हैं</string>
@@ -126,14 +122,6 @@
     <string name="detail_btn_play_episode">चलाएँ S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">जारी रखें S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">अगला S%1$d E%2$d</string>
-    <string name="detail_tab_cast">क्रिएटर और कास्ट</string>
-    <string name="cast_role_creator">क्रिएटर</string>
-    <string name="cast_role_director">डायरेक्टर</string>
-    <string name="cast_role_writer">राइटर</string>
-    <string name="detail_tab_ratings">रेटिंग्स</string>
-    <string name="detail_tab_more_like_this">ऐसा ही और</string>
-    <string name="detail_section_network">नेटवर्क</string>
-    <string name="detail_section_production">प्रोडक्शन</string>
     <string name="episodes_unavailable">उपलब्ध नहीं</string>
     <string name="series_status_ended">समाप्त</string>
     <string name="series_status_continuing">जारी</string>
@@ -153,8 +141,6 @@
     <string name="movie_status_rumored">अफवाह</string>
     <string name="movie_status_in_production">प्रोडक्शन में</string>
     <string name="movie_status_post_production">पोस्ट प्रोडक्शन</string>
-    <string name="detail_lists_fallback">लिस्ट्स</string>
-    <string name="detail_lists_subtitle">चुनें कि इस टाइटल को किन लिस्ट्स में शामिल करना है।</string>
     <string name="action_save">सेव</string>
     <string name="action_saving">सेव हो रहा है…</string>
 
@@ -190,7 +176,6 @@
     <string name="settings_playback">प्लेबैक</string>
     <string name="settings_debug">डीबग</string>
     <string name="settings_integrations_section">इंटीग्रेशन</string>
-    <string name="settings_tmdb_subtitle">मेटाडेटा एनरिचमेंट कंट्रोल</string>
     <string name="settings_animeskip_subtitle">एनीमे इंट्रो/आउट्रो स्किप टाइमस्टैम्प</string>
 
     <!-- PlaybackSettingsScreen -->
@@ -229,10 +214,6 @@
     <string name="playback_player_ask_desc">हर बार प्लेयर चुनें</string>
 
     <!-- PlaybackAudioSettings -->
-    <string name="audio_trailer_section">ट्रेलर</string>
-    <string name="audio_autoplay_trailers">ऑटो-प्ले ट्रेलर</string>
-    <string name="audio_autoplay_trailers_sub">कुछ समय की निष्क्रियता के बाद डिटेल स्क्रीन पर ट्रेलर अपने आप चलाएँ</string>
-    <string name="audio_trailer_delay">ट्रेलर देरी</string>
     <string name="audio_section">ऑडियो</string>
     <string name="audio_lang_default">डिफ़ॉल्ट (मीडिया फ़ाइल)</string>
     <string name="audio_lang_device">डिवाइस भाषा</string>
@@ -366,8 +347,6 @@
     <string name="layout_section_detail_desc">डिटेल और एपिसोड स्क्रीन की सेटिंग्स।</string>
     <string name="layout_blur_unwatched">अनदेखे एपिसोड ब्लर करें</string>
     <string name="layout_blur_unwatched_sub">स्पॉइलर से बचने के लिए एपिसोड थंबनेल को देखने तक ब्लर करें।</string>
-    <string name="layout_trailer_button">ट्रेलर बटन दिखाएँ</string>
-    <string name="layout_trailer_button_sub">डिटेल पेज पर ट्रेलर बटन दिखाएँ (जब ट्रेलर उपलब्ध हो)।</string>
     <string name="layout_prefer_external_meta">बाहरी ऐडऑन से मेटा को प्राथमिकता दें</string>
     <string name="layout_prefer_external_meta_sub">कैटलॉग ऐडऑन के बजाय बाहरी ऐडऑन से मेटाडेटा उपयोग करें।</string>
     <string name="layout_section_focused">फोकस्ड पोस्टर</string>
@@ -376,21 +355,10 @@
     <string name="layout_expand_poster_sub">आइडल देरी के बाद फोकस्ड पोस्टर को विस्तारित करें।</string>
     <string name="layout_expand_delay">बैकड्रॉप विस्तार देरी</string>
     <string name="layout_expand_delay_sub">फोकस्ड कार्ड को विस्तारित करने से पहले कितना इंतजार करना है।</string>
-    <string name="layout_autoplay_trailer">ट्रेलर ऑटो-प्ले</string>
-    <string name="layout_autoplay_trailer_expanded">विस्तारित कार्ड में ट्रेलर ऑटो-प्ले</string>
-    <string name="layout_autoplay_trailer_sub">उपलब्ध होने पर फोकस्ड कंटेंट के लिए ट्रेलर प्रिव्यू चलाएँ।</string>
-    <string name="layout_autoplay_trailer_expanded_sub">उपलब्ध होने पर विस्तारित बैकड्रॉप में ट्रेलर चलाएँ।</string>
-    <string name="layout_trailer_muted">म्यूट ट्रेलर चलाएँ</string>
-    <string name="layout_trailer_muted_sub_preview">ऑटो-प्ले प्रिव्यू के दौरान ट्रेलर ऑडियो म्यूट करें।</string>
-    <string name="layout_trailer_muted_sub_expanded">विस्तारित कार्ड में ट्रेलर ऑडियो म्यूट करें।</string>
     <string name="layout_section_card_style">पोस्टर कार्ड</string>
     <string name="layout_section_card_style_desc">कार्ड चौड़ाई और कॉर्नर रेडियस समायोजित करें।</string>
     <string name="layout_open">खुला</string>
     <string name="layout_closed">बंद</string>
-    <string name="layout_trailer_location">मॉडर्न ट्रेलर प्लेबैक स्थान</string>
-    <string name="layout_trailer_location_sub">मॉडर्न होम में ट्रेलर प्रिव्यू कहाँ चलेगा चुनें।</string>
-    <string name="layout_trailer_expanded_card">विस्तारित कार्ड</string>
-    <string name="layout_trailer_hero_media">हीरो मीडिया</string>
     <string name="layout_preset_compact">कॉम्पैक्ट</string>
     <string name="layout_preset_dense">डेंस</string>
     <string name="layout_preset_standard">स्टैंडर्ड</string>
@@ -421,32 +389,7 @@
     <string name="action_clear">क्लियर</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_title">TMDB एनरिचमेंट</string>
-    <string name="tmdb_subtitle">चुनें कि कौन-से मेटाडेटा फ़ील्ड TMDB से आएँगे</string>
-    <string name="tmdb_enable_title">TMDB एनरिचमेंट सक्षम करें</string>
-    <string name="tmdb_enable_subtitle">ऐडऑन डेटा को बेहतर बनाने के लिए TMDB को मेटाडेटा स्रोत के रूप में उपयोग करें</string>
-    <string name="tmdb_language_title">भाषा</string>
-    <string name="tmdb_language_subtitle">टाइटल, लोगो और सक्षम फ़ील्ड के लिए TMDB मेटाडेटा भाषा</string>
-    <string name="tmdb_artwork_title">आर्टवर्क</string>
-    <string name="tmdb_artwork_subtitle">TMDB से लोगो और बैकड्रॉप इमेज</string>
-    <string name="tmdb_basic_info_title">बेसिक जानकारी</string>
-    <string name="tmdb_basic_info_subtitle">TMDB से विवरण, जॉनर और रेटिंग</string>
-    <string name="tmdb_details_title">डिटेल्स</string>
-    <string name="tmdb_details_subtitle">TMDB से रनटाइम, रिलीज़ डेट, देश और भाषा</string>
-    <string name="tmdb_credits_title">क्रेडिट्स</string>
-    <string name="tmdb_credits_subtitle">TMDB से फोटो सहित कास्ट, डायरेक्टर और राइटर</string>
-    <string name="tmdb_productions_title">प्रोडक्शन</string>
-    <string name="tmdb_productions_subtitle">TMDB से प्रोडक्शन कंपनियाँ</string>
-    <string name="tmdb_networks_title">नेटवर्क</string>
-    <string name="tmdb_networks_subtitle">TMDB से लोगो सहित नेटवर्क</string>
-    <string name="tmdb_episodes_title">एपिसोड</string>
-    <string name="tmdb_episodes_subtitle">TMDB से एपिसोड टाइटल, ओवरव्यू, थंबनेल और रनटाइम</string>
-    <string name="tmdb_more_like_this_title">ऐसा ही और</string>
-    <string name="tmdb_more_like_this_subtitle">डिटेल पेज पर TMDB रिकमेंडेशन बैकड्रॉप</string>
-    <string name="tmdb_collections_title">कलेक्शन</string>
-    <string name="tmdb_collections_subtitle">रिलीज़ क्रम में TMDB मूवी कलेक्शन</string>
 
-    <string name="tmdb_language_dialog_title">TMDB भाषा</string>
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">डीबग</string>
@@ -529,7 +472,6 @@
     <string name="stream_no_streams">कोई स्ट्रीम नहीं मिली</string>
     <string name="stream_no_streams_hint">स्ट्रीम खोजने के लिए और ऐडऑन इंस्टॉल करने की कोशिश करें</string>
     <string name="stream_finding_source">स्ट्रीम सोर्स खोजा जा रहा है</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">एक्सटर्नल</string>
     <string name="stream_player_picker_title">कौन सा प्लेयर उपयोग किया जाए?</string>
     <string name="stream_player_internal">इंटरनल</string>
@@ -620,9 +562,6 @@
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">आप देख रहे हैं</string>
-    <string name="pause_cast_label">कास्ट</string>
-    <string name="pause_back_to_details">डिटेल्स पर वापस जाएँ</string>
-    <string name="pause_as_character">%1$s के रूप में</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">अगला एपिसोड</string>
@@ -702,9 +641,6 @@
     <string name="profile_saving">सेव हो रहा है\u2026</string>
 
     <!-- CastDetailScreen -->
-    <string name="cast_detail_error">कुछ गलत हो गया</string>
-    <string name="cast_detail_retry">फिर से कोशिश करें</string>
-    <string name="cast_detail_filmography">फिल्मोग्राफी</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">%1$s से</string>
@@ -719,10 +655,6 @@
     <!-- UpdatePromptDialog -->
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">एपिसोड रेटिंग लोड हो रही हैं...</string>
-    <string name="ratings_unavailable">एपिसोड रेटिंग उपलब्ध नहीं हैं।</string>
-    <string name="ratings_load_error">एपिसोड रेटिंग लोड नहीं हो सकीं।</string>
-    <string name="ratings_season_summary">सीज़न %1$d - %2$d एपिसोड</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">डिस्कवर</string>

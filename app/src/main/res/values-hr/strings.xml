@@ -91,7 +91,6 @@
     <string name="web_import_error_invalid_tile_shape">Kolekcija \"{collection}\", mapa \"{folder}\": neispravan tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">Kolekcija \"{collection}\", mapa \"{folder}\", izvor {index}: neispravan format</string>
     <string name="web_import_error_source_missing_addon_fields">Kolekcija \"{collection}\", mapa \"{folder}\", izvor {index}: nedostaju obavezna polja (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Kolekcija \"{collection}\", mapa \"{folder}\", izvor {index}: nedostaje vrsta TMDB izvora</string>
     <string name="web_import_success">Uvezeno kolekcija: {count}. Pregledaj ih i pritisni Spremi promjene za primjenu.</string>
     <string name="web_import_invalid_json">Neispravan JSON</string>
 
@@ -190,11 +189,8 @@
     <string name="hero_remove_from_library">Ukloni iz biblioteke</string>
     <string name="hero_mark_watched">Označi kao pogledano</string>
     <string name="hero_mark_unwatched">Označi kao nepogledano</string>
-    <string name="hero_play_trailer">Reproduciraj trailer</string>
-    <string name="hero_press_back_trailer">Pritisni natrag za izlaz iz trailera</string>
     <string name="hero_synopsis_read_more">Pročitaj više</string>
     <string name="hero_synopsis_dismiss_hint">Pritisni natrag za zatvaranje</string>
-    <string name="cd_rating">Ocjena</string>
 
     <string name="episodes_season">Sezona %1$d</string>
     <string name="episodes_specials">Specijali</string>
@@ -220,7 +216,6 @@
     <string name="detail_episode_marked_unwatched">Epizoda označena kao nepogledana</string>
     <string name="detail_episode_marked_rewatched">Epizoda označena kao ponovno pogledana</string>
     <string name="detail_episode_marked_not_rewatched">Epizoda označena kao nije ponovno pogledana</string>
-    <string name="detail_lists_updated">Popisi ažurirani</string>
     <string name="detail_movie_marked_watched">Označeno kao pogledano</string>
     <string name="detail_movie_marked_unwatched">Označeno kao nepogledano</string>
     <string name="detail_all_episodes_watched">Sve epizode su već pogledane</string>
@@ -238,47 +233,6 @@
     <string name="detail_btn_play_episode">Reproduciraj S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Nastavi S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Sljedeće S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Autor i glumci</string>
-    <string name="cast_role_creator">Autor</string>
-    <string name="cast_role_director">Redatelj</string>
-    <string name="cast_role_writer">Scenarist</string>
-    <string name="detail_tab_ratings">Ocjene</string>
-    <string name="detail_tab_more_like_this">Slično ovome</string>
-    <string name="detail_tab_trailer">Trailer</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Pokreće TMDB</string>
-    <string name="detail_section_network">Mreža</string>
-    <string name="detail_section_production">Produkcija</string>
-    <string name="detail_trailer_loading">Učitavanje trailera...</string>
-    <string name="detail_trailer_error">Trenutno nije moguće učitati trailer.</string>
-    <string name="tmdb_entity_kind_company">Produkcijska kuća</string>
-    <string name="tmdb_entity_kind_network">Mreža</string>
-    <string name="tmdb_entity_rail_popular">Popularno</string>
-    <string name="tmdb_entity_rail_top_rated">Najbolje ocijenjeno</string>
-    <string name="tmdb_entity_rail_recent">Nedavno</string>
-    <string name="tmdb_entity_rail_most_voted">Najviše glasova</string>
-    <string name="collections_editor_tmdb_watch_region">Regija gledanja</string>
-    <string name="collections_editor_tmdb_watch_region_helper">ISO 3166-1 kôd države u kojoj je naslov dostupan. Primjer: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Brze regije gledanja</string>
-    <string name="collections_editor_tmdb_watch_providers">ID-ovi pružatelja gledanja</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Koristi TMDB ID-ove pružatelja gledanja. Više njih odvoji zarezima za "I", ili okomitim crtama za "ILI".</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">Isključeni ID-ovi pružatelja gledanja</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Isključi naslove dostupne kod ovih TMDB pružatelja gledanja u odabranoj regiji.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Brzi pružatelji gledanja</string>
-    <string name="tmdb_error_load_source">Nije moguće učitati TMDB izvor</string>
-    <string name="tmdb_error_list_not_found">TMDB popis nije pronađen</string>
-    <string name="tmdb_error_collection_not_found">TMDB kolekcija nije pronađena</string>
-    <string name="tmdb_error_company_not_found">TMDB tvrtka nije pronađena</string>
-    <string name="tmdb_error_network_not_found">TMDB mreža nije pronađena</string>
-    <string name="tmdb_error_person_not_found">TMDB osoba nije pronađena</string>
-    <string name="tmdb_error_missing_list_id">Nedostaje ID TMDB popisa</string>
-    <string name="tmdb_error_missing_collection_id">Nedostaje ID TMDB kolekcije</string>
-    <string name="tmdb_error_missing_person_id">Nedostaje ID TMDB osobe</string>
-    <string name="tmdb_error_person_credits_not_found">Filmografija TMDB osobe nije pronađena</string>
-    <string name="tmdb_error_discover_no_data">TMDB Discover nije vratio podatke</string>
-    <string name="tmdb_entity_empty_title">Nema pronađenih naslova</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB trenutno nema naslova za pregled za ovaj odabir.</string>
     <string name="episodes_unavailable">Nedostupno</string>
     <!-- Oznake statusa za serije (rod: ženski) -->
     <string name="series_status_ended">Završena</string>
@@ -300,8 +254,6 @@
     <string name="movie_status_rumored">Najavljen (glasine)</string>
     <string name="movie_status_in_production">U produkciji</string>
     <string name="movie_status_post_production">Postprodukcija</string>
-    <string name="detail_lists_fallback">Popisi</string>
-    <string name="detail_lists_subtitle">Odaberi koji popisi trebaju sadržavati ovaj naslov.</string>
     <string name="action_save">Spremi</string>
     <string name="action_saving">Spremanje…</string>
 
@@ -392,12 +344,8 @@
     <string name="licenses_attributions_haze_body">Koristi se za efekte zamućenja pozadine. Autor: Chris Banes. Licencirano pod Apache licencom, verzija 2.0.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Izvorni kôd i uvjeti licence dostupni su u repozitoriju projekta. Licencirano pod GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio koristi TMDB API za metapodatke o filmovima i serijama, grafike, trailere, glumce, produkcijske detalje, kolekcije i preporuke. Ovaj proizvod koristi TMDB API, ali ga TMDB ne podržava niti certificira.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvio koristi IntroDB API za vremenske oznake uvoda, sažetaka, odjavne špice i pretpregleda koje pruža zajednica, a koriste ih kontrole preskakanja. Nuvio nije povezan s IntroDB-om niti ga IntroDB podržava.</string>
-    <string name="licenses_attributions_imdb_title">IMDb nekomercijalni skupovi podataka</string>
-    <string name="licenses_attributions_imdb_body">Nuvio koristi IMDb nekomercijalne skupove podataka, uključujući title.ratings.tsv.gz, za IMDb ocjene i broj glasova. Informacije ljubaznošću IMDb-a (https://www.imdb.com). Korišteno uz dopuštenje. IMDb podaci namijenjeni su osobnoj i nekomercijalnoj upotrebi prema IMDb uvjetima.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Koristi se kao Android pogon za reprodukciju. Licencirano pod Apache licencom, verzija 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -531,7 +479,6 @@
     <string name="confirm_exit_toast">Ponovno pritisni natrag za izlaz</string>
     <string name="settings_debug">Otklanjanje grešaka</string>
     <string name="settings_integrations_section">Integracije</string>
-    <string name="settings_tmdb_subtitle">Kontrole obogaćivanja metapodataka</string>
     <string name="settings_animeskip_subtitle">Vremenske oznake za preskakanje uvoda/odjave animea</string>
 
     <string name="playback_title">Postavke reprodukcije</string>
@@ -646,10 +593,6 @@
     <string name="playback_exo_chapters_sub">Čitaj poglavlja MKV datoteka kako bi se označila na traci napretka i omogućilo preskakanje između njih.</string>
     <string name="playback_chapter_title_title">Prikaži naslov poglavlja</string>
     <string name="playback_chapter_title_sub">Prikaži naziv trenutnog poglavlja iznad trake napretka.</string>
-    <string name="audio_trailer_section">Trailer</string>
-    <string name="audio_autoplay_trailers">Automatski reproduciraj trailere</string>
-    <string name="audio_autoplay_trailers_sub">Automatski reproduciraj trailere na zaslonima detalja i nakon gledanja</string>
-    <string name="audio_trailer_delay">Odgoda trailera</string>
     <string name="audio_section">Zvuk</string>
     <string name="audio_lang_default">Zadano (medijska datoteka)</string>
     <string name="audio_lang_device">Jezik uređaja</string>
@@ -873,7 +816,6 @@
     <string name="layout_section_sidebar">Bočna traka i navigacija</string>
     <string name="layout_section_sidebar_desc">Stil bočne trake i gdje se prikazuje Otkrij.</string>
     <string name="layout_section_card_depth_desc">Svjetlost ruba i sjaj na karticama sa slikama.</string>
-    <string name="layout_section_custom_poster_desc">Koristi grafike iz vanjske usluge za postere.</string>
     <string name="layout_collapse_sidebar">Sažmi bočnu traku</string>
     <string name="layout_collapse_sidebar_sub">Prema zadanim postavkama sakrij bočnu traku; prikaži je kad je u fokusu.</string>
     <string name="layout_hide_floating_pill">Sakrij plutajuću oznaku</string>
@@ -907,13 +849,6 @@
     <string name="layout_hide_unreleased_sub">Sakrij filmove i serije koji još nisu objavljeni.</string>
     <string name="layout_section_detail">Stranica detalja</string>
     <string name="layout_section_detail_desc">Postavke za zaslone detalja i epizoda.</string>
-    <string name="layout_overall_ratings">Ukupne ocjene</string>
-    <string name="layout_overall_ratings_sub_on">Prikazuju se standardne i TMDB ocjene.</string>
-    <string name="layout_episode_ratings">Ocjene epizoda</string>
-    <string name="layout_episode_ratings_sub">Odaberi koje su ocjene epizoda vidljive.</string>
-    <string name="layout_ratings_show">Prikaži</string>
-    <string name="layout_ratings_hide">Sakrij</string>
-    <string name="layout_ratings_hide_unwatched">Sakrij nepogledane</string>
     <string name="layout_section_streams">Streamovi</string>
     <string name="layout_section_streams_desc">Postavke prikaza za rezultate streamova i ploče izvora u playeru.</string>
     <string name="layout_section_continue_watching">Nastavi gledati</string>
@@ -964,18 +899,7 @@
     <string name="layout_cw_click_details_upcoming">Detalji samo za nadolazeće</string>
     <string name="layout_cw_click_details_upcoming_desc">Otvori detalje za epizode koje još nisu emitirane, a stream za ostale</string>
     <string name="upcoming_section_title">Uskoro</string>
-    <string name="layout_trailer_button">Prikaži gumb za trailer</string>
-    <string name="layout_trailer_button_sub">Prikaži gumb za trailer na stranici detalja (samo kada je trailer dostupan).</string>
-    <string name="layout_trailer_play_in_background">Reproduciraj u pozadini</string>
-    <string name="layout_trailer_play_in_background_sub">Reproduciraj trailer umjesto pozadinske slike dok stranica ostaje vidljiva.</string>
-    <string name="layout_trailer_pause_on_scroll">Pauziraj pri pomicanju</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Pauziraj trailer kada se pomakneš prema dolje i nastavi ga kada se vratiš na vrh.</string>
-    <string name="layout_trailer_4k">4K traileri</string>
-    <string name="layout_trailer_4k_sub">Reproduciraj trailere iznad 1080p kada su dostupni. Koristi puno više memorije; zadano isključeno na uređajima s 2 GB RAM-a ili manje.</string>
-    <string name="layout_trailer_subtitles">Titlovi trailera</string>
-    <string name="layout_trailer_subtitles_sub">Prikaži titlove na trailerima na tvom preferiranom jeziku titlova, kada su dostupni.</string>
     <string name="layout_detail_group_episodes">Epizode</string>
-    <string name="layout_detail_group_trailers">Traileri</string>
     <string name="layout_detail_group_metadata">Metapodaci</string>
     <string name="layout_prefer_external_meta">Preferiraj metapodatke vanjskog dodatka</string>
     <string name="layout_prefer_external_meta_sub">Koristi metapodatke iz vanjskog dodatka umjesto dodatka kataloga.</string>
@@ -987,15 +911,6 @@
     <string name="layout_expand_poster_sub">Proširi fokusirani poster nakon odgode neaktivnosti.</string>
     <string name="layout_expand_delay">Odgoda proširenja pozadine</string>
     <string name="layout_expand_delay_sub">Koliko dugo čekati prije proširenja fokusiranih kartica.</string>
-    <string name="layout_autoplay_trailer">Automatski reproduciraj trailer</string>
-    <string name="layout_autoplay_trailer_expanded">Automatski reproduciraj trailer u proširenoj kartici</string>
-    <string name="layout_autoplay_trailer_sub">Reproduciraj pretpregled trailera za fokusirani sadržaj kada je dostupan.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Reproduciraj trailer unutar proširene pozadine kada je dostupan.</string>
-    <string name="layout_trailer_muted">Reproduciraj trailer bez zvuka</string>
-    <string name="layout_trailer_muted_sub_preview">Isključi zvuk trailera tijekom automatskog pretpregleda.</string>
-    <string name="layout_trailer_muted_sub_expanded">Isključi zvuk trailera u proširenim karticama.</string>
-    <string name="layout_trailer_continue_in_details">Nastavi trailer u detaljima</string>
-    <string name="layout_trailer_continue_in_details_sub">Nastavi reproducirati trailer kada otvoriš stranicu detalja.</string>
     <string name="layout_section_card_style">Kartica postera</string>
     <string name="layout_section_card_style_desc">Podesi širinu kartice i zaobljenost kutova.</string>
     <string name="settings_card_depth_title">Efekt dubine kartica</string>
@@ -1024,14 +939,8 @@
     <string name="settings_card_depth_surface_continue_watching">Nastavi gledati</string>
     <string name="settings_card_depth_surface_episodes">Kartice epizoda</string>
     <string name="settings_card_depth_surface_cast">Glumci</string>
-    <string name="settings_card_depth_surface_trailers">Traileri</string>
     <string name="layout_open">Otvoreno</string>
     <string name="layout_closed">Zatvoreno</string>
-    <string name="layout_trailer_location">Mjesto reprodukcije trailera u Modernom prikazu</string>
-    <string name="layout_trailer_location_sub">Odaberi gdje se pretpregled trailera reproducira u Modernom početnom zaslonu.</string>
-    <string name="layout_trailer_expanded_card">Proširena kartica</string>
-    <string name="layout_trailer_hero_media">Istaknuti medij</string>
-    <string name="layout_trailer_hero_media_no_expand">Istaknuti medij (bez proširenja)</string>
     <string name="layout_preset_compact">Kompaktno</string>
     <string name="layout_preset_dense">Gusto</string>
     <string name="layout_preset_standard">Standardno</string>
@@ -1051,43 +960,14 @@
     <string name="layout_custom">Prilagođeno</string>
 
     <!-- Prilagođeni URL postera -->
-    <string name="layout_custom_poster_title">Prilagođeni izvor postera</string>
-    <string name="layout_custom_poster_description">Unesi uzorak URL-a postera iz vanjske usluge. Ako rezervirano mjesto nema vrijednost za određeni naslov, koristi se izvorni poster.</string>
-    <string name="layout_custom_poster_clear">Očisti</string>
-    <string name="layout_custom_poster_active">✓ Prilagođeni izvor postera je aktivan</string>
-    <string name="layout_custom_poster_qr">Konfiguriraj putem mobitela</string>
-    <string name="custom_poster_qr_instruction">Skeniraj QR kôd mobitelom i zalijepi uzorak URL-a postera</string>
 
     <!-- Prilagođeni URL postera - prekidači zaslona -->
-    <string name="layout_custom_poster_screen_home">Početna</string>
-    <string name="layout_custom_poster_screen_continue_watching">Nastavi gledati</string>
-    <string name="layout_custom_poster_screen_collections">Kolekcije</string>
-    <string name="layout_custom_poster_screen_library">Biblioteka</string>
-    <string name="layout_custom_poster_screen_search">Pretraživanje</string>
-    <string name="layout_custom_poster_screen_details">Zaslon detalja</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">TV preporuke</string>
 
     <!-- Prilagođeni poster - web stranica -->
     <string name="layout_always_show_landscape_clearlogo">Uvijek pozadina s logotipom za vodoravne postere</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Zanemari vodoravni poster iz dodatka i umjesto toga koristi pozadinu s clearlogo slojem.</string>
     <string name="layout_hero_description_auto_scroll">Automatsko pomicanje opisa</string>
     <string name="layout_hero_description_auto_scroll_sub">Polako pomiči duge opise na početnom zaslonu umjesto da se skraćuju.</string>
-    <string name="web_custom_poster_title">Prilagođeni izvor postera</string>
-    <string name="web_custom_poster_subtitle">Zalijepi uzorak URL-a postera ispod i pritisni Spremi.</string>
-    <string name="web_custom_poster_label">Uzorak URL-a</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Spremi</string>
-    <string name="web_custom_poster_clear">Očisti</string>
-    <string name="web_custom_poster_saved">Spremljeno!</string>
-    <string name="web_custom_poster_cleared">Očišćeno</string>
-    <string name="web_custom_poster_error_empty">Unesi uzorak URL-a</string>
-    <string name="web_custom_poster_error_save">Spremanje nije uspjelo</string>
-    <string name="web_custom_poster_error_clear">Čišćenje nije uspjelo</string>
-    <string name="web_custom_poster_error_connection">Pogreška veze</string>
-    <string name="web_custom_poster_current">Trenutno:</string>
-    <string name="web_custom_poster_none">Uzorak nije postavljen</string>
-    <string name="web_custom_poster_loading">Učitavanje…</string>
-    <string name="web_custom_poster_placeholders_info">Rezervirana mjesta: {id} prosljeđuje sve ID-ove sadržaja. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} ciljaju jednu vrstu ID-a – ako nije dostupan, zadržava se izvorni poster. {imdb_id|tmdb_id|kitsu_id} navodi podržane vrste ID-a – koristi se odgovarajući ili se zadržava izvorni poster. Dodaj ? kako bi rezervirano mjesto bilo neobavezno, tj. postalo prazno umjesto preskakanja: {imdb_id?}. Ostala rezervirana mjesta: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="web_subtitle_font_title">Fontovi titlova</string>
     <string name="web_subtitle_font_subtitle">Odaberi .ttf ili .otf datoteku za korištenje u titlovima na tvom TV-u.</string>
     <string name="web_subtitle_font_choose">Odaberi datoteku fonta</string>
@@ -1151,40 +1031,7 @@
     <string name="animeskip_invalid_client_id">Neispravan Client ID</string>
     <string name="action_clear">Očisti</string>
 
-    <string name="tmdb_title">TMDB obogaćivanje</string>
-    <string name="tmdb_subtitle">Odaberi koja polja metapodataka dolaze s TMDB-a</string>
-    <string name="tmdb_enable_title">Omogući TMDB obogaćivanje</string>
-    <string name="tmdb_enable_subtitle">Koristi TMDB kao izvor metapodataka za poboljšanje podataka dodataka</string>
-    <string name="tmdb_modern_home_title">Omogući na Modernom početnom zaslonu</string>
-    <string name="tmdb_modern_home_subtitle">Primijeni TMDB obogaćivanje i na istaknuti odjeljak i fokusirane kartice Modernog početnog zaslona</string>
-    <string name="tmdb_enrich_continue_watching_title">Obogati Nastavi gledati</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Primijeni TMDB obogaćivanje na stavke u Nastavi gledati</string>
-    <string name="tmdb_language_title">Jezik</string>
-    <string name="tmdb_language_subtitle">Jezik TMDB metapodataka za naslov, logo i omogućena polja</string>
-    <string name="tmdb_artwork_title">Grafike</string>
-    <string name="tmdb_artwork_subtitle">Logo i pozadinske slike s TMDB-a</string>
-    <string name="tmdb_basic_info_title">Osnovni podaci</string>
-    <string name="tmdb_basic_info_subtitle">Opis, žanrovi i ocjena s TMDB-a</string>
-    <string name="tmdb_details_title">Detalji</string>
-    <string name="tmdb_details_subtitle">Trajanje, status, država i jezik s TMDB-a</string>
-    <string name="tmdb_credits_title">Zasluge</string>
-    <string name="tmdb_credits_subtitle">Glumci s fotografijama, redatelj i scenarist s TMDB-a</string>
-    <string name="tmdb_productions_title">Produkcije</string>
-    <string name="tmdb_productions_subtitle">Produkcijske kuće s TMDB-a</string>
-    <string name="tmdb_networks_title">Mreže</string>
-    <string name="tmdb_networks_subtitle">Mreže s logotipima s TMDB-a</string>
-    <string name="tmdb_episodes_title">Epizode</string>
-    <string name="tmdb_episodes_subtitle">Naslovi, opisi, sličice i trajanje epizoda s TMDB-a</string>
-    <string name="tmdb_season_posters_title">Posteri sezona</string>
-    <string name="tmdb_season_posters_subtitle">Posteri sezona s TMDB-a za kartice sezona na stranici detalja</string>
-    <string name="tmdb_trailers_title">Traileri</string>
-    <string name="tmdb_trailers_subtitle">Kandidati za trailer iz TMDB videa za odjeljak trailera na detaljima</string>
-    <string name="tmdb_more_like_this_title">Slično ovome</string>
-    <string name="tmdb_more_like_this_subtitle">Pozadine TMDB preporuka na zaslonima detalja i nakon gledanja</string>
-    <string name="tmdb_collections_title">Kolekcije</string>
-    <string name="tmdb_collections_subtitle">TMDB kolekcije filmova redoslijedom izlaska</string>
 
-    <string name="tmdb_language_dialog_title">TMDB jezik</string>
 
     <string name="qr_login_device_auth_failed">Autentifikacija uređaja nije uspjela</string>
 
@@ -1357,7 +1204,6 @@
     <string name="stream_finding_source">Traženje izvora streama</string>
     <string name="youtube_resolving_stream">Učitavanje YouTube videa</string>
     <string name="youtube_resolution_failed">Nije moguće učitati ovaj YouTube video.</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Vanjski</string>
     <string name="stream_player_picker_title">Koji player koristiti?</string>
     <string name="stream_player_internal">Interni</string>
@@ -1549,9 +1395,6 @@
     <string name="panel_failed_load_episodes">Učitavanje epizoda nije uspjelo</string>
 
     <string name="pause_you_are_watching">Gledaš</string>
-    <string name="pause_cast_label">Glumci</string>
-    <string name="pause_back_to_details">Natrag na detalje</string>
-    <string name="pause_as_character">kao %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Sljedeća epizoda</string>
@@ -1562,15 +1405,6 @@
     <string name="player_next_episode_prompt_message">Želiš li reproducirati sljedeću epizodu?</string>
     <string name="player_next_episode_prompt_yes">Da</string>
     <string name="player_next_episode_prompt_no">Ne, vrati se na detalje</string>
-    <string name="player_post_play_because">Zato što je pogledano: %1$s</string>
-    <string name="player_post_play_recommended">Preporučeno za tebe</string>
-    <string name="player_post_play_play">Reproduciraj</string>
-    <string name="player_post_play_previous_recommendation">Prethodna preporuka</string>
-    <string name="player_post_play_next_recommendation">Sljedeća preporuka</string>
-    <string name="player_post_play_return_to_player">Vrati se u player</string>
-    <string name="player_post_play_trailer_countdown">Trailer za %1$d</string>
-    <string name="player_post_play_trailer_playing">Trailer se reproducira</string>
-    <string name="player_post_play_trailer">Trailer</string>
     <string name="next_episode_unaired">Nije emitirano</string>
     <string name="next_episode_not_aired_yet">Sljedeća epizoda još nije emitirana</string>
     <string name="still_watching_title">Još uvijek gledaš?</string>
@@ -1737,13 +1571,6 @@
     <string name="profile_delete_btn">Izbriši profil</string>
     <string name="profile_saving">Spremanje\u2026</string>
 
-    <string name="cast_detail_error">Nešto je pošlo po zlu</string>
-    <string name="cast_detail_retry">Pokušaj ponovno</string>
-    <string name="cast_detail_filmography">Filmografija</string>
-    <string name="cast_detail_filter_all">Sve</string>
-    <string name="cast_detail_born">Datum rođenja: %1$s</string>
-    <string name="cast_detail_born_died">Datum rođenja: %1$s — †%2$s</string>
-    <string name="cast_detail_age">dob %1$d</string>
 
     <string name="catalog_see_all_from">iz %1$s</string>
     <string name="catalog_see_all_empty_title">Nema dostupnih stavki</string>
@@ -1754,10 +1581,6 @@
     <string name="layout_selection_continue">Nastavi</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Učitavanje ocjena epizoda...</string>
-    <string name="ratings_unavailable">Ocjene epizoda nisu dostupne.</string>
-    <string name="ratings_load_error">Nije moguće učitati ocjene epizoda.</string>
-    <string name="ratings_season_summary">Sezona %1$d - epizoda: %2$d</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Otkrij</string>
@@ -1821,8 +1644,6 @@
 
     <!-- Postavke titlova za reprodukciju -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <string name="cd_play">Reproduciraj</string>
     <string name="cd_pause">Pauziraj</string>
@@ -1861,10 +1682,8 @@
     <string name="cd_enable_addon">Omogući %1$s</string>
     <string name="cd_color_swatch">Boja %1$s</string>
     <string name="cd_emoji_option">Emoji %1$s</string>
-    <string name="cd_trailer_controls">Kontrole trailera</string>
     <string name="cd_seek_bar">Traka za premotavanje</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Otvori Otkrij</string>
     <string name="cd_clear_search">Očisti pretraživanje</string>
     <string name="cd_voice_search">Glasovno pretraživanje</string>
@@ -1970,84 +1789,8 @@
     <string name="collections_editor_shape_square">Kvadrat</string>
     <string name="collections_editor_addon_missing">Dodatak nije instaliran: %1$s</string>
     <string name="collections_editor_catalog_missing">Katalog nije dostupan</string>
-    <string name="collections_editor_add_tmdb_source">Dodaj TMDB izvor</string>
-    <string name="collections_editor_edit_tmdb_source">Uredi TMDB izvor</string>
-    <string name="collections_editor_tmdb_sources">TMDB izvori</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB ID ili URL</string>
-    <string name="collections_editor_tmdb_public_list">Javni TMDB popis</string>
-    <string name="collections_editor_tmdb_network_id">ID mreže</string>
-    <string name="collections_editor_tmdb_collection_id">ID kolekcije</string>
-    <string name="collections_editor_tmdb_company_search">Naziv, ID ili URL produkcijske kuće</string>
-    <string name="collections_editor_tmdb_display_title">Prikazani naslov</string>
-    <string name="collections_editor_tmdb_title_optional">Naslov (neobavezno)</string>
-    <string name="collections_editor_tmdb_search">Traži</string>
     <string name="collections_editor_add_source">Dodaj izvor</string>
     <string name="collections_editor_save_source">Spremi izvor</string>
-    <string name="collections_editor_tmdb_collection">TMDB kolekcija</string>
-    <string name="collections_editor_tmdb_default_list">TMDB popis</string>
-    <string name="collections_editor_tmdb_default_production">TMDB produkcija</string>
-    <string name="collections_editor_tmdb_default_network">TMDB mreža</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB Discover</string>
-    <string name="collections_editor_tmdb_movie_collection">TMDB kolekcija filmova</string>
-    <string name="collections_editor_tmdb_mode_presets">Predlošci</string>
-    <string name="collections_editor_tmdb_mode_public_list">Javni popis</string>
-    <string name="collections_editor_tmdb_mode_production">Produkcija</string>
-    <string name="collections_editor_tmdb_mode_network">Mreža</string>
-    <string name="collections_editor_tmdb_mode_person">Osoba</string>
-    <string name="collections_editor_tmdb_mode_director">Redatelj</string>
-    <string name="collections_editor_tmdb_mode_custom">Prilagođeno</string>
-    <string name="collections_editor_tmdb_person_credits">Filmografija osobe</string>
-    <string name="collections_editor_tmdb_director_credits">Redateljska filmografija</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB tvrtka %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Odaberi gotov izvor. Nakon dodavanja možeš ga urediti ili ukloniti.</string>
-    <string name="collections_editor_tmdb_help_list">Zalijepi URL javnog TMDB popisa ili samo broj iz URL-a.</string>
-    <string name="collections_editor_tmdb_help_production">Traži po nazivu studija ili zalijepi ID/URL TMDB tvrtke i dodaj ga izravno.</string>
-    <string name="collections_editor_tmdb_help_network">Unesi ID mreže. Uobičajene mreže dostupne su u Predlošcima i brzim filtrima.</string>
-    <string name="collections_editor_tmdb_help_collection">Traži naziv kolekcije filmova ili zalijepi ID kolekcije s TMDB-a.</string>
-    <string name="collections_editor_tmdb_help_person">Unesi ID ili URL TMDB osobe za izradu reda iz glumačkih uloga.</string>
-    <string name="collections_editor_tmdb_help_director">Unesi ID ili URL TMDB osobe za izradu reda iz redateljskih radova.</string>
-    <string name="collections_editor_tmdb_help_discover">Izradi dinamički TMDB red pomoću neobaveznih filtara. Ostavi polja prazna kada ti taj filtar ne treba.</string>
-    <string name="collections_editor_tmdb_search_helper">Primjeri: Marvel Studios, 420 ili https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Primjer: Star Wars Collection, Harry Potter Collection ili URL kolekcije.</string>
-    <string name="collections_editor_tmdb_network_helper">Primjeri ID-ova: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Primjer: https://www.themoviedb.org/list/8504994 ili 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">ID osobe</string>
-    <string name="collections_editor_tmdb_person_helper">Primjer: https://www.themoviedb.org/person/31-tom-hanks ili 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Prikazuje se kao naziv reda/kartice. Ako je prazno, Nuvio ga stvara iz izvora.</string>
-    <string name="collections_editor_tmdb_quick_genres">Brzi žanrovi</string>
-    <string name="collections_editor_tmdb_quick_languages">Brzi jezici</string>
-    <string name="collections_editor_tmdb_quick_countries">Brze države</string>
-    <string name="collections_editor_tmdb_quick_keywords">Brze ključne riječi</string>
-    <string name="collections_editor_tmdb_quick_companies">Brzi studiji</string>
-    <string name="collections_editor_tmdb_quick_networks">Brze mreže</string>
-    <string name="collections_editor_tmdb_genres">ID-ovi žanrova</string>
-    <string name="collections_editor_tmdb_genres_helper">Koristi TMDB brojeve žanrova. Više njih odvoji zarezima za I, ili okomitim crtama za ILI.</string>
-    <string name="collections_editor_tmdb_without_genres">Isključeni ID-ovi žanrova</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Isključi naslove koji odgovaraju ovim TMDB brojevima žanrova.</string>
-    <string name="collections_editor_tmdb_date_from">Datum izlaska ili emitiranja od</string>
-    <string name="collections_editor_tmdb_date_to">Datum izlaska ili emitiranja do</string>
-    <string name="collections_editor_tmdb_date_helper">Koristi GGGG-MM-DD, na primjer 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Minimalna ocjena</string>
-    <string name="collections_editor_tmdb_rating_max">Maksimalna ocjena</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB ocjena od 0 do 10. Primjer: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Minimalan broj glasova</string>
-    <string name="collections_editor_tmdb_votes_helper">Koristi ovo za izbjegavanje nepoznatih naslova s malo glasova. Primjer: 100.</string>
-    <string name="collections_editor_tmdb_language">Izvorni jezik</string>
-    <string name="collections_editor_tmdb_language_helper">Koristi dvoslovne kodove jezika, na primjer en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Država podrijetla</string>
-    <string name="collections_editor_tmdb_country_helper">Koristi dvoslovne kodove država, na primjer US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">ID-ovi ključnih riječi</string>
-    <string name="collections_editor_tmdb_keywords_helper">Koristi TMDB brojeve ključnih riječi. Brzi gumbi popunjavaju uobičajene primjere.</string>
-    <string name="collections_editor_tmdb_without_keywords">Isključeni ID-ovi ključnih riječi</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Isključi naslove koji odgovaraju ovim TMDB brojevima ključnih riječi.</string>
-    <string name="collections_editor_tmdb_companies">ID-ovi tvrtki</string>
-    <string name="collections_editor_tmdb_companies_helper">Koristi ID-ove studija/tvrtki. Brzi gumbi popunjavaju uobičajene primjere.</string>
-    <string name="collections_editor_tmdb_without_companies">Isključeni ID-ovi tvrtki</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Isključi naslove povezane s ovim TMDB brojevima tvrtki.</string>
-    <string name="collections_editor_tmdb_networks">ID-ovi mreža</string>
-    <string name="collections_editor_tmdb_networks_helper">Samo za serije. Koristi ID-ove mreža poput Netflix 213 ili HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Godina</string>
-    <string name="collections_editor_tmdb_year_helper">Koristi četveroznamenkastu godinu, na primjer 2024.</string>
     <string name="collections_editor_sort_original">Izvorno</string>
     <string name="collections_editor_sort_list_order">Redoslijed popisa</string>
     <string name="collections_editor_sort_recently_added">Nedavno dodano</string>
@@ -2056,25 +1799,7 @@
     <string name="collections_editor_sort_votes">Glasovi</string>
     <string name="collections_editor_direction_asc_short">Uzl.</string>
     <string name="collections_editor_direction_desc_short">Sil.</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Unesi ispravan TMDB ID ili URL</string>
-    <string name="collections_editor_error_load_tmdb_source">Nije moguće učitati TMDB izvor</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 ili 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 za Star Wars Collection</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 ili URL tvrtke</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 za Netflix, 49 za HBO, 2739 za Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 za Toma Hanksa ili URL osobe</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 za animaciju</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Engleski</string>
     <string name="collections_editor_language_korean">Korejski</string>
     <string name="collections_editor_language_japanese">Japanski</string>
@@ -2119,19 +1844,7 @@
     <string name="collection_editor_folder_count_other">Stavki: %1$d</string>
     <string name="collections_editor_delete_folder_title">Izbrisati mapu?</string>
     <string name="collections_editor_delete_folder_subtitle">Ovo će trajno izbrisati \"%1$s\" i njezin sadržaj.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel filmovi, Netflix originali, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Najbolji akcijski filmovi, Korejske drame, Animacija 2024.</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Filmovi Toma Hanksa, Omiljeni glumci</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Filmovi Christophera Nolana, Omiljeni redatelji</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 za superjunake</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 za Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 za Netflix</string>
     <string name="folder_detail_not_found">Mapa nije pronađena</string>
-    <string name="cast_error_load_details_for">Nije moguće učitati detalje za %1$s</string>
-    <string name="tmdb_entity_error_load_named">Nije moguće učitati %1$s</string>
-    <string name="tmdb_entity_error_load">Nije moguće učitati TMDB entitet</string>
 
     <!-- Zamjenski naslov kataloga -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
@@ -2150,18 +1863,6 @@
     <string name="collections_editor_emoji_category_flags">Zastave</string>
     <string name="collections_editor_emoji_category_symbols">Simboli</string>
     <!-- Uređivač kolekcija: TMDB rezervirani tekstovi + žanrovi -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 za Netflix, 49 za HBO, 2739 za Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 za Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 ili URL tvrtke</string>
-    <string name="collections_editor_tmdb_genre_action">Akcija</string>
-    <string name="collections_editor_tmdb_genre_adventure">Avantura</string>
-    <string name="collections_editor_tmdb_genre_animation">Animacija</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedija</string>
-    <string name="collections_editor_tmdb_genre_horror">Horor</string>
-    <string name="collections_editor_tmdb_genre_scifi">ZF</string>
-    <string name="collections_editor_tmdb_genre_drama">Drama</string>
-    <string name="collections_editor_tmdb_genre_crime">Kriminalistički</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality</string>
     <!-- Predlošci regexa za automatsku reprodukciju -->
     <string name="autoplay_regex_preset_any_1080p_plus">Bilo koji 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -2217,7 +1918,6 @@
     <string name="collections_import_error_invalid_tile_shape">Kolekcija \"%1$s\", mapa \"%2$s\": neispravan tileShape \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Kolekcija \"%1$s\", mapa \"%2$s\", izvor %3$d: neispravan format</string>
     <string name="collections_import_error_source_required_fields">Kolekcija \"%1$s\", mapa \"%2$s\", izvor %3$d: nedostaju obavezna polja</string>
-    <string name="collections_import_error_missing_tmdb_type">Kolekcija \"%1$s\", mapa \"%2$s\", izvor %3$d: nedostaje vrsta TMDB izvora</string>
     <string name="collections_import_error_json_parse">Pogreška parsiranja JSON-a: %1$s</string>
 
     <!-- Poruke biblioteke -->
@@ -2248,12 +1948,8 @@
 
     <!-- Pogreške detalja / opcija postera -->
     <string name="detail_error_update_library_failed">Ažuriranje biblioteke nije uspjelo</string>
-    <string name="detail_error_load_lists_failed">Učitavanje popisa nije uspjelo</string>
-    <string name="detail_error_update_lists_failed">Ažuriranje popisa nije uspjelo</string>
     <string name="detail_error_update_watched_failed">Ažuriranje statusa gledanja nije uspjelo</string>
     <string name="detail_error_update_episode_watched_failed">Ažuriranje statusa gledanja epizode nije uspjelo</string>
-    <string name="poster_options_error_load_lists_failed">Učitavanje popisa nije uspjelo</string>
-    <string name="poster_options_error_update_lists_failed">Ažuriranje popisa nije uspjelo</string>
 
     <!-- Pogreške pretraživanja -->
     <string name="search_error_load_addons_failed">Učitavanje dodataka nije uspjelo</string>
@@ -2265,9 +1961,6 @@
     <string name="stream_embedded_fallback_name">Ugrađeni stream</string>
     <string name="stream_quality_unknown">Nepoznato</string>
     <string name="stream_addon_unknown">Nepoznato</string>
-    <string name="tmdb_unknown_entity">Nepoznato</string>
-    <string name="web_tmdb_company_fallback">TMDB tvrtka %1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
     <string name="web_error_invalid_request_body">Neispravno tijelo zahtjeva</string>
 
     <!-- Zamjenski preferirani jezik titlova -->
@@ -2311,8 +2004,6 @@
     <string name="stream_error_fetch_failed">Dohvaćanje streamova nije uspjelo</string>
 
     <!-- Početna: pogreške odabira popisa pri dugom pritisku postera -->
-    <string name="home_poster_lists_error_load_failed">Učitavanje popisa nije uspjelo</string>
-    <string name="home_poster_lists_error_update_failed">Ažuriranje popisa nije uspjelo</string>
 
     <!-- Odabir profila: poruke PIN sloja -->
 
@@ -2463,8 +2154,6 @@
     <!-- Razne zamjenske vrijednosti -->
     <string name="playback_estimated_memory_usage">Procijenjena potrošnja memorije: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
 
     <!-- Dijagnostički test propusnosti streama i blokova -->
     <string name="stream_test_section_header">Dijagnostika propusnosti streama</string>

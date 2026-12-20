@@ -9,8 +9,4 @@
     <string name="rating_removed">Valutazione rimossa</string>
     <string name="rating_failed">Impossibile aggiornare la valutazione su %1$s</string>
     <string name="rating_remove">Rimuovi</string>
-    <string name="tracking_ratings_title">Valutazioni</string>
-    <string name="tracking_ratings_subtitle">Dove le tue valutazioni vengono salvate e lette</string>
-    <string name="tracking_ratings_dialog_subtitle">Valuta i titoli dalla pagina dei dettagli. Le valutazioni vengono salvate e lette dal servizio che scegli.</string>
-    <string name="tracking_ratings_off_description">Nascondi il pulsante di valutazione.</string>
 </resources>

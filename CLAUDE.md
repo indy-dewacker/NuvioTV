@@ -29,7 +29,7 @@ Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack C
 Layered under `app/src/main/java/com/nuvio/tv/`:
 
 - `domain/`: models, repository interfaces and deeplink types.
-- `data/`: implementations of those repositories, plus `local` (DataStore/storage), `remote` (HTTP APIs), `mapper`, and one package per integration (`anilist`, `mediaserver`, `trailer`).
+- `data/`: implementations of those repositories, plus `local` (DataStore/storage), `remote` (HTTP APIs), `mapper`, and one package per integration (`anilist`, `mediaserver`).
 - `core/`: cross-cutting engines that do not fit a single repository. Notable ones:
   - `player/`: Media3 setup, Dolby Vision RPU/HDR10+ handling, load control, auto-play policy (`StreamAutoPlaySelector`), external-player launching.
   - `streams/`: stream ranking, badges and release-name parsing.

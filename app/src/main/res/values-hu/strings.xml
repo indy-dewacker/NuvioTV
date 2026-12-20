@@ -90,7 +90,6 @@
     <string name="web_import_error_invalid_tile_shape">\"{collection}\" gyűjtemény, \"{folder}\" mappa: érvénytelen tileShape \"{shape}\"</string>
     <string name="web_import_error_source_invalid_format">\"{collection}\" gyűjtemény, \"{folder}\" mappa, {index}. forrás: érvénytelen formátum</string>
     <string name="web_import_error_source_missing_addon_fields">\"{collection}\" gyűjtemény, \"{folder}\" mappa, {index}. forrás: hiányzó kötelező mezők (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">\"{collection}\" gyűjtemény, \"{folder}\" mappa, {index}. forrás: hiányzó TMDB forrástípus</string>
     <string name="web_import_success">Sikeresen importálva: {count} gyűjtemény. Ellenőrizd, majd kattints a Módosítások mentése gombra az alkalmazáshoz.</string>
     <string name="web_import_invalid_json">Érvénytelen JSON</string>
 
@@ -185,11 +184,8 @@
     <string name="hero_remove_from_library">Eltávolítás a könyvtárból</string>
     <string name="hero_mark_watched">Megjelölés megtekintettként</string>
     <string name="hero_mark_unwatched">Megjelölés nem megtekintettként</string>
-    <string name="hero_play_trailer">Előzetes lejátszása</string>
-    <string name="hero_press_back_trailer">Nyomd meg a vissza gombot az előzetes bezárásához</string>
     <string name="hero_synopsis_read_more">Bővebben</string>
     <string name="hero_synopsis_dismiss_hint">A bezáráshoz nyomd meg a vissza gombot</string>
-    <string name="cd_rating">Értékelés</string>
 
     <string name="episodes_season">%1$d. évad</string>
     <string name="episodes_specials">Különkiadások</string>
@@ -216,7 +212,6 @@
     <string name="detail_episode_marked_unwatched">Epizód megjelölve nem megtekintettként</string>
     <string name="detail_episode_marked_rewatched">Epizód megjelölve újranézettként</string>
     <string name="detail_episode_marked_not_rewatched">Epizód megjelölve nem újranézettként</string>
-    <string name="detail_lists_updated">Listák frissítve</string>
     <string name="detail_movie_marked_watched">Megjelölve megtekintettként</string>
     <string name="detail_movie_marked_unwatched">Megjelölve nem megtekintettként</string>
     <string name="detail_all_episodes_watched">Minden epizód megnézve</string>
@@ -234,47 +229,6 @@
     <string name="detail_btn_play_episode">%1$d. évad %2$d. rész lejátszása</string>
     <string name="detail_btn_resume_episode">%1$d. évad %2$d. rész folytatása</string>
     <string name="detail_btn_next_episode">Következő: %1$d. évad %2$d. rész</string>
-    <string name="detail_tab_cast">Alkotók és stáblista</string>
-    <string name="cast_role_creator">Alkotó</string>
-    <string name="cast_role_director">Rendező</string>
-    <string name="cast_role_writer">Író</string>
-    <string name="detail_tab_ratings">Értékelések</string>
-    <string name="detail_tab_more_like_this">Hasonló tartalmak</string>
-    <string name="detail_tab_trailer">Előzetes</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Forrás: TMDB</string>
-    <string name="detail_section_network">Csatorna</string>
-    <string name="detail_section_production">Gyártás</string>
-    <string name="detail_trailer_loading">Előzetes betöltése...</string>
-    <string name="detail_trailer_error">Jelenleg nem sikerült betölteni az előzetest.</string>
-    <string name="tmdb_entity_kind_company">Gyártócég</string>
-    <string name="tmdb_entity_kind_network">Csatorna</string>
-    <string name="tmdb_entity_rail_popular">Népszerű</string>
-    <string name="tmdb_entity_rail_top_rated">Legjobbra értékelt</string>
-    <string name="tmdb_entity_rail_recent">Legutóbbi</string>
-    <string name="tmdb_entity_rail_most_voted">Legtöbb szavazat</string>
-    <string name="collections_editor_tmdb_watch_region">Megtekintési régió</string>
-    <string name="collections_editor_tmdb_watch_region_helper">ISO 3166-1 országkód, ahol a tartalom elérhető. Például: HU, US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Gyakori régiók</string>
-    <string name="collections_editor_tmdb_watch_providers">Streamingszolgáltató-azonosítók (ID)</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Használj TMDB-szolgáltatóazonosítókat. Több megadásakor az ÉS kapcsolathoz használj vesszőt, a VAGY kapcsolathoz függőleges vonalat (|).</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">Kizárt szolgáltatóazonosítók (ID)</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Kizárja azokat a címeket, amelyek a kiválasztott régióban ezeknél a TMDB-szolgáltatóknál érhetők el.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Gyakori szolgáltatók</string>
-    <string name="tmdb_error_load_source">Nem sikerült betölteni a TMDB-forrást</string>
-    <string name="tmdb_error_list_not_found">A TMDB-lista nem található</string>
-    <string name="tmdb_error_collection_not_found">A TMDB-gyűjtemény nem található</string>
-    <string name="tmdb_error_company_not_found">A TMDB-cég nem található</string>
-    <string name="tmdb_error_network_not_found">A TMDB-tévéhálózat nem található</string>
-    <string name="tmdb_error_person_not_found">A TMDB-személy nem található</string>
-    <string name="tmdb_error_missing_list_id">Hiányzó TMDB-lista-azonosító (ID)</string>
-    <string name="tmdb_error_missing_collection_id">Hiányzó TMDB-gyűjtemény-azonosító (ID)</string>
-    <string name="tmdb_error_missing_person_id">Hiányzó TMDB-személy-azonosító (ID)</string>
-    <string name="tmdb_error_person_credits_not_found">A TMDB-személy közreműködései nem találhatók</string>
-    <string name="tmdb_error_discover_no_data">A TMDB-felfedezés nem adott vissza adatot</string>
-    <string name="tmdb_entity_empty_title">Nem találhatók címek</string>
-    <string name="tmdb_entity_empty_subtitle">A TMDB jelenleg nem rendelkezik böngészhető tartalommal ehhez a választáshoz.</string>
     <string name="episodes_unavailable">Nem érhető el</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">Befejeződött</string>
@@ -296,8 +250,6 @@
     <string name="movie_status_rumored">Nem megerősített</string>
     <string name="movie_status_in_production">Gyártás alatt</string>
     <string name="movie_status_post_production">Utómunka alatt</string>
-    <string name="detail_lists_fallback">Listák</string>
-    <string name="detail_lists_subtitle">Válaszd ki, melyik listába kerüljön be ez a tartalom.</string>
     <string name="action_save">Mentés</string>
     <string name="action_saving">Mentés...</string>
 
@@ -387,12 +339,8 @@
     <string name="licenses_attributions_haze_body">Háttérelmosáshoz használjuk. Készítette Chris Banes. Apache License 2.0 alatt érhető el.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">A forráskód és a licencfeltételek elérhetők a projekt tárolójában. Licenc: GNU General Public License v3.0.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">A Nuvio a TMDB API-t használja a filmek és TV-műsorok metaadataihoz, borítóképeihez, előzeteseihez, stáblistáihoz, gyártási adataihoz, gyűjteményeihez és ajánlásaihoz. Ez a termék a TMDB API-t használja, de a TMDB nem hagyta jóvá és nem tanúsította.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">A Nuvio az IntroDB API-t használja a közösség által beküldött intró-, összefoglaló-, stáblista- és előzetes-időbélyegekhez, amelyeket az átugrási vezérlők használnak. A Nuvio nem áll kapcsolatban az IntroDB-vel, és az IntroDB nem hagyta jóvá.</string>
-    <string name="licenses_attributions_imdb_title">IMDb nem kereskedelmi adatkészletek</string>
-    <string name="licenses_attributions_imdb_body">A Nuvio az IMDb nem kereskedelmi adatkészleteit, beleértve a title.ratings.tsv.gz fájlt, az IMDb értékelésekhez és szavazatszámokhoz használja. Az információk az IMDb (https://www.imdb.com) jóvoltából származnak. Engedéllyel felhasználva. Az IMDb adatai személyes és nem kereskedelmi célokra használhatók az IMDb feltételei alapján.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Android lejátszó motorként használva. Licenc: Apache License, 2.0-s verzió.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -527,7 +475,6 @@
     <string name="confirm_exit_toast">A kilépéshez nyomd meg újra a Vissza gombot</string>
     <string name="settings_debug">Hibakeresés</string>
     <string name="settings_integrations_section">Integrációk</string>
-    <string name="settings_tmdb_subtitle">Metaadat-bővítés beállításai</string>
     <string name="settings_animeskip_subtitle">Anime intró/outró átugrási időbélyegek</string>
 
     <string name="playback_title">Lejátszási beállítások</string>
@@ -643,11 +590,6 @@
     <string name="playback_exo_chapters_sub">Az MKV-fájlok fejezeteinek beolvasása, hogy megjelenjenek a folyamatjelzőn, és lehessen köztük lépkedni.</string>
     <string name="playback_chapter_title_title">Fejezetcím megjelenítése</string>
     <string name="playback_chapter_title_sub">Az aktuális fejezet nevének megjelenítése az idősáv felett.</string>
-    <string name="audio_trailer_section">Előzetes</string>
-    <string name="audio_autoplay_trailers">Előzetesek automatikus lejátszása</string>
-    <string name="audio_autoplay_trailers_sub">Előzetesek automatikus lejátszása az adatlapon és a lejátszás utáni képernyőn</string>
-    <string name="audio_autoplay_trailers_sub_direct_only">Előzetesek automatikus lejátszása az adatlapon és a lejátszás utáni képernyőn. Olyan metaadat-kiegészítő kell hozzá, amely közvetlen előzetes-streameket ad vissza, a YouTube-előzeteseket ez a verzió nem támogatja.</string>
-    <string name="audio_trailer_delay">Előzetes késleltetése</string>
     <string name="audio_section">Hang</string>
     <string name="audio_lang_default">Alapértelmezett (médiafájl)</string>
     <string name="audio_lang_device">Eszköz nyelve</string>
@@ -885,7 +827,6 @@
     <string name="layout_section_sidebar">Oldalsáv és navigáció</string>
     <string name="layout_section_sidebar_desc">Az oldalsáv stílusa és a Felfedezés helye.</string>
     <string name="layout_section_card_depth_desc">Szegélyfény és csillogás a tartalomképeken.</string>
-    <string name="layout_section_custom_poster_desc">Külső szolgáltatástól származó poszterek használata.</string>
     <string name="layout_collapse_sidebar">Oldalsáv összecsukása</string>
     <string name="layout_collapse_sidebar_sub">Oldalsáv elrejtése alapértelmezés szerint, fókusz esetén jelenik meg.</string>
     <string name="layout_hide_calendar">Naptár elrejtése</string>
@@ -921,13 +862,6 @@
     <string name="layout_hide_unreleased_sub">A még meg nem jelent filmek és sorozatok elrejtése.</string>
     <string name="layout_section_detail">Adatlap</string>
     <string name="layout_section_detail_desc">Az adatlap és az epizódok képernyőjének beállításai</string>
-    <string name="layout_overall_ratings">Általános értékelések</string>
-    <string name="layout_overall_ratings_sub_on">A normál és a TMDB-értékelések láthatók.</string>
-    <string name="layout_episode_ratings">Epizódértékelések</string>
-    <string name="layout_episode_ratings_sub">Válaszd ki, mely epizódértékelések legyenek láthatók.</string>
-    <string name="layout_ratings_show">Megjelenítés</string>
-    <string name="layout_ratings_hide">Elrejtés</string>
-    <string name="layout_ratings_hide_unwatched">Nem látottak elrejtése</string>
     <string name="layout_section_streams">Streamek</string>
     <string name="layout_section_streams_desc">A stream találatok és a lejátszó forráspanelek megjelenítési beállításai.</string>
     <string name="layout_section_continue_watching">Nézés folytatása</string>
@@ -980,18 +914,7 @@
     <string name="layout_cw_click_details_upcoming">Adatlap csak a közelgőknél</string>
     <string name="layout_cw_click_details_upcoming_desc">A még adásba nem került epizódoknál az adatlap, a többinél a stream nyílik meg</string>
     <string name="upcoming_section_title">Hamarosan</string>
-    <string name="layout_trailer_button">Előzetes gomb megjelenítése</string>
-    <string name="layout_trailer_button_sub">Előzetes gomb az adatlapon (csak ha van elérhető előzetes).</string>
-    <string name="layout_trailer_play_in_background">Lejátszás a háttérben</string>
-    <string name="layout_trailer_play_in_background_sub">Az előzetes a háttérkép helyén indul el, miközben az oldal látható marad.</string>
-    <string name="layout_trailer_pause_on_scroll">Szünet görgetéskor</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Az előzetes szünetel, ha lefelé görgetsz, majd folytatódik, amikor visszatérsz az oldal tetejére.</string>
-    <string name="layout_trailer_4k">4K előzetesek</string>
-    <string name="layout_trailer_4k_sub">Előzetesek lejátszása 1080p feletti felbontásban, ha elérhető. Jóval több memóriát használ, ezért 2 GB vagy kevesebb RAM-mal rendelkező eszközökön alapból ki van kapcsolva.</string>
-    <string name="layout_trailer_subtitles">Előzetesek feliratai</string>
-    <string name="layout_trailer_subtitles_sub">Feliratok megjelenítése az előzeteseken a preferált feliratnyelveden, ha elérhető.</string>
     <string name="layout_detail_group_episodes">Epizódok</string>
-    <string name="layout_detail_group_trailers">Előzetesek</string>
     <string name="layout_detail_group_metadata">Metaadatok</string>
     <string name="layout_prefer_external_meta">Külső kiegészítő metaadatainak előnyben részesítése</string>
     <string name="layout_prefer_external_meta_sub">Külső kiegészítő metaadatainak használata a katalógus-kiegészítőé helyett.</string>
@@ -1003,17 +926,6 @@
     <string name="layout_expand_poster_sub">A kijelölt poszter kiterjesztése várakozás után.</string>
     <string name="layout_expand_delay">Háttérkiterjesztés késleltetése</string>
     <string name="layout_expand_delay_sub">Várakozási idő a kijelölt kártyák kiterjesztése előtt.</string>
-    <string name="layout_autoplay_trailer">Előzetes automatikus lejátszása</string>
-    <string name="layout_autoplay_trailer_expanded">Előzetes automatikus lejátszása kiterjesztett kártyán</string>
-    <string name="layout_autoplay_trailer_sub">Előnézeti videó lejátszása a kijelölt tartalomhoz, ha elérhető.</string>
-    <string name="layout_autoplay_trailer_sub_direct_only">Előnézeti videó lejátszása a kijelölt tartalomhoz, ha elérhető. Olyan metaadat-kiegészítő kell hozzá, amely közvetlen előzetes-streameket ad vissza, a YouTube-előzeteseket ez a verzió nem támogatja.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Előzetes lejátszása a kiterjesztett háttérben, ha elérhető.</string>
-    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Előzetes lejátszása a kiterjesztett háttérben, ha elérhető. Olyan metaadat-kiegészítő kell hozzá, amely közvetlen előzetes-streameket ad vissza, a YouTube-előzeteseket ez a verzió nem támogatja.</string>
-    <string name="layout_trailer_muted">Előzetes lejátszása némítva</string>
-    <string name="layout_trailer_muted_sub_preview">Előzetes hangjának némítása automatikus lejátszáskor.</string>
-    <string name="layout_trailer_muted_sub_expanded">Előzetes hangjának némítása a kiterjesztett kártyákon.</string>
-    <string name="layout_trailer_continue_in_details">Előzetes folytatása az adatlapon</string>
-    <string name="layout_trailer_continue_in_details_sub">Az előzetes tovább játszódik, amikor megnyitod az adatlapot.</string>
     <string name="layout_section_card_style">Poszterkártya stílusa</string>
     <string name="layout_section_card_style_desc">Kártyaszélesség és sarokkerekítés finomhangolása.</string>
     <string name="settings_card_depth_title">Kártyák mélységhatása</string>
@@ -1042,14 +954,8 @@
     <string name="settings_card_depth_surface_continue_watching">Nézés folytatása</string>
     <string name="settings_card_depth_surface_episodes">Epizódkártyák</string>
     <string name="settings_card_depth_surface_cast">Szereplők</string>
-    <string name="settings_card_depth_surface_trailers">Előzetesek</string>
     <string name="layout_open">Nyitott</string>
     <string name="layout_closed">Zárt</string>
-    <string name="layout_trailer_location">Modern előzetes lejátszási helye</string>
-    <string name="layout_trailer_location_sub">Válaszd ki, hol induljon az előzetes Modern nézetben.</string>
-    <string name="layout_trailer_expanded_card">Kiterjesztett kártya</string>
-    <string name="layout_trailer_hero_media">Kiemelt média</string>
-    <string name="layout_trailer_hero_media_no_expand">Kiemelt média (kibontás nélkül)</string>
     <string name="layout_preset_compact">Kompakt</string>
     <string name="layout_preset_dense">Sűrű</string>
     <string name="layout_preset_standard">Normál</string>
@@ -1067,41 +973,12 @@
     <string name="layout_card_radius">Sarokkerekítés</string>
     <string name="layout_reset_default">Visszaállítás alapértelmezettre</string>
     <string name="layout_custom">Egyéni</string>
-    <string name="layout_custom_poster_title">Egyéni poszterforrás</string>
-    <string name="layout_custom_poster_description">Adj meg egy külső szolgáltatásból származó poszter-URL-mintát. Ha egy helyőrzőnek nincs értéke egy adott címhez, a Nuvio az eredeti posztert használja.</string>
-    <string name="layout_custom_poster_clear">Törlés</string>
-    <string name="layout_custom_poster_active">✓ Egyéni poszterforrás használatban</string>
-    <string name="layout_custom_poster_qr">Beállítás telefonon</string>
-    <string name="custom_poster_qr_instruction">Olvasd be a QR-kódot a telefonoddal, és illeszd be a poszter-URL-mintát</string>
-    <string name="layout_custom_poster_screen_home">Kezdőlap</string>
-    <string name="layout_custom_poster_screen_continue_watching">Nézés folytatása</string>
-    <string name="layout_custom_poster_screen_collections">Gyűjtemények</string>
-    <string name="layout_custom_poster_screen_library">Könyvtár</string>
-    <string name="layout_custom_poster_screen_search">Keresés</string>
-    <string name="layout_custom_poster_screen_details">Adatlap</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">TV-ajánlások</string>
     <string name="layout_always_show_landscape_clearlogo">Fekvő posztereknél mindig háttérkép logóval</string>
     <string name="layout_always_show_landscape_clearlogo_sub">A kiegészítő fekvő posztere helyett a háttérkép jelenik meg a tartalom logójával.</string>
     <string name="layout_show_library_badge">„A könyvtárban” jelvény megjelenítése</string>
     <string name="layout_show_library_badge_sub">A könyvtáradban lévő címek posztereinek megjelölése könyvjelző-jelvénnyel.</string>
     <string name="layout_hero_description_auto_scroll">Leírások automatikus görgetése</string>
     <string name="layout_hero_description_auto_scroll_sub">A kezdőlapon a hosszú leírásokat levágás helyett lassan görgeti.</string>
-    <string name="web_custom_poster_title">Egyéni poszterforrás</string>
-    <string name="web_custom_poster_subtitle">Illeszd be alább a poszter-URL-mintát, majd nyomd meg a Mentés gombot.</string>
-    <string name="web_custom_poster_label">URL-minta</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Mentés</string>
-    <string name="web_custom_poster_clear">Törlés</string>
-    <string name="web_custom_poster_saved">Mentve!</string>
-    <string name="web_custom_poster_cleared">Törölve</string>
-    <string name="web_custom_poster_error_empty">Adj meg egy URL-mintát</string>
-    <string name="web_custom_poster_error_save">Nem sikerült menteni</string>
-    <string name="web_custom_poster_error_clear">Nem sikerült törölni</string>
-    <string name="web_custom_poster_error_connection">Kapcsolódási hiba</string>
-    <string name="web_custom_poster_current">Jelenlegi:</string>
-    <string name="web_custom_poster_none">Nincs megadva URL-minta</string>
-    <string name="web_custom_poster_loading">Betöltés...</string>
-    <string name="web_custom_poster_placeholders_info">Helyőrzők: a {id} minden elérhető tartalomazonosítót továbbít. A {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} egyetlen azonosítótípust céloz; ha nem elérhető, az eredeti poszter marad. A {imdb_id|tmdb_id|kitsu_id} felsorolja a támogatott azonosítótípusokat; a megfelelő lesz használva, egyébként az eredeti poszter marad. A helyőrzőt a ? jellel teheted opcionálissá, ilyenkor kihagyás helyett üres értéket kap: {imdb_id?}. További helyőrzők: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="web_subtitle_font_title">Feliratbetűtípusok</string>
     <string name="web_subtitle_font_subtitle">Válassz egy .ttf vagy .otf fájlt a tévén megjelenő feliratokhoz.</string>
     <string name="web_subtitle_font_choose">Betűtípusfájl kiválasztása</string>
@@ -1165,40 +1042,7 @@
     <string name="animeskip_invalid_client_id">Érvénytelen azonosító</string>
     <string name="action_clear">Törlés</string>
 
-    <string name="tmdb_title">TMDB-adatbővítés</string>
-    <string name="tmdb_subtitle">Válaszd ki, mely metaadat-mezők származzanak a TMDB-ről</string>
-    <string name="tmdb_enable_title">TMDB-adatbővítés engedélyezése</string>
-    <string name="tmdb_enable_subtitle">A TMDB használata metaadat-forrásként a kiegészítők adatainak kibővítéséhez</string>
-    <string name="tmdb_modern_home_title">Engedélyezés Modern nézetben</string>
-    <string name="tmdb_modern_home_subtitle">TMDB adatbővítés alkalmazása a Modern kezdőlap kiemelt elemeire és a fókuszált kártyákra.</string>
-    <string name="tmdb_enrich_continue_watching_title">Nézés folytatása bővítése</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">TMDB adatbővítés alkalmazása a Nézés folytatása elemeire</string>
-    <string name="tmdb_language_title">Nyelv</string>
-    <string name="tmdb_language_subtitle">A TMDB-metaadatok (cím, logó és engedélyezett mezők) nyelve</string>
-    <string name="tmdb_artwork_title">Képek</string>
-    <string name="tmdb_artwork_subtitle">Logók és háttérképek a TMDB-ről</string>
-    <string name="tmdb_basic_info_title">Alapinformációk</string>
-    <string name="tmdb_basic_info_subtitle">Leírás, műfajok és értékelések a TMDB-ről</string>
-    <string name="tmdb_details_title">Részletek</string>
-    <string name="tmdb_details_subtitle">Játékidő, állapot, ország és nyelv a TMDB-ről</string>
-    <string name="tmdb_credits_title">Szereplők és stáb</string>
-    <string name="tmdb_credits_subtitle">Szereplők (fotókkal), rendező és író a TMDB-ről</string>
-    <string name="tmdb_productions_title">Gyártók</string>
-    <string name="tmdb_productions_subtitle">Gyártócégek a TMDB-ről</string>
-    <string name="tmdb_networks_title">Csatornák</string>
-    <string name="tmdb_networks_subtitle">Csatornák és logóik a TMDB-ről</string>
-    <string name="tmdb_episodes_title">Epizódok</string>
-    <string name="tmdb_episodes_subtitle">Epizódcímek, leírások, bélyegképek és játékidő a TMDB-ről</string>
-    <string name="tmdb_season_posters_title">Évadposzterek</string>
-    <string name="tmdb_season_posters_subtitle">TMDB-évadposzterek az adatlap évadfüleihez</string>
-    <string name="tmdb_trailers_title">Előzetesek</string>
-    <string name="tmdb_trailers_subtitle">Előzetesek a TMDB videóiból az adatlap Előzetesek részéhez</string>
-    <string name="tmdb_more_like_this_title">Hasonló tartalmak</string>
-    <string name="tmdb_more_like_this_subtitle">TMDB ajánlások az adatlapon és a lejátszás utáni képernyőn</string>
-    <string name="tmdb_collections_title">Gyűjtemények</string>
-    <string name="tmdb_collections_subtitle">TMDB-filmgyűjtemények megjelenési sorrendben</string>
 
-    <string name="tmdb_language_dialog_title">TMDB nyelv</string>
 
     <string name="qr_login_device_auth_failed">Nem sikerült az eszköz hitelesítése</string>
 
@@ -1371,7 +1215,6 @@
     <string name="stream_finding_source">Forrás keresése...</string>
     <string name="youtube_resolving_stream">YouTube-videó betöltése</string>
     <string name="youtube_resolution_failed">Nem sikerült betölteni ezt a YouTube-videót.</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Külső</string>
     <string name="stream_player_picker_title">Melyik lejátszót használjuk?</string>
     <string name="stream_player_internal">Belső</string>
@@ -1565,9 +1408,6 @@
     <string name="panel_failed_load_episodes">Nem sikerült betölteni az epizódokat</string>
 
     <string name="pause_you_are_watching">Ezt nézed</string>
-    <string name="pause_cast_label">Szereplők</string>
-    <string name="pause_back_to_details">Vissza a részletekhez</string>
-    <string name="pause_as_character">mint %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Következő epizód</string>
@@ -1578,15 +1418,6 @@
     <string name="player_next_episode_prompt_message">Szeretnéd lejátszani a következő epizódot?</string>
     <string name="player_next_episode_prompt_yes">Igen</string>
     <string name="player_next_episode_prompt_no">Nem, vissza a részletekhez</string>
-    <string name="player_post_play_because">Mert ezt nézted: %1$s</string>
-    <string name="player_post_play_recommended">Neked ajánlott</string>
-    <string name="player_post_play_play">Lejátszás</string>
-    <string name="player_post_play_previous_recommendation">Előző ajánlás</string>
-    <string name="player_post_play_next_recommendation">Következő ajánlás</string>
-    <string name="player_post_play_return_to_player">Vissza a lejátszóhoz</string>
-    <string name="player_post_play_trailer_countdown">Előzetes indul %1$d mp múlva</string>
-    <string name="player_post_play_trailer_playing">Előzetes lejátszása</string>
-    <string name="player_post_play_trailer">Előzetes</string>
     <string name="next_episode_unaired">Még nem került adásba</string>
     <string name="next_episode_not_aired_yet">A következő epizód még nem került adásba</string>
     <string name="still_watching_title">Még nézed?</string>
@@ -1752,13 +1583,6 @@
     <string name="profile_delete_btn">Profil törlése</string>
     <string name="profile_saving">Mentés...</string>
 
-    <string name="cast_detail_error">Valami hiba történt</string>
-    <string name="cast_detail_retry">Újra</string>
-    <string name="cast_detail_filmography">Filmográfia</string>
-    <string name="cast_detail_filter_all">Összes</string>
-    <string name="cast_detail_born">Született: %1$s</string>
-    <string name="cast_detail_born_died">Született: %1$s – † %2$s</string>
-    <string name="cast_detail_age">%1$d éves</string>
 
     <string name="catalog_see_all_from">innen: %1$s</string>
     <string name="catalog_see_all_empty_title">Nincsenek elérhető elemek</string>
@@ -1769,10 +1593,6 @@
     <string name="layout_selection_continue">Folytatás</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Epizódértékelések betöltése...</string>
-    <string name="ratings_unavailable">Az epizódértékelések nem érhetők el.</string>
-    <string name="ratings_load_error">Nem sikerült betölteni az epizódértékeléseket.</string>
-    <string name="ratings_season_summary">%1$d. évad – %2$d rész</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Felfedezés</string>
@@ -1846,8 +1666,6 @@
 
     <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">%1$d. rész</string>
 
     <string name="cd_play">Lejátszás</string>
     <string name="cd_pause">Szünet</string>
@@ -1886,10 +1704,8 @@
     <string name="cd_enable_addon">%1$s engedélyezése</string>
     <string name="cd_color_swatch">Szín: %1$s</string>
     <string name="cd_emoji_option">Hangulatjel: %1$s</string>
-    <string name="cd_trailer_controls">Előzetes vezérlői</string>
     <string name="cd_seek_bar">Lejátszási pozíció csúszkája</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Felfedezés megnyitása</string>
     <string name="cd_clear_search">Keresés törlése</string>
     <string name="cd_voice_search">Hangalapú keresés</string>
@@ -1995,84 +1811,8 @@
     <string name="collections_editor_shape_square">Négyzet</string>
     <string name="collections_editor_addon_missing">A kiegészítő nincs telepítve: %1$s</string>
     <string name="collections_editor_catalog_missing">A katalógus nem érhető el</string>
-    <string name="collections_editor_add_tmdb_source">TMDB forrás hozzáadása</string>
-    <string name="collections_editor_edit_tmdb_source">TMDB forrás szerkesztése</string>
-    <string name="collections_editor_tmdb_sources">TMDB-források</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB-azonosító vagy URL</string>
-    <string name="collections_editor_tmdb_public_list">Nyilvános TMDB-lista</string>
-    <string name="collections_editor_tmdb_network_id">Csatornaazonosító (ID)</string>
-    <string name="collections_editor_tmdb_collection_id">Gyűjteményazonosító (ID)</string>
-    <string name="collections_editor_tmdb_company_search">Gyártócég neve, azonosítója vagy URL-je</string>
-    <string name="collections_editor_tmdb_display_title">Megjelenítendő név</string>
-    <string name="collections_editor_tmdb_title_optional">Cím (opcionális)</string>
-    <string name="collections_editor_tmdb_search">Keresés</string>
     <string name="collections_editor_add_source">Forrás hozzáadása</string>
     <string name="collections_editor_save_source">Forrás mentése</string>
-    <string name="collections_editor_tmdb_collection">TMDB-gyűjtemény</string>
-    <string name="collections_editor_tmdb_default_list">TMDB-lista</string>
-    <string name="collections_editor_tmdb_default_production">TMDB-gyártócég</string>
-    <string name="collections_editor_tmdb_default_network">TMDB-csatorna</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB-felfedezés</string>
-    <string name="collections_editor_tmdb_movie_collection">TMDB-filmgyűjtemény</string>
-    <string name="collections_editor_tmdb_mode_presets">Előbeállítások</string>
-    <string name="collections_editor_tmdb_mode_public_list">Nyilvános lista</string>
-    <string name="collections_editor_tmdb_mode_production">Gyártó</string>
-    <string name="collections_editor_tmdb_mode_network">Csatorna</string>
-    <string name="collections_editor_tmdb_mode_person">Személy</string>
-    <string name="collections_editor_tmdb_mode_director">Rendező</string>
-    <string name="collections_editor_tmdb_mode_custom">Egyéni</string>
-    <string name="collections_editor_tmdb_person_credits">Személy munkássága</string>
-    <string name="collections_editor_tmdb_director_credits">Rendezői munkásság</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB-cég: %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Válassz egy kész forrást. Hozzáadás után szerkesztheted vagy eltávolíthatod.</string>
-    <string name="collections_editor_tmdb_help_list">Illeszd be egy nyilvános TMDB-lista URL-jét, vagy csak az URL-ben szereplő számot.</string>
-    <string name="collections_editor_tmdb_help_production">Keress stúdiónév alapján, vagy illeszd be a cég TMDB-azonosítóját/URL-jét, és add hozzá közvetlenül.</string>
-    <string name="collections_editor_tmdb_help_network">Adj meg egy csatornaazonosítót (ID). A gyakori csatornák az Előbeállításokban és a gyorsszűrők között érhetők el.</string>
-    <string name="collections_editor_tmdb_help_collection">Keress rá egy filmgyűjtemény nevére, vagy illeszd be a gyűjtemény TMDB-azonosítóját.</string>
-    <string name="collections_editor_tmdb_help_person">Adj meg egy TMDB-személyazonosítót (ID) vagy URL-t, hogy sort hozz létre a színész filmjeiből.</string>
-    <string name="collections_editor_tmdb_help_director">Adj meg egy TMDB-személyazonosítót (ID) vagy URL-t, hogy sort hozz létre a rendező filmjeiből.</string>
-    <string name="collections_editor_tmdb_help_discover">Állíts össze egy dinamikus TMDB-sort opcionális szűrők segítségével. Hagyd üresen a mezőket, ha nincs szükséged az adott szűrőre.</string>
-    <string name="collections_editor_tmdb_search_helper">Példák: Marvel Studios, 420, vagy https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Példa: Star Wars-gyűjtemény, Harry Potter-gyűjtemény vagy egy gyűjtemény URL-je.</string>
-    <string name="collections_editor_tmdb_network_helper">Példaazonosítók: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Példa: https://www.themoviedb.org/list/8504994 vagy 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">Személyazonosító (ID)</string>
-    <string name="collections_editor_tmdb_person_helper">Példa: https://www.themoviedb.org/person/31-tom-hanks vagy 31.</string>
-    <string name="collections_editor_tmdb_title_helper">A sor vagy fül neveként jelenik meg. Ha üres, a Nuvio automatikusan létrehoz egyet a forrásból.</string>
-    <string name="collections_editor_tmdb_quick_genres">Gyakori műfajok</string>
-    <string name="collections_editor_tmdb_quick_languages">Gyakori nyelvek</string>
-    <string name="collections_editor_tmdb_quick_countries">Gyakori országok</string>
-    <string name="collections_editor_tmdb_quick_keywords">Gyakori kulcsszavak</string>
-    <string name="collections_editor_tmdb_quick_companies">Gyakori stúdiók</string>
-    <string name="collections_editor_tmdb_quick_networks">Gyakori csatornák</string>
-    <string name="collections_editor_tmdb_genres">Műfajazonosítók (ID)</string>
-    <string name="collections_editor_tmdb_genres_helper">Használj TMDB-műfajszámokat. Több megadásakor az ÉS kapcsolathoz használj vesszőt, a VAGY kapcsolathoz függőleges vonalat (|).</string>
-    <string name="collections_editor_tmdb_without_genres">Kizárt műfajazonosítók (ID)</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Kizárja az ezekbe a TMDB-műfajokba tartozó címeket.</string>
-    <string name="collections_editor_tmdb_date_from">Legkorábbi megjelenési/adási dátum</string>
-    <string name="collections_editor_tmdb_date_to">Legkésőbbi megjelenési/adási dátum</string>
-    <string name="collections_editor_tmdb_date_helper">Használd az ÉÉÉÉ-HH-NN formátumot, például: 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Minimális értékelés</string>
-    <string name="collections_editor_tmdb_rating_max">Maximális értékelés</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB-értékelés 0 és 10 között. Például: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Minimális szavazatszám</string>
-    <string name="collections_editor_tmdb_votes_helper">Így kiszűrheted a kevéssé ismert, kevés szavazatot kapott címeket. Például: 100.</string>
-    <string name="collections_editor_tmdb_language">Eredeti nyelv</string>
-    <string name="collections_editor_tmdb_language_helper">Használj kétbetűs nyelvkódokat, például: en, hu, ja, ko.</string>
-    <string name="collections_editor_tmdb_country">Származási ország</string>
-    <string name="collections_editor_tmdb_country_helper">Használj kétbetűs országkódokat, például: US, HU, KR, JP.</string>
-    <string name="collections_editor_tmdb_keywords">Kulcsszóazonosítók (ID)</string>
-    <string name="collections_editor_tmdb_keywords_helper">Használj TMDB-kulcsszószámokat. A gyorsgombokkal gyakori értékeket adhatsz meg.</string>
-    <string name="collections_editor_tmdb_without_keywords">Kizárt kulcsszóazonosítók (ID)</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Kizárja az ezekkel a TMDB-kulcsszavakkal jelölt címeket.</string>
-    <string name="collections_editor_tmdb_companies">Gyártócég-azonosítók (ID)</string>
-    <string name="collections_editor_tmdb_companies_helper">Használj stúdió- vagy gyártócég-azonosítókat. A gyorsgombokkal gyakori értékeket adhatsz meg.</string>
-    <string name="collections_editor_tmdb_without_companies">Kizárt gyártócég-azonosítók (ID)</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Kizárja az ezekhez a TMDB-gyártócégekhez kapcsolódó címeket.</string>
-    <string name="collections_editor_tmdb_networks">Csatornaazonosítók (ID)</string>
-    <string name="collections_editor_tmdb_networks_helper">Csak sorozatokhoz. Használj csatornaazonosítókat, például Netflix 213 vagy HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Év</string>
-    <string name="collections_editor_tmdb_year_helper">Használj négyjegyű évet, például: 2024.</string>
     <string name="collections_editor_sort_original">Eredeti</string>
     <string name="collections_editor_sort_list_order">Lista sorrendje</string>
     <string name="collections_editor_sort_recently_added">Legutóbb hozzáadott</string>
@@ -2081,25 +1821,7 @@
     <string name="collections_editor_sort_votes">Szavazatok száma</string>
     <string name="collections_editor_direction_asc_short">Növ</string>
     <string name="collections_editor_direction_desc_short">Csökk</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Adj meg egy érvényes TMDB ID-t vagy URL-t</string>
-    <string name="collections_editor_error_load_tmdb_source">Nem sikerült betölteni a TMDB-forrást</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 vagy 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10: Star Wars-gyűjtemény</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, vagy a cég URL-je</string>
-    <string name="collections_editor_tmdb_placeholder_network">213: Netflix, 49: HBO, 2739: Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31: Tom Hanks, vagy a személy URL-je</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16: animáció</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, hu, ja, ko</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, HU, KR, JP</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Angol</string>
     <string name="collections_editor_language_korean">Koreai</string>
     <string name="collections_editor_language_japanese">Japán</string>
@@ -2144,19 +1866,7 @@
     <string name="collection_editor_folder_count_other">%1$d elem</string>
     <string name="collections_editor_delete_folder_title">Mappa törlése?</string>
     <string name="collections_editor_delete_folder_subtitle">Ez véglegesen törli a következőt és annak tartalmát: \&quot;%1$s\&quot;.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel-filmek, Netflix saját gyártások, Pixar</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Legjobb akciófilmek, Koreai drámák, 2024-es animációk</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Tom Hanks-filmek, Kedvenc színészek</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Christopher Nolan-filmek, Kedvenc rendezők</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715: szuperhős</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420: Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213: Netflix</string>
     <string name="folder_detail_not_found">A mappa nem található</string>
-    <string name="cast_error_load_details_for">Nem sikerült betölteni a részleteket: %1$s</string>
-    <string name="tmdb_entity_error_load_named">Nem sikerült betölteni: %1$s</string>
-    <string name="tmdb_entity_error_load">Nem sikerült betölteni a TMDB entitást</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalógus</string>
@@ -2175,18 +1885,6 @@
     <string name="collections_editor_emoji_category_flags">Zászlók</string>
     <string name="collections_editor_emoji_category_symbols">Szimbólumok</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213: Netflix, 49: HBO, 2739: Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10: Star Wars-gyűjtemény</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420, vagy a cég URL-je</string>
-    <string name="collections_editor_tmdb_genre_action">Akció</string>
-    <string name="collections_editor_tmdb_genre_adventure">Kaland</string>
-    <string name="collections_editor_tmdb_genre_animation">Animáció</string>
-    <string name="collections_editor_tmdb_genre_comedy">Vígjáték</string>
-    <string name="collections_editor_tmdb_genre_horror">Horror</string>
-    <string name="collections_editor_tmdb_genre_scifi">Sci-Fi</string>
-    <string name="collections_editor_tmdb_genre_drama">Dráma</string>
-    <string name="collections_editor_tmdb_genre_crime">Krimi</string>
-    <string name="collections_editor_tmdb_genre_reality">Valóságshow</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">Bármely 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -2242,7 +1940,6 @@
     <string name="collections_import_error_invalid_tile_shape">\&quot;%1$s\&quot; gyűjtemény, \&quot;%2$s\&quot; mappa: érvénytelen tileShape \&quot;%3$s\&quot;</string>
     <string name="collections_import_error_source_invalid">\&quot;%1$s\&quot; gyűjtemény, \&quot;%2$s\&quot; mappa, %3$d. forrás: érvénytelen formátum</string>
     <string name="collections_import_error_source_required_fields">\&quot;%1$s\&quot; gyűjtemény, \&quot;%2$s\&quot; mappa, %3$d. forrás: hiányzó kötelező mezők</string>
-    <string name="collections_import_error_missing_tmdb_type">\&quot;%1$s\&quot; gyűjtemény, \&quot;%2$s\&quot; mappa, %3$d. forrás: hiányzó TMDB forrástípus</string>
     <string name="collections_import_error_json_parse">JSON értelmezési hiba: %1$s</string>
 
     <!-- Library messages -->
@@ -2273,12 +1970,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">A könyvtár frissítése sikertelen</string>
-    <string name="detail_error_load_lists_failed">A listák betöltése sikertelen</string>
-    <string name="detail_error_update_lists_failed">A listák frissítése sikertelen</string>
     <string name="detail_error_update_watched_failed">A megtekintési állapot frissítése sikertelen</string>
     <string name="detail_error_update_episode_watched_failed">Az epizód megtekintési állapotának frissítése sikertelen</string>
-    <string name="poster_options_error_load_lists_failed">A listák betöltése sikertelen</string>
-    <string name="poster_options_error_update_lists_failed">A listák frissítése sikertelen</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">A kiegészítők betöltése sikertelen</string>
@@ -2290,9 +1983,6 @@
     <string name="stream_embedded_fallback_name">Beágyazott stream</string>
     <string name="stream_quality_unknown">Ismeretlen</string>
     <string name="stream_addon_unknown">Ismeretlen</string>
-    <string name="tmdb_unknown_entity">Ismeretlen</string>
-    <string name="web_tmdb_company_fallback">TMDB-cég: %1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDB-gyűjtemény (%1$d)</string>
     <string name="web_error_invalid_request_body">Érvénytelen kéréstörzs</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -2336,8 +2026,6 @@
     <string name="stream_error_fetch_failed">A streamek lekérése sikertelen</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">A listák betöltése sikertelen</string>
-    <string name="home_poster_lists_error_update_failed">A listák frissítése sikertelen</string>
 
     <!-- Profile selection: PIN overlay messages -->
 
@@ -2472,8 +2160,6 @@
     <string name="unit_speed_mb_s">%1$s MB/s</string>
     <string name="playback_estimated_memory_usage">Becsült memóriahasználat: %1$d / %2$d MB</string>
     <string name="profile_default_name">%1$d. profil</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDB-gyűjtemény: %1$d</string>
     <string name="stream_test_section_header">Stream sebességdiagnosztika</string>
     <string name="stream_test_card_title">Sebességteszt futtatása a legutóbb lejátszott streamen</string>
     <string name="stream_test_server_label">Szerver: %1$s</string>

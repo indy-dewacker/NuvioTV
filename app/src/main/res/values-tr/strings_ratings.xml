@@ -9,8 +9,4 @@
     <string name="rating_removed">Puan kaldırıldı</string>
     <string name="rating_failed">%1$s puanınız güncellenemedi</string>
     <string name="rating_remove">Kaldır</string>
-    <string name="tracking_ratings_title">Puanlar</string>
-    <string name="tracking_ratings_subtitle">Puanlarınızın nerede kaydedileceği ve gösterileceği</string>
-    <string name="tracking_ratings_dialog_subtitle">Başlıkların detay sayfasından puan verin. Puanlarınız seçtiğiniz hizmete kaydedilir ve oradan gösterilir.</string>
-    <string name="tracking_ratings_off_description">Puan ver düğmesini gizle.</string>
 </resources>

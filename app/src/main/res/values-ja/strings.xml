@@ -90,7 +90,6 @@
     <string name="web_import_error_invalid_tile_shape">コレクション \"{collection}\", フォルダー \"{folder}\": tileShape \"{shape}\" が無効です</string>
     <string name="web_import_error_source_invalid_format">コレクション \"{collection}\", フォルダー \"{folder}\", ソース {index}: 形式が不正です</string>
     <string name="web_import_error_source_missing_addon_fields">コレクション \"{collection}\", フォルダー \"{folder}\", ソース {index}: 必須フィールド (addonId, type, catalogId) が不足しています</string>
-    <string name="web_import_error_source_missing_tmdb_type">コレクション \"{collection}\", フォルダー \"{folder}\", ソース {index}: TMDBソースタイプが不足しています</string>
     <string name="web_import_success">{count} 個のコレクションをインポートしました。確認して「変更を保存」を押して適用してください。</string>
     <string name="web_import_invalid_json">無効なJSON</string>
 
@@ -178,11 +177,8 @@
     <string name="hero_remove_from_library">ライブラリから削除</string>
     <string name="hero_mark_watched">視聴済みにする</string>
     <string name="hero_mark_unwatched">未視聴にする</string>
-    <string name="hero_play_trailer">予告編を再生</string>
-    <string name="hero_press_back_trailer">戻るボタンで予告編を終了</string>
     <string name="hero_synopsis_read_more">もっと見る</string>
     <string name="hero_synopsis_dismiss_hint">戻るボタンで閉じる</string>
-    <string name="cd_rating">評価</string>
 
     <string name="episodes_season">シーズン%1$d</string>
     <string name="episodes_specials">スペシャル</string>
@@ -203,7 +199,6 @@
     <string name="detail_removed_from_library">ライブラリから削除しました</string>
     <string name="detail_episode_marked_watched">エピソードを視聴済みにしました</string>
     <string name="detail_episode_marked_unwatched">エピソードを未視聴にしました</string>
-    <string name="detail_lists_updated">リストを更新しました</string>
     <string name="detail_movie_marked_watched">視聴済みにしました</string>
     <string name="detail_movie_marked_unwatched">未視聴にしました</string>
     <string name="detail_all_episodes_watched">すべてのエピソードは視聴済みです</string>
@@ -221,47 +216,6 @@
     <string name="detail_btn_play_episode">S%1$d E%2$d を再生</string>
     <string name="detail_btn_resume_episode">S%1$d E%2$d を再開</string>
     <string name="detail_btn_next_episode">次 S%1$d E%2$d</string>
-    <string name="detail_tab_cast">キャストとスタッフ</string>
-    <string name="cast_role_creator">制作者</string>
-    <string name="cast_role_director">監督</string>
-    <string name="cast_role_writer">脚本</string>
-    <string name="detail_tab_ratings">評価</string>
-    <string name="detail_tab_more_like_this">関連作品</string>
-    <string name="detail_tab_trailer">予告編</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Powered by TMDB</string>
-    <string name="detail_section_network">放送局</string>
-    <string name="detail_section_production">制作会社</string>
-    <string name="detail_trailer_loading">予告編を読み込み中…</string>
-    <string name="detail_trailer_error">予告編を読み込めませんでした</string>
-    <string name="tmdb_entity_kind_company">制作会社</string>
-    <string name="tmdb_entity_kind_network">放送局</string>
-    <string name="tmdb_entity_rail_popular">人気</string>
-    <string name="tmdb_entity_rail_top_rated">高評価</string>
-    <string name="tmdb_entity_rail_recent">最新</string>
-    <string name="tmdb_entity_rail_most_voted">最多投票</string>
-    <string name="collections_editor_tmdb_watch_region">視聴地域</string>
-    <string name="collections_editor_tmdb_watch_region_helper">タイトルが視聴可能なISO 3166-1国コード。例: US, GB。</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">クイック視聴地域</string>
-    <string name="collections_editor_tmdb_watch_providers">視聴プロバイダーID</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">TMDB視聴プロバイダーIDを使用。複数はカンマ区切りでAND、またはパイプでOR。</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">除外する視聴プロバイダーID</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">選択した地域でこれらのTMDB視聴プロバイダー番号から視聴可能なタイトルを除外します。</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">クイック視聴プロバイダー</string>
-    <string name="tmdb_error_load_source">TMDBソースを読み込めませんでした</string>
-    <string name="tmdb_error_list_not_found">TMDBリストが見つかりません</string>
-    <string name="tmdb_error_collection_not_found">TMDBコレクションが見つかりません</string>
-    <string name="tmdb_error_company_not_found">TMDB制作会社が見つかりません</string>
-    <string name="tmdb_error_network_not_found">TMDBネットワークが見つかりません</string>
-    <string name="tmdb_error_person_not_found">TMDB人物が見つかりません</string>
-    <string name="tmdb_error_missing_list_id">TMDBリストIDが不足しています</string>
-    <string name="tmdb_error_missing_collection_id">TMDBコレクションIDが不足しています</string>
-    <string name="tmdb_error_missing_person_id">TMDB人物IDが不足しています</string>
-    <string name="tmdb_error_person_credits_not_found">TMDB人物のクレジットが見つかりません</string>
-    <string name="tmdb_error_discover_no_data">TMDBディスカバーでデータが返されませんでした</string>
-    <string name="tmdb_entity_empty_title">タイトルが見つかりません</string>
-    <string name="tmdb_entity_empty_subtitle">このカテゴリに対応するタイトルはTMDBにまだ登録されていません</string>
     <string name="episodes_unavailable">視聴不可</string>
     <!-- Status labels for series (some languages need gendered forms) -->
     <string name="series_status_ended">終了</string>
@@ -283,8 +237,6 @@
     <string name="movie_status_rumored">噂</string>
     <string name="movie_status_in_production">製作中</string>
     <string name="movie_status_post_production">ポストプロダクション</string>
-    <string name="detail_lists_fallback">リスト</string>
-    <string name="detail_lists_subtitle">このタイトルを含めるリストを選択してください</string>
     <string name="action_save">保存</string>
     <string name="action_saving">保存中…</string>
 
@@ -374,12 +326,8 @@
     <string name="licenses_attributions_haze_body">背景ぼかしエフェクトに使用。Chris Banes作。Apache License, Version 2.0 の下でライセンスされています。</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">ソースコードとライセンス条項はプロジェクトリポジトリで入手可能です。GNU General Public License v3.0 の下でライセンスされています。</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvioは映画・TVのメタデータ、アートワーク、予告編、キャスト、制作詳細、コレクション、レコメンドにTMDB APIを使用しています。この製品はTMDB APIを使用していますが、TMDBによって承認または認定されていません。</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">Nuvioはコミュニティ提供のイントロ、リキャップ、クレジット、プレビューのタイムスタンプにIntroDB APIを使用します(スキップコントロール用)。NuvioはIntroDBと提携または承認されていません。</string>
-    <string name="licenses_attributions_imdb_title">IMDb非商用データセット</string>
-    <string name="licenses_attributions_imdb_body">NuvioはIMDb非商用データセット(title.ratings.tsv.gzを含む)を使用し、IMDb評価と投票数を取得します。情報提供: IMDb (https://www.imdb.com)。許可を得て使用。IMDbデータは個人・非商用利用に限ります。</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Android再生エンジンとして使用。Apache License, Version 2.0 の下でライセンスされています。</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -497,7 +445,6 @@
     <string name="confirm_exit_toast">もう一度戻るを押して終了</string>
     <string name="settings_debug">デバッグ</string>
     <string name="settings_integrations_section">連携</string>
-    <string name="settings_tmdb_subtitle">メタデータ補完の設定</string>
     <string name="settings_animeskip_subtitle">アニメのイントロ/アウトロスキップのタイムスタンプ</string>
 
     <string name="playback_title">再生設定</string>
@@ -600,10 +547,6 @@
     <string name="playback_true_black_letterbox_sub">映像の周囲のバーを描画しないでHDRが真の黒のままになるようにします。バーに明るい線が現れる場合はオフのままにしてください。</string>
     <string name="playback_exo_chapters_title">チャプターを表示</string>
     <string name="playback_exo_chapters_sub">MKVファイルのチャプターを読み取って進行バーにマークし、それらの間をスキップします。</string>
-    <string name="audio_trailer_section">予告編</string>
-    <string name="audio_autoplay_trailers">予告編の自動再生</string>
-    <string name="audio_autoplay_trailers_sub">詳細画面で一定時間操作がない場合に自動で予告編を再生</string>
-    <string name="audio_trailer_delay">予告編の遅延</string>
     <string name="audio_section">音声</string>
     <string name="audio_lang_default">デフォルト(メディアファイル)</string>
     <string name="audio_lang_device">デバイスの言語</string>
@@ -816,7 +759,6 @@
     <string name="layout_section_sidebar">サイドバー &amp; ナビゲーション</string>
     <string name="layout_section_sidebar_desc">サイドバーのスタイルとディスカバーの場所。</string>
     <string name="layout_section_card_depth_desc">画像カードのエッジライトと光沢。</string>
-    <string name="layout_section_custom_poster_desc">外部ポスターサービスからアートワークを使用。</string>
     <string name="layout_collapse_sidebar">サイドバーを折りたたむ</string>
     <string name="layout_collapse_sidebar_sub">デフォルトでサイドバーを非表示にし、フォーカス時に表示</string>
     <string name="layout_hide_floating_pill">フローティングピルを非表示</string>
@@ -849,13 +791,6 @@
     <string name="layout_hide_unreleased_sub">まだ公開されていない映画や番組を非表示にする</string>
     <string name="layout_section_detail">詳細ページ</string>
     <string name="layout_section_detail_desc">詳細画面とエピソード画面の設定</string>
-    <string name="layout_overall_ratings">総合評価</string>
-    <string name="layout_overall_ratings_sub_on">標準評価とTMDB評価が表示されます。</string>
-    <string name="layout_episode_ratings">エピソード評価</string>
-    <string name="layout_episode_ratings_sub">表示するエピソード評価を選択します。</string>
-    <string name="layout_ratings_show">表示</string>
-    <string name="layout_ratings_hide">非表示</string>
-    <string name="layout_ratings_hide_unwatched">未視聴を非表示</string>
     <string name="layout_section_streams">ストリーム</string>
     <string name="layout_section_streams_desc">ストリーム結果とプレーヤーソースパネルの表示設定</string>
     <string name="layout_section_continue_watching">視聴を続ける</string>
@@ -892,16 +827,7 @@
     <string name="layout_cw_sort_split_upcoming">近日公開を行として分離</string>
     <string name="layout_cw_sort_split_upcoming_desc">未放送のエピソードを別の近日公開行に移動</string>
     <string name="upcoming_section_title">近日公開</string>
-    <string name="layout_trailer_button">予告編ボタンを表示</string>
-    <string name="layout_trailer_button_sub">詳細ページに予告編ボタンを表示(予告編がある場合のみ)</string>
-    <string name="layout_trailer_play_in_background">バックグラウンドで再生</string>
-    <string name="layout_trailer_play_in_background_sub">ページが表示されたまま、バックドロップの代わりに予告編を再生します。</string>
-    <string name="layout_trailer_pause_on_scroll">スクロール時に一時停止</string>
-    <string name="layout_trailer_pause_on_scroll_sub">下にスクロールしたときに予告編を一時停止し、一番上に戻ったときに再開します。</string>
-    <string name="layout_trailer_4k">4K予告編</string>
-    <string name="layout_trailer_4k_sub">利用可能な場合は1080p以上の予告編を再生します。メモリ使用量が大幅に増えます。RAM 2GB以下のデバイスではデフォルトでオフです。</string>
     <string name="layout_detail_group_episodes">エピソード</string>
-    <string name="layout_detail_group_trailers">予告編</string>
     <string name="layout_detail_group_metadata">メタデータ</string>
     <string name="layout_prefer_external_meta">外部アドオンのメタを優先</string>
     <string name="layout_prefer_external_meta_sub">カタログアドオンの代わりに外部アドオンのメタデータを使用</string>
@@ -913,13 +839,6 @@
     <string name="layout_expand_poster_sub">一定時間後にフォーカス中のポスターを拡大</string>
     <string name="layout_expand_delay">バックドロップ拡大の遅延</string>
     <string name="layout_expand_delay_sub">フォーカス中のカードを拡大するまでの待機時間</string>
-    <string name="layout_autoplay_trailer">予告編の自動再生</string>
-    <string name="layout_autoplay_trailer_expanded">拡大カードで予告編を自動再生</string>
-    <string name="layout_autoplay_trailer_sub">利用可能な場合、フォーカス中のコンテンツの予告編プレビューを再生</string>
-    <string name="layout_autoplay_trailer_expanded_sub">利用可能な場合、拡大バックドロップ内で予告編を再生</string>
-    <string name="layout_trailer_muted">予告編をミュートで再生</string>
-    <string name="layout_trailer_muted_sub_preview">自動再生プレビュー中の予告編音声をミュート</string>
-    <string name="layout_trailer_muted_sub_expanded">拡大カードの予告編音声をミュート</string>
     <string name="layout_section_card_style">ポスターカード</string>
     <string name="layout_section_card_style_desc">カードの幅と角の丸みを調整</string>
     <string name="settings_card_depth_title">カード深度エフェクト</string>
@@ -948,13 +867,8 @@
     <string name="settings_card_depth_surface_continue_watching">視聴を続ける</string>
     <string name="settings_card_depth_surface_episodes">エピソードカード</string>
     <string name="settings_card_depth_surface_cast">キャスト</string>
-    <string name="settings_card_depth_surface_trailers">予告編</string>
     <string name="layout_open">閉じる</string>
     <string name="layout_closed">開く</string>
-    <string name="layout_trailer_location">モダン予告編再生場所</string>
-    <string name="layout_trailer_location_sub">モダンホームで予告編プレビューを再生する場所を選択</string>
-    <string name="layout_trailer_expanded_card">拡大カード</string>
-    <string name="layout_trailer_hero_media">ヒーローメディア</string>
     <string name="layout_preset_compact">コンパクト</string>
     <string name="layout_preset_dense">密集</string>
     <string name="layout_preset_standard">標準</string>
@@ -974,41 +888,12 @@
     <string name="layout_custom">カスタム</string>
 
     <!-- Custom Poster URL -->
-    <string name="layout_custom_poster_title">カスタムポスターソース</string>
-    <string name="layout_custom_poster_description">外部サービスからポスターURLパターンを提供します。指定されたタイトルに対してプレースホルダーに値がない場合、元のポスターが代わりに使用されます。</string>
-    <string name="layout_custom_poster_clear">クリア</string>
-    <string name="layout_custom_poster_active">✓ カスタムポスターソースアクティブ</string>
-    <string name="layout_custom_poster_qr">スマートフォンで設定</string>
-    <string name="custom_poster_qr_instruction">スマートフォンでQRコードをスキャンしてポスターURLパターンを貼り付けてください</string>
 
     <!-- Custom Poster URL - Screen Toggles -->
-    <string name="layout_custom_poster_screen_home">ホーム</string>
-    <string name="layout_custom_poster_screen_continue_watching">視聴を続ける</string>
-    <string name="layout_custom_poster_screen_collections">コレクション</string>
-    <string name="layout_custom_poster_screen_library">ライブラリ</string>
-    <string name="layout_custom_poster_screen_search">検索</string>
-    <string name="layout_custom_poster_screen_details">詳細画面</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">TVレコメンド</string>
 
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">横向きポスターで常にロゴ付きバックドロップを表示</string>
     <string name="layout_always_show_landscape_clearlogo_sub">アドオンからの横向きポスターを無視し、代わりにクリアロゴオーバーレイ付きのバックドロップを使用します。</string>
-    <string name="web_custom_poster_title">カスタムポスターソース</string>
-    <string name="web_custom_poster_subtitle">下にポスターURLパターンを貼り付けて保存を押してください。</string>
-    <string name="web_custom_poster_label">URLパターン</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">保存</string>
-    <string name="web_custom_poster_clear">クリア</string>
-    <string name="web_custom_poster_saved">保存しました！</string>
-    <string name="web_custom_poster_cleared">クリアしました</string>
-    <string name="web_custom_poster_error_empty">URLパターンを入力してください</string>
-    <string name="web_custom_poster_error_save">保存に失敗しました</string>
-    <string name="web_custom_poster_error_clear">クリアに失敗しました</string>
-    <string name="web_custom_poster_error_connection">接続エラー</string>
-    <string name="web_custom_poster_current">現在:</string>
-    <string name="web_custom_poster_none">パターン未設定</string>
-    <string name="web_custom_poster_loading">読み込み中…</string>
-    <string name="web_custom_poster_placeholders_info">プレースホルダー: {id}はすべてのコンテンツIDを渡します。{imdb_id}、{tmdb_id}、{tvdb_id}、{kitsu_id}は単一のIDタイプを対象とします - 利用できない場合は元のポスターが保持されます。{imdb_id|tmdb_id|kitsu_id}はサポートするIDタイプを宣言します - 一致するものが使用されるか、元のポスターが保持されます。プレースホルダーをオプションにするには ? を追加します(スキップする代わりに空に解決されます): {imdb_id?}。その他のプレースホルダー: {id_type}、{typed_id}、{type}、{shape}。</string>
 
     <string name="debrid_disconnect">切断</string>
 
@@ -1065,38 +950,7 @@
     <string name="animeskip_invalid_client_id">無効なClient ID</string>
     <string name="action_clear">クリア</string>
 
-    <string name="tmdb_title">TMDB補完</string>
-    <string name="tmdb_subtitle">TMDBから取得するメタデータ項目を設定</string>
-    <string name="tmdb_enable_title">TMDB補完を有効にする</string>
-    <string name="tmdb_enable_subtitle">TMDBをメタデータソースとして使用してアドオンデータを強化</string>
-    <string name="tmdb_modern_home_title">モダンホームで有効にする</string>
-    <string name="tmdb_modern_home_subtitle">モダンホームのヒーローとフォーカスカードにもTMDB補完を適用</string>
-    <string name="tmdb_enrich_continue_watching_title">視聴を続けるを補完</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">視聴を続けるのアイテムにTMDB補完を適用</string>
-    <string name="tmdb_language_title">言語</string>
-    <string name="tmdb_language_subtitle">タイトル・ロゴなどのTMDBメタデータ言語</string>
-    <string name="tmdb_artwork_title">アートワーク</string>
-    <string name="tmdb_artwork_subtitle">TMDBのロゴとバックドロップ画像</string>
-    <string name="tmdb_basic_info_title">基本情報</string>
-    <string name="tmdb_basic_info_subtitle">TMDBの説明、ジャンル、評価</string>
-    <string name="tmdb_details_title">詳細</string>
-    <string name="tmdb_details_subtitle">TMDBの上映時間、公開日、国、言語</string>
-    <string name="tmdb_credits_title">クレジット</string>
-    <string name="tmdb_credits_subtitle">TMDBの写真付きキャスト、監督、脚本家</string>
-    <string name="tmdb_productions_title">制作会社</string>
-    <string name="tmdb_productions_subtitle">TMDBの制作会社</string>
-    <string name="tmdb_networks_title">ネットワーク</string>
-    <string name="tmdb_networks_subtitle">TMDBのロゴ付きネットワーク</string>
-    <string name="tmdb_episodes_title">エピソード</string>
-    <string name="tmdb_episodes_subtitle">TMDBのエピソードタイトル、概要、サムネイル、上映時間</string>
-    <string name="tmdb_trailers_title">予告編</string>
-    <string name="tmdb_trailers_subtitle">詳細予告編セクション用のTMDBビデオから予告編候補</string>
-    <string name="tmdb_more_like_this_title">関連作品</string>
-    <string name="tmdb_more_like_this_subtitle">詳細ページの関連作品バックドロップ</string>
-    <string name="tmdb_collections_title">コレクション</string>
-    <string name="tmdb_collections_subtitle">TMDB映画コレクション(公開順)</string>
 
-    <string name="tmdb_language_dialog_title">TMDB言語</string>
 
     <string name="qr_login_device_auth_failed">デバイス認証に失敗しました</string>
 
@@ -1259,7 +1113,6 @@
     <string name="stream_finding_source">ストリームソースを検索中</string>
     <string name="youtube_resolving_stream">YouTube動画を読み込み中</string>
     <string name="youtube_resolution_failed">このYouTube動画を読み込めませんでした。</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">外部</string>
     <string name="stream_player_picker_title">使用するプレーヤーを選択してください</string>
     <string name="stream_player_internal">内部</string>
@@ -1448,9 +1301,6 @@
     <string name="panel_failed_load_episodes">エピソードの読み込みに失敗しました</string>
 
     <string name="pause_you_are_watching">視聴中</string>
-    <string name="pause_cast_label">キャスト</string>
-    <string name="pause_back_to_details">詳細に戻る</string>
-    <string name="pause_as_character">%1$s 役</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">次のエピソード</string>
@@ -1461,15 +1311,6 @@
     <string name="player_next_episode_prompt_message">次のエピソードを再生しますか？</string>
     <string name="player_next_episode_prompt_yes">はい</string>
     <string name="player_next_episode_prompt_no">いいえ、詳細に戻る</string>
-    <string name="player_post_play_because">%1$sを視聴したため</string>
-    <string name="player_post_play_recommended">おすすめ</string>
-    <string name="player_post_play_play">再生</string>
-    <string name="player_post_play_previous_recommendation">前のレコメンド</string>
-    <string name="player_post_play_next_recommendation">次のレコメンド</string>
-    <string name="player_post_play_return_to_player">プレーヤーに戻る</string>
-    <string name="player_post_play_trailer_countdown">予告編まで%1$d</string>
-    <string name="player_post_play_trailer_playing">予告編再生中</string>
-    <string name="player_post_play_trailer">予告編</string>
     <string name="next_episode_unaired">未放送</string>
     <string name="next_episode_not_aired_yet">次のエピソードはまだ放送されていません</string>
     <string name="still_watching_title">まだ視聴中ですか？</string>
@@ -1613,12 +1454,6 @@
     <string name="profile_delete_btn">プロフィールを削除</string>
     <string name="profile_saving">保存中\u2026</string>
 
-    <string name="cast_detail_error">エラーが発生しました</string>
-    <string name="cast_detail_retry">再試行</string>
-    <string name="cast_detail_filmography">出演作品</string>
-    <string name="cast_detail_born">生年月日: %1$s</string>
-    <string name="cast_detail_born_died">生年月日: %1$s — †%2$s</string>
-    <string name="cast_detail_age">%1$d歳</string>
 
     <string name="catalog_see_all_from">%1$s より</string>
     <string name="catalog_see_all_empty_title">利用可能なアイテムがありません</string>
@@ -1629,10 +1464,6 @@
     <string name="layout_selection_continue">続ける</string>
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">エピソード評価を読み込み中...</string>
-    <string name="ratings_unavailable">エピソード評価は利用できません</string>
-    <string name="ratings_load_error">エピソード評価を読み込めませんでした</string>
-    <string name="ratings_season_summary">シーズン%1$d - %2$dエピソード</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">ディスカバー</string>
@@ -1705,8 +1536,6 @@
 
     <!-- Playback subtitle settings -->
 
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
 
     <string name="cd_play">再生</string>
     <string name="cd_pause">一時停止</string>
@@ -1744,10 +1573,8 @@
     <string name="cd_enable_addon">%1$sを有効にする</string>
     <string name="cd_color_swatch">色 %1$s</string>
     <string name="cd_emoji_option">絵文字 %1$s</string>
-    <string name="cd_trailer_controls">予告編コントロール</string>
     <string name="cd_seek_bar">シークバー</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">ディスカバーを開く</string>
     <string name="cd_clear_search">検索をクリア</string>
     <string name="cd_voice_search">音声検索</string>
@@ -1842,84 +1669,8 @@
     <string name="collections_editor_shape_square">正方形</string>
     <string name="collections_editor_addon_missing">アドオンがインストールされていません: %1$s</string>
     <string name="collections_editor_catalog_missing">カタログが利用できません</string>
-    <string name="collections_editor_add_tmdb_source">TMDBソースを追加</string>
-    <string name="collections_editor_edit_tmdb_source">TMDBソースを編集</string>
-    <string name="collections_editor_tmdb_sources">TMDBソース</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB IDまたはURL</string>
-    <string name="collections_editor_tmdb_public_list">公開TMDBリスト</string>
-    <string name="collections_editor_tmdb_network_id">ネットワークID</string>
-    <string name="collections_editor_tmdb_collection_id">コレクションID</string>
-    <string name="collections_editor_tmdb_company_search">制作会社名、ID、またはURL</string>
-    <string name="collections_editor_tmdb_display_title">表示タイトル</string>
-    <string name="collections_editor_tmdb_title_optional">タイトル(任意)</string>
-    <string name="collections_editor_tmdb_search">検索</string>
     <string name="collections_editor_add_source">ソースを追加</string>
     <string name="collections_editor_save_source">ソースを保存</string>
-    <string name="collections_editor_tmdb_collection">TMDBコレクション</string>
-    <string name="collections_editor_tmdb_default_list">TMDBリスト</string>
-    <string name="collections_editor_tmdb_default_production">TMDB制作</string>
-    <string name="collections_editor_tmdb_default_network">TMDBネットワーク</string>
-    <string name="collections_editor_tmdb_default_discover">TMDBディスカバー</string>
-    <string name="collections_editor_tmdb_movie_collection">TMDB映画コレクション</string>
-    <string name="collections_editor_tmdb_mode_presets">プリセット</string>
-    <string name="collections_editor_tmdb_mode_public_list">公開リスト</string>
-    <string name="collections_editor_tmdb_mode_production">制作</string>
-    <string name="collections_editor_tmdb_mode_network">ネットワーク</string>
-    <string name="collections_editor_tmdb_mode_person">人物</string>
-    <string name="collections_editor_tmdb_mode_director">監督</string>
-    <string name="collections_editor_tmdb_mode_custom">カスタム</string>
-    <string name="collections_editor_tmdb_person_credits">人物クレジット</string>
-    <string name="collections_editor_tmdb_director_credits">監督クレジット</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB制作会社%1$d</string>
-    <string name="collections_editor_tmdb_help_presets">既製のソースを選択します。追加後に編集または削除できます。</string>
-    <string name="collections_editor_tmdb_help_list">公開TMDBリストのURL、またはURLの数字部分のみを貼り付けます。</string>
-    <string name="collections_editor_tmdb_help_production">スタジオ名で検索するか、TMDB制作会社ID/URLを貼り付けて直接追加します。</string>
-    <string name="collections_editor_tmdb_help_network">ネットワークIDを入力します。一般的なネットワークはプリセットとクイックフィルターにあります。</string>
-    <string name="collections_editor_tmdb_help_collection">映画コレクション名で検索するか、TMDBのコレクションIDを貼り付けます。</string>
-    <string name="collections_editor_tmdb_help_person">TMDB人物IDまたはURLを入力して、キャストクレジットから行を作成します。</string>
-    <string name="collections_editor_tmdb_help_director">TMDB人物IDまたはURLを入力して、監督クレジットから行を作成します。</string>
-    <string name="collections_editor_tmdb_help_discover">オプションフィルターを使用してライブTMDB行を構築します。不要なフィルターは空欄にします。</string>
-    <string name="collections_editor_tmdb_search_helper">例: Marvel Studios, 420, https://www.themoviedb.org/company/420 など。</string>
-    <string name="collections_editor_tmdb_collection_helper">例: Star Wars Collection, Harry Potter Collection, またはコレクションURL。</string>
-    <string name="collections_editor_tmdb_network_helper">例: Netflix 213, HBO 49, Disney+ 2739。</string>
-    <string name="collections_editor_tmdb_list_helper">例: https://www.themoviedb.org/list/8504994 または 8504994。</string>
-    <string name="collections_editor_tmdb_person_id">人物ID</string>
-    <string name="collections_editor_tmdb_person_helper">例: https://www.themoviedb.org/person/31-tom-hanks または 31。</string>
-    <string name="collections_editor_tmdb_title_helper">行/タブ名として表示されます。空の場合はNuvioがソースから生成します。</string>
-    <string name="collections_editor_tmdb_quick_genres">クイックジャンル</string>
-    <string name="collections_editor_tmdb_quick_languages">クイック言語</string>
-    <string name="collections_editor_tmdb_quick_countries">クイック国</string>
-    <string name="collections_editor_tmdb_quick_keywords">クイックキーワード</string>
-    <string name="collections_editor_tmdb_quick_companies">クイックスタジオ</string>
-    <string name="collections_editor_tmdb_quick_networks">クイックネットワーク</string>
-    <string name="collections_editor_tmdb_genres">ジャンルID</string>
-    <string name="collections_editor_tmdb_genres_helper">TMDBジャンル番号を使用。複数はカンマ区切りでAND、パイプでOR。</string>
-    <string name="collections_editor_tmdb_without_genres">除外するジャンルID</string>
-    <string name="collections_editor_tmdb_without_genres_helper">これらのTMDBジャンル番号に一致するタイトルを除外します。</string>
-    <string name="collections_editor_tmdb_date_from">公開・放送日(開始)</string>
-    <string name="collections_editor_tmdb_date_to">公開・放送日(終了)</string>
-    <string name="collections_editor_tmdb_date_helper">YYYY-MM-DD形式、例: 2024-01-01。</string>
-    <string name="collections_editor_tmdb_rating_min">最低評価</string>
-    <string name="collections_editor_tmdb_rating_max">最高評価</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB評価 0〜10。例: 7.0。</string>
-    <string name="collections_editor_tmdb_votes_min">最低投票数</string>
-    <string name="collections_editor_tmdb_votes_helper">低投票のあまり知られていないタイトルを避けるために使用。例: 100。</string>
-    <string name="collections_editor_tmdb_language">オリジナル言語</string>
-    <string name="collections_editor_tmdb_language_helper">2文字の言語コード、例: en, ko, ja, hi。</string>
-    <string name="collections_editor_tmdb_country">制作国</string>
-    <string name="collections_editor_tmdb_country_helper">2文字の国コード、例: US, KR, JP, IN。</string>
-    <string name="collections_editor_tmdb_keywords">キーワードID</string>
-    <string name="collections_editor_tmdb_keywords_helper">TMDBキーワード番号を使用。クイックチップは一般的な例を提供します。</string>
-    <string name="collections_editor_tmdb_without_keywords">除外するキーワードID</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">これらのTMDBキーワード番号に一致するタイトルを除外します。</string>
-    <string name="collections_editor_tmdb_companies">制作会社ID</string>
-    <string name="collections_editor_tmdb_companies_helper">スタジオ/制作会社IDを使用。クイックチップは一般的な例を提供します。</string>
-    <string name="collections_editor_tmdb_without_companies">除外する制作会社ID</string>
-    <string name="collections_editor_tmdb_without_companies_helper">これらのTMDB制作会社番号に関連するタイトルを除外します。</string>
-    <string name="collections_editor_tmdb_networks">ネットワークID</string>
-    <string name="collections_editor_tmdb_networks_helper">シリーズ専用。Netflix 213 や HBO 49 などのネットワークIDを使用。</string>
-    <string name="collections_editor_tmdb_year">年</string>
-    <string name="collections_editor_tmdb_year_helper">4桁の年、例: 2024。</string>
     <string name="collections_editor_sort_original">オリジナル</string>
     <string name="collections_editor_sort_list_order">リスト順</string>
     <string name="collections_editor_sort_recently_added">最近追加</string>
@@ -1928,25 +1679,7 @@
     <string name="collections_editor_sort_votes">投票数</string>
     <string name="collections_editor_direction_asc_short">昇順</string>
     <string name="collections_editor_direction_desc_short">降順</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">有効なTMDB IDまたはURLを入力してください</string>
-    <string name="collections_editor_error_load_tmdb_source">TMDBソースを読み込めませんでした</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 または 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">スター・ウォーズ コレクションは10</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, または制作会社URL</string>
-    <string name="collections_editor_tmdb_placeholder_network">Netflixは213、HBOは49、Disney+は2739</string>
-    <string name="collections_editor_tmdb_person_placeholder">Tom Hanksは31、または人物URL</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">アニメーションは16</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">英語</string>
     <string name="collections_editor_language_korean">韓国語</string>
     <string name="collections_editor_language_japanese">日本語</string>
@@ -1991,19 +1724,7 @@
     <string name="collection_editor_folder_count_other">%1$d個のアイテム</string>
     <string name="collections_editor_delete_folder_title">フォルダーを削除しますか？</string>
     <string name="collections_editor_delete_folder_subtitle">\"%1$s\" とその内容を完全に削除します。</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">マーベル映画、Netflixオリジナル、ピクサー</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">ベストアクション映画、韓国ドラマ、2024アニメーション</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">トム・ハンクス映画、お気に入りの俳優</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">クリストファー・ノーラン映画、お気に入りの監督</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">スーパーヒーローは9715</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">マーベル・スタジオは420</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">Netflixは213</string>
     <string name="folder_detail_not_found">フォルダーが見つかりません</string>
-    <string name="cast_error_load_details_for">%1$s の詳細を読み込めませんでした</string>
-    <string name="tmdb_entity_error_load_named">%1$s を読み込めませんでした</string>
-    <string name="tmdb_entity_error_load">TMDBエンティティを読み込めませんでした</string>
 
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">カタログ</string>
@@ -2022,18 +1743,6 @@
     <string name="collections_editor_emoji_category_flags">旗</string>
     <string name="collections_editor_emoji_category_symbols">シンボル</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">Netflixは213、HBOは49、Disney+は2739</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">スター・ウォーズ・コレクションは10</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">マーベル・スタジオ、420、または制作会社URL</string>
-    <string name="collections_editor_tmdb_genre_action">アクション</string>
-    <string name="collections_editor_tmdb_genre_adventure">アドベンチャー</string>
-    <string name="collections_editor_tmdb_genre_animation">アニメーション</string>
-    <string name="collections_editor_tmdb_genre_comedy">コメディ</string>
-    <string name="collections_editor_tmdb_genre_horror">ホラー</string>
-    <string name="collections_editor_tmdb_genre_scifi">SF</string>
-    <string name="collections_editor_tmdb_genre_drama">ドラマ</string>
-    <string name="collections_editor_tmdb_genre_crime">犯罪</string>
-    <string name="collections_editor_tmdb_genre_reality">リアリティ</string>
     <!-- Auto-play regex presets -->
     <string name="autoplay_regex_preset_any_1080p_plus">任意の1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
@@ -2089,7 +1798,6 @@
     <string name="collections_import_error_invalid_tile_shape">コレクション \"%1$s\", フォルダー \"%2$s\": tileShape \"%3$s\" が無効です</string>
     <string name="collections_import_error_source_invalid">コレクション \"%1$s\", フォルダー \"%2$s\", ソース%3$d: 形式が不正です</string>
     <string name="collections_import_error_source_required_fields">コレクション \"%1$s\", フォルダー \"%2$s\", ソース%3$d: 必須フィールドが不足しています</string>
-    <string name="collections_import_error_missing_tmdb_type">コレクション \"%1$s\", フォルダー \"%2$s\", ソース%3$d: TMDBソースタイプが不足しています</string>
     <string name="collections_import_error_json_parse">JSON解析エラー: %1$s</string>
 
     <!-- Library messages -->
@@ -2120,12 +1828,8 @@
 
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">ライブラリの更新に失敗しました</string>
-    <string name="detail_error_load_lists_failed">リストの読み込みに失敗しました</string>
-    <string name="detail_error_update_lists_failed">リストの更新に失敗しました</string>
     <string name="detail_error_update_watched_failed">視聴状態の更新に失敗しました</string>
     <string name="detail_error_update_episode_watched_failed">エピソードの視聴状態更新に失敗しました</string>
-    <string name="poster_options_error_load_lists_failed">リストの読み込みに失敗しました</string>
-    <string name="poster_options_error_update_lists_failed">リストの更新に失敗しました</string>
 
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">アドオンの読み込みに失敗しました</string>
@@ -2137,9 +1841,6 @@
     <string name="stream_embedded_fallback_name">埋め込みストリーム</string>
     <string name="stream_quality_unknown">不明</string>
     <string name="stream_addon_unknown">不明</string>
-    <string name="tmdb_unknown_entity">不明</string>
-    <string name="web_tmdb_company_fallback">TMDB制作会社%1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDBコレクション%1$d</string>
     <string name="web_error_invalid_request_body">無効なリクエスト本文</string>
 
     <!-- Subtitle preferred language fallback -->
@@ -2183,8 +1884,6 @@
     <string name="stream_error_fetch_failed">ストリームの取得に失敗しました</string>
 
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">リストの読み込みに失敗しました</string>
-    <string name="home_poster_lists_error_update_failed">リストの更新に失敗しました</string>
 
     <!-- Profile selection: PIN overlay messages -->
 
@@ -2335,8 +2034,6 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">推定メモリ使用量: %1$d / %2$d MB</string>
     <string name="profile_default_name">プロフィール%1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDBコレクション%1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">ストリームスループット診断</string>

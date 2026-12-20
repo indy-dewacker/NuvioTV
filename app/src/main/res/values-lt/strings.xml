@@ -77,9 +77,6 @@
     <string name="hero_remove_from_library">Pašalinti iš bibliotekos</string>
     <string name="hero_mark_watched">Pažymėti kaip žiūrėtą</string>
     <string name="hero_mark_unwatched">Pažymėti kaip nežiūrėtą</string>
-    <string name="hero_play_trailer">Leisti anonsą</string>
-    <string name="hero_press_back_trailer">Paspauskite „Atgal“, kad išeitumėte iš anonso</string>
-    <string name="cd_rating">Įvertinimas</string>
 
     <!-- EpisodesSection -->
     <string name="episodes_season">%1$d sezonas</string>
@@ -101,7 +98,6 @@
     <string name="detail_removed_from_library">Pašalinta iš bibliotekos</string>
     <string name="detail_episode_marked_watched">Serija pažymėta kaip žiūrėta</string>
     <string name="detail_episode_marked_unwatched">Serija pažymėta kaip nežiūrėta</string>
-    <string name="detail_lists_updated">Sąrašai atnaujinti</string>
     <string name="detail_movie_marked_watched">Pažymėta kaip žiūrėta</string>
     <string name="detail_movie_marked_unwatched">Pažymėta kaip nežiūrėta</string>
     <string name="detail_all_episodes_watched">Visos serijos jau žiūrėtos</string>
@@ -117,14 +113,6 @@
     <string name="detail_btn_play_episode">Leisti S%1$d E%2$d</string>
     <string name="detail_btn_resume_episode">Tęsti S%1$d E%2$d</string>
     <string name="detail_btn_next_episode">Kitas S%1$d E%2$d</string>
-    <string name="detail_tab_cast">Kūrėjai ir aktoriai</string>
-    <string name="cast_role_creator">Kūrėjas</string>
-    <string name="cast_role_director">Režisierius</string>
-    <string name="cast_role_writer">Scenaristas</string>
-    <string name="detail_tab_ratings">Įvertinimai</string>
-    <string name="detail_tab_more_like_this">Panašūs</string>
-    <string name="detail_section_network">Tinklas</string>
-    <string name="detail_section_production">Produkcija</string>
     <string name="episodes_unavailable">Nepasiekiama</string>
     <string name="series_status_ended">Baigtas</string>
     <string name="series_status_continuing">Tęsiamas</string>
@@ -144,8 +132,6 @@
     <string name="movie_status_rumored">Sklinda gandai</string>
     <string name="movie_status_in_production">Gaminamas</string>
     <string name="movie_status_post_production">Po gamybos (Post Production)</string>
-    <string name="detail_lists_fallback">Sąrašai</string>
-    <string name="detail_lists_subtitle">Pasirinkite, į kuriuos sąrašus įtraukti šį pavadinimą.</string>
     <string name="action_save">Išsaugoti</string>
     <string name="action_saving">Išsaugoma…</string>
 
@@ -181,7 +167,6 @@
     <string name="settings_playback">Atkūrimas</string>
     <string name="settings_debug">Derinimas (Debug)</string>
     <string name="settings_integrations_section">Integracijos</string>
-    <string name="settings_tmdb_subtitle">Metaduomenų praturtinimo valdikliai</string>
     <string name="settings_animeskip_subtitle">„Anime Skip“ intro/outro praleidimo laiko žymos</string>
 
     <!-- PlaybackSettingsScreen -->
@@ -220,10 +205,6 @@
     <string name="playback_player_ask_desc">Kiekvieną kartą pasirinkti grotuvą</string>
 
     <!-- PlaybackAudioSettings -->
-    <string name="audio_trailer_section">Anonsas</string>
-    <string name="audio_autoplay_trailers">Automatiškai leisti anonsus</string>
-    <string name="audio_autoplay_trailers_sub">Automatiškai leisti anonsus informacijos ir peržiūros pabaigos ekranuose</string>
-    <string name="audio_trailer_delay">Anonso delsa</string>
     <string name="audio_section">Garsas</string>
     <string name="audio_lang_default">Numatytoji (medijos failas)</string>
     <string name="audio_lang_device">Įrenginio kalba</string>
@@ -357,8 +338,6 @@
     <string name="layout_section_detail_desc">Išsamios informacijos ir serijų ekranų nustatymai.</string>
     <string name="layout_blur_unwatched">Sulieti nežiūrėtas serijas</string>
     <string name="layout_blur_unwatched_sub">Sulieti serijų miniatiūras, kol jos neperžiūrėtos, kad būtų išvengta spoilerių.</string>
-    <string name="layout_trailer_button">Rodyti anonso mygtuką</string>
-    <string name="layout_trailer_button_sub">Rodyti anonso mygtuką išsamios informacijos puslapyje (tik kai anonsas prieinamas).</string>
     <string name="layout_prefer_external_meta">Teikti pirmenybę metaduomenims iš išorinių priedų</string>
     <string name="layout_prefer_external_meta_sub">Naudoti metaduomenis iš išorinio priedo vietoj katalogo priedo.</string>
     <string name="layout_section_focused">Fokusuojamas plakatas</string>
@@ -367,21 +346,10 @@
     <string name="layout_expand_poster_sub">Išskleisti fokusuojamą plakatą po neveiklumo delsos.</string>
     <string name="layout_expand_delay">Fono išskleidimo delsa</string>
     <string name="layout_expand_delay_sub">Kiek laiko laukti prieš išskleidžiant fokusuojamas korteles.</string>
-    <string name="layout_autoplay_trailer">Automatiškai paleisti anonsą</string>
-    <string name="layout_autoplay_trailer_expanded">Paleisti anonsą išskleistoje kortelėje</string>
-    <string name="layout_autoplay_trailer_sub">Paleisti anonso peržiūrą fokusuojamam turiniui, kai jis prieinamas.</string>
-    <string name="layout_autoplay_trailer_expanded_sub">Paleisti anonsą išskleistame fone, kai jis prieinamas.</string>
-    <string name="layout_trailer_muted">Paleisti anonsą be garso</string>
-    <string name="layout_trailer_muted_sub_preview">Nutildyti anonso garsą automatinio paleidimo peržiūros metu.</string>
-    <string name="layout_trailer_muted_sub_expanded">Nutildyti anonso garsą išskleistose kortelėse.</string>
     <string name="layout_section_card_style">Plakato kortelė</string>
     <string name="layout_section_card_style_desc">Reguliuoti kortelės plotį ir kampo spindulį.</string>
     <string name="layout_open">Atidaryta</string>
     <string name="layout_closed">Uždaryta</string>
-    <string name="layout_trailer_location">Modernaus anonso atkūrimo vieta</string>
-    <string name="layout_trailer_location_sub">Pasirinkite, kur paleidžiama anonso peržiūra moderniame pradiniame ekrane.</string>
-    <string name="layout_trailer_expanded_card">Išskleista kortelė</string>
-    <string name="layout_trailer_hero_media">Pagrindinė medija</string>
     <string name="layout_preset_compact">Kompaktiškas</string>
     <string name="layout_preset_dense">Tankus</string>
     <string name="layout_preset_standard">Standartinis</string>
@@ -412,32 +380,7 @@
     <string name="action_clear">Išvalyti</string>
 
     <!-- TmdbSettingsScreen -->
-    <string name="tmdb_title">TMDB praturtinimas (Enrichment)</string>
-    <string name="tmdb_subtitle">Pasirinkite, kurie metaduomenų laukai turėtų būti paimti iš TMDB</string>
-    <string name="tmdb_enable_title">Įjungti TMDB praturtinimą</string>
-    <string name="tmdb_enable_subtitle">Naudoti TMDB kaip metaduomenų šaltinį, siekiant papildyti priedų duomenis</string>
-    <string name="tmdb_language_title">Kalba</string>
-    <string name="tmdb_language_subtitle">TMDB metaduomenų kalba pavadinimams, logotipams ir įjungtiems laukams</string>
-    <string name="tmdb_artwork_title">Apipavidalinimas (Artwork)</string>
-    <string name="tmdb_artwork_subtitle">Logotipų ir fonų paveikslėliai iš TMDB</string>
-    <string name="tmdb_basic_info_title">Pagrindinė informacija</string>
-    <string name="tmdb_basic_info_subtitle">Aprašymas, žanrai ir įvertinimas iš TMDB</string>
-    <string name="tmdb_details_title">Išsami informacija</string>
-    <string name="tmdb_details_subtitle">Trukmė, būsena, šalis ir kalba iš TMDB</string>
-    <string name="tmdb_credits_title">Kūrėjai ir aktoriai</string>
-    <string name="tmdb_credits_subtitle">Aktoriai su nuotraukomis, režisierius ir scenaristas iš TMDB</string>
-    <string name="tmdb_productions_title">Produkcijos</string>
-    <string name="tmdb_productions_subtitle">Gamybos kompanijos iš TMDB</string>
-    <string name="tmdb_networks_title">Tinklai</string>
-    <string name="tmdb_networks_subtitle">Tinklai su logotipais iš TMDB</string>
-    <string name="tmdb_episodes_title">Serijos</string>
-    <string name="tmdb_episodes_subtitle">Serijų pavadinimai, apžvalgos, miniatiūros ir trukmė iš TMDB</string>
-    <string name="tmdb_more_like_this_title">Panašūs</string>
-    <string name="tmdb_more_like_this_subtitle">TMDB rekomendacijų fonai informacijos ir peržiūros pabaigos ekranuose</string>
-    <string name="tmdb_collections_title">Kolekcijos</string>
-    <string name="tmdb_collections_subtitle">TMDB filmų kolekcijos išleidimo tvarka</string>
 
-    <string name="tmdb_language_dialog_title">TMDB kalba</string>
 
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Derinimas (Debug)</string>
@@ -520,7 +463,6 @@
     <string name="stream_no_streams">Srautų nerasta</string>
     <string name="stream_no_streams_hint">Pabandykite įdiegti daugiau priedų srautų paieškai</string>
     <string name="stream_finding_source">Ieškoma srauto šaltinio</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="stream_type_external">Išorinis</string>
     <string name="stream_player_picker_title">Kuris grotuvas turėtų būti naudojamas?</string>
     <string name="stream_player_internal">Vidinis</string>
@@ -612,9 +554,6 @@
 
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Jūs žiūrite</string>
-    <string name="pause_cast_label">Aktoriai</string>
-    <string name="pause_back_to_details">Grįžti į informaciją</string>
-    <string name="pause_as_character">Vaidmuo: %1$s</string>
 
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Kita serija</string>
@@ -694,9 +633,6 @@
     <string name="profile_saving">Išsaugoma…</string>
 
     <!-- CastDetailScreen -->
-    <string name="cast_detail_error">Nepavyko įkelti informacijos</string>
-    <string name="cast_detail_retry">Bandyti dar kartą</string>
-    <string name="cast_detail_filmography">Filmografija</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">iš %1$s</string>
@@ -711,10 +647,6 @@
     <!-- UpdatePromptDialog -->
 
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Įkeliami įvertinimai…</string>
-    <string name="ratings_unavailable">Įvertinimai neprieinami</string>
-    <string name="ratings_load_error">Nepavyko įkelti įvertinimų</string>
-    <string name="ratings_season_summary">Sezonas %1$d - epizodų: %2$d</string>
 
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Atrasti</string>
@@ -845,10 +777,6 @@
     <string name="detail_all_previous_seasons_watched">Visi ankstesni sezonai jau žiūrėti</string>
     <string name="playback_unavailable">Atkūrimas negalimas</string>
     <string name="playback_unavailable_message">Pagal dabartinius nustatymus šio turinio atkurti negalima.</string>
-    <string name="detail_tab_trailer">Anonsas</string>
-    <string name="detail_more_like_this_powered_by_tmdb">Duomenis teikia TMDB</string>
-    <string name="detail_trailer_loading">Įkeliamas anonsas...</string>
-    <string name="detail_trailer_error">Šiuo metu nepavyko įkelti anonso.</string>
     <plurals name="cw_airs_in_days_short">
         <item quantity="one">Po %d dienos</item>
         <item quantity="few">Po %d dienų</item>
@@ -865,41 +793,11 @@
     <string name="web_import_error_invalid_tile_shape">Kolekcija „{collection}“, aplankas „{folder}“: netinkama tileShape reikšmė „{shape}“</string>
     <string name="web_import_error_source_invalid_format">Kolekcija „{collection}“, aplankas „{folder}“, šaltinis {index}: netinkamas formatas</string>
     <string name="web_import_error_source_missing_addon_fields">Kolekcija „{collection}“, aplankas „{folder}“, šaltinis {index}: trūksta privalomų laukų (addonId, type, catalogId)</string>
-    <string name="web_import_error_source_missing_tmdb_type">Kolekcija „{collection}“, aplankas „{folder}“, šaltinis {index}: trūksta TMDB šaltinio tipo</string>
     <string name="web_import_success">Importuota kolekcijų: {count}. Peržiūrėkite ir paspauskite „Išsaugoti pakeitimus“, kad juos pritaikytumėte.</string>
     <string name="error_stream_no_supported_addon">Nė vienas įdiegtas priedas neteikia „%1$s“ srautų.</string>
     <string name="error_stream_tried_none">Išbandyti srautų priedai: %1$s. Nė vienas negrąžino srautų ID=%2$s (tipas=%3$s).</string>
     <string name="error_stream_tried_generic">Išbandyti srautų priedai: %1$s. Nepavyko įkelti srautų ID=%2$s (tipas=%3$s).</string>
     <string name="error_stream_tried_issues">Išbandyti srautų priedai: %1$s. Nepavyko įkelti srautų ID=%2$s (tipas=%3$s). Problemos: %4$s.</string>
-    <string name="tmdb_entity_kind_company">Gamybos įmonė</string>
-    <string name="tmdb_entity_kind_network">Tinklas</string>
-    <string name="tmdb_entity_rail_popular">Populiarūs</string>
-    <string name="tmdb_entity_rail_top_rated">Geriausiai įvertinti</string>
-    <string name="tmdb_entity_rail_recent">Naujausi</string>
-    <string name="tmdb_entity_rail_most_voted">Daugiausia balsų</string>
-    <string name="collections_editor_tmdb_watch_region">Žiūrėjimo regionas</string>
-    <string name="collections_editor_tmdb_watch_region_helper">Šalies, kurioje turinys prieinamas, ISO 3166-1 kodas. Pavyzdžiui: US, GB.</string>
-    <string name="collections_editor_tmdb_quick_watch_regions">Greitas žiūrėjimo regiono pasirinkimas</string>
-    <string name="collections_editor_tmdb_watch_providers">Žiūrėjimo paslaugų teikėjų ID</string>
-    <string name="collections_editor_tmdb_watch_providers_helper">Naudokite TMDB žiūrėjimo paslaugų teikėjų ID. Kelis ID atskirkite kableliais (IR) arba vertikaliais brūkšniais (ARBA).</string>
-    <string name="collections_editor_tmdb_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_without_watch_providers">Neįtraukiamų žiūrėjimo paslaugų teikėjų ID</string>
-    <string name="collections_editor_tmdb_without_watch_providers_helper">Neįtraukti turinio, kurį pasirinktame regione teikia šie TMDB paslaugų teikėjai.</string>
-    <string name="collections_editor_tmdb_without_watch_providers_placeholder">8|337|350</string>
-    <string name="collections_editor_tmdb_quick_watch_providers">Greitas žiūrėjimo paslaugų teikėjo pasirinkimas</string>
-    <string name="tmdb_error_load_source">Nepavyko įkelti TMDB šaltinio</string>
-    <string name="tmdb_error_list_not_found">TMDB sąrašas nerastas</string>
-    <string name="tmdb_error_collection_not_found">TMDB kolekcija nerasta</string>
-    <string name="tmdb_error_company_not_found">TMDB įmonė nerasta</string>
-    <string name="tmdb_error_network_not_found">TMDB tinklas nerastas</string>
-    <string name="tmdb_error_person_not_found">TMDB asmuo nerastas</string>
-    <string name="tmdb_error_missing_list_id">Trūksta TMDB sąrašo ID</string>
-    <string name="tmdb_error_missing_collection_id">Trūksta TMDB kolekcijos ID</string>
-    <string name="tmdb_error_missing_person_id">Trūksta TMDB asmens ID</string>
-    <string name="tmdb_error_person_credits_not_found">TMDB asmens kūrybiniai darbai nerasti</string>
-    <string name="tmdb_error_discover_no_data">TMDB paieška negrąžino duomenų</string>
-    <string name="tmdb_entity_empty_title">Turinio nerasta</string>
-    <string name="tmdb_entity_empty_subtitle">TMDB šiuo metu neturi šį pasirinkimą atitinkančio turinio, kurį būtų galima naršyti.</string>
     <string name="appearance_color_theme">Spalvų tema</string>
     <string name="appearance_color_theme_subtitle">Pasirinkite visoje programoje naudojamą akcento spalvą</string>
     <string name="theme_color_crimson">Tamsiai raudona</string>
@@ -962,12 +860,8 @@
     <string name="licenses_attributions_haze_body">Naudojama fono suliejimo efektams. Sukūrė Chris Banes. Licencijuota pagal „Apache License“, 2.0 versiją.</string>
     <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
     <string name="licenses_attributions_nuvio_body">Pirminis kodas ir licencijos sąlygos pateikiami projekto repozitorijoje. Licencijuota pagal „GNU General Public License v3.0“.</string>
-    <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">„Nuvio“ naudoja TMDB API filmų ir televizijos metaduomenims, iliustracijoms, anonsams, aktoriams, gamybos informacijai, kolekcijoms ir rekomendacijoms. Šis produktas naudoja TMDB API, tačiau nėra TMDB patvirtintas ar sertifikuotas.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
     <string name="licenses_attributions_introdb_body">„Nuvio“ naudoja „IntroDB“ API bendruomenės pateiktoms pradžios, santraukos, titrų ir peržiūros laiko žymoms, naudojamoms praleidimo valdikliuose. „Nuvio“ nėra susijusi su „IntroDB“ ar jos patvirtinta.</string>
-    <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">„Nuvio“ naudoja IMDb nekomercinius duomenų rinkinius, įskaitant title.ratings.tsv.gz, IMDb įvertinimams ir balsų skaičiui. Informaciją suteikė IMDb (https://www.imdb.com). Naudojama gavus leidimą. Pagal IMDb sąlygas duomenys skirti asmeniniam ir nekomerciniam naudojimui.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Naudojamas kaip „Android“ atkūrimo variklis. Licencijuotas pagal „Apache License“, 2.0 versiją.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
@@ -1238,7 +1132,6 @@
     <string name="layout_section_sidebar">Šoninė juosta ir navigacija</string>
     <string name="layout_section_sidebar_desc">Šoninės juostos stilius ir „Atrasti“ vieta.</string>
     <string name="layout_section_card_depth_desc">Vaizdo kortelių kraštų šviesa ir blizgesys.</string>
-    <string name="layout_section_custom_poster_desc">Naudoti vaizdus iš išorinės plakatų paslaugos.</string>
     <string name="layout_hide_floating_pill">Slėpti slankųjį indikatorių</string>
     <string name="layout_hide_floating_pill_sub">Slėpti slankųjį navigacijos indikatorių pradiniame ekrane.</string>
     <string name="layout_fullscreen_hero_backdrop">Pagrindinis fonas per visą ekraną</string>
@@ -1251,13 +1144,6 @@
     <string name="layout_discover_location_in_search_desc">„Atrasti“ rodoma paieškos skirtuke.</string>
     <string name="layout_discover_location_in_sidebar">Rodyti šoninėje juostoje</string>
     <string name="layout_discover_location_in_sidebar_desc">„Atrasti“ turi atskirą elementą šoninėje juostoje.</string>
-    <string name="layout_overall_ratings">Bendri įvertinimai</string>
-    <string name="layout_overall_ratings_sub_on">Standartiniai ir TMDB įvertinimai rodomi.</string>
-    <string name="layout_episode_ratings">Serijų įvertinimai</string>
-    <string name="layout_episode_ratings_sub">Pasirinkite, kuriuos serijų įvertinimus rodyti.</string>
-    <string name="layout_ratings_show">Rodyti</string>
-    <string name="layout_ratings_hide">Slėpti</string>
-    <string name="layout_ratings_hide_unwatched">Slėpti nežiūrėtų</string>
     <string name="layout_section_streams">Srautai</string>
     <string name="layout_section_streams_desc">Srautų rezultatų ir grotuvo šaltinių skydelių rodymo nustatymai.</string>
     <string name="layout_section_continue_watching">Tęsti žiūrėjimą</string>
@@ -1292,14 +1178,7 @@
     <string name="layout_cw_sort_split_upcoming">Atskira būsimų serijų eilutė</string>
     <string name="layout_cw_sort_split_upcoming_desc">Perkelti dar nepasirodžiusias serijas į atskirą būsimų serijų eilutę</string>
     <string name="upcoming_section_title">Netrukus</string>
-    <string name="layout_trailer_play_in_background">Leisti fone</string>
-    <string name="layout_trailer_play_in_background_sub">Leisti anonsą vietoj fono, paliekant matomą puslapį.</string>
-    <string name="layout_trailer_pause_on_scroll">Pristabdyti slenkant</string>
-    <string name="layout_trailer_pause_on_scroll_sub">Slenkant žemyn pristabdyti anonsą ir pratęsti grįžus į viršų.</string>
-    <string name="layout_trailer_4k">4K anonsai</string>
-    <string name="layout_trailer_4k_sub">Kai galima, leisti didesnės nei 1080p raiškos anonsus. Naudoja daug daugiau atminties; įrenginiuose su 2 GB RAM ar mažiau pagal numatytuosius nustatymus išjungta.</string>
     <string name="layout_detail_group_episodes">Serijos</string>
-    <string name="layout_detail_group_trailers">Anonsai</string>
     <string name="layout_detail_group_metadata">Metaduomenys</string>
     <string name="layout_show_full_release_date">Rodyti visą išleidimo datą</string>
     <string name="layout_show_full_release_date_sub">Filmams rodyti visą išleidimo datą, o ne tik metus.</string>
@@ -1329,42 +1208,12 @@
     <string name="settings_card_depth_surface_continue_watching">Tęsti žiūrėjimą</string>
     <string name="settings_card_depth_surface_episodes">Serijų kortelės</string>
     <string name="settings_card_depth_surface_cast">Aktoriai</string>
-    <string name="settings_card_depth_surface_trailers">Anonsai</string>
     <string name="layout_memory_only_scroll">Vertikalus slinkimas tik iš atminties</string>
     <string name="layout_memory_only_scroll_sub">Slenkant vertikaliai neįkelti naujų vaizdų.</string>
-    <string name="layout_custom_poster_title">Pasirinktinis plakatų šaltinis</string>
-    <string name="layout_custom_poster_description">Įveskite išorinės paslaugos plakato URL šabloną. Jei konkretaus kūrinio vietaženklis neturi reikšmės, naudojamas originalus plakatas.</string>
-    <string name="layout_custom_poster_clear">Išvalyti</string>
-    <string name="layout_custom_poster_active">✓ Pasirinktinis plakatų šaltinis aktyvus</string>
-    <string name="layout_custom_poster_qr">Konfigūruoti telefonu</string>
-    <string name="custom_poster_qr_instruction">Nuskaitykite QR kodą telefonu, kad įklijuotumėte plakato URL šabloną</string>
-    <string name="layout_custom_poster_screen_home">Pradžia</string>
-    <string name="layout_custom_poster_screen_continue_watching">Tęsti žiūrėjimą</string>
-    <string name="layout_custom_poster_screen_collections">Kolekcijos</string>
-    <string name="layout_custom_poster_screen_library">Biblioteka</string>
-    <string name="layout_custom_poster_screen_search">Paieška</string>
-    <string name="layout_custom_poster_screen_details">Informacijos ekranas</string>
-    <string name="layout_custom_poster_screen_tv_recommendations">TV rekomendacijos</string>
     <string name="layout_always_show_landscape_clearlogo">Gulsčiuose plakatuose visada rodyti foną su logotipu</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignoruoti priedo gulsčią plakatą ir vietoj jo naudoti foną su skaidraus logotipo perdanga.</string>
     <string name="layout_hero_description_auto_scroll">Automatiškai slinkti aprašymus</string>
     <string name="layout_hero_description_auto_scroll_sub">Ilgus aprašymus pradiniame ekrane lėtai slinkti, o ne nukirpti.</string>
-    <string name="web_custom_poster_title">Pasirinktinis plakatų šaltinis</string>
-    <string name="web_custom_poster_subtitle">Įklijuokite plakato URL šabloną žemiau ir paspauskite „Išsaugoti“.</string>
-    <string name="web_custom_poster_label">URL šablonas</string>
-    <string name="web_custom_poster_placeholder">https://example.com/poster?id={id}&amp;id_type={id_type}&amp;type={type}</string>
-    <string name="web_custom_poster_save">Išsaugoti</string>
-    <string name="web_custom_poster_clear">Išvalyti</string>
-    <string name="web_custom_poster_saved">Išsaugota!</string>
-    <string name="web_custom_poster_cleared">Išvalyta</string>
-    <string name="web_custom_poster_error_empty">Įveskite URL šabloną</string>
-    <string name="web_custom_poster_error_save">Nepavyko išsaugoti</string>
-    <string name="web_custom_poster_error_clear">Nepavyko išvalyti</string>
-    <string name="web_custom_poster_error_connection">Ryšio klaida</string>
-    <string name="web_custom_poster_current">Dabartinis:</string>
-    <string name="web_custom_poster_none">Šablonas nenustatytas</string>
-    <string name="web_custom_poster_loading">Įkeliama…</string>
-    <string name="web_custom_poster_placeholders_info">Vietaženkliai: {id} perduoda visus turinio ID. {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} nurodo vieną ID tipą; jei jo nėra, paliekamas originalus plakatas. {imdb_id|tmdb_id|kitsu_id} nurodo palaikomus ID tipus: naudojamas atitinkamas ID arba paliekamas originalus plakatas. Pridėkite ?, kad vietaženklis būtų neprivalomas: vietoj praleidimo bus naudojama tuščia reikšmė, pavyzdžiui, {imdb_id?}. Kiti vietaženkliai: {id_type}, {typed_id}, {type}, {shape}.</string>
     <string name="debrid_disconnect">Atjungti</string>
 
     <string name="settings_stream_badges_section">Fusion stilius</string>
@@ -1404,12 +1253,6 @@
     <string name="streams_size">DYDIS %1$s</string>
     <string name="action_import">Importuoti</string>
     <string name="action_delete">Ištrinti</string>
-    <string name="tmdb_modern_home_title">Įjungti moderniame pradžios ekrane</string>
-    <string name="tmdb_modern_home_subtitle">Taikyti TMDB praturtinimą ir modernaus pradžios ekrano pagrindinei bei pasirinktai kortelėms</string>
-    <string name="tmdb_enrich_continue_watching_title">Praturtinti „Tęsti žiūrėjimą“</string>
-    <string name="tmdb_enrich_continue_watching_subtitle">Taikyti TMDB praturtinimą „Tęsti žiūrėjimą“ elementams</string>
-    <string name="tmdb_trailers_title">Anonsai</string>
-    <string name="tmdb_trailers_subtitle">Galimi anonsai iš TMDB vaizdo įrašų informacijos puslapio anonsų skiltyje</string>
     <string name="qr_login_device_auth_failed">Nepavyko patvirtinti įrenginio</string>
     <string name="audio_downmix_lfe_level_off">Išjungta</string>
 
@@ -1598,15 +1441,6 @@
     <string name="player_next_episode_prompt_message">Ar norite paleisti kitą seriją?</string>
     <string name="player_next_episode_prompt_yes">Taip</string>
     <string name="player_next_episode_prompt_no">Ne, grįžti į informacijos puslapį</string>
-    <string name="player_post_play_because">Nes žiūrėjote %1$s</string>
-    <string name="player_post_play_recommended">Rekomenduojama jums</string>
-    <string name="player_post_play_play">Paleisti</string>
-    <string name="player_post_play_previous_recommendation">Ankstesnė rekomendacija</string>
-    <string name="player_post_play_next_recommendation">Kita rekomendacija</string>
-    <string name="player_post_play_return_to_player">Grįžti į grotuvą</string>
-    <string name="player_post_play_trailer_countdown">Anonsas po %1$d</string>
-    <string name="player_post_play_trailer_playing">Atkuriamas anonsas</string>
-    <string name="player_post_play_trailer">Anonsas</string>
     <string name="still_watching_title">Ar vis dar žiūrite?</string>
     <string name="still_watching_continue">Paleisti</string>
     <string name="still_watching_exit">Išeiti</string>
@@ -1690,9 +1524,6 @@
     <string name="library_syncing_btn">Sinchronizuojama\u2026</string>
 
     <!-- Account, sync, plugins, discovery and collections -->
-    <string name="cast_detail_born">Gimė: %1$s</string>
-    <string name="cast_detail_born_died">Gimė: %1$s — †%2$s</string>
-    <string name="cast_detail_age">amžius: %1$d</string>
     <string name="audio_dv_title">DV7 – HEVC pakaitalas</string>
     <string name="audio_dv_sub">Įrenginiuose, kurių aparatinė įranga nepalaiko DV, pakeisti „Dolby Vision Profile 7“ į standartinį HEVC</string>
     <string name="nav_movies">Filmai</string>
@@ -1706,8 +1537,6 @@
     <string name="addon_error_not_found">Priedas nerastas</string>
     <string name="home_error_no_addons">Neįdiegta priedų</string>
     <string name="home_error_no_catalog_addons">Neįdiegta katalogų priedų</string>
-    <string name="ratings_season_label">S%1$d</string>
-    <string name="ratings_episode_label">E%1$d</string>
     <string name="cd_play">Leisti</string>
     <string name="cd_pause">Pristabdyti</string>
     <string name="cd_subtitles">Subtitrai</string>
@@ -1744,10 +1573,8 @@
     <string name="cd_enable_addon">Įjungti %1$s</string>
     <string name="cd_color_swatch">Spalva %1$s</string>
     <string name="cd_emoji_option">Jaustukas %1$s</string>
-    <string name="cd_trailer_controls">Anonso valdikliai</string>
     <string name="cd_seek_bar">Persukimo juosta</string>
     <string name="cd_nuvio_logo">NuvioTV</string>
-    <string name="cd_imdb">IMDb</string>
     <string name="cd_open_discover">Atidaryti skiltį „Atrasti“</string>
     <string name="cd_clear_search">Išvalyti paiešką</string>
     <string name="cd_voice_search">Paieška balsu</string>
@@ -1837,84 +1664,8 @@
     <string name="collections_editor_shape_square">Kvadratinė</string>
     <string name="collections_editor_addon_missing">Priedas neįdiegtas: %1$s</string>
     <string name="collections_editor_catalog_missing">Katalogas nepasiekiamas</string>
-    <string name="collections_editor_add_tmdb_source">Pridėti TMDB šaltinį</string>
-    <string name="collections_editor_edit_tmdb_source">Redaguoti TMDB šaltinį</string>
-    <string name="collections_editor_tmdb_sources">TMDB šaltiniai</string>
-    <string name="collections_editor_tmdb_id_or_url">TMDB ID arba URL</string>
-    <string name="collections_editor_tmdb_public_list">Viešas TMDB sąrašas</string>
-    <string name="collections_editor_tmdb_network_id">Tinklo ID</string>
-    <string name="collections_editor_tmdb_collection_id">Kolekcijos ID</string>
-    <string name="collections_editor_tmdb_company_search">Prodiusavimo bendrovės pavadinimas, ID arba URL</string>
-    <string name="collections_editor_tmdb_display_title">Rodomas pavadinimas</string>
-    <string name="collections_editor_tmdb_title_optional">Pavadinimas (nebūtinas)</string>
-    <string name="collections_editor_tmdb_search">Ieškoti</string>
     <string name="collections_editor_add_source">Pridėti šaltinį</string>
     <string name="collections_editor_save_source">Išsaugoti šaltinį</string>
-    <string name="collections_editor_tmdb_collection">TMDB kolekcija</string>
-    <string name="collections_editor_tmdb_default_list">TMDB sąrašas</string>
-    <string name="collections_editor_tmdb_default_production">TMDB produkcija</string>
-    <string name="collections_editor_tmdb_default_network">TMDB tinklas</string>
-    <string name="collections_editor_tmdb_default_discover">TMDB atradimai</string>
-    <string name="collections_editor_tmdb_movie_collection">TMDB filmų kolekcija</string>
-    <string name="collections_editor_tmdb_mode_presets">Ruošiniai</string>
-    <string name="collections_editor_tmdb_mode_public_list">Viešas sąrašas</string>
-    <string name="collections_editor_tmdb_mode_production">Produkcija</string>
-    <string name="collections_editor_tmdb_mode_network">Tinklas</string>
-    <string name="collections_editor_tmdb_mode_person">Asmuo</string>
-    <string name="collections_editor_tmdb_mode_director">Režisierius</string>
-    <string name="collections_editor_tmdb_mode_custom">Pasirinktinis</string>
-    <string name="collections_editor_tmdb_person_credits">Asmens darbai</string>
-    <string name="collections_editor_tmdb_director_credits">Režisieriaus darbai</string>
-    <string name="collections_editor_tmdb_company_fallback">TMDB bendrovė %1$d</string>
-    <string name="collections_editor_tmdb_help_presets">Pasirinkite paruoštą šaltinį. Pridėję galėsite jį redaguoti arba pašalinti.</string>
-    <string name="collections_editor_tmdb_help_list">Įklijuokite viešo TMDB sąrašo URL arba tik skaičių iš URL.</string>
-    <string name="collections_editor_tmdb_help_production">Ieškokite pagal studijos pavadinimą arba įklijuokite TMDB bendrovės ID ar URL ir pridėkite tiesiogiai.</string>
-    <string name="collections_editor_tmdb_help_network">Įveskite tinklo ID. Dažniausiai naudojami tinklai pateikiami ruošiniuose ir sparčiuosiuose filtruose.</string>
-    <string name="collections_editor_tmdb_help_collection">Ieškokite filmų kolekcijos pagal pavadinimą arba įklijuokite TMDB kolekcijos ID.</string>
-    <string name="collections_editor_tmdb_help_person">Įveskite TMDB asmens ID arba URL, kad sukurtumėte eilutę pagal vaidmenis.</string>
-    <string name="collections_editor_tmdb_help_director">Įveskite TMDB asmens ID arba URL, kad sukurtumėte eilutę pagal režisieriaus darbus.</string>
-    <string name="collections_editor_tmdb_help_discover">Sukurkite atnaujinamą TMDB eilutę naudodami pasirinktinius filtrus. Palikite laukus tuščius, kai filtro nereikia.</string>
-    <string name="collections_editor_tmdb_search_helper">Pavyzdžiai: Marvel Studios, 420 arba https://www.themoviedb.org/company/420.</string>
-    <string name="collections_editor_tmdb_collection_helper">Pavyzdys: Star Wars Collection, Harry Potter Collection arba kolekcijos URL.</string>
-    <string name="collections_editor_tmdb_network_helper">ID pavyzdžiai: Netflix 213, HBO 49, Disney+ 2739.</string>
-    <string name="collections_editor_tmdb_list_helper">Pavyzdys: https://www.themoviedb.org/list/8504994 arba 8504994.</string>
-    <string name="collections_editor_tmdb_person_id">Asmens ID</string>
-    <string name="collections_editor_tmdb_person_helper">Pavyzdys: https://www.themoviedb.org/person/31-tom-hanks arba 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Rodomas kaip eilutės arba skirtuko pavadinimas. Jei neįvesite, „Nuvio“ sukurs jį pagal šaltinį.</string>
-    <string name="collections_editor_tmdb_quick_genres">Spartieji žanrai</string>
-    <string name="collections_editor_tmdb_quick_languages">Sparčiosios kalbos</string>
-    <string name="collections_editor_tmdb_quick_countries">Sparčiosios šalys</string>
-    <string name="collections_editor_tmdb_quick_keywords">Spartieji raktažodžiai</string>
-    <string name="collections_editor_tmdb_quick_companies">Sparčiosios studijos</string>
-    <string name="collections_editor_tmdb_quick_networks">Spartieji tinklai</string>
-    <string name="collections_editor_tmdb_genres">Žanrų ID</string>
-    <string name="collections_editor_tmdb_genres_helper">Naudokite TMDB žanrų numerius. Kelis numerius atskirkite kableliais, jei turi tikti visi, arba vertikaliais brūkšniais, jei pakanka vieno.</string>
-    <string name="collections_editor_tmdb_without_genres">Neįtraukiamų žanrų ID</string>
-    <string name="collections_editor_tmdb_without_genres_helper">Neįtraukti turinio, atitinkančio šiuos TMDB žanrų numerius.</string>
-    <string name="collections_editor_tmdb_date_from">Išleidimo arba transliacijos data nuo</string>
-    <string name="collections_editor_tmdb_date_to">Išleidimo arba transliacijos data iki</string>
-    <string name="collections_editor_tmdb_date_helper">Naudokite YYYY-MM-DD formatą, pavyzdžiui, 2024-01-01.</string>
-    <string name="collections_editor_tmdb_rating_min">Mažiausias įvertinimas</string>
-    <string name="collections_editor_tmdb_rating_max">Didžiausias įvertinimas</string>
-    <string name="collections_editor_tmdb_rating_helper">TMDB įvertinimas nuo 0 iki 10. Pavyzdys: 7.0.</string>
-    <string name="collections_editor_tmdb_votes_min">Mažiausias balsų skaičius</string>
-    <string name="collections_editor_tmdb_votes_helper">Naudokite, kad išvengtumėte mažai žinomo turinio su nedaug balsų. Pavyzdys: 100.</string>
-    <string name="collections_editor_tmdb_language">Originalo kalba</string>
-    <string name="collections_editor_tmdb_language_helper">Naudokite dviejų raidžių kalbų kodus, pavyzdžiui, en, ko, ja, hi.</string>
-    <string name="collections_editor_tmdb_country">Kilmės šalis</string>
-    <string name="collections_editor_tmdb_country_helper">Naudokite dviejų raidžių šalių kodus, pavyzdžiui, US, KR, JP, IN.</string>
-    <string name="collections_editor_tmdb_keywords">Raktažodžių ID</string>
-    <string name="collections_editor_tmdb_keywords_helper">Naudokite TMDB raktažodžių numerius. Sparčiaisiais pasirinkimais įrašomi dažni pavyzdžiai.</string>
-    <string name="collections_editor_tmdb_without_keywords">Neįtraukiamų raktažodžių ID</string>
-    <string name="collections_editor_tmdb_without_keywords_helper">Neįtraukti turinio, atitinkančio šiuos TMDB raktažodžių numerius.</string>
-    <string name="collections_editor_tmdb_companies">Bendrovių ID</string>
-    <string name="collections_editor_tmdb_companies_helper">Naudokite studijų arba bendrovių ID. Sparčiaisiais pasirinkimais įrašomi dažni pavyzdžiai.</string>
-    <string name="collections_editor_tmdb_without_companies">Neįtraukiamų bendrovių ID</string>
-    <string name="collections_editor_tmdb_without_companies_helper">Neįtraukti turinio, susijusio su šiais TMDB bendrovių numeriais.</string>
-    <string name="collections_editor_tmdb_networks">Tinklų ID</string>
-    <string name="collections_editor_tmdb_networks_helper">Tik serialams. Naudokite tinklų ID, pavyzdžiui, Netflix 213 arba HBO 49.</string>
-    <string name="collections_editor_tmdb_year">Metai</string>
-    <string name="collections_editor_tmdb_year_helper">Įveskite keturių skaitmenų metus, pavyzdžiui, 2024.</string>
     <string name="collections_editor_sort_original">Originali</string>
     <string name="collections_editor_sort_list_order">Sąrašo tvarka</string>
     <string name="collections_editor_sort_recently_added">Neseniai pridėta</string>
@@ -1923,25 +1674,7 @@
     <string name="collections_editor_sort_votes">Balsai</string>
     <string name="collections_editor_direction_asc_short">Didėjimo</string>
     <string name="collections_editor_direction_desc_short">Mažėjimo</string>
-    <string name="collections_editor_error_valid_tmdb_id_or_url">Įveskite galiojantį TMDB ID arba URL</string>
-    <string name="collections_editor_error_load_tmdb_source">Nepavyko įkelti TMDB šaltinio</string>
-    <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 arba 8504994</string>
-    <string name="collections_editor_tmdb_placeholder_collection">10 – „Star Wars“ kolekcija</string>
-    <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420 arba bendrovės URL</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 – Netflix, 49 – HBO, 2739 – Disney+</string>
-    <string name="collections_editor_tmdb_person_placeholder">31 – Tom Hanks arba asmens URL</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
-    <string name="collections_editor_tmdb_genres_movie_placeholder">28,12</string>
-    <string name="collections_editor_tmdb_genres_tv_placeholder">18,35</string>
-    <string name="collections_editor_tmdb_without_genres_placeholder">16 – animacija</string>
-    <string name="collections_editor_tmdb_date_from_placeholder">2020-01-01</string>
-    <string name="collections_editor_tmdb_date_to_placeholder">2024-12-31</string>
-    <string name="collections_editor_tmdb_rating_min_placeholder">7.0</string>
-    <string name="collections_editor_tmdb_rating_max_placeholder">10</string>
-    <string name="collections_editor_tmdb_votes_min_placeholder">100</string>
-    <string name="collections_editor_tmdb_language_placeholder">en, ko, ja, hi</string>
-    <string name="collections_editor_tmdb_country_placeholder">US, KR, JP, IN</string>
-    <string name="collections_editor_tmdb_year_placeholder">2024</string>
     <string name="collections_editor_language_english">Anglų</string>
     <string name="collections_editor_language_korean">Korėjiečių</string>
     <string name="collections_editor_language_japanese">Japonų</string>
@@ -1986,19 +1719,7 @@
     <string name="collection_editor_folder_count_other">Elementų: %1$d</string>
     <string name="collections_editor_delete_folder_title">Ištrinti aplanką?</string>
     <string name="collections_editor_delete_folder_subtitle">„%1$s“ ir jo turinys bus negrįžtamai ištrinti.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">„Marvel“ filmai, „Netflix Originals“, „Pixar“</string>
-    <string name="collections_editor_tmdb_tv_title_placeholder">Geriausi veiksmo filmai, korėjiečių dramos, 2024 m. animacija</string>
-    <string name="collections_editor_tmdb_person_title_placeholder">Tom Hanks filmai, mėgstami aktoriai</string>
-    <string name="collections_editor_tmdb_director_title_placeholder">Christopher Nolan filmai, mėgstami režisieriai</string>
-    <string name="collections_editor_tmdb_keywords_placeholder">9715 – superherojus</string>
-    <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
-    <string name="collections_editor_tmdb_companies_placeholder">420 – Marvel Studios</string>
-    <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 – Netflix</string>
     <string name="folder_detail_not_found">Aplankas nerastas</string>
-    <string name="cast_error_load_details_for">Nepavyko įkelti informacijos: %1$s</string>
-    <string name="tmdb_entity_error_load_named">Nepavyko įkelti: %1$s</string>
-    <string name="tmdb_entity_error_load">Nepavyko įkelti TMDB objekto</string>
     <string name="catalog_see_all_title_fallback">Katalogas</string>
     <string name="collections_editor_emoji_category_streaming">Transliacijos</string>
     <string name="collections_editor_emoji_category_genres">Žanrai</string>
@@ -2012,18 +1733,6 @@
     <string name="collections_editor_emoji_category_objects">Daiktai</string>
     <string name="collections_editor_emoji_category_flags">Vėliavos</string>
     <string name="collections_editor_emoji_category_symbols">Simboliai</string>
-    <string name="collections_editor_tmdb_network_placeholder_example">213 – Netflix, 49 – HBO, 2739 – Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 – „Star Wars“ kolekcija</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 arba bendrovės URL</string>
-    <string name="collections_editor_tmdb_genre_action">Veiksmo</string>
-    <string name="collections_editor_tmdb_genre_adventure">Nuotykių</string>
-    <string name="collections_editor_tmdb_genre_animation">Animacija</string>
-    <string name="collections_editor_tmdb_genre_comedy">Komedija</string>
-    <string name="collections_editor_tmdb_genre_horror">Siaubo</string>
-    <string name="collections_editor_tmdb_genre_scifi">Mokslinė fantastika</string>
-    <string name="collections_editor_tmdb_genre_drama">Drama</string>
-    <string name="collections_editor_tmdb_genre_crime">Kriminalinis</string>
-    <string name="collections_editor_tmdb_genre_reality">Realybės šou</string>
     <string name="autoplay_regex_preset_any_1080p_plus">Bet koks 1080p+</string>
     <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
     <string name="autoplay_regex_preset_1080p_standard">1080p standartas</string>
@@ -2069,7 +1778,6 @@
     <string name="collections_import_error_invalid_tile_shape">Kolekcija \"%1$s\", aplankas \"%2$s\": netinkama tileShape reikšmė \"%3$s\"</string>
     <string name="collections_import_error_source_invalid">Kolekcija \"%1$s\", aplankas \"%2$s\", šaltinis %3$d: netinkamas formatas</string>
     <string name="collections_import_error_source_required_fields">Kolekcija \"%1$s\", aplankas \"%2$s\", šaltinis %3$d: trūksta privalomų laukų</string>
-    <string name="collections_import_error_missing_tmdb_type">Kolekcija \"%1$s\", aplankas \"%2$s\", šaltinis %3$d: trūksta TMDB šaltinio tipo</string>
     <string name="collections_import_error_json_parse">JSON analizės klaida: %1$s</string>
     <string name="library_synced">Biblioteka sinchronizuota</string>
     <string name="library_error_refresh_failed">Nepavyko atnaujinti bibliotekos</string>
@@ -2094,12 +1802,8 @@
     <string name="tracking_removal_impact_history_rating">peržiūrų istorija ir įvertinimas</string>
     <string name="action_remove_anyway">Vis tiek pašalinti</string>
     <string name="detail_error_update_library_failed">Nepavyko atnaujinti bibliotekos</string>
-    <string name="detail_error_load_lists_failed">Nepavyko įkelti sąrašų</string>
-    <string name="detail_error_update_lists_failed">Nepavyko atnaujinti sąrašų</string>
     <string name="detail_error_update_watched_failed">Nepavyko atnaujinti peržiūros būsenos</string>
     <string name="detail_error_update_episode_watched_failed">Nepavyko atnaujinti epizodo peržiūros būsenos</string>
-    <string name="poster_options_error_load_lists_failed">Nepavyko įkelti sąrašų</string>
-    <string name="poster_options_error_update_lists_failed">Nepavyko atnaujinti sąrašų</string>
     <string name="search_error_load_addons_failed">Nepavyko įkelti priedų</string>
     <string name="search_error_failed">Paieška nepavyko</string>
     <string name="stream_unknown">Nežinomas srautas</string>
@@ -2107,9 +1811,6 @@
     <string name="stream_embedded_fallback_name">Įterptasis srautas</string>
     <string name="stream_quality_unknown">Nežinoma</string>
     <string name="stream_addon_unknown">Nežinomas</string>
-    <string name="tmdb_unknown_entity">Nežinoma</string>
-    <string name="web_tmdb_company_fallback">TMDB įmonė %1$d</string>
-    <string name="web_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
     <string name="web_error_invalid_request_body">Netinkamas užklausos turinys</string>
     <string name="language_english">Anglų</string>
     <string name="network_error_empty_response_body">Tuščias atsakymo turinys</string>
@@ -2133,8 +1834,6 @@
     <string name="stream_error_detail_addon_cleartext_blocked">priedas naudoja nesaugų HTTP ryšį, kurį blokuoja Android</string>
     <string name="stream_error_detail_addon_request_failed">priedo užklausa nepavyko</string>
     <string name="stream_error_fetch_failed">Nepavyko gauti srautų</string>
-    <string name="home_poster_lists_error_load_failed">Nepavyko įkelti sąrašų</string>
-    <string name="home_poster_lists_error_update_failed">Nepavyko atnaujinti sąrašų</string>
     <string name="subtitle_language_unknown">Nežinoma</string>
     <string name="external_playback_notification_text">Atkuriama išoriniame leistuve</string>
     <string name="external_playback_channel_description">Palaiko programą aktyvią atkuriant išoriniame leistuve</string>
@@ -2264,8 +1963,6 @@
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Numatomas atminties naudojimas: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profilis %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
 
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Srauto pralaidumo diagnostika</string>
