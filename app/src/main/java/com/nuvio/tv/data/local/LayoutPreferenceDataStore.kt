@@ -346,7 +346,6 @@ class LayoutPreferenceDataStore @Inject constructor(
             .getOrDefault(EpisodeOptionsOverlayStyle.BLUR)
     }
 
-
     val useEpisodeThumbnailsInCw: Flow<Boolean> = profileFlow { prefs ->
         prefs[useEpisodeThumbnailsInCwKey] ?: true
     }

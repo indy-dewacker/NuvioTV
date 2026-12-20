@@ -55,7 +55,6 @@ internal class SiloMapper(address: String, private val connectionId: String) {
             logo = artwork(item.logoUrl, item.contentId, SiloArtworkKind.LOGO),
             description = item.overview,
             releaseInfo = item.year?.toString(),
-            imdbRating = item.ratingImdb?.oneDecimal(),
             genres = item.genres,
             released = item.releaseDate ?: item.firstAirDate
         )
@@ -78,7 +77,6 @@ internal class SiloMapper(address: String, private val connectionId: String) {
             description = item.overview,
             releaseInfo = releaseInfo(item, kind),
             status = item.showStatus,
-            imdbRating = item.ratingImdb?.oneDecimal(),
             genres = item.genres,
             runtime = item.runtime?.takeIf { it > 0 }?.let { "$it min" },
             director = item.crew.filter { it.job.equals("Director", ignoreCase = true) }.map { it.name },
@@ -154,7 +152,6 @@ internal class SiloMapper(address: String, private val connectionId: String) {
             logo = artwork(item.logoUrl, seriesId, SiloArtworkKind.LOGO),
             description = item.overview,
             releaseInfo = null,
-            imdbRating = null,
             genres = emptyList()
         )
         return ServerTitle(preview, contentIdExternalIds(seriesId))
@@ -206,7 +203,6 @@ internal class SiloMapper(address: String, private val connectionId: String) {
 
     private fun seconds(value: Double?): Long = value?.takeIf { it > 0 }?.let { (it * 1_000).toLong() } ?: 0L
 
-    private fun Double.oneDecimal(): Float = ((this * 10).roundToInt() / 10.0).toFloat()
 }
 
 internal fun siloKind(type: String): ServerMediaKind? = when (type.trim().lowercase()) {

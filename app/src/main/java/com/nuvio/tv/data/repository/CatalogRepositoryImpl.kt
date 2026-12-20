@@ -66,6 +66,7 @@ class CatalogRepositoryImpl @Inject constructor(
         when (val result = safeApiCall(context) { api.getCatalog(url) }) {
             is NetworkResult.Success -> {
                 val rawItemCount = result.data.metas.size
+
                 val items = result.data.metas
                     .mapNotNull { it?.toDomainOrNull(type, addonBaseUrl) }
                     .distinctBy { it.id }

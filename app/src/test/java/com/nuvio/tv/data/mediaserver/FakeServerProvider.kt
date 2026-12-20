@@ -185,7 +185,6 @@ internal class FakeServerProvider(
             logo = null,
             description = null,
             releaseInfo = null,
-            imdbRating = null,
             genres = emptyList()
         ),
         externalIds = indexedIds[itemId] ?: TrackingExternalIds()
@@ -241,7 +240,6 @@ internal fun meta(id: String, kind: ServerMediaKind, name: String, videos: List<
     logo = null,
     description = null,
     releaseInfo = null,
-    imdbRating = null,
     genres = emptyList(),
     runtime = null,
     director = emptyList(),

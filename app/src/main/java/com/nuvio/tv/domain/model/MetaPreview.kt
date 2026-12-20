@@ -14,7 +14,6 @@ data class MetaPreview(
     val logo: String?,
     val description: String?,
     val releaseInfo: String?,
-    val imdbRating: Float?,
     val genres: List<String>,
     val runtime: String? = null,
     val status: String? = null,
@@ -30,9 +29,6 @@ data class MetaPreview(
     val writer: List<String> = emptyList(),
     val links: List<MetaLink> = emptyList(),
     val behaviorHints: MetaBehaviorHints? = null,
-    val trailers: List<MetaTrailer> = emptyList(),
-    val trailerYtIds: List<String> = emptyList(),
-    val trailerUrls: List<String> = emptyList(),
     val seasonCount: Int? = null,
     val voteCount: Int? = null,
     val sourceAddonBaseUrl: String? = null

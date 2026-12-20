@@ -147,7 +147,7 @@ class RandomEpisodePickerTest {
         meta = Meta(
             id = "show", type = ContentType.SERIES, name = "Show", poster = null,
             posterShape = PosterShape.POSTER, background = null, logo = null, description = null,
-            releaseInfo = null, imdbRating = null, genres = emptyList(), runtime = null,
+            releaseInfo = null, genres = emptyList(), runtime = null,
             director = emptyList(), cast = emptyList(), videos = episodes, country = null,
             awards = null, language = null, links = emptyList()
         ),

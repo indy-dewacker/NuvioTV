@@ -63,6 +63,28 @@ class LibraryRepositoryLocalTest {
         }
     }
 
+    @Test
+    fun `a tmdb id item with a tmdb number is stored under its tmdb id`() = runTest {
+        val preferences = mockk<LibraryPreferences>(relaxed = true)
+        coEvery { preferences.containsItem("tmdb:603", "movie", 1) } returns false
+
+        val repository = LibraryRepositoryImpl(
+            appContext = mockk<Context>(relaxed = true),
+            libraryPreferences = preferences,
+            metaRepository = mockk<MetaRepository>(relaxed = true),
+            profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
+            addonEventDispatcher = mockk(relaxed = true)
+        )
+
+        repository.toggleDefault(
+            LibraryEntryInput(itemId = "tmdb:603", itemType = "movie", title = "The Matrix", tmdbId = 603)
+        )
+
+        coVerifyOrder {
+            preferences.addItem(match { it.id == "tmdb:603" && it.type == "movie" && it.name == "The Matrix" }, 1)
+        }
+    }
+
     private fun saved(id: String) = SavedLibraryItem(
         id = id,
         type = "series",
@@ -72,7 +94,6 @@ class LibraryRepositoryLocalTest {
         background = null,
         description = null,
         releaseInfo = null,
-        imdbRating = null,
         genres = emptyList(),
         addonBaseUrl = null
     )

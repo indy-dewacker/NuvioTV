@@ -133,7 +133,6 @@ class DebugSettingsViewModel @Inject constructor(
                 background = null,
                 description = context.getString(R.string.debug_generate_description, type, i),
                 releaseInfo = years.random().toString(),
-                imdbRating = null,
                 genres = genres.shuffled().take(Random.nextInt(1, 4)),
                 addonBaseUrl = null
             )

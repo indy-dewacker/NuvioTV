@@ -508,7 +508,6 @@ class SearchViewModelSuggestionsTest {
                     logo = null,
                     description = null,
                     releaseInfo = null,
-                    imdbRating = null,
                     genres = emptyList()
                 )
             }
@@ -557,7 +556,6 @@ class SearchViewModelSuggestionsTest {
                     logo = null,
                     description = null,
                     releaseInfo = null,
-                    imdbRating = null,
                     genres = emptyList()
                 )
             }
@@ -606,7 +604,6 @@ class SearchViewModelSuggestionsTest {
                     logo = null,
                     description = null,
                     releaseInfo = null,
-                    imdbRating = null,
                     genres = emptyList()
                 )
             }

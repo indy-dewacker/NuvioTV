@@ -239,7 +239,6 @@ class FolderDetailViewModel @Inject constructor(
                             logo = null,
                             description = null,
                             releaseInfo = " ",
-                            imdbRating = null,
                             genres = emptyList()
                         )
                     }
@@ -397,7 +396,6 @@ class FolderDetailViewModel @Inject constructor(
                             logo = null,
                             description = null,
                             releaseInfo = " ",
-                            imdbRating = null,
                             genres = emptyList()
                         )
                     }

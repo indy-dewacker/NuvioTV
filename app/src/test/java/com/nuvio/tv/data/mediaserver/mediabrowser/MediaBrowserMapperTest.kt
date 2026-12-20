@@ -46,7 +46,6 @@ class MediaBrowserMapperTest {
         assertEquals(ContentType.MOVIE, preview.type)
         assertEquals("Director's Cut", preview.name)
         assertEquals("2007", preview.releaseInfo)
-        assertEquals(7.8f, preview.imdbRating)
         assertTrue(preview.poster!!.startsWith("https://media.example.com/jellyfin/Items/f1c9a0/Images/Primary?tag=p1"))
         assertFalse(preview.poster!!.contains("api_key"))
     }

@@ -16,7 +16,6 @@ data class Meta(
     val description: String?,
     val releaseInfo: String?,
     val status: String? = null,
-    val imdbRating: Float?,
     val genres: List<String>,
     val runtime: String?,
     val director: List<String>,
@@ -31,15 +30,13 @@ data class Meta(
     val awards: String?,
     val language: String?,
     val links: List<MetaLink>,
-    val trailerYtIds: List<String> = emptyList(),
-    val trailerUrls: List<String> = emptyList(),
     val imdbId: String? = null,
+    val tmdbId: Int? = null,
     val slug: String? = null,
     val released: String? = null,
     val landscapePoster: String? = null,
     val rawPosterUrl: String? = null,
     val behaviorHints: MetaBehaviorHints? = null,
-    val trailers: List<MetaTrailer> = emptyList(),
     val releaseDates: List<MetaReleaseDateCountry> = emptyList(),
     val hasPoster: Boolean? = null,
     val hasBackground: Boolean? = null,
@@ -235,20 +232,6 @@ data class MetaBehaviorHints(
     val defaultVideoId: String? = null,
     val hasScheduledVideos: Boolean? = null
 )
-
-@Immutable
-data class MetaTrailer(
-    val source: String? = null,
-    val type: String? = null,
-    val name: String? = null,
-    val ytId: String? = null,
-    val lang: String? = null,
-    val url: String? = null,
-    val thumbnail: String? = null
-) {
-    val playbackKey: String?
-        get() = ytId?.trim()?.takeIf(String::isNotBlank) ?: url?.trim()?.takeIf(String::isNotBlank)
-}
 
 @Immutable
 data class MetaReleaseDateCountry(

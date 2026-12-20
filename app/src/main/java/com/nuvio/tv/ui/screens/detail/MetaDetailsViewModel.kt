@@ -1581,7 +1581,6 @@ class MetaDetailsViewModel @Inject constructor(
             logo = logo,
             description = description,
             releaseInfo = releaseInfo,
-            imdbRating = imdbRating,
             genres = genres,
             addonBaseUrl = preferredAddonBaseUrl
         )

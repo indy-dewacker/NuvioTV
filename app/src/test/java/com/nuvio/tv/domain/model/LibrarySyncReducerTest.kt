@@ -207,7 +207,6 @@ class LibrarySyncReducerTest {
             background = null,
             description = null,
             releaseInfo = null,
-            imdbRating = null,
             genres = emptyList(),
             addonBaseUrl = null,
             logo = logo,

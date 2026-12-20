@@ -185,7 +185,6 @@ class CalendarRepositoryTest {
         logo = null,
         description = null,
         releaseInfo = null,
-        imdbRating = null,
         genres = emptyList(),
         addonBaseUrl = null,
         listedAt = listedAt

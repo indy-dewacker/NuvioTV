@@ -59,7 +59,7 @@ class EpisodeShuffleTvTest {
     private val meta = Meta(
         id = "fixture", type = ContentType.SERIES, name = "Shuffle test series", poster = null,
         posterShape = PosterShape.POSTER, background = null, logo = null, description = "TV playback controls",
-        releaseInfo = "2020", imdbRating = null, genres = emptyList(), runtime = null,
+        releaseInfo = "2020", genres = emptyList(), runtime = null,
         director = emptyList(), cast = emptyList(), videos = videos, country = null,
         awards = null, language = null, links = emptyList()
     )
