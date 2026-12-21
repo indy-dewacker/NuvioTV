@@ -397,7 +397,6 @@
     <string name="experience_mode_advanced">Napredno</string>
     <string name="experience_mode_choose_title">Izaberite vaše Nuvio iskustvo</string>
     <string name="experience_mode_choose_subtitle">Počnite jednostavno ili otključajte svako prilagođavanje. Možete promeniti bilo kada.</string>
-    <string name="experience_mode_advanced_card_subtitle">Puna podešavanja, kontrole rasporeda, redosled kataloga, kolekcije, priključci i dijagnostika.</string>
     <string name="experience_mode_group_title">Režim iskustva</string>
     <string name="essential_addon_continue_for_now">Nastavi za sada</string>
     <string name="essential_playback_basics">Osnove reprodukcije</string>
@@ -1063,10 +1062,6 @@
     <string name="debug_progress_indicator_default">Podrazumevano</string>
     <string name="debug_progress_indicator_large">Veliko</string>
     <string name="debug_section_features">Uključivanje/isključivanje funkcija</string>
-    <string name="debug_account_tab_title">Kartica Naloga</string>
-    <string name="debug_account_tab_subtitle">Prikaži karticu Nalog u navigaciji podešavanja</string>
-    <string name="debug_sync_code_title">Funkcije koda za sinhronizaciju</string>
-    <string name="debug_sync_code_subtitle">Prikaži dugmad Generiši/Unesi kod za sinhronizaciju u podešavanjima Naloga</string>
     <string name="debug_buffer_logs_title">Omogući BUFFER dnevnike</string>
     <string name="debug_buffer_logs_subtitle">Emituj povremenu dijagnostiku bafera plejera u logcat (onemogućeno po podrazumevanoj vrednosti)</string>
     <string name="debug_error_dialog_title">Greška u reprodukciji</string>

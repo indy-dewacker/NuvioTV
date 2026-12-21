@@ -344,7 +344,6 @@
     <string name="experience_mode_advanced">متقدمة</string>
     <string name="experience_mode_choose_title">اختر مستوى إعدادات Nuvio</string>
     <string name="experience_mode_choose_subtitle">ابدأ ببساطة أو افتح جميع خيارات التخصيص. يمكنك التبديل في أي وقت.</string>
-    <string name="experience_mode_advanced_card_subtitle">الإعدادات الكاملة، عناصر التحكم في التخطيط، ترتيب القوائم، المجموعات، الملحقات، والتشخيصات.</string>
     <string name="experience_mode_group_title">مستوى الإعدادات</string>
     <string name="essential_addon_continue_for_now">المتابعة حاليًا</string>
     <string name="essential_playback_basics">أساسيات التشغيل</string>
@@ -930,10 +929,6 @@
     <string name="debug_playback_error_title">شاشة خطأ التشغيل</string>
     <string name="debug_playback_error_subtitle">إظهار نافذة محاكاة لخطأ في التشغيل</string>
     <string name="debug_section_features">مفاتيح الميزات</string>
-    <string name="debug_account_tab_title">تبويب الحساب</string>
-    <string name="debug_account_tab_subtitle">إظهار تبويب الحساب في تنقّل الإعدادات</string>
-    <string name="debug_sync_code_title">ميزات رمز المزامنة</string>
-    <string name="debug_sync_code_subtitle">إظهار أزرار إنشاء/إدخال رمز المزامنة في إعدادات الحساب</string>
     <string name="debug_buffer_logs_title">تفعيل سجلات BUFFER</string>
     <string name="debug_buffer_logs_subtitle">إرسال تشخيصات دورية للمخزن المؤقت في المشغل إلى logcat (معطّل افتراضيًا)</string>
     <string name="debug_error_dialog_title">خطأ في التشغيل</string>

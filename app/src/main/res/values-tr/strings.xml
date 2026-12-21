@@ -379,7 +379,6 @@
     <string name="experience_mode_advanced">Gelişmiş</string>
     <string name="experience_mode_choose_title">Nuvio deneyimini seç</string>
     <string name="experience_mode_choose_subtitle">Basit başla veya tüm özelleştirmeleri aç. İstediğin zaman değiştirebilirsin.</string>
-    <string name="experience_mode_advanced_card_subtitle">Tam ayarlar, düzen kontrolleri, katalog sırası, koleksiyonlar, uzantılar ve teşhis.</string>
     <string name="experience_mode_group_title">Deneyim modu</string>
     <string name="essential_addon_continue_for_now">Şimdilik devam et</string>
     <string name="essential_playback_basics">Oynatma temelleri</string>
@@ -1039,10 +1038,6 @@
     <string name="debug_progress_indicator_default">Varsayılan</string>
     <string name="debug_progress_indicator_large">Büyük</string>
     <string name="debug_section_features">Özellik Anahtarları</string>
-    <string name="debug_account_tab_title">Hesap Sekmesi</string>
-    <string name="debug_account_tab_subtitle">Ayarlar gezintisinde Hesap sekmesini göster</string>
-    <string name="debug_sync_code_title">Senkronizasyon Kodu Özellikleri</string>
-    <string name="debug_sync_code_subtitle">Hesap ayarlarında Senkronizasyon Kodu Oluştur/Gir düğmelerini göster</string>
     <string name="debug_buffer_logs_title">BUFFER Günlüklerini Etkinleştir</string>
     <string name="debug_buffer_logs_subtitle">Oynatıcı arabellek tanılamalarını düzenli olarak logcat\'e yazar (varsayılan olarak kapalıdır)</string>
     <string name="debug_error_dialog_title">Oynatma Hatası</string>

@@ -394,8 +394,8 @@
     <string name="experience_mode_advanced">Advanced</string>
     <string name="experience_mode_choose_title">Choose your Nuvio experience</string>
     <string name="experience_mode_choose_subtitle">Start simple or unlock every customization. You can switch anytime.</string>
-    <string name="experience_mode_essential_card_subtitle">Focused setup, add-ons, playback basics, and account settings.</string>
-    <string name="experience_mode_advanced_card_subtitle">Full settings, layout controls, catalog order, collections, plug-ins, and diagnostics.</string>
+    <string name="experience_mode_essential_card_subtitle">Focused setup, add-ons, and playback basics.</string>
+    <string name="experience_mode_advanced_card_subtitle">Full settings, layout controls, catalog order, collections, and diagnostics.</string>
     <string name="experience_mode_group_title">Experience mode</string>
     <string name="essential_addon_continue_for_now">Continue for now</string>
     <string name="essential_playback_basics">Playback basics</string>
@@ -1068,10 +1068,6 @@
     <string name="debug_progress_indicator_default">Default</string>
     <string name="debug_progress_indicator_large">Large</string>
     <string name="debug_section_features">Feature Toggles</string>
-    <string name="debug_account_tab_title">Account Tab</string>
-    <string name="debug_account_tab_subtitle">Show the Account tab in Settings navigation</string>
-    <string name="debug_sync_code_title">Sync Code Features</string>
-    <string name="debug_sync_code_subtitle">Show Generate/Enter Sync Code buttons in Account settings</string>
     <string name="debug_buffer_logs_title">Enable BUFFER Logs</string>
     <string name="debug_buffer_logs_subtitle">Emit periodic player buffer diagnostics to logcat (disabled by default)</string>
     <string name="debug_error_dialog_title">Playback Error</string>

@@ -304,7 +304,6 @@
     <string name="experience_mode_advanced">Avanceret</string>
     <string name="experience_mode_choose_title">Vælg din Nuvio-oplevelse</string>
     <string name="experience_mode_choose_subtitle">Start simpelt eller lås alle tilpasninger op. Du kan skifte når som helst.</string>
-    <string name="experience_mode_advanced_card_subtitle">Fulde indstillinger, layoutkontrol, katalogrækkefølge, samlinger, plug-ins og diagnostik.</string>
     <string name="experience_mode_group_title">Oplevelsestilstand</string>
     <string name="essential_addon_continue_for_now">Fortsæt for nu</string>
     <string name="essential_playback_basics">Afspilningsgrundlag</string>
@@ -745,10 +744,6 @@
     <string name="debug_playback_error_title">Afspilningsfejl-skærm</string>
     <string name="debug_playback_error_subtitle">Vis en simuleret afspilningsfejl-popup</string>
     <string name="debug_section_features">Feature-skift</string>
-    <string name="debug_account_tab_title">Konto-fane</string>
-    <string name="debug_account_tab_subtitle">Vis konto-fanen i indstillingsnavigationen</string>
-    <string name="debug_sync_code_title">Sync-kode-funktioner</string>
-    <string name="debug_sync_code_subtitle">Vis knapper til at generere/indtaste sync-kode i kontoindstillinger</string>
     <string name="debug_buffer_logs_title">Aktivér BUFFER-logs</string>
     <string name="debug_buffer_logs_subtitle">Udsend periodiske buffer-diagnostik til logcat (deaktiveret som standard)</string>
     <string name="debug_error_dialog_title">Afspilningsfejl</string>

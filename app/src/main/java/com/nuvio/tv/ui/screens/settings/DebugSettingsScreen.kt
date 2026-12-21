@@ -126,24 +126,6 @@ fun DebugSettingsContent(
                 )
             }
 
-            item(key = "debug_toggle_account_tab") {
-                DebugToggleCard(
-                    title = stringResource(R.string.debug_account_tab_title),
-                    subtitle = stringResource(R.string.debug_account_tab_subtitle),
-                    checked = uiState.accountTabEnabled,
-                    onToggle = { viewModel.onEvent(DebugSettingsEvent.ToggleAccountTab(it)) }
-                )
-            }
-
-            item(key = "debug_toggle_sync_code") {
-                DebugToggleCard(
-                    title = stringResource(R.string.debug_sync_code_title),
-                    subtitle = stringResource(R.string.debug_sync_code_subtitle),
-                    checked = uiState.syncCodeFeaturesEnabled,
-                    onToggle = { viewModel.onEvent(DebugSettingsEvent.ToggleSyncCodeFeatures(it)) }
-                )
-            }
-
             item(key = "debug_toggle_compose_highlighter") {
                 DebugToggleCard(
                     title = stringResource(R.string.advanced_compose_highlighter),

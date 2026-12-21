@@ -364,7 +364,6 @@
     <string name="experience_mode_advanced">Avançado</string>
     <string name="experience_mode_choose_title">Escolhe a tua experiência Nuvio</string>
     <string name="experience_mode_choose_subtitle">Começa de forma simples ou desbloqueia toda a personalização. Podes mudar a qualquer momento.</string>
-    <string name="experience_mode_advanced_card_subtitle">Definições completas, controlos de disposição, ordem dos catálogos, coleções, plugins e diagnóstico.</string>
     <string name="experience_mode_group_title">Modo de experiência</string>
     <string name="essential_addon_continue_for_now">Continuar por agora</string>
     <string name="essential_playback_basics">Noções básicas de reprodução</string>
@@ -1022,10 +1021,6 @@
     <string name="debug_progress_indicator_default">Predefinido</string>
     <string name="debug_progress_indicator_large">Grande</string>
     <string name="debug_section_features">Sinalizadores de funcionalidades</string>
-    <string name="debug_account_tab_title">Separador de conta</string>
-    <string name="debug_account_tab_subtitle">Mostrar o separador Conta na navegação das Definições</string>
-    <string name="debug_sync_code_title">Funcionalidades de código de sincronização</string>
-    <string name="debug_sync_code_subtitle">Mostrar botões para Gerar/Introduzir código de sincronização nas definições da Conta</string>
     <string name="debug_buffer_logs_title">Ativar registos de BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Emitir diagnósticos periódicos do buffer do leitor para o logcat (desativado por predefinição)</string>
     <string name="debug_error_dialog_title">Erro de reprodução</string>

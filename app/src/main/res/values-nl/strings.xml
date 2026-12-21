@@ -384,7 +384,6 @@
     <string name="experience_mode_advanced">Geavanceerd</string>
     <string name="experience_mode_choose_title">Kies je Nuvio-ervaring</string>
     <string name="experience_mode_choose_subtitle">Begin eenvoudig of ontgrendel elke aanpassing. Je kunt altijd wisselen.</string>
-    <string name="experience_mode_advanced_card_subtitle">Volledige instellingen, indelingsopties, catalogusvolgorde, collecties, plug-ins en diagnostiek.</string>
     <string name="experience_mode_group_title">Ervaringsmodus</string>
     <string name="essential_addon_continue_for_now">Voorlopig doorgaan</string>
     <string name="essential_playback_basics">Basis van afspelen</string>
@@ -1025,10 +1024,6 @@
     <string name="debug_progress_indicator_default">Standaard</string>
     <string name="debug_progress_indicator_large">Groot</string>
     <string name="debug_section_features">Feature-toggles</string>
-    <string name="debug_account_tab_title">Tabblad Account</string>
-    <string name="debug_account_tab_subtitle">Toon het tabblad Account in de instellingennavigatie</string>
-    <string name="debug_sync_code_title">Functies voor synchronisatiecode</string>
-    <string name="debug_sync_code_subtitle">Toon de knoppen Synchronisatiecode genereren en invoeren in de accountinstellingen</string>
     <string name="debug_buffer_logs_title">BUFFER-logs inschakelen</string>
     <string name="debug_buffer_logs_subtitle">Stuur periodiek bufferdiagnostiek van de speler naar logcat (standaard uitgeschakeld)</string>
     <string name="debug_error_dialog_title">Afspeelfout</string>

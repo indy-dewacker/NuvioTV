@@ -396,7 +396,6 @@
     <string name="experience_mode_advanced">מתקדם</string>
     <string name="experience_mode_choose_title">בחירת חוויית ה-Nuvio</string>
     <string name="experience_mode_choose_subtitle">אפשר להתחיל בפשטות או לפתוח את כל האפשרויות להגדרה. ניתן להחליף בכל עת.</string>
-    <string name="experience_mode_advanced_card_subtitle">הגדרות מלאות, בחירת תצוגה, סדר קטלוגים, אוספים, פלאגינים ואבחון.</string>
     <string name="experience_mode_group_title">מצב חווית שימוש</string>
     <string name="essential_addon_continue_for_now">המשך לעת עתה</string>
     <string name="essential_playback_basics">הפעלה בסיסית</string>
@@ -1062,10 +1061,6 @@
     <string name="debug_progress_indicator_default">ברירת מחדל</string>
     <string name="debug_progress_indicator_large">גדול</string>
     <string name="debug_section_features">הפעלת פיצ׳רים</string>
-    <string name="debug_account_tab_title">לשונית חשבון</string>
-    <string name="debug_account_tab_subtitle">הצגת לשונית החשבון בניווט הגדרות</string>
-    <string name="debug_sync_code_title">פיצ׳רי קוד סנכרון</string>
-    <string name="debug_sync_code_subtitle">הצגת כפתורי יצירה/הזנת קוד סנכרון בהגדרות חשבון</string>
     <string name="debug_buffer_logs_title">הפעלת לוגים של BUFFER</string>
     <string name="debug_buffer_logs_subtitle">שליחת אבחוני מאגר נגן תקופתיים ל-logcat (כבוי כברירת מחדל)</string>
     <string name="debug_error_dialog_title">שגיאת הפעלה</string>

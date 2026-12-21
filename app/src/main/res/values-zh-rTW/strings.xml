@@ -350,7 +350,6 @@
     <string name="experience_mode_advanced">進階模式</string>
     <string name="experience_mode_choose_title">選擇您的 Nuvio 使用體驗</string>
     <string name="experience_mode_choose_subtitle">從簡潔開始或解鎖所有自訂選項。您隨時可以切換。</string>
-    <string name="experience_mode_advanced_card_subtitle">完整設定、佈局控制、目錄順序、收藏、外掛和診斷。</string>
     <string name="experience_mode_group_title">使用體驗模式</string>
     <string name="essential_addon_continue_for_now">暫時繼續</string>
     <string name="essential_playback_basics">播放基礎</string>
@@ -880,10 +879,6 @@
     <string name="debug_progress_indicator_default">預設</string>
     <string name="debug_progress_indicator_large">大</string>
     <string name="debug_section_features">功能開關</string>
-    <string name="debug_account_tab_title">帳戶標籤</string>
-    <string name="debug_account_tab_subtitle">在設定導航中顯示帳戶標籤</string>
-    <string name="debug_sync_code_title">同步碼功能</string>
-    <string name="debug_sync_code_subtitle">在帳戶設定中顯示「產生/輸入同步碼」按鈕</string>
     <string name="debug_buffer_logs_title">啟用 BUFFER 日誌</string>
     <string name="debug_buffer_logs_subtitle">將週期性播放器緩衝診斷輸出到 logcat (預設為停用)</string>
     <string name="debug_error_dialog_title">播放錯誤</string>

@@ -389,10 +389,6 @@
     <string name="debug_playback_error_title">Atkūrimo klaidos ekranas</string>
     <string name="debug_playback_error_subtitle">Rodyti simuliuojamą atkūrimo klaidos langą</string>
     <string name="debug_section_features">Funkcijų perjungikliai</string>
-    <string name="debug_account_tab_title">Paskyros skirtukas</string>
-    <string name="debug_account_tab_subtitle">Rodyti „Paskyros“ (Account) skirtuką nustatymų navigacijoje</string>
-    <string name="debug_sync_code_title">Sinchronizavimo kodo funkcijos</string>
-    <string name="debug_sync_code_subtitle">Rodyti „Generuoti/Įvesti sinchronizavimo kodą“ mygtukus paskyros nustatymuose</string>
     <string name="debug_error_dialog_title">Atkūrimo klaida</string>
     <string name="debug_error_dialog_subtitle">Atkūrimo metu įvyko klaida.\n\nKlaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis grąžino HTTP 503 (Paslauga nepasiekiama).</string>
     <string name="debug_dismiss">Atmesti</string>
@@ -892,7 +888,6 @@
     <string name="experience_mode_advanced">Išplėstinis</string>
     <string name="experience_mode_choose_title">Pasirinkite „Nuvio“ naudojimo režimą</string>
     <string name="experience_mode_choose_subtitle">Pradėkite nuo paprastų nustatymų arba įjunkite visas tinkinimo galimybes. Režimą galėsite pakeisti bet kada.</string>
-    <string name="experience_mode_advanced_card_subtitle">Visi nustatymai, išdėstymas, katalogų tvarka, kolekcijos, įskiepiai ir diagnostika.</string>
     <string name="experience_mode_group_title">Naudojimo režimas</string>
     <string name="essential_addon_continue_for_now">Kol kas tęsti</string>
     <string name="essential_playback_basics">Pagrindiniai atkūrimo nustatymai</string>
