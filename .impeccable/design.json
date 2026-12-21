@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "title": "Design System: Nuvio Anime",
+  "extensions": {
+    "shadows": [
+      {"name": "elevation-card", "value": "0 2px 4px #00000066", "purpose": "Resting card, 2dp."},
+      {"name": "elevation-menu", "value": "0 8px 16px #00000080", "purpose": "Focused card and menus, 8dp."},
+      {"name": "elevation-dialog", "value": "0 12px 24px #00000099", "purpose": "Dialogs, 12dp."},
+      {"name": "elevation-overlay", "value": "0 16px 32px #000000b3", "purpose": "Overlays, 16dp."}
+    ],
+    "motion": [
+      {"name": "duration-fast", "value": "180ms", "purpose": "Focus transitions."},
+      {"name": "ease-emphasized", "value": "cubic-bezier(.2,0,0,1)", "purpose": "Emphasized motion."},
+      {"name": "ease-standard", "value": "FastOutSlowIn", "purpose": "Default easing."}
+    ]
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "The Dark Theater",
+    "overview": "The room is dim and the artwork is lit. Chrome recedes into near-black surfaces so posters and backdrops carry every screen, and the only bright thing the interface adds is the focus ring, the spotlight that shows where the remote is.",
+    "keyCharacteristics": ["Dark only; AMOLED mode swaps backgrounds to pure black.", "Focus is the interaction: scale, ring and tinted fill.", "Flat and tonal; depth comes from surface steps, scrims and glass, not decoration.", "Seven accent themes with shared neutrals."],
+    "rules": [
+      {"name": "The Spotlight Rule", "body": "The focus ring and focus fill are the brightest, most saturated element on screen; nothing else competes with them.", "section": "colors"},
+      {"name": "The Status Only Rule", "body": "Gold rating, green watched, rose-red error, amber warning, light-blue info are for status and never decoration.", "section": "colors"},
+      {"name": "The Flat Until Focused Rule", "body": "Resting surfaces stay flat; focus is what lifts an item (scale 1.02, 8dp).", "section": "elevation"}
+    ],
+    "dos": ["Do give every interactive element a visible focus state.", "Do keep text at 12 or larger (badges excepted) and secondary text at neutral-400 or brighter."],
+    "donts": ["Don't design for touch or hover: no small targets, no bottom tab bars.", "Don't add a light theme or decorative gradients and glow.", "Don't use status colors for decoration."]
+  }
+}

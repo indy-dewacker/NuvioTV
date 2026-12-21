@@ -1,39 +1,185 @@
-# Design
+---
+name: Nuvio Anime
+description: Dark-only Android TV media app where focus is the interaction and artwork leads.
+colors:
+  background: "#0d0d0d"
+  background-elevated: "#1a1a1a"
+  background-card: "#242424"
+  accent: "#f5f5f5"
+  accent-variant: "#e0e0e0"
+  on-accent: "#111111"
+  focus-ring: "#ffffff"
+  focus-bg: "#303030"
+  text-primary: "#ffffff"
+  text-secondary: "#b3b3b3"
+  text-tertiary: "#808080"
+  text-disabled: "#4d4d4d"
+  rating: "#ffd700"
+  success: "#4caf50"
+  error: "#cf6679"
+  warning: "#ffb74d"
+  info: "#29b6f6"
+typography:
+  display:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "48px"
+    fontWeight: 700
+    lineHeight: "56px"
+    letterSpacing: "-0.5px"
+  headline:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: "36px"
+  section-title:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: "32px"
+  card-title:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: "24px"
+    letterSpacing: "0.15px"
+  body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "24px"
+    letterSpacing: "0.5px"
+  metadata:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 500
+    lineHeight: "16px"
+    letterSpacing: "0.5px"
+  badge:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "10px"
+    fontWeight: 600
+    lineHeight: "14px"
+    letterSpacing: "0.8px"
+rounded:
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  xl: "16px"
+  full: "999px"
+spacing:
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
+  xxl: "32px"
+  xxxl: "48px"
+components:
+  card-poster:
+    backgroundColor: "{colors.background-card}"
+    rounded: "{rounded.md}"
+    padding: "12px"
+  card-poster-focused:
+    backgroundColor: "{colors.focus-bg}"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.md}"
+  dialog:
+    backgroundColor: "{colors.background-elevated}"
+    rounded: "{rounded.xl}"
+    padding: "32px"
+  chip:
+    backgroundColor: "{colors.background-card}"
+    textColor: "{colors.text-secondary}"
+    rounded: "{rounded.full}"
+---
 
-Nuvio Anime design system for the Android TV app (Compose, TV Material 3). Source of truth is `app/src/main/java/com/nuvio/tv/ui/theme/*.kt`; the tokens below were hand-mapped from it. Product context: see `PRODUCT.md`.
+# Design System: Nuvio Anime
 
-# NuvioTV
+Product truth lives in `PRODUCT.md`. Values above are the White (default) theme; the other six accent themes are in the token tables at the end. Source: `app/src/main/java/com/nuvio/tv/ui/theme/*.kt`.
 
-Android TV media app (Kotlin, Jetpack Compose, TV Material 3). Users bring their own sources; the app provides catalog, metadata and playback. Components are not bundled (they are Compose, not web); their guidance is below.
+## Overview
+**Creative North Star: "The Dark Theater"**
 
-## Visual foundations
-- **Dark only.** Background `neutral-950` (`background`), cards `background-card`, panels `background-elevated`. AMOLED mode swaps backgrounds to `black`.
-- **Seven accent themes**, switched via `data-theme`: white (default), crimson, ocean, violet, emerald, amber, rose. Each sets `accent`, `accent-variant`, `on-accent`, `focus-ring`, `focus-bg` and tints `background-card`. Neutrals are shared.
-- **Text.** Primary `white`, secondary/metadata `neutral-400`, tertiary `neutral-600`, disabled `neutral-700`. Text on accent uses `on-accent` (dark on White theme).
-- **Focus is the interaction.** TV has no hover. A focused item scales to 1.02, gains a `stroke-focus` (2px) `focus-ring` outline and `focus-bg` fill; pressed scales to 0.98; selected 1.01. Reduced motion sets scale 1.
-- **Shape.** Poster cards, buttons, fields: `radius-md` (12). Backdrop/collection cards and dialogs: `radius-xl` (16). Chips, nav items, sliders: `radius-full`. Badges: `radius-xs`.
-- **Layout.** Screen margin `space-xxxl` (48) horizontal; overscan safe 56 × 36. Rail row gap 24, item gap 12, header gap 14. Dialog padding 32/24.
-- **Depth.** Mostly flat; 2dp card, 8dp focused/menu, 12dp dialog, 16dp overlay. Hero and images use scrims (`scrim` .62, `image-scrim` .58, `video-controls-scrim` .72) and glass panels (`glass-*`, blur 12/26/40dp).
-- **Status colours.** `rating` gold, `success`/watched green, `error` rose-red, `warning` amber, `info` light blue, `cached` blue, `torrent` violet, `premium` yellow. Source labels: `tmdb`, `imdb`.
+The room is dim and the artwork is lit. Chrome recedes into near-black surfaces so posters and backdrops carry every screen, and the only bright thing the interface adds is the focus ring, the spotlight that shows where the remote is. Seven accent themes tint that spotlight and the card surfaces without ever leaving the dark.
 
-## Type
-Inter (default), DM Sans or Open Sans, user-selectable, all variable fonts in `docs/design-system/fonts/`. Scale: display 48/56 bold, headline 28/36, section title 24/32 semibold, card title 16/24 medium, body 16/24, metadata 12/16 medium, badge 10/14 semibold with .8 tracking. Viewing distance is ~3m: avoid text below 12.
+Confirmed rejection: phone-style UI on TV. No hover, no small touch targets, no bottom tab bars; everything is reachable and legible by D-pad from about 3 m.
+
+**Key Characteristics:**
+- Dark only; AMOLED mode swaps backgrounds to pure black.
+- Focus is the interaction: scale, ring and tinted fill.
+- Flat and tonal; depth comes from surface steps, scrims and glass, not decoration.
+- Seven accent themes (white default, crimson, ocean, violet, emerald, amber, rose) with shared neutrals.
+
+## Colors
+Near-black neutrals with one themed accent; semantic colors are reserved for status.
+
+### Primary
+- **Theater White** (#f5f5f5): default-theme accent for selected state, primary fills and toggles. Other themes: crimson #e53935, ocean #1e88e5, violet #8e24aa, emerald #43a047, amber #fb8c00, rose #d81b60.
+- **Spotlight** (#ffffff): default focus ring; each theme brightens its accent for the ring.
+
+### Neutral
+- **House Black** (#0d0d0d), **Raised Panel** (#1a1a1a), **Card Stock** (#242424): background, elevated panels and modals, cards (tinted by theme).
+- **Screen Text** (#ffffff), **Metadata Grey** (#b3b3b3), **Quiet Grey** (#808080), **Disabled** (#4d4d4d): primary, secondary, tertiary and disabled text.
+
+### Named Rules
+**The Spotlight Rule.** The focus ring and focus fill are the brightest, most saturated element on screen; nothing else competes with them.
+**The Status Only Rule.** Gold rating, green watched, rose-red error, amber warning, light-blue info are for status and never decoration.
+
+## Typography
+**Font:** Inter (default), DM Sans or Open Sans, user-selectable variable fonts in `docs/design-system/fonts/`. System sans fallback.
+
+### Hierarchy
+- **Display** (700, 48/56, -0.5px): hero titles.
+- **Headline** (600, 28/36): screen titles.
+- **Section title** (600, 24/32): catalog row headers.
+- **Card title** (500, 16/24): cards and nav.
+- **Body** (400, 16/24): descriptions.
+- **Metadata** (500, 12/16): year, runtime, genres.
+- **Badge** (600, 10/14, 0.8px tracking): badges only.
+
+Viewing distance is ~3 m: nothing under 12 except badges.
+
+## Layout
+Horizontal screen margin 48; overscan-safe 56 x 36. Rail row gap 24, item gap 12, header gap 14. Dialog padding 32/24. Scroll keeps the focused row at 42% of the viewport. D-pad long-press: 360 ms delay, 72 ms repeat.
+
+## Elevation & Depth
+Mostly flat. **Shadow vocabulary:** card 2dp, focused card and menus 8dp, dialogs 12dp, overlays 16dp. Hero and image text sit on scrims (.62, .58, .72) and glass panels (blur 12/26/40dp).
+
+### Named Rules
+**The Flat Until Focused Rule.** Resting surfaces stay flat; focus is what lifts an item (scale 1.02, 8dp).
+
+## Shapes
+Poster cards, buttons and fields: 12. Backdrop and collection cards, dialogs: 16. Menus 14, side panels 20, sidebar 30. Chips, nav items and sliders: fully round. Badges: 4. Progress bar: 2.
+
+## Components
+Compose, in `ui/components/`: ContentCard, GridContentCard, HeroCarousel, CatalogRowSection, ContinueWatchingSection, SidebarNavigation, NuvioTopBar, NuvioDialog, ConfirmDialog, InputField, RefreshFilterChip, SourceStatusFilterChip, StreamBadgeChips, WatchedMarker, LibraryMarker, Skeletons/PlaceholderShimmer, EmptyScreenState, ErrorState, TvReorderList.
+
+- **Focus state (all controls):** scale 1.02, 2px `focus-ring` outline, `focus-bg` fill; pressed 0.98; selected 1.01. Reduced motion sets scale 1.
+- **Cards:** 12 radius, 2dp resting.
+- **Dialogs:** 16 radius, 32/24 padding, 12dp.
 
 ## Motion
-Durations (ms): quick 125, fast 180 (focus), medium 350, slow 450, overlay 400, hero 450, shimmer 1200. Easings: standard FastOutSlowIn; emphasized cubic-bezier(.2,0,0,1); decelerate LinearOutSlowIn; accelerate cubic-bezier(.4,0,1,1). Focus uses a no-bounce spring (medium-low stiffness). D-pad long-press: 360ms delay, 72ms repeat. Scroll keeps the focused row at 42% of the viewport.
+Durations (ms): quick 125, fast 180 (focus), medium 350, slow 450, overlay 400, hero 450, shimmer 1200. Easings: standard FastOutSlowIn; emphasized cubic-bezier(.2,0,0,1); decelerate LinearOutSlowIn; accelerate cubic-bezier(.4,0,1,1). Focus uses a no-bounce spring.
 
-## Components (Compose, `ui/components/`)
-ContentCard (poster), GridContentCard, HeroCarousel, CatalogRowSection, ContinueWatchingSection, SidebarNavigation, NuvioTopBar, NuvioDialog, ConfirmDialog, InputField, RefreshFilterChip, SourceStatusFilterChip, StreamBadgeChips, WatchedMarker, LibraryMarker, Skeletons/PlaceholderShimmer, EmptyScreenState, ErrorState, TvReorderList. Use the shape and spacing tokens above; always provide a visible focus state.
-
-## Not synced
-No web components or previews. Wordmark colour variants and accent gradients (`accentGradient`, `focusRingGradient`) not captured. Contrast pairs checked in code: white on background, white on card, neutral-400 on background, on-accent on accent.
+## Do's and Don'ts
+### Do:
+- **Do** give every interactive element a visible focus state.
+- **Do** keep text at 12 or larger (badges excepted) and secondary text at `neutral-400` or brighter.
+- **Do** use `on-accent` for text on accent fills (dark on the White theme).
+- **Do** use radius 12 for posters, buttons and fields; 16 for dialogs.
+### Don't:
+- **Don't** design for touch or hover: no small targets, no bottom tab bars.
+- **Don't** add a light theme or decorative gradients and glow.
+- **Don't** use status colors for decoration.
 
 ## Assets
 - Logos: `docs/design-system/assets/Logos/` (mark, wordmark, TV banner; see its README).
-- Fonts: `docs/design-system/fonts/` (Inter, DM Sans, Open Sans variable fonts).
+- Fonts: `docs/design-system/fonts/` (Inter, DM Sans, Open Sans).
 - Cover preview: `docs/design-system/components/Cover/preview.html`.
+- Not captured: wordmark colour variants, accent gradients (`accentGradient`, `focusRingGradient`).
 
-## Color tokens
+## Token reference: Color tokens
 Themed tokens (one value per accent theme: white, crimson, ocean, violet, emerald, amber, rose):
 
 | token | white | crimson | ocean | violet | emerald | amber | rose | usage |
@@ -93,7 +239,7 @@ Shared tokens:
 | glass-middle | #3f454fcc | Glass panel gradient middle. |
 | glass-bottom | #40474fc6 | Glass panel gradient bottom. |
 
-## Type tokens
+## Token reference: Type tokens
 Families: sans: "Inter", system-ui, sans-serif; dm-sans: "DM Sans", system-ui, sans-serif; open-sans: "Open Sans", system-ui, sans-serif.
 
 Text (family sans):
@@ -114,7 +260,7 @@ Text (family sans):
 | metadata | 12px/16px | 500 | 0.5px | labelMedium. Year, runtime, genres. |
 | badge | 10px/14px | 600 | 0.8px | labelSmall semibold. Badges. |
 
-## Spacing tokens
+## Token reference: Spacing tokens
 
 | token | value | usage |
 |---|---|---|
@@ -133,7 +279,7 @@ Text (family sans):
 | side-panel-outer | 36px | Side panel outer padding. |
 | rail-tail | 200px | Trailing padding after the last rail item. |
 
-## Radius tokens
+## Token reference: Radius tokens
 
 | token | value | usage |
 |---|---|---|
@@ -148,7 +294,7 @@ Text (family sans):
 | radius-sidebar | 30px | Sidebar. |
 | radius-full | 999px | Chips, nav items, sliders. |
 
-## Shadow tokens
+## Token reference: Shadow tokens
 
 | token | value | usage |
 |---|---|---|
@@ -157,7 +303,7 @@ Text (family sans):
 | elevation-dialog | 0 12px 24px #00000099 | Dialogs, 12dp. |
 | elevation-overlay | 0 16px 32px #000000b3 | Overlays, 16dp. |
 
-## Stroke tokens
+## Token reference: Stroke tokens
 
 | token | value | usage |
 |---|---|---|
