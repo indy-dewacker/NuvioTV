@@ -65,6 +65,16 @@ Backup: copy the `.jks` file and the alias and both passwords to at least two pl
 
 If the key is lost, the app cannot be updated in place: Android rejects an APK signed with a different key. Uninstall the app from the TV (losing its local data) and install the newly signed APK.
 
+## Impeccable
+
+Design skills for Claude Code, installed at project scope and committed (`.claude/skills/impeccable/`, `.claude/agents/impeccable-*.md`). Pinned version: 4.13.16.
+
+- Install: `npx impeccable@4.13.16 install --yes --providers=claude-code --project --no-hooks`
+- No design hook: the detector and hook target web files (HTML/CSS/JSX), not Compose, so `.claude/settings.json` has no Impeccable entry. Do not add a CI detect job either.
+- Context files at the repo root: `PRODUCT.md` (audience, constraints) and `DESIGN.md` (tokens and rules, replaces the old `docs/design-system/README.md` and `tokens.json`).
+- Re-run interactively in Claude Code: `/impeccable init` rewrites `PRODUCT.md`; `/impeccable document` rewrites `DESIGN.md`. Check the diff: `DESIGN.md` also carries the hand-mapped token tables from `ui/theme/*.kt`.
+- Updating the skills is a separate ticket.
+
 ## Runtime
 
 - Slow suites: none.
