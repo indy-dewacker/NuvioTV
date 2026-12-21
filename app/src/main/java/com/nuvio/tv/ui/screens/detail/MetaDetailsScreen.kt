@@ -938,7 +938,14 @@ private fun MetaDetailsContent(
     }
     val nestedPrefetchStrategy = remember { LazyListPrefetchStrategy(nestedPrefetchItemCount = 2) }
     val detailCacheWindow = remember { LazyLayoutCacheWindow(aheadFraction = 1f, behindFraction = 1f) }
-    val listState = rememberLazyListState(cacheWindow = detailCacheWindow)
+    // Returning from the player to a series opens straight on the episode row, so the hero never flashes.
+    val opensOnEpisodeRow = isSeries && seasons.isNotEmpty() &&
+        detailReturnEpisodeFocusRequest?.season != null &&
+        detailReturnEpisodeFocusRequest.episode != null
+    val listState = rememberLazyListState(
+        cacheWindow = detailCacheWindow,
+        initialFirstVisibleItemIndex = if (opensOnEpisodeRow) 1 else 0
+    )
     var savedRestoreScrollIndex by rememberSaveable(meta.id) { mutableIntStateOf(-1) }
     var savedRestoreScrollOffset by rememberSaveable(meta.id) { mutableIntStateOf(0) }
     var pinnedPageIndex by remember { mutableIntStateOf(-1) }
