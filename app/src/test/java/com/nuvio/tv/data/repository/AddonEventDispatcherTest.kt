@@ -83,11 +83,22 @@ class AddonEventDispatcherTest {
         )
 
         dispatcher.library("series", "kitsu:48239", AddonLibraryAction.LIBRARY_ADD)
-        dispatcher.library("series", "srv1:conn:item", AddonLibraryAction.LIBRARY_ADD)
 
         coVerify(timeout = 2_000) { api.sendEvent(match { it.startsWith("https://all.example/") }) }
         Thread.sleep(200)
         assertEquals(listOf("https://all.example/library/series/kitsu%3A48239/action=libraryAdd.json"), delivered)
+    }
+
+    @Test
+    fun `an event for an srv1 id is delivered like any other id`() = runBlocking {
+        val delivered = Collections.synchronizedList(mutableListOf<String>())
+        val api = recordingApi(delivered)
+        val dispatcher = AddonEventDispatcher(api, repositoryWith(trackingAddon("https://all.example")))
+
+        dispatcher.library("series", "srv1:conn:item", AddonLibraryAction.LIBRARY_ADD)
+
+        coVerify(timeout = 2_000) { api.sendEvent(match { it.startsWith("https://all.example/") }) }
+        assertEquals(1, delivered.size)
     }
 
     @Test

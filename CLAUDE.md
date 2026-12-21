@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack Compose, TV Material 3, Media3, Hilt). Single application module `:app`, package `com.nuvio.tv`. Users bring their own sources (Stremio-style addons and media servers); the app provides catalog, metadata, playback and sync. License GPL-3.0.
+Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack Compose, TV Material 3, Media3, Hilt). Single application module `:app`, package `com.nuvio.tv`. Users bring their own sources (Stremio-style addons); the app provides catalog, metadata, playback and sync. License GPL-3.0.
 
 ## Commands
 
@@ -29,7 +29,7 @@ Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack C
 Layered under `app/src/main/java/com/nuvio/tv/`:
 
 - `domain/`: models, repository interfaces and deeplink types.
-- `data/`: implementations of those repositories, plus `local` (DataStore/storage), `remote` (HTTP APIs), `mapper`, and one package per integration (`anilist`, `mediaserver`).
+- `data/`: implementations of those repositories, plus `local` (DataStore/storage), `remote` (HTTP APIs), `mapper`, and one package per integration (`anilist`).
 - `core/`: cross-cutting engines that do not fit a single repository. Notable ones:
   - `player/`: Media3 setup, Dolby Vision RPU/HDR10+ handling, load control, auto-play policy (`StreamAutoPlaySelector`), external-player launching.
   - `streams/`: stream ranking, badges and release-name parsing.

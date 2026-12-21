@@ -2098,4 +2098,5 @@
     </plurals>
     <string name="stream_resume_from_time">Continuar a partir de %1$s</string>
     <string name="stream_resume_from_percent">Continuar a partir de %1$d%%</string>
+    <string name="home_empty_no_sources_title">Nenhuma fonte de conteúdo</string>
 </resources>

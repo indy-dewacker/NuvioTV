@@ -33,6 +33,14 @@ Measured with `./gradlew :app:assembleRelease` on `feature/spec-25-ticket-101` o
 - Universal APK (`app-universal-release.apk`): 127214005 bytes, 89697315 bytes smaller than R1 (-41.35%), 43448092 bytes smaller than R3 (-25.46%)
 - `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 47652135 bytes, 29385223 bytes smaller than R1 (-38.14%), 11868648 bytes smaller than R3 (-19.94%)
 
+## R7: after trimming cloudstream, nicehttp, jsoup, jackson, conscrypt and crypto-js (#83)
+
+Measured with `./gradlew :app:assembleRelease` on `83-trim-unused-cloudstream-nicehttp-jsoup-jackso` after merging dev at `c2ce1ea61` (which includes the media-server removal, #23), with the #83 changes applied (the commit that lands them is the one that carries this section). The previous baseline is R6 (#25).
+
+- Date: 2026-12-21
+- Universal APK (`app-universal-release.apk`): 122155612 bytes, 94755708 bytes smaller than R1 (-43.68%), 5058393 bytes smaller than R6 (-3.98%)
+- `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 45102904 bytes, 31934454 bytes smaller than R1 (-41.45%), 2549231 bytes smaller than R6 (-5.35%)
+
 ## Smoke journey
 
 Every roadmap sub-project must keep this working:

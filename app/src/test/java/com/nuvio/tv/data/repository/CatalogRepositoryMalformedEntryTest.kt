@@ -37,8 +37,7 @@ class CatalogRepositoryMalformedEntryTest {
         coEvery { api.getCatalog(any()) } returns Response.success(response)
         val repository = CatalogRepositoryImpl(
             context = mockk<Context>(relaxed = true),
-            api = api,
-            serverCatalog = mockk(relaxed = true)
+            api = api
         )
 
         val result = repository.getCatalog(

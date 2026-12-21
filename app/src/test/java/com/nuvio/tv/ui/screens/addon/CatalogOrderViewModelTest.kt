@@ -4,7 +4,6 @@ import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
-import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.Collection
@@ -86,9 +85,6 @@ class CatalogOrderViewModelTest {
         val collectionsStore = mockk<CollectionsDataStore>(relaxed = true) {
             every { this@mockk.collections } returns flowOf(collections)
         }
-        val serverCatalog = mockk<ServerCatalog>(relaxed = true) {
-            every { this@mockk.addons } returns MutableStateFlow(emptyList())
-        }
         every { layoutPrefs.homeCatalogOrderKeys } returns diskOrderFlow
         every { layoutPrefs.disabledHomeCatalogKeys } returns flowOf(emptyList())
         every { layoutPrefs.customCatalogTitles } returns flowOf(emptyMap())
@@ -97,8 +93,7 @@ class CatalogOrderViewModelTest {
         val vm = CatalogOrderViewModel(
             addonRepository = addonRepo,
             collectionsDataStore = collectionsStore,
-            layoutPreferenceDataStore = layoutPrefs,
-            serverCatalog = serverCatalog
+            layoutPreferenceDataStore = layoutPrefs
         )
         return Harness(vm, layoutPrefs, diskOrderFlow, followFlow)
     }
@@ -411,5 +406,31 @@ class CatalogOrderViewModelTest {
             listOf("collection_p1", "collection_p2", keyA1, "collection_u1"),
             h.vm.uiState.value.items.map { it.key }
         )
+    }
+
+    @Test
+    fun `a stored server style catalog key is not listed and addon catalogs are`() = runTest {
+        val addonA = testAddon("addonA", catalogIds = listOf("a1"))
+        val keyA1 = catalogRowLegacyKey("addonA", "movie", "a1")
+        val serverKey = catalogRowLegacyKey("srv1:abc", "movie", "library")
+
+        val h = createHarness(
+            addons = listOf(addonA),
+            initialOrderKeys = listOf(serverKey, keyA1)
+        )
+        runCurrent()
+
+        assertEquals(listOf(keyA1), h.vm.uiState.value.items.map { it.key })
+    }
+
+    @Test
+    fun `an addon with a server style id is listed like any other addon`() = runTest {
+        val serverStyle = testAddon("srv1:lib", catalogIds = listOf("movies"))
+        val keyS = catalogRowLegacyKey("srv1:lib", "movie", "movies")
+
+        val h = createHarness(addons = listOf(serverStyle))
+        runCurrent()
+
+        assertEquals(listOf(keyS), h.vm.uiState.value.items.map { it.key })
     }
 }

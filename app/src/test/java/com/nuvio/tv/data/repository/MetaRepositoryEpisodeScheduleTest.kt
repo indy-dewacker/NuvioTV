@@ -127,15 +127,6 @@ class MetaRepositoryEpisodeScheduleTest {
         coVerify(exactly = 0) { api.getMetaSchedule(match { it.startsWith("https://kitsu.example") }) }
     }
 
-    @Test
-    fun `media server items never hit addons`() = runTest {
-        val api = mockk<AddonApi>()
-        val repository = newRepository(api, addon("first"))
-
-        assertEquals(EpisodeScheduleResult.Missing, repository.getEpisodeSchedule("series", "srv1:connection:item"))
-        coVerify(exactly = 0) { api.getMetaSchedule(any()) }
-    }
-
     private fun notFound(): Response<MetaScheduleResponseDto> = Response.error(404, "".toResponseBody())
 
     private fun addon(name: String, idPrefixes: List<String> = listOf("tt")) = Addon(
@@ -159,6 +150,6 @@ class MetaRepositoryEpisodeScheduleTest {
         val addonRepository = mockk<AddonRepository>(relaxed = true) {
             every { getInstalledAddons() } returns flowOf(addons.toList())
         }
-        return MetaRepositoryImpl(context = context, api = api, addonRepository = addonRepository, serverCatalog = mockk(relaxed = true))
+        return MetaRepositoryImpl(context = context, api = api, addonRepository = addonRepository)
     }
 }

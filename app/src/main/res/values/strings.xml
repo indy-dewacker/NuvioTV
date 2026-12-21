@@ -2310,4 +2310,5 @@
     <string name="anilist_connect_error_failed">Could not connect AniList: %1$s</string>
     <string name="anilist_connect_success">Connected as %1$s. You can close this page.</string>
     <string name="appearance_app_icon_violet">Violet</string>
+    <string name="home_empty_no_sources_title">No content sources</string>
 </resources>
