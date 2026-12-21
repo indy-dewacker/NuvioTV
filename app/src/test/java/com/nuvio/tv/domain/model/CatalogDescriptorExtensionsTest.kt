@@ -54,6 +54,35 @@ class CatalogDescriptorExtensionsTest {
         assertEquals(100, catalog.skipStep())
     }
 
+    @Test
+    fun `required extraRequired without value is unsatisfied`() {
+        assertFalse(descriptor(extraRequired = listOf("genre")).hasSatisfiedRequiredExtras())
+    }
+
+    @Test
+    fun `required extra entry without default or options is unsatisfied`() {
+        val c = descriptor(extra = listOf(CatalogExtra(name = "genre", isRequired = true)))
+        assertFalse(c.hasSatisfiedRequiredExtras())
+    }
+
+    @Test
+    fun `required extra with default is satisfied`() {
+        val c = descriptor(extra = listOf(CatalogExtra(name = "genre", isRequired = true, defaultValue = "Action")))
+        assertTrue(c.hasSatisfiedRequiredExtras())
+    }
+
+    @Test
+    fun `no required extras is satisfied`() {
+        assertTrue(descriptor(extra = listOf(CatalogExtra(name = "genre"))).hasSatisfiedRequiredExtras())
+    }
+
+    @Test
+    fun `required skip only is satisfied`() {
+        assertTrue(descriptor(extraRequired = listOf("skip")).hasSatisfiedRequiredExtras())
+        val c = descriptor(extra = listOf(CatalogExtra(name = "skip", isRequired = true)))
+        assertTrue(c.hasSatisfiedRequiredExtras())
+    }
+
     private fun descriptor(
         extra: List<CatalogExtra> = emptyList(),
         pageSize: Int? = null,
