@@ -697,14 +697,15 @@ fun ModernHomeContent(
                 }
             }
 
-            val liveHeroSceneState = remember(resolvedHeroState, fullScreenBackdrop) {
+            val liveHeroSceneState = remember(activeCarouselItemState, resolvedHeroState, fullScreenBackdrop) {
                 derivedStateOf {
                     val (heroBackdrop, resolvedHero, rowPending) = resolvedHeroState.value
                     ModernHeroSceneState(
                         heroBackdrop = heroBackdrop,
                         preview = if (rowPending) null else resolvedHero,
                         enrichmentActive = rowPending,
-                        fullScreenBackdrop = fullScreenBackdrop
+                        fullScreenBackdrop = fullScreenBackdrop,
+                        previewFinal = activeCarouselItemState.value?.payload is ModernPayload.CollectionFolder
                     )
                 }
             }
@@ -716,22 +717,12 @@ fun ModernHomeContent(
                     val currentLive = latestLiveHeroSceneState.value.value
                     val isScrolling = latestVerticalRowListState.isScrollInProgress
                     val isRapidNav = isRapidHorizontalNav.value
-                    val existingStable = stableHeroRef[0]
-                    val stableHasPreview = existingStable?.preview?.title?.isNotBlank() == true
-                    val liveHasPreview = currentLive.preview?.title?.isNotBlank() == true
-                    if (!isRapidNav && !currentLive.enrichmentActive &&
-                        (!isScrolling || (!stableHasPreview && liveHasPreview))
-                    ) {
-                        val incomingPreview = currentLive.preview
-                        if (incomingPreview == null || incomingPreview.title.isNotBlank()) {
-                            val hasNewPreview = liveHasPreview && existingStable?.preview != incomingPreview
-                            val hasNewBackdrop = currentLive.heroBackdrop != null &&
-                                existingStable?.heroBackdrop != currentLive.heroBackdrop
-                            if (hasNewPreview || hasNewBackdrop) {
-                                stableHeroRef[0] = currentLive
-                            }
-                        }
-                    }
+                    stableHeroRef[0] = nextStableHeroSceneState(
+                        currentLive = currentLive,
+                        stable = stableHeroRef[0],
+                        isScrolling = isScrolling,
+                        isRapidNav = isRapidNav
+                    )
                     resolveHeroSceneState(
                         currentLive = currentLive,
                         stable = stableHeroRef[0],
