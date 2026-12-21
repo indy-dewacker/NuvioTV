@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,7 +61,9 @@ fun TrackingSettingsScreen(
 @Composable
 fun TrackingSettingsContent(
     aniListViewModel: AniListSettingsViewModel = hiltViewModel(),
-    initialFocusRequester: FocusRequester? = null
+    initialFocusRequester: FocusRequester? = null,
+    onAnimeSkipClick: (() -> Unit)? = null,
+    animeSkipFocusRequester: FocusRequester? = null
 ) {
     val aniListState by aniListViewModel.uiState.collectAsStateWithLifecycle()
     val ownAniListFocusRequester = remember { FocusRequester() }
@@ -83,6 +87,8 @@ fun TrackingSettingsContent(
     TrackingSettingsOverview(
         aniListState = aniListState,
         aniListFocusRequester = aniListFocusRequester,
+        onAnimeSkipClick = onAnimeSkipClick,
+        animeSkipFocusRequester = animeSkipFocusRequester,
         onAniListClick = {
             restoreFocus = true
             when (aniListEntryAction(aniListState.authState)) {
@@ -132,7 +138,9 @@ fun TrackingSettingsContent(
 internal fun TrackingSettingsOverview(
     aniListState: AniListSettingsUiState = AniListSettingsUiState(),
     aniListFocusRequester: FocusRequester? = null,
-    onAniListClick: () -> Unit = {}
+    onAniListClick: () -> Unit = {},
+    onAnimeSkipClick: (() -> Unit)? = null,
+    animeSkipFocusRequester: FocusRequester? = null
 ) {
     val listState = rememberLazyListState()
     val aniListPresentation = aniListConnectionPresentation(aniListState)
@@ -169,6 +177,20 @@ internal fun TrackingSettingsOverview(
                                 .then(aniListFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
                                 .testTag(TrackingSettingsTestTags.ANILIST_PROVIDER)
                         )
+                    }
+                }
+                if (onAnimeSkipClick != null) {
+                    item(key = "tracking_integrations") {
+                        SettingsGroupCard(title = stringResource(R.string.settings_integrations_section)) {
+                            SettingsActionRow(
+                                title = stringResource(R.string.animeskip_title),
+                                subtitle = stringResource(R.string.settings_animeskip_subtitle),
+                                leadingIcon = Icons.Default.FastForward,
+                                onClick = onAnimeSkipClick,
+                                modifier = animeSkipFocusRequester
+                                    ?.let { Modifier.focusRequester(it) } ?: Modifier
+                            )
+                        }
                     }
                 }
             }

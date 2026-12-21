@@ -280,10 +280,8 @@
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Uporablja se kot mehanizem za predvajanje v sistemu Android. Ovoj libmpv-android je licenciran pod licenco MIT; mpv/libmpv in priložene izvorne komponente ohranjajo svoje izvirne licenčne pogoje.</string>
 	<!-- SettingsScreen categories -->
-    <string name="settings_experience">Uporabniška izkušnja</string>
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Postavitev</string>
-    <string name="settings_integration">Integracija</string>
     <string name="settings_playback">Predvajanje</string>
     <string name="settings_network">Hitrost omrežja</string>
     <string name="settings_network_subtitle">Diagnostika zakasnitve in prenosa</string>
@@ -1056,7 +1054,6 @@
     <string name="nav_series">Serije</string>										 
 	<string name="nav_settings">Nastavitve</string>
 	<string name="action_select">Izberi</string>											
-	<string name="settings_rounded_ui">Zaobljen vmesnik</string>													  
     <string name="cd_expand_sidebar">Razširi stransko vrstico</string>
     <string name="watchlist_added">Dodano na seznam za ogled</string>
     <string name="watchlist_removed">Odstranjeno s seznama za ogled</string>

@@ -336,12 +336,10 @@
     <string name="licenses_attributions_libmpv_body">Se usa como motor de reproducción de Android. El wrapper libmpv-android tiene licencia MIT; mpv/libmpv y los componentes nativos incluidos conservan los términos de licencia de su proyecto original.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Experiencia</string>
     <string name="settings_profiles">Perfiles</string>
     <string name="settings_layout">Diseño</string>
     <string name="settings_content_discovery">Contenido &amp; descubrimiento</string>
     <string name="settings_content_discovery_addons_subtitle">Administra complementos, orden de catálogos y colecciones</string>
-    <string name="settings_integration">Integraciones</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_tracking_title">Seguimiento</string>
     <string name="tracking_accounts_title">Cuentas</string>
@@ -1479,7 +1477,6 @@
     <string name="nav_series">Series</string>
     <string name="nav_settings">Ajustes</string>
     <string name="action_select">Seleccionar</string>
-    <string name="settings_rounded_ui">Interfaz redondeada</string>
     <string name="cd_expand_sidebar">Expandir barra lateral</string>
 
     <!-- Account Screen -->

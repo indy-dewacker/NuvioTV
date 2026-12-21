@@ -162,7 +162,6 @@
     <!-- SettingsScreen categories -->
     <string name="settings_profiles">Profiliai</string>
     <string name="settings_layout">Išdėstymas</string>
-    <string name="settings_integration">Integracijos</string>
     <string name="settings_playback">Atkūrimas</string>
     <string name="settings_debug">Derinimas (Debug)</string>
     <string name="settings_integrations_section">Integracijos</string>
@@ -676,7 +675,6 @@
     <string name="nav_library">Biblioteka</string>
     <string name="nav_addons">Priedai</string>
     <string name="nav_settings">Nustatymai</string>
-    <string name="settings_rounded_ui">Suapvalinta sąsaja</string>
     <string name="cd_expand_sidebar">Išskleisti šoninę juostą</string>
 
     <string name="watchlist_added">Pridėta į žiūrėjimo sąrašą</string>
@@ -860,7 +858,6 @@
     <string name="licenses_attributions_exoplayer_body">Naudojamas kaip „Android“ atkūrimo variklis. Licencijuotas pagal „Apache License“, 2.0 versiją.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Naudojamas kaip „Android“ atkūrimo variklis. „libmpv-android“ sąsaja licencijuota pagal MIT licenciją; mpv/libmpv ir kartu pateikti savieji komponentai išlaiko originalias licencijos sąlygas.</string>
-    <string name="settings_experience">Naudojimo režimas</string>
     <string name="settings_content_discovery">Turinys ir atradimas</string>
     <string name="settings_content_discovery_addons_subtitle">Tvarkyti priedus, katalogų tvarką ir kolekcijas</string>
     <string name="settings_tracking_title">Stebėjimas</string>

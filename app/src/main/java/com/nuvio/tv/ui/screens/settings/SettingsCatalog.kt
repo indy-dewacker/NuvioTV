@@ -8,31 +8,53 @@ internal enum class SettingsRailGroup {
     SYSTEM
 }
 
+/** The entries on the rail. Everything else in Settings is a [SettingsPage] under one of these. */
 internal enum class SettingsCategory(val group: SettingsRailGroup) {
     PROFILES(SettingsRailGroup.YOU),
     APPEARANCE(SettingsRailGroup.LOOK),
-    LAYOUT(SettingsRailGroup.LOOK),
-    CONTENT_DISCOVERY(SettingsRailGroup.WATCH),
     PLAYBACK(SettingsRailGroup.WATCH),
-    INTEGRATION(SettingsRailGroup.SERVICES),
     TRACKING(SettingsRailGroup.SERVICES),
-    ADVANCED(SettingsRailGroup.SYSTEM),
-    ABOUT(SettingsRailGroup.SYSTEM),
-    DEBUG(SettingsRailGroup.SYSTEM),
-    EXPERIENCE(SettingsRailGroup.SYSTEM)
+    ADVANCED(SettingsRailGroup.SYSTEM)
+}
+
+/** A page opened from a rail entry that holds more than one. */
+internal enum class SettingsPage {
+    THEME,
+    LAYOUT,
+    PLAYBACK,
+    CONTENT_DISCOVERY,
+    ADVANCED,
+    ABOUT,
+    DEBUG,
+    ANIME_SKIP
 }
 
 internal fun visibleSettingsCategories(
     isPrimaryProfile: Boolean,
+    @Suppress("UNUSED_PARAMETER") isEssentialMode: Boolean,
+    @Suppress("UNUSED_PARAMETER") isDebugBuild: Boolean
+): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
+    category != SettingsCategory.PROFILES || isPrimaryProfile
+}
+
+/**
+ * The pages a rail entry lists. Two or more mean the entry opens a list of them first; fewer mean
+ * the entry is the page. Tracking lists none: it opens AniList directly and reaches Anime Skip
+ * from a row of its own.
+ */
+internal fun settingsPages(
+    category: SettingsCategory,
     isEssentialMode: Boolean,
     isDebugBuild: Boolean
-): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
-    when (category) {
-        SettingsCategory.PROFILES -> isPrimaryProfile
-        SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
-        SettingsCategory.EXPERIENCE -> false
-        else -> true
+): List<SettingsPage> = when (category) {
+    SettingsCategory.APPEARANCE -> listOf(SettingsPage.THEME, SettingsPage.LAYOUT)
+    SettingsCategory.PLAYBACK -> listOf(SettingsPage.PLAYBACK, SettingsPage.CONTENT_DISCOVERY)
+    SettingsCategory.ADVANCED -> buildList {
+        add(SettingsPage.ADVANCED)
+        add(SettingsPage.ABOUT)
+        if (isDebugBuild && !isEssentialMode) add(SettingsPage.DEBUG)
     }
+    SettingsCategory.PROFILES, SettingsCategory.TRACKING -> emptyList()
 }
 
 internal fun List<SettingsCategory>.startsNewGroup(index: Int): Boolean =

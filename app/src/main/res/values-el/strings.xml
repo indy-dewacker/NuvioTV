@@ -306,10 +306,8 @@
   <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
   <string name="licenses_attributions_libmpv_body">Χρησιμοποιείται ως μηχανή αναπαραγωγής Android. Το wrapper libmpv-android διατίθεται υπό την άδεια MIT· το mpv/libmpv και τα ενσωματωμένα native στοιχεία διατηρούν τους αρχικούς όρους άδειας.</string>
   <!-- SettingsScreen categories -->
-  <string name="settings_experience">Εμπειρία</string>
   <string name="settings_profiles">Προφίλ</string>
   <string name="settings_layout">Διάταξη</string>
-  <string name="settings_integration">Ενσωματώσεις</string>
   <string name="settings_playback">Αναπαραγωγή</string>
   <string name="settings_network">Ταχύτητα δικτύου</string>
   <string name="settings_network_subtitle">Διαγνωστικά καθυστέρησης και λήψης</string>
@@ -1439,7 +1437,6 @@
   <string name="nav_series">Σειρές</string>
   <string name="nav_settings">Ρυθμίσεις</string>
   <string name="action_select">Επιλογή</string>
-  <string name="settings_rounded_ui">Στρογγυλεμένο UI</string>
   <string name="cd_expand_sidebar">Επέκταση πλευρικής μπάρας</string>
   <string name="watchlist_added">Προστέθηκε στη watchlist</string>
   <string name="watchlist_removed">Αφαιρέθηκε από τη watchlist</string>

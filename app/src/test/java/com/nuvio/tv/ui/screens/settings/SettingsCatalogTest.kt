@@ -8,118 +8,79 @@ import org.junit.Test
 class SettingsCatalogTest {
 
     @Test
-    fun `primary profile in advanced debug build sees every category in group order`() {
-        val categories = visibleSettingsCategories(
-            isPrimaryProfile = true,
-            isEssentialMode = false,
-            isDebugBuild = true
-        )
-
+    fun `primary profile sees the whole rail in group order`() {
         assertEquals(
             listOf(
                 SettingsCategory.PROFILES,
                 SettingsCategory.APPEARANCE,
-                SettingsCategory.LAYOUT,
-                SettingsCategory.CONTENT_DISCOVERY,
                 SettingsCategory.PLAYBACK,
-                SettingsCategory.INTEGRATION,
                 SettingsCategory.TRACKING,
-                SettingsCategory.ADVANCED,
-                SettingsCategory.ABOUT,
-                SettingsCategory.DEBUG
+                SettingsCategory.ADVANCED
             ),
-            categories
+            visibleSettingsCategories(isPrimaryProfile = true, isEssentialMode = false, isDebugBuild = true)
         )
     }
 
     @Test
     fun `secondary profile does not see profiles`() {
-        val categories = visibleSettingsCategories(
-            isPrimaryProfile = false,
-            isEssentialMode = false,
-            isDebugBuild = false
-        )
-
+        val categories = visibleSettingsCategories(false, isEssentialMode = false, isDebugBuild = false)
         assertFalse(SettingsCategory.PROFILES in categories)
         assertEquals(SettingsCategory.APPEARANCE, categories.first())
     }
 
     @Test
-    fun `debug is hidden in release builds and in essential mode`() {
-        assertFalse(SettingsCategory.DEBUG in visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false))
-        assertFalse(SettingsCategory.DEBUG in visibleSettingsCategories(true, isEssentialMode = true, isDebugBuild = true))
+    fun `rail never shows more than five entries`() {
+        allCombinations().forEach { assertTrue(it.size <= 5) }
     }
 
     @Test
-    fun `experience never appears in the rail`() {
-        allCombinations().forEach { categories ->
-            assertFalse(SettingsCategory.EXPERIENCE in categories)
-        }
+    fun `tracking is on the rail and opens directly`() {
+        allCombinations().forEach { assertTrue(SettingsCategory.TRACKING in it) }
+        assertTrue(settingsPages(SettingsCategory.TRACKING, false, false).isEmpty())
     }
 
     @Test
-    fun `about is the last regular category`() {
-        allCombinations().forEach { categories ->
-            val withoutDebug = categories - SettingsCategory.DEBUG
-            assertEquals(SettingsCategory.ABOUT, withoutDebug.last())
-        }
+    fun `appearance and watching list their pages`() {
+        assertEquals(
+            listOf(SettingsPage.THEME, SettingsPage.LAYOUT),
+            settingsPages(SettingsCategory.APPEARANCE, false, false)
+        )
+        assertEquals(
+            listOf(SettingsPage.PLAYBACK, SettingsPage.CONTENT_DISCOVERY),
+            settingsPages(SettingsCategory.PLAYBACK, true, false)
+        )
+    }
+
+    @Test
+    fun `debug page is only in debug builds outside essential mode`() {
+        assertTrue(SettingsPage.DEBUG in settingsPages(SettingsCategory.ADVANCED, false, true))
+        assertFalse(SettingsPage.DEBUG in settingsPages(SettingsCategory.ADVANCED, false, false))
+        assertFalse(SettingsPage.DEBUG in settingsPages(SettingsCategory.ADVANCED, true, true))
+        assertEquals(SettingsPage.ABOUT, settingsPages(SettingsCategory.ADVANCED, true, false).last())
     }
 
     @Test
     fun `each group is contiguous in every configuration`() {
         allCombinations().forEach { categories ->
-            val groupRuns = categories.map { it.group }.fold(mutableListOf<SettingsRailGroup>()) { runs, group ->
-                if (runs.lastOrNull() != group) runs.add(group)
-                runs
+            val runs = categories.map { it.group }.fold(mutableListOf<SettingsRailGroup>()) { acc, g ->
+                if (acc.lastOrNull() != g) acc.add(g)
+                acc
             }
-            assertEquals(groupRuns.distinct(), groupRuns)
+            assertEquals(runs.distinct(), runs)
         }
     }
 
     @Test
     fun `dividers are placed only where the group changes`() {
-        val categories = visibleSettingsCategories(
-            isPrimaryProfile = true,
-            isEssentialMode = false,
-            isDebugBuild = true
-        )
-        val dividerBefore = categories.indices.filter { categories.startsNewGroup(it) }.map { categories[it] }
-
-        assertEquals(
-            listOf(
-                SettingsCategory.APPEARANCE,
-                SettingsCategory.CONTENT_DISCOVERY,
-                SettingsCategory.INTEGRATION,
-                SettingsCategory.ADVANCED
-            ),
-            dividerBefore
-        )
+        val categories = visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false)
         assertFalse(categories.startsNewGroup(0))
-    }
-
-    @Test
-    fun `secondary profile rail starts without a divider`() {
-        val categories = visibleSettingsCategories(
-            isPrimaryProfile = false,
-            isEssentialMode = true,
-            isDebugBuild = false
-        )
-        assertFalse(categories.startsNewGroup(0))
-        assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.CONTENT_DISCOVERY)))
-    }
-
-    @Test
-    fun `settings has no watch party category`() {
-        assertFalse(SettingsCategory.entries.any { it.name == "WATCH_PARTY" })
-        assertEquals(SettingsCategory.APPEARANCE, visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false)[1])
+        assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.TRACKING)))
     }
 
     private fun allCombinations(): List<List<SettingsCategory>> =
         listOf(true, false).flatMap { primary ->
             listOf(true, false).flatMap { essential ->
-                listOf(true, false).map { debug ->
-                    visibleSettingsCategories(primary, essential, debug)
-                }
+                listOf(true, false).map { debug -> visibleSettingsCategories(primary, essential, debug) }
             }
         }
 }

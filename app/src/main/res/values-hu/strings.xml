@@ -346,12 +346,10 @@
     <string name="licenses_attributions_libmpv_body">Android lejátszó motorként használva. A libmpv-android burkoló MIT licenc alatt áll; az mpv/libmpv és a mellékelt natív összetevők megtartják saját upstream licencfeltételeiket.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Felhasználói élmény</string>
     <string name="settings_profiles">Profilok</string>
     <string name="settings_layout">Elrendezés</string>
     <string name="settings_content_discovery">Tartalom és felfedezés</string>
     <string name="settings_content_discovery_addons_subtitle">Kiegészítők, katalógussorrend és gyűjtemények kezelése</string>
-    <string name="settings_integration">Integrációk</string>
     <string name="settings_playback">Lejátszás</string>
     <string name="settings_tracking_title">Aktivitáskövetés</string>
     <string name="tracking_accounts_title">Fiókok</string>
@@ -1622,7 +1620,6 @@
     <string name="nav_series">Sorozatok</string>
     <string name="nav_settings">Beállítások</string>
     <string name="action_select">Kiválasztás</string>
-    <string name="settings_rounded_ui">Lekerekített felület</string>
     <string name="cd_expand_sidebar">Oldalsáv kibontása</string>
 
     <!-- Account Screen -->

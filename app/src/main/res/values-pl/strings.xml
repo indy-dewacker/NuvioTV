@@ -130,7 +130,6 @@
     <!-- SettingsScreen categories -->
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Układ</string>
-    <string name="settings_integration">Integracje</string>
     <string name="settings_playback">Odtwarzanie</string>
     <string name="settings_debug">Debug</string>
     <string name="settings_integrations_section">Integracje</string>
@@ -883,7 +882,6 @@
     <string name="nav_calendar">Kalendarz</string>
     <string name="nav_addons">Dodatki</string>
     <string name="nav_settings">Ustawienia</string>
-    <string name="settings_rounded_ui">Zaokrąglony interfejs</string>
     <string name="cd_expand_sidebar">Rozwiń pasek boczny</string>
 
     <string name="action_close">Zamknij</string>
@@ -1495,7 +1493,6 @@
     <string name="player_switch_to_mpv">Przełącz na odtwarzacz MPV</string>
     <string name="player_sync_line">Linia synchronizacji</string>
     <string name="qr_login_device_auth_failed">Nie udało się uwierzytelnić urządzenia</string>
-    <string name="settings_experience">Doświadczenie</string>
     <string name="stream_filter_all">Wszystkie</string>
     <string name="subtitle_auto_sync_applied">Synchronizacja zastosowana: %1$s</string>
     <string name="subtitle_auto_sync_select_addon_track">Wybierz ścieżkę napisów z dodatku, aby użyć Auto Sync.</string>

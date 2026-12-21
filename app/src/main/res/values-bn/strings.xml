@@ -294,12 +294,10 @@
     <string name="licenses_attributions_exoplayer_body">Android প্লেব্যাক ইঞ্জিন হিসেবে ব্যবহৃত হয়। Apache License, Version 2.0-এর অধীনে লাইসেন্সকৃত।</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Android প্লেব্যাক ইঞ্জিন হিসেবে ব্যবহৃত হয়। libmpv-android র‍্যাপারটি MIT লাইসেন্সের অধীনে লাইসেন্সকৃত; mpv/libmpv এবং এর সাথে থাকা নেটিভ কম্পোনেন্টগুলো তাদের আপস্ট্রিম লাইসেন্সের শর্তাবলী বজায় রাখে।</string>
-    <string name="settings_experience">এক্সপেরিয়েন্স</string>
     <string name="settings_profiles">প্রোফাইল</string>
     <string name="settings_layout">লেআউট</string>
     <string name="settings_content_discovery">কন্টেন্ট ও ডিসকভারি</string>
     <string name="settings_content_discovery_addons_subtitle">অ্যাডন, ক্যাটালগ অর্ডার এবং কালেকশন ম্যানেজ করুন</string>
-    <string name="settings_integration">ইন্টিগ্রেশন</string>
     <string name="settings_playback">প্লেব্যাক</string>
     <string name="settings_tracking_title">ট্র্যাকিং</string>
     <string name="tracking_accounts_title">অ্যাকাউন্ট</string>
@@ -1330,7 +1328,6 @@
     <string name="nav_series">সিরিজ</string>
     <string name="nav_settings">সেটিংস</string>
     <string name="action_select">নির্বাচন করুন</string>
-    <string name="settings_rounded_ui">রাউন্ডেড UI</string>
     <string name="cd_expand_sidebar">সাইডবার সম্প্রসারিত করুন</string>
     <string name="discover_disabled_title">Discover নিষ্ক্রিয় করা আছে</string>
     <string name="discover_disabled_subtitle">লেআউট সেটিংসে Discover সক্রিয় করুন</string>

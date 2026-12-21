@@ -225,7 +225,6 @@
     <!-- SettingsScreen categories -->
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Raspored</string>
-    <string name="settings_integration">Integracije</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_network">Brzina mreže</string>
     <string name="settings_network_subtitle">Latencija i dijagnostika preuzimanja</string>
@@ -892,7 +891,6 @@
     <string name="nav_library">Biblioteka</string>
     <string name="nav_addons">Addoni</string>
     <string name="nav_settings">Postavke</string>
-    <string name="settings_rounded_ui">Zaobljeni UI</string>
     <string name="cd_expand_sidebar">Proširi sidebar</string>
 
     <string name="watchlist_added">Dodano na watchlistu</string>

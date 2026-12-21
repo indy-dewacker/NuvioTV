@@ -342,12 +342,10 @@
     <string name="licenses_attributions_libmpv_body">Folosit ca motor de redare Android. Wrapper-ul libmpv-android este licențiat sub licența MIT; mpv/libmpv și componentele native incluse își păstrează termenii de licență originali.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Experiență</string>
     <string name="settings_profiles">Profiluri</string>
     <string name="settings_layout">Aranjament</string>
     <string name="settings_content_discovery">Conținut &amp; Descoperire</string>
     <string name="settings_content_discovery_addons_subtitle">Gestionează addon-uri, ordinea cataloagelor și colecțiile</string>
-    <string name="settings_integration">Integrări</string>
     <string name="settings_playback">Redare</string>
     <string name="settings_tracking_title">Urmărire</string>
     <string name="tracking_accounts_title">Conturi</string>
@@ -1574,7 +1572,6 @@
     <string name="nav_series">Seriale</string>
     <string name="nav_settings">Setări</string>
     <string name="action_select">Selectează</string>
-    <string name="settings_rounded_ui">Interfață rotunjită</string>
     <string name="cd_expand_sidebar">Extinde bara laterală</string>
 
     <!-- Account Screen -->

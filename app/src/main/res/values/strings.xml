@@ -349,13 +349,17 @@
     <string name="licenses_attributions_libmpv_body">Used as an Android playback engine. The libmpv-android wrapper is licensed under the MIT license; mpv/libmpv and bundled native components retain their upstream license terms.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Experience</string>
     <string name="settings_profiles">Profiles</string>
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Content &amp; Discovery</string>
     <string name="settings_content_discovery_subtitle">Add-ons, catalogs, and discovery sources</string>
     <string name="settings_content_discovery_addons_subtitle">Manage add-ons, catalog order, and collections</string>
-    <string name="settings_integration">Integrations</string>
+    <string name="settings_watching">Watching</string>
+    <string name="settings_watching_subtitle">Playback, addons and catalogs</string>
+    <string name="settings_appearance_hub_subtitle">Theme and home layout</string>
+    <string name="settings_advanced_hub_subtitle">General options, about and diagnostics</string>
+    <string name="settings_page_theme">Theme</string>
+    <string name="settings_page_general">General</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_tracking_title">Tracking</string>
     <string name="settings_tracking_description">Connect AniList to track your watch progress.</string>
@@ -1637,7 +1641,6 @@
     <string name="nav_series">Series</string>
     <string name="nav_settings">Settings</string>
     <string name="action_select">Select</string>
-    <string name="settings_rounded_ui">Rounded UI</string>
     <string name="cd_expand_sidebar">Expand sidebar</string>
 
     <!-- Account Screen -->

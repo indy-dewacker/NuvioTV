@@ -300,10 +300,8 @@
     <string name="licenses_attributions_libmpv_body">Digunakan sebagai mesin pemutaran Android. Wrapper libmpv-android dilisensikan di bawah lisensi MIT; mpv/libmpv dan komponen native yang disertakan tetap menggunakan ketentuan lisensi upstream-nya.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Pengalaman</string>
     <string name="settings_profiles">Profil</string>
     <string name="settings_layout">Tata Letak</string>
-    <string name="settings_integration">Integrasi</string>
     <string name="settings_playback">Pemutaran</string>
     <string name="settings_network">Kecepatan jaringan</string>
     <string name="settings_network_subtitle">Diagnostik latensi dan unduhan</string>
@@ -1143,7 +1141,6 @@
     <string name="nav_series">Serial</string>
     <string name="nav_settings">Pengaturan</string>
     <string name="action_select">Pilih</string>
-    <string name="settings_rounded_ui">UI Membulat</string>
     <string name="cd_expand_sidebar">Luaskan bilah sisi</string>
 
     <string name="watchlist_added">Ditambahkan ke daftar tonton</string>
