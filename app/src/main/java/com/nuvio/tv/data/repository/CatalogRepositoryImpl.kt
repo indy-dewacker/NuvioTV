@@ -5,9 +5,6 @@ import android.util.Log
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.network.safeApiCall
 import com.nuvio.tv.data.mapper.toDomainOrNull
-import com.nuvio.tv.data.mediaserver.ServerCatalog
-import com.nuvio.tv.data.mediaserver.messageRes
-import com.nuvio.tv.data.mediaserver.serverFailure
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
@@ -23,8 +20,7 @@ import javax.inject.Singleton
 @Singleton
 class CatalogRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val api: AddonApi,
-    private val serverCatalog: ServerCatalog
+    private val api: AddonApi
 ) : CatalogRepository {
     companion object {
         private const val TAG = "CatalogRepository"
@@ -43,19 +39,6 @@ class CatalogRepositoryImpl @Inject constructor(
         supportsSkip: Boolean
     ): Flow<NetworkResult<CatalogRow>> = flow {
         emit(NetworkResult.Loading)
-
-        if (ServerCatalog.isServerAddon(addonBaseUrl)) {
-            val row = try {
-                serverCatalog.catalog(addonBaseUrl, addonId, addonName, catalogId, catalogName, type, skip, extraArgs)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                emit(NetworkResult.Error(context.getString(error.serverFailure().messageRes())))
-                return@flow
-            }
-            emit(NetworkResult.Success(row))
-            return@flow
-        }
 
         val url = buildCatalogUrl(addonBaseUrl, type, catalogId, skip, extraArgs)
         Log.d(

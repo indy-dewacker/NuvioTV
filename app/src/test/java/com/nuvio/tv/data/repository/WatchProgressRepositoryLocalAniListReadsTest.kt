@@ -174,7 +174,6 @@ class WatchProgressRepositoryLocalAniListReadsTest {
                 profileManager = profileManager,
                 trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniList)),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-                serverWatched = mockk(relaxed = true),
                 addonEventDispatcher = mockk(relaxed = true),
                 aniListOwnership = ownership
             )

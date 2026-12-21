@@ -72,6 +72,21 @@ class WatchedItemsPullPreservationTest {
         )
     }
 
+    @Test
+    fun `a srv1 row is dropped like any other row when the remote omits it`() = runTest {
+        val preferences = harness(item("srv1:abc:1", watchedAt = 50L))
+
+        preferences.replaceWithRemoteItems(
+            remoteItems = listOf(item("tt1234567", watchedAt = 10L)),
+            lastSuccessfulPushMs = 100L
+        )
+
+        assertEquals(
+            setOf("tt1234567"),
+            preferences.getAllItems().map { it.contentId }.toSet()
+        )
+    }
+
     private fun item(contentId: String, watchedAt: Long) = WatchedItem(
         contentId = contentId,
         contentType = "movie",

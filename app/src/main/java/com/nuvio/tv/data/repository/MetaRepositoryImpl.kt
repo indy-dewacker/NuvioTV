@@ -5,10 +5,6 @@ import android.util.Log
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.data.mapper.toDomain
 import com.nuvio.tv.data.mapper.toEpisodeSchedule
-import com.nuvio.tv.data.mediaserver.ServerCatalog
-import com.nuvio.tv.data.mediaserver.ServerItemRef
-import com.nuvio.tv.data.mediaserver.messageRes
-import com.nuvio.tv.data.mediaserver.serverFailure
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.EpisodeScheduleResult
@@ -41,8 +37,7 @@ import javax.inject.Singleton
 class MetaRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val api: AddonApi,
-    private val addonRepository: AddonRepository,
-    private val serverCatalog: ServerCatalog
+    private val addonRepository: AddonRepository
 ) : MetaRepository {
     companion object {
         private const val TAG = "MetaRepository"
@@ -54,7 +49,6 @@ class MetaRepositoryImpl @Inject constructor(
         private const val MIN_META_TTL_MS = 5L * 60 * 1000
         private const val MAX_META_CACHE_ENTRIES = 32
         private const val MAX_PRIMARY_META_CACHE_ENTRIES = 16
-        private const val SERVER_META_TTL_MS = 60_000L
         /**
          * How long a meta lookup waits for the installed addon list to populate.
          *
@@ -131,7 +125,6 @@ class MetaRepositoryImpl @Inject constructor(
     // Separate cache for full meta fetched from addons (bypasses catalog-level cache)
     private val addonMetaCache = createLruCacheMap<String, CachedMeta>(MAX_META_CACHE_ENTRIES)
     private val primaryAddonMetaCache = createLruCacheMap<String, CachedMeta>(MAX_PRIMARY_META_CACHE_ENTRIES)
-    private val serverMetaCache = createLruCacheMap<String, CachedMeta>(MAX_META_CACHE_ENTRIES)
 
     // In-flight deduplication: prevents concurrent coroutines from firing duplicate requests
     private val inFlightMeta = ConcurrentHashMap<String, Deferred<Meta?>>()
@@ -143,14 +136,6 @@ class MetaRepositoryImpl @Inject constructor(
         type: String,
         id: String
     ): Flow<NetworkResult<Meta>> = flow {
-        ServerItemRef.parse(id)?.let { ref ->
-            emitAll(serverMeta(ref))
-            return@flow
-        }
-        if (ServerCatalog.isServerAddon(addonBaseUrl)) {
-            emitAll(getMetaFromAllAddons(type, id))
-            return@flow
-        }
         val requestedType = type.trim()
         val inferredType = inferCanonicalType(requestedType, id)
 
@@ -242,10 +227,6 @@ class MetaRepositoryImpl @Inject constructor(
         id: String,
         sourceAddonBaseUrl: String?
     ): Flow<NetworkResult<Meta>> = flow {
-        ServerItemRef.parse(id)?.let { ref ->
-            emitAll(serverMeta(ref))
-            return@flow
-        }
         val cacheKey = metaLookupCacheKey(type, id)
         addonMetaCache[cacheKey]?.let { cached ->
             if (!cached.isExpired()) {
@@ -490,10 +471,6 @@ class MetaRepositoryImpl @Inject constructor(
         type: String,
         id: String
     ): Flow<NetworkResult<Meta>> = flow {
-        ServerItemRef.parse(id)?.let { ref ->
-            emitAll(serverMeta(ref))
-            return@flow
-        }
         val cacheKey = metaLookupCacheKey(type, id)
         primaryAddonMetaCache[cacheKey]?.let { cached ->
             if (!cached.isExpired()) {
@@ -566,7 +543,6 @@ class MetaRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getEpisodeSchedule(type: String, id: String): EpisodeScheduleResult {
-        if (ServerItemRef.isServerId(id)) return EpisodeScheduleResult.Missing
         val addons = installedAddonsOrEmpty()
         val requestedType = type.trim()
         val inferredType = inferCanonicalType(requestedType, id)
@@ -852,33 +828,12 @@ class MetaRepositoryImpl @Inject constructor(
         metaCache.clear()
         addonMetaCache.clear()
         primaryAddonMetaCache.clear()
-        serverMetaCache.clear()
         inFlightMeta.clear()
         inFlightAddonMeta.clear()
         inFlightPrimaryMeta.clear()
     }
 
-    private fun serverMeta(ref: ServerItemRef): Flow<NetworkResult<Meta>> = flow {
-        val key = ref.encode()
-        serverMetaCache[key]?.takeIf { !it.isExpired() }?.let { cached ->
-            emit(NetworkResult.Success(cached.meta))
-            return@flow
-        }
-        emit(NetworkResult.Loading)
-        val meta = try {
-            serverCatalog.details(ref).meta
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            emit(NetworkResult.Error(context.getString(error.serverFailure().messageRes())))
-            return@flow
-        }
-        serverMetaCache[key] = CachedMeta(meta, System.currentTimeMillis() + SERVER_META_TTL_MS)
-        emit(NetworkResult.Success(meta))
-    }
-
     override fun getCachedMeta(type: String, id: String): Meta? {
-        if (ServerItemRef.isServerId(id)) return serverMetaCache[id]?.takeIf { !it.isExpired() }?.meta
         val cacheKey = metaLookupCacheKey(type, id)
         return addonMetaCache[cacheKey]?.takeIf { !it.isExpired() }?.meta
     }
