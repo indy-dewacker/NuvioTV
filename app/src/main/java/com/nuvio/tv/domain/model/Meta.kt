@@ -44,7 +44,9 @@ data class Meta(
     val hasLogo: Boolean? = null,
     val hasLinks: Boolean? = null,
     val hasVideos: Boolean? = null,
-    val seasonPosters: Map<Int, String> = emptyMap()
+    val seasonPosters: Map<Int, String> = emptyMap(),
+    /** MAL score on a 0 to 10 scale, from AIOMetadata's `app_extras.ratings` entry with source "mal". */
+    val malScore: Double? = null
 ) {
     val apiType: String
         get() = type.toApiString(rawType)
@@ -59,6 +61,24 @@ data class Meta(
      */
     fun watchableEpisodes(): List<Video> = videos.watchableEpisodes()
 }
+
+/** Anime catalogs key titles by MAL, AniList or Kitsu id. */
+fun isAnimeContentId(id: String): Boolean {
+    val normalized = id.trim().lowercase()
+    return normalized.startsWith("mal:") || normalized.startsWith("anilist:") || normalized.startsWith("kitsu:")
+}
+
+/**
+ * For an anime title, description, genres and score come only from [aio] (the AIOMetadata meta,
+ * MAL-sourced). A field AIOMetadata leaves empty stays empty: no other addon fills it.
+ * Null [aio] (not installed, or no meta) leaves the meta as it is.
+ */
+fun Meta.withAnimeFieldsFrom(aio: Meta?): Meta =
+    if (aio == null) this else copy(
+        description = aio.description?.takeIf { it.isNotBlank() },
+        genres = aio.genres,
+        malScore = aio.malScore
+    )
 
 /**
  * Whether this title is marked watched as a whole, like a movie, instead of per episode: movies

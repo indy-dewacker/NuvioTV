@@ -64,8 +64,17 @@ fun MetaDto.toDomain(episodeLabel: String = "Episode"): Meta {
         hasLogo = hasLogo,
         hasLinks = hasLinks,
         hasVideos = hasVideos,
-        seasonPosters = mapSeasonPosters(appExtras, videoList)
+        seasonPosters = mapSeasonPosters(appExtras, videoList),
+        malScore = mapMalScore(appExtras)
     )
+}
+
+/** The "mal" entry of `app_extras.ratings`, normalised to a 0 to 10 scale. Never `imdbRating`. */
+private fun mapMalScore(appExtras: AppExtrasDto?): Double? {
+    val entry = appExtras?.ratings?.firstOrNull { it.source.equals("mal", ignoreCase = true) && it.value != null }
+        ?: return null
+    val scale = entry.scale?.takeIf { it > 0.0 } ?: 10.0
+    return entry.value!! / scale * 10.0
 }
 
 fun VideoDto.toDomain(episodeLabel: String = "Episode"): Video {

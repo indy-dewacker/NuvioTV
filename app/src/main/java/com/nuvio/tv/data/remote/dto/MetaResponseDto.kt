@@ -57,7 +57,15 @@ data class AppExtrasDto(
     @Json(name = "certificationLocal") val certificationLocal: String? = null,
     @Json(name = "certification") val certification: String? = null,
     @Json(name = "seasonPosters") val seasonPosters: Any? = null,
-    @Json(name = "seasonPosterByNumber") val seasonPosterByNumber: Any? = null
+    @Json(name = "seasonPosterByNumber") val seasonPosterByNumber: Any? = null,
+    @Json(name = "ratings") val ratings: List<AppExtrasRatingDto>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class AppExtrasRatingDto(
+    @Json(name = "source") val source: String? = null,
+    @Json(name = "value") val value: Double? = null,
+    @Json(name = "scale") val scale: Double? = null
 )
 
 @JsonClass(generateAdapter = true)

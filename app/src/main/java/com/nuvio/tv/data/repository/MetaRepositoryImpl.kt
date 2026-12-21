@@ -24,6 +24,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withTimeoutOrNull
@@ -539,6 +540,20 @@ class MetaRepositoryImpl @Inject constructor(
                 attemptedAddonNames = listOf(addon.displayName),
                 failures = listOf(buildMissingMetaFailure(addon))
             )))
+        }
+    }
+
+    override suspend fun getAioMetadataMeta(type: String, id: String): Meta? {
+        val requestedType = type.trim()
+        val inferredType = inferCanonicalType(requestedType, id)
+        val addon = installedAddonsOrEmpty().firstOrNull { addon ->
+            addon.name.contains("aiometadata", ignoreCase = true) &&
+                addon.supportsMetaId(id) &&
+                addon.supportedCandidateType(requestedType, inferredType) != null
+        } ?: return null
+        return when (val result = getMeta(addon.baseUrl, requestedType, id).first { it !is NetworkResult.Loading }) {
+            is NetworkResult.Success -> result.data
+            else -> null
         }
     }
 

@@ -23,6 +23,13 @@ interface MetaRepository {
         id: String
     ): Flow<NetworkResult<Meta>>
 
+    /**
+     * The AIOMetadata addon's meta for [id], or null when that addon is not installed or has
+     * no meta. Anime Details takes description, genres and score from it, whatever the
+     * install order.
+     */
+    suspend fun getAioMetadataMeta(type: String, id: String): Meta?
+
     suspend fun getEpisodeSchedule(type: String, id: String): EpisodeScheduleResult
 
     /**
