@@ -40,6 +40,9 @@
 # Keep all DTO classes used with Moshi/Retrofit
 -keep class com.nuvio.tv.data.remote.dto.** { *; }
 -keep class com.nuvio.tv.domain.model.** { *; }
+# Gson reads caches and settings by field name; R8 must not rename or strip them
+-keep class com.nuvio.tv.data.** { *; }
+-keepclassmembers class com.nuvio.tv.** { <fields>; }
 
 # ── Kotlin ─────────────────────────────────────────────────────────────────────
 -keepattributes *Annotation*
