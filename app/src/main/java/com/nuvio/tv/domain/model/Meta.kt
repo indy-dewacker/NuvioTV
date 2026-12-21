@@ -71,10 +71,11 @@ fun isAnimeContentId(id: String): Boolean {
 /**
  * For an anime title, description, genres and score come only from [aio] (the AIOMetadata meta,
  * MAL-sourced). A field AIOMetadata leaves empty stays empty: no other addon fills it.
- * Null [aio] (not installed, or no meta) leaves the meta as it is.
+ * Null [aio] (not installed, or no meta) keeps description and genres but drops any score, since a
+ * score from another addon is not the MAL one.
  */
 fun Meta.withAnimeFieldsFrom(aio: Meta?): Meta =
-    if (aio == null) this else copy(
+    if (aio == null) copy(malScore = null) else copy(
         description = aio.description?.takeIf { it.isNotBlank() },
         genres = aio.genres,
         malScore = aio.malScore

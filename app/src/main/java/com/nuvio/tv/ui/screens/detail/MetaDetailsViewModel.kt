@@ -623,7 +623,7 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private suspend fun applyLoadedMeta(loadedMeta: Meta) {
-        val meta = if (isAnimeContentId(itemId) || isAnimeContentId(loadedMeta.id)) {
+        val meta = if (isAnimeContentId(itemId)) {
             loadedMeta.withAnimeFieldsFrom(metaRepository.getAioMetadataMeta(itemType, itemId.trim()))
         } else {
             loadedMeta

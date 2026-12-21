@@ -34,9 +34,9 @@ class AnimeMetaOverlayTest {
     }
 
     @Test
-    fun `no aio meta leaves the meta as it is`() {
-        val original = meta("Crunchyroll text", listOf("Drama"))
-        assertEquals(original, original.withAnimeFieldsFrom(null))
+    fun `no aio meta keeps text but drops a score from another addon`() {
+        val original = meta("Crunchyroll text", listOf("Drama"), 7.5)
+        assertEquals(meta("Crunchyroll text", listOf("Drama")), original.withAnimeFieldsFrom(null))
     }
 
     @Test
