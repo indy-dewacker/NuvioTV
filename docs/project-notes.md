@@ -13,7 +13,12 @@
 - Parallel Gradle runs (one per worktree): add `-Pkotlin.compiler.execution.strategy=in-process`, or the Kotlin daemon runs out.
 - Build cache: Gradle user home (~/.gradle) is shared across worktrees; each worktree has its own `build/` and needs its own `local.properties`.
 - Dev build defaults (memory/time): `assembleDebug` builds one APK, `armeabi-v7a` only, no universal APK. Pick another ABI with `-Pnuvio.devAbi=x86_64` (emulator) or `-Pnuvio.devAbi=all` (every ABI plus universal). Unknown values fail the build. Tasks containing `release` or `bundle`, and CI, always build every ABI plus universal.
-- `gradle.properties`: heap stays `-Xmx6144m`, daemon idle timeout 60 s, build cache on, `org.gradle.workers.max=3`; `org.gradle.parallel` stays off on purpose. Run at most 2 concurrent builds across parallel worktrees: 5 at once stalled for 2+ hours on the shared build-cache lock (spec #24), while one alone took 3 to 4 minutes.
+- `gradle.properties`: heap stays `-Xmx6144m`, daemon idle timeout 60 s, build cache on, `org.gradle.workers.max=3`; `org.gradle.configuration-cache=true` (problems fail the build); `org.gradle.parallel` stays off on purpose (single app module, little to parallelise, and #24). Run at most 2 concurrent builds across parallel worktrees: 5 at once stalled for 2+ hours on the shared build-cache lock (spec #24), while one alone took 3 to 4 minutes.
+- Timings (#139, Windows, `-Pkotlin.compiler.execution.strategy=in-process`, JDK 17). Cold `./gradlew :app:assembleDebug` in a fresh worktree: 6m03. One-line Kotlin edit then `assembleDebug`: 5m25 (a one-line edit in `StreamAutoPlaySelector.kt` still recompiles most of the app). Second no-change `assembleDebug`: 35 s without the configuration cache entry, 3.7 s ("Configuration cache entry reused"). Full `testDebugUnitTest --rerun`: about 65 s with one fork.
+- `maxParallelForks` stays 1: with 4 forks the full suite took 55 s once but failed on the next run (`MpvStartupPauseTest`, an `UncaughtExceptionsBeforeTest` leak that passes alone). Flakes block it; file them separately.
+- Not re-measured: the two-worktrees-at-once case from #24 (configuration cache is per worktree, parallel stays off).
+- Changed tests only: `scripts/changed-tests.sh [base-ref]` maps changed `.kt` files to test classes `Foo`, `FooTest`, `FooTests` and runs just those (`DRY_RUN=1` prints the filter; no match prints a message and exits 0).
+- CI caches Gradle through `actions/setup-java` `cache: gradle`.
 - Before sideloading the default APK, confirm `adb shell getprop ro.product.cpu.abilist` includes `armeabi-v7a`.
 
 ## Conventions
