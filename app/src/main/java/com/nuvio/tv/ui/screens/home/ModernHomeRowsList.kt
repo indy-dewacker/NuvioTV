@@ -30,7 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
@@ -276,7 +276,14 @@ internal fun ModernHomeRowsList(
                 .padding(bottom = catalogBottomPadding)
                 .clipToBounds()
                 .focusRequester(contentFocusRequester)
-                .focusRestorer { focusRestorerRequester() }
+                .focusProperties {
+                    onEnter = {
+                        val target = focusRestorerRequester()
+                        if (target !== FocusRequester.Default) {
+                            target.requestFocus()
+                        }
+                    }
+                }
                 .onPreviewKeyEvent { event ->
                     val firstRowKey = carouselRows.list.firstOrNull()?.key
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
