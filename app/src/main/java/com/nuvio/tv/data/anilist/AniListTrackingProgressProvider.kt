@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.anilist
 
+import com.nuvio.tv.core.tracking.ListStatusLookup
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
@@ -74,6 +75,9 @@ class AniListTrackingProgressProvider(
     override val allProgress: Flow<List<WatchProgress>> = flowOf(emptyList())
 
     override val nextUpSeeds: Flow<List<WatchProgress>> = projection.map { it.nextUpSeeds }.loadOnStart()
+
+    /** The list status per catalog item; empty until a list is cached, and it never blocks. */
+    val listStatusLookup: Flow<ListStatusLookup> = projection.map { it.listStatusLookup }.loadOnStart()
 
     override val watchedMovieIds: Flow<Set<String>> = projection.map { it.watchedMovieIds }.loadOnStart()
 

@@ -263,6 +263,9 @@ open class MainActivity : ComponentActivity() {
     lateinit var libraryRepository: com.nuvio.tv.domain.repository.LibraryRepository
 
     @Inject
+    lateinit var aniListProgressProvider: com.nuvio.tv.data.anilist.AniListTrackingProgressProvider
+
+    @Inject
     lateinit var addonRepository: AddonRepository
 
     @Inject
@@ -537,8 +540,18 @@ open class MainActivity : ComponentActivity() {
                             if (showLibraryBadge) libraryRepository.membershipLookup else flowOf(noLibraryMembership)
                         }
                 }.collectAsState(initial = com.nuvio.tv.core.tracking.LibraryMembershipLookup { _, _ -> false })
+                @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+                val listStatusLookup = remember {
+                    layoutPreferenceDataStore.showLibraryBadge
+                        .distinctUntilChanged()
+                        .flatMapLatest { showLibraryBadge ->
+                            if (showLibraryBadge) aniListProgressProvider.listStatusLookup
+                            else flowOf(com.nuvio.tv.core.tracking.NoListStatusLookup)
+                        }
+                }.collectAsState(initial = com.nuvio.tv.core.tracking.NoListStatusLookup)
                 CompositionLocalProvider(
                     com.nuvio.tv.ui.components.LocalLibraryMembershipLookup provides libraryMembershipLookup,
+                    com.nuvio.tv.ui.components.LocalListStatusLookup provides listStatusLookup,
                     LocalDensity provides clampedFontScaleDensity,
                     LocalBringIntoViewSpec provides bringIntoViewSpec,
                     LocalFastHorizontalNavigationEnabled provides mainUiPrefs.fastHorizontalNavigationEnabled,
