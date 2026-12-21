@@ -245,8 +245,9 @@ fun ModernHomeContent(
             activeRowKey.value != null && activeItemIndex.intValue > 0
         }
     }
-    LaunchedEffect(targetFocusStore) {
-        snapshotFlow {
+    // The slots of the active card and of a focus request still waiting for its card.
+    val currentTargetSlots = remember {
+        {
             val activeKey = activeRowKey.value
             val activeSlot = if (activeKey != null) {
                 TargetFocusStore.slotKey(activeKey, activeItemIndex.intValue)
@@ -256,7 +257,10 @@ fun ModernHomeContent(
                 TargetFocusStore.slotKey(pendingKey, pendingRowFocusIndex.value ?: 0)
             } else null
             activeSlot to pendingSlot
-        }.collect { (activeSlot, pendingSlot) ->
+        }
+    }
+    LaunchedEffect(targetFocusStore) {
+        snapshotFlow(currentTargetSlots).collect { (activeSlot, pendingSlot) ->
             targetFocusStore.updateTargets(activeSlot, pendingSlot)
         }
     }
@@ -329,6 +333,7 @@ fun ModernHomeContent(
         // Runs when the rows change, not when focus does: reading focusedItemByRow observably here
         // would subscribe this whole composable to every focus move.
         Snapshot.withoutReadObservation {
+            var relocatedAny = false
             currentItemIdentitiesByRow.forEach { (rowKey, currentIdentities) ->
                 val storedIndex = focusedItemByRow[rowKey]
                 val relocatedIndex = findRelocatedItemIndex(
@@ -343,6 +348,16 @@ fun ModernHomeContent(
                     if (rowKey == activeRowKey.value) {
                         focusHolder.activeItemIndex = relocatedIndex
                         activeItemIndex.intValue = relocatedIndex
+                        // A focused card that only moves is not scrolled into view, so a card moving
+                        // to the front would stay partly behind the edge the row was scrolled past.
+                        rowListStates[rowKey]?.let { listState ->
+                            if (relocatedIndex < listState.firstVisibleItemIndex ||
+                                (relocatedIndex == listState.firstVisibleItemIndex &&
+                                    listState.firstVisibleItemScrollOffset > 0)
+                            ) {
+                                listState.requestScrollToItem(relocatedIndex)
+                            }
+                        }
                     }
                     // Focus restored on return can still be waiting for its card, as when playback
                     // returns to Home before Continue Watching moves the watched card to the front.
@@ -350,7 +365,15 @@ fun ModernHomeContent(
                         pendingRowFocusIndex.value = relocatedIndex
                         pendingRowFocusNonce.intValue++
                     }
+                    relocatedAny = true
                 }
+            }
+            // The cards are composed at their new places in this frame, but the store's flow only
+            // catches up after it. Until then the store still marks the old place, and the card that
+            // moved into it would take focus from the card that moved away.
+            if (relocatedAny) {
+                val (activeSlot, pendingSlot) = currentTargetSlots()
+                targetFocusStore.updateTargets(activeSlot, pendingSlot)
             }
         }
         itemIdentitySnapshot.byRow = currentItemIdentitiesByRow
