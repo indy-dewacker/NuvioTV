@@ -208,7 +208,6 @@
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Används som uppspelningsmotor på Android. Gränssnittet libmpv-android är licensierat under MIT-licensen. För mpv/libmpv och de medföljande inbyggda komponenterna gäller respektive projekts licensvillkor.</string>
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Användarupplevelse</string>
 
     <!-- SettingsScreen categories -->
 
@@ -216,7 +215,6 @@
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Innehåll och upptäckt</string>
     <string name="settings_content_discovery_addons_subtitle">Hantera tillägg, katalogordning och samlingar</string>
-    <string name="settings_integration">Integrationer</string>
     <string name="settings_playback">Uppspelning</string>
     <string name="settings_tracking_title">Visningshistorik och synkronisering</string>
     <string name="tracking_accounts_title">Konton</string>
@@ -1212,7 +1210,6 @@
     <string name="nav_series">Serier</string>
     <string name="nav_settings">Inställningar</string>
     <string name="action_select">Välj</string>
-    <string name="settings_rounded_ui">Rundat gränssnitt</string>
     <string name="cd_expand_sidebar">Expandera sidofält</string>
 
     <!-- Update flow errors -->

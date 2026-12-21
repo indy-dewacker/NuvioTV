@@ -284,10 +284,8 @@
     <string name="licenses_attributions_libmpv_body">ஆண்ட்ராய்டு இயக்க இயந்திரமாக பயன்படுத்தப்படுகிறது.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">பயன்பாட்டு முறை</string>
     <string name="settings_profiles">புரொஃபைல்கள்</string>
     <string name="settings_layout">அமைப்பு வடிவம்</string>
-    <string name="settings_integration">ஒருங்கிணைப்புகள்</string>
     <string name="settings_playback">இயக்கம்</string>
     <string name="settings_network">இணைய வேகம்</string>
     <string name="settings_network_subtitle">தாமதம் மற்றும் பதிவிறக்க ஆய்வு</string>
@@ -1109,7 +1107,6 @@
     <string name="nav_series">தொடர்கள்</string>
     <string name="nav_settings">அமைப்புகள்</string>
     <string name="action_select">தேர்ந்தெடு</string>
-    <string name="settings_rounded_ui">வட்டமான இடைமுகம்</string>
     <string name="cd_expand_sidebar">பக்கப்பட்டியை விரிவாக்கு</string>
 
     <string name="watchlist_added">பார்ப்புப் பட்டியலில் சேர்க்கப்பட்டது</string>

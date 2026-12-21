@@ -99,13 +99,13 @@ internal fun SettingsSectionLabel(
             text = text.uppercase(),
             style = MaterialTheme.typography.labelMedium,
             letterSpacing = 1.2.sp,
-            color = NuvioTheme.colors.TextTertiary
+            color = NuvioTheme.colors.TextSecondary
         )
         if (!description.isNullOrBlank()) {
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextTertiary
+                color = NuvioTheme.colors.TextSecondary
             )
         }
     }

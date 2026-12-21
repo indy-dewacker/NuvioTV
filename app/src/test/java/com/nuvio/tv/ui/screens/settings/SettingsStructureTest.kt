@@ -88,20 +88,6 @@ class SettingsStructureTest {
     }
 
     @Test
-    fun `integration sections are the hub plus the remaining integrations`() {
-        assertEquals(
-            listOf("Hub", "AnimeSkip"),
-            IntegrationSettingsSection.entries.map { it.name }
-        )
-    }
-
-    @Test
-    fun `hub focus lands on the first remaining integration when there is nothing to return to`() {
-        assertEquals(IntegrationSettingsSection.AnimeSkip, integrationHubEntryTarget(IntegrationSettingsSection.Hub))
-        assertEquals(IntegrationSettingsSection.AnimeSkip, integrationHubEntryTarget(IntegrationSettingsSection.AnimeSkip))
-    }
-
-    @Test
     fun `the autoplay source picker offers only all sources and installed addons`() {
         assertEquals(
             listOf(StreamAutoPlaySource.ALL_SOURCES, StreamAutoPlaySource.INSTALLED_ADDONS_ONLY),

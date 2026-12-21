@@ -347,12 +347,10 @@
     <string name="licenses_attributions_libmpv_body">Được dùng làm lõi trình phát Android. Phần mã cầu nối libmpv-android được cấp phép theo Giấy phép MIT; mpv/libmpv và các thành phần gốc đi kèm vẫn tuân theo các điều khoản cấp phép ban đầu.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Trải nghiệm</string>
     <string name="settings_profiles">Hồ sơ</string>
     <string name="settings_layout">Bố cục</string>
     <string name="settings_content_discovery">Nội dung &amp; Khám phá</string>
     <string name="settings_content_discovery_addons_subtitle">Quản lý tiện ích, thứ tự danh mục và bộ sưu tập</string>
-    <string name="settings_integration">Tích hợp</string>
     <string name="settings_playback">Phát lại</string>
     <string name="settings_tracking_title">Theo dõi</string>
     <string name="tracking_accounts_title">Tài khoản</string>
@@ -1629,7 +1627,6 @@
     <string name="nav_series">Loạt phim</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="action_select">Chọn</string>
-    <string name="settings_rounded_ui">Giao diện bo góc</string>
     <string name="cd_expand_sidebar">Mở rộng thanh bên</string>
 
     <!-- Account Screen -->

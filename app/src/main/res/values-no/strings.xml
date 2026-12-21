@@ -176,7 +176,6 @@
     <!-- SettingsScreen categories -->
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Oppsett</string>
-    <string name="settings_integration">Integrasjoner</string>
     <string name="settings_playback">Avspilling</string>
     <string name="settings_network">Nettverkshastighet</string>
     <string name="settings_network_subtitle">Ventetid og nedlastingsdiagnostikk</string>
@@ -741,7 +740,6 @@
     <string name="nav_library">Bibliotek</string>
     <string name="nav_addons">Tillegg</string>
     <string name="nav_settings">Innstillinger</string>
-    <string name="settings_rounded_ui">Avrundet brukergrensesnitt</string>
     <string name="cd_expand_sidebar">Utvid sidestolpe</string>
 
     <string name="watchlist_added">Lagt til ønskelisten</string>

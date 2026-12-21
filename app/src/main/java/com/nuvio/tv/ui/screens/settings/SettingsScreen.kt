@@ -99,15 +99,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.map
 import kotlin.math.roundToInt
 
-internal enum class IntegrationSettingsSection {
-    Hub,
-    AnimeSkip
-}
-
-/** The hub entry that takes focus: the section being returned from, else the first entry. */
-internal fun integrationHubEntryTarget(returnSection: IntegrationSettingsSection): IntegrationSettingsSection =
-    returnSection.takeIf { it != IntegrationSettingsSection.Hub } ?: IntegrationSettingsSection.AnimeSkip
-
 internal enum class SettingsSectionDestination {
     Inline,
     External
@@ -133,6 +124,7 @@ private const val SETTINGS_RAIL_FOCUS_RETRY_WINDOW_MS = 200L
  */
 private const val NO_RAIL_FALLBACK = -1L
 private const val SETTINGS_TAB_FOCUS_SELECT_DELAY_MS = 140L
+internal const val SETTINGS_PAGE_FOCUS_RETRY_FRAMES = 30
 private const val SETTINGS_DETAIL_ANIM_IN_DURATION_MS = 200
 private const val SETTINGS_DETAIL_ANIM_OUT_DURATION_MS = 180
 
@@ -153,15 +145,9 @@ private sealed interface ExperienceModeLoadState {
 private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec = when (category) {
     SettingsCategory.PROFILES -> SettingsSectionSpec(category, stringResource(R.string.settings_profiles), Icons.Default.People, destination = SettingsSectionDestination.Inline)
     SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.appearance_title), Icons.Default.Palette, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_playback), Icons.Rounded.PlayArrow, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.INTEGRATION -> SettingsSectionSpec(category, stringResource(R.string.settings_integration), Icons.Default.Link, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_watching), Icons.Rounded.PlayArrow, destination = SettingsSectionDestination.Inline)
     SettingsCategory.TRACKING -> SettingsSectionSpec(category, stringResource(R.string.settings_tracking_title), Icons.Default.Sync, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ADVANCED -> SettingsSectionSpec(category, stringResource(R.string.settings_advanced), Icons.Default.Build, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.ABOUT -> SettingsSectionSpec(category, stringResource(R.string.about_title), Icons.Default.Info, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.DEBUG -> SettingsSectionSpec(category, stringResource(R.string.settings_debug), Icons.Default.BugReport, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune, destination = SettingsSectionDestination.Inline)
 }
 
 @Composable
@@ -213,24 +199,9 @@ fun SettingsScreen(
         visibleSections.associate { it.category to FocusRequester() }
     }
     val contentFocusRequesters = remember {
-        mapOf(
-            SettingsCategory.APPEARANCE to FocusRequester(),
-            SettingsCategory.EXPERIENCE to FocusRequester(),
-            SettingsCategory.PROFILES to FocusRequester(),
-            SettingsCategory.LAYOUT to FocusRequester(),
-            SettingsCategory.CONTENT_DISCOVERY to FocusRequester(),
-            SettingsCategory.INTEGRATION to FocusRequester(),
-            SettingsCategory.TRACKING to FocusRequester(),
-            SettingsCategory.PLAYBACK to FocusRequester(),
-            SettingsCategory.ADVANCED to FocusRequester(),
-            SettingsCategory.ABOUT to FocusRequester()
-        )
+        SettingsCategory.entries.associateWith { FocusRequester() }
     }
     val railContainerFocusRequester = remember { FocusRequester() }
-    val integrationHubFocusRequester = remember { FocusRequester() }
-    val integrationAnimeSkipFocusRequester = remember { FocusRequester() }
-    var integrationSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
-    var integrationHubReturnSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
     var pendingContentFocusCategory by remember { mutableStateOf<SettingsCategory?>(null) }
     var pendingContentFocusRequestId by remember { mutableLongStateOf(0L) }
     // Saveable so it survives a trip out to one of the screens a category opens. The pane bounces
@@ -420,10 +391,6 @@ fun SettingsScreen(
                     // return aims at the options of a category that was never opened.
                     allowDetailAutofocus = false
                 } else {
-                    if (section.category == SettingsCategory.INTEGRATION) {
-                        integrationSection = IntegrationSettingsSection.Hub
-                        integrationHubReturnSection = IntegrationSettingsSection.Hub
-                    }
                     allowDetailAutofocus = true
                     selectedCategory = section.category
                     pendingContentFocusCategory = section.category
@@ -435,10 +402,6 @@ fun SettingsScreen(
             var lastRailFocusChangeMs by remember { mutableLongStateOf(0L) }
             val selectFocusedTab: (SettingsCategory) -> Unit = { category ->
                 if (selectedCategory != category) {
-                    if (category == SettingsCategory.INTEGRATION) {
-                        integrationSection = IntegrationSettingsSection.Hub
-                        integrationHubReturnSection = IntegrationSettingsSection.Hub
-                    }
                     allowDetailAutofocus = false
                     selectedCategory = category
                 }
@@ -628,16 +591,7 @@ fun SettingsScreen(
                                 allowDetailAutofocus = allowDetailAutofocus,
                                 contentFocusRequesters = contentFocusRequesters,
                                 experienceModeViewModel = experienceModeViewModel,
-                                integrationSection = integrationSection,
-                                onSelectIntegrationSection = { section ->
-                                    if (section != IntegrationSettingsSection.Hub) {
-                                        integrationHubReturnSection = section
-                                    }
-                                    integrationSection = section
-                                },
-                                integrationHubReturnSection = integrationHubReturnSection,
-                                integrationHubFocusRequester = integrationHubFocusRequester,
-                                integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
+                                isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
                                 onNavigateToManageProfiles = onNavigateToManageProfiles,
                                 onNavigateToAddons = onNavigateToAddons,
                                 onNavigateToLicensesAttributions = onNavigateToLicensesAttributions
@@ -781,16 +735,7 @@ fun SettingsScreen(
                         allowDetailAutofocus = allowDetailAutofocus,
                         contentFocusRequesters = contentFocusRequesters,
                         experienceModeViewModel = experienceModeViewModel,
-                        integrationSection = integrationSection,
-                        onSelectIntegrationSection = { section ->
-                            if (section != IntegrationSettingsSection.Hub) {
-                                integrationHubReturnSection = section
-                            }
-                            integrationSection = section
-                        },
-                        integrationHubReturnSection = integrationHubReturnSection,
-                        integrationHubFocusRequester = integrationHubFocusRequester,
-                        integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
+                                isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
                         onNavigateToManageProfiles = onNavigateToManageProfiles,
                         onNavigateToAddons = onNavigateToAddons,
                         onNavigateToLicensesAttributions = onNavigateToLicensesAttributions
@@ -806,123 +751,104 @@ fun SettingsScreen(
 private fun SettingsDetailPane(
     selectedCategory: SettingsCategory,
     isEssentialMode: Boolean,
+    isDebugBuild: Boolean,
     allowDetailAutofocus: Boolean,
     contentFocusRequesters: Map<SettingsCategory, FocusRequester>,
     experienceModeViewModel: ExperienceModeSettingsViewModel,
-    integrationSection: IntegrationSettingsSection,
-    onSelectIntegrationSection: (IntegrationSettingsSection) -> Unit,
-    integrationHubReturnSection: IntegrationSettingsSection,
-    integrationHubFocusRequester: FocusRequester,
-    integrationAnimeSkipFocusRequester: FocusRequester,
     onNavigateToManageProfiles: () -> Unit,
     onNavigateToAddons: () -> Unit,
     onNavigateToLicensesAttributions: () -> Unit
 ) {
+    val focusRequester = if (allowDetailAutofocus) contentFocusRequesters[selectedCategory] else null
+    val pages = settingsPages(selectedCategory, isEssentialMode, isDebugBuild)
     when (selectedCategory) {
-        SettingsCategory.EXPERIENCE -> EssentialAdvancedSettingsContent(
-            experienceModeViewModel = experienceModeViewModel,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.EXPERIENCE]
-            } else {
-                null
-            }
-        )
         SettingsCategory.PROFILES -> ProfileSettingsContent(
             onManageProfiles = onNavigateToManageProfiles,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.PROFILES]
-            } else {
-                null
-            }
+            initialFocusRequester = focusRequester
         )
-        SettingsCategory.APPEARANCE -> ThemeSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.APPEARANCE]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.LAYOUT -> LayoutSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.LAYOUT]
-            } else {
-                null
-            },
-            essentialMode = isEssentialMode
-        )
-        SettingsCategory.PLAYBACK -> if (isEssentialMode) {
-            EssentialPlaybackSettingsContent(
-                initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.PLAYBACK]
+        SettingsCategory.TRACKING -> TrackingPane(initialFocusRequester = focusRequester)
+        SettingsCategory.APPEARANCE,
+        SettingsCategory.PLAYBACK,
+        SettingsCategory.ADVANCED -> SettingsPageList(
+            category = selectedCategory,
+            pages = pages,
+            initialFocusRequester = focusRequester
+        ) { page, pageFocusRequester ->
+            when (page) {
+                SettingsPage.THEME -> ThemeSettingsContent(initialFocusRequester = pageFocusRequester)
+                SettingsPage.LAYOUT -> LayoutSettingsContent(
+                    initialFocusRequester = pageFocusRequester,
+                    essentialMode = isEssentialMode
+                )
+                SettingsPage.PLAYBACK -> if (isEssentialMode) {
+                    EssentialPlaybackSettingsContent(initialFocusRequester = pageFocusRequester)
                 } else {
-                    null
+                    PlaybackSettingsContent(initialFocusRequester = pageFocusRequester)
                 }
-            )
-        } else {
-            PlaybackSettingsContent(
-                initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.PLAYBACK]
+                SettingsPage.CONTENT_DISCOVERY -> ContentDiscoverySettingsContent(
+                    onNavigateToAddons = onNavigateToAddons,
+                    initialFocusRequester = pageFocusRequester
+                )
+                SettingsPage.ADVANCED -> if (isEssentialMode) {
+                    EssentialAdvancedSettingsContent(
+                        experienceModeViewModel = experienceModeViewModel,
+                        initialFocusRequester = pageFocusRequester
+                    )
                 } else {
-                    null
+                    AdvancedSettingsContent(
+                        initialFocusRequester = pageFocusRequester,
+                        experienceModeViewModel = experienceModeViewModel
+                    )
                 }
-            )
+                SettingsPage.ABOUT -> AboutSettingsContent(
+                    onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
+                    initialFocusRequester = pageFocusRequester
+                )
+                SettingsPage.DEBUG -> DebugSettingsContent()
+                SettingsPage.ANIME_SKIP -> Unit
+            }
         }
-        SettingsCategory.ADVANCED -> if (isEssentialMode) {
-            EssentialAdvancedSettingsContent(
-                experienceModeViewModel = experienceModeViewModel,
-                initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.ADVANCED]
-                } else {
-                    null
+    }
+}
+
+/** AniList first, with Anime Skip one row below it that opens in place. */
+@Composable
+private fun TrackingPane(initialFocusRequester: FocusRequester?) {
+    var animeSkipOpen by rememberSaveable { mutableStateOf(false) }
+    val animeSkipRowRequester = remember { FocusRequester() }
+    val animeSkipRequester = remember { FocusRequester() }
+    var returningFromAnimeSkip by remember { mutableStateOf(false) }
+
+    BackHandler(enabled = animeSkipOpen) {
+        animeSkipOpen = false
+        returningFromAnimeSkip = true
+    }
+    LaunchedEffect(animeSkipOpen, returningFromAnimeSkip) {
+        if (animeSkipOpen) {
+            repeat(SETTINGS_PAGE_FOCUS_RETRY_FRAMES) {
+                if (runCatching { animeSkipRequester.requestFocus() }.getOrDefault(false)) return@LaunchedEffect
+                withFrameNanos { }
+            }
+        } else if (returningFromAnimeSkip) {
+            repeat(SETTINGS_PAGE_FOCUS_RETRY_FRAMES) {
+                if (runCatching { animeSkipRowRequester.requestFocus() }.getOrDefault(false)) {
+                    returningFromAnimeSkip = false
+                    return@LaunchedEffect
                 }
-            )
-        } else {
-            AdvancedSettingsContent(
-                initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.ADVANCED]
-                } else {
-                    null
-                },
-                experienceModeViewModel = experienceModeViewModel
-            )
+                withFrameNanos { }
+            }
+            returningFromAnimeSkip = false
         }
-        SettingsCategory.INTEGRATION -> IntegrationSettingsContent(
-            selectedSection = integrationSection,
-            onSelectSection = onSelectIntegrationSection,
-            hubReturnSection = integrationHubReturnSection,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.INTEGRATION]
-            } else {
-                null
-            },
-            hubFocusRequester = integrationHubFocusRequester,
-            animeSkipFocusRequester = integrationAnimeSkipFocusRequester,
-            autoFocusEnabled = allowDetailAutofocus
+    }
+
+    if (animeSkipOpen) {
+        AnimeSkipSettingsContent(initialFocusRequester = animeSkipRequester)
+    } else {
+        TrackingSettingsContent(
+            initialFocusRequester = initialFocusRequester,
+            onAnimeSkipClick = { animeSkipOpen = true },
+            animeSkipFocusRequester = animeSkipRowRequester
         )
-        SettingsCategory.ABOUT -> AboutSettingsContent(
-            onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.ABOUT]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.CONTENT_DISCOVERY -> ContentDiscoverySettingsContent(
-            onNavigateToAddons = onNavigateToAddons,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.CONTENT_DISCOVERY]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.TRACKING -> TrackingSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.TRACKING]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.DEBUG -> DebugSettingsContent()
     }
 }
 
@@ -962,85 +888,6 @@ private fun EssentialAdvancedSettingsContent(
             onConfirm = { experienceModeViewModel.setMode(ExperienceMode.ADVANCED) },
             onDismiss = { showConfirmation = false }
         )
-    }
-}
-
-@Composable
-private fun IntegrationSettingsContent(
-    selectedSection: IntegrationSettingsSection,
-    onSelectSection: (IntegrationSettingsSection) -> Unit,
-    hubReturnSection: IntegrationSettingsSection,
-    initialFocusRequester: FocusRequester?,
-    hubFocusRequester: FocusRequester,
-    animeSkipFocusRequester: FocusRequester,
-    autoFocusEnabled: Boolean
-) {
-    BackHandler(enabled = selectedSection != IntegrationSettingsSection.Hub) {
-        onSelectSection(IntegrationSettingsSection.Hub)
-    }
-    val hubEntryFocusRequester = when (hubReturnSection) {
-        IntegrationSettingsSection.Hub ->
-            initialFocusRequester ?: hubFocusRequester
-        IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
-    }
-    val hubEntryTargetSection = integrationHubEntryTarget(hubReturnSection)
-
-    LaunchedEffect(selectedSection, autoFocusEnabled) {
-        if (!autoFocusEnabled) return@LaunchedEffect
-        val requester = when (selectedSection) {
-            IntegrationSettingsSection.Hub -> hubEntryFocusRequester
-            IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
-        }
-        runCatching { requester.requestFocus() }
-    }
-
-    when (selectedSection) {
-        IntegrationSettingsSection.Hub -> {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                SettingsDetailHeader(
-                    title = stringResource(R.string.settings_integrations_section),
-                    subtitle = stringResource(R.string.settings_integrations_section_subtitle)
-                )
-
-                SettingsGroupCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                ) {
-                    val integrationHubState = rememberLazyListState()
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        LazyColumn(
-                            state = integrationHubState,
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            item(key = "integration_hub_animeskip") {
-                                SettingsActionRow(
-                                    title = "Anime-Skip",
-                                    subtitle = stringResource(R.string.settings_animeskip_subtitle),
-                                    leadingIcon = Icons.Default.FastForward,
-                                    onClick = { onSelectSection(IntegrationSettingsSection.AnimeSkip) },
-                                    modifier = if (hubEntryTargetSection == IntegrationSettingsSection.AnimeSkip) {
-                                        Modifier.focusRequester(hubEntryFocusRequester)
-                                    } else {
-                                        Modifier
-                                    }
-                                )
-                            }
-                        }
-                        SettingsVerticalScrollIndicators(state = integrationHubState)
-                    }
-                }
-            }
-        }
-
-        IntegrationSettingsSection.AnimeSkip -> {
-            AnimeSkipSettingsContent(
-                initialFocusRequester = animeSkipFocusRequester
-            )
-        }
     }
 }
 

@@ -292,10 +292,8 @@
     <string name="licenses_attributions_libmpv_body">Використовується як рушій відтворення Android. Обгортка libmpv-android ліцензована під MIT; mpv/libmpv та вбудовані нативні компоненти зберігають умови своїх ліцензій.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Режим роботи</string>
     <string name="settings_profiles">Профілі</string>
     <string name="settings_layout">Інтерфейс</string>
-    <string name="settings_integration">Інтеграції</string>
     <string name="settings_playback">Відтворення</string>
     <string name="settings_network">Швидкість мережі</string>
     <string name="settings_network_subtitle">Діагностика затримки та швидкості завантаження</string>
@@ -1181,7 +1179,6 @@
     <string name="nav_series">Серіали</string>
     <string name="nav_settings">Налаштування</string>
     <string name="action_select">Вибрати</string>
-    <string name="settings_rounded_ui">Заокруглений інтерфейс</string>
     <string name="cd_expand_sidebar">Розгорнути бічну панель</string>
 
     <!-- Account Screen -->

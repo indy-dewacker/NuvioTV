@@ -332,12 +332,10 @@
     <string name="licenses_attributions_libmpv_body">Използва се като енджин за възпроизвеждане в Android. Обвивката libmpv-android е лицензирана под лиценза MIT; mpv/libmpv и включените в пакета нативни компоненти запазват своите лицензионни условия.</string>
 
 <!-- SettingsScreen categories -->
-    <string name="settings_experience">Изживяване</string>
     <string name="settings_profiles">Профили</string>
     <string name="settings_layout">Оформление</string>
     <string name="settings_content_discovery">Съдържание и откриване</string>
     <string name="settings_content_discovery_addons_subtitle">Управление на добавки, подреждане в каталога и колекции</string>
-    <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Възпроизвеждане</string>
     <string name="settings_tracking_title">Проследяване</string>
     <string name="tracking_accounts_title">Профили</string>
@@ -1463,7 +1461,6 @@
     <string name="nav_series">Серия</string>
     <string name="nav_settings">Настройки</string>
     <string name="action_select">Избери</string>
-    <string name="settings_rounded_ui">Заоблен потребителски интерфейс</string>
     <string name="cd_expand_sidebar">Разгъване на страничната лента</string>
     
 <!-- Update flow errors --> 

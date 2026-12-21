@@ -301,12 +301,10 @@
     <string name="licenses_attributions_libmpv_body">Používá se jako přehrávací engine Android. Obal libmpv-android je licencován pod MIT licencí; mpv/libmpv a přibalené nativní komponenty si ponechávají své upstream licenční podmínky.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Zkušenost</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozvržení</string>
     <string name="settings_content_discovery">Obsah a objevování</string>
     <string name="settings_content_discovery_addons_subtitle">Spravovat doplňky, pořadí katalogů a kolekce</string>
-    <string name="settings_integration">Integrace</string>
     <string name="settings_playback">Přehrávání</string>
     <string name="settings_network">Rychlost sítě</string>
     <string name="settings_network_subtitle">Diagnostika latence a stahování</string>
@@ -1257,7 +1255,6 @@
     <string name="nav_series">Seriály</string>
     <string name="nav_settings">Nastavení</string>
     <string name="action_select">Vybrat</string>
-    <string name="settings_rounded_ui">Zakulacené UI</string>
     <string name="cd_expand_sidebar">Rozbalit postranní panel</string>
 
     <!-- Account Screen -->

@@ -321,13 +321,6 @@ internal fun SettingsBrandPanel(
         )
 
         Spacer(modifier = Modifier.weight(1f))
-
-        Text(
-            text = stringResource(R.string.settings_rounded_ui),
-            style = MaterialTheme.typography.labelMedium,
-            letterSpacing = 1.2.sp,
-            color = subtitleColor
-        )
     }
 }
 
@@ -624,7 +617,7 @@ internal fun SettingsDetailHeader(
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextTertiary
+                color = NuvioTheme.colors.TextSecondary
             )
         }
         SettingsUiStyle.HORIZON -> Column(
@@ -681,7 +674,7 @@ internal fun SettingsGroupCard(
                     text = title.uppercase(),
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 1.2.sp,
-                    color = NuvioTheme.colors.TextTertiary,
+                    color = NuvioTheme.colors.TextSecondary,
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
                 )
             }
@@ -689,7 +682,7 @@ internal fun SettingsGroupCard(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextTertiary.copy(alpha = 0.8f),
+                    color = NuvioTheme.colors.TextSecondary,
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
                 )
             }

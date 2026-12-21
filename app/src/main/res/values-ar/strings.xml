@@ -330,10 +330,8 @@
     <string name="licenses_attributions_libmpv_body">يُستخدم كمحرك تشغيل على Android. غلاف libmpv-android مرخّص بموجب رخصة MIT؛ بينما تحتفظ mpv/libmpv والمكونات الأصلية المضمّنة بشروط ترخيصها الأصلية.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">مستوى الإعدادات</string>
     <string name="settings_profiles">الملفات الشخصية</string>
     <string name="settings_layout">التخطيط</string>
-    <string name="settings_integration">الخدمات المرتبطة</string>
     <string name="settings_playback">التشغيل</string>
     <string name="settings_network">سرعة الشبكة</string>
     <string name="settings_network_subtitle">تشخيصات زمن الوصول وسرعة التنزيل</string>
@@ -1499,7 +1497,6 @@
     <string name="nav_series">مسلسلات</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="action_select">اختيار</string>
-    <string name="settings_rounded_ui">واجهة مستديرة</string>
     <string name="cd_expand_sidebar">توسيع الشريط الجانبي</string>
 
     <!-- Search -->

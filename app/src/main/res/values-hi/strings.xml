@@ -171,7 +171,6 @@
     <!-- SettingsScreen categories -->
     <string name="settings_profiles">प्रोफाइल</string>
     <string name="settings_layout">लेआउट</string>
-    <string name="settings_integration">इंटीग्रेशन</string>
     <string name="settings_playback">प्लेबैक</string>
     <string name="settings_debug">डीबग</string>
     <string name="settings_integrations_section">इंटीग्रेशन</string>
@@ -684,7 +683,6 @@
     <string name="nav_library">लाइब्रेरी</string>
     <string name="nav_addons">ऐडऑन</string>
     <string name="nav_settings">सेटिंग्स</string>
-    <string name="settings_rounded_ui">राउंडेड UI</string>
     <string name="cd_expand_sidebar">साइडबार विस्तार करें</string>
 
     <string name="playback_player_auto">ऑटो (सामग्री के लिए सर्वश्रेष्ठ)</string>

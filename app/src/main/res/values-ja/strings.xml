@@ -333,12 +333,10 @@
     <string name="licenses_attributions_libmpv_body">Android再生エンジンとして使用。libmpv-androidラッパーはMITライセンス、mpv/libmpvとバンドルされたネイティブコンポーネントはそれぞれのアップストリームライセンス条項を保持します。</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">エクスペリエンス</string>
     <string name="settings_profiles">プロフィール</string>
     <string name="settings_layout">レイアウト</string>
     <string name="settings_content_discovery">コンテンツ &amp; ディスカバー</string>
     <string name="settings_content_discovery_addons_subtitle">アドオン、カタログ順序、コレクションを管理</string>
-    <string name="settings_integration">連携</string>
     <string name="settings_playback">再生</string>
     <string name="settings_tracking_title">トラッキング</string>
     <string name="tracking_accounts_title">アカウント</string>
@@ -1492,7 +1490,6 @@
     <string name="nav_series">シリーズ</string>
     <string name="nav_settings">設定</string>
     <string name="action_select">選択</string>
-    <string name="settings_rounded_ui">丸みのあるUI</string>
     <string name="cd_expand_sidebar">サイドバーを展開</string>
 
     <!-- Account Screen -->
