@@ -2193,4 +2193,5 @@
         <item quantity="other">%d clips</item>
     </plurals>
 
+    <string name="home_empty_no_sources_title">Geen inhoudsbronnen</string>
 </resources>

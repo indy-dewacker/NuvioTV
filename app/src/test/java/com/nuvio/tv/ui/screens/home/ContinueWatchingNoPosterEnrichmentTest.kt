@@ -165,7 +165,6 @@ class ContinueWatchingNoPosterEnrichmentTest {
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
             tvRecommendationManager = mockk(relaxed = true),
-            serverCatalog = mockk(relaxed = true),
             calendarRepository = calendarRepository,
         )
         viewModel.startupGracePeriodActive = false

@@ -8,10 +8,21 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.net.ServerSocket
+import java.net.Socket
 import java.nio.ByteBuffer
 import kotlin.concurrent.thread
 
 class LocalhostZeroCopyDataSourceTest {
+
+    // Read the request headers before responding. Closing a socket with unread
+    // request data makes the OS send an RST, which can fail the client's read.
+    private fun consumeRequestHeaders(client: Socket) {
+        val reader = client.getInputStream().bufferedReader()
+        while (true) {
+            val line = reader.readLine()
+            if (line.isNullOrEmpty()) break
+        }
+    }
 
     @Test
     fun testOpenAndReadZeroCopy() {
@@ -27,11 +38,7 @@ class LocalhostZeroCopyDataSourceTest {
         thread {
             try {
                 val client = serverSocket.accept()
-                val reader = client.getInputStream().bufferedReader()
-                while (true) {
-                    val line = reader.readLine()
-                    if (line.isNullOrEmpty()) break
-                }
+                consumeRequestHeaders(client)
                 val out = client.getOutputStream()
                 out.write(responseHeaders.toByteArray())
                 out.write(expectedData.toByteArray())
@@ -87,11 +94,7 @@ class LocalhostZeroCopyDataSourceTest {
         thread {
             try {
                 val client = serverSocket.accept()
-                val reader = client.getInputStream().bufferedReader()
-                while (true) {
-                    val line = reader.readLine()
-                    if (line.isNullOrEmpty()) break
-                }
+                consumeRequestHeaders(client)
                 val out = client.getOutputStream()
                 out.write(responseHeaders.toByteArray())
                 out.write(expectedData.toByteArray())
@@ -145,6 +148,7 @@ class LocalhostZeroCopyDataSourceTest {
         thread {
             try {
                 val client = serverSocket.accept()
+                consumeRequestHeaders(client)
                 val out = client.getOutputStream()
                 val fullPayload = responseHeaders.toByteArray() + expectedData.toByteArray()
                 out.write(fullPayload)
@@ -196,6 +200,7 @@ class LocalhostZeroCopyDataSourceTest {
         thread {
             try {
                 val client = serverSocket.accept()
+                consumeRequestHeaders(client)
                 val out = client.getOutputStream()
                 out.write(responseHeaders.toByteArray())
                 out.flush()

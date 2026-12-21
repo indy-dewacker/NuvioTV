@@ -2162,4 +2162,5 @@
     <string name="layout_hide_calendar_sub">Odstrániť kalendár z bočného panela.</string>
     <string name="layout_show_premieres_in_cw">Zobrazovať premiéry v sekcii Pokračovať v sledovaní</string>
     <string name="layout_show_premieres_in_cw_sub">Zobrazí prvú epizódu nových seriálov z vašej knižnice v sekcii Pokračovať v sledovaní.</string>
+    <string name="home_empty_no_sources_title">Žiadne zdroje obsahu</string>
 </resources>

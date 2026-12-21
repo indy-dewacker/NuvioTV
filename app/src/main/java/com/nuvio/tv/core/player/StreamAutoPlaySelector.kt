@@ -33,7 +33,6 @@ object StreamAutoPlaySelector {
         // External URL streams (e.g. error pages, web links) are not playable,
         // except nuvioanime:// links, which open a page inside Nuvio.
         if (stream.isExternal()) return stream.externalUrl?.startsWith("nuvioanime://", ignoreCase = true) == true
-        if (stream.serverTarget != null) return true
         // Streams with a direct URL are always playable regardless of debrid cache status.
         if (stream.getStreamUrl() != null) return true
         // A stream with only a YouTube id opens the watch page, an external link.
@@ -74,10 +73,10 @@ object StreamAutoPlaySelector {
         val sourceScopedStreams = when (source) {
             StreamAutoPlaySource.ALL_SOURCES -> streams
             StreamAutoPlaySource.INSTALLED_ADDONS_ONLY ->
-                streams.filter { it.serverTarget != null || isAddonStream(it) }
+                streams.filter { isAddonStream(it) }
         }
         val candidateStreams = sourceScopedStreams.filter { stream ->
-            stream.serverTarget != null || !isAddonStream(stream) ||
+            !isAddonStream(stream) ||
                 selectedAddons.isEmpty() || stream.addonName in selectedAddons
         }
         // Binge group matching takes priority over mode and source filters — even in MANUAL mode,

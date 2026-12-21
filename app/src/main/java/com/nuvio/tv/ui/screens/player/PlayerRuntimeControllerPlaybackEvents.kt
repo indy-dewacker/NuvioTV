@@ -21,7 +21,6 @@ import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.core.tracking.scrobbleDiagnosticIdentity
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.NightMode
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.data.repository.PlaybackIssueErrorInput
 import com.nuvio.tv.data.repository.PlaybackIssuePlaybackSettingsInput
 import com.nuvio.tv.data.repository.PlaybackIssueReportInput
@@ -466,7 +465,6 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                         handleNaturalPlaybackEnded()
                     }
                 }
-                reportServerPlayback()
                 delay(500)
                 continue
             }
@@ -525,7 +523,6 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                     }
                 }
             }
-            reportServerPlayback()
             delay(500)
         }
     }
@@ -1035,13 +1032,11 @@ internal fun PlayerRuntimeController.refreshScrobbleItem() {
 }
 
 internal fun PlayerRuntimeController.buildScrobbleItem(): TrackingMediaReference? {
-    val rawContentId = contentId ?: return null
-    val isServerItem = ServerItemRef.isServerId(rawContentId)
-    val parentMetaId = if (isServerItem) serverImdbId(rawContentId) ?: return null else rawContentId
+    val parentMetaId = contentId ?: return null
     val reference = buildTrackingMediaReference(
         contentType = contentType ?: "movie",
         parentMetaId = parentMetaId,
-        videoId = currentVideoId.takeUnless { isServerItem },
+        videoId = currentVideoId,
         title = contentName ?: title,
         releaseInfo = year,
         seasonNumber = currentSeason,
@@ -1737,12 +1732,8 @@ fun PlayerRuntimeController.onEvent(
                 stage = "event-select-audio",
                 message = "index=${event.index}"
             )
-            if (_uiState.value.serverAudioTracks.isNotEmpty()) {
-                selectServerAudio(event.index)
-            } else {
-                rememberAudioSelection(event.index)
-                selectAudioTrack(event.index)
-            }
+            rememberAudioSelection(event.index)
+            selectAudioTrack(event.index)
             _uiState.update {
                 it.copy(
                     showAudioOverlay = false,
@@ -2404,8 +2395,7 @@ internal fun PlayerRuntimeController.buildStreamInfoData(): StreamInfoData {
             com.nuvio.tv.data.local.InternalPlayerEngine.EXOPLAYER -> context.getString(R.string.playback_engine_exoplayer)
             com.nuvio.tv.data.local.InternalPlayerEngine.MVP_PLAYER -> context.getString(R.string.playback_engine_mvplayer)
             com.nuvio.tv.data.local.InternalPlayerEngine.AUTO -> null
-        },
-        serverPlayback = serverPlaybackSummary()
+        }
     )
 }
 

@@ -88,8 +88,7 @@ class MetaRepositoryAddonCacheTest {
         return MetaRepositoryImpl(
             context = context,
             api = api,
-            addonRepository = addonRepository,
-            serverCatalog = mockk(relaxed = true)
+            addonRepository = addonRepository
         )
     }
 

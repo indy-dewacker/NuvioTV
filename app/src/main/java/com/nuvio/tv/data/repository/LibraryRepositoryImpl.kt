@@ -5,7 +5,6 @@ import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.LibraryMembershipLookup
 import com.nuvio.tv.data.local.LibraryPreferences
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.model.LibraryEntry
 import com.nuvio.tv.domain.model.LibraryEntryInput
@@ -142,6 +141,3 @@ class LibraryRepositoryImpl @Inject constructor(
         }
     }
 }
-
-private val LibraryEntryInput.isServerItem: Boolean
-    get() = ServerItemRef.isServerId(itemId)

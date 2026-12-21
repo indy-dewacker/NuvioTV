@@ -20,6 +20,18 @@ class TrackingMediaTest {
     }
 
     @Test
+    fun `a removed srv1 server id yields no external id and no AniList identity`() {
+        assertFalse(parseTrackingExternalIds("srv1:plex-conn:42").hasAny)
+        val reference = buildTrackingMediaReference(
+            contentType = "movie",
+            parentMetaId = "srv1:plex-conn:42",
+            videoId = "srv1:plex-conn:42"
+        )
+        assertFalse(reference.ids.hasAny)
+        assertFalse(reference.hasResolvableIdentity)
+    }
+
+    @Test
     fun `identity merge and media classification preserve anime ids`() {
         val ids = TrackingExternalIds(imdb = "tt2560140")
             .mergeMissing(TrackingExternalIds(tmdb = 1429, mal = 16498))
