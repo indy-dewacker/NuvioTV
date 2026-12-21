@@ -15,6 +15,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.net.ServerSocket
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
 
 class DefaultDataSourceRoutingTest {
@@ -52,11 +53,20 @@ class DefaultDataSourceRoutingTest {
                 "Connection: close\r\n" +
                 "\r\n"
 
-        var connectionAccepted = false
+        val connectionAccepted = AtomicBoolean(false)
         val serverThread = thread {
             try {
                 val client = serverSocket.accept()
-                connectionAccepted = true
+                connectionAccepted.set(true)
+                // Consume the request headers first: closing with unread data sends a TCP RST,
+                // which can make the client lose the response.
+                val input = client.getInputStream()
+                var tail = 0
+                while (tail != 0x0D0A0D0A) {
+                    val b = input.read()
+                    if (b < 0) break
+                    tail = (tail shl 8) or b
+                }
                 val out = client.getOutputStream()
                 out.write(responseHeaders.toByteArray())
                 out.flush()
@@ -90,7 +100,7 @@ class DefaultDataSourceRoutingTest {
             // If it routed to LocalhostZeroCopyDataSource, it connected to the socket
             // and parsed Content-Length from headers.
             assertEquals(expectedDataLength, openedLength)
-            assertTrue(connectionAccepted)
+            assertTrue(connectionAccepted.get())
         } finally {
             defaultDataSource.close()
             serverSocket.close()
