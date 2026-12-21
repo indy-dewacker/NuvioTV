@@ -156,8 +156,30 @@ internal data class ModernHeroSceneState(
     val heroBackdrop: String?,
     val preview: HeroPreview?,
     val enrichmentActive: Boolean,
-    val fullScreenBackdrop: Boolean
+    val fullScreenBackdrop: Boolean,
+    val previewFinal: Boolean = false
 )
+
+private fun ModernHeroSceneState.hasPreview(): Boolean =
+    previewFinal || preview?.title?.isNotBlank() == true
+
+internal fun nextStableHeroSceneState(
+    currentLive: ModernHeroSceneState,
+    stable: ModernHeroSceneState?,
+    isScrolling: Boolean,
+    isRapidNav: Boolean
+): ModernHeroSceneState? {
+    val stableHasPreview = stable?.hasPreview() == true
+    val liveHasPreview = currentLive.hasPreview()
+    if (isRapidNav || currentLive.enrichmentActive) return stable
+    if (isScrolling && (stableHasPreview || !liveHasPreview)) return stable
+    val incomingPreview = currentLive.preview
+    if (incomingPreview != null && !liveHasPreview) return stable
+    val hasNewPreview = liveHasPreview && stable?.preview != incomingPreview
+    val hasNewBackdrop = currentLive.heroBackdrop != null &&
+        stable?.heroBackdrop != currentLive.heroBackdrop
+    return if (hasNewPreview || hasNewBackdrop) currentLive else stable
+}
 
 internal fun resolveHeroSceneState(
     currentLive: ModernHeroSceneState,
@@ -165,7 +187,7 @@ internal fun resolveHeroSceneState(
     isScrolling: Boolean,
     isRapidNav: Boolean
 ): ModernHeroSceneState {
-    val stableHasPreview = stable?.preview?.title?.isNotBlank() == true
+    val stableHasPreview = stable?.hasPreview() == true
     val frozenStable = when {
         // During vertical scroll: freeze stable to avoid flashing
         // transient addon data while the row resolves

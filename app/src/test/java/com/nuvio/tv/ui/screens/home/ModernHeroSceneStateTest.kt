@@ -105,11 +105,43 @@ class ModernHeroSceneStateTest {
         )
     }
 
+    @Test
+    fun `final collection preview with hidden title becomes stable before scrolling`() {
+        val stable = scene(backdrop = "https://img/movie.jpg", title = "Movie")
+        val collection = scene(backdrop = "https://img/collection.png", title = "", previewFinal = true)
+        val nextStable = nextStableHeroSceneState(collection, stable, isScrolling = false, isRapidNav = false)
+        assertEquals(collection, nextStable)
+        assertEquals(
+            "https://img/collection.png",
+            resolveHeroSceneState(collection, nextStable, isScrolling = true, isRapidNav = false).heroBackdrop
+        )
+    }
+
+    @Test
+    fun `blank catalog preview does not replace stable scene`() {
+        val stable = scene(backdrop = "https://img/movie.jpg", title = "Movie")
+        val live = scene(backdrop = "https://img/next.jpg", title = "")
+        assertEquals(stable, nextStableHeroSceneState(live, stable, isScrolling = false, isRapidNav = false))
+    }
+
+    @Test
+    fun `stable scene stays during scroll and enrichment`() {
+        val stable = scene(backdrop = "https://img/movie.jpg", title = "Movie")
+        val live = scene(backdrop = "https://img/next.jpg", title = "Next")
+        assertEquals(stable, nextStableHeroSceneState(live, stable, isScrolling = true, isRapidNav = false))
+        assertEquals(
+            stable,
+            nextStableHeroSceneState(live.copy(enrichmentActive = true), stable, isScrolling = false, isRapidNav = false)
+        )
+        assertEquals(live, nextStableHeroSceneState(live, stable, isScrolling = false, isRapidNav = false))
+    }
+
     private fun scene(
         backdrop: String? = null,
         title: String? = "Title",
         enrichmentActive: Boolean = false,
-        fullScreenBackdrop: Boolean = false
+        fullScreenBackdrop: Boolean = false,
+        previewFinal: Boolean = false
     ) = ModernHeroSceneState(
         heroBackdrop = backdrop,
         preview = title?.let {
@@ -126,6 +158,7 @@ class ModernHeroSceneStateTest {
             )
         },
         enrichmentActive = enrichmentActive,
-        fullScreenBackdrop = fullScreenBackdrop
+        fullScreenBackdrop = fullScreenBackdrop,
+        previewFinal = previewFinal
     )
 }
