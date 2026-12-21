@@ -34,6 +34,9 @@ interface AniListApi {
 
     /** Removes the list entry [listEntryId] from the user's list. */
     suspend fun deleteEntry(token: String, listEntryId: Long)
+
+    /** Upcoming episodes of the titles on the user's Watching and Planning lists. */
+    suspend fun airingSchedule(token: String, userId: Long): List<AniListAiringShow> = emptyList()
 }
 
 /** A calendar day, as AniList's `FuzzyDateInput` takes it. */
@@ -116,6 +119,36 @@ class OkHttpAniListApi(
         if (deleted?.get("deleted")?.let { (it as? JsonPrimitive)?.contentOrNull } == "false") {
             throw AniListApiException.Invalid("AniList did not delete the entry")
         }
+    }
+
+    override suspend fun airingSchedule(token: String, userId: Long): List<AniListAiringShow> {
+        val data = execute(token, AIRING_QUERY, buildJsonObject { put("userId", userId) }).data
+        val lists = data.objectOrNull("MediaListCollection")?.arrayOrNull("lists").orEmpty()
+        return lists
+            .flatMap { list -> (list as? JsonObject)?.arrayOrNull("entries").orEmpty() }
+            .mapNotNull { entry -> (entry as? JsonObject)?.objectOrNull("media")?.let(::parseAiringShow) }
+            .distinctBy(AniListAiringShow::id)
+    }
+
+    private fun parseAiringShow(media: JsonObject): AniListAiringShow? {
+        val id = media.long("id") ?: return null
+        val title = media.objectOrNull("title")
+        val episodes = media.objectOrNull("airingSchedule")?.arrayOrNull("nodes").orEmpty()
+            .mapNotNull { node ->
+                val obj = node as? JsonObject ?: return@mapNotNull null
+                val episode = obj.int("episode")?.takeIf { it > 0 } ?: return@mapNotNull null
+                val airingAt = obj.long("airingAt")?.takeIf { it > 0L } ?: return@mapNotNull null
+                AniListAiringEpisode(episode, airingAt)
+            }
+        if (episodes.isEmpty()) return null
+        return AniListAiringShow(
+            id = id,
+            idMal = media.long("idMal"),
+            title = title?.string("english") ?: title?.string("romaji") ?: title?.string("native").orEmpty(),
+            poster = media.objectOrNull("coverImage")?.string("extraLarge"),
+            banner = media.string("bannerImage"),
+            episodes = episodes
+        )
     }
 
     private suspend fun execute(
@@ -217,6 +250,11 @@ class OkHttpAniListApi(
         const val MEDIA_BY_ID_QUERY =
             "query (\$id: Int) { Media(id: \$id, type: ANIME) " +
                 "{ $MEDIA_FIELDS mediaListEntry { $ENTRY_FIELDS } } }"
+        const val AIRING_QUERY =
+            "query (\$userId: Int) { MediaListCollection(userId: \$userId, type: ANIME, " +
+                "status_in: [CURRENT, PLANNING]) { lists { entries { media { id idMal " +
+                "title { romaji english native } coverImage { extraLarge } bannerImage " +
+                "airingSchedule(notYetAired: true, perPage: 25) { nodes { episode airingAt } } } } } } }"
         const val SAVE_ENTRY_MUTATION =
             "mutation (\$mediaId: Int, \$progress: Int, \$status: MediaListStatus, \$startedAt: FuzzyDateInput) " +
                 "{ SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, " +

@@ -63,7 +63,8 @@ class CalendarRepository @Inject constructor(
     profileManager: ProfileManager,
     libraryRepository: LibraryRepository,
     watchProgressRepository: WatchProgressRepository,
-    private val cwEnrichmentCache: ContinueWatchingEnrichmentCache
+    private val cwEnrichmentCache: ContinueWatchingEnrichmentCache,
+    private val aniListAiring: AniListAiringCalendar
 ) {
     private data class Loaded(val key: String, val snapshot: CalendarSnapshot)
     private data class FollowSources(
@@ -169,9 +170,11 @@ class CalendarRepository @Inject constructor(
     }.distinctUntilChanged()
         .shareIn(scope, SharingStarted.WhileSubscribed(TARGETS_SHARE_TIMEOUT_MS), replay = 1)
 
-    val series: Flow<List<CalendarSeries>> = combine(snapshots, targets) { snapshot, targets ->
+    val series: Flow<List<CalendarSeries>> = combine(snapshots, targets, aniListAiring.series) { snapshot, targets, aniList ->
         val byId = snapshot.series.associateBy { it.contentId }
-        targets.mapNotNull { byId[it.contentId] }
+        val tracked = targets.mapNotNull { byId[it.contentId] }
+        val trackedIds = tracked.mapTo(HashSet()) { it.contentId }
+        tracked + aniList.filter { it.contentId !in trackedIds }
     }.distinctUntilChanged()
 
     val premieres: Flow<List<CalendarSeries>> = combine(snapshots, premiereTargets) { snapshot, candidates ->
@@ -247,6 +250,7 @@ class CalendarRepository @Inject constructor(
             if (scoped.none { isCalendarDue(byId[it.contentId], snapshot.retries[it.contentId]?.retryAt, nowMs) }) return
         }
         _isRefreshing.value = true
+        if (only == null) aniListAiring.refresh()
 
         val tracked = withTimeoutOrNull(SOURCE_WAIT_MS) { targets.first() } ?: return
         val startedAt = System.currentTimeMillis()
