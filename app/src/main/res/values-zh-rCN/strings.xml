@@ -295,7 +295,6 @@
     <string name="cd_selected">已选中</string>
 
     <string name="about_title">关于</string>
-    <string name="about_subtitle">应用信息、更新和法律链接</string>
     <string name="about_made_with_love">由 Tapframe 和朋友们 ❤️ 制作</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_privacy_policy">隐私政策</string>
@@ -324,12 +323,10 @@
     <string name="settings_profiles">个人资料</string>
     <string name="settings_layout">布局</string>
     <string name="settings_content_discovery">内容与发现</string>
-    <string name="settings_content_discovery_subtitle">扩展、插件、目录与发现来源</string>
     <string name="settings_content_discovery_addons_subtitle">管理扩展、目录顺序和收藏</string>
     <string name="settings_integration">集成</string>
     <string name="settings_playback">播放</string>
     <string name="settings_tracking_title">追踪</string>
-    <string name="settings_tracking_description">连接追踪提供者，并选择由哪一个为您提供媒体库和继续观看数据。</string>
     <string name="tracking_accounts_title">账户</string>
     <string name="tracking_accounts_subtitle">连接并管理追踪服务</string>
     <string name="tracking_sources_title">来源</string>
@@ -892,7 +889,6 @@
     <string name="debug_generating_library">生成中…</string>
 
     <string name="profile_title">个人资料</string>
-    <string name="profile_subtitle">管理此账户的用户个人资料</string>
     <string name="profile_manage_button">管理个人资料</string>
     <string name="profile_manage_title">管理个人资料</string>
     <string name="profile_manage_subtitle">选择要编辑、切换或创建新个人资料</string>

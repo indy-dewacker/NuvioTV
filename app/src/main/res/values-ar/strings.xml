@@ -306,7 +306,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">حول</string>
-    <string name="about_subtitle">معلومات التطبيق، التحديثات، والروابط القانونية</string>
     <string name="about_made_with_love">صُنع بـ❤️ من Tapframe والأصدقاء</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>
@@ -943,7 +942,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">الملفات الشخصية</string>
-    <string name="profile_subtitle">إدارة ملفات المستخدمين لهذا الحساب</string>
     <string name="profile_manage_button">إدارة الملفات الشخصية</string>
     <string name="profile_manage_title">إدارة الملفات الشخصية</string>
     <string name="profile_manage_subtitle">حدد ملفًا شخصيًا لتعديله أو التبديل إليه أو إنشاء ملف جديد</string>
@@ -2138,7 +2136,6 @@
     <string name="settings_card_depth_title">تأثير عمق البطاقات</string>
     <string name="settings_content_discovery">المحتوى والاكتشاف</string>
     <string name="settings_content_discovery_addons_subtitle">إدارة الإضافات وترتيب القوائم والمجموعات</string>
-    <string name="settings_content_discovery_subtitle">الإضافات والملحقات والقوائم ومصادر الاكتشاف</string>
     <string name="settings_stream_addon_logo_description">إظهار شعار الإضافة واسمها بجانب مصادر البث.</string>
     <string name="settings_stream_addon_logo_title">شعار الإضافة</string>
     <string name="settings_stream_badge_position_bottom">أسفل</string>
@@ -2154,7 +2151,6 @@
     <string name="settings_style_horizon_desc">تبويبات التنقل في الأعلى</string>
     <string name="settings_style_zen">مبسط</string>
     <string name="settings_style_zen_desc">تخطيط بسيط ومسطح</string>
-    <string name="settings_tracking_description">اربط مزودي التتبع واختر المزود الذي تعتمد عليه مكتبتك ومتابعة المشاهدة.</string>
     <string name="settings_tracking_title">التتبع</string>
     <string name="stream_test_btn_measuring_baseline">جارٍ قياس خط الأساس...</string>
     <string name="stream_test_btn_measuring_parallel1">جارٍ القياس المتوازي (الاتصالات: ‎1)...</string>

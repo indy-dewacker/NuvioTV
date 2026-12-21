@@ -279,7 +279,6 @@
 
     <!-- Über den Bildschirm -->
     <string name="about_title">Über</string>
-    <string name="about_subtitle">Informationen zur App, Updates und rechtliche Hinweise</string>
     <string name="about_made_with_love">Mit ❤️ von Tapframe und Freunden erstellt</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_privacy_policy">Datenschutzerklärung</string>
@@ -690,7 +689,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profile</string>
-    <string name="profile_subtitle">Benutzerprofile für dieses Konto verwalten</string>
     <string name="profile_manage_button">Profile verwalten</string>
     <string name="profile_manage_title">Profile verwalten</string>
     <string name="profile_manage_subtitle">Wählen Sie ein Profil aus, um es zu bearbeiten, zu wechseln oder ein neues zu erstellen</string>

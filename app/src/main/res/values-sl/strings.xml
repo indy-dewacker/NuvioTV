@@ -260,7 +260,6 @@
 	<string name="cd_selected">Izbrano</string>
     <!-- AboutScreen -->
     <string name="about_title">O aplikaciji</string>
-    <string name="about_subtitle">Informacije o aplikaciji, posodobitve in pravne povezave</string>
     <string name="about_made_with_love">Ustvarjeno z ❤️ (Tapframe in prijatelji)</string>
     <string name="about_version">Različica %1$s</string>
     <string name="about_privacy_policy">Politika zasebnosti</string>
@@ -657,7 +656,6 @@
     <string name="debug_generating_library">Ustvarjanje\u2026</string>
 	<!-- ProfileSettingsContent -->
     <string name="profile_title">Profili</string>
-    <string name="profile_subtitle">Upravljajte uporabniške profile za ta račun.</string>
 	<string name="profile_manage_button">Upravljanje profilov</string>
     <string name="profile_manage_title">Upravljanje profilov</string>
     <string name="profile_manage_subtitle">Izberite profil za urejanje, preklop ali ustvarjanje novega</string>

@@ -263,7 +263,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">பற்றி</string>
-    <string name="about_subtitle">செயலி தகவல், புதுப்பிப்புகள் மற்றும் சட்ட இணைப்புகள்</string>
     <string name="about_made_with_love">❤️ உடன் டாப்ஃப்ரேம் மற்றும் நண்பர்களால் உருவாக்கப்பட்டது</string>
     <string name="about_version">பதிப்பு %1$s</string>
     <string name="about_privacy_policy">தனியுரிமைக் கொள்கை</string>
@@ -674,7 +673,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">சுயவிவரங்கள்</string>
-    <string name="profile_subtitle">இந்தக் கணக்கிற்கான பயனர் சுயவிவரங்களை நிர்வகிக்கவும்</string>
     <string name="profile_manage_button">சுயவிவரங்களை நிர்வகிக்கவும்</string>
     <string name="profile_manage_title">சுயவிவரங்களை நிர்வகிக்கவும்</string>
     <string name="profile_manage_subtitle">திருத்த, மாற்ற அல்லது புதியதை உருவாக்க ஒரு சுயவிவரத்தை தேர்ந்தெடுக்கவும்</string>

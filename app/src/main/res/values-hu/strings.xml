@@ -322,7 +322,6 @@
     <string name="cd_selected">Kiválasztva</string>
 
     <string name="about_title">Névjegy</string>
-    <string name="about_subtitle">Információk, frissítések és jogi nyilatkozatok</string>
     <string name="about_made_with_love">❤️-vel készítette Tapframe és barátai</string>
     <string name="about_version">Verzió: %1$s</string>
     <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
@@ -351,12 +350,10 @@
     <string name="settings_profiles">Profilok</string>
     <string name="settings_layout">Elrendezés</string>
     <string name="settings_content_discovery">Tartalom és felfedezés</string>
-    <string name="settings_content_discovery_subtitle">Kiegészítők, bővítmények, katalógusok és felfedezési források</string>
     <string name="settings_content_discovery_addons_subtitle">Kiegészítők, katalógussorrend és gyűjtemények kezelése</string>
     <string name="settings_integration">Integrációk</string>
     <string name="settings_playback">Lejátszás</string>
     <string name="settings_tracking_title">Aktivitáskövetés</string>
-    <string name="settings_tracking_description">Követési szolgáltatások csatlakoztatása, valamint a Könyvtár és a Nézés folytatása forrásának kiválasztása</string>
     <string name="tracking_accounts_title">Fiókok</string>
     <string name="tracking_accounts_subtitle">Követési szolgáltatások csatlakoztatása és kezelése</string>
     <string name="tracking_sources_title">Források</string>
@@ -1070,7 +1067,6 @@
     <string name="debug_generating_library">Generálás...</string>
 
     <string name="profile_title">Profilok</string>
-    <string name="profile_subtitle">Fiókhoz tartozó felhasználói profilok kezelése</string>
     <string name="profile_manage_button">Profilok kezelése</string>
     <string name="profile_manage_title">Profilok kezelése</string>
     <string name="profile_manage_subtitle">Válassz ki egy profilt szerkesztéshez, váltáshoz vagy új létrehozásához</string>

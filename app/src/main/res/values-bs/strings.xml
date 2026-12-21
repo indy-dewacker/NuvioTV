@@ -217,7 +217,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">O nama</string>
-    <string name="about_subtitle">Informacije o aplikaciji, ažuriranja i pravni linkovi</string>
     <string name="about_made_with_love">Napravljeno s ❤️ od strane Tapframea i prijatelja</string>
     <string name="about_version">Verzija %1$s</string>
     <string name="about_privacy_policy">Politika Privatnosti</string>
@@ -508,7 +507,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profili</string>
-    <string name="profile_subtitle">Upravljaj korisničkim profilima za ovaj račun.</string>
     <string name="profile_manage_button">Upravljaj Profilima</string>
     <string name="profile_manage_title">Upravljaj Profilima</string>
     <string name="profile_manage_subtitle">Odaberi profil za uređivanje, promjenu ili kreiraj novi</string>

@@ -275,7 +275,6 @@
     <string name="cd_selected">Vybrané</string>
 
     <string name="about_title">O aplikácii</string>
-    <string name="about_subtitle">Informácie o aplikácii, aktualizácie a právne odkazy</string>
     <string name="about_made_with_love">Vytvorené s ❤️ tímom Tapframe a priateľmi</string>
     <string name="about_version">Verzia %1$s</string>
     <string name="about_privacy_policy">Zásady ochrany osobných údajov</string>
@@ -683,7 +682,6 @@
     <string name="debug_generating_library">Generuje sa…</string>
 
     <string name="profile_title">Profily</string>
-    <string name="profile_subtitle">Spravovať používateľské profily pre tento účet</string>
     <string name="profile_manage_button">Spravovať profily</string>
     <string name="profile_manage_title">Spravovať profily</string>
     <string name="profile_manage_subtitle">Vyberte profil na úpravu, prepnutie alebo vytvorenie nového</string>
@@ -1439,7 +1437,6 @@
 <string name="settings_style_horizon">Horný panel</string>
 <string name="settings_style_horizon_desc">Navigačné karty v hornej časti</string>
 <string name="settings_content_discovery">Obsah a objavovanie</string>
-<string name="settings_content_discovery_subtitle">Doplnky, pluginy, katalógy a zdroje objavovania</string>
 <string name="settings_content_discovery_addons_subtitle">Spravovať doplnky, poradie katalógu a kolekcie</string>
 <string name="external_auto_next_loading">Načítavanie ďalšej epizódy…</string>
 <string name="advanced_playback_issue_reports">Hlásenia o problémoch s prehrávaním</string>
@@ -1707,7 +1704,6 @@
 <string name="stream_test_error_connection">Pripojenie zlyhalo. Odkaz na naposledy prehrávaný stream vypršal alebo je nedostupný. Prehrajte video znova a skúste to ešte raz.</string>
 
 <string name="settings_tracking_title">Sledovanie obsahu</string>
-<string name="settings_tracking_description">Pripojte poskytovateľov sledovania obsahu a vyberte, ktorý z nich bude napájať vašu Knižnicu a Pokračovať v sledovaní.</string>
 <string name="tracking_accounts_title">Účty</string>
 <string name="tracking_accounts_subtitle">Pripojiť a spravovať služby sledovania</string>
 <string name="tracking_sources_title">Zdroje</string>

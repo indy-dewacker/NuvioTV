@@ -280,7 +280,6 @@
     <string name="cd_selected">Vybráno</string>
 
     <string name="about_title">O aplikaci</string>
-    <string name="about_subtitle">Informace o aplikaci, aktualizace a právní odkazy</string>
     <string name="about_made_with_love">Vytvořeno s ❤️ týmem Tapframe a přáteli</string>
     <string name="about_version">Verze %1$s</string>
     <string name="about_privacy_policy">Zásady ochrany osobních údajů</string>
@@ -306,7 +305,6 @@
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozvržení</string>
     <string name="settings_content_discovery">Obsah a objevování</string>
-    <string name="settings_content_discovery_subtitle">Doplňky, pluginy, katalogy a zdroje objevování</string>
     <string name="settings_content_discovery_addons_subtitle">Spravovat doplňky, pořadí katalogů a kolekce</string>
     <string name="settings_integration">Integrace</string>
     <string name="settings_playback">Přehrávání</string>
@@ -815,7 +813,6 @@
     <string name="debug_generating_library">Generování…</string>
 
     <string name="profile_title">Profily</string>
-    <string name="profile_subtitle">Spravovat uživatelské profily pro tento účet</string>
     <string name="profile_manage_button">Spravovat profily</string>
     <string name="profile_manage_title">Spravovat profily</string>
     <string name="profile_manage_subtitle">Vyberte profil k úpravě, přepnutí nebo vytvoření nového</string>

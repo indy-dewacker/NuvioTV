@@ -326,7 +326,6 @@
     <string name="cd_selected">נבחר</string>
 
     <string name="about_title">אודות</string>
-    <string name="about_subtitle">מידע על האפליקציה, עדכונים וקישורים משפטיים</string>
     <string name="about_made_with_love">נוצר באהבה ❤️ על ידי Tapframe וחברים</string>
     <string name="about_version">גרסה &#x200E;%1$s</string>
     <string name="about_privacy_policy">מדיניות פרטיות</string>
@@ -355,12 +354,10 @@
     <string name="settings_profiles">פרופילים</string>
     <string name="settings_layout">תצוגה</string>
     <string name="settings_content_discovery">תוכן וגילוי</string>
-    <string name="settings_content_discovery_subtitle">תוספים, פלאגינים, קטלוגים ומקורות גילוי</string>
     <string name="settings_content_discovery_addons_subtitle">ניהול תוספים, סדר קטלוג ואוספים</string>
     <string name="settings_integration">אינטגרציות</string>
     <string name="settings_playback">הפעלה</string>
     <string name="settings_tracking_title">מעקב</string>
-    <string name="settings_tracking_description">יש לחבר ספקי מעקב ולבחור איזה מהם מפעיל את הספרייה והמשך הצפייה שלך.</string>
     <string name="tracking_accounts_title">חשבונות</string>
     <string name="tracking_accounts_subtitle">חיבור וניהול שירותי מעקב</string>
     <string name="tracking_sources_title">מקורות</string>
@@ -1074,7 +1071,6 @@
     <string name="debug_generating_library">יוצר…</string>
 
     <string name="profile_title">פרופילים</string>
-    <string name="profile_subtitle">ניהול פרופילי המשתמש שבחשבון זה</string>
     <string name="profile_manage_button">ניהול פרופילים</string>
     <string name="profile_manage_title">ניהול פרופילים</string>
     <string name="profile_manage_subtitle">בחירת פרופיל לעריכה או להחלפה, או יצירת פרופיל חדש</string>

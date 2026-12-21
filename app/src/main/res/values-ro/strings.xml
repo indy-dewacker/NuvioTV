@@ -318,7 +318,6 @@
     <string name="cd_selected">Selectat</string>
 
     <string name="about_title">Despre</string>
-    <string name="about_subtitle">Informații despre aplicație, actualizări și linkuri legale</string>
     <string name="about_made_with_love">Făcut cu ❤️ de Tapframe și prietenii</string>
     <string name="about_version">Versiunea %1$s</string>
     <string name="about_privacy_policy">Politica de confidențialitate</string>
@@ -347,12 +346,10 @@
     <string name="settings_profiles">Profiluri</string>
     <string name="settings_layout">Aranjament</string>
     <string name="settings_content_discovery">Conținut &amp; Descoperire</string>
-    <string name="settings_content_discovery_subtitle">Addon-uri, plugin-uri, cataloage și surse de descoperire</string>
     <string name="settings_content_discovery_addons_subtitle">Gestionează addon-uri, ordinea cataloagelor și colecțiile</string>
     <string name="settings_integration">Integrări</string>
     <string name="settings_playback">Redare</string>
     <string name="settings_tracking_title">Urmărire</string>
-    <string name="settings_tracking_description">Conectează servicii de urmărire și alege care dintre ele alimentează Biblioteca și Continuă vizionarea.</string>
     <string name="tracking_accounts_title">Conturi</string>
     <string name="tracking_accounts_subtitle">Conectează și gestionează serviciile de urmărire</string>
     <string name="tracking_sources_title">Surse</string>
@@ -1046,7 +1043,6 @@
     <string name="debug_generating_library">Se generează\u2026</string>
 
     <string name="profile_title">Profiluri</string>
-    <string name="profile_subtitle">Gestionează profilurile de utilizator ale acestui cont</string>
     <string name="profile_manage_button">Gestionează profiluri</string>
     <string name="profile_manage_title">Gestionează profiluri</string>
     <string name="profile_manage_subtitle">Selectează un profil pentru a-l edita, schimba sau creează unul nou</string>

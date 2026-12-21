@@ -309,7 +309,6 @@
     <string name="cd_selected">Selecionado</string>
 
     <string name="about_title">Acerca de</string>
-    <string name="about_subtitle">Informações da aplicação, atualizações e ligações legais</string>
     <string name="about_made_with_love">Feito com ❤️ por Tapframe e amigos</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_privacy_policy">Política de Privacidade</string>
@@ -338,12 +337,10 @@
     <string name="settings_profiles">Perfis</string>
     <string name="settings_layout">Disposição</string>
     <string name="settings_content_discovery">Conteúdo e descoberta</string>
-    <string name="settings_content_discovery_subtitle">Extensões, plugins, catálogos e fontes de descoberta</string>
     <string name="settings_content_discovery_addons_subtitle">Gere extensões, ordem dos catálogos e coleções</string>
     <string name="settings_integration">Integrações</string>
     <string name="settings_playback">Reprodução</string>
     <string name="settings_tracking_title">Acompanhamento</string>
-    <string name="settings_tracking_description">Liga fornecedores de acompanhamento e escolhe qual alimenta a tua Biblioteca e Continuar a ver.</string>
     <string name="tracking_accounts_title">Contas</string>
     <string name="tracking_accounts_subtitle">Liga e gere serviços de acompanhamento</string>
     <string name="tracking_sources_title">Fontes</string>
@@ -1034,7 +1031,6 @@
     <string name="debug_generating_library">A gerar\u2026</string>
 
     <string name="profile_title">Perfis</string>
-    <string name="profile_subtitle">Gere os perfis de utilizador desta conta</string>
     <string name="profile_manage_button">Gerir perfis</string>
     <string name="profile_manage_title">Gerir perfis</string>
     <string name="profile_manage_subtitle">Seleciona um perfil para editar, mudar ou criar um novo</string>

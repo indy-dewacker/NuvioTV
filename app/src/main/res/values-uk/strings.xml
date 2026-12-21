@@ -271,7 +271,6 @@
     <string name="cd_selected">Вибрано</string>
 
     <string name="about_title">Про застосунок</string>
-    <string name="about_subtitle">Інформація про застосунок, оновлення та посилання</string>
     <string name="about_made_with_love">Зроблено з ❤️ командою Tapframe та друзями</string>
     <string name="about_version">Версія %1$s</string>
     <string name="about_privacy_policy">Політика конфіденційності</string>
@@ -752,7 +751,6 @@
     <string name="debug_generating_library">Генерація\u2026</string>
 
     <string name="profile_title">Профілі</string>
-    <string name="profile_subtitle">Керування профілями користувачів для цього акаунту</string>
     <string name="profile_manage_button">Керування профілями</string>
     <string name="profile_manage_title">Керування профілями</string>
     <string name="profile_manage_subtitle">Оберіть профіль для редагування, перемикання або створіть новий</string>
@@ -1628,7 +1626,6 @@
     <string name="playback_net_chunk_size_sub">Розмір кожного чанку завантаження на з\'єднання. Більші чанки зменшують накладні витрати, але використовують більше пам\'яті.</string>
 
     <string name="settings_content_discovery">Контент і пошук</string>
-    <string name="settings_content_discovery_subtitle">Адони, плагіни, каталоги та джерела пошуку</string>
     <string name="settings_content_discovery_addons_subtitle">Керуйте адонами, порядком каталогів і колекціями</string>
     <string name="advanced_playback_issue_reports">Звіти про проблеми відтворення</string>
     <string name="advanced_playback_issue_reports_subtitle">Показувати кнопки звіту під час відтворення, тривалого завантаження та помилок відтворення</string>

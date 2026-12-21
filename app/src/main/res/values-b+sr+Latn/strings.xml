@@ -327,7 +327,6 @@
     <string name="cd_selected">Izabrano</string>
 
     <string name="about_title">O aplikaciji</string>
-    <string name="about_subtitle">Informacije o aplikaciji, ažuriranja i pravne veze</string>
     <string name="about_made_with_love">Napravljeno sa ❤️ od strane Tapframe-a i prijatelja</string>
     <string name="about_version">Verzija %1$s</string>
     <string name="about_privacy_policy">Politika privatnosti</string>
@@ -356,12 +355,10 @@
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Raspored</string>
     <string name="settings_content_discovery">Sadržaj i otkrivanje</string>
-    <string name="settings_content_discovery_subtitle">Dodaci, priključci, katalozi i izvori otkrivanja</string>
     <string name="settings_content_discovery_addons_subtitle">Upravljanje dodacima, redosledom kataloga i kolekcijama</string>
     <string name="settings_integration">Integracije</string>
     <string name="settings_playback">Reprodukcija</string>
     <string name="settings_tracking_title">Praćenje</string>
-    <string name="settings_tracking_description">Povežite provajdere praćenja i izaberite koji pokreće vašu biblioteku i Nastavak gledanja.</string>
     <string name="tracking_accounts_title">Nalozi</string>
     <string name="tracking_accounts_subtitle">Povežite i upravljajte uslugama praćenja</string>
     <string name="tracking_sources_title">Izvori</string>
@@ -1075,7 +1072,6 @@
     <string name="debug_generating_library">Generisanje\u2026</string>
 
     <string name="profile_title">Profili</string>
-    <string name="profile_subtitle">Upravljajte korisničkim profilima za ovaj nalog</string>
     <string name="profile_manage_button">Upravljaj profilima</string>
     <string name="profile_manage_title">Upravljaj profilima</string>
     <string name="profile_manage_subtitle">Izaberite profil za uređivanje, prebacivanje ili kreirajte novi</string>

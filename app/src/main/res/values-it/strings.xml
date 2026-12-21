@@ -299,7 +299,6 @@
 <string name="cd_selected">Selezionato</string>
 
 <string name="about_title">Informazioni</string>
-<string name="about_subtitle">Informazioni sull\'app, aggiornamenti e link legali</string>
 <string name="about_made_with_love">Fatto con ❤️ da Tapframe e amici</string>
 <string name="about_version">Versione %1$s</string>
 <string name="about_privacy_policy">Informativa sulla privacy</string>
@@ -325,12 +324,10 @@
 <string name="settings_profiles">Profili</string>
 <string name="settings_layout">Aspetto</string>
 <string name="settings_content_discovery">Contenuti e scoperta</string>
-<string name="settings_content_discovery_subtitle">Add-on, plugin, cataloghi e sorgenti di scoperta</string>
 <string name="settings_content_discovery_addons_subtitle">Gestisci add-on, ordine dei cataloghi e collezioni</string>
 <string name="settings_integration">Integrazioni</string>
 <string name="settings_playback">Riproduzione</string>
 <string name="settings_tracking_title">Tracciamento</string>
-<string name="settings_tracking_description">Collega i provider di tracciamento e scegli quale gestisce la tua Libreria e Continua a guardare.</string>
 <string name="tracking_accounts_title">Account</string>
 <string name="tracking_accounts_subtitle">Collega e gestisci i servizi di tracciamento</string>
 <string name="tracking_sources_title">Fonti</string>
@@ -885,7 +882,6 @@
 <string name="debug_generating_library">Generazione in corso\u2026</string>
 
 <string name="profile_title">Profili</string>
-<string name="profile_subtitle">Gestisci i profili utente per questo account</string>
 <string name="profile_manage_button">Gestisci Profili</string>
 <string name="profile_manage_title">Gestisci Profili</string>
 <string name="profile_manage_subtitle">Seleziona un profilo da modificare o utilizzare oppure creane uno nuovo</string>

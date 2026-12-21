@@ -266,7 +266,6 @@
     <string name="cd_selected">Valgt</string>
 
     <string name="about_title">Om</string>
-    <string name="about_subtitle">App-information, opdateringer og juridiske links</string>
     <string name="about_made_with_love">Lavet med ❤️ af Tapframe og venner</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_privacy_policy">Privatlivspolitik</string>
@@ -292,7 +291,6 @@
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Indhold &amp; Opdagelse</string>
-    <string name="settings_content_discovery_subtitle">Add-ons, plugins, kataloger og opdagelseskilder</string>
     <string name="settings_content_discovery_addons_subtitle">Administrer add-ons, katalogrækkefølge og samlinger</string>
     <string name="settings_integration">Integrationer</string>
     <string name="settings_playback">Afspilning</string>
@@ -757,7 +755,6 @@
     <string name="debug_generating_library">Genererer\u2026</string>
 
     <string name="profile_title">Profiler</string>
-    <string name="profile_subtitle">Administrer brugerprofiler for denne konto</string>
     <string name="profile_manage_button">Administrer profiler</string>
     <string name="profile_manage_title">Administrer profiler</string>
     <string name="profile_manage_subtitle">Vælg en profil for at redigere, skifte eller oprette en ny</string>

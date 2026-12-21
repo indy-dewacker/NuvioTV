@@ -323,7 +323,6 @@
     <string name="cd_selected">Đã chọn</string>
 
     <string name="about_title">Giới thiệu</string>
-    <string name="about_subtitle">Thông tin ứng dụng, cập nhật và liên kết pháp lý</string>
     <string name="about_made_with_love">Được tạo bằng ❤️ bởi Tapframe và bạn bè</string>
     <string name="about_version">Phiên bản %1$s</string>
     <string name="about_privacy_policy">Chính sách quyền riêng tư</string>
@@ -352,12 +351,10 @@
     <string name="settings_profiles">Hồ sơ</string>
     <string name="settings_layout">Bố cục</string>
     <string name="settings_content_discovery">Nội dung &amp; Khám phá</string>
-    <string name="settings_content_discovery_subtitle">Tiện ích, trình mở rộng, danh mục và nguồn khám phá</string>
     <string name="settings_content_discovery_addons_subtitle">Quản lý tiện ích, thứ tự danh mục và bộ sưu tập</string>
     <string name="settings_integration">Tích hợp</string>
     <string name="settings_playback">Phát lại</string>
     <string name="settings_tracking_title">Theo dõi</string>
-    <string name="settings_tracking_description">Kết nối các dịch vụ theo dõi và chọn dịch vụ cung cấp dữ liệu cho Thư viện và Tiếp tục xem.</string>
     <string name="tracking_accounts_title">Tài khoản</string>
     <string name="tracking_accounts_subtitle">Kết nối và quản lý các dịch vụ theo dõi</string>
     <string name="tracking_sources_title">Nguồn</string>
@@ -1077,7 +1074,6 @@
     <string name="debug_generating_library">Đang tạo\u2026</string>
 
     <string name="profile_title">Hồ sơ</string>
-    <string name="profile_subtitle">Quản lý hồ sơ người dùng cho tài khoản này</string>
     <string name="profile_manage_button">Quản lý hồ sơ</string>
     <string name="profile_manage_title">Quản lý hồ sơ</string>
     <string name="profile_manage_subtitle">Chọn hồ sơ để chỉnh sửa, chuyển đổi hoặc tạo mới</string>

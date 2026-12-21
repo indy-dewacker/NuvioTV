@@ -314,7 +314,6 @@
     <string name="cd_selected">Geselecteerd</string>
 
     <string name="about_title">Over</string>
-    <string name="about_subtitle">App-informatie, updates en juridische links</string>
     <string name="about_made_with_love">Met ❤️ gemaakt door Tapframe en vrienden</string>
     <string name="about_version">Versie %1$s</string>
     <string name="about_privacy_policy">Privacybeleid</string>
@@ -343,12 +342,10 @@
     <string name="settings_profiles">Profielen</string>
     <string name="settings_layout">Indeling</string>
     <string name="settings_content_discovery">Inhoud &amp; ontdekken</string>
-    <string name="settings_content_discovery_subtitle">Add-ons, plug-ins, catalogi en ontdekkingsbronnen</string>
     <string name="settings_content_discovery_addons_subtitle">Beheer add-ons, catalogusvolgorde en collecties</string>
     <string name="settings_integration">Integraties</string>
     <string name="settings_playback">Afspelen</string>
     <string name="settings_tracking_title">Tracking</string>
-    <string name="settings_tracking_description">Verbind trackingproviders en kies welke je bibliotheek en Verder kijken aanstuurt.</string>
     <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Trackingservices verbinden en beheren</string>
     <string name="tracking_sources_title">Bronnen</string>
@@ -1037,7 +1034,6 @@
     <string name="debug_generating_library">Genereren\u2026</string>
 
     <string name="profile_title">Profielen</string>
-    <string name="profile_subtitle">Beheer gebruikersprofielen voor dit account</string>
     <string name="profile_manage_button">Profielen beheren</string>
     <string name="profile_manage_title">Profielen beheren</string>
     <string name="profile_manage_subtitle">Kies een profiel om te bewerken, te wisselen of maak een nieuw profiel</string>
