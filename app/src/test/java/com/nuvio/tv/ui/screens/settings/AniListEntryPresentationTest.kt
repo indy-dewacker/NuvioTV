@@ -88,15 +88,6 @@ class AniListEntryPresentationTest {
     }
 
     @Test
-    fun `the toggle is hidden while disconnected and shown when linked`() {
-        assertFalse(showsAniListToggle(AniListSettingsUiState()))
-        assertTrue(showsAniListToggle(AniListSettingsUiState(authState = AniListAuthState.Connected(7L, "Mira", expiry))))
-        assertTrue(
-            showsAniListToggle(AniListSettingsUiState(authState = AniListAuthState.NeedsReconnection(7L, "Mira", null)))
-        )
-    }
-
-    @Test
     fun `a connected row asks to disconnect and other rows open the QR page`() {
         assertEquals(
             AniListEntryAction.CONFIRM_DISCONNECT,

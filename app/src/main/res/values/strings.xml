@@ -2297,10 +2297,6 @@
         <item quantity="one">%1$d change waiting to sync to AniList</item>
         <item quantity="other">%1$d changes waiting to sync to AniList</item>
     </plurals>
-    <string name="anilist_features_title">AniList</string>
-    <string name="anilist_features_subtitle">Choose how this profile uses AniList.</string>
-    <string name="anilist_use_for_anime_title">Use AniList for anime</string>
-    <string name="anilist_use_for_anime_subtitle">Track anime on AniList instead of the other trackers.</string>
     <string name="anilist_connect_title">Connect AniList</string>
     <string name="anilist_connect_instruction">Scan the QR code with your phone, or open this address on a device on the same network. Then follow the steps on the page.</string>
     <string name="cd_anilist_qr">QR code to connect AniList</string>
