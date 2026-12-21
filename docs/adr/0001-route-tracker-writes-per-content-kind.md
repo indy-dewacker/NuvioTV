@@ -1,4 +1,4 @@
-Status: amended by ADR-0008
+Status: amended by ADR-0008 and ADR-20261220-2052
 
 # Route tracker writes per content kind
 

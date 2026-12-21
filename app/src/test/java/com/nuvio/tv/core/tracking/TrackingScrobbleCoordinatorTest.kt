@@ -117,15 +117,6 @@ class TrackingScrobbleCoordinatorTest {
     }
 
     @Test
-    fun `with the toggle off a mal stop never reaches AniList`() = runTest {
-        val setup = RoutingSetup(useAniListForAnime = false)
-
-        setup.coordinator.scrobble(TrackingScrobbleAction.STOP, event(TrackingExternalIds(mal = 5114)))
-
-        assertEquals(0, setup.aniList.callCount)
-    }
-
-    @Test
     fun `with AniList disconnected a mal stop reaches no tracker`() = runTest {
         val setup = RoutingSetup(state = AniListAuthState.Disconnected)
 
@@ -203,7 +194,6 @@ class TrackingScrobbleCoordinatorTest {
 
     private class RoutingSetup(
         state: AniListAuthState = AniListAuthState.Connected(42, "neo", 2_000_000_000_000L),
-        useAniListForAnime: Boolean = true,
         seekPolicy: TrackingSeekScrobblePolicy = TrackingSeekScrobblePolicy.NONE
     ) {
         val aniList = FakeScrobbler(TrackingProviderId.ANILIST, seekPolicy = seekPolicy)
@@ -211,15 +201,12 @@ class TrackingScrobbleCoordinatorTest {
             providerRegistry = TrackingProviderRegistry(
                 listOf(ScrobbleProvider(aniList, authenticated = state !is AniListAuthState.Disconnected))
             ),
-            aniListOwnership = RuleOwnership(state, useAniListForAnime)
+            aniListOwnership = RuleOwnership(state)
         )
     }
 
-    private class RuleOwnership(
-        private val state: AniListAuthState,
-        private val useAniListForAnime: Boolean
-    ) : AniListOwnership {
-        override fun ownsWrite(media: TrackingMediaReference) = isAniListOwned(media.ids, state, useAniListForAnime)
+    private class RuleOwnership(private val state: AniListAuthState) : AniListOwnership {
+        override fun ownsWrite(media: TrackingMediaReference) = isAniListOwned(media.ids, state)
         override val readRoutingActive: StateFlow<Boolean> = MutableStateFlow(false)
         override fun isAniListContentId(contentId: String?) = error("unused")
     }

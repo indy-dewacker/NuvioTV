@@ -14,8 +14,8 @@ class AniListUnmarkGateTest {
     private val connected = AniListAuthState.Connected(42, "neo", 2_000_000_000_000L)
     private val episode3 = video("kitsu:7442:3", 1, 3)
 
-    private fun gate(useAniListForAnime: Boolean = true) =
-        AniListUnmarkGate { media -> isAniListOwned(media.ids, connected, useAniListForAnime) }
+    private fun gate() =
+        AniListUnmarkGate { media -> isAniListOwned(media.ids, connected) }
 
     private fun episodeMedia(parent: String, video: Video) = buildTrackingMediaReference(
         contentType = "series",
@@ -81,17 +81,13 @@ class AniListUnmarkGateTest {
     }
 
     @Test
-    fun `an imdb-only series or a mal item with the toggle off unmarks without a dialog`() {
+    fun `an imdb-only series unmarks without a dialog`() {
         val imdbEpisode = video("tt0903747:1:3", 1, 3)
         val on = gate()
-        val off = gate(useAniListForAnime = false)
 
         assertFalse(on.holds(episodeMedia("tt0903747", imdbEpisode), AniListUnmarkRequest.Episode(imdbEpisode, 1, 3)))
         assertFalse(on.holds(seasonMedia("tt0903747", 1), AniListUnmarkRequest.Season(1)))
-        assertFalse(off.holds(episodeMedia("mal:16498", episode3), AniListUnmarkRequest.Episode(episode3, 1, 3)))
-        assertFalse(off.holds(seasonMedia("mal:16498", 1), AniListUnmarkRequest.Season(1)))
         assertNull(on.pending.value)
-        assertNull(off.pending.value)
     }
 
     private fun video(id: String, season: Int, episode: Int) = Video(

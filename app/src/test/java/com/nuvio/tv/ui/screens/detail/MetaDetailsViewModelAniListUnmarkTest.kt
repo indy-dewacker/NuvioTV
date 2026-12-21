@@ -135,17 +135,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
         coVerify(exactly = 1) { seasonRepository.removeFromHistoryBatch(any(), any(), any()) }
     }
 
-    @Test
-    fun `with the toggle off an episode unmark is written at once without a confirmation`() {
-        val (viewModel, repository) = viewModel(useAniListForAnime = false)
-
-        viewModel.onEvent(MetaDetailsEvent.OnToggleEpisodeWatched(episode3))
-
-        assertNull(viewModel.aniListUnmarkConfirmation.value)
-        coVerify(exactly = 1) { repository.removeFromHistory(PARENT, "kitsu:7442:3", 1, 3) }
-    }
-
-    private fun viewModel(useAniListForAnime: Boolean = true): Pair<MetaDetailsViewModel, WatchProgressRepository> {
+    private fun viewModel(): Pair<MetaDetailsViewModel, WatchProgressRepository> {
         val profileManager = mockk<ProfileManager>(relaxed = true)
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
         val store = TestPreferencesStore()
@@ -181,7 +171,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
             profileManager = profileManager,
             metaDetailsSessionState = mockk(relaxed = true),
             watchedSeriesStateHolder = watchedSeriesStateHolder,
-            aniListOwnership = RuleOwnership(useAniListForAnime),
+            aniListOwnership = RuleOwnership(),
             savedStateHandle = SavedStateHandle(mapOf("itemId" to PARENT, "itemType" to "series"))
         )
         viewModel.showMetaForTest(meta())
@@ -189,9 +179,9 @@ class MetaDetailsViewModelAniListUnmarkTest {
         return viewModel to repository
     }
 
-    private class RuleOwnership(private val useAniListForAnime: Boolean) : AniListOwnership {
+    private class RuleOwnership : AniListOwnership {
         private val state = AniListAuthState.Connected(42, "neo", 2_000_000_000_000L)
-        override fun ownsWrite(media: TrackingMediaReference) = isAniListOwned(media.ids, state, useAniListForAnime)
+        override fun ownsWrite(media: TrackingMediaReference) = isAniListOwned(media.ids, state)
         override val readRoutingActive: StateFlow<Boolean> = MutableStateFlow(false)
         override fun isAniListContentId(contentId: String?) = error("unused")
     }

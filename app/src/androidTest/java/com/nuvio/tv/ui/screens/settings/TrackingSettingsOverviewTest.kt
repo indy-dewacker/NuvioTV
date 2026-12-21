@@ -52,21 +52,18 @@ class TrackingSettingsOverviewTest {
 
         composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).assertIsDisplayed()
         composeRule.onNodeWithText(context.getString(R.string.anilist_connect_action)).assertIsDisplayed()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_USE_FOR_ANIME).assertDoesNotExist()
         composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).performClick()
         assertEquals(1, clicks)
         assertEquals(AniListEntryAction.START_CONNECT, aniListEntryAction(AniListAuthState.Disconnected))
     }
 
     @Test
-    fun connectedAniListShowsAccountExpiryPendingAndToggle() {
-        var toggled: Boolean? = null
+    fun connectedAniListShowsAccountExpiryAndPending() {
         setOverview(
             aniListState = AniListSettingsUiState(
                 authState = AniListAuthState.Connected(7L, "Mira", 1_798_761_600_000L),
                 pendingCount = 3
-            ),
-            onAniListUseForAnimeChanged = { toggled = it }
+            )
         )
 
         val subtitle = listOf(
@@ -75,13 +72,6 @@ class TrackingSettingsOverviewTest {
             context.resources.getQuantityString(R.plurals.anilist_pending_changes, 3, 3)
         ).joinToString("\n")
         composeRule.onNodeWithText(subtitle).assertIsDisplayed()
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.OVERVIEW_LIST).performScrollToNode(
-            hasTestTag(TrackingSettingsTestTags.ANILIST_USE_FOR_ANIME)
-        )
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_USE_FOR_ANIME)
-            .assertIsDisplayed()
-            .performClick()
-        assertEquals(false, toggled)
     }
 
     @Test
@@ -106,22 +96,6 @@ class TrackingSettingsOverviewTest {
         composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).performClick()
         assertEquals(1, clicks)
         assertEquals(AniListEntryAction.START_CONNECT, aniListEntryAction(state))
-    }
-
-    @Test
-    fun remoteFocusMovesFromTheAniListRowToTheToggle() {
-        setOverview(
-            aniListState = AniListSettingsUiState(
-                authState = AniListAuthState.Connected(7L, "Mira", 1_798_761_600_000L)
-            )
-        )
-
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_PROVIDER).requestFocus()
-            .assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.OVERVIEW_LIST).performScrollToNode(
-            hasTestTag(TrackingSettingsTestTags.ANILIST_USE_FOR_ANIME)
-        )
-        composeRule.onNodeWithTag(TrackingSettingsTestTags.ANILIST_USE_FOR_ANIME).requestFocus().assertIsFocused()
     }
 
     @Test
@@ -158,15 +132,13 @@ class TrackingSettingsOverviewTest {
 
     private fun setOverview(
         aniListState: AniListSettingsUiState = AniListSettingsUiState(),
-        onAniListClick: () -> Unit = {},
-        onAniListUseForAnimeChanged: (Boolean) -> Unit = {}
+        onAniListClick: () -> Unit = {}
     ) {
         composeRule.setContent {
             NuvioTheme {
                 TrackingSettingsOverview(
                     aniListState = aniListState,
-                    onAniListClick = onAniListClick,
-                    onAniListUseForAnimeChanged = onAniListUseForAnimeChanged
+                    onAniListClick = onAniListClick
                 )
             }
         }
