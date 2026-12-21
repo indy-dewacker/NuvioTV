@@ -19,6 +19,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -28,6 +29,7 @@ import com.nuvio.tv.core.tracking.LibraryMembershipLookup
 import com.nuvio.tv.core.tracking.ListStatusLookup
 import com.nuvio.tv.core.tracking.NoListStatusLookup
 import com.nuvio.tv.core.tracking.CardListStatus
+import com.nuvio.tv.ui.theme.NuvioColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.accentBrush
 
@@ -61,14 +63,22 @@ fun ListStatusMarker(
         CardListStatus.DROPPED -> Icons.Default.Close to R.string.cd_list_status_dropped
         CardListStatus.COMPLETED -> Icons.Default.Check to R.string.episodes_cd_watched
     }
+    // Status hues come from the semantic tokens; planning stays on the accent like the library bookmark.
+    val fill: Color? = when (status) {
+        CardListStatus.WATCHING -> NuvioColors.Info
+        CardListStatus.REWATCHING -> NuvioColors.Success
+        CardListStatus.PAUSED -> NuvioColors.Warning
+        CardListStatus.DROPPED -> NuvioColors.Error
+        CardListStatus.PLANNING, CardListStatus.COMPLETED -> null
+    }
     Icon(
         imageVector = icon,
-        tint = palette.onSecondary,
+        tint = if (fill != null) Color(0xFF111111) else palette.onSecondary,
         contentDescription = stringResource(description),
         modifier = modifier
             .size(size)
             .shadow(10.dp, shape = CircleShape, spotColor = Color.Transparent)
-            .background(palette.accentBrush(), CircleShape)
+            .background(if (fill != null) SolidColor(fill) else palette.accentBrush(), CircleShape)
             .padding(iconPadding)
     )
 }
