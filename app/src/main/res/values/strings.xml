@@ -209,6 +209,11 @@
 
     <string name="detail_added_to_library">Added to library</string>
     <string name="cd_in_library">In library</string>
+    <string name="cd_list_status_watching">Watching</string>
+    <string name="cd_list_status_rewatching">Rewatching</string>
+    <string name="cd_list_status_planning">Planned</string>
+    <string name="cd_list_status_paused">Paused</string>
+    <string name="cd_list_status_dropped">Dropped</string>
     <string name="detail_removed_from_library">Removed from library</string>
     <string name="detail_episode_marked_watched">Episode marked as watched</string>
     <string name="detail_episode_marked_unwatched">Episode marked as unwatched</string>
@@ -885,6 +890,12 @@
     <string name="layout_season_posters_sub">Show seasons as posters instead of text tabs when available.</string>
     <string name="layout_blur_unwatched">Blur Unwatched Episodes</string>
     <string name="layout_blur_unwatched_sub">Blur episode thumbnails until watched to avoid spoilers.</string>
+    <string name="layout_section_display">Display size</string>
+    <string name="layout_section_display_desc">Scale the whole app down if it feels too zoomed in.</string>
+    <string name="layout_display_size_sub">Applies to every screen, including the player.</string>
+    <string name="layout_display_size_compact">Compact</string>
+    <string name="layout_display_size_small">Small</string>
+    <string name="layout_display_size_default">Default</string>
     <string name="layout_episode_options_overlay">Episode Options Overlay</string>
     <string name="layout_episode_options_overlay_sub">Choose the appearance shown when holding an episode.</string>
     <string name="layout_episode_options_overlay_none">None</string>

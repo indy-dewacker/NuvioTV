@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -334,8 +335,17 @@ fun GridContentCard(
                     )
                 }
 
-                if (isWatched) {
+                val listStatus = rememberListStatus(item.id)
+                if (isWatched || listStatus == CardListStatus.COMPLETED) {
                     WatchedMarker(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                            .zIndex(2f)
+                    )
+                } else if (listStatus != null) {
+                    ListStatusMarker(
+                        status = listStatus,
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)

@@ -21,6 +21,7 @@ import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.domain.model.ContinueWatchingClickAction
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.DiscoverLocation
+import com.nuvio.tv.domain.model.DisplaySize
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.enabledAddons
@@ -74,6 +75,7 @@ data class LayoutSettingsUiState(
     val showPremieresInCw: Boolean = true,
     val showLibraryBadge: Boolean = true,
     val hideCalendar: Boolean = false,
+    val displaySize: DisplaySize = DisplaySize.DEFAULT,
     val continueWatchingEnabled: Boolean = true,
     val continueWatchingSortMode: ContinueWatchingSortMode = ContinueWatchingSortMode.DEFAULT,
     val continueWatchingClickAction: ContinueWatchingClickAction = ContinueWatchingClickAction.STREAM,
@@ -128,6 +130,7 @@ sealed class LayoutSettingsEvent {
     data class SetShowUnairedNextUp(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetShowPremieresInCw(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetShowLibraryBadge(val enabled: Boolean) : LayoutSettingsEvent()
+    data class SetDisplaySize(val size: DisplaySize) : LayoutSettingsEvent()
     data class SetHideCalendar(val hidden: Boolean) : LayoutSettingsEvent()
     data class SetContinueWatchingEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetContinueWatchingSortMode(val mode: ContinueWatchingSortMode) : LayoutSettingsEvent()
@@ -348,6 +351,11 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
+            layoutPreferenceDataStore.displaySize.distinctUntilChanged().collectLatest { size ->
+                updateUiStateIfChanged { it.copy(displaySize = size) }
+            }
+        }
+        viewModelScope.launch {
             layoutPreferenceDataStore.hideCalendar.distinctUntilChanged().collectLatest { hidden ->
                 updateUiStateIfChanged { it.copy(hideCalendar = hidden) }
             }
@@ -436,6 +444,7 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetShowUnairedNextUp -> setShowUnairedNextUp(event.enabled)
             is LayoutSettingsEvent.SetShowPremieresInCw -> setShowPremieresInCw(event.enabled)
             is LayoutSettingsEvent.SetShowLibraryBadge -> setShowLibraryBadge(event.enabled)
+            is LayoutSettingsEvent.SetDisplaySize -> setDisplaySize(event.size)
             is LayoutSettingsEvent.SetHideCalendar -> setHideCalendar(event.hidden)
             is LayoutSettingsEvent.SetContinueWatchingEnabled -> setContinueWatchingEnabled(event.enabled)
             is LayoutSettingsEvent.SetContinueWatchingSortMode -> setContinueWatchingSortMode(event.mode)
@@ -785,6 +794,13 @@ class LayoutSettingsViewModel @Inject constructor(
         if (_uiState.value.showLibraryBadge == enabled) return
         viewModelScope.launch {
             layoutPreferenceDataStore.setShowLibraryBadge(enabled)
+        }
+    }
+
+    private fun setDisplaySize(size: DisplaySize) {
+        if (_uiState.value.displaySize == size) return
+        viewModelScope.launch {
+            layoutPreferenceDataStore.setDisplaySize(size)
         }
     }
 

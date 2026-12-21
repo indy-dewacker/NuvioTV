@@ -126,6 +126,9 @@ import com.nuvio.tv.ui.components.continueWatchingShouldBlur
 import com.nuvio.tv.ui.components.continueWatchingUsesEpisodeThumbnails
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.MonochromePosterPlaceholder
+import com.nuvio.tv.core.tracking.CardListStatus
+import com.nuvio.tv.ui.components.ListStatusMarker
+import com.nuvio.tv.ui.components.rememberListStatus
 import com.nuvio.tv.ui.components.LibraryMarker
 import com.nuvio.tv.ui.components.LocalLibraryMembershipLookup
 import com.nuvio.tv.ui.components.WatchedMarker
@@ -265,6 +268,7 @@ private fun ModernCatalogRowItem(
     val isWatched = metaPreview?.let { isCatalogItemWatched(it) } ?: false
     val libraryMembershipLookup = LocalLibraryMembershipLookup.current.value
     val isInLibrary = metaPreview?.let { libraryMembershipLookup.contains(it.id, it.apiType) } ?: false
+    val listStatus = metaPreview?.let { rememberListStatus(it.id) }
     val isCardFocusedRef = remember { booleanArrayOf(false) }
     val isCardFocusedState = remember { mutableStateOf(false) }
     val focusJobRef = remember { arrayOfNulls<Job>(1) }
@@ -378,6 +382,7 @@ private fun ModernCatalogRowItem(
         isBackdropExpanded = effectiveBackdropExpanded,
         isWatched = isWatched,
         isInLibrary = isInLibrary,
+        listStatus = listStatus,
         focusRequester = requester,
         onFocused = remember(scheduleSettledFocus) {
             {
@@ -1041,6 +1046,7 @@ private fun ModernCarouselCard(
     isBackdropExpanded: Boolean,
     isWatched: Boolean,
     isInLibrary: Boolean,
+    listStatus: CardListStatus?,
     focusRequester: FocusRequester,
     onFocused: () -> Unit,
     onFocusStateChanged: (Boolean) -> Unit = {},
@@ -1449,8 +1455,16 @@ private fun ModernCarouselCard(
                 )
             }
 
-            if (isWatched) {
+            if (isWatched || listStatus == CardListStatus.COMPLETED) {
                 WatchedMarker(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                        .zIndex(2f)
+                )
+            } else if (listStatus != null) {
+                ListStatusMarker(
+                    status = listStatus,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
