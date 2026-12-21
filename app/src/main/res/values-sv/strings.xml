@@ -733,10 +733,6 @@
     <string name="debug_progress_indicator_default">Standard</string>
     <string name="debug_progress_indicator_large">Stor</string>
     <string name="debug_section_features">Funktionsväxlare</string>
-    <string name="debug_account_tab_title">Kontoflik</string>
-    <string name="debug_account_tab_subtitle">Visa fliken Konto i inställningsmenyn</string>
-    <string name="debug_sync_code_title">Synkkodsfunktioner</string>
-    <string name="debug_sync_code_subtitle">Visa knapparna för att skapa och ange en synkroniseringskod i kontoinställningarna</string>
     <string name="debug_buffer_logs_title">Aktivera BUFFER-loggning</string>
     <string name="debug_buffer_logs_subtitle">Skriv regelbundet diagnostik om spelarens buffert till logcat (av som standard).</string>
     <string name="debug_error_dialog_title">Uppspelningsfel</string>
@@ -1522,7 +1518,6 @@
     <string name="experience_mode_advanced">Avancerat läge</string>
     <string name="experience_mode_choose_title">Välj hur du vill använda Nuvio</string>
     <string name="experience_mode_choose_subtitle">Börja enkelt eller lås upp alla anpassningsmöjligheter. Du kan ändra när som helst.</string>
-    <string name="experience_mode_advanced_card_subtitle">Alla inställningar för layout, katalogordning, samlingar, insticksmoduler och diagnostik.</string>
     <string name="experience_mode_group_title">Användarläge</string>
     <string name="essential_addon_continue_for_now">Fortsätt tills vidare</string>
     <string name="essential_playback_basics">Grundläggande uppspelningsinställningar</string>

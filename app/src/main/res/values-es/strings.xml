@@ -367,7 +367,6 @@
     <string name="experience_mode_advanced">Avanzado</string>
     <string name="experience_mode_choose_title">Elige tu experiencia de Nuvio</string>
     <string name="experience_mode_choose_subtitle">Empieza de forma sencilla o desbloquea todas las personalizaciones. Puedes cambiar cuando quieras.</string>
-    <string name="experience_mode_advanced_card_subtitle">Ajustes completos, controles de diseño, orden de catálogo, colecciones, complementos y diagnóstico.</string>
     <string name="experience_mode_group_title">Modo de experiencia</string>
     <string name="essential_addon_continue_for_now">Continuar por ahora</string>
     <string name="essential_playback_basics">Aspectos básicos de reproducción</string>
@@ -959,10 +958,6 @@
     <string name="debug_progress_indicator_default">Predeterminado</string>
     <string name="debug_progress_indicator_large">Grande</string>
     <string name="debug_section_features">Alternar características</string>
-    <string name="debug_account_tab_title">Pestaña de cuenta</string>
-    <string name="debug_account_tab_subtitle">Mostrar la pestaña Cuenta en navegación de configuración</string>
-    <string name="debug_sync_code_title">Características de código de sincronización</string>
-    <string name="debug_sync_code_subtitle">Mostrar botones de generar/introducir código de sincronización en configuración de cuenta</string>
     <string name="debug_buffer_logs_title">Habilitar registros de BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Emite diagnósticos periódicos del búfer del reproductor en logcat (deshabilitado por defecto)</string>
     <string name="debug_error_dialog_title">Error de reproducción</string>

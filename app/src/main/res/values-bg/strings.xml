@@ -363,7 +363,6 @@
     <string name="experience_mode_advanced">Разширено</string>
     <string name="experience_mode_choose_title">Изберете вашето Nuvio изживяване</string>
     <string name="experience_mode_choose_subtitle">Започнете с простото или отключете всяка персонализация. Можете да превключвате по всяко време.</string>
-    <string name="experience_mode_advanced_card_subtitle">Пълни настройки, контроли за оформление, подреждане в каталога, колекции, плъгини и диагностика.</string>
     <string name="experience_mode_group_title">Режим на преживяване</string>
     <string name="essential_addon_continue_for_now">Продължи засега</string>
     <string name="essential_playback_basics">Основни принципи на възпроизвеждането</string>
@@ -943,10 +942,6 @@
     <string name="debug_progress_indicator_default">По подразбиране</string>
     <string name="debug_progress_indicator_large">Голям</string>
     <string name="debug_section_features">Превключватели на функции</string>
-    <string name="debug_account_tab_title">Раздел „Акаунт“</string>
-    <string name="debug_account_tab_subtitle">Показване на раздела „Акаунт“ в навигацията „Настройки“</string>
-    <string name="debug_sync_code_title">Характеристики на синхронизиращия код</string>
-    <string name="debug_sync_code_subtitle">Показване на бутоните „Генериране/Въвеждане на код за синхронизация“ в настройките на акаунта</string>
     <string name="debug_buffer_logs_title">Активиране на BUFFER Logs</string>
     <string name="debug_buffer_logs_subtitle">Изпращане на периодична диагностика на буфера на плейъра към logcat (по подразбиране е деактивирано)</string>
     <string name="debug_error_dialog_title">Грешка при възпроизвеждане</string>

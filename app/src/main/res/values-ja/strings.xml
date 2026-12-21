@@ -364,7 +364,6 @@
     <string name="experience_mode_advanced">詳細</string>
     <string name="experience_mode_choose_title">Nuvioのエクスペリエンスを選択</string>
     <string name="experience_mode_choose_subtitle">シンプルに始めるか、すべてのカスタマイズを解除。いつでも切り替え可能です。</string>
-    <string name="experience_mode_advanced_card_subtitle">すべての設定、レイアウト制御、カタログ順序、コレクション、プラグイン、診断。</string>
     <string name="experience_mode_group_title">エクスペリエンスモード</string>
     <string name="essential_addon_continue_for_now">とりあえず続ける</string>
     <string name="essential_playback_basics">再生の基本</string>
@@ -966,10 +965,6 @@
     <string name="debug_progress_indicator_default">デフォルト</string>
     <string name="debug_progress_indicator_large">大</string>
     <string name="debug_section_features">機能トグル</string>
-    <string name="debug_account_tab_title">アカウントタブ</string>
-    <string name="debug_account_tab_subtitle">設定ナビゲーションにアカウントタブを表示</string>
-    <string name="debug_sync_code_title">同期コード機能</string>
-    <string name="debug_sync_code_subtitle">アカウント設定に同期コードの生成/入力ボタンを表示</string>
     <string name="debug_buffer_logs_title">BUFFERログを有効にする</string>
     <string name="debug_buffer_logs_subtitle">プレーヤーバッファ診断をlogcatに定期的に出力します(デフォルト無効)</string>
     <string name="debug_error_dialog_title">再生エラー</string>

@@ -393,7 +393,6 @@
     <string name="experience_mode_advanced">Nâng cao</string>
     <string name="experience_mode_choose_title">Chọn trải nghiệm Nuvio của bạn</string>
     <string name="experience_mode_choose_subtitle">Bắt đầu đơn giản hoặc mở khóa mọi tùy chọn cá nhân hóa. Bạn có thể chuyển đổi bất cứ lúc nào.</string>
-    <string name="experience_mode_advanced_card_subtitle">Đầy đủ cài đặt, tùy chọn bố cục, thứ tự danh mục, bộ sưu tập, tiện ích và chẩn đoán.</string>
     <string name="experience_mode_group_title">Chế độ trải nghiệm</string>
     <string name="essential_addon_continue_for_now">Tiếp tục ngay bây giờ</string>
     <string name="essential_playback_basics">Phát lại cơ bản</string>
@@ -1065,10 +1064,6 @@
     <string name="debug_progress_indicator_default">Mặc định</string>
     <string name="debug_progress_indicator_large">Lớn</string>
     <string name="debug_section_features">Bật/tắt tính năng</string>
-    <string name="debug_account_tab_title">Thẻ Tài khoản</string>
-    <string name="debug_account_tab_subtitle">Hiển thị thẻ Tài khoản trong Cài đặt điều hướng</string>
-    <string name="debug_sync_code_title">Tính năng mã đồng bộ</string>
-    <string name="debug_sync_code_subtitle">Hiển thị nút Tạo/Nhập mã đồng bộ trong cài đặt Tài khoản</string>
     <string name="debug_buffer_logs_title">Bật nhật ký BỘ ĐỆM</string>
     <string name="debug_buffer_logs_subtitle">Ghi định kỳ thông tin chẩn đoán bộ đệm của trình phát vào logcat (đã tắt theo mặc định)</string>
     <string name="debug_error_dialog_title">Lỗi phát lại</string>

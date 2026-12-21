@@ -314,7 +314,6 @@
     <string name="experience_mode_advanced">Lanjutan</string>
     <string name="experience_mode_choose_title">Pilih pengalaman Nuvio Anda</string>
     <string name="experience_mode_choose_subtitle">Mulai sederhana atau buka semua kustomisasi. Anda bisa beralih kapan saja.</string>
-    <string name="experience_mode_advanced_card_subtitle">Pengaturan lengkap, kontrol tata letak, urutan katalog, koleksi, plug-in, dan diagnostik.</string>
     <string name="experience_mode_group_title">Mode pengalaman</string>
     <string name="essential_addon_continue_for_now">Lanjutkan untuk sekarang</string>
     <string name="essential_playback_basics">Dasar pemutaran</string>
@@ -688,10 +687,6 @@
     <string name="debug_playback_error_title">Layar Error Pemutaran</string>
     <string name="debug_playback_error_subtitle">Tampilkan popup error pemutaran yang disimulasikan</string>
     <string name="debug_section_features">Sakelar Fitur</string>
-    <string name="debug_account_tab_title">Tab Akun</string>
-    <string name="debug_account_tab_subtitle">Tampilkan tab Akun di navigasi Pengaturan</string>
-    <string name="debug_sync_code_title">Fitur Kode Sinkronisasi</string>
-    <string name="debug_sync_code_subtitle">Tampilkan tombol Buat/Masukkan Kode Sinkronisasi di pengaturan Akun</string>
     <string name="debug_error_dialog_title">Error Pemutaran</string>
     <string name="debug_error_dialog_subtitle">Terjadi error saat pemutaran.\n\nError: Error simulasi pengujian - ini bukan kegagalan nyata. Sumber menghasilkan HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Tutup</string>

@@ -318,7 +318,6 @@
     <string name="experience_mode_advanced">Pokročilý</string>
     <string name="experience_mode_choose_title">Vyberte si režim Nuvio</string>
     <string name="experience_mode_choose_subtitle">Začněte jednoduše nebo si odemkněte veškeré přizpůsobení. Kdykoli můžete přepnout.</string>
-    <string name="experience_mode_advanced_card_subtitle">Plné nastavení, ovládání rozvržení, pořadí katalogů, kolekce, pluginy a diagnostika.</string>
     <string name="experience_mode_group_title">Režim zkušenosti</string>
     <string name="essential_addon_continue_for_now">Zatím pokračovat bez doplňku</string>
     <string name="essential_playback_basics">Základy přehrávání</string>
@@ -803,10 +802,6 @@
     <string name="debug_progress_indicator_default">Výchozí</string>
     <string name="debug_progress_indicator_large">Velká</string>
     <string name="debug_section_features">Přepínače funkcí</string>
-    <string name="debug_account_tab_title">Karta Účet</string>
-    <string name="debug_account_tab_subtitle">Zobrazit kartu Účet v navigaci Nastavení</string>
-    <string name="debug_sync_code_title">Funkce synchronizačního kódu</string>
-    <string name="debug_sync_code_subtitle">Zobrazit tlačítka Generovat/Zadat synchronizační kód v nastavení Účtu</string>
     <string name="debug_buffer_logs_title">Zapnout BUFFER logy</string>
     <string name="debug_buffer_logs_subtitle">Odesílat pravidelnou diagnostiku bufferu přehrávače do logcatu (ve výchozím stavu vypnuto)</string>
     <string name="debug_error_dialog_title">Chyba přehrávání</string>

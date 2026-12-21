@@ -392,7 +392,6 @@
     <string name="experience_mode_advanced">Haladó</string>
     <string name="experience_mode_choose_title">Válaszd ki a Nuvio élményt</string>
     <string name="experience_mode_choose_subtitle">Kezdd egyszerűen, vagy oldj fel minden testreszabást. Bármikor válthatsz.</string>
-    <string name="experience_mode_advanced_card_subtitle">Teljes beállítások, elrendezés vezérlők, katalógus sorrend, gyűjtemények, bővítmények és diagnosztika.</string>
     <string name="experience_mode_group_title">Élmény mód</string>
     <string name="essential_addon_continue_for_now">Folytatás egyelőre</string>
     <string name="essential_playback_basics">Lejátszási alapok</string>
@@ -1058,10 +1057,6 @@
     <string name="debug_progress_indicator_default">Alapértelmezett</string>
     <string name="debug_progress_indicator_large">Nagy</string>
     <string name="debug_section_features">Funkciókapcsolók</string>
-    <string name="debug_account_tab_title">Fiók fül</string>
-    <string name="debug_account_tab_subtitle">Fiók fül megjelenítése a navigációs beállításoknál</string>
-    <string name="debug_sync_code_title">Szinkronizációs kód funkciók</string>
-    <string name="debug_sync_code_subtitle">Szinkronizációs kód generálása/megadása gombok a fiókbeállításoknál</string>
     <string name="debug_buffer_logs_title">BUFFER naplók engedélyezése</string>
     <string name="debug_buffer_logs_subtitle">Időszakos lejátszó puffer diagnosztika küldése a logcat-be (alapértelmezés szerint kikapcsolva)</string>
     <string name="debug_error_dialog_title">Lejátszási hiba</string>

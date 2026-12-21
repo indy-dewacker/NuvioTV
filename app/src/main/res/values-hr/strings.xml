@@ -397,7 +397,6 @@
     <string name="experience_mode_advanced">Napredno</string>
     <string name="experience_mode_choose_title">Odaberi svoje Nuvio iskustvo</string>
     <string name="experience_mode_choose_subtitle">Kreni jednostavno ili otključaj sve prilagodbe. Možeš promijeniti bilo kada.</string>
-    <string name="experience_mode_advanced_card_subtitle">Sve postavke, kontrole izgleda, redoslijed kataloga, kolekcije, pluginovi i dijagnostika.</string>
     <string name="experience_mode_group_title">Način iskustva</string>
     <string name="essential_addon_continue_for_now">Nastavi za sada</string>
     <string name="essential_playback_basics">Osnove reprodukcije</string>
@@ -1047,10 +1046,6 @@
     <string name="debug_progress_indicator_default">Zadani</string>
     <string name="debug_progress_indicator_large">Veliki</string>
     <string name="debug_section_features">Prekidači značajki</string>
-    <string name="debug_account_tab_title">Kartica Račun</string>
-    <string name="debug_account_tab_subtitle">Prikaži karticu Račun u navigaciji postavki</string>
-    <string name="debug_sync_code_title">Značajke koda za sinkronizaciju</string>
-    <string name="debug_sync_code_subtitle">Prikaži gumbe Generiraj/Unesi kôd za sinkronizaciju u postavkama računa</string>
     <string name="debug_buffer_logs_title">Omogući BUFFER zapise</string>
     <string name="debug_buffer_logs_subtitle">Periodički ispisuj dijagnostiku međuspremnika playera u logcat (isključeno prema zadanim postavkama)</string>
     <string name="debug_error_dialog_title">Pogreška reprodukcije</string>
