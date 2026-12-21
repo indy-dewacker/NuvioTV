@@ -150,6 +150,35 @@ class OkHttpAniListApiTest {
     }
 
     @Test
+    fun `airingSchedule maps upcoming episodes and skips shows with none`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"MediaListCollection":{"lists":[{"entries":[
+                  {"media":{"id":1,"idMal":10,"title":{"romaji":"Romaji","english":"English"},
+                    "coverImage":{"extraLarge":"c"},"bannerImage":"b",
+                    "airingSchedule":{"nodes":[{"episode":3,"airingAt":1800000000}]}}},
+                  {"media":{"id":2,"idMal":null,"title":{"romaji":"Done"},"airingSchedule":{"nodes":[]}}}
+                ]}]}}}"""
+            )
+        )
+
+        val shows = api.airingSchedule("tok", userId = 42L)
+
+        assertEquals(
+            listOf(
+                AniListAiringShow(
+                    id = 1, idMal = 10, title = "English", poster = "c", banner = "b",
+                    episodes = listOf(AniListAiringEpisode(3, 1800000000L))
+                )
+            ),
+            shows
+        )
+        val query = Json.parseToJsonElement(server.takeRequest().body.readUtf8())
+            .jsonObject["query"]!!.jsonPrimitive.content
+        assertTrue(query.contains("status_in: [CURRENT, PLANNING]"))
+    }
+
+    @Test
     fun `viewer maps id and name`() = runBlocking {
         server.enqueue(MockResponse().setBody("""{"data":{"Viewer":{"id":42,"name":"neo"}}}"""))
 

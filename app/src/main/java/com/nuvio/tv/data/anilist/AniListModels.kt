@@ -40,6 +40,18 @@ data class AniListMedia(
     val listEntry: AniListEntry?
 )
 
+data class AniListAiringEpisode(val episode: Int, val airingAtEpochSec: Long)
+
+/** A Watching or Planning title with its not-yet-aired episodes. */
+data class AniListAiringShow(
+    val id: Long,
+    val idMal: Long?,
+    val title: String,
+    val poster: String?,
+    val banner: String?,
+    val episodes: List<AniListAiringEpisode>
+)
+
 sealed class AniListApiException(message: String, cause: Throwable? = null) : Exception(message, cause) {
     class Unauthorized : AniListApiException("AniList rejected the access token")
     class RateLimited(val retryAfterSeconds: Long?) : AniListApiException("AniList rate limit reached")

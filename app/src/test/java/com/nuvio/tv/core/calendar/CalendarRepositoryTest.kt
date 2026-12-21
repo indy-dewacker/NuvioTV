@@ -161,7 +161,8 @@ class CalendarRepositoryTest {
             cwEnrichmentCache = mockk {
                 every { snapshotVersion } returns MutableStateFlow(0)
                 coEvery { getNextUpSnapshot() } returns emptyList()
-            }
+            },
+            aniListAiring = mockk(relaxed = true) { every { series } returns flowOf(emptyList()) }
         )
     }
 
