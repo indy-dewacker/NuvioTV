@@ -1,6 +1,5 @@
 package com.nuvio.tv.domain.model
 
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -173,21 +172,25 @@ class LibrarySyncReducerTest {
     }
 
     @Test
-    fun snapshotKeepsLocalServerTitles() {
-        val serverItem = libraryItem(ServerItemRef("c1", "42").encode())
+    fun snapshotTreatsUnknownIdFormatsAsOrdinaryRows() {
         val state = LibrarySyncState(
-            items = listOf(serverItem, libraryItem("gone")),
+            items = listOf(libraryItem("srv1:abc:1"), libraryItem("gone")),
             deltaInitialized = true
         )
 
         val result = LibrarySyncReducer.applySnapshot(
             state = state,
-            remoteItems = listOf(libraryItem("remote")),
+            remoteItems = listOf(
+                libraryItem("tt1234567"),
+                libraryItem("mal:21"),
+                libraryItem("anilist:99"),
+                libraryItem("weird:::id")
+            ),
             cursorEventId = 3L
         )
 
         assertEquals(
-            setOf("remote", serverItem.id),
+            setOf("tt1234567", "mal:21", "anilist:99", "weird:::id"),
             result.state.items.mapTo(mutableSetOf(), SavedLibraryItem::id)
         )
         assertFalse(result.preservedLocalItems)

@@ -52,9 +52,6 @@ internal fun aniListEntryPresentation(
     }
 }
 
-/** The "Use AniList for anime" toggle shows only while an account is linked. */
-internal fun showsAniListToggle(state: AniListSettingsUiState): Boolean = state.hasAccount
-
 internal enum class AniListEntryAction { CONFIRM_DISCONNECT, START_CONNECT }
 
 /**

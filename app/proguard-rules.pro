@@ -33,7 +33,6 @@
 
 # ── OkHttp ─────────────────────────────────────────────────────────────────────
 -dontwarn okhttp3.internal.platform.**
--dontwarn org.conscrypt.**
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
 
@@ -95,12 +94,11 @@
 # so keep the whole package to avoid JNI lookup crashes after R8.
 -keep class is.xyz.mpv.** { *; }
 
-# ── Missing class stubs (referenced by cloudstream3 / jsoup / newpipe) ────────
+# ── Missing class stubs (referenced by newpipe) ────────
 -dontwarn org.mozilla.javascript.**
 -dontwarn com.google.re2j.**
 -dontwarn javax.script.**
 -dontwarn okhttp3.internal.sse.**
--dontwarn org.jsoup.helper.Re2jRegex
 
 # ── DexClassLoader runtime deps (CloudStream extensions) ─────────────────────
 # Extensions are DEX files loaded at runtime via DexClassLoader. They resolve
@@ -113,10 +111,6 @@
 -keepclassmembers class okhttp3.** { *; }
 -keep class okio.** { *; }
 -keepclassmembers class okio.** { *; }
--keep class org.jsoup.** { *; }
--keepclassmembers class org.jsoup.** { *; }
--keep class com.fasterxml.jackson.** { *; }
--keepclassmembers class com.fasterxml.jackson.** { *; }
 
 # AndroidX components referenced by extensions
 -keep class androidx.fragment.app.** { *; }

@@ -153,15 +153,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
     }
 
     @Test
-    fun `with the toggle off AniList gets nothing`() = runBlocking {
-        val harness = Harness(useAniListForAnime = false)
-
-        harness.repository.markAsCompletedBatch(listOf(episode("mal:5114", 1, 3), movie("tt0944947")))
-
-        assertEquals(0, harness.aniList.adds.size)
-    }
-
-    @Test
     fun `without an AniList writer the owned items are dropped without error`() = runBlocking {
         val harness = Harness(registerAniListWriter = false)
 
@@ -180,7 +171,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
     }
 
     private class Harness(
-        useAniListForAnime: Boolean = true,
         connected: Boolean = true,
         registerAniListWriter: Boolean = true,
         aniListFailure: Throwable? = null
@@ -206,19 +196,18 @@ class WatchProgressRepositoryHistoryRoutingTest {
                 profileManager = profileManager,
                 trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniListProvider)),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(writers),
-                serverWatched = mockk(relaxed = true),
                 addonEventDispatcher = mockk(relaxed = true),
-                aniListOwnership = RuleOwnership(useAniListForAnime, connected)
+                aniListOwnership = RuleOwnership(connected)
             )
         }
     }
 
-    private class RuleOwnership(private val useAniListForAnime: Boolean, connected: Boolean) : AniListOwnership {
+    private class RuleOwnership(connected: Boolean) : AniListOwnership {
         private val state: AniListAuthState =
             if (connected) AniListAuthState.Connected(42, "neo", 2_000_000_000_000L) else AniListAuthState.Disconnected
-        override fun ownsWrite(media: TrackingMediaReference) = isAniListOwned(media.ids, state, useAniListForAnime)
+        override fun ownsWrite(media: TrackingMediaReference) = isAniListOwned(media.ids, state)
         override val readRoutingActive: StateFlow<Boolean> =
-            MutableStateFlow(useAniListForAnime && state is AniListAuthState.Connected)
+            MutableStateFlow(state is AniListAuthState.Connected)
         override fun isAniListContentId(contentId: String?) =
             contentId != null && (contentId.startsWith("mal:") || contentId.startsWith("anilist:"))
     }

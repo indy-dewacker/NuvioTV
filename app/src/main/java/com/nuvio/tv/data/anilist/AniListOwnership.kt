@@ -6,18 +6,18 @@ import com.nuvio.tv.core.tracking.parseTrackingExternalIds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 /**
  * Decides which items AniList owns (ADR-0001, ADR-0002): an item with a `mal:` or `anilist:` id,
- * while the profile holds an AniList account and "Use AniList for anime" is on.
+ * while the profile holds an AniList account.
  */
 interface AniListOwnership {
     /** Whether a write for [media] goes to AniList for the active profile. */
     fun ownsWrite(media: TrackingMediaReference): Boolean
 
-    /** True only while the active profile is connected and its toggle is on. */
+    /** True only while the active profile is connected. */
     val readRoutingActive: StateFlow<Boolean>
 
     fun isAniListContentId(contentId: String?): Boolean
@@ -29,27 +29,21 @@ interface AniListOwnership {
  */
 fun isAniListOwned(
     ids: TrackingExternalIds,
-    state: AniListAuthState,
-    useAniListForAnime: Boolean
-): Boolean = useAniListForAnime &&
-    state !is AniListAuthState.Disconnected &&
+    state: AniListAuthState
+): Boolean = state !is AniListAuthState.Disconnected &&
     (ids.mal != null || ids.anilist != null)
 
 class DefaultAniListOwnership(
     private val authRepository: AniListAuthRepository,
-    private val settingsStore: AniListSettingsStore,
     scope: CoroutineScope
 ) : AniListOwnership {
-    override val readRoutingActive: StateFlow<Boolean> = combine(
-        authRepository.state,
-        settingsStore.useAniListForAnime
-    ) { state, enabled -> enabled && state is AniListAuthState.Connected }
+    override val readRoutingActive: StateFlow<Boolean> = authRepository.state
+        .map { state -> state is AniListAuthState.Connected }
         .stateIn(scope, SharingStarted.Eagerly, false)
 
     override fun ownsWrite(media: TrackingMediaReference): Boolean = isAniListOwned(
         ids = media.ids,
-        state = authRepository.state.value,
-        useAniListForAnime = settingsStore.useAniListForAnime.value
+        state = authRepository.state.value
     )
 
     override fun isAniListContentId(contentId: String?): Boolean {

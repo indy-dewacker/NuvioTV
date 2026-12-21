@@ -2255,4 +2255,5 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clip</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Không có nguồn nội dung</string>
 </resources>

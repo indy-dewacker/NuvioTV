@@ -92,8 +92,7 @@ fun TrackingSettingsContent(
                     aniListViewModel.startConnect()
                 }
             }
-        },
-        onAniListUseForAnimeChanged = aniListViewModel::setUseForAnime
+        }
     )
 
     if (showDisconnect) {
@@ -133,8 +132,7 @@ fun TrackingSettingsContent(
 internal fun TrackingSettingsOverview(
     aniListState: AniListSettingsUiState = AniListSettingsUiState(),
     aniListFocusRequester: FocusRequester? = null,
-    onAniListClick: () -> Unit = {},
-    onAniListUseForAnimeChanged: (Boolean) -> Unit = {}
+    onAniListClick: () -> Unit = {}
 ) {
     val listState = rememberLazyListState()
     val aniListPresentation = aniListConnectionPresentation(aniListState)
@@ -171,22 +169,6 @@ internal fun TrackingSettingsOverview(
                                 .then(aniListFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier)
                                 .testTag(TrackingSettingsTestTags.ANILIST_PROVIDER)
                         )
-                    }
-                }
-                if (showsAniListToggle(aniListState)) {
-                    item(key = "tracking_anilist_features") {
-                        SettingsGroupCard(
-                            title = stringResource(R.string.anilist_features_title),
-                            subtitle = stringResource(R.string.anilist_features_subtitle)
-                        ) {
-                            SettingsToggleRow(
-                                title = stringResource(R.string.anilist_use_for_anime_title),
-                                subtitle = stringResource(R.string.anilist_use_for_anime_subtitle),
-                                checked = aniListState.useForAnime,
-                                onToggle = { onAniListUseForAnimeChanged(!aniListState.useForAnime) },
-                                modifier = Modifier.testTag(TrackingSettingsTestTags.ANILIST_USE_FOR_ANIME)
-                            )
-                        }
                     }
                 }
             }
@@ -236,5 +218,4 @@ private fun aniListConnectionPresentation(state: AniListSettingsUiState): Tracki
 internal object TrackingSettingsTestTags {
     const val OVERVIEW_LIST = "tracking_overview_list"
     const val ANILIST_PROVIDER = "tracking_provider_anilist"
-    const val ANILIST_USE_FOR_ANIME = "tracking_anilist_use_for_anime"
 }

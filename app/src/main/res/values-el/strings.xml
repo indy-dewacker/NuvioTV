@@ -2164,4 +2164,5 @@
     <item quantity="one">%d κλιπ</item>
     <item quantity="other">%d κλιπ</item>
   </plurals>
+    <string name="home_empty_no_sources_title">Δεν υπάρχουν πηγές περιεχομένου</string>
 </resources>

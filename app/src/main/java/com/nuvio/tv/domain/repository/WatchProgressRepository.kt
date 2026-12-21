@@ -116,6 +116,12 @@ interface WatchProgressRepository {
      */
     suspend fun aniListCompletedSeries(contentIds: Collection<String>): Set<String> = emptySet()
 
+    /**
+     * Every watched series AniList reports completed (see [aniListCompletedSeries]); emits again
+     * when AniList's COMPLETED set changes. Empty for every other item and source.
+     */
+    fun observeAniListCompletedSeries(): Flow<Set<String>> = flowOf(emptySet())
+
     fun isWatchedByVideoId(videoId: String, episode: Int): Boolean? = null
 
     /**

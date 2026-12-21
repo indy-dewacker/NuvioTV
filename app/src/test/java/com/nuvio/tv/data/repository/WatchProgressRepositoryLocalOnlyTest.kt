@@ -34,7 +34,6 @@ class WatchProgressRepositoryLocalOnlyTest {
         profileManager = profileManager,
         trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
         trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-        serverWatched = mockk(relaxed = true),
         addonEventDispatcher = mockk(relaxed = true),
         aniListOwnership = FakeAniListOwnership()
     )

@@ -2271,4 +2271,5 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clips</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Aucune source de contenu</string>
 </resources>

@@ -2719,6 +2719,27 @@ internal suspend fun badgeAniListCompletedSeries(
 }
 
 /**
+ * Badges each series that newly gains AniList COMPLETED while the app runs, replacing its older
+ * "not fully watched" verdict. Series whose AniList state did not change are left untouched.
+ */
+internal suspend fun HomeViewModel.observeAniListCompletions() =
+    observeAniListCompletions(fullyWatchedSeriesIds, watchProgressRepository)
+
+internal suspend fun observeAniListCompletions(
+    holder: WatchedSeriesStateHolder,
+    watchProgressRepository: WatchProgressRepository
+) {
+    var previous = emptySet<String>()
+    watchProgressRepository.observeAniListCompletedSeries().collect { completed ->
+        val added = completed - previous
+        previous = completed
+        if (added.isNotEmpty()) {
+            badgeAniListCompletedSeries(holder, watchProgressRepository, added)
+        }
+    }
+}
+
+/**
  * Resolves meta for every series with watched episodes and publishes the poster badges.
  * Uses getWatchedShowEpisodes() as the single source of truth, except for the series AniList
  * reports completed, which are badged from the AniList list without meta.

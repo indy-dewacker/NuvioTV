@@ -15,12 +15,10 @@ import com.nuvio.tv.data.anilist.AniListApi
 import com.nuvio.tv.data.anilist.AniListAuthRepository
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.AniListScrobbler
-import com.nuvio.tv.data.anilist.AniListSettingsStore
 import com.nuvio.tv.data.anilist.AniListTrackingProgressProvider
 import com.nuvio.tv.data.anilist.AniListTrackingProvider
 import com.nuvio.tv.data.anilist.AniListWriteQueue
 import com.nuvio.tv.data.anilist.AniListTrackingHistoryWriter
-import com.nuvio.tv.data.anilist.DataStoreAniListSettingsStore
 import com.nuvio.tv.data.anilist.DataStoreAniListWriteQueueStorage
 import com.nuvio.tv.data.anilist.DefaultAniListAuthRepository
 import com.nuvio.tv.data.anilist.DefaultAniListOwnership
@@ -83,17 +81,8 @@ object AniListModule {
 
     @Provides
     @Singleton
-    fun settingsStore(factory: ProfileDataStoreFactory, profiles: ProfileManager): AniListSettingsStore =
-        DataStoreAniListSettingsStore(
-            storeFor = { profileId -> factory.get(profileId, DataStoreAniListSettingsStore.FEATURE_NAME) },
-            activeProfileId = profiles.activeProfileId,
-            scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-        )
-
-    @Provides
-    @Singleton
-    fun ownership(auth: AniListAuthRepository, settings: AniListSettingsStore): AniListOwnership =
-        DefaultAniListOwnership(auth, settings, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+    fun ownership(auth: AniListAuthRepository): AniListOwnership =
+        DefaultAniListOwnership(auth, CoroutineScope(SupervisorJob() + Dispatchers.Default))
 
     @Provides
     @Singleton

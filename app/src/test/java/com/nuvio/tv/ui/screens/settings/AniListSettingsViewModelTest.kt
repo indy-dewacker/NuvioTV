@@ -9,7 +9,6 @@ import com.nuvio.tv.data.anilist.AniListApiException
 import com.nuvio.tv.data.anilist.AniListAuthRepository
 import com.nuvio.tv.data.anilist.AniListAuthScope
 import com.nuvio.tv.data.anilist.AniListAuthState
-import com.nuvio.tv.data.anilist.AniListSettingsStore
 import com.nuvio.tv.data.anilist.AniListWriteQueue
 import io.mockk.every
 import io.mockk.mockk
@@ -38,14 +37,13 @@ class AniListSettingsViewModelTest {
 
     private val profileId = 3
     private val auth = FakeAuthRepository()
-    private val settings = FakeSettingsStore(activeProfileId = profileId)
     private val writeQueue = FakeWriteQueue()
     private val host = FakeServerHost()
     private val profiles = mockk<ProfileManager> {
         every { activeProfileId } returns MutableStateFlow(profileId)
     }
 
-    private fun viewModel() = AniListSettingsViewModel(auth, settings, writeQueue, host, profiles)
+    private fun viewModel() = AniListSettingsViewModel(auth, writeQueue, host, profiles)
 
     @Test
     fun `a disconnected account shows no toggle and no connect dialog`() = runTest {
@@ -144,24 +142,6 @@ class AniListSettingsViewModelTest {
         assertEquals(2, host.starts)
         assertEquals(1, host.stops)
         assertTrue(host.running)
-    }
-
-    @Test
-    fun `the toggle starts on and switching it off is stored for the active profile`() = runTest {
-        auth.state.value = AniListAuthState.Connected(7L, "Mira", 1_798_761_600_000L)
-        val viewModel = viewModel()
-        advanceUntilIdle()
-        assertTrue(viewModel.uiState.value.useForAnime)
-
-        viewModel.setUseForAnime(false)
-        advanceUntilIdle()
-
-        assertEquals(listOf(profileId to false), settings.writes)
-        assertFalse(viewModel.uiState.value.useForAnime)
-        // Settings opened again read the stored value.
-        val reopened = viewModel()
-        advanceUntilIdle()
-        assertFalse(reopened.uiState.value.useForAnime)
     }
 
     @Test
@@ -268,23 +248,6 @@ class AniListSettingsViewModelTest {
         override suspend fun markNeedsReconnection(profileId: Int) = Unit
         override suspend fun authScope(profileId: Int): AniListAuthScope? = null
         override suspend fun isCurrent(scope: AniListAuthScope): Boolean = false
-    }
-
-    /** Shared across ViewModels in a test, like the per-profile DataStore it stands for. */
-    private class FakeSettingsStore(private val activeProfileId: Int) : AniListSettingsStore {
-        private val values = MutableStateFlow<Map<Int, Boolean>>(emptyMap())
-        val writes = mutableListOf<Pair<Int, Boolean>>()
-
-        override fun useAniListForAnime(profileId: Int): Flow<Boolean> =
-            values.map { it[profileId] ?: true }
-
-        override val useAniListForAnime = MutableStateFlow(true)
-
-        override suspend fun setUseAniListForAnime(profileId: Int, enabled: Boolean) {
-            writes += profileId to enabled
-            values.value = values.value + (profileId to enabled)
-            if (profileId == activeProfileId) useAniListForAnime.value = enabled
-        }
     }
 
     private class FakeWriteQueue : AniListWriteQueue {

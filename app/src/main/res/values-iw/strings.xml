@@ -2251,4 +2251,5 @@
         <item quantity="two">שני קטעים</item>
         <item quantity="other">%d קטעים</item>
     </plurals>
+    <string name="home_empty_no_sources_title">אין מקורות תוכן</string>
 </resources>

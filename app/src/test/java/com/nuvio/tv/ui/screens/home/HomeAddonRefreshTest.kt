@@ -135,7 +135,6 @@ class HomeAddonRefreshTest {
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
             tvRecommendationManager = mockk(relaxed = true),
-            serverCatalog = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
                 every { premiereRefreshIds } returns flowOf(emptySet())

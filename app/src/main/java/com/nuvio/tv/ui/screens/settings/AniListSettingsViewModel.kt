@@ -8,9 +8,7 @@ import com.nuvio.tv.core.server.AniListConnectServerHost
 import com.nuvio.tv.core.server.AniListConnectStart
 import com.nuvio.tv.data.anilist.AniListAuthRepository
 import com.nuvio.tv.data.anilist.AniListAuthState
-import com.nuvio.tv.data.anilist.AniListSettingsStore
 import com.nuvio.tv.data.anilist.AniListWriteQueue
-import com.nuvio.tv.data.anilist.DataStoreAniListSettingsStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Instant
 import java.time.ZoneOffset
@@ -34,18 +32,16 @@ data class AniListConnectUiState(
 
 data class AniListSettingsUiState(
     val authState: AniListAuthState = AniListAuthState.Disconnected,
-    val useForAnime: Boolean = DataStoreAniListSettingsStore.DEFAULT_USE_FOR_ANIME,
     val pendingCount: Int = 0,
     val connect: AniListConnectUiState? = null
 ) {
-    /** The "Use AniList for anime" toggle and the account details show once an account is linked. */
+    /** The account details show once an account is linked. */
     val hasAccount: Boolean get() = authState !is AniListAuthState.Disconnected
 }
 
 @HiltViewModel
 class AniListSettingsViewModel @Inject constructor(
     private val authRepository: AniListAuthRepository,
-    private val settingsStore: AniListSettingsStore,
     writeQueue: AniListWriteQueue,
     private val serverHost: AniListConnectServerHost,
     private val profiles: ProfileManager
@@ -55,11 +51,10 @@ class AniListSettingsViewModel @Inject constructor(
 
     val uiState: StateFlow<AniListSettingsUiState> = combine(
         authRepository.state,
-        settingsStore.useAniListForAnime,
         writeQueue.pendingCount,
         connect
-    ) { authState, useForAnime, pendingCount, connectState ->
-        AniListSettingsUiState(authState, useForAnime, pendingCount, connectState)
+    ) { authState, pendingCount, connectState ->
+        AniListSettingsUiState(authState, pendingCount, connectState)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, AniListSettingsUiState())
 
     /** Opens the QR dialog and starts the connect page; also how a reconnection starts. */
@@ -78,11 +73,6 @@ class AniListSettingsViewModel @Inject constructor(
     fun closeConnect() {
         stopServer()
         connect.value = null
-    }
-
-    fun setUseForAnime(enabled: Boolean) {
-        val profileId = profiles.activeProfileId.value
-        viewModelScope.launch { settingsStore.setUseAniListForAnime(profileId, enabled) }
     }
 
     fun disconnect() {

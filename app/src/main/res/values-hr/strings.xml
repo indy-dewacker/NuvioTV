@@ -2224,4 +2224,5 @@
         <item quantity="few">%d isječka</item>
         <item quantity="other">%d isječaka</item>
     </plurals>
+    <string name="home_empty_no_sources_title">Nema izvora sadržaja</string>
 </resources>

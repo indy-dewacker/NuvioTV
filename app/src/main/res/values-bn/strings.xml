@@ -1896,4 +1896,5 @@
         <item quantity="one">%1$d মিনিট</item>
         <item quantity="other">%1$d মিনিট</item>
     </plurals>
-    </resources>
+        <string name="home_empty_no_sources_title">কোনো কন্টেন্ট সোর্স নেই</string>
+</resources>

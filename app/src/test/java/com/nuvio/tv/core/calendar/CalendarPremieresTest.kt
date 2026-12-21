@@ -26,8 +26,7 @@ class CalendarPremieresTest {
                 libraryEntry("tt-in-progress"),
                 libraryEntry("tt-watched-sibling"),
                 libraryEntry("tt-dropped"),
-                libraryEntry("tt-movie", type = "movie"),
-                libraryEntry("srv1:connection:item")
+                libraryEntry("tt-movie", type = "movie")
             ),
             progressContentIds = setOf("tt-in-progress"),
             progressSeriesIds = emptySet(),

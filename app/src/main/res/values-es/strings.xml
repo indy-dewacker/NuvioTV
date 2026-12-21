@@ -2075,4 +2075,5 @@
     <string name="stream_resume_from_time">Reanudar desde %1$s</string>
     <string name="stream_resume_from_percent">Reanudar desde %1$d%%</string>
 
+    <string name="home_empty_no_sources_title">No hay fuentes de contenido</string>
 </resources>
