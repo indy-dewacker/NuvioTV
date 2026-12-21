@@ -134,10 +134,6 @@ fun MetaDetailsSkeleton(backdropAware: Boolean = false) {
             }
 
             item {
-                SeasonTabsSkeleton(shimmer = shimmer)
-            }
-
-            item {
                 EpisodesRowSkeleton(
                     shimmer = shimmer,
                     cardColor = episodeCardColor
@@ -273,19 +269,6 @@ private fun MetaHeroSkeleton(shimmer: SkeletonShimmer) {
                 ShimmerBar(width = 72.dp, height = NuvioTheme.spacing.md, shimmer = shimmer, cornerRadius = 10.dp)
                 ShimmerBar(width = NuvioTheme.spacing.huge, height = NuvioTheme.spacing.md, shimmer = shimmer, cornerRadius = 10.dp)
             }
-        }
-    }
-}
-
-@Composable
-private fun SeasonTabsSkeleton(shimmer: SkeletonShimmer) {
-    LazyRow(
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-    ) {
-        items(5) {
-            ShimmerPill(width = 96.dp, height = 36.dp, shimmer = shimmer)
         }
     }
 }
