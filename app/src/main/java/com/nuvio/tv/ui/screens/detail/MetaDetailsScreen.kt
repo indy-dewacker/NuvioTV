@@ -158,6 +158,7 @@ private class DetailTapScroll {
 }
 
 private const val RAPID_DOWN_TAP_MS = 280L
+private const val LOADING_SKELETON_DELAY_MS = 300L
 private const val LEFT_GRADIENT_FADE_FRACTION = 0.78f
 
 private data class DetailReturnEpisodeFocusRequest(
@@ -560,9 +561,16 @@ fun MetaDetailsScreen(
                             alignment = Alignment.TopEnd
                         )
                     }
-                    MetaDetailsSkeleton(
-                        backdropAware = !heroBackdropUrl.isNullOrBlank()
-                    )
+                    var showLoadingSkeleton by remember { mutableStateOf(false) }
+                    LaunchedEffect(Unit) {
+                        delay(LOADING_SKELETON_DELAY_MS)
+                        showLoadingSkeleton = true
+                    }
+                    if (showLoadingSkeleton) {
+                        MetaDetailsSkeleton(
+                            backdropAware = !heroBackdropUrl.isNullOrBlank()
+                        )
+                    }
                 }
             }
             uiState.error != null -> {
