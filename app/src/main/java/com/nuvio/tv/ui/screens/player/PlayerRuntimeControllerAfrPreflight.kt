@@ -132,8 +132,27 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
             return
         }
 
+        val hlsBudget = minOf(AFR_PREFLIGHT_OKHTTP_TIMEOUT_MS, remainingMs())
+        val hlsDetection = if (FrameRateUtils.isHlsSource(url, effectiveMimeType) &&
+            hlsBudget >= AFR_PREFLIGHT_MIN_STAGE_MS
+        ) {
+            withTimeoutOrNull(hlsBudget) {
+                withContext(Dispatchers.IO) {
+                    val probeJob = coroutineContext[Job]
+                    FrameRateUtils.detectFrameRateFromHls(
+                        sourceUrl = url,
+                        headers = streamHeaders,
+                        isCancelled = { probeJob?.isActive != true || isStale() }
+                    )
+                }
+            }
+        } else {
+            null
+        }
+        if (isStale()) return
+
         val okHttpBudget = minOf(AFR_PREFLIGHT_OKHTTP_TIMEOUT_MS, remainingMs())
-        val okHttpDetection = if (okHttpBudget >= AFR_PREFLIGHT_MIN_STAGE_MS) {
+        val okHttpDetection = if (hlsDetection == null && okHttpBudget >= AFR_PREFLIGHT_MIN_STAGE_MS) {
             withTimeoutOrNull(okHttpBudget) {
                 withContext(Dispatchers.IO) {
                     // Blocking OkHttp calls ignore coroutine cancellation; hand the probe a
@@ -154,7 +173,10 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
         }
 
         if (isStale()) return
-        val detection = if (okHttpDetection != null) {
+        val detection = if (hlsDetection != null) {
+            Log.d(PlayerRuntimeController.TAG, "AFR preflight: HLS probe succeeded! FPS=${hlsDetection.snapped}")
+            hlsDetection
+        } else if (okHttpDetection != null) {
             Log.d(PlayerRuntimeController.TAG, "AFR preflight: OkHttp probe succeeded! FPS=${okHttpDetection.snapped}")
             okHttpDetection
         } else {

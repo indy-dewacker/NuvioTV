@@ -605,6 +605,197 @@ object FrameRateUtils {
         }
     }
 
+    // ---- HLS frame rate (playlist FRAME-RATE, else MPEG-TS PES timestamps of the first segment) ----
+
+    private const val HLS_PLAYLIST_MAX_BYTES = 4L * 1024 * 1024
+    private const val HLS_SEGMENT_PROBE_MAX_BYTES = 4L * 1024 * 1024
+    private const val TS_PACKET_SIZE = 188
+    private const val TS_SYNC_BYTE = 0x47
+
+    internal data class HlsPlaylistInfo(
+        val isMaster: Boolean,
+        val declaredFrameRate: Float?,
+        val nextUrl: String?
+    )
+
+    internal fun isHlsSource(sourceUrl: String, mimeType: String?): Boolean {
+        val mime = mimeType?.lowercase(Locale.ROOT)
+        if (mime == "application/x-mpegurl" || mime == "application/vnd.apple.mpegurl") return true
+        val path = sourceUrl.substringBefore('#').substringBefore('?').lowercase(Locale.ROOT)
+        return path.endsWith(".m3u8")
+    }
+
+    /** Parses a playlist: the first variant of a master, or the first segment of a media playlist. */
+    internal fun parseHlsPlaylist(text: String, playlistUrl: String): HlsPlaylistInfo? {
+        val lines = text.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
+        if (lines.firstOrNull()?.startsWith("#EXTM3U") != true) return null
+        fun resolve(ref: String): String? =
+            runCatching { java.net.URI(playlistUrl).resolve(ref).toString() }.getOrNull()
+
+        val variantIndex = lines.indexOfFirst { it.startsWith("#EXT-X-STREAM-INF") }
+        if (variantIndex >= 0) {
+            val declared = Regex("FRAME-RATE=([0-9.]+)")
+                .find(lines[variantIndex])?.groupValues?.get(1)?.toFloatOrNull()
+                ?.takeIf { isValidVideoFrameRate(it) }
+            val uri = lines.drop(variantIndex + 1).firstOrNull { !it.startsWith("#") }
+            return HlsPlaylistInfo(true, declared, uri?.let(::resolve))
+        }
+        val segmentIndex = lines.indexOfFirst { it.startsWith("#EXTINF") }
+        if (segmentIndex < 0) return null
+        val uri = lines.drop(segmentIndex + 1).firstOrNull { !it.startsWith("#") }
+        return HlsPlaylistInfo(false, null, uri?.let(::resolve))
+    }
+
+    /**
+     * Video PES presentation timestamps (us, in stream order) of an MPEG-TS buffer.
+     * The video PID comes from the PAT/PMT; null when the buffer is not MPEG-TS.
+     */
+    internal fun extractTsVideoPtsUs(data: ByteArray): List<Long>? {
+        if (data.size < TS_PACKET_SIZE || (data[0].toInt() and 0xFF) != TS_SYNC_BYTE) return null
+        var pmtPid = -1
+        var videoPid = -1
+        val result = ArrayList<Long>()
+        var offset = 0
+        while (offset + TS_PACKET_SIZE <= data.size) {
+            if ((data[offset].toInt() and 0xFF) != TS_SYNC_BYTE) return result.takeIf { it.isNotEmpty() }
+            val b1 = data[offset + 1].toInt() and 0xFF
+            val b2 = data[offset + 2].toInt() and 0xFF
+            val b3 = data[offset + 3].toInt() and 0xFF
+            val pusi = b1 and 0x40 != 0
+            val pid = ((b1 and 0x1F) shl 8) or b2
+            val afc = (b3 shr 4) and 0x3
+            var payload = offset + 4
+            if (afc and 0x2 != 0) payload += 1 + (data[payload].toInt() and 0xFF)
+            val end = offset + TS_PACKET_SIZE
+            if (afc and 0x1 != 0 && payload < end) {
+                if (pid == 0 && pusi && pmtPid < 0) {
+                    val section = payload + 1 + (data[payload].toInt() and 0xFF)
+                    // First program entry that is not the network PID (program 0).
+                    var e = section + 8
+                    val sectionEnd = minOf(
+                        end,
+                        section + 3 + (((data[section + 1].toInt() and 0x0F) shl 8) or (data[section + 2].toInt() and 0xFF)) - 4
+                    )
+                    while (e + 4 <= sectionEnd) {
+                        val program = ((data[e].toInt() and 0xFF) shl 8) or (data[e + 1].toInt() and 0xFF)
+                        if (program != 0) {
+                            pmtPid = ((data[e + 2].toInt() and 0x1F) shl 8) or (data[e + 3].toInt() and 0xFF)
+                            break
+                        }
+                        e += 4
+                    }
+                } else if (pid == pmtPid && pusi && videoPid < 0) {
+                    val section = payload + 1 + (data[payload].toInt() and 0xFF)
+                    val sectionLength = ((data[section + 1].toInt() and 0x0F) shl 8) or (data[section + 2].toInt() and 0xFF)
+                    val infoLength = ((data[section + 10].toInt() and 0x0F) shl 8) or (data[section + 11].toInt() and 0xFF)
+                    var e = section + 12 + infoLength
+                    val sectionEnd = minOf(end, section + 3 + sectionLength - 4)
+                    while (e + 5 <= sectionEnd) {
+                        val type = data[e].toInt() and 0xFF
+                        val esPid = ((data[e + 1].toInt() and 0x1F) shl 8) or (data[e + 2].toInt() and 0xFF)
+                        if (type == 0x01 || type == 0x02 || type == 0x1B || type == 0x24) {
+                            videoPid = esPid
+                            break
+                        }
+                        e += 5 + (((data[e + 3].toInt() and 0x0F) shl 8) or (data[e + 4].toInt() and 0xFF))
+                    }
+                } else if (pid == videoPid && pusi && payload + 14 <= end &&
+                    data[payload].toInt() == 0 && data[payload + 1].toInt() == 0 && data[payload + 2].toInt() == 1 &&
+                    (data[payload + 7].toInt() and 0x80) != 0
+                ) {
+                    val p = payload + 9
+                    val pts = ((data[p].toLong() and 0x0E) shl 29) or
+                        ((data[p + 1].toLong() and 0xFF) shl 22) or
+                        ((data[p + 2].toLong() and 0xFE) shl 14) or
+                        ((data[p + 3].toLong() and 0xFF) shl 7) or
+                        ((data[p + 4].toLong() and 0xFE) shr 1)
+                    result.add(pts * 1_000_000L / 90_000L)
+                }
+            }
+            offset += TS_PACKET_SIZE
+        }
+        return result
+    }
+
+    /** Frame rate from video PES timestamps; null with fewer than two of them. */
+    internal fun detectFrameRateFromTsData(data: ByteArray): FrameRateDetection? {
+        val sorted = (runCatching { extractTsVideoPtsUs(data) }.getOrNull() ?: return null).sorted()
+        if (sorted.size < 2) return null
+        val averageUs = (sorted.last() - sorted.first()).toFloat() / (sorted.size - 1)
+        if (averageUs <= 0f) return null
+        val measured = 1_000_000f / averageUs
+        if (!isValidVideoFrameRate(measured)) return null
+        return FrameRateDetection(raw = measured, snapped = snapProbeRateByFrameDuration(measured, averageUs))
+    }
+
+    private fun httpGetBytes(
+        url: String,
+        headers: Map<String, String>,
+        maxBytes: Long,
+        isCancelled: () -> Boolean
+    ): ByteArray? {
+        val builder = okhttp3.Request.Builder().url(url)
+        if (headers.none { it.key.equals("User-Agent", ignoreCase = true) }) {
+            builder.header("User-Agent", com.nuvio.tv.ui.screens.player.PlayerMediaSourceFactory.DEFAULT_USER_AGENT)
+        }
+        headers.forEach { (k, v) ->
+            if (v.isNotBlank() && !k.equals("Range", ignoreCase = true)) builder.header(k, v)
+        }
+        val call = probeHttpClient.newCall(builder.build())
+        return try {
+            call.execute().use { response ->
+                if (!response.isSuccessful) return null
+                val out = java.io.ByteArrayOutputStream()
+                val buffer = ByteArray(16 * 1024)
+                val input = response.body?.byteStream() ?: return null
+                while (out.size() < maxBytes) {
+                    if (isCancelled()) {
+                        call.cancel()
+                        return null
+                    }
+                    val read = input.read(buffer, 0, minOf(buffer.size.toLong(), maxBytes - out.size()).toInt())
+                    if (read <= 0) break
+                    out.write(buffer, 0, read)
+                }
+                out.toByteArray()
+            }
+        } catch (e: Exception) {
+            call.cancel()
+            Log.d(TAG, "HLS probe request failed: ${e.message}")
+            null
+        }
+    }
+
+    /**
+     * HLS: a FRAME-RATE declared by the playlist wins (no segment probe); otherwise the first
+     * MPEG-TS segment's video PES timestamps give the rate. Null for fMP4 or on any failure.
+     */
+    fun detectFrameRateFromHls(
+        sourceUrl: String,
+        headers: Map<String, String> = emptyMap(),
+        isCancelled: () -> Boolean = NEVER_CANCELLED
+    ): FrameRateDetection? {
+        val scheme = parseUriScheme(sourceUrl)
+        if (scheme != "http" && scheme != "https") return null
+        var url = sourceUrl
+        var declared: Float? = null
+        repeat(2) {
+            val text = httpGetBytes(url, headers, HLS_PLAYLIST_MAX_BYTES, isCancelled)
+                ?.toString(StandardCharsets.UTF_8) ?: return null
+            val info = parseHlsPlaylist(text, url) ?: return null
+            if (info.declaredFrameRate != null) declared = info.declaredFrameRate
+            val next = info.nextUrl ?: return null
+            if (info.isMaster) {
+                url = next
+                return@repeat
+            }
+            declared?.let { return FrameRateDetection(raw = it, snapped = snapToStandardRate(it)) }
+            val segment = httpGetBytes(next, headers, HLS_SEGMENT_PROBE_MAX_BYTES, isCancelled) ?: return null
+            return detectFrameRateFromTsData(segment)
+        }
+        return declared?.let { FrameRateDetection(raw = it, snapped = snapToStandardRate(it)) }
+    }
+
     fun detectFrameRateFromSource(
         context: Context,
         sourceUrl: String,
