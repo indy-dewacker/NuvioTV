@@ -2,7 +2,6 @@ package com.nuvio.tv.data.repository
 
 import android.util.Log
 import com.nuvio.tv.core.streams.supportsResource
-import com.nuvio.tv.data.mediaserver.ServerItemRef
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.repository.AddonRepository
@@ -117,7 +116,7 @@ class AddonEventDispatcher @Inject constructor(
         id: String,
         extra: List<Pair<String, String>>
     ) {
-        if (type.isBlank() || id.isBlank() || ServerItemRef.isServerId(id)) return
+        if (type.isBlank() || id.isBlank()) return
         events.trySend(AddonEvent(resource, type, id, extra))
     }
 

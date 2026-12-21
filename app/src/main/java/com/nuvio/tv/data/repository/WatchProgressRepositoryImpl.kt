@@ -5,9 +5,6 @@ import android.util.Log
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.local.WatchedItemsPreferences
-import com.nuvio.tv.data.mediaserver.ServerItemRef
-import com.nuvio.tv.data.mediaserver.ServerWatchMark
-import com.nuvio.tv.data.mediaserver.ServerWatched
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.core.tracking.RoutedTrackingProgressProvider
@@ -82,7 +79,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
     private val profileManager: com.nuvio.tv.core.profile.ProfileManager,
     private val trackingProgressProviders: TrackingProgressProviderRegistry,
     private val trackingHistoryWriters: TrackingHistoryWriterRegistry,
-    private val serverWatched: ServerWatched,
     private val addonEventDispatcher: AddonEventDispatcher,
     private val aniListOwnership: AniListOwnership,
 ) : WatchProgressRepository {
@@ -739,11 +735,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
         )
         aniListOwner(contentId)?.applyOptimisticRemoval(contentId, season, episode)
         broadcastHistoryRemoval(profileId, listOf(media))
-        syncServerWatched(
-            listOf(ServerWatchMark(contentId, if (season != null || episode != null) "series" else "movie", videoId, season, episode)),
-            played = false,
-            profileId = profileId
-        )
         watchProgressPreferences.removeProgress(contentId, season, episode, profileId)
         watchedItemsPreferences.unmarkAsWatched(contentId, season, episode, profileId = profileId)
     }
@@ -798,13 +789,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
             )
         }
         broadcastHistoryRemoval(profileId, media)
-        syncServerWatched(
-            episodes.map { (season, episode, epVideoId) ->
-                ServerWatchMark(contentId, "series", epVideoId ?: videoId, season, episode)
-            },
-            played = false,
-            profileId = profileId
-        )
     }
 
     override suspend fun markAsCompleted(progress: WatchProgress, broadcastTrackingHistory: Boolean) {
@@ -876,7 +860,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
         watchedItemsPreferences.markAsWatched(watchedItem, profileId = profileId)
         if (broadcastTrackingHistory) {
             broadcastHistoryAdd(profileId, listOf(completed.toTrackingHistoryItem(now)))
-            syncServerWatched(listOf(completed.toServerWatchMark()), played = true, profileId = profileId)
         }
     }
 
@@ -931,29 +914,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
         val watchedItems = completedList.map { progress -> progress.toWatchedItem(watchedAt = now) }
         watchedItemsPreferences.markAsWatchedBatch(watchedItems, profileId = profileId)
         broadcastHistoryAdd(profileId, completedList.map { it.toTrackingHistoryItem(now) })
-        syncServerWatched(completedList.map { it.toServerWatchMark() }, played = true, profileId = profileId)
     }
-
-    private fun syncServerWatched(marks: List<ServerWatchMark>, played: Boolean, profileId: Int) {
-        serverWatched.apply(marks, played) { failed -> restoreServerWatched(failed, played, profileId) }
-        serverWatched.mirror(marks, played)
-    }
-
-    private suspend fun restoreServerWatched(failed: List<ServerWatchMark>, played: Boolean, profileId: Int) {
-        if (!played) {
-            watchedItemsPreferences.markAsWatchedBatch(
-                failed.map { WatchedItem(it.contentId, it.contentType, "", it.season, it.episode, System.currentTimeMillis()) },
-                profileId = profileId
-            )
-            return
-        }
-        failed.forEach { mark ->
-            watchedItemsPreferences.unmarkAsWatched(mark.contentId, mark.season, mark.episode, profileId = profileId)
-            watchProgressPreferences.removeProgress(mark.contentId, mark.season, mark.episode, profileId)
-        }
-    }
-
-    private fun WatchProgress.toServerWatchMark() = ServerWatchMark(contentId, contentType, videoId, season, episode)
 
     private fun WatchProgress.toWatchedItem(watchedAt: Long = System.currentTimeMillis()): WatchedItem =
         WatchedItem(
@@ -983,9 +944,8 @@ class WatchProgressRepositoryImpl @Inject constructor(
         profileId: Int,
         items: Collection<TrackingHistoryItem>
     ) {
-        val items = items.filterNot { ServerItemRef.isServerId(it.media.catalog?.contentId) }
         if (items.isEmpty()) return
-        routeHistoryWrites(items, TrackingHistoryItem::media, "history add") { writer, part ->
+        routeHistoryWrites(items.toList(), TrackingHistoryItem::media, "history add") { writer, part ->
             writer.addToHistory(profileId, part)
         }
     }
@@ -994,9 +954,8 @@ class WatchProgressRepositoryImpl @Inject constructor(
         profileId: Int,
         items: Collection<TrackingMediaReference>
     ) {
-        val items = items.filterNot { ServerItemRef.isServerId(it.catalog?.contentId) }
         if (items.isEmpty()) return
-        routeHistoryWrites(items, { it }, "history removal") { writer, part ->
+        routeHistoryWrites(items.toList(), { it }, "history removal") { writer, part ->
             writer.removeFromHistory(profileId, part)
         }
     }

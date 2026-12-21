@@ -23,10 +23,6 @@ import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
 import com.nuvio.tv.data.local.StreamLinkCacheDataStore
 import com.nuvio.tv.data.local.BingeGroupCacheDataStore
-import com.nuvio.tv.data.mediaserver.ServerPlayback
-import com.nuvio.tv.data.mediaserver.ServerPlaybackTarget
-import com.nuvio.tv.data.mediaserver.ServerStreams
-import com.nuvio.tv.data.mediaserver.serverPlaybackMessageRes
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Stream
@@ -83,8 +79,6 @@ class StreamScreenViewModel @Inject constructor(
     private val externalPlaybackTracker: com.nuvio.tv.core.player.ExternalPlaybackTracker,
     private val subtitleRepository: com.nuvio.tv.domain.repository.SubtitleRepository,
     private val subtitleFileCache: com.nuvio.tv.core.player.SubtitleFileCache,
-    private val serverStreams: ServerStreams,
-    private val serverPlayback: ServerPlayback,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -463,14 +457,7 @@ class StreamScreenViewModel @Inject constructor(
                 )
             }
 
-            val isNativeServerRequest = serverStreams.isNativeRequest(videoId)
-            val serverSourceNames = serverStreams.sources(contentType, videoId, season, episode).map { it.name }
-            val preferredServerNames = serverStreams.preferredSourceNames(contentType, videoId)
-            val installedAddons = if (isNativeServerRequest) {
-                emptyList()
-            } else {
-                addonRepository.getInstalledAddons().first().enabledAddons()
-            }
+            val installedAddons = addonRepository.getInstalledAddons().first().enabledAddons()
             val installedAddonOrder = installedAddons.map { it.displayName }
             autoPlayInstalledAddonNames = installedAddonOrder.toSet()
             val persistedBingeGroup = if (playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode &&
@@ -484,8 +471,7 @@ class StreamScreenViewModel @Inject constructor(
             fun applySuccess(addonStreamGroups: List<AddonStreams>, isAllLoaded: Boolean) {
                 val orderedAddonStreams = StreamAutoPlaySelector.orderAddonStreams(
                     addonStreamGroups,
-                    installedAddonOrder,
-                    preferredServerNames
+                    installedAddonOrder
                 )
 
                 // Preserve badges already computed by prior badge jobs so they
@@ -657,7 +643,6 @@ class StreamScreenViewModel @Inject constructor(
             }
             updateSourceChipsForFetchStart(
                 installedAddons = installedAddons,
-                serverSourceNames = serverSourceNames,
                 alreadySucceededNames = alreadySucceededNames
             )
 
@@ -707,7 +692,7 @@ class StreamScreenViewModel @Inject constructor(
                                 // match is found we can start playback immediately
                                 // without waiting for the full timeout.
                                 val orderedStreams = StreamAutoPlaySelector.orderAddonStreams(
-                                    result.data, installedAddonOrder, preferredServerNames
+                                    result.data, installedAddonOrder
                                 )
                                 val allStreams = orderedStreams.flattenInSearchOrder()
                                 val earlyMatch = StreamAutoPlaySelector.selectAutoPlayStream(
@@ -888,7 +873,6 @@ class StreamScreenViewModel @Inject constructor(
     }
 
     private fun shouldAttemptEmbeddedMetaStreamLookup(): Boolean {
-        if (serverStreams.isNativeRequest(videoId)) return false
         val metaId = contentId?.takeIf { it.isNotBlank() } ?: return false
         if (contentType.isBlank()) return false
         if (metaRepository.getCachedMeta(contentType, metaId)?.videos?.any {
@@ -902,14 +886,13 @@ class StreamScreenViewModel @Inject constructor(
 
     private fun updateSourceChipsForFetchStart(
         installedAddons: List<com.nuvio.tv.domain.model.Addon>,
-        serverSourceNames: List<String>,
         alreadySucceededNames: Set<String> = emptySet()
     ) {
         val addonNames = installedAddons
             .filter { it.supportsStreamResourceForChip(contentType) }
             .map { it.displayName }
 
-        val orderedNames = (serverSourceNames + addonNames).distinct()
+        val orderedNames = addonNames.distinct()
         if (orderedNames.isEmpty()) {
             updateUiStateIfChanged { it.copy(sourceChips = emptyList()) }
             return
@@ -1128,9 +1111,8 @@ class StreamScreenViewModel @Inject constructor(
     }
 
     /**
-     * Prepares [stream] for playback. A media server stream is opened through its server and a
-     * YouTube id is resolved on the device; every other stream goes to the player as the addon
-     * sent it, with its URL unchanged.
+     * Prepares [stream] for playback. A YouTube id is resolved on the device; every other stream
+     * goes to the player as the addon sent it, with its URL unchanged.
      */
     suspend fun resolveStreamForPlayback(
         stream: Stream,
@@ -1142,35 +1124,10 @@ class StreamScreenViewModel @Inject constructor(
         if (!stream.isExternal()) {
             preparePlaybackForStream(progressPercent)
         }
-        stream.serverTarget?.let { target -> return prepareServerStream(stream, target) }
         if (stream.youTubeIdToResolve() != null) {
             return resolveYouTubeStreamForPlayback(stream)
         }
         return getStreamForPlayback(stream, saveLastLink)
-    }
-
-    private suspend fun prepareServerStream(stream: Stream, target: ServerPlaybackTarget): StreamPlaybackInfo? {
-        val session = try {
-            serverPlayback.prepare(target)
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            updateUiStateIfChanged {
-                it.copy(
-                    showDirectAutoPlayOverlay = false,
-                    directAutoPlayMessage = null,
-                    playbackErrorMessage = context.getString(error.serverPlaybackMessageRes())
-                )
-            }
-            return null
-        }
-        val playbackInfo = getStreamForPlayback(stream).copy(
-            url = session.url,
-            headers = session.headers.takeIf { it.isNotEmpty() },
-            isServerStream = true
-        )
-        StreamSidecarSubtitles.set(session.url, session.subtitles + stream.subtitles)
-        return playbackInfo
     }
 
     private suspend fun resolveYouTubeStreamForPlayback(stream: Stream): StreamPlaybackInfo? {

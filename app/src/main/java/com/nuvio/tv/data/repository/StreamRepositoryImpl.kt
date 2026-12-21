@@ -7,10 +7,6 @@ import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.network.safeApiCall
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.mapper.toDomain
-import com.nuvio.tv.data.mediaserver.ServerStreamSource
-import com.nuvio.tv.data.mediaserver.ServerStreams
-import com.nuvio.tv.data.mediaserver.messageRes
-import com.nuvio.tv.data.mediaserver.serverFailure
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.dto.StreamDto
 import com.nuvio.tv.domain.model.Addon
@@ -58,8 +54,7 @@ class StreamRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val api: AddonApi,
     private val addonRepository: AddonRepository,
-    private val profileManager: ProfileManager,
-    private val serverStreams: ServerStreams
+    private val profileManager: ProfileManager
 ) : StreamRepository {
     private val streamSearchSessions = StreamSearchSessionCache()
 
@@ -89,7 +84,6 @@ class StreamRepositoryImpl @Inject constructor(
         contentId: String?
     ): Flow<NetworkResult<List<AddonStreams>>> = flow {
         val sourceConfiguration = captureSourceConfiguration()
-        val isNativeServerRequest = serverStreams.isNativeRequest(videoId)
         val requestKey = buildStreamSearchRequestKey(sourceConfiguration, type, videoId, season, episode)
 
         emitAll(
@@ -100,8 +94,7 @@ class StreamRepositoryImpl @Inject constructor(
                 fetchStreamsFromAllSources(
                     type = type,
                     videoId = videoId,
-                    addons = if (isNativeServerRequest) emptyList() else sourceConfiguration.addons,
-                    serverSources = serverStreams.sources(type, videoId, season, episode, forceRefresh)
+                    addons = sourceConfiguration.addons
                 )
             }
         )
@@ -128,10 +121,7 @@ class StreamRepositoryImpl @Inject constructor(
         videoId = videoId,
         season = season,
         episode = episode,
-        sourceConfiguration = buildSourceConfigurationKey(
-            addons = sourceConfiguration.addons,
-            serverRevision = serverStreams.revision
-        )
+        sourceConfiguration = buildSourceConfigurationKey(sourceConfiguration.addons)
     )
 
     private suspend fun captureSourceConfiguration(): StreamSourceConfigurationSnapshot {
@@ -151,8 +141,7 @@ class StreamRepositoryImpl @Inject constructor(
     private fun fetchStreamsFromAllSources(
         type: String,
         videoId: String,
-        addons: List<Addon>,
-        serverSources: List<ServerStreamSource>
+        addons: List<Addon>
     ): Flow<NetworkResult<List<AddonStreams>>> = flow {
         emit(NetworkResult.Loading)
 
@@ -161,7 +150,7 @@ class StreamRepositoryImpl @Inject constructor(
                 addon.supportsStreamResource(type, videoId)
             }
 
-            val attemptedAddonNames = streamAddons.map { it.displayName } + serverSources.map { it.name }
+            val attemptedAddonNames = streamAddons.map { it.displayName }
             val attemptedFailures = java.util.Collections.synchronizedList(
                 mutableListOf<StreamAttemptFailure>()
             )
@@ -174,7 +163,7 @@ class StreamRepositoryImpl @Inject constructor(
                 val resultChannel = Channel<AddonStreams>(Channel.UNLIMITED)
 
                 // Track number of pending jobs
-                val totalJobs = streamAddons.size + serverSources.size
+                val totalJobs = streamAddons.size
                 val completedJobs = java.util.concurrent.atomic.AtomicInteger(0)
                 if (totalJobs == 0) resultChannel.close()
 
@@ -236,34 +225,6 @@ class StreamRepositoryImpl @Inject constructor(
                     }
                 }
 
-                serverSources.forEach { source ->
-                    launch {
-                        try {
-                            val streams = source.load()
-                            if (streams.isNotEmpty()) {
-                                resultChannel.send(AddonStreams(source.name, null, streams))
-                            } else {
-                                attemptedFailures += StreamAttemptFailure(
-                                    addonName = source.name,
-                                    kind = StreamFailureKind.MISSING,
-                                    detail = context.getString(R.string.stream_error_detail_no_streams_for_id)
-                                )
-                            }
-                        } catch (e: Exception) {
-                            if (e is CancellationException) throw e
-                            attemptedFailures += StreamAttemptFailure(
-                                addonName = source.name,
-                                kind = StreamFailureKind.REQUEST_FAILED,
-                                detail = context.getString(e.serverFailure().messageRes())
-                            )
-                        } finally {
-                            if (completedJobs.incrementAndGet() >= totalJobs) {
-                                resultChannel.close()
-                            }
-                        }
-                    }
-                }
-
                 // Emit results as they arrive
                 for (result in resultChannel) {
                     mergeResult(accumulatedResults, result)
@@ -292,15 +253,11 @@ class StreamRepositoryImpl @Inject constructor(
         }
     }
 
-    private fun buildSourceConfigurationKey(
-        addons: List<Addon>,
-        serverRevision: Int
-    ): String = buildString {
+    private fun buildSourceConfigurationKey(addons: List<Addon>): String = buildString {
         append("addons:")
         addons.forEach { addon ->
             append("|addon:").append(addon)
         }
-        append("|servers:").append(serverRevision)
     }.sha256()
 
     private fun String.sha256(): String =
@@ -331,7 +288,6 @@ class StreamRepositoryImpl @Inject constructor(
         val base = url
             ?: externalUrl
             ?: ytId
-            ?: serverTarget?.key()
             ?: "${addonName}:${name}:${title}"
         val nameSuffix = if (base == url) {
             val discriminator = name?.takeIf { it.isNotBlank() }

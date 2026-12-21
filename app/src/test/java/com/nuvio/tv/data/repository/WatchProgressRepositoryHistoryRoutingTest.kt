@@ -206,7 +206,6 @@ class WatchProgressRepositoryHistoryRoutingTest {
                 profileManager = profileManager,
                 trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniListProvider)),
                 trackingHistoryWriters = TrackingHistoryWriterRegistry(writers),
-                serverWatched = mockk(relaxed = true),
                 addonEventDispatcher = mockk(relaxed = true),
                 aniListOwnership = RuleOwnership(useAniListForAnime, connected)
             )

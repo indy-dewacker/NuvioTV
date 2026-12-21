@@ -21,8 +21,7 @@ internal fun Addon.supportsResource(name: String, type: String, id: String): Boo
 internal data class PlaybackAvailability(
     val addons: List<Addon> = emptyList(),
     val isLoaded: Boolean = false,
-    private val cachedMeta: (String, String) -> Meta? = { _, _ -> null },
-    private val serverStreams: (String, String) -> Boolean = { _, _ -> false }
+    private val cachedMeta: (String, String) -> Meta? = { _, _ -> null }
 ) {
     fun canStream(
         type: String,
@@ -31,6 +30,5 @@ internal data class PlaybackAvailability(
         video: Video? = null
     ): Boolean = video?.takeIf { it.id == videoId }?.streams?.isNotEmpty() == true ||
         cachedMeta(type, contentId)?.videos?.any { it.id == videoId && it.streams.isNotEmpty() } == true ||
-        addons.any { it.enabled && it.supportsStreamResource(type, videoId) } ||
-        serverStreams(type, videoId)
+        addons.any { it.enabled && it.supportsStreamResource(type, videoId) }
 }

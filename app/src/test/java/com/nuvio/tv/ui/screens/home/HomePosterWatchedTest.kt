@@ -157,7 +157,6 @@ class HomePosterWatchedTest {
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
             tvRecommendationManager = mockk(relaxed = true),
-            serverCatalog = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())
                 every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())

@@ -121,7 +121,6 @@ class WatchProgressRepositoryProfileIsolationTest {
             profileManager = profileManager,
             trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
             trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-            serverWatched = mockk(relaxed = true),
             addonEventDispatcher = mockk(relaxed = true),
             aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership()
         )
