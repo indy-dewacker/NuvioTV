@@ -185,7 +185,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">Om appen</string>
-    <string name="about_subtitle">Appinformation, uppdateringar och länkar till juridisk information</string>
     <string name="about_made_with_love">Tillverkad med ❤️ av Tapframe och vänner</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
@@ -216,12 +215,10 @@
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Innehåll och upptäckt</string>
-    <string name="settings_content_discovery_subtitle">Tillägg, insticksmoduler, kataloger och källor till nytt innehåll</string>
     <string name="settings_content_discovery_addons_subtitle">Hantera tillägg, katalogordning och samlingar</string>
     <string name="settings_integration">Integrationer</string>
     <string name="settings_playback">Uppspelning</string>
     <string name="settings_tracking_title">Visningshistorik och synkronisering</string>
-    <string name="settings_tracking_description">Anslut tjänster för visningshistorik och välj vilken som ska användas för Bibliotek och Fortsätt titta.</string>
     <string name="tracking_accounts_title">Konton</string>
     <string name="tracking_accounts_subtitle">Anslut och hantera tjänster för visningshistorik</string>
     <string name="tracking_sources_title">Källor</string>
@@ -741,7 +738,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profiler</string>
-    <string name="profile_subtitle">Hantera användarprofiler för detta konto</string>
     <string name="profile_manage_button">Hantera profiler</string>
     <string name="profile_manage_title">Hantera profiler</string>
     <string name="profile_manage_subtitle">Välj en profil för att redigera eller byta till den, eller skapa en ny profil</string>

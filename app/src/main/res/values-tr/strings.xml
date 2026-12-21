@@ -322,7 +322,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">Hakkında</string>
-    <string name="about_subtitle">Uygulama bilgileri, güncellemeler ve yasal bağlantılar</string>
     <string name="about_made_with_love">Tapframe ve arkadaşları tarafından ❤️ ile yapıldı</string>
     <string name="about_version">Sürüm %1$s</string>
     <string name="about_privacy_policy">Gizlilik Politikası</string>
@@ -351,12 +350,10 @@
     <string name="settings_profiles">Profiller</string>
     <string name="settings_layout">Düzen</string>
     <string name="settings_content_discovery">İçerik ve Keşif</string>
-    <string name="settings_content_discovery_subtitle">Eklentiler, eklenti paketleri, kataloglar ve içerik bulma kaynakları</string>
     <string name="settings_content_discovery_addons_subtitle">Eklentileri, katalog sırasını ve koleksiyonları yönetin</string>
     <string name="settings_integration">Entegrasyonlar</string>
     <string name="settings_playback">Oynatma</string>
     <string name="settings_tracking_title">Takip</string>
-    <string name="settings_tracking_description">Takip servislerini bağla ve Kütüphane ile İzlemeye Devam Et için hangisinin kullanılacağını seç.</string>
     <string name="tracking_accounts_title">Hesaplar</string>
     <string name="tracking_accounts_subtitle">Takip servislerini bağla ve yönet</string>
     <string name="tracking_sources_title">Kaynaklar</string>
@@ -1052,7 +1049,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profiller</string>
-    <string name="profile_subtitle">Bu hesaptaki kullanıcı profillerini yönetin</string>
     <string name="profile_manage_button">Profilleri Yönet</string>
     <string name="profile_manage_title">Profil Yönetimi</string>
     <string name="profile_manage_subtitle">Düzenlemek, değiştirmek veya yeni bir hesap oluşturmak için profillerden birini seçin</string>

@@ -154,7 +154,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">Apie</string>
-    <string name="about_subtitle">Programos informacija, atnaujinimai ir teisinės nuorodos</string>
     <string name="about_made_with_love">Sukurta su ❤️ „Tapframe“ ir draugų</string>
     <string name="about_version">Versija %1$s</string>
     <string name="about_privacy_policy">Privatumo politika</string>
@@ -395,7 +394,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profiliai</string>
-    <string name="profile_subtitle">Valdyti šios paskyros naudotojų profilius</string>
     <string name="profile_manage_button">Valdyti profilius</string>
     <string name="profile_manage_title">Valdyti profilius</string>
     <string name="profile_manage_subtitle">Pasirinkite profilį redaguoti ar perjungti arba sukurkite naują</string>
@@ -864,10 +862,8 @@
     <string name="licenses_attributions_libmpv_body">Naudojamas kaip „Android“ atkūrimo variklis. „libmpv-android“ sąsaja licencijuota pagal MIT licenciją; mpv/libmpv ir kartu pateikti savieji komponentai išlaiko originalias licencijos sąlygas.</string>
     <string name="settings_experience">Naudojimo režimas</string>
     <string name="settings_content_discovery">Turinys ir atradimas</string>
-    <string name="settings_content_discovery_subtitle">Priedai, įskiepiai, katalogai ir atradimo šaltiniai</string>
     <string name="settings_content_discovery_addons_subtitle">Tvarkyti priedus, katalogų tvarką ir kolekcijas</string>
     <string name="settings_tracking_title">Stebėjimas</string>
-    <string name="settings_tracking_description">Prijunkite stebėjimo paslaugas ir pasirinkite, kuri naudojama bibliotekai ir „Tęsti žiūrėjimą“.</string>
     <string name="tracking_accounts_title">Paskyros</string>
     <string name="tracking_accounts_subtitle">Prijungti ir tvarkyti stebėjimo paslaugas</string>
     <string name="tracking_sources_title">Šaltiniai</string>

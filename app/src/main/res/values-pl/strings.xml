@@ -122,7 +122,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">O aplikacji</string>
-    <string name="about_subtitle">Informacje, aktualizacje i linki prawne</string>
     <string name="about_made_with_love">Stworzone z ❤️ przez Tapframe i przyjaciół</string>
     <string name="about_version">Wersja %1$s</string>
     <string name="about_privacy_policy">Polityka prywatności</string>
@@ -528,7 +527,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profile</string>
-    <string name="profile_subtitle">Zarządzaj profilami użytkowników dla tego konta</string>
     <string name="profile_primary_label">Główny</string>
     <string name="profile_shares_primary">Współdzieli %1$s profilu głównego</string>
     <string name="profile_edit_label">Edytuj</string>
@@ -1940,7 +1938,6 @@
 
     <!-- Content & Discovery -->
     <string name="settings_content_discovery">Treści i odkrywanie</string>
-    <string name="settings_content_discovery_subtitle">Dodatki, wtyczki, katalogi i źródła odkrywania</string>
     <string name="settings_content_discovery_addons_subtitle">Zarządzaj dodatkami, kolejnością katalogów i kolekcjami</string>
 
     <!-- DV7 Diagnostics -->
@@ -2100,7 +2097,6 @@
     <string name="error_open_browser_failed">Nie udało się otworzyć przeglądarki</string>
     <string name="library_sort_provider_order">Kolejność dostawcy</string>
     <string name="settings_tracking_title">Śledzenie</string>
-    <string name="settings_tracking_description">Połącz dostawców śledzenia i wybierz, który zasila Twoją Bibliotekę i Kontynuuj oglądanie.</string>
     <string name="tracking_accounts_title">Konta</string>
     <string name="tracking_accounts_subtitle">Połącz i zarządzaj usługami śledzenia</string>
     <string name="tracking_connecting_provider">Rozpoczynanie połączenia z %1$s…</string>

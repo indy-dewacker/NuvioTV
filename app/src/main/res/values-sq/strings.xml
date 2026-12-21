@@ -263,7 +263,6 @@
     <string name="appearance_font_and_language_subtitle">Zgjidh llojin e shkronjave dhe lokalizimin që përdoret në të gjithë aplikacionin</string>
     <string name="cd_selected">Zgjedhur</string>
     <string name="about_title">Rreth aplikacionit</string>
-    <string name="about_subtitle">Informacione për aplikacionin, përditësime dhe lidhje ligjore</string>
     <string name="about_made_with_love">Krijuar me ❤️ nga Tapframe dhe miqtë</string>
     <string name="about_version">Versioni %1$s</string>
     <string name="about_privacy_policy">Politika e privatësisë</string>
@@ -288,12 +287,10 @@
     <string name="settings_profiles">Profilet</string>
     <string name="settings_layout">Paraqitja</string>
     <string name="settings_content_discovery">Përmbajtja dhe zbulimi</string>
-    <string name="settings_content_discovery_subtitle">Shtesa, shtojca, katalogë dhe burime zbulimi</string>
     <string name="settings_content_discovery_addons_subtitle">Menaxho shtesat, renditjen e katalogëve dhe koleksionet</string>
     <string name="settings_integration">Integrimet</string>
     <string name="settings_playback">Riprodhimi</string>
     <string name="settings_tracking_title">Gjurmimi</string>
-    <string name="settings_tracking_description">Lidh ofruesit e gjurmimit dhe zgjidh cili prej tyre furnizon Bibliotekën dhe Vazhdo shikimin.</string>
     <string name="tracking_accounts_title">Llogaritë</string>
     <string name="tracking_accounts_subtitle">Lidh dhe menaxho shërbimet e gjurmimit</string>
     <string name="tracking_sources_title">Burimet</string>
@@ -810,7 +807,6 @@
     <string name="debug_generate_library_button">Gjenero</string>
     <string name="debug_generating_library">Duke gjeneruar\u2026</string>
     <string name="profile_title">Profilet</string>
-    <string name="profile_subtitle">Menaxho profilet e përdoruesve për këtë llogari</string>
     <string name="profile_manage_button">Menaxho profilet</string>
     <string name="profile_manage_title">Menaxho profilet</string>
     <string name="profile_manage_subtitle">Zgjidh një profil për ta redaktuar, ndërruar ose krijuar një të ri</string>

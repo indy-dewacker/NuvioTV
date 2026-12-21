@@ -279,7 +279,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">Tentang</string>
-    <string name="about_subtitle">Informasi aplikasi, pembaruan, dan tautan hukum</string>
     <string name="about_made_with_love">Dibuat dengan ❤️ oleh Tapframe dan teman-teman</string>
     <string name="about_version">Versi %1$s</string>
     <string name="about_privacy_policy">Kebijakan Privasi</string>
@@ -699,7 +698,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profil</string>
-    <string name="profile_subtitle">Kelola profil pengguna untuk akun ini</string>
     <string name="profile_manage_button">Kelola Profil</string>
     <string name="profile_manage_title">Kelola Profil</string>
     <string name="profile_manage_subtitle">Pilih profil untuk diedit, diganti, atau buat yang baru</string>
@@ -1575,10 +1573,8 @@
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Digunakan untuk efek buram latar belakang. Dibuat oleh Chris Banes. Dilindungi Apache License, Version 2.0.</string>
     <string name="settings_content_discovery">Konten &amp; Penemuan</string>
-    <string name="settings_content_discovery_subtitle">Add-on, plugin, katalog, dan sumber penemuan</string>
     <string name="settings_content_discovery_addons_subtitle">Kelola add-on, urutan katalog, dan koleksi</string>
     <string name="settings_tracking_title">Pelacakan</string>
-    <string name="settings_tracking_description">Hubungkan penyedia pelacakan dan pilih yang menggerakkan Pustaka dan Lanjutkan Menonton Anda.</string>
     <string name="tracking_accounts_title">Akun</string>
     <string name="tracking_accounts_subtitle">Hubungkan dan kelola layanan pelacakan</string>
     <string name="tracking_sources_title">Sumber</string>

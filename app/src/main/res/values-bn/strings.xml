@@ -272,7 +272,6 @@
     <string name="appearance_font_and_language_subtitle">অ্যাপজুড়ে ব্যবহার করার জন্য টাইপফেস এবং লোকেল বেছে নিন</string>
     <string name="cd_selected">নির্বাচিত</string>
     <string name="about_title">সম্পর্কে</string>
-    <string name="about_subtitle">অ্যাপের তথ্য, আপডেট এবং লিগ্যাল লিংক</string>
     <string name="about_made_with_love">Tapframe এবং বন্ধুদের দ্বারা ❤️ দিয়ে তৈরি</string>
     <string name="about_version">সংস্করণ %1$s</string>
     <string name="about_privacy_policy">গোপনীয়তা নীতি</string>
@@ -299,12 +298,10 @@
     <string name="settings_profiles">প্রোফাইল</string>
     <string name="settings_layout">লেআউট</string>
     <string name="settings_content_discovery">কন্টেন্ট ও ডিসকভারি</string>
-    <string name="settings_content_discovery_subtitle">অ্যাডন, প্লাগইন, ক্যাটালগ এবং ডিসকভারি সোর্স</string>
     <string name="settings_content_discovery_addons_subtitle">অ্যাডন, ক্যাটালগ অর্ডার এবং কালেকশন ম্যানেজ করুন</string>
     <string name="settings_integration">ইন্টিগ্রেশন</string>
     <string name="settings_playback">প্লেব্যাক</string>
     <string name="settings_tracking_title">ট্র্যাকিং</string>
-    <string name="settings_tracking_description">ট্র্যাকিং প্রদানকারীদের সংযুক্ত করুন এবং কোনটি আপনার লাইব্রেরিকে শক্তি দেয় তা বাছুন এবং দেখা চালিয়ে যান।</string>
     <string name="tracking_accounts_title">অ্যাকাউন্ট</string>
     <string name="tracking_accounts_subtitle">ট্র্যাকিং সার্ভিস কানেক্ট এবং ম্যানেজ করুন</string>
     <string name="tracking_sources_title">সোর্স</string>
@@ -876,7 +873,6 @@
     <string name="debug_generate_library_button">জেনারেট করুন</string>
     <string name="debug_generating_library">জেনারেট করা হচ্ছে…</string>
     <string name="profile_title">প্রোফাইল</string>
-    <string name="profile_subtitle">এই অ্যাকাউন্টের জন্য ইউজার প্রোফাইলগুলো ম্যানেজ করুন</string>
     <string name="profile_manage_button">প্রোফাইল ম্যানেজ করুন</string>
     <string name="profile_manage_title">প্রোফাইল ম্যানেজ করুন</string>
     <string name="profile_manage_subtitle">এডিট, পরিবর্তন বা নতুন তৈরি করতে একটি প্রোফাইল নির্বাচন করুন</string>

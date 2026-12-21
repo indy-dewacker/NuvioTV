@@ -308,7 +308,6 @@
     <string name="cd_selected">Избрано</string>
     
     <string name="about_title">Относно</string>
-    <string name="about_subtitle">Информация за приложението, актуализации и правни връзки</string>
     <string name="about_made_with_love">Направено с ❤️ от Tapframe и приятели</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_privacy_policy">Политика за поверителност</string>
@@ -337,12 +336,10 @@
     <string name="settings_profiles">Профили</string>
     <string name="settings_layout">Оформление</string>
     <string name="settings_content_discovery">Съдържание и откриване</string>
-    <string name="settings_content_discovery_subtitle">Добавки, плъгини, каталози и източници за откриване</string>
     <string name="settings_content_discovery_addons_subtitle">Управление на добавки, подреждане в каталога и колекции</string>
     <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Възпроизвеждане</string>
     <string name="settings_tracking_title">Проследяване</string>
-    <string name="settings_tracking_description">Свържете доставчици на проследяване и изберете кой от тях захранва вашата библиотека и „Продължете да гледате“.</string>
     <string name="tracking_accounts_title">Профили</string>
     <string name="tracking_accounts_subtitle">Свързване и управление на услуги за проследяване</string>
     <string name="tracking_sources_title">Източници</string>
@@ -955,7 +952,6 @@
     <string name="debug_generating_library">Генериране\u2026</string>
     
     <string name="profile_title">Профили</string>
-    <string name="profile_subtitle">Управление на потребителски профили за този акаунт</string>
     <string name="profile_manage_button">Управление на профили</string>
     <string name="profile_manage_title">Управление на профили</string>
     <string name="profile_manage_subtitle">Изберете профил за редактиране, превключване или създаване на нов</string>

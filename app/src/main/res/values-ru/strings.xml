@@ -231,7 +231,6 @@
 
     <!-- AboutScreen -->
     <string name="about_title">О приложении</string>
-    <string name="about_subtitle">Информация о приложении, обновления и ссылки</string>
     <string name="about_made_with_love">Сделано с ❤️ командой Tapframe и друзьями</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>
@@ -241,12 +240,10 @@
     <string name="settings_profiles">Профили</string>
     <string name="settings_layout">Интерфейс</string>
     <string name="settings_content_discovery">Контент и поиск</string>
-    <string name="settings_content_discovery_subtitle">Аддоны, плагины, каталоги и источники поиска контента</string>
     <string name="settings_content_discovery_addons_subtitle">Управление аддонами, порядком каталогов и коллекциями</string>
     <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Воспроизведение</string>
     <string name="settings_tracking_title">Отслеживание</string>
-    <string name="settings_tracking_description">Подключите сервисы отслеживания и выберите, какой из них будет использоваться для Библиотеки и раздела «Продолжить просмотр».</string>
     <string name="tracking_accounts_title">Аккаунты</string>
     <string name="tracking_accounts_subtitle">Подключение и управление сервисами отслеживания</string>
     <string name="tracking_sources_title">Источники</string>
@@ -595,7 +592,6 @@
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Профили</string>
-    <string name="profile_subtitle">Управление профилями пользователей для этого аккаунта</string>
     <string name="profile_manage_button">Управление профилями</string>
     <string name="profile_manage_title">Управление профилями</string>
     <string name="profile_manage_subtitle">Выберите профиль для редактирования, переключения или создайте новый</string>

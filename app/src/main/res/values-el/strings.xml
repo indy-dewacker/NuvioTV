@@ -283,7 +283,6 @@
   <string name="cd_selected">Επιλεγμένο</string>
   <!-- AboutScreen -->
   <string name="about_title">Σχετικά</string>
-  <string name="about_subtitle">Πληροφορίες εφαρμογής, ενημερώσεις και νομικοί σύνδεσμοι</string>
   <string name="about_made_with_love">Δημιουργήθηκε με ❤️ από την Tapframe και φίλους</string>
   <string name="about_version">Έκδοση %1$s</string>
   <string name="about_privacy_policy">Πολιτική απορρήτου</string>
@@ -864,7 +863,6 @@
   <!-- TmdbSettingsScreen -->
   <string name="qr_login_device_auth_failed">Αποτυχία ταυτοποίησης συσκευής</string>
   <string name="settings_tracking_title">Παρακολούθηση</string>
-  <string name="settings_tracking_description">Συνδέστε υπηρεσίες παρακολούθησης και επιλέξτε ποια θα τροφοδοτεί τη Βιβλιοθήκη και τη Συνέχεια παρακολούθησης.</string>
   <string name="tracking_accounts_title">Λογαριασμοί</string>
   <string name="tracking_accounts_subtitle">Σύνδεση και διαχείριση υπηρεσιών παρακολούθησης</string>
   <string name="tracking_sources_title">Πηγές</string>
@@ -917,7 +915,6 @@
   <string name="debug_generating_library">Δημιουργία…</string>
   <!-- ProfileSettingsContent -->
   <string name="profile_title">Προφίλ</string>
-  <string name="profile_subtitle">Διαχείριση προφίλ χρηστών για αυτόν τον λογαριασμό</string>
   <string name="profile_manage_button">Διαχείριση προφίλ</string>
   <string name="profile_manage_title">Διαχείριση προφίλ</string>
   <string name="profile_manage_subtitle">Επιλέξτε προφίλ για επεξεργασία, εναλλαγή ή δημιουργία νέου</string>
@@ -2014,7 +2011,6 @@
   <string name="web_status_could_not_save">Δεν ήταν δυνατή η αποθήκευση</string>
   <string name="settings_content_discovery_addons_subtitle">Διαχείριση πρόσθετων, σειράς καταλόγων και συλλογών</string>
   <string name="web_stream_badge_importing">Εισαγωγή…</string>
-  <string name="settings_content_discovery_subtitle">Πρόσθετα, plugins, κατάλογοι και πηγές ανακάλυψης</string>
   <string name="diag_label_last_convert">Τελευταία μετατροπή</string>
   <string name="diag_label_custom_buffers">Προσαρμοσμένα buffer</string>
   <string name="diag_label_rebuffers">Επαναφορτίσεις buffer</string>

@@ -323,7 +323,6 @@
     <string name="cd_selected">Sélectionné</string>
 
     <string name="about_title">À propos</string>
-    <string name="about_subtitle">Informations sur l’application, mises à jour et liens légaux</string>
     <string name="about_made_with_love">Fait avec ❤️ par Tapframe et ses amis</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_privacy_policy">Politique de confidentialité</string>
@@ -352,12 +351,10 @@
     <string name="settings_profiles">Profils</string>
     <string name="settings_layout">Disposition</string>
     <string name="settings_content_discovery">Contenu et découverte</string>
-    <string name="settings_content_discovery_subtitle">Addons, plugins, catalogues et sources de découverte</string>
     <string name="settings_content_discovery_addons_subtitle">Gérer les addons, l’ordre des catalogues et les collections.</string>
     <string name="settings_integration">Intégrations</string>
     <string name="settings_playback">Lecture</string>
     <string name="settings_tracking_title">Suivi</string>
-    <string name="settings_tracking_description">Connectez des services de suivi et choisissez celui qui alimente votre bibliothèque et la section Continuer à regarder.</string>
     <string name="tracking_accounts_title">Comptes</string>
     <string name="tracking_accounts_subtitle">Connecter et gérer les services de suivi.</string>
     <string name="tracking_sources_title">Sources</string>
@@ -1077,7 +1074,6 @@
     <string name="debug_generating_library">Génération en cours…</string>
 
     <string name="profile_title">Profils</string>
-    <string name="profile_subtitle">Gérer les profils utilisateur de ce compte.</string>
     <string name="profile_manage_button">Gérer les profils</string>
     <string name="profile_manage_title">Gérer les profils</string>
     <string name="profile_manage_subtitle">Sélectionnez un profil pour le modifier ou l’utiliser, ou créez-en un nouveau.</string>
