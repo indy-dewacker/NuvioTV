@@ -92,6 +92,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch as coroutineLaunch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.detail.showsSeasonTabs
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -595,9 +596,10 @@ private fun EpisodesListView(
                 val specials = uiState.episodesAvailableSeasons.filter { it == 0 }
                 regular + specials
             }
+            val showSeasonTabs = showsSeasonTabs(sortedSeasons)
 
             Column(modifier = Modifier.fillMaxHeight()) {
-                if (sortedSeasons.isNotEmpty()) {
+                if (showSeasonTabs) {
                     // hasFocus covers the whole row, so this stays true while moving between tabs and clears only once focus leaves for the list.
                     Box(modifier = Modifier.onFocusChanged { seasonTabsFocused = it.hasFocus }) {
                         EpisodesSeasonTabs(
@@ -617,7 +619,7 @@ private fun EpisodesListView(
                     contentPadding = PaddingValues(top = NuvioTheme.spacing.xs),
                     modifier = Modifier
                         .fillMaxHeight()
-                        .focusProperties { up = seasonTabFocusRequester }
+                        .focusProperties { if (showSeasonTabs) up = seasonTabFocusRequester }
                 ) {
                     itemsIndexed(uiState.episodes) { index, episode ->
                         val isCurrent = episode.season == uiState.currentSeason &&
@@ -828,6 +830,11 @@ private fun EpisodeItem(
                         keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_LEFT
                     } else {
                         keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT
+                    }
+
+                    // Without season tabs there is nowhere to go sideways; consume so focus stays in the list.
+                    if ((isPreviousKey || isNextKey) && !showsSeasonTabs(availableSeasons)) {
+                        return@onPreviewKeyEvent true
                     }
 
                     if (isPreviousKey) {

@@ -1080,7 +1080,7 @@ private fun MetaDetailsContent(
                     lastDetailDpadKey == KeyEvent.KEYCODE_DPAD_RIGHT
                 return when {
                     stayVertical -> Rect(localRect.left, 0f, localRect.right, 0f)
-                    seasonTabsHeightPx > 0 && episodesRowHeightPx > 0 -> Rect(
+                    episodesRowHeightPx > 0 -> Rect(
                         localRect.left,
                         -seasonTabsHeightPx.toFloat(),
                         localRect.right,
@@ -1660,7 +1660,7 @@ private fun MetaDetailsContent(
                             return when {
                                 name == "hero" -> heroPlayButtonFocusRequester
                                 name == "season_tabs" -> selectedSeasonFocusRequester
-                                name.startsWith("episodes_") ->
+                                name.startsWith("episodes_") || (name == "episodes" && !showsSeasonTabs(seasons)) ->
                                     seasonDownFocusRequester ?: selectedSeasonFocusRequester
                                 else -> null
                             }
@@ -1757,7 +1757,7 @@ private fun MetaDetailsContent(
             }
 
             // Season tabs and episodes for series
-            val showSeasonTabs = isSeries && seasons.isNotEmpty() && !(seasons.size == 1 && meta.apiType.equals("other", ignoreCase = true))
+            val showSeasonTabs = isSeries && showsSeasonTabs(seasons)
             val showEpisodesRow = isSeries && seasons.isNotEmpty()
             if (showSeasonTabs) {
                 item(key = "season_tabs", contentType = "season_tabs") {

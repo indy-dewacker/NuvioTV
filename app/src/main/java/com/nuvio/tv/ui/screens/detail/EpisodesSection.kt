@@ -142,6 +142,9 @@ data class SeasonPosterTabsStyle(
     val posters: Map<Int, String?>
 )
 
+/** A single season group (Specials counts as one) has nothing to switch between. */
+internal fun showsSeasonTabs(seasons: List<Int>): Boolean = seasons.size > 1
+
 /** Display order of the season tabs: regular seasons ascending, specials (season 0) last. */
 internal fun seasonTabOrder(seasons: List<Int>): List<Int> {
     val regularSeasons = seasons.filter { it > 0 }.sorted()
