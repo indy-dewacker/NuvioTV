@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.core.streams.STREAM_BADGE_IMPORT_LIMIT
 import com.nuvio.tv.core.streams.StreamBadgePlacement
+import com.nuvio.tv.domain.model.DisplaySize
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 
 @Composable
@@ -279,3 +280,46 @@ private fun EpisodeOptionsOverlayStyleDialog(
         maxHeight = 380.dp
     )
 }
+
+@Composable
+internal fun LayoutDisplaySection(
+    uiState: LayoutSettingsUiState,
+    onEvent: (LayoutSettingsEvent) -> Unit
+) {
+    var showDialog by rememberSaveable { mutableStateOf(false) }
+
+    SettingsActionRow(
+        title = stringResource(R.string.layout_section_display),
+        subtitle = stringResource(R.string.layout_display_size_sub),
+        value = displaySizeLabel(uiState.displaySize),
+        onClick = { showDialog = true }
+    )
+
+    if (showDialog) {
+        SettingsSingleChoiceDialog(
+            title = stringResource(R.string.layout_section_display),
+            subtitle = stringResource(R.string.layout_display_size_sub),
+            options = listOf(
+                DisplaySize.COMPACT,
+                DisplaySize.SMALL,
+                DisplaySize.DEFAULT
+            ).map { SettingsPickerOption(it, displaySizeLabel(it), null) },
+            selectedValue = uiState.displaySize,
+            onOptionSelected = { size ->
+                onEvent(LayoutSettingsEvent.SetDisplaySize(size))
+                showDialog = false
+            },
+            onDismiss = { showDialog = false },
+            width = 420.dp,
+            maxHeight = 320.dp
+        )
+    }
+}
+
+@Composable
+private fun displaySizeLabel(size: DisplaySize): String =
+    when (size) {
+        DisplaySize.COMPACT -> stringResource(R.string.layout_display_size_compact)
+        DisplaySize.SMALL -> stringResource(R.string.layout_display_size_small)
+        DisplaySize.DEFAULT -> stringResource(R.string.layout_display_size_default)
+    }

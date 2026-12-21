@@ -46,6 +46,7 @@ class SettingsStructureTest {
     fun `layout sections follow the documented order`() {
         assertEquals(
             listOf(
+                LayoutSection.DISPLAY,
                 LayoutSection.HOME_LAYOUT,
                 LayoutSection.HOME_CONTENT,
                 LayoutSection.SIDEBAR,
@@ -67,9 +68,9 @@ class SettingsStructureTest {
     }
 
     @Test
-    fun `essential layout only offers the home layout`() {
+    fun `essential layout only offers display size and the home layout`() {
         assertEquals(
-            listOf(LayoutSection.HOME_LAYOUT),
+            listOf(LayoutSection.DISPLAY, LayoutSection.HOME_LAYOUT),
             visibleLayoutSections(essentialMode = true, focusedPosterHasOptions = true)
         )
     }

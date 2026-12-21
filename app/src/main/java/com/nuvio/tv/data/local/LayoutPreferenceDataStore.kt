@@ -20,6 +20,7 @@ import com.nuvio.tv.domain.model.DEFAULT_CARD_DEPTH_EDGE_COVERAGE
 import com.nuvio.tv.domain.model.DEFAULT_CARD_DEPTH_EDGE_STRENGTH
 import com.nuvio.tv.domain.model.DEFAULT_CARD_DEPTH_SHEEN_STRENGTH
 import com.nuvio.tv.domain.model.DiscoverLocation
+import com.nuvio.tv.domain.model.DisplaySize
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.HomeLayout
 import kotlinx.coroutines.CoroutineScope
@@ -101,6 +102,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val calendarViewModeKey = stringPreferencesKey("calendar_view_mode")
     private val showPremieresInCwKey = booleanPreferencesKey("show_premieres_in_cw")
     private val showLibraryBadgeKey = booleanPreferencesKey("show_library_badge")
+    private val displaySizeKey = stringPreferencesKey("display_size")
     private val hideCalendarKey = booleanPreferencesKey("hide_calendar")
     private val blurContinueWatchingNextUpKey = booleanPreferencesKey("blur_continue_watching_next_up")
     private val continueWatchingSortModeKey = stringPreferencesKey("continue_watching_sort_mode")
@@ -356,6 +358,18 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     val showLibraryBadge: Flow<Boolean> = profileFlow { prefs ->
         prefs[showLibraryBadgeKey] ?: true
+    }
+
+    val displaySize: Flow<DisplaySize> = profileFlow { prefs ->
+        prefs[displaySizeKey]
+            ?.let { stored -> DisplaySize.entries.firstOrNull { it.name == stored } }
+            ?: DisplaySize.DEFAULT
+    }
+
+    suspend fun setDisplaySize(size: DisplaySize) {
+        store().edit { prefs ->
+            prefs[displaySizeKey] = size.name
+        }
     }
 
     val hideCalendar: Flow<Boolean> = profileFlow { prefs ->

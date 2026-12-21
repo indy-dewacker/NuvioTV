@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.automirrored.filled.ViewSidebar
+import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.CenterFocusStrong
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Description
@@ -19,6 +20,7 @@ internal enum class LayoutSection(
     @param:StringRes val description: Int,
     val icon: ImageVector
 ) {
+    DISPLAY(R.string.layout_section_display, R.string.layout_section_display_desc, Icons.Default.AspectRatio),
     HOME_LAYOUT(R.string.layout_section_home, R.string.layout_section_home_desc, Icons.Default.Dashboard),
     HOME_CONTENT(R.string.layout_section_content, R.string.layout_section_content_desc, Icons.Default.ViewAgenda),
     SIDEBAR(R.string.layout_section_sidebar, R.string.layout_section_sidebar_desc, Icons.AutoMirrored.Filled.ViewSidebar),
@@ -35,7 +37,7 @@ internal fun visibleLayoutSections(
     focusedPosterHasOptions: Boolean
 ): List<LayoutSection> =
     if (essentialMode) {
-        listOf(LayoutSection.HOME_LAYOUT)
+        listOf(LayoutSection.DISPLAY, LayoutSection.HOME_LAYOUT)
     } else {
         LayoutSection.entries.filter { section ->
             section != LayoutSection.FOCUSED_POSTER || focusedPosterHasOptions
