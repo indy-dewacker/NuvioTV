@@ -1,5 +1,7 @@
 package com.nuvio.tv.data.anilist
 
+import com.nuvio.tv.core.tracking.ListStatusLookup
+import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.parseTrackingExternalIds
 import com.nuvio.tv.domain.model.WatchProgress
@@ -66,6 +68,11 @@ internal class AniListProgressProjection(
 
     fun entry(contentId: String): AniListWatchEntry? = aliasesOf(contentId).firstNotNullOfOrNull(byAlias::get)
 
+    /** The list status of [contentId], matched through its `mal:` or `anilist:` alias (ADR-0002). */
+    fun listStatus(contentId: String): CardListStatus? = entry(contentId)?.status?.toListStatus()
+
+    val listStatusLookup: ListStatusLookup = ListStatusLookup(::listStatus)
+
     fun isWatched(contentId: String, episode: Int?): Boolean {
         val entry = entry(contentId) ?: return false
         if (entry.status == AniListStatus.COMPLETED) return true
@@ -106,6 +113,15 @@ private fun AniListWatchEntry.completedRow(episode: Int): WatchProgress = WatchP
     source = WatchProgress.SOURCE_REMOTE_HISTORY,
     trackingProviderId = TrackingProviderId.ANILIST.storageId
 )
+
+private fun AniListStatus.toListStatus(): CardListStatus = when (this) {
+    AniListStatus.CURRENT -> CardListStatus.WATCHING
+    AniListStatus.REPEATING -> CardListStatus.REWATCHING
+    AniListStatus.PLANNING -> CardListStatus.PLANNING
+    AniListStatus.PAUSED -> CardListStatus.PAUSED
+    AniListStatus.DROPPED -> CardListStatus.DROPPED
+    AniListStatus.COMPLETED -> CardListStatus.COMPLETED
+}
 
 private const val SEASON = 1
 internal const val FORMAT_MOVIE = "MOVIE"
