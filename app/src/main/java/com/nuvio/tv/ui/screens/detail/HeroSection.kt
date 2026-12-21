@@ -673,6 +673,13 @@ private fun MetaInfoRow(
                     color = NuvioTheme.extendedColors.textSecondary
                 )
             }
+
+            meta.malScore?.let { score ->
+                HeroMetaBadge(
+                    text = formatMalScoreBadge(stringResource(R.string.detail_score_label_mal), score),
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            }
         }
 
         // Secondary row: Runtime, Age Rating, Status, Country, Language
@@ -803,6 +810,9 @@ private fun isSelectOrMenuKey(keyCode: Int): Boolean {
     return isSelectKey(keyCode) || keyCode == AndroidKeyEvent.KEYCODE_MENU
 }
 
+
+internal fun formatMalScoreBadge(label: String, score: Double): String =
+    "$label ${String.format(Locale.US, "%.1f", score)}"
 
 private fun formatYearRange(releaseInfo: String?): String? {
     if (releaseInfo.isNullOrBlank()) return null

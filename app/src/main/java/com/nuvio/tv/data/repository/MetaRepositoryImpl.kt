@@ -24,6 +24,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withTimeoutOrNull
@@ -135,6 +136,17 @@ class MetaRepositoryImpl @Inject constructor(
         addonBaseUrl: String,
         type: String,
         id: String
+    ): Flow<NetworkResult<Meta>> = getMeta(addonBaseUrl, type, id, shareAcrossAddons = true)
+
+    /**
+     * [shareAcrossAddons] false keeps the result out of [addonMetaCache], whose per-title key
+     * belongs to the preferred addon; a side fetch from another addon must not replace it.
+     */
+    private fun getMeta(
+        addonBaseUrl: String,
+        type: String,
+        id: String,
+        shareAcrossAddons: Boolean
     ): Flow<NetworkResult<Meta>> = flow {
         val requestedType = type.trim()
         val inferredType = inferCanonicalType(requestedType, id)
@@ -198,7 +210,9 @@ class MetaRepositoryImpl @Inject constructor(
                         val ttlMs = parseMaxAgeMs(response.headers()["Cache-Control"])
                         val cached = CachedMeta(meta, System.currentTimeMillis() + ttlMs)
                         metaCache[cacheKey] = cached
-                        addonMetaCache[metaLookupCacheKey(requestedType, id)] = cached
+                        if (shareAcrossAddons) {
+                            addonMetaCache[metaLookupCacheKey(requestedType, id)] = cached
+                        }
                         meta
                     } else {
                         null
@@ -539,6 +553,20 @@ class MetaRepositoryImpl @Inject constructor(
                 attemptedAddonNames = listOf(addon.displayName),
                 failures = listOf(buildMissingMetaFailure(addon))
             )))
+        }
+    }
+
+    override suspend fun getAioMetadataMeta(type: String, id: String): Meta? {
+        val requestedType = type.trim()
+        val inferredType = inferCanonicalType(requestedType, id)
+        val addon = installedAddonsOrEmpty().firstOrNull { addon ->
+            addon.name.contains("aiometadata", ignoreCase = true) &&
+                addon.supportsMetaId(id) &&
+                addon.supportedCandidateType(requestedType, inferredType) != null
+        } ?: return null
+        return when (val result = getMeta(addon.baseUrl, requestedType, id, shareAcrossAddons = false).first { it !is NetworkResult.Loading }) {
+            is NetworkResult.Success -> result.data
+            else -> null
         }
     }
 

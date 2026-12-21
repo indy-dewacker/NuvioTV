@@ -19,6 +19,8 @@ import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.domain.model.isAnimeContentId
+import com.nuvio.tv.domain.model.withAnimeFieldsFrom
 import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.domain.model.isSeriesWithWatchableEpisodes
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
@@ -620,7 +622,12 @@ class MetaDetailsViewModel @Inject constructor(
         reevaluateSeriesWatchedBadge()
     }
 
-    private suspend fun applyLoadedMeta(meta: Meta) {
+    private suspend fun applyLoadedMeta(loadedMeta: Meta) {
+        val meta = if (isAnimeContentId(itemId)) {
+            loadedMeta.withAnimeFieldsFrom(metaRepository.getAioMetadataMeta(itemType, itemId.trim()))
+        } else {
+            loadedMeta
+        }
         syncEffectiveContentId(meta)
         val cachedNextToWatch = metaDetailsSessionState.getNextToWatch(
             profileId = profileManager.activeProfileId.value,
