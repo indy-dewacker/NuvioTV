@@ -35,11 +35,11 @@ Measured with `./gradlew :app:assembleRelease` on `feature/spec-25-ticket-101` o
 
 ## R7: after trimming cloudstream, nicehttp, jsoup, jackson, conscrypt and crypto-js (#83)
 
-Measured with `./gradlew :app:assembleRelease` on `83-trim-unused-cloudstream-nicehttp-jsoup-jackso` on top of `b6180882ffcc2734e7d8ca86bf68e92b0bc2caf5`, with the #83 changes applied (the commit that lands them is the one that carries this section). The previous baseline is R6 (#25).
+Measured with `./gradlew :app:assembleRelease` on `83-trim-unused-cloudstream-nicehttp-jsoup-jackso` after merging dev at `c2ce1ea61` (which includes the media-server removal, #23), with the #83 changes applied (the commit that lands them is the one that carries this section). The previous baseline is R6 (#25).
 
-- Date: 2026-12-20
-- Universal APK (`app-universal-release.apk`): 122613500 bytes, 94297820 bytes smaller than R1 (-43.47%), 4600505 bytes smaller than R6 (-3.62%)
-- `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 45560792 bytes, 31476566 bytes smaller than R1 (-40.86%), 2091343 bytes smaller than R6 (-4.39%)
+- Date: 2026-12-21
+- Universal APK (`app-universal-release.apk`): 122155612 bytes, 94755708 bytes smaller than R1 (-43.68%), 5058393 bytes smaller than R6 (-3.98%)
+- `arm64-v8a` APK (`app-arm64-v8a-release.apk`): 45102904 bytes, 31934454 bytes smaller than R1 (-41.45%), 2549231 bytes smaller than R6 (-5.35%)
 
 ## Smoke journey
 
