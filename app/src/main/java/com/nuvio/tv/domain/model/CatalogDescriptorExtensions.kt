@@ -38,3 +38,17 @@ fun CatalogDescriptor.skipStep(defaultStep: Int = DEFAULT_SKIP_STEP): Int {
     }
     return defaultStep
 }
+
+/**
+ * True when every required extra can be supplied without user input: `skip` (pagination
+ * supplies it), or an extra entry with a default value or options.
+ */
+fun CatalogDescriptor.hasSatisfiedRequiredExtras(): Boolean {
+    val required = (extra.filter { it.isRequired }.map { it.name } + extraRequired)
+        .filterNot { it.equals("skip", ignoreCase = true) }
+        .distinctBy { it.lowercase() }
+    return required.all { name ->
+        val entry = extra.firstOrNull { it.name.equals(name, ignoreCase = true) }
+        entry != null && (!entry.defaultValue.isNullOrBlank() || !entry.options.isNullOrEmpty())
+    }
+}
