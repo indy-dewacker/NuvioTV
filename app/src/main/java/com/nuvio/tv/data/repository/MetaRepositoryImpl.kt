@@ -136,6 +136,17 @@ class MetaRepositoryImpl @Inject constructor(
         addonBaseUrl: String,
         type: String,
         id: String
+    ): Flow<NetworkResult<Meta>> = getMeta(addonBaseUrl, type, id, shareAcrossAddons = true)
+
+    /**
+     * [shareAcrossAddons] false keeps the result out of [addonMetaCache], whose per-title key
+     * belongs to the preferred addon; a side fetch from another addon must not replace it.
+     */
+    private fun getMeta(
+        addonBaseUrl: String,
+        type: String,
+        id: String,
+        shareAcrossAddons: Boolean
     ): Flow<NetworkResult<Meta>> = flow {
         val requestedType = type.trim()
         val inferredType = inferCanonicalType(requestedType, id)
@@ -199,7 +210,9 @@ class MetaRepositoryImpl @Inject constructor(
                         val ttlMs = parseMaxAgeMs(response.headers()["Cache-Control"])
                         val cached = CachedMeta(meta, System.currentTimeMillis() + ttlMs)
                         metaCache[cacheKey] = cached
-                        addonMetaCache[metaLookupCacheKey(requestedType, id)] = cached
+                        if (shareAcrossAddons) {
+                            addonMetaCache[metaLookupCacheKey(requestedType, id)] = cached
+                        }
                         meta
                     } else {
                         null
@@ -551,7 +564,7 @@ class MetaRepositoryImpl @Inject constructor(
                 addon.supportsMetaId(id) &&
                 addon.supportedCandidateType(requestedType, inferredType) != null
         } ?: return null
-        return when (val result = getMeta(addon.baseUrl, requestedType, id).first { it !is NetworkResult.Loading }) {
+        return when (val result = getMeta(addon.baseUrl, requestedType, id, shareAcrossAddons = false).first { it !is NetworkResult.Loading }) {
             is NetworkResult.Success -> result.data
             else -> null
         }

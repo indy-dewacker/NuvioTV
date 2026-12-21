@@ -8,9 +8,11 @@ import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AddonResource
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.repository.AddonRepository
+import com.nuvio.tv.core.network.NetworkResult
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -65,5 +67,15 @@ class MetaRepositoryAioMetadataTest {
         }
         val repo = repository(api, addon("AIOMetadata", "https://aio.example"))
         assertNull(repo.getAioMetadataMeta("series", id))
+    }
+
+    @Test
+    fun `aiometadata fetch does not replace the cached preferred addon meta`() = runTest {
+        val repo = repository(api(), addon("Crunchyroll", "https://crunchyroll.example"), addon("AIOMetadata", "https://aio.example"))
+        val first = repo.getMetaFromAllAddons("series", id, null).first { it is NetworkResult.Success } as NetworkResult.Success
+        assertEquals("Crunchyroll text", first.data.description)
+        repo.getAioMetadataMeta("series", id)
+        val again = repo.getMetaFromAllAddons("series", id, null).first { it is NetworkResult.Success } as NetworkResult.Success
+        assertEquals("Crunchyroll text", again.data.description)
     }
 }
