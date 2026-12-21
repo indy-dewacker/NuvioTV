@@ -138,7 +138,7 @@ Near-black neutrals with one themed accent; semantic colors are reserved for sta
 - **Metadata** (500, 12/16): year, runtime, genres.
 - **Badge** (600, 10/14, 0.8px tracking): badges only.
 
-Viewing distance is ~3 m: nothing under 12 except badges.
+Viewing distance is ~3 m: nothing under 12 except badges. Exception: the Display size setting (Compact, Small) scales dp and sp together, so text can render under 12 by the user's choice (ADR 20261221-1200).
 
 ## Layout
 Horizontal screen margin 48; overscan-safe 56 x 36. Rail row gap 24, item gap 12, header gap 14. Dialog padding 32/24. Scroll keeps the focused row at 42% of the viewport. D-pad long-press: 360 ms delay, 72 ms repeat.
