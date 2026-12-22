@@ -230,6 +230,9 @@
     <string name="detail_marked_previous_watched">Previous episodes marked as watched: %1$d</string>
 
     <string name="playback_unavailable">Playback unavailable</string>
+    <string name="hero_episodes_watched">%1$d/%2$d watched</string>
+    <string name="detail_hold_for_options">Hold OK for options</string>
+    <string name="playback_no_stream_addon">No stream addon</string>
     <string name="playback_unavailable_message">Playback isn’t available for this title with your current setup.</string>
     <string name="detail_btn_play">Play</string>
     <string name="detail_btn_resume">Resume</string>
