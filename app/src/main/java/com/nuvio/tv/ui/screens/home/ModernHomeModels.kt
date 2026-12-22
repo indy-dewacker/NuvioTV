@@ -17,6 +17,8 @@ import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.computeAirDateBadgeText
 import com.nuvio.tv.ui.util.computePremiereBadgeText
 import com.nuvio.tv.ui.util.formatHeroRuntime
+import com.nuvio.tv.core.util.DetailReleaseStatus
+import com.nuvio.tv.core.util.displayStatus
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.formatContinueWatchingProgressLabel
@@ -107,6 +109,12 @@ data class ModernCarouselItem(
     val payload: ModernPayload,
     val metaPreview: MetaPreview? = null
 )
+
+/** The hero preview with the status its title should show, given its full [details] when known. */
+internal fun ModernCarouselItem.heroPreviewWithStatus(details: DetailReleaseStatus?): HeroPreview {
+    val item = metaPreview ?: return heroPreview
+    return heroPreview.copy(statusText = item.displayStatus(details))
+}
 
 @Immutable
 data class HeroCarouselRow(

@@ -75,6 +75,7 @@ import coil3.request.ImageRequest
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
+import com.nuvio.tv.core.util.DetailReleaseStatus
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.ContinueWatchingOptionsDialog
@@ -128,6 +129,7 @@ fun ModernHomeContent(
     onCatalogItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     onItemFocus: (MetaPreview) -> Unit = {},
+    detailStatusFor: (String) -> DetailReleaseStatus?,
     onPreloadAdjacentItem: (MetaPreview) -> Unit = {},
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     onFocusedRowKeyChanged: (String?) -> Unit = {},
@@ -169,7 +171,8 @@ fun ModernHomeContent(
                     onItemClick = { item ->
                         onNavigateToDetail(item.id, item.apiType, "")
                     },
-                    onItemFocus = { item -> onItemFocus(item) }
+                    onItemFocus = { item -> onItemFocus(item) },
+                    detailStatusFor = detailStatusFor
                 )
             }
         }
@@ -674,10 +677,12 @@ fun ModernHomeContent(
                 }
             }
 
-            val resolvedHeroState = remember(activeCarouselItemState) {
+            val resolvedHeroState = remember(activeCarouselItemState, detailStatusFor) {
                 derivedStateOf {
                     val activeCarouselItem = activeCarouselItemState.value
-                    val resolvedHero = activeCarouselItem?.heroPreview
+                    val resolvedHero = activeCarouselItem?.let { item ->
+                        item.heroPreviewWithStatus(item.metaPreview?.let { detailStatusFor(it.id) })
+                    }
 
                     val activeRowKeyVal = activeRowKey.value
                     val activeRow = activeRowKeyVal?.let { rowByKey[it] }

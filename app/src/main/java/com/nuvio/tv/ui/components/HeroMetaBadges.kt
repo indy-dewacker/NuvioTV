@@ -34,9 +34,17 @@ internal fun heroAgeRatingBadgeText(ageRating: String?): String? =
 /**
  * Maps a raw TMDB/addon status (e.g. "Returning Series") to the localized, upper-cased
  * hero badge label, or null when blank. Unknown statuses are shown as-is, upper-cased.
+ * Shared by the home heroes and the detail hero.
  */
 @Composable
-internal fun rememberHeroStatusBadgeText(status: String?, isSeries: Boolean): String? {
+internal fun rememberHeroStatusBadgeText(status: String?, isSeries: Boolean): String? =
+    heroStatusBadgeText(status, isSeries) { stringResource(it) }
+
+internal inline fun heroStatusBadgeText(
+    status: String?,
+    isSeries: Boolean,
+    localize: (Int) -> String
+): String? {
     val trimmed = status?.trim()?.takeIf { it.isNotBlank() } ?: return null
     val normalized = trimmed.lowercase()
     val resId = when (normalized) {
@@ -49,14 +57,12 @@ internal fun rememberHeroStatusBadgeText(status: String?, isSeries: Boolean): St
         "rumored" -> if (isSeries) R.string.series_status_rumored else R.string.movie_status_rumored
         "in production" -> if (isSeries) R.string.series_status_in_production else R.string.movie_status_in_production
         "post production" -> if (isSeries) R.string.series_status_post_production else R.string.movie_status_post_production
+        "currently airing" -> if (isSeries) R.string.series_status_currently_airing else R.string.movie_status_currently_airing
+        "finished airing" -> if (isSeries) R.string.series_status_finished_airing else R.string.movie_status_finished_airing
+        "not yet aired" -> if (isSeries) R.string.series_status_not_yet_aired else R.string.movie_status_not_yet_aired
         else -> 0
     }
-    return if (resId != 0) {
-        val localized = stringResource(resId)
-        remember(localized) { localized.uppercase() }
-    } else {
-        remember(trimmed) { trimmed.uppercase() }
-    }
+    return (if (resId != 0) localize(resId) else trimmed).uppercase()
 }
 
 /**

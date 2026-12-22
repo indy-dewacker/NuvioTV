@@ -51,6 +51,7 @@ class HeroCarouselInstrumentedTest {
                     items = heroItems.asStable(),
                     onItemClick = { clickedIds += it.id },
                     focusRequester = focusRequester,
+                    detailStatusFor = { null },
                     showBackdrop = false,
                     modifier = Modifier.testTag(HERO_TAG)
                 )
@@ -108,6 +109,7 @@ class HeroCarouselInstrumentedTest {
                     items = heroItems.asStable(),
                     onItemClick = { clickedIds += it.id },
                     focusRequester = focusRequester,
+                    detailStatusFor = { null },
                     showBackdrop = false,
                     modifier = Modifier.testTag(HERO_TAG)
                 )
@@ -159,6 +161,7 @@ class HeroCarouselInstrumentedTest {
                     items = heroItems.asStable(),
                     onItemClick = {},
                     focusRequester = focusRequester,
+                    detailStatusFor = { null },
                     showBackdrop = false,
                     initialActiveIndex = 2,
                     modifier = Modifier.testTag(HERO_TAG)

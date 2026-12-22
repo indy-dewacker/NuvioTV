@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.util.toDetailReleaseStatus
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
 import kotlinx.coroutines.Dispatchers
@@ -306,25 +307,28 @@ internal fun HomeViewModel.observeModernHomePresentationPipeline() {
 private fun HomeViewModel.prefetchDetailMeta(item: MetaPreview) {
     if (!backgroundMetaPrefetchedIds.add(item.id)) return
     viewModelScope.launch(Dispatchers.IO) {
-        metaRepository.getMetaFromAllAddons(
+        val result = metaRepository.getMetaFromAllAddons(
             type = item.apiType,
             id = item.id
         ).first { it !is NetworkResult.Loading }
+        if (result is NetworkResult.Success) {
+            _detailStatuses.update { it + (item.id to result.data.toDetailReleaseStatus()) }
+        }
     }
 }
 
 /**
  * Warms the addon meta (and watch progress) of the focused item so the detail screen opens fast.
- * Debounced so a fast scroll only prefetches where focus settles.
+ * Debounced so a fast scroll only prefetches where focus settles. Focus during the startup grace
+ * period waits for it to end: a title that keeps focus reports it only once.
  */
 internal fun HomeViewModel.onItemFocusPipeline(item: MetaPreview) {
-    if (startupGracePeriodActive) return
     if (pendingFocusPrefetchItemId == item.id) return
     pendingFocusPrefetchItemId = item.id
     focusPrefetchJob?.cancel()
     focusPrefetchJob = viewModelScope.launch(Dispatchers.IO) {
         try {
-            delay(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS)
+            delay(maxOf(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS, remainingStartupGraceMs()))
             prefetchDetailMeta(item)
             watchProgressRepository.getAllEpisodeProgress(item.id.substringBefore(":")).first()
         } finally {
