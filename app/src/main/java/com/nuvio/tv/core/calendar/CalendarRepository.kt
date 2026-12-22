@@ -5,7 +5,6 @@ import com.nuvio.tv.core.player.PlayerSessionTracker
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.CalendarSnapshot
 import com.nuvio.tv.data.local.CalendarStore
-import com.nuvio.tv.data.anilist.AniListStatus
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
@@ -91,9 +90,8 @@ class CalendarRepository @Inject constructor(
         val byId = snapshot.series.associateBy { it.contentId }
         val watching = watchingTargets(shows).mapTo(HashSet()) { it.contentId }
         shows.mapNotNull { show ->
-            if (show.status != AniListStatus.CURRENT && show.status != AniListStatus.PLANNING) return@mapNotNull null
             byId[show.contentId]?.takeIf { show.contentId in watching && it.episodes.isNotEmpty() }
-                ?: toCalendarSeries(show, nowMs = 0L).takeIf { it.episodes.isNotEmpty() }
+                ?: toCalendarSeries(show).takeIf { it.episodes.isNotEmpty() }
         }.distinctBy { it.contentId }
     }.distinctUntilChanged()
 

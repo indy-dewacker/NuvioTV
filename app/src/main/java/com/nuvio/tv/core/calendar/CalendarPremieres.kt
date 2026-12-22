@@ -27,7 +27,9 @@ internal fun aniListPremiereSeries(
     val watched = id in progressSeriesIds || siblings.validSiblingIds(id).any { sibling ->
         sibling in progressContentIds || watchedEpisodes[sibling].orEmpty().isNotEmpty()
     }
-    if (watched) null else calendarSeries(show, listOf(show.calendarEpisode(1, airingAt)), nowMs = 0L)
+    if (watched) return@mapNotNull null
+    // AniList items address an episode as `<id>:<episode>`; the add-on's own id replaces it once known.
+    toCalendarSeries(show, listOf(show.calendarEpisode(1, airingAt).copy(videoId = "$id:1")))
 }
 
 internal fun CalendarSeries.premiereEpisode(): CalendarEpisode? =

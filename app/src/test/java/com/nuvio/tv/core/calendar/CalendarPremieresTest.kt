@@ -13,7 +13,7 @@ class CalendarPremieresTest {
 
         assertEquals(listOf("mal:1", "mal:2"), series.map { it.contentId })
         val episode = series.first().premiereEpisode()!!
-        assertEquals("mal:1:1:1", episode.videoId)
+        assertEquals("mal:1:1", episode.videoId)
         assertEquals("2027-01-15T08:00:00Z", episode.released)
     }
 

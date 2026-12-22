@@ -101,24 +101,21 @@ class AniListAiringCalendar @Inject constructor(
 internal val AniListAiringShow.contentId: String
     get() = idMal?.let { "mal:$it" } ?: "anilist:$id"
 
-internal fun toCalendarSeries(show: AniListAiringShow, nowMs: Long = System.currentTimeMillis()): CalendarSeries =
-    calendarSeries(
-        show,
-        show.episodes.sortedBy { it.episode }.map { show.calendarEpisode(it.episode, it.airingAtEpochSec) },
-        nowMs
-    )
-
-internal fun calendarSeries(show: AniListAiringShow, episodes: List<CalendarEpisode>, nowMs: Long) =
-    CalendarSeries(
-        contentId = show.contentId,
-        contentType = "series",
-        name = show.title,
-        poster = show.poster,
-        background = show.banner,
-        episodes = episodes,
-        fetchedAt = nowMs,
-        nextRefreshAt = nowMs
-    )
+internal fun toCalendarSeries(
+    show: AniListAiringShow,
+    episodes: List<CalendarEpisode> =
+        show.episodes.sortedBy { it.episode }.map { show.calendarEpisode(it.episode, it.airingAtEpochSec) }
+) = CalendarSeries(
+    contentId = show.contentId,
+    contentType = "series",
+    name = show.title,
+    poster = show.poster,
+    background = show.banner,
+    episodes = episodes,
+    // Fixed timestamps, so an unchanged list does not re-emit.
+    fetchedAt = 0L,
+    nextRefreshAt = 0L
+)
 
 internal fun AniListAiringShow.calendarEpisode(episode: Int, airingAtEpochSec: Long) = CalendarEpisode(
     videoId = "$contentId:$CALENDAR_ANILIST_SEASON:$episode",

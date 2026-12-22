@@ -15,6 +15,11 @@ import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.EpisodeShuffle
+import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.domain.model.Meta
+import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coVerify
 import io.mockk.every
@@ -168,7 +173,50 @@ class HomeLibraryPremieresStartupTest {
         coVerify(timeout = 15_000) { calendar.refreshPremieres() }
     }
 
+    @Test
+    fun `enrichment run replaces a premiere card's video id with the add-on's`() = runBlocking {
+        val addonMeta = Meta(
+            id = "mal:7", type = ContentType.SERIES, name = "Premiere Show", poster = null,
+            posterShape = PosterShape.POSTER, background = null, logo = null, description = null,
+            releaseInfo = null, genres = emptyList(), runtime = null, director = emptyList(),
+            cast = emptyList(), country = null, awards = null, language = null, links = emptyList(),
+            videos = listOf(
+                Video(id = "addon-episode-1", title = "Pilot", released = null, thumbnail = null,
+                    season = 1, episode = 1, overview = null)
+            )
+        )
+        val metaRepository = mockk<MetaRepository>(relaxed = true) {
+            every { getMetaFromPrimaryAddon(any(), "mal:7") } returns flowOf(NetworkResult.Success(addonMeta))
+        }
+        val premiere = CalendarSeries(
+            contentId = "mal:7",
+            contentType = "series",
+            name = "Premiere Show",
+            episodes = listOf(
+                CalendarEpisode("mal:7:1", 1, 1, released = Instant.now().minusSeconds(24 * 3_600L).toString())
+            ),
+            fetchedAt = 0L,
+            nextRefreshAt = 0L
+        )
+        val viewModel = newViewModel(premieresFlow = flowOf(listOf(premiere)), metaRepository = metaRepository)
+        val stateFlow = viewModel.uiState
+        viewModel._uiState.value = HomeUiState(
+            isLoading = false,
+            layoutPreferencesReady = true,
+            continueWatchingEnabled = true
+        )
+        fun HomeUiState.videoIds() = continueWatchingItems.map { (it as ContinueWatchingItem.NextUp).info.videoId }
+
+        val before = withTimeout(2_000) { stateFlow.first { it.videoIds().isNotEmpty() } }
+        assertEquals(listOf("mal:7:1"), before.videoIds())
+
+        viewModel._initialCwResolved.value = true
+        withTimeout(15_000) { stateFlow.first { it.videoIds() == listOf("addon-episode-1") } }
+        Unit
+    }
+
     private fun newViewModel(
+        metaRepository: MetaRepository = mockk(relaxed = true),
         premieresFlow: Flow<List<CalendarSeries>>,
         showPremieresInCw: Flow<Boolean> = MutableStateFlow(true),
         calendar: CalendarRepository? = null
@@ -210,7 +258,7 @@ class HomeLibraryPremieresStartupTest {
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
             libraryRepository = mockk(relaxed = true),
-            metaRepository = mockk(relaxed = true),
+            metaRepository = metaRepository,
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             playerSettingsDataStore = mockk(relaxed = true),
