@@ -173,8 +173,6 @@
     <string name="hero_writer">Forfatter: %1$s</string>
     <string name="hero_play">Afspil</string>
     <string name="hero_play_episode">Afspil S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Føj til bibliotek</string>
-    <string name="hero_remove_from_library">Fjern fra bibliotek</string>
     <string name="hero_mark_watched">Markér som set</string>
     <string name="hero_mark_unwatched">Markér som ikke set</string>
 
@@ -193,8 +191,6 @@
     <string name="play_manually">Afspil manuelt</string>
     <string name="episodes_season_actions">Sæsonhandlinger</string>
 
-    <string name="detail_added_to_library">Føjet til bibliotek</string>
-    <string name="detail_removed_from_library">Fjernet fra bibliotek</string>
     <string name="detail_episode_marked_watched">Episode markeret som set</string>
     <string name="detail_episode_marked_unwatched">Episode markeret som ikke set</string>
     <string name="detail_movie_marked_watched">Markeret som set</string>
@@ -745,12 +741,6 @@
     <string name="debug_error_dialog_title">Afspilningsfejl</string>
     <string name="debug_error_dialog_subtitle">Der opstod en fejl under afspilning.\n\nFejl: Test-simuleret fejl – dette er ikke en reel fejl. Kilden returnerede HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Luk</string>
-    <string name="debug_section_library">Bibliotek</string>
-    <string name="debug_generate_library_title">Generér bibliotekselementer</string>
-    <string name="debug_generate_library_subtitle">Tilføj tilfældige film/serier til biblioteket til testformål</string>
-    <string name="debug_generate_library_placeholder">Antal elementer</string>
-    <string name="debug_generate_library_button">Generér</string>
-    <string name="debug_generating_library">Genererer\u2026</string>
 
     <string name="profile_title">Profiler</string>
     <string name="profile_manage_button">Administrer profiler</string>
@@ -1054,12 +1044,8 @@
     <string name="search_no_results_subtitle">Prøv at søge med andre søgeord</string>
     <string name="search_error_no_catalogs">Ingen søgbare kataloger fundet i installerede addons</string>
 
-    <string name="library_title">Bibliotek</string>
-    <string name="library_filter_list">Liste</string>
     <string name="library_filter_type">Type</string>
     <string name="library_filter_sort">Sorter</string>
-    <string name="library_filter_genre">Genre</string>
-    <string name="library_filter_year">År</string>
     <string name="genre_action">Action</string>
     <string name="genre_adventure">Eventyr</string>
     <string name="genre_animation">Animation</string>
@@ -1087,35 +1073,6 @@
     <string name="genre_soap">Soap</string>
     <string name="genre_talk">Talk</string>
     <string name="genre_war_politics">Krig &amp; Politik</string>
-    <string name="library_sort_added_desc">Tilføjet ↓</string>
-    <string name="library_sort_added_asc">Tilføjet ↑</string>
-    <string name="library_sort_title_asc">Titel A-Z</string>
-    <string name="library_sort_title_desc">Titel Z-A</string>
-    <string name="library_manage_lists">Administrer lister</string>
-    <string name="library_no_lists">Ingen personlige lister endnu.</string>
-    <string name="library_list_create">Opret</string>
-    <string name="library_list_edit">Rediger</string>
-    <string name="library_list_move_up">Flyt op</string>
-    <string name="library_list_move_down">Flyt ned</string>
-    <string name="library_list_delete">Slet</string>
-    <string name="library_list_close">Luk</string>
-    <string name="library_list_name_label">Navn</string>
-    <string name="library_error_list_name_required">Listenavn er påkrævet</string>
-    <string name="library_list_description_label">Beskrivelse</string>
-    <string name="library_list_privacy">Privatliv</string>
-    <string name="library_delete_title">Slet denne liste?</string>
-    <string name="library_delete_confirm">Slet</string>
-    <string name="library_source_local">LOKAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Gemt</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">Seerliste</string>
-    <string name="library_syncing_library">Synkroniserer bibliotek\u2026</string>
-    <string name="library_type_all">Alle</string>
-    <string name="library_list_create_dialog_title">Opret liste</string>
-    <string name="library_list_edit_dialog_title">Rediger liste</string>
-    <string name="library_sync_btn">Synkroniser</string>
-    <string name="library_syncing_btn">Synkroniserer\u2026</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1132,7 +1089,7 @@
     <string name="profile_selection_primary_badge">PRIMÆR</string>
     <string name="profile_selection_options_title">Profilindstillinger</string>
     <string name="profile_delete_confirm_title">Slet profil?</string>
-    <string name="profile_delete_confirm_subtitle">Dette vil permanent slette denne profil og alle dens data, herunder bibliotek, se-historik og addon-indstillinger. Dette kan ikke fortrydes.</string>
+    <string name="profile_delete_confirm_subtitle">Dette vil permanent slette denne profil og alle dens data, herunder se-historik og addon-indstillinger. Dette kan ikke fortrydes.</string>
     <string name="profile_delete_btn">Slet profil</string>
     <string name="profile_saving">Gemmer\u2026</string>
 
@@ -1177,7 +1134,6 @@
     <string name="nav_home">Hjem</string>
     <string name="nav_discover">Opdag</string>
     <string name="nav_search">Søg</string>
-    <string name="nav_library">Bibliotek</string>
     <string name="nav_addons">Addons</string>
     <string name="nav_movies">Film</string>
     <string name="nav_series">Serier</string>
@@ -1253,9 +1209,6 @@
     <string name="cd_expand">Udvid %1$s</string>
     <string name="cd_collapse">Skjul %1$s</string>
 
-    <string name="debug_generate_description">Debug-genereret %1$s element nr. %2$d</string>
-    <string name="debug_generate_result_failed">Mislykkedes: %1$s</string>
-    <string name="debug_generate_library_result_added">Tilføjede %1$d elementer til bibliotek</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Samlinger</string>
@@ -1471,25 +1424,9 @@
     <string name="collections_import_error_json_parse">JSON-parse-fejl: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Bibliotek synkroniseret</string>
-    <string name="library_error_refresh_failed">Kunne ikke opdatere bibliotek</string>
-    <string name="library_list_created">Liste oprettet</string>
-    <string name="library_error_invalid_list">Ugyldig liste</string>
-    <string name="library_list_updated">Liste opdateret</string>
-    <string name="library_error_save_list_failed">Kunne ikke gemme liste</string>
-    <string name="library_list_deleted">Liste slettet</string>
-    <string name="library_error_delete_list_failed">Kunne ikke slette liste</string>
-    <string name="library_list_order_updated">Listeorden opdateret</string>
-    <string name="library_error_reorder_lists_failed">Kunne ikke ændre listeorden</string>
-    <string name="library_list_fallback_title">Liste</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privat</string>
-    <string name="library_privacy_link">Link</string>
-    <string name="library_privacy_friends">Venner</string>
-    <string name="library_privacy_public">Offentlig</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Opdatering af bibliotek mislykkedes</string>
     <string name="detail_error_update_watched_failed">Opdatering af set-status mislykkedes</string>
     <string name="detail_error_update_episode_watched_failed">Opdatering af episodens set-status mislykkedes</string>
 
@@ -1549,8 +1486,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Fjernet fra watchliste</string>
-    <string name="watchlist_added">Tilføjet til watchliste</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

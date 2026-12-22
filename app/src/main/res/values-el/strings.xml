@@ -181,8 +181,6 @@
   <string name="hero_writer">Σεναριογράφος: %1$s</string>
   <string name="hero_play">Αναπαραγωγή</string>
   <string name="hero_play_episode">Αναπαραγωγή S%1$d E%2$d</string>
-  <string name="hero_add_to_library">Προσθήκη στη βιβλιοθήκη</string>
-  <string name="hero_remove_from_library">Αφαίρεση από τη βιβλιοθήκη</string>
   <string name="hero_mark_watched">Επισήμανση ως προβληθέν</string>
   <string name="hero_mark_unwatched">Επισήμανση ως μη προβληθέν</string>
   <!-- EpisodesSection -->
@@ -204,8 +202,6 @@
   <string name="play_manually">Αναπαραγωγή χειροκίνητα</string>
   <string name="episodes_season_actions">Ενέργειες σεζόν</string>
   <!-- MetaDetailsViewModel -->
-  <string name="detail_added_to_library">Προστέθηκε στη βιβλιοθήκη</string>
-  <string name="detail_removed_from_library">Αφαιρέθηκε από τη βιβλιοθήκη</string>
   <string name="detail_episode_marked_watched">Το επεισόδιο επισημάνθηκε ως προβληθέν</string>
   <string name="detail_episode_marked_unwatched">Το επεισόδιο επισημάνθηκε ως μη προβληθέν</string>
   <string name="detail_episode_marked_rewatched">Το επεισόδιο σημάνθηκε ως επαναπροβληθέν</string>
@@ -864,7 +860,6 @@
   <string name="tracking_accounts_title">Λογαριασμοί</string>
   <string name="tracking_accounts_subtitle">Σύνδεση και διαχείριση υπηρεσιών παρακολούθησης</string>
   <string name="tracking_sources_title">Πηγές</string>
-  <string name="tracking_sources_subtitle">Επιλέξτε από πού διαβάζει το Nuvio τη βιβλιοθήκη και την πρόοδο παρακολούθησης. Το scrobbling γίνεται σε κάθε συνδεδεμένη υπηρεσία.</string>
   <string name="settings_tracking_completion_title">Όριο προβολής</string>
   <string name="settings_tracking_completion_subtitle">Ποσοστό αναπαραγωγής που απαιτείται για να σημανθεί ένας τίτλος ως προβληθείς. Οι δείκτες τίτλων τέλους έχουν προτεραιότητα όταν υπάρχουν.</string>
   <string name="settings_tracking_completion_value">%1$s%%</string>
@@ -887,14 +882,7 @@
   <string name="tracking_finish_connection">Ολοκλήρωση έγκρισης σύνδεσης</string>
   <string name="tracking_connecting_provider">Έναρξη σύνδεσης %1$s…</string>
   <string name="tracking_watch_progress_dialog_subtitle">Επιλέξτε την υπηρεσία από την οποία διαβάζει το Nuvio την επανάληψη και τη Συνέχεια παρακολούθησης. Το scrobbling παραμένει ενεργό για κάθε συνδεδεμένη υπηρεσία.</string>
-  <string name="tracking_library_source_dialog_subtitle">Επιλέξτε την υπηρεσία από την οποία διαβάζει το Nuvio τη Βιβλιοθήκη. Το scrobbling αναπαραγωγής γίνεται σε κάθε συνδεδεμένη υπηρεσία.</string>
   <string name="error_open_browser_failed">Αποτυχία ανοίγματος προγράμματος περιήγησης</string>
-  <string name="tracking_removal_title">Αφαίρεση από το %1$s;</string>
-  <string name="tracking_removal_message">Η αφαίρεση του «%1$s» από το %2$s θα διαγράψει επίσης το %3$s εκεί. Αυτό δεν μπορεί να αναιρεθεί.</string>
-  <string name="tracking_removal_impact_history">ιστορικό προβολής</string>
-  <string name="tracking_removal_impact_rating">βαθμολογία</string>
-  <string name="tracking_removal_impact_history_rating">ιστορικό προβολής και βαθμολογία</string>
-  <string name="action_remove_anyway">Αφαίρεση ούτως ή άλλως</string>
   <!-- DebugSettingsScreen -->
   <string name="debug_title">Αποσφαλμάτωση</string>
   <string name="debug_subtitle">Εργαλεία προγραμματιστή και σημαίες χαρακτηριστικών (μόνο σε debug builds)</string>
@@ -905,12 +893,6 @@
   <string name="debug_error_dialog_title">Σφάλμα αναπαραγωγής</string>
   <string name="debug_error_dialog_subtitle">Προέκυψε σφάλμα κατά την αναπαραγωγή.\n\nΣφάλμα: Προσομοιωμένο σφάλμα δοκιμής – δεν είναι πραγματικό σφάλμα. Η πηγή επέστρεψε HTTP 503 (Service Unavailable).</string>
   <string name="debug_dismiss">Κλείσιμο</string>
-  <string name="debug_section_library">Βιβλιοθήκη</string>
-  <string name="debug_generate_library_title">Δημιουργία στοιχείων βιβλιοθήκης</string>
-  <string name="debug_generate_library_subtitle">Προσθήκη τυχαίων ταινιών/σειρών στη βιβλιοθήκη για δοκιμές</string>
-  <string name="debug_generate_library_placeholder">Αριθμός στοιχείων</string>
-  <string name="debug_generate_library_button">Δημιουργία</string>
-  <string name="debug_generating_library">Δημιουργία…</string>
   <!-- ProfileSettingsContent -->
   <string name="profile_title">Προφίλ</string>
   <string name="profile_manage_button">Διαχείριση προφίλ</string>
@@ -953,8 +935,8 @@
   <string name="profile_copy_settings_apply">Εφαρμογή</string>
   <string name="profile_copy_settings_credentials_off">Κλειδιά API: Μην αντιγράψετε</string>
   <string name="profile_copy_settings_credentials_on">Κλειδιά API: Αντιγραφή κλειδιών που λείπουν</string>
-  <string name="profile_copy_settings_details">Τα υπάρχοντα κλειδιά API διατηρούνται. Το OAuth, τα πρόσθετα, τα plugins, η διάταξη αρχικής, το PIN, το ιστορικό, η βιβλιοθήκη, οι λήψεις και οι ρυθμίσεις που αφορούν τη συσκευή παραμένουν αμετάβλητα.</string>
-  <string name="profile_copy_settings_exclusions">Το OAuth, τα πρόσθετα, τα plugins, η διάταξη αρχικής, το PIN, το ιστορικό, η βιβλιοθήκη, οι λήψεις και οι ρυθμίσεις που αφορούν τη συσκευή παραμένουν αμετάβλητα.</string>
+  <string name="profile_copy_settings_details">Τα υπάρχοντα κλειδιά API διατηρούνται. Το OAuth, τα πρόσθετα, τα plugins, η διάταξη αρχικής, το PIN, το ιστορικό, οι λήψεις και οι ρυθμίσεις που αφορούν τη συσκευή παραμένουν αμετάβλητα.</string>
+  <string name="profile_copy_settings_exclusions">Το OAuth, τα πρόσθετα, τα plugins, η διάταξη αρχικής, το PIN, το ιστορικό, οι λήψεις και οι ρυθμίσεις που αφορούν τη συσκευή παραμένουν αμετάβλητα.</string>
   <string name="profile_copy_settings_success">Οι ρυθμίσεις αντιγράφηκαν από το %1$s στο %2$s.</string>
   <string name="profile_copy_settings_error">Δεν ήταν δυνατή η αντιγραφή των ρυθμίσεων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
   <string name="profile_copy_settings_created_success">Το προφίλ δημιουργήθηκε με ρυθμίσεις από το %1$s.</string>
@@ -1261,7 +1243,6 @@
   <string name="search_voice_failed">Η αναγνώριση φωνής απέτυχε. Δοκιμάστε ξανά.</string>
   <string name="search_voice_unavailable">Η φωνητική αναζήτηση δεν είναι διαθέσιμη σε αυτή τη συσκευή.</string>
   <!-- LibraryScreen -->
-  <string name="library_title">Βιβλιοθήκη</string>
   <string name="calendar_title">Ημερολόγιο</string>
   <string name="calendar_today">Σήμερα</string>
   <string name="calendar_tomorrow">Αύριο</string>
@@ -1282,14 +1263,9 @@
     <item quantity="one">%d επεισόδιο</item>
     <item quantity="other">%d επεισόδια</item>
   </plurals>
-  <string name="library_filter_list">Λίστα</string>
   <string name="library_filter_type">Τύπος</string>
   <string name="library_filter_sort">Ταξινόμηση</string>
-  <string name="library_filter_genre">Είδος</string>
-  <string name="library_filter_year">Έτος</string>
   <string name="library_filter_watched">Προβληθέντα</string>
-  <string name="library_watched_filter_all">Όλα</string>
-  <string name="library_watched_filter_watched">Προβληθέντα</string>
   <string name="library_watched_filter_unwatched">Μη προβληθέντα</string>
   <!-- Genre names (from TMDB movie + TV) -->
   <string name="genre_action">Δράση</string>
@@ -1316,7 +1292,6 @@
   <string name="genre_kids">Παιδικά</string>
   <string name="genre_news">Ειδήσεις</string>
   <string name="genre_reality">Ριάλιτι</string>
-  <string name="library_sort_provider_order">Σειρά παρόχου</string>
   <string name="genre_sci_fi_fantasy">Επιστημονική Φαντασία &amp; Φαντασία</string>
   <string name="genre_soap">Σαπουνόπερα</string>
   <string name="genre_talk">Συζήτηση</string>
@@ -1336,41 +1311,6 @@
   <string name="genre_sporting_event">Αθλητική εκδήλωση</string>
   <string name="genre_superhero">Υπερήρωες</string>
   <string name="genre_suspense">Αγωνία</string>
-  <string name="library_sort_added_desc">Προστέθηκε ↓</string>
-  <string name="library_sort_added_asc">Προστέθηκε ↑</string>
-  <string name="library_sort_released_desc">Κυκλοφόρησε ↓</string>
-  <string name="library_sort_released_asc">Κυκλοφόρησε ↑</string>
-  <string name="library_sort_title_asc">Τίτλος Α-Ω</string>
-  <string name="library_sort_title_desc">Τίτλος Ω-Α</string>
-  <string name="library_error_sort_failed">Δεν ήταν δυνατή η φόρτωση της σειράς ταξινόμησης. Εμφάνιση σειράς παρόχου.</string>
-  <string name="library_manage_lists">Διαχείριση λιστών</string>
-  <string name="library_no_lists">Δεν υπάρχουν ακόμα προσωπικές λίστες.</string>
-  <string name="library_list_create">Δημιουργία</string>
-  <string name="library_list_edit">Επεξεργασία</string>
-  <string name="library_list_move_up">Μετακίνηση πάνω</string>
-  <string name="library_list_move_down">Μετακίνηση κάτω</string>
-  <string name="library_list_delete">Διαγραφή</string>
-  <string name="library_list_close">Κλείσιμο</string>
-  <string name="library_list_name_label">Όνομα</string>
-  <string name="library_error_list_name_required">Το όνομα λίστας είναι υποχρεωτικό</string>
-  <string name="library_list_description_label">Περιγραφή</string>
-  <string name="library_list_privacy">Απόρρητο</string>
-  <string name="library_delete_title">Διαγραφή αυτής της λίστας;</string>
-  <string name="library_delete_confirm">Διαγραφή</string>
-  <string name="library_source_local">ΤΟΠΙΚΗ</string>
-  <string name="library_source_nuvio">NUVIO</string>
-  <string name="library_source_saved">Αποθηκευμένα</string>
-  <string name="library_source_cloud">Cloud</string>
-  <string name="library_watchlist">Λίστα παρακολούθησης</string>
-  <string name="library_status_watching">Παρακολουθώ</string>
-  <string name="library_status_plan_to_watch">Σχεδιάζω να παρακολουθήσω</string>
-  <string name="library_status_on_hold">Σε αναμονή</string>
-  <string name="library_status_completed">Ολοκληρωμένα</string>
-  <string name="library_status_dropped">Εγκαταλείφθηκαν</string>
-  <string name="library_syncing_library">Συγχρονισμός βιβλιοθήκης…</string>
-  <string name="library_type_all">Όλα</string>
-  <string name="library_empty_title">Δεν υπάρχουν στοιχεία για εμφάνιση</string>
-  <string name="library_empty_local_hint">Αλλάξτε τα φίλτρα σας ή αρχίστε να αποθηκεύετε τα αγαπημένα σας για να τα βλέπετε εδώ</string>
   <!-- AccountSettingsContent -->
   <!-- AuthSignInScreen -->
   <!-- ServerConnectionDialogs -->
@@ -1389,7 +1329,7 @@
   <string name="profile_selection_primary_badge">ΚΥΡΙΟ</string>
   <string name="profile_selection_options_title">Επιλογές προφίλ</string>
   <string name="profile_delete_confirm_title">Διαγραφή προφίλ;</string>
-  <string name="profile_delete_confirm_subtitle">Αυτό θα διαγράψει μόνιμα αυτό το προφίλ και όλα τα δεδομένα του (βιβλιοθήκη, ιστορικό παρακολούθησης, ρυθμίσεις πρόσθετων). Δεν μπορεί να αναιρεθεί.</string>
+  <string name="profile_delete_confirm_subtitle">Αυτό θα διαγράψει μόνιμα αυτό το προφίλ και όλα τα δεδομένα του (ιστορικό παρακολούθησης, ρυθμίσεις πρόσθετων). Δεν μπορεί να αναιρεθεί.</string>
   <string name="profile_delete_btn">Διαγραφή προφίλ</string>
   <string name="profile_saving">Αποθήκευση…</string>
   <!-- CastDetailScreen -->
@@ -1430,7 +1370,6 @@
   <string name="nav_home">Αρχική</string>
   <string name="nav_discover">Ανακάλυψη</string>
   <string name="nav_search">Αναζήτηση</string>
-  <string name="nav_library">Βιβλιοθήκη</string>
   <string name="nav_calendar">Ημερολόγιο</string>
   <string name="nav_addons">Πρόσθετα</string>
   <string name="nav_movies">Ταινίες</string>
@@ -1438,8 +1377,6 @@
   <string name="nav_settings">Ρυθμίσεις</string>
   <string name="action_select">Επιλογή</string>
   <string name="cd_expand_sidebar">Επέκταση πλευρικής μπάρας</string>
-  <string name="watchlist_added">Προστέθηκε στη watchlist</string>
-  <string name="watchlist_removed">Αφαιρέθηκε από τη watchlist</string>
   <!-- Account Screen -->
   <!-- Sync screens -->
   <!-- Search -->
@@ -1448,10 +1385,6 @@
   <string name="discover_disabled_title">Η Ανακάλυψη είναι απενεργοποιημένη</string>
   <string name="discover_disabled_subtitle">Ενεργοποιήστε την Ανακάλυψη στις ρυθμίσεις διάταξης</string>
   <!-- Library -->
-  <string name="library_list_create_dialog_title">Δημιουργία λίστας</string>
-  <string name="library_list_edit_dialog_title">Επεξεργασία λίστας</string>
-  <string name="library_sync_btn">Συγχρονισμός</string>
-  <string name="library_syncing_btn">Συγχρονισμός…</string>
   <!-- Error messages (shared) -->
   <string name="error_network_required">Συνδεθείτε σε Wi-Fi ή Ethernet για να χρησιμοποιήσετε αυτή τη δυνατότητα</string>
   <string name="error_server_ports_unavailable">Δεν ήταν δυνατή η εκκίνηση του διακομιστή. Όλες οι θύρες χρησιμοποιούνται.</string>
@@ -1520,9 +1453,6 @@
   <string name="cd_expand">Ανάπτυξη %1$s</string>
   <string name="cd_collapse">Σύμπτυξη %1$s</string>
   <!-- Debug -->
-  <string name="debug_generate_description">Δημιουργήθηκε δοκιμαστικά στοιχείο %1$s #%2$d</string>
-  <string name="debug_generate_result_failed">Αποτυχία: %1$s</string>
-  <string name="debug_generate_library_result_added">Προστέθηκαν %1$d στοιχεία στη βιβλιοθήκη</string>
   <!-- Collection Management -->
   <string name="collections_header">Συλλογές</string>
   <string name="collections_delete_confirm_title">Διαγραφή συλλογής;</string>
@@ -1741,24 +1671,8 @@
   <string name="collections_import_error_source_required_fields">Συλλογή "%1$s", φάκελος "%2$s", πηγή %3$d: λείπουν υποχρεωτικά πεδία</string>
   <string name="collections_import_error_json_parse">Σφάλμα ανάλυσης JSON: %1$s</string>
   <!-- Library messages -->
-  <string name="library_synced">Η βιβλιοθήκη συγχρονίστηκε</string>
-  <string name="library_error_refresh_failed">Αποτυχία ανανέωσης βιβλιοθήκης</string>
-  <string name="library_list_created">Η λίστα δημιουργήθηκε</string>
-  <string name="library_error_invalid_list">Μη έγκυρη λίστα</string>
-  <string name="library_list_updated">Η λίστα ενημερώθηκε</string>
-  <string name="library_error_save_list_failed">Αποτυχία αποθήκευσης λίστας</string>
-  <string name="library_list_deleted">Η λίστα διαγράφηκε</string>
-  <string name="library_error_delete_list_failed">Αποτυχία διαγραφής λίστας</string>
-  <string name="library_list_order_updated">Η σειρά λιστών ενημερώθηκε</string>
-  <string name="library_error_reorder_lists_failed">Αποτυχία αναδιάταξης λιστών</string>
-  <string name="library_list_fallback_title">Λίστα</string>
   <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-  <string name="library_privacy_private">Ιδιωτική</string>
-  <string name="library_privacy_link">Σύνδεσμος</string>
-  <string name="library_privacy_friends">Φίλοι</string>
-  <string name="library_privacy_public">Δημόσια</string>
   <!-- Detail / poster options errors -->
-  <string name="detail_error_update_library_failed">Αποτυχία ενημέρωσης βιβλιοθήκης</string>
   <string name="detail_error_update_watched_failed">Αποτυχία ενημέρωσης κατάστασης παρακολούθησης</string>
   <string name="detail_error_update_episode_watched_failed">Αποτυχία ενημέρωσης κατάστασης παρακολούθησης επεισοδίου</string>
   <!-- Search errors -->

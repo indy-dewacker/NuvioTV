@@ -182,8 +182,6 @@
     <string name="hero_writer">Writer: %1$s</string>
     <string name="hero_play">Play</string>
     <string name="hero_play_episode">Play S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Add to library</string>
-    <string name="hero_remove_from_library">Remove from library</string>
     <string name="hero_mark_watched">Mark as watched</string>
     <string name="hero_mark_unwatched">Mark as unwatched</string>
     <string name="hero_synopsis_read_more">Read more</string>
@@ -207,13 +205,11 @@
     <string name="play_manually">Play manually</string>
     <string name="episodes_season_actions">Season actions</string>
 
-    <string name="detail_added_to_library">Added to library</string>
     <string name="cd_list_status_watching">Watching</string>
     <string name="cd_list_status_rewatching">Rewatching</string>
     <string name="cd_list_status_planning">Planned</string>
     <string name="cd_list_status_paused">Paused</string>
     <string name="cd_list_status_dropped">Dropped</string>
-    <string name="detail_removed_from_library">Removed from library</string>
     <string name="detail_episode_marked_watched">Episode marked as watched</string>
     <string name="detail_episode_marked_unwatched">Episode marked as unwatched</string>
     <string name="detail_episode_marked_rewatched">Episode marked as rewatched</string>
@@ -374,7 +370,6 @@
     <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Connect and manage tracking services</string>
     <string name="tracking_sources_title">Sources</string>
-    <string name="tracking_sources_subtitle">Choose where Nuvio reads your library and watch progress. Playback scrobbles to every connected service.</string>
     <string name="settings_tracking_completion_title">Watched threshold</string>
     <string name="settings_tracking_completion_subtitle">Playback percentage required to mark a title as watched. End-credits markers take priority when available.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
@@ -397,7 +392,6 @@
     <string name="tracking_finish_connection">Finish connection approval</string>
     <string name="tracking_connecting_provider">Starting %1$s connection…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Choose the service Nuvio reads for resume and Continue Watching. Scrobbling remains active for every connected service.</string>
-    <string name="tracking_library_source_dialog_subtitle">Choose the service Nuvio reads for your Library. Playback scrobbles to every connected service.</string>
     <string name="settings_network">Network speed</string>
     <string name="settings_network_subtitle">Latency and download diagnostics</string>
     <string name="settings_advanced">Advanced</string>
@@ -1091,12 +1085,6 @@
     <string name="debug_error_dialog_title">Playback Error</string>
     <string name="debug_error_dialog_subtitle">An error occurred during playback.\n\nError: Test simulated error - this is not a real failure. Source returned HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Dismiss</string>
-    <string name="debug_section_library">Library</string>
-    <string name="debug_generate_library_title">Generate Library Items</string>
-    <string name="debug_generate_library_subtitle">Add random movies/shows to the library for testing</string>
-    <string name="debug_generate_library_placeholder">Number of items</string>
-    <string name="debug_generate_library_button">Generate</string>
-    <string name="debug_generating_library">Generating\u2026</string>
 
     <string name="profile_title">Profiles</string>
     <string name="profile_subtitle">Manage user profiles</string>
@@ -1140,8 +1128,8 @@
     <string name="profile_copy_settings_apply">Apply</string>
     <string name="profile_copy_settings_credentials_off">API Keys: Do Not Copy</string>
     <string name="profile_copy_settings_credentials_on">API Keys: Copy Missing Keys</string>
-    <string name="profile_copy_settings_details">Existing API keys are kept. OAuth, addons, plugins, home layout, PIN, history, library, downloads, and device-specific settings stay unchanged.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, addons, plugins, home layout, PIN, history, library, downloads, and device-specific settings stay unchanged.</string>
+    <string name="profile_copy_settings_details">Existing API keys are kept. OAuth, addons, plugins, home layout, PIN, history, downloads, and device-specific settings stay unchanged.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, addons, plugins, home layout, PIN, history, downloads, and device-specific settings stay unchanged.</string>
     <string name="profile_copy_settings_success">Settings copied from %1$s to %2$s.</string>
     <string name="profile_copy_settings_error">Could not copy settings. Check your connection and try again.</string>
     <string name="profile_copy_settings_created_success">Profile created with settings from %1$s.</string>
@@ -1475,7 +1463,6 @@
     <string name="search_no_results_subtitle">Try searching with different keywords</string>
     <string name="search_error_no_catalogs">No searchable catalogs found in installed addons</string>
 
-    <string name="library_title">Library</string>
     <string name="calendar_title">Calendar</string>
     <string name="calendar_today">Today</string>
     <string name="calendar_tomorrow">Tomorrow</string>
@@ -1496,14 +1483,9 @@
         <item quantity="one">%d episode</item>
         <item quantity="other">%d episodes</item>
     </plurals>
-    <string name="library_filter_list">List</string>
     <string name="library_filter_type">Type</string>
     <string name="library_filter_sort">Sort</string>
-    <string name="library_filter_genre">Genre</string>
-    <string name="library_filter_year">Year</string>
     <string name="library_filter_watched">Watched</string>
-    <string name="library_watched_filter_all">All</string>
-    <string name="library_watched_filter_watched">Watched</string>
     <string name="library_watched_filter_unwatched">Unwatched</string>
     <string name="genre_action">Action</string>
     <string name="genre_adventure">Adventure</string>
@@ -1547,46 +1529,6 @@
     <string name="genre_sporting_event">Sporting Event</string>
     <string name="genre_superhero">Superhero</string>
     <string name="genre_suspense">Suspense</string>
-    <string name="library_sort_provider_order">Provider Order</string>
-    <string name="library_sort_added_desc">Added ↓</string>
-    <string name="library_sort_added_asc">Added ↑</string>
-    <string name="library_sort_released_desc">Released ↓</string>
-    <string name="library_sort_released_asc">Released ↑</string>
-    <string name="library_sort_title_asc">Title A-Z</string>
-    <string name="library_sort_title_desc">Title Z-A</string>
-    <string name="library_error_sort_failed">Couldn\'t load sort order. Showing provider order.</string>
-    <string name="library_manage_lists">Manage Lists</string>
-    <string name="library_no_lists">No personal lists yet.</string>
-    <string name="library_list_create">Create</string>
-    <string name="library_list_edit">Edit</string>
-    <string name="library_list_move_up">Move Up</string>
-    <string name="library_list_move_down">Move Down</string>
-    <string name="library_list_delete">Delete</string>
-    <string name="library_list_close">Close</string>
-    <string name="library_list_name_label">Name</string>
-    <string name="library_error_list_name_required">List name is required</string>
-    <string name="library_list_description_label">Description</string>
-    <string name="library_list_privacy">Privacy</string>
-    <string name="library_delete_title">Delete this list?</string>
-    <string name="library_delete_confirm">Delete</string>
-    <string name="library_source_local">LOCAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Saved</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">Watchlist</string>
-    <string name="library_status_watching">Watching</string>
-    <string name="library_status_plan_to_watch">Plan to Watch</string>
-    <string name="library_status_on_hold">On Hold</string>
-    <string name="library_status_completed">Completed</string>
-    <string name="library_status_dropped">Dropped</string>
-    <string name="library_syncing_library">Syncing library\u2026</string>
-    <string name="library_type_all">All</string>
-    <string name="library_empty_title">No items to display</string>
-    <string name="library_empty_local_hint">Change your filters or start saving your favorites to see them here</string>
-    <string name="library_list_create_dialog_title">Create List</string>
-    <string name="library_list_edit_dialog_title">Edit List</string>
-    <string name="library_sync_btn">Sync</string>
-    <string name="library_syncing_btn">Syncing\u2026</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1603,7 +1545,7 @@
     <string name="profile_selection_primary_badge">PRIMARY</string>
     <string name="profile_selection_options_title">Profile Options</string>
     <string name="profile_delete_confirm_title">Delete Profile?</string>
-    <string name="profile_delete_confirm_subtitle">This will permanently delete this profile and all its data including library, watch history, and addon settings. This cannot be undone.</string>
+    <string name="profile_delete_confirm_subtitle">This will permanently delete this profile and all its data including watch history and addon settings. This cannot be undone.</string>
     <string name="profile_delete_btn">Delete Profile</string>
     <string name="profile_saving">Saving\u2026</string>
 
@@ -1648,7 +1590,6 @@
     <string name="nav_home">Home</string>
     <string name="nav_discover">Discover</string>
     <string name="nav_search">Search</string>
-    <string name="nav_library">Library</string>
     <string name="nav_calendar">Calendar</string>
     <string name="nav_addons">Addons</string>
     <string name="nav_movies">Movies</string>
@@ -1664,8 +1605,6 @@
     <!-- Search -->
     <string name="discover_disabled_title">Discover is disabled</string>
     <string name="discover_disabled_subtitle">Enable Discover in Layout settings</string>
-
-    <!-- Library -->
 
     <!-- Error messages (shared) -->
     <string name="error_network_required">Connect to Wi-Fi or Ethernet to use this feature</string>
@@ -1736,9 +1675,6 @@
     <string name="cd_expand">Expand %1$s</string>
     <string name="cd_collapse">Collapse %1$s</string>
 
-    <string name="debug_generate_description">Debug-generated %1$s item #%2$d</string>
-    <string name="debug_generate_result_failed">Failed: %1$s</string>
-    <string name="debug_generate_library_result_added">Added %1$d items to library</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Collections</string>
@@ -1965,34 +1901,9 @@
     <string name="collections_import_error_source_required_fields">Collection \"%1$s\", folder \"%2$s\", source %3$d: missing required fields</string>
     <string name="collections_import_error_json_parse">JSON parse error: %1$s</string>
 
-    <!-- Library messages -->
-    <string name="library_synced">Library synced</string>
-    <string name="library_error_refresh_failed">Failed to refresh library</string>
-    <string name="library_list_created">List created</string>
-    <string name="library_error_invalid_list">Invalid list</string>
-    <string name="library_list_updated">List updated</string>
-    <string name="library_error_save_list_failed">Failed to save list</string>
-    <string name="library_list_deleted">List deleted</string>
-    <string name="library_error_delete_list_failed">Failed to delete list</string>
-    <string name="library_list_order_updated">List order updated</string>
-    <string name="library_error_reorder_lists_failed">Failed to reorder lists</string>
-    <string name="library_list_fallback_title">List</string>
-    <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Private</string>
-    <string name="library_privacy_link">Link</string>
-    <string name="library_privacy_friends">Friends</string>
-    <string name="library_privacy_public">Public</string>
-
     <string name="error_open_browser_failed">Failed to open browser</string>
-    <string name="tracking_removal_title">Remove from %1$s?</string>
-    <string name="tracking_removal_message">Removing “%1$s” from %2$s will also clear its %3$s there. This can’t be undone.</string>
-    <string name="tracking_removal_impact_history">watched history</string>
-    <string name="tracking_removal_impact_rating">rating</string>
-    <string name="tracking_removal_impact_history_rating">watched history and rating</string>
-    <string name="action_remove_anyway">Remove anyway</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Failed to update library</string>
     <string name="detail_error_update_watched_failed">Failed to update watched status</string>
     <string name="detail_error_update_episode_watched_failed">Failed to update episode watched status</string>
 
@@ -2052,8 +1963,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Removed from watchlist</string>
-    <string name="watchlist_added">Added to watchlist</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

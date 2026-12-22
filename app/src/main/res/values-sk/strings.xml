@@ -177,8 +177,6 @@
     <string name="hero_writer">Scenár: %1$s</string>
     <string name="hero_play">Prehrať</string>
     <string name="hero_play_episode">Prehrať S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Pridať do knižnice</string>
-    <string name="hero_remove_from_library">Odstrániť z knižnice</string>
     <string name="hero_mark_watched">Označiť ako videné</string>
     <string name="hero_mark_unwatched">Označiť ako nevidené</string>
 
@@ -200,8 +198,6 @@
     <string name="play_manually">Prehrať manuálne</string>
     <string name="episodes_season_actions">Akcie série</string>
 
-    <string name="detail_added_to_library">Pridané do knižnice</string>
-    <string name="detail_removed_from_library">Odstránené z knižnice</string>
     <string name="detail_episode_marked_watched">Epizóda označená ako videná</string>
     <string name="detail_episode_marked_unwatched">Epizóda označená ako nevidená</string>
     <string name="detail_episode_marked_rewatched">Epizóda označená ako opakované pozretie</string>
@@ -672,12 +668,6 @@
     <string name="debug_error_dialog_title">Chyba prehrávania</string>
     <string name="debug_error_dialog_subtitle">Počas prehrávania sa vyskytla chyba.\n\nChyba: Testovaná simulovaná chyba – nejde o reálne zlyhanie. Zdroj vrátil HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Zavrieť</string>
-    <string name="debug_section_library">Knižnica</string>
-    <string name="debug_generate_library_title">Generovať položky knižnice</string>
-    <string name="debug_generate_library_subtitle">Pridať náhodné filmy/seriály do knižnice na testovanie</string>
-    <string name="debug_generate_library_placeholder">Počet položiek</string>
-    <string name="debug_generate_library_button">Generovať</string>
-    <string name="debug_generating_library">Generuje sa…</string>
 
     <string name="profile_title">Profily</string>
     <string name="profile_manage_button">Spravovať profily</string>
@@ -969,12 +959,8 @@
     <string name="search_voice_failed">Rozpoznávanie hlasu zlyhalo. Skúste to znova.</string>
     <string name="search_voice_unavailable">Hlasové vyhľadávanie nie je na tomto zariadení dostupné.</string>
 
-    <string name="library_title">Knižnica</string>
-    <string name="library_filter_list">Zoznam</string>
     <string name="library_filter_type">Typ</string>
     <string name="library_filter_sort">Zoradiť</string>
-    <string name="library_filter_genre">Žáner</string>
-    <string name="library_filter_year">Rok</string>
     
     <string name="genre_action">Akčný</string>
     <string name="genre_adventure">Dobrodružný</string>
@@ -1004,31 +990,6 @@
     <string name="genre_soap">Soap Opera</string>
     <string name="genre_talk">Talk Show</string>
     <string name="genre_war_politics">Vojna a Politika</string>
-    <string name="library_sort_added_desc">Pridané ↓</string>
-    <string name="library_sort_added_asc">Pridané ↑</string>
-    <string name="library_sort_title_asc">Názov A-Z</string>
-    <string name="library_sort_title_desc">Názov Z-A</string>
-    <string name="library_manage_lists">Spravovať zoznamy</string>
-    <string name="library_no_lists">Zatiaľ žiadne osobné zoznamy.</string>
-    <string name="library_list_create">Vytvoriť</string>
-    <string name="library_list_edit">Upraviť</string>
-    <string name="library_list_move_up">Posunúť vyššie</string>
-    <string name="library_list_move_down">Posunúť nižšie</string>
-    <string name="library_list_delete">Odstrániť</string>
-    <string name="library_list_close">Zavrieť</string>
-    <string name="library_list_name_label">Názov</string>
-    <string name="library_error_list_name_required">Názov zoznamu je povinný</string>
-    <string name="library_list_description_label">Popis</string>
-    <string name="library_list_privacy">Súkromie</string>
-    <string name="library_delete_title">Odstrániť tento zoznam?</string>
-    <string name="library_delete_confirm">Odstrániť</string>
-    <string name="library_source_local">LOKÁLNE</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Uložené</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">Watchlist</string>
-    <string name="library_syncing_library">Synchronizuje sa knižnica…</string>
-    <string name="library_type_all">Všetko</string>
 
     <string name="auth_qr_title">Prihlásiť sa cez QR</string>
     <string name="auth_qr_code_label">Kód: %1$s</string>
@@ -1041,7 +1002,7 @@
     <string name="profile_selection_primary_badge">PRIMÁRNY</string>
     <string name="profile_selection_options_title">Možnosti profilu</string>
     <string name="profile_delete_confirm_title">Odstrániť profil?</string>
-    <string name="profile_delete_confirm_subtitle">Toto natrvalo odstráni tento profil a všetky jeho údaje vrátane knižnice, histórie sledovania a nastavení doplnkov. Túto akciu nie je možné vrátiť späť.</string>
+    <string name="profile_delete_confirm_subtitle">Toto natrvalo odstráni tento profil a všetky jeho údaje vrátane histórie sledovania a nastavení doplnkov. Túto akciu nie je možné vrátiť späť.</string>
     <string name="profile_delete_btn">Odstrániť profil</string>
     <string name="profile_saving">Ukladá sa…</string>
 
@@ -1080,7 +1041,6 @@
     <string name="nav_home">Domov</string>
     <string name="nav_discover">Objavovať</string>
     <string name="nav_search">Hľadať</string>
-    <string name="nav_library">Knižnica</string>
     <string name="nav_addons">Doplnky</string>
     <string name="nav_movies">Filmy</string>
     <string name="nav_series">Seriály</string>
@@ -1088,18 +1048,12 @@
     <string name="action_select">Vybrať</string>
     <string name="cd_expand_sidebar">Rozbaliť bočný panel</string>
 
-    <string name="watchlist_added">Pridané do watchlistu</string>
-    <string name="watchlist_removed">Odstránené z watchlistu</string>
 
     <string name="search_no_results_title">Žiadne výsledky</string>
     <string name="search_no_results_subtitle">Skúste vyhľadávať pomocou iných kľúčových slov</string>
     <string name="discover_disabled_title">Objavovanie je vypnuté</string>
     <string name="discover_disabled_subtitle">Povoľte Objavovanie v nastaveniach Rozloženia</string>
 
-    <string name="library_list_create_dialog_title">Vytvoriť zoznam</string>
-    <string name="library_list_edit_dialog_title">Upraviť zoznam</string>
-    <string name="library_sync_btn">Synchronizovať</string>
-    <string name="library_syncing_btn">Synchronizuje sa…</string>
 
     <string name="error_network_required">Pripojte sa k Wi‑Fi alebo Ethernetu, aby ste mohli používať túto funkciu</string>
     <string name="error_server_ports_unavailable">Nepodarilo sa spustiť server. Všetky porty sú obsadené.</string>
@@ -1154,9 +1108,6 @@
     <string name="cd_expand">Rozbaliť %1$s</string>
     <string name="cd_collapse">Zbaliť %1$s</string>
 
-    <string name="debug_generate_description">Debugom vygenerovaná položka %1$s #%2$d</string>
-    <string name="debug_generate_result_failed">Zlyhalo: %1$s</string>
-    <string name="debug_generate_library_result_added">Do knižnice bolo pridaných %1$d položiek</string>
 
     <string name="collections_header">Kolekcie</string>
     <string name="collections_delete_confirm_title">Odstrániť kolekciu?</string>
@@ -1363,24 +1314,8 @@
     <string name="collections_import_error_source_required_fields">Kolekcia „%1$s“, priečinok „%2$s“, zdroj %3$d: chýbajú povinné polia</string>
     <string name="collections_import_error_json_parse">Chyba spracovania JSON: %1$s</string>
 
-    <string name="library_synced">Knižnica synchronizovaná</string>
-    <string name="library_error_refresh_failed">Nepodarilo sa obnoviť knižnicu</string>
-    <string name="library_list_created">Zoznam vytvorený</string>
-    <string name="library_error_invalid_list">Neplatný zoznam</string>
-    <string name="library_list_updated">Zoznam aktualizovaný</string>
-    <string name="library_error_save_list_failed">Nepodarilo sa uložiť zoznam</string>
-    <string name="library_list_deleted">Zoznam odstránený</string>
-    <string name="library_error_delete_list_failed">Nepodarilo sa odstrániť zoznam</string>
-    <string name="library_list_order_updated">Poradie zoznamov aktualizované</string>
-    <string name="library_error_reorder_lists_failed">Nepodarilo sa zmeniť poradie zoznamov</string>
-    <string name="library_list_fallback_title">Zoznam</string>
     
-    <string name="library_privacy_private">Súkromný</string>
-    <string name="library_privacy_link">Odkaz</string>
-    <string name="library_privacy_friends">Priatelia</string>
-    <string name="library_privacy_public">Verejný</string>
 
-    <string name="detail_error_update_library_failed">Nepodarilo sa aktualizovať knižnicu</string>
     <string name="detail_error_update_watched_failed">Nepodarilo sa aktualizovať stav videnia</string>
     <string name="detail_error_update_episode_watched_failed">Nepodarilo sa aktualizovať stav videnia epizódy</string>
 
@@ -1704,7 +1639,6 @@
 <string name="tracking_accounts_title">Účty</string>
 <string name="tracking_accounts_subtitle">Pripojiť a spravovať služby sledovania</string>
 <string name="tracking_sources_title">Zdroje</string>
-<string name="tracking_sources_subtitle">Vyberte, odkiaľ má Nuvio načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
 <string name="settings_tracking_completion_title">Hranica pozretia</string>
 <string name="settings_tracking_completion_subtitle">Percento prehratia potrebné na označenie titulu ako pozretého. Ak sú dostupné značky záverečných titulkov, majú prednosť.</string>
 <string name="settings_tracking_completion_value">%1$s %%</string>
@@ -1727,16 +1661,8 @@
 <string name="tracking_finish_connection">Dokončiť schválenie pripojenia</string>
 <string name="tracking_connecting_provider">Spúšťa sa pripojenie k %1$s…</string>
 <string name="tracking_watch_progress_dialog_subtitle">Vyberte službu, z ktorej má Nuvio načítavať pozíciu prehrávania a zoznam Pokračovať v sledovaní. Scrobblovanie zostáva aktívne pre všetky pripojené služby.</string>
-<string name="tracking_library_source_dialog_subtitle">Vyberte službu, z ktorej má Nuvio načítavať vašu Knižnicu. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
 <string name="action_back">Späť</string>
-<string name="library_sort_provider_order">Poradie poskytovateľa</string>
 <string name="error_open_browser_failed">Nepodarilo sa otvoriť prehliadač</string>
-<string name="tracking_removal_title">Odstrániť z %1$s?</string>
-<string name="tracking_removal_message">Odstránením „%1$s“ z %2$s sa zároveň vymaže príslušný záznam (%3$s). Túto akciu nie je možné vrátiť späť.</string>
-<string name="tracking_removal_impact_history">história sledovania</string>
-<string name="tracking_removal_impact_rating">hodnotenie</string>
-<string name="tracking_removal_impact_history_rating">história sledovania a hodnotenie</string>
-<string name="action_remove_anyway">Aj tak odstrániť</string>
 
     <string name="audio_enable_downmix_subtitle">Používa trasu downmixu cez FFmpeg. Vyžaduje Uprednostniť dekodéry aplikácie (FFmpeg). Keď je funkcia vypnutá, zvuk sa riadi pôvodnou trasou zariadenia/Androidu.</string>
     <string name="sub_strip_sdh">Odstrániť SDH titulky</string>
@@ -1764,8 +1690,6 @@
     <string name="addon_delete_yes">Áno</string>
     <string name="subtitle_delay_reset">Obnoviť</string>
     <string name="library_filter_watched">Pozrené</string>
-    <string name="library_watched_filter_all">Všetko</string>
-    <string name="library_watched_filter_watched">Pozrené</string>
     <string name="library_watched_filter_unwatched">Nepozrené</string>
     <string name="genre_anime">Anime</string>
     <string name="genre_biography">Biografické</string>
@@ -1782,11 +1706,6 @@
     <string name="genre_sporting_event">Športové udalosti</string>
     <string name="genre_superhero">Superhrdinské</string>
     <string name="genre_suspense">Napínavé</string>
-    <string name="library_status_watching">Sledujem</string>
-    <string name="library_status_plan_to_watch">Chystám sa pozerať</string>
-    <string name="library_status_on_hold">Pozastavené</string>
-    <string name="library_status_completed">Dokončené</string>
-    <string name="library_status_dropped">Zanechané</string>
 
     <string name="advanced_player_stats_hud">Prekrytie štatistík prehrávania</string>
     <string name="advanced_confirm_exit">Úplné ukončenie pri zavretí</string>
@@ -1831,8 +1750,8 @@
     <string name="profile_copy_settings_apply">Použiť</string>
     <string name="profile_copy_settings_credentials_off">API kľúče: Nekopírovať</string>
     <string name="profile_copy_settings_credentials_on">API kľúče: Kopírovať chýbajúce kľúče</string>
-    <string name="profile_copy_settings_details">Existujúce API kľúče budú zachované. OAuth, doplnky, pluginy, rozloženie domovskej obrazovky, PIN, história, knižnica, stiahnuté súbory a nastavenia špecifické pre zariadenie zostanú nezmenené.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, doplnky, pluginy, rozloženie domovskej obrazovky, PIN, história, knižnica, stiahnuté súbory a nastavenia špecifické pre zariadenie zostanú nezmenené.</string>
+    <string name="profile_copy_settings_details">Existujúce API kľúče budú zachované. OAuth, doplnky, pluginy, rozloženie domovskej obrazovky, PIN, história, stiahnuté súbory a nastavenia špecifické pre zariadenie zostanú nezmenené.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, doplnky, pluginy, rozloženie domovskej obrazovky, PIN, história, stiahnuté súbory a nastavenia špecifické pre zariadenie zostanú nezmenené.</string>
     <string name="profile_copy_settings_success">Nastavenia boli skopírované z profilu %1$s do %2$s.</string>
     <string name="profile_copy_settings_error">Nepodarilo sa skopírovať nastavenia. Skontrolujte pripojenie a skúste to znova.</string>
     <string name="profile_copy_settings_created_success">Profil bol vytvorený s nastaveniami z profilu %1$s.</string>
@@ -1859,7 +1778,6 @@
     <string name="skip_movie_credits">Preskočiť titulky</string>
     <string name="skip_to_post_credits">Preskočiť na potitulkovú scénu</string>
     <string name="player_switch_to_mpv">Prepnúť na prehrávač MPV</string>
-    <string name="library_error_sort_failed">Nepodarilo sa načítať poradie triedenia. Zobrazuje sa poradie poskytovateľa.</string>
     <string name="playback_cache_write_warning">Na zariadeniach so vstavaným úložiskom je aktivita zápisu neustála a môže časom spôsobiť jeho opotrebenie.</string>
     <string name="diag_label_last_convert">Posledná konverzia</string>
     <string name="diag_label_disk_cache">Disková vyrovnávacia pamäť</string>
@@ -1905,8 +1823,6 @@
     <string name="layout_always_show_landscape_clearlogo_sub">Ignorovať plagát na šírku z doplnku a namiesto neho použiť pozadie s prekrytím priesvitného loga.</string>
     <string name="youtube_resolving_stream">Načítava sa video z YouTube</string>
     <string name="youtube_resolution_failed">Toto video z YouTube sa nepodarilo načítať.</string>
-    <string name="library_sort_released_asc">Najstaršie vydané</string>
-    <string name="library_sort_released_desc">Najnovšie vydané</string>
     <string name="collections_editor_catalog_missing">Katalóg nie je k dispozícii</string>
     <string name="random_episode_title">Náhodný výber</string>
     <string name="layout_random_episode_sub">Náhodne prehrávať epizódy z akéhokoľvek seriálu. Vypnutím tejto možnosti pozastavíte náhodný výber.</string>
@@ -2075,8 +1991,6 @@
     <string name="addon_tracking_consent_unchecked">Nezačiarknuté</string>
     <string name="addon_tracking_consent_cancel">Zrušiť</string>
     <string name="addon_tracking_consent_install">Inštalovať</string>
-    <string name="library_empty_title">Žiadne položky na zobrazenie</string>
-    <string name="library_empty_local_hint">Zmeňte filtre alebo si začnite ukladať obľúbené položky, aby sa tu zobrazili</string>
 
     <string name="advanced_hardware_bitmaps">Hardvérové dekódovanie obrázkov</string>
     <string name="advanced_hardware_bitmaps_subtitle">Ponecháva dekódované obrázky iba v grafickej pamäti. Šetrí pamäť RAM, no načítavanie nových obrázkov môže na slabších grafických čipoch trhať.</string>

@@ -9,7 +9,6 @@ import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.domain.repository.LibraryRepository
 import com.nuvio.tv.ui.components.bookmarkMenuLabel
 import com.nuvio.tv.ui.components.bookmarkPickerStatuses
 import com.nuvio.tv.ui.components.bookmarkStatusToWrite
@@ -135,13 +134,6 @@ class HomeBookmarkTest {
         newViewModel(bookmark).removeBookmark("mal:21")
 
         assertEquals(listOf("mal:21"), bookmark.removals)
-    }
-
-    @Test
-    fun `Home takes no local library`() {
-        val dependencies = HomeViewModel::class.java.constructors.single().parameterTypes.toList()
-
-        assertFalse(LibraryRepository::class.java in dependencies)
     }
 
     private class FakeBookmark(private val states: Map<String, BookmarkState> = emptyMap()) : AniListBookmark {

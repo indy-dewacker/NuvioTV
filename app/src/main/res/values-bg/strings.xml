@@ -172,8 +172,6 @@
     <string name="hero_writer">Автор: %1$s</string>
     <string name="hero_play">Учаватват</string>
     <string name="hero_play_episode">Пусни Сезон %1$d еп. %2$d</string>
-    <string name="hero_add_to_library">Добавяне към библиотеката</string>
-    <string name="hero_remove_from_library">Премахване от библиотеката</string>
     <string name="hero_mark_watched">Маркирай като гледано</string>
     <string name="hero_mark_unwatched">Маркирай като негледано</string>
     <string name="hero_synopsis_read_more">Прочетете още</string>
@@ -194,8 +192,6 @@
     <string name="play_manually">Ръчно възпроизвеждане</string>
     <string name="episodes_season_actions">Действия за сезона</string>
     
-    <string name="detail_added_to_library">Добавено към библиотеката</string>
-    <string name="detail_removed_from_library">Премахнато от библиотеката</string>
     <string name="detail_episode_marked_watched">Епизодът е маркиран като гледан</string>
     <string name="detail_episode_marked_unwatched">Епизодът е маркиран като негледан</string>
     <string name="detail_movie_marked_watched">Маркирано като гледано</string>
@@ -341,7 +337,6 @@
     <string name="tracking_accounts_title">Профили</string>
     <string name="tracking_accounts_subtitle">Свързване и управление на услуги за проследяване</string>
     <string name="tracking_sources_title">Източници</string>
-    <string name="tracking_sources_subtitle">Изберете къде Nuvio да чете вашата библиотека и да наблюдава напредъка. Възпроизвеждането се прехвърля към всяка свързана услуга.</string>
     <string name="tracking_status_connected">Свързан</string>
     <string name="tracking_status_disconnected">Няма връзка</string>
     <string name="tracking_status_waiting">Изчаква се одобрение</string>
@@ -349,7 +344,6 @@
     <string name="tracking_finish_connection">Завършване на одобрението на връзката</string>
     <string name="tracking_connecting_provider">Стартиране на %1$s връзка…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Изберете услугата, която Nuvio ще прочете за възобновяване и продължаване на наблюдението. Скробблирането остава активно за всяка свързана услуга.</string>
-    <string name="tracking_library_source_dialog_subtitle">Изберете услугата, която Nuvio чете за вашата библиотека. Възпроизвеждането се пренасочва към всяка свързана услуга.</string>
     <string name="settings_network">Скорост на мрежата</string>
     <string name="settings_network_subtitle">Диагностика на латентността и изтеглянията</string>
     <string name="settings_advanced">Разширени</string>
@@ -942,12 +936,6 @@
     <string name="debug_error_dialog_title">Грешка при възпроизвеждане</string>
     <string name="debug_error_dialog_subtitle">Възникна грешка по време на възпроизвеждане.\n\nГрешка: Тест, симулиран при грешка - това не е реална повреда. Източникът върна HTTP 503 (Услугата е недостъпна).</string>
     <string name="debug_dismiss">Отхвърляне</string>
-    <string name="debug_section_library">Библиотека</string>
-    <string name="debug_generate_library_title">Генериране на библиотечни елементи</string>
-    <string name="debug_generate_library_subtitle">Добавяне на произволни филми/предавания към библиотеката за тестване</string>
-    <string name="debug_generate_library_placeholder">Брой елементи</string>
-    <string name="debug_generate_library_button">Генериране</string>
-    <string name="debug_generating_library">Генериране\u2026</string>
     
     <string name="profile_title">Профили</string>
     <string name="profile_manage_button">Управление на профили</string>
@@ -990,8 +978,8 @@
     <string name="profile_copy_settings_apply">Приложи</string>
     <string name="profile_copy_settings_credentials_off">API ключове: Не копирайте</string>
     <string name="profile_copy_settings_credentials_on">API ключове: Копиране на липсващи ключове</string>
-    <string name="profile_copy_settings_details">Съществуващите API ключове се запазват. OAuth, добавки, плъгини, оформление на началната страница, ПИН код, история, библиотека, изтегляния и настройки, специфични за устройството, остават непроменени.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, добавки, плъгини, оформление на началната страница, ПИН, история, библиотека, изтегляния и настройки, специфични за устройството, остават непроменени.</string>
+    <string name="profile_copy_settings_details">Съществуващите API ключове се запазват. OAuth, добавки, плъгини, оформление на началната страница, ПИН код, история, изтегляния и настройки, специфични за устройството, остават непроменени.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, добавки, плъгини, оформление на началната страница, ПИН, история, изтегляния и настройки, специфични за устройството, остават непроменени.</string>
     <string name="profile_copy_settings_success">Настройките са копирани от %1$s в %2$s.</string>
     <string name="profile_copy_settings_error">Не можах да копирам настройките. Проверете връзката си и опитайте отново.</string>
     <string name="profile_copy_settings_created_success">Профилът е създаден с настройки от %1$s.</string>
@@ -1304,15 +1292,9 @@
     <string name="search_no_results_subtitle">Опитайте да търсите с други ключови думи</string>
     <string name="search_error_no_catalogs">Няма намерени каталози за търсене в инсталираните добавки</string>
     
-    <string name="library_title">Библиотека</string>
-    <string name="library_filter_list">Списък</string>
     <string name="library_filter_type">Тип</string>
     <string name="library_filter_sort">Сортиране</string>
-    <string name="library_filter_genre">Жанр</string>
-    <string name="library_filter_year">Година</string>
     <string name="library_filter_watched">Гледано</string>
-    <string name="library_watched_filter_all">Всички</string>
-    <string name="library_watched_filter_watched">Гледано</string>
     <string name="library_watched_filter_unwatched">Негледано</string>
     <string name="genre_action">Екшън</string>
     <string name="genre_adventure">Приключение</string>
@@ -1356,44 +1338,6 @@
     <string name="genre_sporting_event">Спортно събитие</string>
     <string name="genre_superhero">Супергерой</string>
     <string name="genre_suspense">Съспенс</string>
-    <string name="library_sort_provider_order">Поредба на доставчика</string>
-    <string name="library_sort_added_desc">Добавено ↓</string>
-    <string name="library_sort_added_asc">Добавено ↑</string>
-    <string name="library_sort_released_desc">Издадена ↓</string>
-    <string name="library_sort_released_asc">Издадена ↑</string>
-    <string name="library_sort_title_asc">Заглавие от А до Я</string>
-    <string name="library_sort_title_desc">Заглавие ZA</string>
-    <string name="library_error_sort_failed">Не можа да се зареди редът на сортиране. Показване на реда на доставчиците.</string>
-    <string name="library_manage_lists">Управление на списъци</string>
-    <string name="library_no_lists">Все още няма лични списъци.</string>
-    <string name="library_list_create">Създаване</string>
-    <string name="library_list_edit">Редактиране</string>
-    <string name="library_list_move_up">Премести нагоре</string>
-    <string name="library_list_move_down">Премести надолу</string>
-    <string name="library_list_delete">Изтриване</string>
-    <string name="library_list_close">Затвори</string>
-    <string name="library_list_name_label">Име</string>
-    <string name="library_error_list_name_required">Името на списъка е задължително</string>
-    <string name="library_list_description_label">Описание</string>
-    <string name="library_list_privacy">Поверителност</string>
-    <string name="library_delete_title">Да се изтрие ли този списък?</string>
-    <string name="library_delete_confirm">Изтриване</string>
-    <string name="library_source_local">ЛОКАЛЕН</string>
-    <string name="library_source_nuvio">НУВИО</string>
-    <string name="library_source_saved">Запазено</string>
-    <string name="library_source_cloud">Облак</string>
-    <string name="library_watchlist">Списък за наблюдение</string>
-    <string name="library_status_watching">Наблюдава се</string>
-    <string name="library_status_plan_to_watch">План за гледане</string>
-    <string name="library_status_on_hold">В режим на задържане</string>
-    <string name="library_status_completed">Завършено</string>
-    <string name="library_status_dropped">Премахнато</string>
-    <string name="library_syncing_library">Синхронизиране на библиотеката\u2026</string>
-    <string name="library_type_all">Всички</string>
-    <string name="library_list_create_dialog_title">Създаване на списък</string>
-    <string name="library_list_edit_dialog_title">Редактиране на списък</string>
-    <string name="library_sync_btn">Синхронизиране</string>
-    <string name="library_syncing_btn">Синхронизиране\u2026</string>
 
 <!-- Cloud library repository errors --> 
 
@@ -1410,7 +1354,7 @@
     <string name="profile_selection_primary_badge">ОСНОВЕН</string>
     <string name="profile_selection_options_title">Опции на профила</string>
     <string name="profile_delete_confirm_title">Изтриване на профил?</string>
-    <string name="profile_delete_confirm_subtitle">Това ще изтрие завинаги този профил и всички негови данни, включително библиотека, история на гледане и настройки на добавките. Това действие не може да бъде отменено.</string>
+    <string name="profile_delete_confirm_subtitle">Това ще изтрие завинаги този профил и всички негови данни, включително история на гледане и настройки на добавките. Това действие не може да бъде отменено.</string>
     <string name="profile_delete_btn">Изтриване на профил</string>
     <string name="profile_saving">Запазване\u2026</string>
     
@@ -1455,7 +1399,6 @@
     <string name="nav_home">Начало</string>
     <string name="nav_discover">Открийте</string>
     <string name="nav_search">Търсене</string>
-    <string name="nav_library">Библиотека</string>
     <string name="nav_addons">Добавки</string>
     <string name="nav_movies">Филми</string>
     <string name="nav_series">Серия</string>
@@ -1543,9 +1486,6 @@
     <string name="cd_expand">Разгъване на %1$s</string>
     <string name="cd_collapse">Свиване на %1$s</string>
     
-    <string name="debug_generate_description">Генериран от грешки %1$s елемент #%2$d</string>
-    <string name="debug_generate_result_failed">Неуспешно: %1$s</string>
-    <string name="debug_generate_library_result_added">Добавени са %1$d елемента към библиотеката</string>
 
 <!-- Collection Management --> 
     <string name="collections_header">Колекции</string>
@@ -1762,33 +1702,11 @@
     <string name="collections_import_error_json_parse">Грешка при синтактичен анализ на JSON: %1$s</string>
 
 <!-- Library messages --> 
-    <string name="library_synced">Библиотеката е синхронизирана</string>
-    <string name="library_error_refresh_failed">Неуспешно обновяване на библиотеката</string>
-    <string name="library_list_created">Списъкът е създаден</string>
-    <string name="library_error_invalid_list">Невалиден списък</string>
-    <string name="library_list_updated">Списъкът е актуализиран</string>
-    <string name="library_error_save_list_failed">Запазването на списъка не бе успешно</string>
-    <string name="library_list_deleted">Списъкът е изтрит</string>
-    <string name="library_error_delete_list_failed">Изтриването на списъка не бе успешно</string>
-    <string name="library_list_order_updated">Редът на списъка е актуализиран</string>
-    <string name="library_error_reorder_lists_failed">Пренареждането на списъците не бе успешно</string>
-    <string name="library_list_fallback_title">Списък</string>
 <!-- Library privacy display labels (mapped from API value, not used as a key) --> 
-    <string name="library_privacy_private">Лично</string>
-    <string name="library_privacy_link">Връзка</string>
-    <string name="library_privacy_friends">Приятели</string>
-    <string name="library_privacy_public">Публичен</string>
 
     <string name="error_open_browser_failed">Неуспешно отваряне на браузъра</string>
-    <string name="tracking_removal_title">Премахване от %1$s?</string>
-    <string name="tracking_removal_message">Премахването на „%1$s“ от %2$s ще изчисти и неговите %3$s там. Това не може да бъде отменено.</string>
-    <string name="tracking_removal_impact_history">история на гледанията</string>
-    <string name="tracking_removal_impact_rating">оценка</string>
-    <string name="tracking_removal_impact_history_rating">история на гледанията и рейтинг</string>
-    <string name="action_remove_anyway">Премахване въпреки това</string>
 
 <!-- Detail / poster options errors --> 
-    <string name="detail_error_update_library_failed">Актуализирането на библиотеката не бе успешно</string>
     <string name="detail_error_update_watched_failed">Неуспешно актуализиране на състоянието на гледане</string>
     <string name="detail_error_update_episode_watched_failed">Актуализирането на състоянието на гледания епизод не бе успешно</string>
 
@@ -1848,8 +1766,6 @@
 
 <!-- Profile selection: PIN overlay messages --> 
 
-    <string name="watchlist_removed">Премахнато от списъка за наблюдение</string>
-    <string name="watchlist_added">Добавено към списъка за наблюдение</string>
 
 <!-- Debrid: filter rule rows (title + subtitle pairs) --> 
 

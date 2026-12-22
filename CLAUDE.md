@@ -40,7 +40,7 @@ Layered under `app/src/main/java/com/nuvio/tv/`:
 
 Things that span several files:
 
-- **Tracking providers.** Library sources (local and AniList) sit behind `TrackingLibraryProvider`, with optional list management via `TrackingListManager`. The Library repository and dialogs go through these ports and never call a tracker directly. Trakt, Simkl and MDBList were removed and the ports stay (ADR-0011). `SimklIdResolver` stays as an unauthenticated ID and episode mapper for Skip Intro, keyed by `SIMKL_CLIENT_ID`.
+- **Tracking providers.** The bookmark sets the title's AniList status (ADR-20261222-0910). Progress, history, rating and scrobble go through the tracking ports in `core/tracking/`. Trakt, Simkl and MDBList were removed and those ports stay (ADR-0011). `SimklIdResolver` stays as an unauthenticated ID and episode mapper for Skip Intro, keyed by `SIMKL_CLIENT_ID`.
 - **Experience modes.** Essential vs Advanced mode changes which settings and screens are exposed. See `docs/essential-mode.md`.
 - **Strings.** All user-facing text is in `app/src/main/res/values*/strings.xml`. Translations are accepted as PRs, and new strings need a default `values/` entry.
 - Compose stability is configured in `compose_stability_config.conf`.

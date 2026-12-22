@@ -181,8 +181,6 @@
     <string name="hero_writer">Biên kịch: %1$s</string>
     <string name="hero_play">Xem</string>
     <string name="hero_play_episode">Phát M%1$d, T%2$d</string>
-    <string name="hero_add_to_library">Thêm vào thư viện</string>
-    <string name="hero_remove_from_library">Xóa khỏi thư viện</string>
     <string name="hero_mark_watched">Đánh dấu đã xem</string>
     <string name="hero_mark_unwatched">Đánh dấu chưa xem</string>
     <string name="hero_synopsis_read_more">Đọc thêm</string>
@@ -206,8 +204,6 @@
     <string name="play_manually">Chọn nguồn phát</string>
     <string name="episodes_season_actions">Thao tác với mùa phim</string>
 
-    <string name="detail_added_to_library">Đã thêm vào thư viện</string>
-    <string name="detail_removed_from_library">Đã xóa khỏi thư viện</string>
     <string name="detail_episode_marked_watched">Đã đánh dấu đã xem tập này</string>
     <string name="detail_episode_marked_unwatched">Đã đánh dấu chưa xem tập này</string>
     <string name="detail_episode_marked_rewatched">Đã đánh dấu tập phim đã xem lại</string>
@@ -355,7 +351,6 @@
     <string name="tracking_accounts_title">Tài khoản</string>
     <string name="tracking_accounts_subtitle">Kết nối và quản lý các dịch vụ theo dõi</string>
     <string name="tracking_sources_title">Nguồn</string>
-    <string name="tracking_sources_subtitle">Chọn nơi Nuvio lấy dữ liệu Thư viện và tiến độ xem của bạn. Nhật ký phát lại sẽ được đồng bộ với tất cả dịch vụ liên kết.</string>
     <string name="settings_tracking_completion_title">Ngưỡng đã xem</string>
     <string name="settings_tracking_completion_subtitle">Phần trăm phát lại cần thiết để đánh dấu đã xem một nội dung. Ưu tiên điểm đánh dấu danh đề kết thúc khi có sẵn.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
@@ -378,7 +373,6 @@
     <string name="tracking_finish_connection">Hoàn tất phê duyệt kết nối</string>
     <string name="tracking_connecting_provider">Đang bắt đầu %1$s kết nối…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Chọn dịch vụ mà Nuvio dùng để đọc cho việc tiếp tục phát và mục Tiếp tục xem. Ghi nhật ký phát lại vẫn hoạt động trên tất cả dịch vụ liên kết.</string>
-    <string name="tracking_library_source_dialog_subtitle">Chọn dịch vụ mà Nuvio dùng để xem Thư viện của bạn. Nhật ký phát lại vẫn hoạt động trên tất cả dịch vụ liên kết.</string>
     <string name="settings_network">Tốc độ mạng</string>
     <string name="settings_network_subtitle">Chẩn đoán độ trễ và tốc độ tải xuống</string>
     <string name="settings_advanced">Nâng cao</string>
@@ -1063,12 +1057,6 @@
     <string name="debug_error_dialog_title">Lỗi phát lại</string>
     <string name="debug_error_dialog_subtitle">Đã xảy ra lỗi trong quá trình phát lại.\n\nLỗi: Lỗi mô phỏng để kiểm tra - đây không phải lỗi thực. Nguồn trả về HTTP 503 (Dịch vụ không khả dụng).</string>
     <string name="debug_dismiss">Bỏ qua</string>
-    <string name="debug_section_library">Thư viện</string>
-    <string name="debug_generate_library_title">Tạo Mục Thư viện</string>
-    <string name="debug_generate_library_subtitle">Thêm ngẫu nhiên phim/chương trình TV vào thư viện để kiểm tra</string>
-    <string name="debug_generate_library_placeholder">Số lượng mục</string>
-    <string name="debug_generate_library_button">Tạo</string>
-    <string name="debug_generating_library">Đang tạo\u2026</string>
 
     <string name="profile_title">Hồ sơ</string>
     <string name="profile_manage_button">Quản lý hồ sơ</string>
@@ -1111,8 +1099,8 @@
     <string name="profile_copy_settings_apply">Áp dụng</string>
     <string name="profile_copy_settings_credentials_off">Mã khóa API: Không sao chép</string>
     <string name="profile_copy_settings_credentials_on">Mã khóa API: Sao chép khóa còn thiếu</string>
-    <string name="profile_copy_settings_details">Các mã khóa API hiện có được giữ lại. Giao thức ủy quyền OAuth, tiện ích, trình mở rộng, bố cục trang chủ, mã PIN, lịch sử, thư viện, tải xuống và cài đặt riêng theo thiết bị sẽ không thay đổi.</string>
-    <string name="profile_copy_settings_exclusions">Giao thức ủy quyền OAuth, tiện ích, trình mở rộng, bố cục trang chủ, mã PIN, lịch sử, thư viện, tải xuống và cài đặt riêng theo thiết bị sẽ không thay đổi.</string>
+    <string name="profile_copy_settings_details">Các mã khóa API hiện có được giữ lại. Giao thức ủy quyền OAuth, tiện ích, trình mở rộng, bố cục trang chủ, mã PIN, lịch sử, tải xuống và cài đặt riêng theo thiết bị sẽ không thay đổi.</string>
+    <string name="profile_copy_settings_exclusions">Giao thức ủy quyền OAuth, tiện ích, trình mở rộng, bố cục trang chủ, mã PIN, lịch sử, tải xuống và cài đặt riêng theo thiết bị sẽ không thay đổi.</string>
     <string name="profile_copy_settings_success">Đã sao chép cài đặt từ %1$s sang %2$s.</string>
     <string name="profile_copy_settings_error">Không thể sao chép cài đặt. Vui lòng kiểm tra kết nối và thử lại.</string>
     <string name="profile_copy_settings_created_success">Đã tạo hồ sơ với cài đặt từ %1$s.</string>
@@ -1446,7 +1434,6 @@
     <string name="search_no_results_subtitle">Thử tìm kiếm bằng từ khóa khác</string>
     <string name="search_error_no_catalogs">Không tìm thấy danh mục có thể tìm kiếm trong các tiện ích đã cài đặt</string>
 
-    <string name="library_title">Thư viện</string>
     <string name="calendar_title">Lịch</string>
     <string name="calendar_today">Hôm nay</string>
     <string name="calendar_tomorrow">Ngày mai</string>
@@ -1467,14 +1454,9 @@
         <item quantity="one">%d tập</item>
         <item quantity="other">%d tập</item>
     </plurals>
-    <string name="library_filter_list">Danh sách</string>
     <string name="library_filter_type">Loại</string>
     <string name="library_filter_sort">Sắp xếp</string>
-    <string name="library_filter_genre">Thể loại</string>
-    <string name="library_filter_year">Năm</string>
     <string name="library_filter_watched">Đã xem</string>
-    <string name="library_watched_filter_all">Tất cả</string>
-    <string name="library_watched_filter_watched">Đã xem</string>
     <string name="library_watched_filter_unwatched">Chưa xem</string>
     <string name="genre_action">Hành động</string>
     <string name="genre_adventure">Phiêu lưu</string>
@@ -1518,46 +1500,6 @@
     <string name="genre_sporting_event">Sự kiện thể thao</string>
     <string name="genre_superhero">Siêu anh hùng</string>
     <string name="genre_suspense">Giật gân</string>
-    <string name="library_sort_provider_order">Thứ tự nhà cung cấp</string>
-    <string name="library_sort_added_desc">Đã thêm ↓</string>
-    <string name="library_sort_added_asc">Đã thêm ↑</string>
-    <string name="library_sort_released_desc">Đã phát hành ↓</string>
-    <string name="library_sort_released_asc">Đã phát hành ↑</string>
-    <string name="library_sort_title_asc">Tên A-Z</string>
-    <string name="library_sort_title_desc">Tên Z-A</string>
-    <string name="library_error_sort_failed">Không thể tải thứ tự sắp xếp. Đang hiển thị theo thứ tự của nhà cung cấp.</string>
-    <string name="library_manage_lists">Quản lý danh sách</string>
-    <string name="library_no_lists">Chưa có danh sách cá nhân.</string>
-    <string name="library_list_create">Tạo</string>
-    <string name="library_list_edit">Chỉnh sửa</string>
-    <string name="library_list_move_up">Chuyển lên</string>
-    <string name="library_list_move_down">Chuyển xuống</string>
-    <string name="library_list_delete">Xóa</string>
-    <string name="library_list_close">Đóng</string>
-    <string name="library_list_name_label">Tên</string>
-    <string name="library_error_list_name_required">Tên danh sách là bắt buộc</string>
-    <string name="library_list_description_label">Mô tả</string>
-    <string name="library_list_privacy">Quyền riêng tư</string>
-    <string name="library_delete_title">Xóa danh sách này?</string>
-    <string name="library_delete_confirm">Xóa</string>
-    <string name="library_source_local">CỤC BỘ</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Đã lưu</string>
-    <string name="library_source_cloud">Đám mây</string>
-    <string name="library_watchlist">Danh sách theo dõi</string>
-    <string name="library_status_watching">Đang xem</string>
-    <string name="library_status_plan_to_watch">Xem sau</string>
-    <string name="library_status_on_hold">Tạm dừng</string>
-    <string name="library_status_completed">Đã hoàn tất</string>
-    <string name="library_status_dropped">Đã bỏ</string>
-    <string name="library_syncing_library">Đang đồng bộ thư viện\u2026</string>
-    <string name="library_type_all">Tất cả</string>
-    <string name="library_empty_title">Không có mục nào để hiển thị</string>
-    <string name="library_empty_local_hint">Thay đổi bộ lọc hoặc bắt đầu lưu các mục yêu thích để xem tại đây</string>
-    <string name="library_list_create_dialog_title">Tạo danh sách</string>
-    <string name="library_list_edit_dialog_title">Chỉnh sửa danh sách</string>
-    <string name="library_sync_btn">Đồng bộ</string>
-    <string name="library_syncing_btn">Đang đồng bộ\u2026</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1574,7 +1516,7 @@
     <string name="profile_selection_primary_badge">CHÍNH</string>
     <string name="profile_selection_options_title">Tùy chọn hồ sơ</string>
     <string name="profile_delete_confirm_title">Xóa hồ sơ?</string>
-    <string name="profile_delete_confirm_subtitle">Thao tác này sẽ xóa vĩnh viễn hồ sơ và toàn bộ dữ liệu của hồ sơ, bao gồm thư viện, lịch sử xem và cài đặt tiện ích. Không thể hoàn tác.</string>
+    <string name="profile_delete_confirm_subtitle">Thao tác này sẽ xóa vĩnh viễn hồ sơ và toàn bộ dữ liệu của hồ sơ, bao gồm lịch sử xem và cài đặt tiện ích. Không thể hoàn tác.</string>
     <string name="profile_delete_btn">Xóa hồ sơ</string>
     <string name="profile_saving">Đang lưu…</string>
 
@@ -1619,7 +1561,6 @@
     <string name="nav_home">Trang chủ</string>
     <string name="nav_discover">Khám phá</string>
     <string name="nav_search">Tìm kiếm</string>
-    <string name="nav_library">Thư viện</string>
     <string name="nav_calendar">Lịch</string>
     <string name="nav_addons">Tiện ích</string>
     <string name="nav_movies">Phim</string>
@@ -1707,9 +1648,6 @@
     <string name="cd_expand">Mở rộng %1$s</string>
     <string name="cd_collapse">Thu gọn %1$s</string>
 
-    <string name="debug_generate_description">Mục %1$s được tạo để gỡ lỗi #%2$d</string>
-    <string name="debug_generate_result_failed">Thất bại: %1$s</string>
-    <string name="debug_generate_library_result_added">Đã thêm %1$d mục vào thư viện</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Bộ sưu tập</string>
@@ -1937,33 +1875,11 @@
     <string name="collections_import_error_json_parse">Lỗi phân tích cú pháp JSON: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Thư viện đã được đồng bộ</string>
-    <string name="library_error_refresh_failed">Không thể làm mới thư viện</string>
-    <string name="library_list_created">Đã tạo danh sách</string>
-    <string name="library_error_invalid_list">Danh sách không hợp lệ</string>
-    <string name="library_list_updated">Đã cập nhật danh sách</string>
-    <string name="library_error_save_list_failed">Không thể lưu danh sách</string>
-    <string name="library_list_deleted">Đã xóa danh sách</string>
-    <string name="library_error_delete_list_failed">Không thể xóa danh sách</string>
-    <string name="library_list_order_updated">Đã cập nhật thứ tự danh sách</string>
-    <string name="library_error_reorder_lists_failed">Không thể sắp xếp lại các danh sách</string>
-    <string name="library_list_fallback_title">Danh sách</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Riêng tư</string>
-    <string name="library_privacy_link">Liên kết</string>
-    <string name="library_privacy_friends">Bạn bè</string>
-    <string name="library_privacy_public">Công khai</string>
 
     <string name="error_open_browser_failed">Không thể mở trình duyệt</string>
-    <string name="tracking_removal_title">Xóa khỏi %1$s?</string>
-    <string name="tracking_removal_message">Xóa “%1$s” khỏi %2$s cũng sẽ xóa %3$s của nội dung đó tại đó. Không thể hoàn tác.</string>
-    <string name="tracking_removal_impact_history">lịch sử đã xem</string>
-    <string name="tracking_removal_impact_rating">đánh giá</string>
-    <string name="tracking_removal_impact_history_rating">lịch sử đã xem và đánh giá</string>
-    <string name="action_remove_anyway">Vẫn xóa</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Không thể cập nhật thư viện</string>
     <string name="detail_error_update_watched_failed">Không thể cập nhật trạng thái đã xem</string>
     <string name="detail_error_update_episode_watched_failed">Không thể cập nhật trạng thái đã xem của tập phim</string>
 
@@ -2023,8 +1939,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Đã xóa khỏi danh sách theo dõi</string>
-    <string name="watchlist_added">Đã thêm vào danh sách theo dõi</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

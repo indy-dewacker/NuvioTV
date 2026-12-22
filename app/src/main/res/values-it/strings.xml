@@ -181,8 +181,6 @@
 <string name="hero_writer">Sceneggiatore: %1$s</string>
 <string name="hero_play">Riproduci</string>
 <string name="hero_play_episode">Riproduci S%1$d E%2$d</string>
-<string name="hero_add_to_library">Aggiungi alla libreria</string>
-<string name="hero_remove_from_library">Rimuovi dalla libreria</string>
 <string name="hero_mark_watched">Segna come visto</string>
 <string name="hero_mark_unwatched">Segna come non visto</string>
 <string name="hero_synopsis_read_more">Leggi altro</string>
@@ -203,8 +201,6 @@
 <string name="play_manually">Riproduci manualmente</string>
 <string name="episodes_season_actions">Azioni stagione</string>
 
-<string name="detail_added_to_library">Aggiunto alla libreria</string>
-<string name="detail_removed_from_library">Rimosso dalla libreria</string>
 <string name="detail_episode_marked_watched">Episodio segnato come visto</string>
 <string name="detail_episode_marked_unwatched">Episodio segnato come non visto</string>
 <string name="detail_movie_marked_watched">Segnato come visto</string>
@@ -329,7 +325,6 @@
 <string name="tracking_accounts_title">Account</string>
 <string name="tracking_accounts_subtitle">Collega e gestisci i servizi di tracciamento</string>
 <string name="tracking_sources_title">Fonti</string>
-<string name="tracking_sources_subtitle">Scegli da dove Nuvio legge la tua libreria e i progressi di visione. La riproduzione viene sincronizzata (scrobbling) su ogni servizio collegato.</string>
 <string name="tracking_status_connected">Connesso</string>
 <string name="tracking_status_disconnected">Non connesso</string>
 <string name="tracking_status_waiting">In attesa di approvazione</string>
@@ -337,7 +332,6 @@
 <string name="tracking_finish_connection">Completa l\'approvazione della connessione</string>
 <string name="tracking_connecting_provider">Avvio connessione %1$s…</string>
 <string name="tracking_watch_progress_dialog_subtitle">Scegli il servizio da cui Nuvio legge la ripresa e Continua a guardare. Lo scrobbling resta attivo per ogni servizio collegato.</string>
-<string name="tracking_library_source_dialog_subtitle">Scegli il servizio da cui Nuvio legge la tua Libreria. La riproduzione viene sincronizzata (scrobbling) su ogni servizio collegato.</string>
 <string name="settings_network">Velocità di rete</string>
 <string name="settings_network_subtitle">Diagnostica di latenza e download</string>
 <string name="settings_advanced">Avanzate</string>
@@ -872,12 +866,6 @@
 <string name="debug_error_dialog_title">Errore di riproduzione</string>
 <string name="debug_error_dialog_subtitle">Si è verificato un errore durante la riproduzione.\n\nErrore: Errore simulato di test - questo non è un vero guasto. La sorgente ha restituito HTTP 503 (Servizio non disponibile).</string>
 <string name="debug_dismiss">Chiudi</string>
-<string name="debug_section_library">Libreria</string>
-<string name="debug_generate_library_title">Genera elementi in libreria</string>
-<string name="debug_generate_library_subtitle">Aggiunge film o serie casuali alla libreria per i test</string>
-<string name="debug_generate_library_placeholder">Numero di elementi</string>
-<string name="debug_generate_library_button">Genera</string>
-<string name="debug_generating_library">Generazione in corso\u2026</string>
 
 <string name="profile_title">Profili</string>
 <string name="profile_manage_button">Gestisci Profili</string>
@@ -920,8 +908,8 @@
 <string name="profile_copy_settings_apply">Applica</string>
 <string name="profile_copy_settings_credentials_off">Chiavi API: non copiare</string>
 <string name="profile_copy_settings_credentials_on">Chiavi API: copia quelle mancanti</string>
-<string name="profile_copy_settings_details">Le chiavi API esistenti vengono mantenute. OAuth, addon, plugin, layout home, PIN, cronologia, libreria, download e impostazioni specifiche del dispositivo restano invariati.</string>
-<string name="profile_copy_settings_exclusions">OAuth, addon, plugin, layout home, PIN, cronologia, libreria, download e impostazioni specifiche del dispositivo restano invariati.</string>
+<string name="profile_copy_settings_details">Le chiavi API esistenti vengono mantenute. OAuth, addon, plugin, layout home, PIN, cronologia, download e impostazioni specifiche del dispositivo restano invariati.</string>
+<string name="profile_copy_settings_exclusions">OAuth, addon, plugin, layout home, PIN, cronologia, download e impostazioni specifiche del dispositivo restano invariati.</string>
 <string name="profile_copy_settings_success">Impostazioni copiate da %1$s a %2$s.</string>
 <string name="profile_copy_settings_error">Impossibile copiare le impostazioni. Controlla la connessione e riprova.</string>
 <string name="profile_copy_settings_created_success">Profilo creato con le impostazioni di %1$s.</string>
@@ -1225,15 +1213,9 @@
 <string name="search_no_results_subtitle">Prova a cercare con parole chiave diverse</string>
 <string name="search_error_no_catalogs">Nessun catalogo ricercabile trovato negli addon installati</string>
 
-<string name="library_title">Libreria</string>
-<string name="library_filter_list">Lista</string>
 <string name="library_filter_type">Tipo</string>
 <string name="library_filter_sort">Ordina</string>
-<string name="library_filter_genre">Genere</string>
-<string name="library_filter_year">Anno</string>
 <string name="library_filter_watched">Guardati</string>
-<string name="library_watched_filter_all">Tutti</string>
-<string name="library_watched_filter_watched">Guardati</string>
 <string name="library_watched_filter_unwatched">Non guardati</string>
 <string name="genre_action">Azione</string>
 <string name="genre_adventure">Avventura</string>
@@ -1277,41 +1259,6 @@
 <string name="genre_sporting_event">Evento sportivo</string>
 <string name="genre_superhero">Supereroi</string>
 <string name="genre_suspense">Suspense</string>
-<string name="library_sort_provider_order">Ordine provider</string>
-<string name="library_sort_added_desc">Aggiunti ↓</string>
-<string name="library_sort_added_asc">Aggiunti ↑</string>
-<string name="library_sort_title_asc">Titolo A-Z</string>
-<string name="library_sort_title_desc">Titolo Z-A</string>
-<string name="library_manage_lists">Gestisci liste</string>
-<string name="library_no_lists">Ancora nessuna lista personale.</string>
-<string name="library_list_create">Crea</string>
-<string name="library_list_edit">Modifica</string>
-<string name="library_list_move_up">Sposta su</string>
-<string name="library_list_move_down">Sposta giù</string>
-<string name="library_list_delete">Elimina</string>
-<string name="library_list_close">Chiudi</string>
-<string name="library_list_name_label">Nome</string>
-<string name="library_error_list_name_required">Il nome della lista è obbligatorio</string>
-<string name="library_list_description_label">Descrizione</string>
-<string name="library_list_privacy">Privacy</string>
-<string name="library_delete_title">Eliminare questa lista?</string>
-<string name="library_delete_confirm">Elimina</string>
-<string name="library_source_local">LOCALE</string>
-<string name="library_source_nuvio">NUVIO</string>
-<string name="library_source_saved">Salvati</string>
-<string name="library_source_cloud">Cloud</string>
-<string name="library_watchlist">Lista da guardare</string>
-<string name="library_status_watching">In visione</string>
-<string name="library_status_plan_to_watch">Da guardare</string>
-<string name="library_status_on_hold">In pausa</string>
-<string name="library_status_completed">Completato</string>
-<string name="library_status_dropped">Abbandonato</string>
-<string name="library_syncing_library">Sincronizzazione libreria\u2026</string>
-<string name="library_type_all">Tutto</string>
-<string name="library_list_create_dialog_title">Crea lista</string>
-<string name="library_list_edit_dialog_title">Modifica lista</string>
-<string name="library_sync_btn">Sincronizza</string>
-<string name="library_syncing_btn">Sincronizzazione in corso\u2026</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1328,7 +1275,7 @@
 <string name="profile_selection_primary_badge">PRINCIPALE</string>
 <string name="profile_selection_options_title">Opzioni Profilo</string>
 <string name="profile_delete_confirm_title">Cancellare Profilo?</string>
-<string name="profile_delete_confirm_subtitle">Questo cancellerà permanentemente questo profilo e i dati ad esso associati, inclusi libreria, storico e impostazioni. L\'operazione non si può annullare.</string>
+<string name="profile_delete_confirm_subtitle">Questo cancellerà permanentemente questo profilo e i dati ad esso associati, inclusi storico e impostazioni. L\'operazione non si può annullare.</string>
 <string name="profile_delete_btn">Cancella Profilo</string>
 <string name="profile_saving">Salvataggio…</string>
 
@@ -1393,7 +1340,6 @@
 <string name="nav_home">Home</string>
 <string name="nav_discover">Scopri</string>
 <string name="nav_search">Cerca</string>
-<string name="nav_library">Libreria</string>
 <string name="nav_addons">Addon</string>
 <string name="nav_movies">Film</string>
 <string name="nav_series">Serie TV</string>
@@ -1471,9 +1417,6 @@
 <string name="cd_expand">Espandi %1$s</string>
 <string name="cd_collapse">Riduci %1$s</string>
 
-<string name="debug_generate_description">Debug-generato %1$s elemento #%2$d</string>
-<string name="debug_generate_result_failed">Fallito: %1$s</string>
-<string name="debug_generate_library_result_added">Aggiunti %1$d elementi alla libreria</string>
 
     <!-- Collection Management -->
 <string name="collections_header">Collezioni</string>
@@ -1689,33 +1632,11 @@
 <string name="collections_import_error_json_parse">Errore di analisi JSON: %1$s</string>
 
     <!-- Library messages -->
-<string name="library_synced">Libreria sincronizzata</string>
-<string name="library_error_refresh_failed">Aggiornamento libreria fallito</string>
-<string name="library_list_created">Lista creata</string>
-<string name="library_error_invalid_list">Lista non valida</string>
-<string name="library_list_updated">Lista aggiornata</string>
-<string name="library_error_save_list_failed">Salvataggio lista fallito</string>
-<string name="library_list_deleted">Lista eliminata</string>
-<string name="library_error_delete_list_failed">Eliminazione lista fallita</string>
-<string name="library_list_order_updated">Ordine della lista aggiornato</string>
-<string name="library_error_reorder_lists_failed">Riordino delle liste fallito</string>
-<string name="library_list_fallback_title">Lista</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-<string name="library_privacy_private">Privata</string>
-<string name="library_privacy_link">Link</string>
-<string name="library_privacy_friends">Amici</string>
-<string name="library_privacy_public">Pubblica</string>
 
 <string name="error_open_browser_failed">Impossibile aprire il browser</string>
-<string name="tracking_removal_title">Rimuovere da %1$s?</string>
-<string name="tracking_removal_message">Rimuovendo "%1$s" da %2$s verrà cancellato anche il/la relativo/a %3$s su quel servizio. Questa azione non può essere annullata.</string>
-<string name="tracking_removal_impact_history">cronologia visti</string>
-<string name="tracking_removal_impact_rating">valutazione</string>
-<string name="tracking_removal_impact_history_rating">cronologia visti e valutazione</string>
-<string name="action_remove_anyway">Rimuovi comunque</string>
 
     <!-- Detail / poster options errors -->
-<string name="detail_error_update_library_failed">Aggiornamento libreria fallito</string>
 <string name="detail_error_update_watched_failed">Aggiornamento stato \"visto\" fallito</string>
 <string name="detail_error_update_episode_watched_failed">Aggiornamento stato \"visto\" episodio fallito</string>
 
@@ -1775,8 +1696,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-<string name="watchlist_removed">Rimosso dalla watchlist</string>
-<string name="watchlist_added">Aggiunto alla watchlist</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 
@@ -2006,9 +1925,6 @@
     <string name="player_play_without_audio">Riproduci comunque senza audio</string>
     <string name="player_audio_unavailable_hint">La traccia audio di questo stream non può essere decifrata perché manca la chiave DRM. Puoi comunque guardare il video senza audio.</string>
     <string name="cd_remove_recent_search">Rimuovi %1$s dalle ricerche recenti</string>
-    <string name="library_sort_released_desc">Data di uscita ↓</string>
-    <string name="library_sort_released_asc">Data di uscita ↑</string>
-    <string name="library_error_sort_failed">Impossibile caricare l\'ordinamento. Verrà mostrato l\'ordine del provider.</string>
     <string name="collections_editor_catalog_missing">Catalogo non disponibile</string>
     <string name="playback_cache_write_warning">Sui dispositivi con memoria interna, le scritture sono continue e possono usurare la memoria nel tempo.</string>
     <string name="diag_label_last_convert">Ultima conversione</string>
@@ -2189,8 +2105,6 @@
     <string name="subtitle_style_text_color_hdr">Colore del testo (HDR)</string>
     <string name="subtitle_style_text_opacity_hdr">Opacità del testo (HDR)</string>
     <string name="subtitle_style_brightness_hdr">Luminosità (HDR)</string>
-    <string name="library_empty_title">Nessun elemento da mostrare</string>
-    <string name="library_empty_local_hint">Cambia i filtri o inizia a salvare i tuoi preferiti per vederli qui</string>
     <string name="player_chapter_number">Capitolo %1$d</string>
     <string name="player_chapters">Capitoli</string>
     <string name="player_chapters_title">Capitoli (%1$d)</string>

@@ -28,13 +28,12 @@ Current first launch flow:
 1. `MainActivity` shows the Nuvio account QR sign-in flow if the first-launch auth prompt has not been completed.
 2. If multiple profiles or a PIN are present, `ProfileSelectionScreen` is shown.
 3. If `LayoutPreferenceDataStore.hasChosenLayout` is false, `LayoutSelectionScreen` is shown.
-4. Main app shell loads with root routes for Home, Search, Library, Add-ons, and Settings.
+4. Main app shell loads with root routes for Home, Search, Add-ons, and Settings.
 
 Current root navigation:
 
 - Home
 - Search
-- Library
 - Add-ons
 - Settings
 
@@ -69,7 +68,7 @@ Essential mode should answer one user need:
 Essential mode keeps:
 
 - Add-on installation and basic add-on management.
-- Home, Search, Library, Details, Stream selection, and Player.
+- Home, Search, Details, Stream selection, and Player.
 - A small settings surface for app mode, account sign-in, language, basic playback, basic subtitles, and basic appearance.
 - Safe recovery paths such as switching to Advanced mode, removing broken add-ons, and changing player preference.
 
@@ -168,7 +167,6 @@ Keep the root drawer simple:
 
 - Home
 - Search
-- Library
 - Add-ons
 - Settings
 
@@ -201,18 +199,6 @@ Advanced behavior:
 
 - Existing Search and Discover behavior.
 - Discover enable/disable remains in Layout settings.
-
-### Library
-
-Essential behavior:
-
-- Keep Library visible.
-- Keep basic local and account-backed library browsing.
-- Keep filters and sorting because they are part of finding content, not app customization.
-
-Advanced behavior:
-
-- Existing Library behavior.
 
 ### Add-ons
 
@@ -281,7 +267,6 @@ Advanced settings should continue to use the existing `SettingsScreen` rail.
 | Home route | Show | Show | Essential uses Modern defaults and hides layout customization. |
 | Search route | Show | Show | Search is core playback discovery. |
 | Discover | Show | Show | Essential hides the setting that disables Discover. |
-| Library route | Show | Show | Library is core user workflow. |
 | Add-ons route | Show simplified | Show full | Essential keeps install, QR, installed list, remove. |
 | Manual add-on URL install | Show | Show | Required for playback setup. |
 | Manage add-ons from phone | Show | Show | Best TV setup path. |
@@ -614,7 +599,6 @@ Keep root drawer items stable in both modes:
 
 - Home
 - Search
-- Library
 - Add-ons
 - Settings
 
@@ -770,7 +754,6 @@ No add-ons empty state:
 Switching modes must never:
 
 - Delete add-ons.
-- Delete library items.
 - Clear watch progress.
 - Reset theme, layout, playback, subtitle, or account settings.
 - Change the account sync source without explicit user action.
