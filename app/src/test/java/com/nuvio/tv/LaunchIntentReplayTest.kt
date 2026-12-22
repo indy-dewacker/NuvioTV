@@ -1,7 +1,12 @@
 package com.nuvio.tv
 
 import android.content.Intent
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -25,5 +30,73 @@ class LaunchIntentReplayTest {
                 intentFlags = Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY or Intent.FLAG_ACTIVITY_NEW_TASK
             )
         )
+    }
+
+    @Test
+    fun `cold-start tile opens the Stream screen of its episode for the first main content only`() {
+        val launch = ColdStartTileLaunch(tile("tt0944947", season = 1, episode = 2))
+
+        assertStreamRoute("tt0944947", season = 1, episode = 2, launch.consume(layoutChosen = true))
+        assertNull(launch.consume(layoutChosen = true))
+        assertNull(launch.consume(layoutChosen = true))
+    }
+
+    @Test
+    fun `cold-start tile is used up by a profile that still has to choose a layout`() {
+        val launch = ColdStartTileLaunch(tile("tt0944947", season = 1, episode = 2))
+
+        assertNull(launch.consume(layoutChosen = false))
+        assertNull(launch.consume(layoutChosen = true))
+    }
+
+    @Test
+    fun `new-intent tile opens its title once after an earlier tile was used up`() {
+        val earlier = ColdStartTileLaunch(tile("tt0944947", season = 1, episode = 2))
+        val pending = MutableStateFlow<Intent?>(null)
+        earlier.consume(layoutChosen = true)
+        assertNull(consumeNewTileLaunch(pending, layoutChosen = true))
+
+        pending.value = tile("tt0903747", season = 3, episode = 7)
+
+        assertStreamRoute("tt0903747", season = 3, episode = 7, consumeNewTileLaunch(pending, layoutChosen = true))
+        assertNull(consumeNewTileLaunch(pending, layoutChosen = true))
+        assertNull(earlier.consume(layoutChosen = true))
+    }
+
+    @Test
+    fun `new-intent tile waits for the layout choice`() {
+        val pending = MutableStateFlow<Intent?>(tile("tt0903747", season = 3, episode = 7))
+
+        assertNull(consumeNewTileLaunch(pending, layoutChosen = false))
+        assertStreamRoute("tt0903747", season = 3, episode = 7, consumeNewTileLaunch(pending, layoutChosen = true))
+    }
+
+    private fun assertStreamRoute(contentId: String, season: Int, episode: Int, route: String?) {
+        assertNotNull(route)
+        assertTrue(route, route!!.startsWith("stream/$contentId%3A$season%3A$episode/series/Some%20Show?"))
+        val arguments = route.substringAfter('?').split('&')
+        listOf(
+            "contentId=$contentId",
+            "season=$season",
+            "episode=$episode",
+            "returnToDetailOnBack=true",
+            "returnToHomeOnBack=true"
+        ).forEach { assertTrue("$it missing in $route", it in arguments) }
+    }
+
+    /** The extras a Continue Watching or Watch Next tile carries. */
+    private fun tile(contentId: String, season: Int, episode: Int): Intent {
+        val strings = mapOf(
+            "contentId" to contentId,
+            "contentType" to "series",
+            "videoId" to "$contentId:$season:$episode",
+            "name" to "Some Show",
+            "launchMode" to "stream"
+        )
+        val numbers = mapOf("season" to season, "episode" to episode)
+        return mockk {
+            every { getStringExtra(any()) } answers { strings[firstArg<String>()] }
+            every { getIntExtra(any(), any()) } answers { numbers[firstArg<String>()] ?: secondArg<Int>() }
+        }
     }
 }
