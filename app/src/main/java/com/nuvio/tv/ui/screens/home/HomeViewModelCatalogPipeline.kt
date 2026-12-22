@@ -971,7 +971,7 @@ internal fun HomeViewModel.reconcilePosterStatusObserversPipeline(rows: List<Cat
                         fullyWatched = fullyWatched - aniListRewatching,
                         watchedItems = watchedItems,
                         seriesContentIds = seriesContentIds - aniListCompleted - aniListRewatching
-                    ) - aniListRewatching
+                    )
                 }
                 val seriesStatus = buildMap {
                     allSeriesItemsByKey.forEach { (statusKey, contentId) ->
