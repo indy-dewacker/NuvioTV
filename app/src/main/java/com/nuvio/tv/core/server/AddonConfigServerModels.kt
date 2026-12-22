@@ -36,7 +36,10 @@ data class CatalogInfo(
     val catalogName: String,
     val addonName: String,
     val type: String,
-    val isDisabled: Boolean
+    val isDisabled: Boolean,
+    /** Null for a collection entry. [key] cannot be split back into ids: they may contain "_". */
+    val addonId: String? = null,
+    val catalogId: String? = null
 )
 
 data class CollectionInfo(

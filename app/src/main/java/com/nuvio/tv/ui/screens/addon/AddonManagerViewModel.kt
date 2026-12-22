@@ -343,7 +343,9 @@ class AddonManagerViewModel @Inject constructor(
                         catalogName = catalog.catalogName,
                         addonName = catalog.addonName,
                         type = catalog.typeLabel,
-                        isDisabled = catalog.isDisabled
+                        isDisabled = catalog.isDisabled,
+                        addonId = catalog.addonId,
+                        catalogId = catalog.catalogId
                     )
                 }
                 val collectionInfos = currentCollections.map { col ->
@@ -901,7 +903,9 @@ class AddonManagerViewModel @Inject constructor(
                                 ),
                                 catalogName = catalog.name,
                                 addonName = addon.displayName,
-                                typeLabel = catalog.apiType
+                                typeLabel = catalog.apiType,
+                                addonId = addon.id,
+                                catalogId = catalog.id
                             )
                         )
                     }
@@ -921,6 +925,8 @@ class AddonManagerViewModel @Inject constructor(
         val catalogName: String,
         val addonName: String,
         val typeLabel: String,
+        val addonId: String,
+        val catalogId: String,
         val isDisabled: Boolean = false
     )
 }
