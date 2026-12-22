@@ -888,7 +888,7 @@
     <string name="layout_show_unaired_next_up">Afficher les prochains épisodes non diffusés</string>
     <string name="layout_show_unaired_next_up_sub">Inclure les épisodes à venir dans Continuer à regarder avant leur diffusion.</string>
     <string name="layout_show_premieres_in_cw">Afficher les premières dans Continuer à regarder</string>
-    <string name="layout_show_premieres_in_cw_sub">Afficher le premier épisode des nouvelles séries de votre bibliothèque dans Continuer à regarder.</string>
+    <string name="layout_show_premieres_in_cw_sub">Afficher le premier épisode des nouvelles séries de vos listes AniList Watching et Planning dans Continuer à regarder.</string>
     <string name="layout_cw_card_style_card">Carte</string>
     <string name="layout_cw_card_style_wide">Large</string>
     <string name="layout_cw_card_style_poster">Affiche</string>
@@ -1454,7 +1454,7 @@
     <string name="calendar_yesterday">Hier</string>
     <string name="calendar_updating">Mise à jour…</string>
     <string name="calendar_empty_title">Aucun épisode à venir</string>
-    <string name="calendar_empty_subtitle">Les nouveaux épisodes des séries de votre bibliothèque et de celles que vous regardez apparaissent ici.</string>
+    <string name="calendar_empty_subtitle">Les nouveaux épisodes des séries de vos listes AniList Watching et Planning apparaissent ici.</string>
     <string name="calendar_view_month">Mois</string>
     <string name="calendar_view_agenda">Agenda</string>
     <string name="calendar_previous_month">Mois précédent</string>

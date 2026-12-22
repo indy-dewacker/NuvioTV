@@ -150,14 +150,19 @@ class OkHttpAniListApiTest {
     }
 
     @Test
-    fun `airingSchedule maps upcoming episodes and skips shows with none`() = runBlocking {
+    fun `airingSchedule maps list state, upcoming episodes and the first episode air time`() = runBlocking {
         server.enqueue(
             MockResponse().setBody(
                 """{"data":{"MediaListCollection":{"lists":[{"entries":[
-                  {"media":{"id":1,"idMal":10,"title":{"romaji":"Romaji","english":"English"},
+                  {"status":"CURRENT","progress":2,"media":{"id":1,"idMal":10,"format":"TV",
+                    "title":{"romaji":"Romaji","english":"English"},
                     "coverImage":{"extraLarge":"c"},"bannerImage":"b",
+                    "firstAiring":{"nodes":[{"episode":1,"airingAt":1700000000}]},
                     "airingSchedule":{"nodes":[{"episode":3,"airingAt":1800000000}]}}},
-                  {"media":{"id":2,"idMal":null,"title":{"romaji":"Done"},"airingSchedule":{"nodes":[]}}}
+                  {"status":"PLANNING","progress":0,"media":{"id":2,"idMal":null,"title":{"romaji":"Soon"},
+                    "airingSchedule":{"nodes":[{"episode":1,"airingAt":1800000000}]}}},
+                  {"status":"PLANNING","media":{"id":3,"title":{"romaji":"Unknown"},
+                    "firstAiring":{"nodes":[{"episode":14,"airingAt":1700000000}]},"airingSchedule":{"nodes":[]}}}
                 ]}]}}}"""
             )
         )
@@ -168,7 +173,18 @@ class OkHttpAniListApiTest {
             listOf(
                 AniListAiringShow(
                     id = 1, idMal = 10, title = "English", poster = "c", banner = "b",
-                    episodes = listOf(AniListAiringEpisode(3, 1800000000L))
+                    episodes = listOf(AniListAiringEpisode(3, 1800000000L)),
+                    status = AniListStatus.CURRENT, progress = 2, format = "TV",
+                    firstEpisodeAiringAtEpochSec = 1700000000L
+                ),
+                AniListAiringShow(
+                    id = 2, idMal = null, title = "Soon", poster = null, banner = null,
+                    episodes = listOf(AniListAiringEpisode(1, 1800000000L)),
+                    status = AniListStatus.PLANNING, firstEpisodeAiringAtEpochSec = 1800000000L
+                ),
+                AniListAiringShow(
+                    id = 3, idMal = null, title = "Unknown", poster = null, banner = null,
+                    episodes = emptyList(), status = AniListStatus.PLANNING
                 )
             ),
             shows

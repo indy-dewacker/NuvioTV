@@ -1023,7 +1023,7 @@
     <string name="calendar_yesterday">I går</string>
     <string name="calendar_updating">Uppdaterar…</string>
     <string name="calendar_empty_title">Inga kommande avsnitt</string>
-    <string name="calendar_empty_subtitle">Här visas nya avsnitt av serier i ditt bibliotek och serier som du tittar på.</string>
+    <string name="calendar_empty_subtitle">Här visas nya avsnitt av serier på dina AniList-listor Watching och Planning.</string>
     <string name="calendar_view_month">Månad</string>
     <string name="calendar_view_agenda">Lista</string>
     <string name="calendar_previous_month">Föregående månad</string>

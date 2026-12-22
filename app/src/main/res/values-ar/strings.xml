@@ -813,7 +813,7 @@
     <string name="layout_next_up_furthest_episode_sub">يحدد الحلقة التالية بناءً على أبعد حلقة شاهدتها. أوقف هذا الخيار عند إعادة مشاهدة المسلسل ليعتمد على آخر حلقة شاهدتها.</string>
     <string name="layout_show_unaired_next_up">إظهار الحلقات غير المعروضة بعد</string>
     <string name="layout_show_unaired_next_up_sub">إظهار الحلقات القادمة في متابعة المشاهدة قبل موعد عرضها.</string>
-    <string name="layout_show_premieres_in_cw_sub">إظهار الحلقة الأولى من المسلسلات الجديدة في مكتبتك ضمن متابعة المشاهدة.</string>
+    <string name="layout_show_premieres_in_cw_sub">إظهار الحلقة الأولى من المسلسلات الجديدة في قائمتي Watching و Planning في AniList ضمن متابعة المشاهدة.</string>
     <string name="layout_show_premieres_in_cw">إظهار العروض الأولى في متابعة المشاهدة</string>
     <string name="layout_cw_sort_mode">طريقة الترتيب</string>
     <string name="layout_cw_sort_mode_sub">كيفية ترتيب عناصر متابعة المشاهدة</string>
@@ -1318,7 +1318,7 @@
     <string name="calendar_yesterday">أمس</string>
     <string name="calendar_updating">جارٍ التحديث…</string>
     <string name="calendar_empty_title">لا حلقات قادمة</string>
-    <string name="calendar_empty_subtitle">ستظهر هنا الحلقات الجديدة من المسلسلات الموجودة في مكتبتك والمسلسلات التي تتابعها</string>
+    <string name="calendar_empty_subtitle">ستظهر هنا الحلقات الجديدة من المسلسلات الموجودة في قائمتي Watching و Planning في AniList</string>
     <string name="calendar_view_month">الشهر</string>
     <string name="calendar_view_agenda">الجدول</string>
     <string name="calendar_previous_month">الشهر السابق</string>

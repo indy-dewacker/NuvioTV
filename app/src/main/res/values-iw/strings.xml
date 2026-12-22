@@ -1449,7 +1449,7 @@
     <string name="calendar_yesterday">אתמול</string>
     <string name="calendar_updating">מתעדכן…</string>
     <string name="calendar_empty_title">אין פרקים קרובים</string>
-    <string name="calendar_empty_subtitle">פרקים חדשים של סדרות בספרייה שלך ושל סדרות שבצפייה יופיעו כאן</string>
+    <string name="calendar_empty_subtitle">פרקים חדשים של סדרות ברשימות Watching ו-Planning שלך ב-AniList יופיעו כאן</string>
     <string name="calendar_view_month">חודש</string>
     <string name="calendar_view_agenda">סדר יום</string>
     <string name="calendar_previous_month">החודש הקודם</string>

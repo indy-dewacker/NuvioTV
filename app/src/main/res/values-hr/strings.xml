@@ -1434,7 +1434,7 @@
     <string name="calendar_yesterday">Jučer</string>
     <string name="calendar_updating">Ažuriranje…</string>
     <string name="calendar_empty_title">Nema nadolazećih epizoda</string>
-    <string name="calendar_empty_subtitle">Ovdje se prikazuju nove epizode serija iz tvoje biblioteke i serija koje gledaš</string>
+    <string name="calendar_empty_subtitle">Ovdje se prikazuju nove epizode serija s tvojih AniList popisa Watching i Planning</string>
     <string name="calendar_view_month">Mjesec</string>
     <string name="calendar_view_agenda">Raspored</string>
     <string name="calendar_previous_month">Prethodni mjesec</string>

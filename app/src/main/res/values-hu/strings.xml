@@ -887,7 +887,7 @@
     <string name="layout_show_unaired_next_up">Még le nem adott következő epizódok megjelenítése</string>
     <string name="layout_show_unaired_next_up_sub">A még adásba nem került, közelgő epizódok megjelenítése a Nézés folytatása sorban.</string>
     <string name="layout_show_premieres_in_cw">Premierek megjelenítése a Nézés folytatásában</string>
-    <string name="layout_show_premieres_in_cw_sub">A könyvtáradban lévő új sorozatok első epizódjának megjelenítése a Nézés folytatása sorban.</string>
+    <string name="layout_show_premieres_in_cw_sub">Az AniList Watching és Planning listáidon lévő új sorozatok első epizódjának megjelenítése a Nézés folytatása sorban.</string>
     <string name="layout_cw_card_style_card">Kártya</string>
     <string name="layout_cw_card_style_wide">Széles</string>
     <string name="layout_cw_card_style_poster">Poszter</string>
@@ -1447,7 +1447,7 @@
     <string name="calendar_yesterday">Tegnap</string>
     <string name="calendar_updating">Frissítés...</string>
     <string name="calendar_empty_title">Nincsenek közelgő epizódok</string>
-    <string name="calendar_empty_subtitle">A könyvtáradban lévő és az általad nézett sorozatok új epizódjai itt jelennek meg</string>
+    <string name="calendar_empty_subtitle">Az AniList Watching és Planning listáidon lévő sorozatok új epizódjai itt jelennek meg</string>
     <string name="calendar_view_month">Hónap</string>
     <string name="calendar_view_agenda">Napirend</string>
     <string name="calendar_previous_month">Előző hónap</string>

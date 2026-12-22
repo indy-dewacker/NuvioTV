@@ -436,7 +436,7 @@
     <string name="layout_show_unaired_next_up">Pokaż niewyemitowane odcinki</string>
     <string name="layout_show_unaired_next_up_sub">Uwzględnij nadchodzące odcinki w Kontynuuj oglądanie przed ich emisją.</string>
     <string name="layout_show_premieres_in_cw">Pokaż premiery w Kontynuuj oglądanie</string>
-    <string name="layout_show_premieres_in_cw_sub">Pokaż pierwszy odcinek nowych seriali z biblioteki w Kontynuuj oglądanie.</string>
+    <string name="layout_show_premieres_in_cw_sub">Pokaż pierwszy odcinek nowych seriali z list Watching i Planning na AniList w Kontynuuj oglądanie.</string>
     <string name="layout_cw_card_style_card">Karta</string>
     <string name="layout_cw_card_style_wide">Szeroka</string>
     <string name="layout_cw_card_style_poster">Plakat</string>
@@ -767,7 +767,7 @@
     <string name="calendar_yesterday">Wczoraj</string>
     <string name="calendar_updating">Aktualizowanie…</string>
     <string name="calendar_empty_title">Brak nadchodzących odcinków</string>
-    <string name="calendar_empty_subtitle">Tutaj pojawiają się nowe odcinki seriali z biblioteki i tych, które oglądasz</string>
+    <string name="calendar_empty_subtitle">Tutaj pojawiają się nowe odcinki seriali z list Watching i Planning na AniList</string>
     <string name="calendar_view_month">Miesiąc</string>
     <string name="calendar_view_agenda">Agenda</string>
     <string name="calendar_previous_month">Poprzedni miesiąc</string>

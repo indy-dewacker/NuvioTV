@@ -145,7 +145,7 @@ class ContinueWatchingNoPosterEnrichmentTest {
         }
         val calendarRepository = mockk<CalendarRepository>(relaxed = true) {
             every { premieres } returns flowOf(emptyList())
-            every { premiereRefreshIds } returns flowOf(emptySet())
+            every { premiereAccounts } returns flowOf()
         }
         val viewModel = HomeViewModel(
             episodeShuffleStore = episodeShuffleStore,

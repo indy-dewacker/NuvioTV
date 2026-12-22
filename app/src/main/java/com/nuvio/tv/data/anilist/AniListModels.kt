@@ -1,5 +1,7 @@
 package com.nuvio.tv.data.anilist
 
+import kotlinx.serialization.Serializable
+
 enum class AniListStatus {
     CURRENT,
     PLANNING,
@@ -40,16 +42,23 @@ data class AniListMedia(
     val listEntry: AniListEntry?
 )
 
+@Serializable
 data class AniListAiringEpisode(val episode: Int, val airingAtEpochSec: Long)
 
 /** A Watching or Planning title with its not-yet-aired episodes. */
+@Serializable
 data class AniListAiringShow(
     val id: Long,
     val idMal: Long?,
     val title: String,
     val poster: String?,
     val banner: String?,
-    val episodes: List<AniListAiringEpisode>
+    val episodes: List<AniListAiringEpisode>,
+    val status: AniListStatus = AniListStatus.CURRENT,
+    val progress: Int = 0,
+    val format: String? = null,
+    /** When episode 1 airs or aired; null when AniList does not say. */
+    val firstEpisodeAiringAtEpochSec: Long? = null
 )
 
 sealed class AniListApiException(message: String, cause: Throwable? = null) : Exception(message, cause) {
