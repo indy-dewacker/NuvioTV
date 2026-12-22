@@ -56,6 +56,17 @@ class AniListBookmarkTest {
     }
 
     @Test
+    fun `a pick is accepted while the login has expired`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.auth.markNeedsReconnection(1)
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+
+        assertEquals("mal:52991", fixture.queue.submitted.single().entryKey)
+        assertEquals(CardListStatus.PAUSED, fixture.state("mal:52991")?.status)
+    }
+
+    @Test
     fun `an AniList id finds the entry stored under its MAL id`() = runTest(UnconfinedTestDispatcher()) {
         val fixture = Fixture(this, listOf(entry(AniListStatus.PAUSED, progress = 3)))
         fixture.load()

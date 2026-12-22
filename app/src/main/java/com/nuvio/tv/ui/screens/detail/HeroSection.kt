@@ -93,12 +93,25 @@ import androidx.compose.ui.graphics.painter.Painter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.nuvio.tv.ui.util.localizedGenreLabel
+import com.nuvio.tv.data.anilist.BookmarkState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberUpdatedState
+import com.nuvio.tv.ui.components.BookmarkStatusPicker
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import java.util.Locale
 
 private const val MAX_VISIBLE_HERO_GENRES = 6
+
+/** The status picker the bookmark opens: [BookmarkStatusPicker], replaceable in tests. */
+typealias BookmarkPicker = @Composable (
+    title: String,
+    state: BookmarkState,
+    onPick: (CardListStatus) -> Unit,
+    onRemove: () -> Unit,
+    onDismiss: () -> Unit
+) -> Unit
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -109,8 +122,12 @@ fun HeroContentSection(
     onPlayClick: () -> Unit,
     isPlayEnabled: Boolean = true,
     onPlayLongPress: (() -> Unit)? = null,
-    isInLibrary: Boolean,
-    onToggleLibrary: () -> Unit,
+    bookmark: BookmarkState? = null,
+    onBookmarkStatusPicked: (CardListStatus) -> Unit = {},
+    onBookmarkRemoved: () -> Unit = {},
+    statusPicker: BookmarkPicker = { title, state, onPick, onRemove, onDismiss ->
+        BookmarkStatusPicker(title, state, onPick, onRemove, onDismiss)
+    },
     isMovieWatched: Boolean,
     isMovieWatchedPending: Boolean,
     onToggleMovieWatched: () -> Unit,
@@ -148,6 +165,32 @@ fun HeroContentSection(
     }
     var logoLoadFailed by remember(meta.logo) { mutableStateOf(false) }
     var focusedActionKey by remember { mutableStateOf<String?>(null) }
+    val hasBookmark by rememberUpdatedState(bookmark != null)
+    var bookmarkFocused by remember { mutableStateOf(false) }
+    var showStatusPicker by rememberSaveable(meta.id) { mutableStateOf(false) }
+    var restoreBookmarkFocus by remember { mutableStateOf(false) }
+    val bookmarkFocusRequester = remember { FocusRequester() }
+    val closeStatusPicker = {
+        showStatusPicker = false
+        restoreBookmarkFocus = true
+    }
+    LaunchedEffect(restoreBookmarkFocus) {
+        if (restoreBookmarkFocus) {
+            if (bookmark != null) bookmarkFocusRequester.requestFocusAfterFrames()
+            restoreBookmarkFocus = false
+        }
+    }
+    // Disconnecting AniList removes the button and the picker; focus must not go down with them.
+    LaunchedEffect(bookmark == null) {
+        if (bookmark == null) {
+            showStatusPicker = false
+            if (bookmarkFocused) {
+                bookmarkFocused = false
+                focusedActionKey = null
+                playButtonFocusRequester?.requestFocusAfterFrames()
+            }
+        }
+    }
     val shouldShowLogo =
         !meta.logo.isNullOrBlank() &&
             !logoLoadFailed
@@ -186,6 +229,16 @@ fun HeroContentSection(
                 .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.lg),
             verticalArrangement = Arrangement.Bottom
         ) {
+            if (showStatusPicker && bookmark != null) {
+                statusPicker(
+                    meta.name,
+                    bookmark,
+                    { onBookmarkStatusPicked(it); closeStatusPicker() },
+                    { onBookmarkRemoved(); closeStatusPicker() },
+                    closeStatusPicker
+                )
+            }
+
                     if (shouldShowLogo) {
                 AsyncImage(
                     model = logoModel,
@@ -228,18 +281,22 @@ fun HeroContentSection(
                             }
                         )
 
-                        Box(Modifier.trackFocus("library", focusedActionKey) { focusedActionKey = it }) {
-                            ActionIconButton(
-                                icon = if (isInLibrary) Icons.Default.Bookmark else null,
-                                painter = if (!isInLibrary) {
-                                    libraryAddPainter
-                                } else {
-                                    null
-                                },
-                                contentDescription = if (isInLibrary) stringResource(R.string.hero_remove_from_library) else stringResource(R.string.hero_add_to_library),
-                                onClick = onToggleLibrary,
-                                onFocused = onHeroActionFocused
-                            )
+                        if (bookmark != null) {
+                            Box(
+                                Modifier
+                                    .trackFocus("bookmark", focusedActionKey) { focusedActionKey = it }
+                                    // A removed button reports lost focus too; only a real move clears it.
+                                    .onFocusChanged { if (it.hasFocus || hasBookmark) bookmarkFocused = it.hasFocus }
+                            ) {
+                                ActionIconButton(
+                                    icon = if (bookmark.status != null) Icons.Default.Bookmark else null,
+                                    painter = if (bookmark.status == null) libraryAddPainter else null,
+                                    contentDescription = stringResource(bookmarkLabelRes(bookmark)),
+                                    onClick = { showStatusPicker = true },
+                                    focusRequester = bookmarkFocusRequester,
+                                    onFocused = onHeroActionFocused
+                                )
+                            }
                         }
 
                         Box(Modifier.trackFocus("watched", focusedActionKey) { focusedActionKey = it }) {
@@ -291,7 +348,13 @@ fun HeroContentSection(
                         }
 
                         val focusedActionLabel = when (focusedActionKey) {
-                            "library" -> stringResource(if (isInLibrary) R.string.hero_remove_from_library else R.string.hero_add_to_library)
+                            // Keeps the status in view: focus is back on this button after a pick.
+                            "bookmark" -> bookmark?.let { state ->
+                                listOfNotNull(
+                                    stringResource(bookmarkLabelRes(state)),
+                                    state.status?.let { stringResource(heroStatusRes(it)) }
+                                ).joinToString(" · ")
+                            }
                             "watched" -> stringResource(if (isMovieWatched) R.string.hero_mark_unwatched else R.string.hero_mark_watched)
                             "rating" -> stringResource(R.string.rating_rate)
                             "shuffle" -> stringResource(if (episodeShuffle.enabled) R.string.shuffle_stop else R.string.random_episode_title)
@@ -526,7 +589,7 @@ private fun ActionIconButton(
     enabled: Boolean = true,
     selected: Boolean = false,
     // When true this icon button is a state toggle (watched/unwatched) and announces itself as
-    // such; the library add/remove button is a plain action and leaves this off.
+    // such; the bookmark button is a plain action and leaves this off.
     toggleable: Boolean = false,
     selectedContainerColor: Color = Color(0xFF7CFF9B),
     selectedContentColor: Color = Color.Black,
@@ -627,6 +690,18 @@ private fun Modifier.trackFocus(key: String, current: String?, onChange: (String
         if (it.hasFocus) onChange(key) else if (current == key) onChange(null)
     }
 
+private fun bookmarkLabelRes(state: BookmarkState): Int =
+    if (state.status != null) R.string.bookmark_change else R.string.bookmark_add
+
+private fun heroStatusRes(status: CardListStatus): Int = when (status) {
+    CardListStatus.WATCHING -> R.string.cd_list_status_watching
+    CardListStatus.REWATCHING -> R.string.cd_list_status_rewatching
+    CardListStatus.PLANNING -> R.string.cd_list_status_planning
+    CardListStatus.PAUSED -> R.string.cd_list_status_paused
+    CardListStatus.DROPPED -> R.string.cd_list_status_dropped
+    CardListStatus.COMPLETED -> R.string.episodes_cd_watched
+}
+
 /** Where the user is in this title: tracker list status and watched episode count. */
 @Composable
 private fun HeroListProgress(
@@ -636,18 +711,7 @@ private fun HeroListProgress(
     episodeCount: Int
 ) {
     val status = rememberListStatus(itemId)
-    val statusLabel = status?.let {
-        stringResource(
-            when (it) {
-                CardListStatus.WATCHING -> R.string.cd_list_status_watching
-                CardListStatus.REWATCHING -> R.string.cd_list_status_rewatching
-                CardListStatus.PLANNING -> R.string.cd_list_status_planning
-                CardListStatus.PAUSED -> R.string.cd_list_status_paused
-                CardListStatus.DROPPED -> R.string.cd_list_status_dropped
-                CardListStatus.COMPLETED -> R.string.episodes_cd_watched
-            }
-        )
-    }
+    val statusLabel = status?.let { stringResource(heroStatusRes(it)) }
     val countLabel = if (episodeCount > 0 && (status != null || watchedEpisodeCount > 0)) {
         stringResource(R.string.hero_episodes_watched, watchedEpisodeCount, episodeCount)
     } else {
