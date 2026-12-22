@@ -41,6 +41,19 @@ internal fun consumeNewTileLaunch(pending: MutableStateFlow<Intent?>, layoutChos
     return tileLaunchRoute(launch)
 }
 
+/**
+ * Keeps the deep link the activity was created with, on a fresh launch only: a recreated activity
+ * still has the intent of a link it already handled.
+ */
+internal fun captureCreationDeepLink(pending: MutableStateFlow<String?>, intent: Intent?, isFreshLaunch: Boolean) {
+    if (isFreshLaunch) captureNewDeepLink(pending, intent)
+}
+
+/** Keeps the deep link delivered to the running activity, also when it repeats an earlier one. */
+internal fun captureNewDeepLink(pending: MutableStateFlow<String?>, intent: Intent?) {
+    pending.value = intent?.dataString?.trim()?.takeIf(String::isNotBlank) ?: return
+}
+
 /** The Stream screen for a playable tile, else the Detail screen; null when the intent is no tile. */
 private fun tileLaunchRoute(intent: Intent): String? {
     val contentId = intent.getStringExtra("contentId") ?: return null

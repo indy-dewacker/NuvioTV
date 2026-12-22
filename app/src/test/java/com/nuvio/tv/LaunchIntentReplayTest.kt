@@ -4,6 +4,7 @@ import android.content.Intent
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -71,6 +72,52 @@ class LaunchIntentReplayTest {
         assertStreamRoute("tt0903747", season = 3, episode = 7, consumeNewTileLaunch(pending, layoutChosen = true))
     }
 
+    @Test
+    fun `fresh launch by a deep link keeps the link`() {
+        for (url in listOf(ADDON_LINK, META_LINK)) {
+            assertEquals(url, linkAfterCreation(url, hasSavedInstanceState = false, intentFlags = 0))
+        }
+    }
+
+    @Test
+    fun `recreated activity does not replay the deep link it was opened with`() {
+        for (url in listOf(ADDON_LINK, META_LINK)) {
+            assertNull(linkAfterCreation(url, hasSavedInstanceState = true, intentFlags = 0))
+        }
+    }
+
+    @Test
+    fun `relaunch from Recents does not replay the deep link`() {
+        for (url in listOf(ADDON_LINK, META_LINK)) {
+            assertNull(
+                linkAfterCreation(
+                    url,
+                    hasSavedInstanceState = false,
+                    intentFlags = Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY
+                )
+            )
+        }
+    }
+
+    @Test
+    fun `new-intent deep link is kept again when it repeats the handled one`() {
+        val pending = MutableStateFlow<String?>(null)
+        captureCreationDeepLink(pending, link(ADDON_LINK), isFreshLaunch = true)
+        pending.value = null
+
+        captureNewDeepLink(pending, link(ADDON_LINK))
+
+        assertEquals(ADDON_LINK, pending.value)
+    }
+
+    private fun linkAfterCreation(url: String, hasSavedInstanceState: Boolean, intentFlags: Int): String? {
+        val pending = MutableStateFlow<String?>(null)
+        captureCreationDeepLink(pending, link(url), isFreshLaunchIntent(hasSavedInstanceState, intentFlags))
+        return pending.value
+    }
+
+    private fun link(url: String): Intent = mockk { every { dataString } returns url }
+
     private fun assertStreamRoute(contentId: String, season: Int, episode: Int, route: String?) {
         assertNotNull(route)
         assertTrue(route, route!!.startsWith("stream/$contentId%3A$season%3A$episode/series/Some%20Show?"))
@@ -98,5 +145,10 @@ class LaunchIntentReplayTest {
             every { getStringExtra(any()) } answers { strings[firstArg<String>()] }
             every { getIntExtra(any(), any()) } answers { numbers[firstArg<String>()] ?: secondArg<Int>() }
         }
+    }
+
+    private companion object {
+        const val ADDON_LINK = "stremio://addon.example/manifest.json"
+        const val META_LINK = "nuvioanime://meta?type=series&id=tt0944947"
     }
 }

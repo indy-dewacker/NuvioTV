@@ -337,7 +337,7 @@ open class MainActivity : ComponentActivity() {
             intentFlags = intent?.flags ?: 0
         )
         val coldStartTileLaunch = ColdStartTileLaunch(intent?.takeIf { isFreshLaunch })
-        captureDeepLinkIntent(intent)
+        captureCreationDeepLink(pendingDeepLinkUrl, intent, isFreshLaunch)
 
         setContent {
             var hasSelectedProfileThisSession by rememberSaveable { mutableStateOf(false) }
@@ -1005,13 +1005,8 @@ open class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        captureDeepLinkIntent(intent)
+        captureNewDeepLink(pendingDeepLinkUrl, intent)
         captureLaunchIntent(intent)
-    }
-
-    private fun captureDeepLinkIntent(intent: Intent?) {
-        val url = intent?.dataString?.trim()?.takeIf(String::isNotBlank) ?: return
-        pendingDeepLinkUrl.value = url
     }
 
     private fun captureLaunchIntent(intent: Intent?) {
