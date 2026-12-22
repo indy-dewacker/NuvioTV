@@ -167,6 +167,70 @@ class AniListWriteRulesTest {
         assertNull(plan(AniListWriteEvent.Unmarked(3), media()))
     }
 
+    private fun picked(status: AniListStatus) = AniListWriteEvent.StatusSet(status)
+
+    @Test
+    fun `completed sets progress to the known total`() {
+        assertEquals(
+            AniListPlannedWrite(12, AniListStatus.COMPLETED),
+            plan(picked(AniListStatus.COMPLETED), media(AniListStatus.CURRENT, progress = 5, episodes = 12))
+        )
+    }
+
+    @Test
+    fun `completed keeps the progress when the total is unknown`() {
+        assertEquals(
+            AniListPlannedWrite(5, AniListStatus.COMPLETED),
+            plan(picked(AniListStatus.COMPLETED), media(AniListStatus.CURRENT, progress = 5, episodes = null))
+        )
+    }
+
+    @Test
+    fun `completed gives a movie without a total progress one`() {
+        assertEquals(
+            AniListPlannedWrite(1, AniListStatus.COMPLETED),
+            plan(picked(AniListStatus.COMPLETED), media(episodes = null, format = "MOVIE"))
+        )
+    }
+
+    @Test
+    fun `watching, planning, paused and dropped keep the progress`() {
+        for (status in listOf(AniListStatus.CURRENT, AniListStatus.PLANNING, AniListStatus.PAUSED, AniListStatus.DROPPED)) {
+            assertEquals(
+                status.name,
+                AniListPlannedWrite(5, status),
+                plan(picked(status), media(AniListStatus.CURRENT, progress = 5, hasStartDate = false))
+            )
+        }
+    }
+
+    @Test
+    fun `a status on a title not on the list creates an entry at zero`() {
+        assertEquals(AniListPlannedWrite(0, AniListStatus.PLANNING), plan(picked(AniListStatus.PLANNING), media()))
+    }
+
+    @Test
+    fun `rewatching resets only a completed entry`() {
+        val rewatch = picked(AniListStatus.REPEATING)
+        assertEquals(
+            AniListPlannedWrite(0, AniListStatus.REPEATING),
+            plan(rewatch, media(AniListStatus.COMPLETED, progress = 12, episodes = 12))
+        )
+        for (status in AniListStatus.entries - AniListStatus.COMPLETED) {
+            assertNull(status.name, planAniListWrite(rewatch, media(status, progress = 3)))
+        }
+        assertNull(planAniListWrite(rewatch, media()))
+    }
+
+    @Test
+    fun `a removal deletes a listed entry only`() {
+        assertEquals(
+            AniListPlan.Delete(70L),
+            planAniListWrite(AniListWriteEvent.Removed, media(AniListStatus.CURRENT, progress = 5))
+        )
+        assertNull(planAniListWrite(AniListWriteEvent.Removed, media()))
+    }
+
     @Test
     fun `the entry key prefers the MAL id`() {
         assertEquals("mal:5114", aniListEntryKey(TrackingExternalIds(mal = 5114L, anilist = 5114L)))

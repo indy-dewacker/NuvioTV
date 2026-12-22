@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
 /** AniList account state per profile, driven by the test. */
 class FakeAniListAuth(private val activeProfileId: StateFlow<Int>) : AniListAuthRepository {
@@ -69,6 +70,9 @@ class FakeAniListApi : AniListApi {
     val saveFailures = ArrayDeque<Exception>()
     val lookupFailures = ArrayDeque<Exception>()
 
+    /** While true every lookup fails as with no network. */
+    var offline = false
+
     /** Runs between the lookup and the save, as a profile switch could. */
     var afterLookup: suspend () -> Unit = {}
 
@@ -98,6 +102,7 @@ class FakeAniListApi : AniListApi {
 
     override suspend fun mediaWithListEntry(token: String, key: AniListMediaKey): AniListMedia? {
         lookups += key
+        if (offline) throw AniListApiException.Network(IOException("offline"))
         lookupFailures.removeFirstOrNull()?.let { throw it }
         return media[key].also { afterLookup() }
     }
