@@ -64,7 +64,10 @@ internal fun AniListWatchEntry.afterWatched(episode: Int?): AniListWatchEntry = 
     } else {
         entry.copy(
             progress = maxOf(entry.progress, episode),
-            status = if (entry.status == AniListStatus.COMPLETED) entry.status else AniListStatus.CURRENT
+            status = when (entry.status) {
+                AniListStatus.COMPLETED, AniListStatus.REPEATING -> entry.status
+                else -> AniListStatus.CURRENT
+            }
         )
     }
 }
@@ -72,7 +75,10 @@ internal fun AniListWatchEntry.afterWatched(episode: Int?): AniListWatchEntry = 
 /** AniList keeps a counter, so unwatching episode N also unwatches every later one; null unwatches all. */
 internal fun AniListWatchEntry.afterUnmarked(episode: Int?): AniListWatchEntry = when {
     removed -> this
-    episode == null -> copy(progress = 0, status = AniListStatus.CURRENT)
+    episode == null -> copy(
+        progress = 0,
+        status = if (status == AniListStatus.REPEATING) status else AniListStatus.CURRENT
+    )
     else -> copy(
         progress = minOf(watchedCount, episode - 1).coerceAtLeast(0),
         status = if (status == AniListStatus.COMPLETED) AniListStatus.CURRENT else status
@@ -136,10 +142,16 @@ internal class AniListProgressProjection(
         .filter { !it.isMovie && it.watchedCount > 0 }
         .associate { entry -> entry.key to (1..entry.watchedCount).mapTo(linkedSetOf()) { SEASON to it } }
 
-    /** One seed per CURRENT entry with an episode left; the seed is the last watched episode, so Next Up offers `progress + 1`. */
+    /** Every id of each series being rewatched. */
+    val rewatchingSeriesIds: Set<String> = byKey.values
+        .filter { !it.isMovie && it.status == AniListStatus.REPEATING }
+        .flatMapTo(linkedSetOf()) { it.aliases }
+
+    /** One seed per CURRENT or REPEATING entry with an episode left; the seed is the last watched episode, so Next Up offers `progress + 1`. */
     val nextUpSeeds: List<WatchProgress> = byKey.values
         .filter { entry ->
-            !entry.isMovie && entry.status == AniListStatus.CURRENT &&
+            !entry.isMovie &&
+                (entry.status == AniListStatus.CURRENT || entry.status == AniListStatus.REPEATING) &&
                 (entry.episodes == null || entry.progress < entry.episodes)
         }
         .map { entry -> entry.completedRow(entry.progress.coerceAtLeast(0)) }

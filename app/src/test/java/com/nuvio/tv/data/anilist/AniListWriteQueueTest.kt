@@ -465,6 +465,20 @@ class AniListWriteQueueTest {
     }
 
     @Test
+    fun `a rewatch completion whose answer got lost is not counted again`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, episodes = 12, status = AniListStatus.REPEATING, progress = 11, repeat = 1)
+        api.lostAnswers.add(network())
+        val queue = queue()
+
+        queue.watch("mal:5114", 12)
+        queue.drain(1)
+
+        assertEquals(listOf<Int?>(2), api.repeats)
+        assertEquals(2, api.media.getValue(AniListMediaKey.Mal(5114L)).listEntry?.repeat)
+        assertEquals(0, queue.pendingCount.first())
+    }
+
+    @Test
     fun `offline, status, watch and status are sent in order`() = runTest(UnconfinedTestDispatcher()) {
         watching(5)
         val queue = queue()

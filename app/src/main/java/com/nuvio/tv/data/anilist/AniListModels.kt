@@ -34,6 +34,8 @@ data class AniListEntry(
     val hasStartDate: Boolean = false,
     val hasScore: Boolean = false,
     val hasCompletionDate: Boolean = false,
+    /** How often the title was rewatched to the end; read fresh for each write, so never cached. */
+    val repeat: Int = 0,
     /** A list cached by an older app version: score and dates are not known until the next refresh. */
     val detailsUnknown: Boolean = false
 )

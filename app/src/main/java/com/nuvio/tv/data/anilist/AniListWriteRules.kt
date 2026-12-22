@@ -28,8 +28,16 @@ sealed interface AniListWriteEvent {
     data object Removed : AniListWriteEvent
 }
 
-/** One absolute `saveEntry` write; [setStartDate] asks for a start date because the entry has none. */
-data class AniListPlannedWrite(val progress: Int, val status: AniListStatus, val setStartDate: Boolean = false)
+/**
+ * One absolute `saveEntry` write; [setStartDate] asks for a start date because the entry has none.
+ * [repeat] is the new rewatch count, null to leave it as it is.
+ */
+data class AniListPlannedWrite(
+    val progress: Int,
+    val status: AniListStatus,
+    val setStartDate: Boolean = false,
+    val repeat: Int? = null
+)
 
 /** What a write does: save an entry, or remove it from the list. */
 sealed interface AniListPlan {
@@ -55,9 +63,10 @@ fun aniListMediaKey(entryKey: String): AniListMediaKey? {
 /**
  * The single write [event] asks for on [media], or null when the list already says enough.
  *
- * Watches never move progress backwards and never touch a COMPLETED or REPEATING entry; an explicit
- * unmark is the one write allowed on a COMPLETED entry. A picked status writes no dates, and a removal
- * of a title that is not on the list is nothing to do.
+ * Watches never move progress backwards and never touch a COMPLETED entry; an explicit unmark is the
+ * one write allowed on it. A REPEATING entry stays REPEATING until its last episode, which completes it
+ * and counts the rewatch (ADR-20261222-0911); no write during a rewatch deletes it or sets a date. A
+ * picked status writes no dates, and a removal of a title that is not on the list is nothing to do.
  */
 fun planAniListWrite(event: AniListWriteEvent, media: AniListMedia): AniListPlan? {
     val entry = media.listEntry
@@ -65,7 +74,10 @@ fun planAniListWrite(event: AniListWriteEvent, media: AniListMedia): AniListPlan
     if (event is AniListWriteEvent.Unmarked) {
         if (entry == null) return null
         // Unmarking from the first episode on leaves nothing watched: the entry goes off the list.
-        if ((event.episode ?: 1) <= 1 && entry.listEntryId != null) return AniListPlan.Delete(entry.listEntryId)
+        // A rewatch keeps it, as it holds the finished first viewing.
+        if ((event.episode ?: 1) <= 1 && entry.listEntryId != null && entry.status != AniListStatus.REPEATING) {
+            return AniListPlan.Delete(entry.listEntryId)
+        }
     }
     return planSave(event, media)?.let(AniListPlan::Save)
 }
@@ -75,9 +87,8 @@ private fun planSave(event: AniListWriteEvent, media: AniListMedia): AniListPlan
     val needsStart = entry == null || !entry.hasStartDate
     return when (event) {
         is AniListWriteEvent.Watched -> {
-            if (entry != null && (entry.status == AniListStatus.COMPLETED || entry.status == AniListStatus.REPEATING)) {
-                return null
-            }
+            if (entry?.status == AniListStatus.COMPLETED) return null
+            if (entry?.status == AniListStatus.REPEATING) return planRewatch(event, entry, media)
             if (event.isMovie || media.format == MOVIE_FORMAT) {
                 return AniListPlannedWrite(media.episodes ?: 1, AniListStatus.COMPLETED, needsStart)
             }
@@ -93,13 +104,32 @@ private fun planSave(event: AniListWriteEvent, media: AniListMedia): AniListPlan
         }
         is AniListWriteEvent.Unmarked -> {
             if (entry == null) return null
-            val episode = event.episode ?: return AniListPlannedWrite(0, AniListStatus.PLANNING)
-            if (entry.progress >= episode) AniListPlannedWrite((episode - 1).coerceAtLeast(0), AniListStatus.CURRENT) else null
+            val rewatching = entry.status == AniListStatus.REPEATING
+            val episode = event.episode
+                ?: return AniListPlannedWrite(0, if (rewatching) AniListStatus.REPEATING else AniListStatus.PLANNING)
+            if (entry.progress < episode) return null
+            val status = if (rewatching) AniListStatus.REPEATING else AniListStatus.CURRENT
+            AniListPlannedWrite((episode - 1).coerceAtLeast(0), status)
         }
         is AniListWriteEvent.StatusSet -> planStatus(event.status, media)
         // A removal saves nothing: planAniListWrite turns it into a delete.
         AniListWriteEvent.Removed -> null
     }
+}
+
+/** A watch during a rewatch: the last episode, or the movie, completes the entry and counts it. */
+private fun planRewatch(
+    event: AniListWriteEvent.Watched,
+    entry: AniListEntry,
+    media: AniListMedia
+): AniListPlannedWrite? {
+    val completed = { total: Int -> AniListPlannedWrite(total, AniListStatus.COMPLETED, repeat = entry.repeat + 1) }
+    if (event.isMovie || media.format == MOVIE_FORMAT) return completed(media.episodes ?: 1)
+    val episode = event.episode ?: return null
+    if (entry.progress >= episode) return null
+    val total = media.episodes
+    return if (total != null && episode >= total) completed(total)
+    else AniListPlannedWrite(episode, AniListStatus.REPEATING)
 }
 
 private fun planStatus(status: AniListStatus, media: AniListMedia): AniListPlannedWrite? {

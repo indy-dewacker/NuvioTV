@@ -210,7 +210,8 @@ class AniListAuthRepositoryTest {
         override suspend fun mediaWithListEntry(token: String, key: AniListMediaKey) = error("unused")
         override suspend fun deleteEntry(token: String, listEntryId: Long) = error("unused")
         override suspend fun saveEntry(
-            token: String, mediaId: Long, progress: Int, status: AniListStatus, startedAt: AniListDate?
+            token: String, mediaId: Long, progress: Int, status: AniListStatus, startedAt: AniListDate?,
+            repeat: Int?
         ) =
             error("unused")
     }

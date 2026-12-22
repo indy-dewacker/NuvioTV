@@ -245,6 +245,9 @@ class HomeViewModel @Inject constructor(
 
     init {
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { observeAniListCompletions() }
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            observeAniListRewatches(watchedSeriesStateHolder, watchProgressRepository)
+        }
         // Accumulates individual watched status changes and flushes them as a single
         // update after 150ms of inactivity, preventing N separate recompositions.
         viewModelScope.launch {

@@ -105,6 +105,8 @@ class AniListTrackingProgressProvider(
     /** The list status per catalog item; empty until a list is cached, and it never blocks. */
     val listStatusLookup: Flow<ListStatusLookup> = projection.map { it.listStatusLookup }.loadOnStart()
 
+    override val rewatchingSeriesIds: Flow<Set<String>> = projection.map { it.rewatchingSeriesIds }.loadOnStart()
+
     override val watchedMovieIds: Flow<Set<String>> = projection.map { it.watchedMovieIds }.loadOnStart()
 
     override fun episodeProgress(contentId: String): Flow<Map<Pair<Int, Int>, WatchProgress>> =

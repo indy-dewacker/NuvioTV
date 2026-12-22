@@ -158,6 +158,25 @@ class WatchedSeriesStateHolder @Inject constructor(
         }
     }
 
+    /** Drops the badge and the deadline of [contentIds]; every other series keeps both. */
+    @Synchronized
+    fun remove(
+        contentIds: Set<String>,
+        profileId: Int = profileManager.activeProfileId.value
+    ) {
+        val ids = _fullyWatchedSeriesIds.value - contentIds
+        if (ids.size == _fullyWatchedSeriesIds.value.size) return
+        val updated = revalidateAfterMap - contentIds
+        _fullyWatchedSeriesIds.value = ids
+        revalidateAfterMap = updated
+        scope.launch {
+            store(profileId).edit { prefs ->
+                prefs[KEY] = ids
+                prefs[REVALIDATE_KEY] = gson.toJson(updated)
+            }
+        }
+    }
+
     /**
      * Returns true if the given series does not yet need re-validation.
      */

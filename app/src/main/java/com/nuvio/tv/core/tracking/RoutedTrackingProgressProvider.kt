@@ -41,6 +41,9 @@ class RoutedTrackingProgressProvider(
     override val nextUpSeeds: Flow<List<WatchProgress>>
         get() = aniList.nextUpSeeds.map { items -> items.filter { owns(it.contentId) } }
 
+    override val rewatchingSeriesIds: Flow<Set<String>>
+        get() = aniList.rewatchingSeriesIds.map { ids -> ids.filterTo(linkedSetOf()) { owns(it) } }
+
     override val watchedMovieIds: Flow<Set<String>>
         get() = aniList.watchedMovieIds.map { ids -> ids.filterTo(linkedSetOf()) { owns(it) } }
 
