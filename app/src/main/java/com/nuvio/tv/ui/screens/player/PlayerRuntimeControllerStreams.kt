@@ -1224,6 +1224,8 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     pendingAddonSubtitleTrackId = null
     pendingAudioSelectionAfterSubtitleRefresh = null
     attachedAddonSubtitleKeys = emptySet()
+    // An episode switch keeps the mpv player, so nothing else drops the outgoing episode's subtitle.
+    cancelPendingMpvAddonSubtitle()
 
     applySelectedStreamState(
         stream = stream,
@@ -1271,6 +1273,9 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
             currentStreamDescription = stream.description,
             audioTracks = emptyList(),
             subtitleTracks = emptyList(),
+            // Restoring the saved choice must not match the outgoing episode's add-on subtitles.
+            addonSubtitles = emptyList(),
+            selectedAddonSubtitle = null,
             selectedAudioTrackIndex = -1,
             selectedSubtitleTrackIndex = -1,
             chapters = emptyList(),
