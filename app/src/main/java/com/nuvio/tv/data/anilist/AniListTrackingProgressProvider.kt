@@ -70,9 +70,17 @@ class AniListTrackingProgressProvider(
                 .collectLatest { profileId -> followScope(profileId) }
         }
         scope.launch {
+            var previous = emptyList<AniListQueuedWrite>()
             writeQueue.pendingWrites.collect { pending ->
-                val ids = pending.mapTo(hashSetOf(), AniListQueuedWrite::submissionId)
-                held.update { current -> current.filterNot { it.submissionId in ids } + pending }
+                val replaced = replacedUnsent(previous, pending)
+                previous = pending
+                val replacedEntries = replaced.mapTo(hashSetOf()) { it.entry }
+                held.update { current ->
+                    current.filterNot { write ->
+                        write in replaced ||
+                            (write.isPick && write.submissionId !in submitting && write.entry in replacedEntries)
+                    }.mergedWith(pending)
+                }
             }
         }
     }
@@ -115,7 +123,7 @@ class AniListTrackingProgressProvider(
     /** Shows [event], picked for [contentId], at once; [pickSubmitted] follows when the queue has it. */
     internal fun showPick(userId: Long, contentId: String, event: AniListWriteEvent): AniListQueuedWrite? {
         val key = keyOf(contentId) ?: return null
-        val pick = AniListQueuedWrite(key, userId, event, UUID.randomUUID().toString())
+        val pick = AniListQueuedWrite(key, userId, event, PICK_ID_PREFIX + UUID.randomUUID())
         submitting += pick.submissionId
         held.update { it + pick }
         // An episode marked just before sits above the held writes, so the pick goes on top of it too.
@@ -126,9 +134,37 @@ class AniListTrackingProgressProvider(
         return pick
     }
 
-    internal fun pickSubmitted(pick: AniListQueuedWrite) {
+    /**
+     * The queue has [pick] now. While it lists a write for that entry, the queue's copy is the one
+     * shown, as the pick may have been replaced unsent. Otherwise AniList decided and the pick stays.
+     */
+    internal suspend fun pickSubmitted(pick: AniListQueuedWrite) {
         submitting -= pick.submissionId
+        val queued = writeQueue.pendingWrites.first().filter { it.entry == pick.entry }
+        if (queued.isNotEmpty()) held.update { current -> (current - pick).mergedWith(queued) }
     }
+
+    /** Writes that left the queue because a newer one for their entry took their place. */
+    private fun replacedUnsent(
+        previous: List<AniListQueuedWrite>,
+        pending: List<AniListQueuedWrite>
+    ): Set<AniListQueuedWrite> {
+        val previousIds = previous.mapTo(hashSetOf(), AniListQueuedWrite::submissionId)
+        val pendingIds = pending.mapTo(hashSetOf(), AniListQueuedWrite::submissionId)
+        val added = pending.filterNot { it.submissionId in previousIds }.mapTo(hashSetOf()) { it.entry }
+        return previous.filterTo(hashSetOf()) { it.submissionId !in pendingIds && it.entry in added }
+    }
+
+    private fun List<AniListQueuedWrite>.mergedWith(queued: List<AniListQueuedWrite>): List<AniListQueuedWrite> {
+        val ids = queued.mapTo(hashSetOf(), AniListQueuedWrite::submissionId)
+        return filterNot { it.submissionId in ids } + queued
+    }
+
+    private val AniListQueuedWrite.entry: Pair<Long, String>
+        get() = userId to entryKey
+
+    private val AniListQueuedWrite.isPick: Boolean
+        get() = submissionId.startsWith(PICK_ID_PREFIX)
 
     override suspend fun watchedShowEpisodes(): Map<String, Set<Pair<Int, Int>>> {
         refresh(TrackingRefreshIntent.AUTOMATIC)
@@ -276,5 +312,6 @@ class AniListTrackingProgressProvider(
     companion object {
         const val AUTOMATIC_INTERVAL_MS = 15L * 60 * 1_000
         const val ERROR_RETRY_MS = 60_000L
+        private const val PICK_ID_PREFIX = "pick:"
     }
 }

@@ -174,6 +174,50 @@ class AniListBookmarkTest {
     }
 
     @Test
+    fun `a pick the queue replaced unsent no longer shows its progress`() = runTest(UnconfinedTestDispatcher()) {
+        listOf(
+            CardListStatus.COMPLETED to CardListStatus.PAUSED,
+            CardListStatus.REWATCHING to CardListStatus.WATCHING
+        ).forEach { (replaced, latest) ->
+            val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+            fixture.load()
+
+            fixture.bookmark.setStatus("mal:52991", replaced, isMovie = false)
+            fixture.bookmark.setStatus("mal:52991", latest, isMovie = false)
+
+            assertEquals(latest, fixture.state("mal:52991")?.status)
+            assertEquals((1..5).map { 1 to it }.toSet(), fixture.watched("mal:52991"), "$replaced then $latest")
+        }
+    }
+
+    @Test
+    fun `a pick replaced while it is still being submitted stops showing once submit returns`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+            fixture.load()
+            val answer = CompletableDeferred<Unit>()
+            fixture.queue.answer = answer
+
+            fixture.bookmark.setStatus("mal:52991", CardListStatus.COMPLETED, isMovie = false)
+            fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+            answer.complete(Unit)
+
+            assertEquals((1..5).map { 1 to it }.toSet(), fixture.watched("mal:52991"))
+        }
+
+    @Test
+    fun `a confirmed pick keeps its progress under a later pick`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.COMPLETED, isMovie = false)
+        fixture.queue.answered()
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+
+        assertEquals(12, fixture.watched("mal:52991").size)
+    }
+
+    @Test
     fun `a confirmed pick holds until the next refresh`() = runTest(UnconfinedTestDispatcher()) {
         val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
         fixture.load()
@@ -398,7 +442,10 @@ class AniListBookmarkTest {
 
         fun enqueue(profileId: Int, entryKey: String, event: AniListWriteEvent): AniListQueuedWrite {
             val write = AniListQueuedWrite(entryKey, userIdOf(profileId), event, "s${ids++}")
-            queued.update { it + (profileId to it[profileId].orEmpty() + write) }
+            // One write per entry, as the real queue stores them.
+            queued.update { all ->
+                all + (profileId to all[profileId].orEmpty().filterNot { it.entryKey == entryKey } + write)
+            }
             return write
         }
 
