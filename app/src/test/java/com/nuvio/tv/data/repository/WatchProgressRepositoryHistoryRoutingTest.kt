@@ -13,15 +13,19 @@ import com.nuvio.tv.data.anilist.AniListAuthState
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.isAniListOwned
 import com.nuvio.tv.data.local.WatchProgressPreferences
+import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.domain.model.WatchProgress
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import java.io.IOException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -170,10 +174,65 @@ class WatchProgressRepositoryHistoryRoutingTest {
         assertEquals(1, harness.aniList.adds.size)
     }
 
+    @Test
+    fun `a mark whose local save fails reads back unwatched and sends nothing to AniList`() = runBlocking {
+        val marks = listOf<suspend (WatchProgressRepositoryImpl) -> Unit>(
+            { it.markAsCompleted(episode("mal:5114", 1, 3)) },
+            { it.markAsCompletedBatch(listOf(episode("mal:5114", 1, 3), episode("mal:5114", 1, 4))) }
+        )
+        for (failing in LocalStore.entries) for (mark in marks) {
+            val harness = Harness(failing = failing)
+            delay(500)
+
+            assertEquals("disk full", runCatching { mark(harness.repository) }.exceptionOrNull()?.message)
+
+            assertEquals(emptySet<Pair<Int, Int>>(), harness.watchedOnAniList())
+            assertEquals(0, harness.aniList.adds.size)
+        }
+    }
+
+    @Test
+    fun `an unmark whose local removal fails reads back watched and sends nothing to AniList`() = runBlocking {
+        val unmarks = listOf<suspend (WatchProgressRepositoryImpl) -> Unit>(
+            { it.removeFromHistory("mal:5114", "mal:5114:1:3", 1, 3) },
+            { it.removeFromHistoryBatch("mal:5114", null, listOf(Triple(1, 3, "mal:5114:1:3"))) }
+        )
+        for (failing in LocalStore.entries) for (unmark in unmarks) {
+            val harness = Harness(failing = failing)
+            harness.aniListProvider.watched.value = setOf(1 to 3)
+            delay(500)
+
+            assertEquals("disk full", runCatching { unmark(harness.repository) }.exceptionOrNull()?.message)
+
+            assertEquals(setOf(1 to 3), harness.watchedOnAniList())
+            assertEquals(0, harness.aniList.removals.size)
+        }
+    }
+
+    @Test
+    fun `when only the AniList send fails the marks and unmarks stand`() = runBlocking {
+        val harness = Harness(aniListFailure = IllegalStateException("offline"))
+        delay(500)
+
+        harness.repository.markAsCompleted(episode("mal:5114", 1, 3))
+        harness.repository.markAsCompletedBatch(listOf(episode("mal:5114", 1, 4), episode("mal:5114", 1, 5)))
+
+        assertEquals(setOf(1 to 3, 1 to 4, 1 to 5), harness.watchedOnAniList())
+        assertEquals(2, harness.aniList.adds.size)
+
+        harness.repository.removeFromHistory("mal:5114", "mal:5114:1:5", 1, 5)
+
+        assertEquals(setOf(1 to 3, 1 to 4), harness.watchedOnAniList())
+        assertEquals(1, harness.aniList.removals.size)
+    }
+
+    private enum class LocalStore { PROGRESS, WATCHED_ITEMS }
+
     private class Harness(
         connected: Boolean = true,
         registerAniListWriter: Boolean = true,
-        aniListFailure: Throwable? = null
+        aniListFailure: Throwable? = null,
+        failing: LocalStore? = null
     ) {
         val aniList = RecordingWriter(TrackingProviderId.ANILIST, aniListFailure)
         val repository: WatchProgressRepositoryImpl
@@ -186,12 +245,28 @@ class WatchProgressRepositoryHistoryRoutingTest {
             progressPreferences = mockk<WatchProgressPreferences>(relaxed = true)
             coEvery { progressPreferences.getAllRawEntries(any()) } returns emptyMap()
             every { progressPreferences.allProgress } returns flowOf(emptyList())
+            val watchedItems = mockk<WatchedItemsPreferences>(relaxed = true)
+            when (failing) {
+                LocalStore.PROGRESS -> {
+                    coEvery { progressPreferences.saveProgress(any(), any()) } throws IOException("disk full")
+                    coEvery { progressPreferences.saveProgressBatch(any(), any()) } throws IOException("disk full")
+                    coEvery { progressPreferences.removeProgress(any(), any(), any(), any()) } throws IOException("disk full")
+                    coEvery { progressPreferences.removeProgressBatch(any(), any(), any()) } throws IOException("disk full")
+                }
+                LocalStore.WATCHED_ITEMS -> {
+                    coEvery { watchedItems.markAsWatched(any(), any()) } throws IOException("disk full")
+                    coEvery { watchedItems.markAsWatchedBatch(any(), any()) } throws IOException("disk full")
+                    coEvery { watchedItems.unmarkAsWatched(any(), any(), any(), any()) } throws IOException("disk full")
+                    coEvery { watchedItems.unmarkAsWatchedBatch(any(), any(), any()) } throws IOException("disk full")
+                }
+                null -> Unit
+            }
             val writers = if (registerAniListWriter) setOf(aniList) else emptySet()
 
             repository = WatchProgressRepositoryImpl(
                 watchProgressPreferences = progressPreferences,
                 watchProgressSettingsDataStore = mockk(relaxed = true),
-                watchedItemsPreferences = mockk(relaxed = true),
+                watchedItemsPreferences = watchedItems,
                 metaRepository = mockk(relaxed = true),
                 profileManager = profileManager,
                 trackingProgressProviders = TrackingProgressProviderRegistry(setOf(aniListProvider)),
@@ -200,6 +275,12 @@ class WatchProgressRepositoryHistoryRoutingTest {
                 aniListOwnership = RuleOwnership(connected)
             )
         }
+
+        /** The episodes 1 to 5 of mal:5114 the repository reads back as watched. */
+        suspend fun watchedOnAniList(): Set<Pair<Int, Int>> = (1..5)
+            .filter { repository.isWatched("mal:5114", "mal:5114:1:$it", 1, it).first() }
+            .map { 1 to it }
+            .toSet()
     }
 
     private class RuleOwnership(connected: Boolean) : AniListOwnership {
@@ -218,11 +299,20 @@ class WatchProgressRepositoryHistoryRoutingTest {
         override val isAuthenticated = MutableStateFlow(true)
         val optimistic = mutableListOf<String>()
         val quietFlags = mutableListOf<Boolean>()
+        val watched = MutableStateFlow(emptySet<Pair<Int, Int>>())
 
         override fun applyOptimisticProgress(progress: WatchProgress, quiet: Boolean) {
             optimistic += progress.contentId
             quietFlags += quiet
+            watched.value += (progress.season ?: 0) to (progress.episode ?: 0)
         }
+
+        override fun applyOptimisticRemoval(contentId: String, season: Int?, episode: Int?) {
+            watched.value -= (season ?: 0) to (episode ?: 0)
+        }
+
+        override fun isWatched(contentId: String, videoId: String?, season: Int?, episode: Int?) =
+            watched.map { (season to episode) in it }
     }
 
     private class RecordingWriter(
