@@ -80,7 +80,7 @@ class SimklIdResolver @Inject constructor(
         idsCache[cacheKey]?.let { return it }
         if (clientId.isBlank()) return null
 
-        return try {
+        return attempt("resolveIds $source:$id", onFailure, null) {
             val redirect = resolveViaRedirect(source, id, contentTypeHint) ?: return null
 
             val detailsBody = httpGet("$baseUrl/${redirect.type}/${redirect.simklId}?extended=full&${commonParams()}") ?: return null
@@ -96,12 +96,6 @@ class SimklIdResolver @Inject constructor(
                 imdb = ids?.optString("imdb")?.takeIf { it.isNotBlank() },
                 tvdbSeason = details.optInt("season", -1).takeIf { it > 0 }
             ).also { idsCache[cacheKey] = it }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            onFailure()
-            Log.d(TAG, "resolveIds $source:$id failed: ${e.message}")
-            null
         }
     }
 
@@ -113,7 +107,7 @@ class SimklIdResolver @Inject constructor(
         episodeCache[simklId]?.let { return it }
         if (clientId.isBlank()) return emptyList()
 
-        return try {
+        return attempt("getEpisodeMapping $type:$simklId", onFailure, emptyList()) {
             val body = httpGet("$baseUrl/$type/episodes/$simklId?${commonParams()}") ?: return emptyList()
             val episodes = JSONArray(body)
             val mapping = mutableListOf<EpisodeMapping>()
@@ -128,12 +122,6 @@ class SimklIdResolver @Inject constructor(
                 }
             }
             mapping.also { episodeCache[simklId] = it }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            onFailure()
-            Log.d(TAG, "getEpisodeMapping $type:$simklId failed: ${e.message}")
-            emptyList()
         }
     }
 
@@ -186,7 +174,7 @@ class SimklIdResolver @Inject constructor(
             return seasons.firstOrNull { it.tvdbSeason == tvdbSeason }?.simklId
         }
 
-        return try {
+        return attempt("resolveSeasonSimklId anime:$parentSimklId season:$tvdbSeason", onFailure, null) {
             val body = httpGet(
                 "$baseUrl/$type/$parentSimklId?extended=full_anime_seasons&${commonParams()}"
             ) ?: return null
@@ -202,12 +190,6 @@ class SimklIdResolver @Inject constructor(
             }
             animeSeasonCache[cacheKey] = seasons
             seasons.firstOrNull { it.tvdbSeason == tvdbSeason }?.simklId
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            onFailure()
-            Log.d(TAG, "resolveSeasonSimklId anime:$parentSimklId season:$tvdbSeason failed: ${e.message}")
-            null
         }
     }
 
@@ -219,7 +201,7 @@ class SimklIdResolver @Inject constructor(
         val cacheKey = "simkl:$simklId"
         idsCache[cacheKey]?.let { return it }
 
-        return try {
+        return attempt("resolveIdsBySimklId $type:$simklId", onFailure, null) {
             val detailsBody = httpGet("$baseUrl/$type/$simklId?extended=full&${commonParams()}") ?: return null
             val details = JSONObject(detailsBody)
             val ids = details.optJSONObject("ids")
@@ -233,14 +215,20 @@ class SimklIdResolver @Inject constructor(
                 imdb = ids?.optString("imdb")?.takeIf { it.isNotBlank() },
                 tvdbSeason = details.optInt("season", -1).takeIf { it > 0 }
             ).also { idsCache[cacheKey] = it }
+        }
+    }
+
+    /** Runs [block]; a failure other than cancellation is logged, reported and answered with [fallback]. */
+    private inline fun <T> attempt(label: String, onFailure: () -> Unit, fallback: T, block: () -> T): T =
+        try {
+            block()
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             onFailure()
-            Log.d(TAG, "resolveIdsBySimklId $type:$simklId failed: ${e.message}")
-            null
+            Log.d(TAG, "$label failed: ${e.message}")
+            fallback
         }
-    }
 
     private suspend fun resolveViaRedirect(source: String, id: String, contentTypeHint: String? = null): RedirectResult? {
         return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {

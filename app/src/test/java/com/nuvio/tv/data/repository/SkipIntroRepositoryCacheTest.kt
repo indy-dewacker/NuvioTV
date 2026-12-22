@@ -8,6 +8,7 @@ import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import io.mockk.every
 import io.mockk.mockk
+import java.net.SocketTimeoutException
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
@@ -21,7 +22,6 @@ import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
-import okhttp3.mockwebserver.SocketPolicy
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -102,7 +102,8 @@ class SkipIntroRepositoryCacheTest {
 
     private fun json(body: String) = MockResponse().setBody(body)
     private fun status(code: Int) = MockResponse().setResponseCode(code)
-    private fun timeout() = MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE)
+    /** The client throws the timeout itself on this answer, so no test depends on real waiting. */
+    private fun timeout() = MockResponse().setHeader(TIMEOUT_HEADER, "1")
     private fun introDbWithoutSegments() { routes[INTRODB] = { json("{}") } }
     private fun aniSkipOpening() {
         routes[ANISKIP] = {
@@ -121,7 +122,16 @@ class SkipIntroRepositoryCacheTest {
     }
 
     private fun repository(introDbConfigured: Boolean = true): SkipIntroRepository {
-        val client = OkHttpClient.Builder().readTimeout(400, TimeUnit.MILLISECONDS).build()
+        val client = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                chain.proceed(chain.request()).also {
+                    if (it.header(TIMEOUT_HEADER) != null) {
+                        it.close()
+                        throw SocketTimeoutException("simulated")
+                    }
+                }
+            }
+            .build()
         val retrofit = Retrofit.Builder()
             .baseUrl(server.url("/"))
             .client(client)
@@ -463,6 +473,7 @@ class SkipIntroRepositoryCacheTest {
     }
 
     private companion object {
+        const val TIMEOUT_HEADER = "X-Test-Timeout"
         const val INTRODB = "introdb"
         const val ANISKIP = "aniskip"
         const val SHOWS = "animeskip shows"
