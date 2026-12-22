@@ -231,8 +231,7 @@ class ExternalPlaybackTrackerLateResultTest {
         finish(position(1_300_000, duration = 1_440_000))
 
         assertEquals(listOf(Saved("mal:1:1", 1_300_000, 1_440_000, true)), saved)
-        assertEquals(listOf(TrackingScrobbleAction.START, TrackingScrobbleAction.STOP), scrobbles.map { it.first })
-        assertEquals(0.0, scrobbles.first().second.progressPercent, 0.0)
+        assertStartThenStopAt(90.28)
     }
 
     @Test
@@ -247,6 +246,7 @@ class ExternalPlaybackTrackerLateResultTest {
         finish(completion(600_000, duration = 1_440_000))
 
         assertEquals(listOf(Saved("mal:1:1", 600_000, 1_440_000, true)), saved)
+        assertStartThenStopAt(100.0)
     }
 
     @Test
@@ -275,6 +275,7 @@ class ExternalPlaybackTrackerLateResultTest {
         finish(position(1_300_000))
 
         assertEquals(listOf(Saved("mal:1:1", 1_300_000, 1_440_000, true)), saved)
+        assertStartThenStopAt(90.28)
     }
 
     @Test
@@ -291,6 +292,12 @@ class ExternalPlaybackTrackerLateResultTest {
         assertTrue(preferences.all.isEmpty())
         assertEquals(emptyList<Saved>(), saved)
         assertEquals(emptyList<TrackingScrobbleAction>(), scrobbles.map { it.first })
+    }
+
+    private fun assertStartThenStopAt(percent: Double) {
+        assertEquals(listOf(TrackingScrobbleAction.START, TrackingScrobbleAction.STOP), scrobbles.map { it.first })
+        assertEquals(0.0, scrobbles.first().second.progressPercent, 0.0)
+        assertEquals(percent, scrobbles.last().second.progressPercent, 0.01)
     }
 
     /** Plays [titleA] from the start until the player returns [result]. */
