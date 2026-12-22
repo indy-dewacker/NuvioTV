@@ -23,6 +23,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -1206,6 +1207,16 @@ private fun PlaybackNavHost(
                     )
                 }
             )
+        }
+
+        // A restored back stack can still hold the removed Library destination; without it Navigation throws.
+        composable("library") {
+            LaunchedEffect(Unit) {
+                navController.navigate(Screen.Home.route) {
+                    popUpTo("library") { inclusive = true }
+                    launchSingleTop = true
+                }
+            }
         }
 
         rootComposable(Screen.Settings.route) {

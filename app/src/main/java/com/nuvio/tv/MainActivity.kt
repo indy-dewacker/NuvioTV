@@ -869,17 +869,10 @@ open class MainActivity : ComponentActivity() {
                     }
 
                     val rootRoutes = remember(discoverLocation, hideCalendar) {
-                        buildSet {
-                            add(Screen.Home.route)
-                            add(Screen.Search.route)
-                            if (!hideCalendar) {
-                                add(Screen.Calendar.route)
-                            }
-                            add(Screen.Settings.route)
-                            if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
-                                add(Screen.Discover.route)
-                            }
-                        }
+                        sidebarRoutes(
+                            showDiscover = discoverLocation == DiscoverLocation.IN_SIDEBAR,
+                            showCalendar = !hideCalendar
+                        ).toSet()
                     }
 
                     val strNavHome = stringResource(R.string.nav_home)
