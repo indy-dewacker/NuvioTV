@@ -147,7 +147,7 @@ class HomePosterWatchedTest {
             addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
-            libraryRepository = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true),
             metaRepository = mockk(relaxed = true),
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),

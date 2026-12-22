@@ -1,0 +1,9 @@
+# Android TV screens, no URLs: captured with adb screencap on a 1920x1080 emulator.
+# Path: Home, long-press a mal: card (menu), then the bookmark button (picker).
+@1920x1080 home-menu-unlisted home-menu-unlisted.png
+@1920x1080 home-menu-watching home-menu-watching.png
+@1920x1080 home-menu-no-bookmark home-menu-no-bookmark.png
+@1920x1080 picker-unlisted picker-unlisted.png
+@1920x1080 picker-watching picker-watching.png
+@1920x1080 picker-completed picker-completed.png
+@1920x1080 picker-remove-confirm picker-remove-confirm.png

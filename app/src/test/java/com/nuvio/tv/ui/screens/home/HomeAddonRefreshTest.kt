@@ -125,7 +125,7 @@ class HomeAddonRefreshTest {
             addonRefreshSignal = signal,
             catalogRepository = catalogRepository,
             watchProgressRepository = mockk(relaxed = true),
-            libraryRepository = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true),
             metaRepository = mockk(relaxed = true),
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),
