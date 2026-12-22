@@ -529,7 +529,6 @@ internal class ParallelRangeDataSource(
         val requestUri: Uri,
         val startPosition: Long,
         val resolvedUri: Uri?,
-        val openLength: Long,
         val totalFileLength: Long,
         val bootstrapData: ByteArray,
         val bootstrapSize: Int,
@@ -614,7 +613,7 @@ internal class ParallelRangeDataSource(
 
         if (isReopen) {
             position = dataSpec.position
-            bytesRemaining = (totalFileLength - position).coerceAtLeast(0L)
+            bytesRemaining = lengthForOpen(dataSpec, totalFileLength)
             bootstrapPrefetchDeferred = true
             Log.d(TAG, "Reusing active ParallelRangeDataSource for reopen at $position, file=${totalFileLength / 1024 / 1024}MB")
             return bytesRemaining
@@ -645,12 +644,7 @@ internal class ParallelRangeDataSource(
             resolvedUri = attachedSession.resolvedUri
             onResolvedUri(resolvedUri)
             totalFileLength = warmLength
-            val remaining = (totalFileLength - position).coerceAtLeast(0L)
-            bytesRemaining = if (dataSpec.length != C.LENGTH_UNSET.toLong()) {
-                minOf(dataSpec.length, remaining)
-            } else {
-                remaining
-            }
+            bytesRemaining = lengthForOpen(dataSpec, totalFileLength)
             bootstrapPrefetchDeferred = true
 
             val cachedTail = PrefetchWindowStore.peekTail(dataSpec.uri, position)
@@ -678,7 +672,7 @@ internal class ParallelRangeDataSource(
             resolvedUri = cached.resolvedUri
             onResolvedUri(resolvedUri)
             totalFileLength = cached.totalFileLength
-            bytesRemaining = cached.openLength
+            bytesRemaining = lengthForOpen(dataSpec, totalFileLength)
             bootstrapChunk = DownloadedChunk(PooledBuffer(null, ByteBuffer.wrap(cached.bootstrapData)), cached.bootstrapSize)
             bootstrapStartPosition = cached.startPosition
             bootstrapPrefetchDeferred = true
@@ -690,7 +684,7 @@ internal class ParallelRangeDataSource(
                 "Reusing bootstrap window for immediate reopen at ${cached.startPosition}, " +
                     "file=${totalFileLength / 1024 / 1024}MB, resolved=${resolvedUri?.host}"
             )
-            return cached.openLength
+            return bytesRemaining
         }
 
         val probeSource: OkHttpDataSource = upstreamFactory.createDataSource()
@@ -700,7 +694,8 @@ internal class ParallelRangeDataSource(
         var diagProbeOpenMs = -1L
         var diagBootstrapMs = -1L
 
-        var openLength: Long
+        val openLength: Long
+        val probeTotal: Long
         val boundedProbeLength = if (dataSpec.length != C.LENGTH_UNSET.toLong()) {
             minOf(dataSpec.length, BOOTSTRAP_READ_BYTES)
         } else {
@@ -711,17 +706,12 @@ internal class ParallelRangeDataSource(
             diagProbeOpenMs = SystemClock.uptimeMillis() - diagOpenStartMs
             resolvedUri = probeSource.uri
             onResolvedUri(resolvedUri)
-            val probeTotal = parseContentRangeTotal(probeSource.responseHeaders)
+            probeTotal = parseContentRangeTotal(probeSource.responseHeaders)
             if (probeTotal != C.LENGTH_UNSET.toLong()) {
-                val remaining = (probeTotal - dataSpec.position).coerceAtLeast(0L)
-                openLength = if (dataSpec.length != C.LENGTH_UNSET.toLong()) {
-                    minOf(dataSpec.length, remaining)
-                } else {
-                    remaining
-                }
+                openLength = lengthForOpen(dataSpec, probeTotal)
             } else {
 
-                Log.w(TAG, "Bounded probe got no Content-Range; reopening unbounded")
+                Log.w(TAG, "Bounded probe got no Content-Range total; reopening with the requested length")
                 try { probeSource.close() } catch (_: Exception) {}
                 openLength = probeSource.open(dataSpec)
                 diagProbeOpenMs = SystemClock.uptimeMillis() - diagOpenStartMs
@@ -737,9 +727,17 @@ internal class ParallelRangeDataSource(
         val acceptsRanges = acceptRangesHeader?.any { it.contains("bytes") } == true ||
                 contentRangeHeader?.isNotEmpty() == true
 
-        if (openLength == C.LENGTH_UNSET.toLong() || !acceptsRanges) {
+        // The end of a limited request says nothing about the end of the file. Serve it over one
+        // connection and leave the session's length for the next open to find out.
+        val fileLengthUnknown = probeTotal == C.LENGTH_UNSET.toLong() && dataSpec.length != C.LENGTH_UNSET.toLong()
 
-            Log.w(TAG, "Falling back to single connection (length=${openLength}, acceptsRanges=$acceptsRanges)")
+        if (openLength == C.LENGTH_UNSET.toLong() || !acceptsRanges || fileLengthUnknown) {
+
+            Log.w(
+                TAG,
+                "Falling back to single connection (length=${openLength}, acceptsRanges=$acceptsRanges, " +
+                    "fileLengthUnknown=$fileLengthUnknown)"
+            )
             fallbackSource = probeSource
 
             totalFileLength = if (openLength != C.LENGTH_UNSET.toLong()) {
@@ -751,7 +749,7 @@ internal class ParallelRangeDataSource(
             return openLength
         }
 
-        totalFileLength = position + openLength
+        totalFileLength = if (probeTotal != C.LENGTH_UNSET.toLong()) probeTotal else position + openLength
         bytesRemaining = openLength
 
         attachedSession.resolvedUri = resolvedUri
@@ -776,7 +774,6 @@ internal class ParallelRangeDataSource(
                         requestUri = dataSpec.uri,
                         startPosition = dataSpec.position,
                         resolvedUri = resolvedUri,
-                        openLength = openLength,
                         totalFileLength = totalFileLength,
                         bootstrapData = chunk.buffer.byteBuffer.array(),
                         bootstrapSize = chunk.size,
@@ -805,6 +802,12 @@ internal class ParallelRangeDataSource(
         }
 
         return openLength
+    }
+
+    /** What an open returns: the requested length, or what is left of the file when that is less. */
+    private fun lengthForOpen(dataSpec: DataSpec, fileLength: Long): Long {
+        val remaining = (fileLength - dataSpec.position).coerceAtLeast(0L)
+        return if (dataSpec.length != C.LENGTH_UNSET.toLong()) minOf(dataSpec.length, remaining) else remaining
     }
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
@@ -1127,9 +1130,10 @@ internal class ParallelRangeDataSource(
         val maxAhead = session?.currentAllowedDepth(effectivePrefetchDepth)?.coerceAtMost(earnedAhead)
             ?: earnedAhead
 
+        val openEnd = position + bytesRemaining
         for (i in 0 until maxAhead) {
             val ci = currentChunkIdx + i
-            if (totalFileLength != C.LENGTH_UNSET.toLong() && ci * chunkSize >= totalFileLength) break
+            if (ci * chunkSize >= openEnd) break
             ensureChunkScheduled(ci)
         }
     }
