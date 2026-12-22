@@ -109,15 +109,23 @@ class AniListTrackingWritersTest {
     }
 
     @Test
-    fun `a watch of a completed or repeating entry writes nothing`() = runTest(UnconfinedTestDispatcher()) {
-        for (status in listOf(AniListStatus.COMPLETED, AniListStatus.REPEATING)) {
-            api.anime(5114L, status = status, progress = 64)
+    fun `a watch of a completed entry writes nothing`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, status = AniListStatus.COMPLETED, progress = 64)
 
-            writer().watch(episode(5114L, 13))
-        }
+        writer().watch(episode(5114L, 13))
 
-        assertEquals(2, api.lookups.size)
+        assertEquals(1, api.lookups.size)
         assertEquals(emptyList<SavedEntry>(), api.saves)
+    }
+
+    @Test
+    fun `marking the season of a rewatch completes it and counts it once`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, episodes = 12, status = AniListStatus.REPEATING, progress = 0)
+
+        writer().addToHistory(1, (1..12).map { TrackingHistoryItem(episode(5114L, it)) })
+
+        assertEquals(listOf(saved(12, AniListStatus.COMPLETED)), api.saves)
+        assertEquals(listOf<Int?>(1), api.repeats)
     }
 
     @Test

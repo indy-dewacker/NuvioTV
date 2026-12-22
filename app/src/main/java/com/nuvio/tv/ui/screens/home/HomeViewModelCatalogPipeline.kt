@@ -25,6 +25,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -963,11 +964,14 @@ internal fun HomeViewModel.reconcilePosterStatusObserversPipeline(rows: List<Cat
                     // AniList, not the local watched items, is the source of the series it owns
                     // (ADR-0001), and it adds no watched items for them.
                     val aniListCompleted = watchProgressRepository.aniListCompletedSeries(seriesContentIds)
+                    // The local items still hold the first viewing of a title being rewatched.
+                    val aniListRewatching =
+                        watchProgressRepository.observeAniListRewatchingSeries().firstOrNull().orEmpty()
                     reconcileFullyWatchedFromLocalItems(
-                        fullyWatched = fullyWatched,
+                        fullyWatched = fullyWatched - aniListRewatching,
                         watchedItems = watchedItems,
-                        seriesContentIds = seriesContentIds - aniListCompleted
-                    )
+                        seriesContentIds = seriesContentIds - aniListCompleted - aniListRewatching
+                    ) - aniListRewatching
                 }
                 val seriesStatus = buildMap {
                     allSeriesItemsByKey.forEach { (statusKey, contentId) ->

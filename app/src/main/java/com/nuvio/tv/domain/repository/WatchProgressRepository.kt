@@ -122,6 +122,9 @@ interface WatchProgressRepository {
      */
     fun observeAniListCompletedSeries(): Flow<Set<String>> = flowOf(emptySet())
 
+    /** Every id of each series AniList reports being rewatched, while it owns anime reads. */
+    fun observeAniListRewatchingSeries(): Flow<Set<String>> = flowOf(emptySet())
+
     fun isWatchedByVideoId(videoId: String, episode: Int): Boolean? = null
 
     /**

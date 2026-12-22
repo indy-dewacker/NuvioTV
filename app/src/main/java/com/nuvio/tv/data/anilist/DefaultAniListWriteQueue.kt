@@ -134,7 +134,8 @@ class DefaultAniListWriteQueue(
             when (plan) {
                 is AniListPlan.Save -> api.saveEntry(
                     scope.accessToken, media.id, plan.write.progress, plan.write.status,
-                    startedAt = if (plan.write.setStartDate) today() else null
+                    startedAt = if (plan.write.setStartDate) today() else null,
+                    repeat = plan.write.repeat
                 )
                 is AniListPlan.Delete -> api.deleteEntry(scope.accessToken, plan.listEntryId)
             }

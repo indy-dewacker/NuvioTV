@@ -11,13 +11,14 @@ class AniListWriteRulesTest {
         progress: Int = 0,
         episodes: Int? = 64,
         format: String? = "TV",
-        hasStartDate: Boolean = true
+        hasStartDate: Boolean = true,
+        repeat: Int = 0
     ) = AniListMedia(
         id = 7L,
         idMal = 5114L,
         episodes = episodes,
         format = format,
-        listEntry = status?.let { AniListEntry(7L, 5114L, it, progress, episodes, format, null, listEntryId = 70L, hasStartDate = hasStartDate) }
+        listEntry = status?.let { AniListEntry(7L, 5114L, it, progress, episodes, format, null, listEntryId = 70L, hasStartDate = hasStartDate, repeat = repeat) }
     )
 
     private fun plan(event: AniListWriteEvent, media: AniListMedia) =
@@ -103,12 +104,52 @@ class AniListWriteRulesTest {
     }
 
     @Test
-    fun `no watch touches a completed or repeating entry`() {
-        for (status in listOf(AniListStatus.COMPLETED, AniListStatus.REPEATING)) {
-            assertNull(status.name, plan(watched(65), media(status, progress = 3)))
-            assertNull(status.name, plan(watched(null, isMovie = true), media(status, progress = 1)))
-            assertNull(status.name, plan(watched(1), media(status, progress = 1, format = "MOVIE")))
-        }
+    fun `no watch touches a completed entry`() {
+        assertNull(plan(watched(65), media(AniListStatus.COMPLETED, progress = 3)))
+        assertNull(plan(watched(null, isMovie = true), media(AniListStatus.COMPLETED, progress = 1)))
+        assertNull(plan(watched(1), media(AniListStatus.COMPLETED, progress = 1, format = "MOVIE")))
+    }
+
+    private fun rewatching(progress: Int, episodes: Int? = 12, repeat: Int = 0, format: String = "TV") =
+        media(AniListStatus.REPEATING, progress, episodes, format, hasStartDate = false, repeat = repeat)
+
+    @Test
+    fun `a rewatch watch raises the progress and stays rewatching without a date or count`() {
+        assertEquals(AniListPlannedWrite(1, AniListStatus.REPEATING), plan(watched(1), rewatching(0)))
+    }
+
+    @Test
+    fun `the last episode of a rewatch completes the entry and counts it`() {
+        assertEquals(
+            AniListPlannedWrite(12, AniListStatus.COMPLETED, repeat = 2),
+            plan(watched(12), rewatching(11, repeat = 1))
+        )
+    }
+
+    @Test
+    fun `a rewatch watch at or below the progress writes nothing`() {
+        assertNull(plan(watched(3), rewatching(5)))
+        assertNull(plan(watched(5), rewatching(5)))
+    }
+
+    @Test
+    fun `a rewatch with an unknown total stays rewatching`() {
+        assertEquals(AniListPlannedWrite(500, AniListStatus.REPEATING), plan(watched(500), rewatching(3, episodes = null)))
+    }
+
+    @Test
+    fun `watching a rewatching movie completes it and counts it`() {
+        assertEquals(
+            AniListPlannedWrite(1, AniListStatus.COMPLETED, repeat = 1),
+            plan(watched(null, isMovie = true), rewatching(0, episodes = 1, format = "MOVIE"))
+        )
+    }
+
+    @Test
+    fun `an unmark during a rewatch lowers the progress and never deletes`() {
+        assertEquals(AniListPlannedWrite(3, AniListStatus.REPEATING), plan(AniListWriteEvent.Unmarked(4), rewatching(5)))
+        assertEquals(AniListPlannedWrite(0, AniListStatus.REPEATING), plan(AniListWriteEvent.Unmarked(1), rewatching(5)))
+        assertEquals(AniListPlannedWrite(0, AniListStatus.REPEATING), plan(AniListWriteEvent.Unmarked(null), rewatching(5)))
     }
 
     @Test

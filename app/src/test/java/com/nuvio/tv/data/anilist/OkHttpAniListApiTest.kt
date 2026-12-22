@@ -144,10 +144,28 @@ class OkHttpAniListApiTest {
 
         assertEquals(AniListEntry(5114, 5114, AniListStatus.CURRENT, 13, 64, "TV", 1700000100L), saved)
         val body = server.takeRequest().jsonBody()
-        assertTrue(body.query().contains("SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, startedAt: \$startedAt)"))
+        assertTrue(body.query().contains("SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, startedAt: \$startedAt, repeat: \$repeat)"))
         assertEquals("5114", body.variable("mediaId").content)
         assertEquals("13", body.variable("progress").content)
         assertEquals("CURRENT", body.variable("status").content)
+        assertTrue("repeat" !in body.getValue("variables").jsonObject)
+    }
+
+    @Test
+    fun `saveEntry sends the rewatch count and the entry's count is read back`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"SaveMediaListEntry":{"status":"COMPLETED","progress":12,"repeat":2,
+                   "media":{"id":21,"idMal":21,"episodes":12,"format":"TV"}}}}"""
+            )
+        )
+
+        val saved = api.saveEntry("tok", mediaId = 21, progress = 12, status = AniListStatus.COMPLETED, repeat = 2)
+
+        assertEquals(2, saved.repeat)
+        val body = server.takeRequest().jsonBody()
+        assertEquals("2", body.variable("repeat").content)
+        assertTrue(body.query().contains("completedAt { year } repeat"))
     }
 
     @Test

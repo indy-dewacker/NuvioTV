@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.anilist
 
+import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.core.tracking.TrackingProviderId
@@ -312,6 +313,39 @@ class AniListTrackingProgressProviderTest {
     }
 
     @Test
+    fun `a watch during a rewatch keeps rewatching and shows the episode`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(status = AniListStatus.REPEATING, progress = 0, episodes = 12)))
+        fixture.load()
+
+        fixture.provider.applyOptimisticProgress(episodeRow("mal:5114", 1), quiet = false)
+
+        assertEquals(CardListStatus.REWATCHING, fixture.provider.listStatusLookup.first().statusOf("mal:5114"))
+        assertTrue(fixture.provider.isWatched("mal:5114", null, 1, 1).first())
+        fixture.provider.applyOptimisticRemoval("mal:5114", null, null)
+        assertEquals(CardListStatus.REWATCHING, fixture.provider.listStatusLookup.first().statusOf("mal:5114"))
+    }
+
+    @Test
+    fun `a rewatching title offers the episode after its progress`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(
+            this,
+            listOf(
+                entry(mediaId = 1, idMal = 5114, status = AniListStatus.REPEATING, progress = 3, episodes = 12),
+                entry(mediaId = 2, idMal = 21, status = AniListStatus.REPEATING, progress = 0, episodes = 12)
+            )
+        )
+        fixture.load()
+
+        val next = fixture.provider.nextUpSeeds.first().associate { it.contentId to it.nextEpisode() }
+
+        assertEquals(mapOf<String, Int?>("mal:5114" to 4, "mal:21" to 1), next)
+        assertEquals(
+            setOf("mal:5114", "anilist:1", "mal:21", "anilist:2"),
+            fixture.provider.rewatchingSeriesIds.first()
+        )
+    }
+
+    @Test
     fun `optimistic removal of episode 8 holds until the next refresh`() = runTest(UnconfinedTestDispatcher()) {
         val fixture = Fixture(this, listOf(entry(idMal = 5114, progress = 12, episodes = 64)))
         fixture.load()
@@ -424,7 +458,8 @@ class AniListTrackingProgressProviderTest {
         override suspend fun mediaWithListEntry(token: String, key: AniListMediaKey) = error("unused")
         override suspend fun deleteEntry(token: String, listEntryId: Long) = error("unused")
         override suspend fun saveEntry(
-            token: String, mediaId: Long, progress: Int, status: AniListStatus, startedAt: AniListDate?
+            token: String, mediaId: Long, progress: Int, status: AniListStatus, startedAt: AniListDate?,
+            repeat: Int?
         ) =
             error("unused")
     }

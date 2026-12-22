@@ -66,6 +66,10 @@ class FakeAniListApi : AniListApi {
     val saves = mutableListOf<SavedEntry>()
     /** The start date each save asked for, in step with [saves]. */
     val startDates = mutableListOf<AniListDate?>()
+    /** The rewatch count each save asked for, in step with [saves]. */
+    val repeats = mutableListOf<Int?>()
+    /** Failures for saves AniList applies but whose answer never arrives. */
+    val lostAnswers = ArrayDeque<Exception>()
     val deletes = mutableListOf<Long>()
     val saveFailures = ArrayDeque<Exception>()
     val lookupFailures = ArrayDeque<Exception>()
@@ -85,14 +89,15 @@ class FakeAniListApi : AniListApi {
         format: String? = "TV",
         status: AniListStatus? = null,
         progress: Int = 0,
-        hasStartDate: Boolean = true
+        hasStartDate: Boolean = true,
+        repeat: Int = 0
     ) {
         media[AniListMediaKey.Mal(idMal)] = AniListMedia(
             id = mediaId,
             idMal = idMal,
             episodes = episodes,
             format = format,
-            listEntry = status?.let { AniListEntry(mediaId, idMal, it, progress, episodes, format, null, listEntryId = mediaId + 1, hasStartDate = hasStartDate) }
+            listEntry = status?.let { AniListEntry(mediaId, idMal, it, progress, episodes, format, null, listEntryId = mediaId + 1, hasStartDate = hasStartDate, repeat = repeat) }
         )
     }
 
@@ -119,15 +124,19 @@ class FakeAniListApi : AniListApi {
         mediaId: Long,
         progress: Int,
         status: AniListStatus,
-        startedAt: AniListDate?
+        startedAt: AniListDate?,
+        repeat: Int?
     ): AniListEntry {
         saveFailures.removeFirstOrNull()?.let { throw it }
         saves += SavedEntry(token, mediaId, progress, status)
         startDates += startedAt
+        repeats += repeat
         // Keep the list in step, as AniList would.
         media.entries.firstOrNull { it.value.id == mediaId }?.let { (key, current) ->
-            val entry = AniListEntry(mediaId, current.idMal, status, progress, current.episodes, current.format, null, mediaId + 1, hasStartDate = true)
+            val entry = AniListEntry(mediaId, current.idMal, status, progress, current.episodes, current.format, null, mediaId + 1, hasStartDate = true,
+                repeat = repeat ?: current.listEntry?.repeat ?: 0)
             media[key] = current.copy(listEntry = entry)
+            lostAnswers.removeFirstOrNull()?.let { throw it }
             return entry
         }
         return AniListEntry(mediaId, null, status, progress, null, null, null)

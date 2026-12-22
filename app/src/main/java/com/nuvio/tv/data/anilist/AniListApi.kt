@@ -30,7 +30,9 @@ interface AniListApi {
         mediaId: Long,
         progress: Int,
         status: AniListStatus,
-        startedAt: AniListDate? = null
+        startedAt: AniListDate? = null,
+        /** The rewatch count; null leaves it as it is. */
+        repeat: Int? = null
     ): AniListEntry
 
     /** Removes the list entry [listEntryId] from the user's list. */
@@ -95,12 +97,14 @@ class OkHttpAniListApi(
         mediaId: Long,
         progress: Int,
         status: AniListStatus,
-        startedAt: AniListDate?
+        startedAt: AniListDate?,
+        repeat: Int?
     ): AniListEntry {
         val variables = buildJsonObject {
             put("mediaId", mediaId)
             put("progress", progress)
             put("status", status.name)
+            if (repeat != null) put("repeat", repeat)
             if (startedAt != null) {
                 put("startedAt", buildJsonObject {
                     put("year", startedAt.year)
@@ -246,7 +250,8 @@ class OkHttpAniListApi(
             hasStartDate = entry.objectOrNull("startedAt")?.int("year") != null,
             // 0 is AniList's "no score" in every score format.
             hasScore = ((entry["score"] as? JsonPrimitive)?.doubleOrNull ?: 0.0) > 0.0,
-            hasCompletionDate = entry.objectOrNull("completedAt")?.int("year") != null
+            hasCompletionDate = entry.objectOrNull("completedAt")?.int("year") != null,
+            repeat = entry.int("repeat") ?: 0
         )
     }
 
@@ -257,7 +262,7 @@ class OkHttpAniListApi(
         const val INVALID_TOKEN_MESSAGE = "Invalid token"
         const val NOT_FOUND_MESSAGE = "Not Found."
         const val MEDIA_FIELDS = "id idMal episodes format"
-        const val ENTRY_FIELDS = "id status progress updatedAt score startedAt { year } completedAt { year }"
+        const val ENTRY_FIELDS = "id status progress updatedAt score startedAt { year } completedAt { year } repeat"
         const val VIEWER_QUERY = "query { Viewer { id name } }"
         const val LIST_COLLECTION_QUERY =
             "query (\$userId: Int) { MediaListCollection(userId: \$userId, type: ANIME) " +
@@ -275,9 +280,10 @@ class OkHttpAniListApi(
                 "firstAiring: airingSchedule(perPage: 5) { nodes { episode airingAt } } " +
                 "airingSchedule(notYetAired: true, perPage: 25) { nodes { episode airingAt } } } } } } }"
         const val SAVE_ENTRY_MUTATION =
-            "mutation (\$mediaId: Int, \$progress: Int, \$status: MediaListStatus, \$startedAt: FuzzyDateInput) " +
+            "mutation (\$mediaId: Int, \$progress: Int, \$status: MediaListStatus, \$startedAt: FuzzyDateInput, " +
+                "\$repeat: Int) " +
                 "{ SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, " +
-                "startedAt: \$startedAt) { $ENTRY_FIELDS media { $MEDIA_FIELDS } } }"
+                "startedAt: \$startedAt, repeat: \$repeat) { $ENTRY_FIELDS media { $MEDIA_FIELDS } } }"
         const val DELETE_ENTRY_MUTATION =
             "mutation (\$id: Int) { DeleteMediaListEntry(id: \$id) { deleted } }"
     }
