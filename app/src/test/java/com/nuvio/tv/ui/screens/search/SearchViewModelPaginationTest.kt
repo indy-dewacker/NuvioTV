@@ -186,6 +186,7 @@ class SearchViewModelPaginationTest {
 
     private class SingleAddonRepository(private val addon: Addon) : AddonRepository {
         override fun getInstalledAddons(): Flow<List<Addon>> = flowOf(listOf(addon))
+        override fun currentInstalledAddons(): List<Addon> = listOf(addon)
         override suspend fun fetchAddon(baseUrl: String): NetworkResult<Addon> = error("unused")
         override suspend fun addAddon(url: String) = error("unused")
         override suspend fun removeAddon(url: String) = error("unused")

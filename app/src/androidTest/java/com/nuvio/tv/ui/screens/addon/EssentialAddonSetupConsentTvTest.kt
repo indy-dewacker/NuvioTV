@@ -62,6 +62,7 @@ class EssentialAddonSetupConsentTvTest {
 
     private val repository = object : AddonRepository {
         override fun getInstalledAddons(): Flow<List<Addon>> = flowOf(emptyList())
+        override fun currentInstalledAddons(): List<Addon> = emptyList()
         override suspend fun fetchAddon(baseUrl: String): NetworkResult<Addon> = NetworkResult.Error("unreachable")
         override suspend fun addAddon(url: String) = Unit
         override suspend fun removeAddon(url: String) = Unit
