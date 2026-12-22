@@ -41,7 +41,6 @@ import com.nuvio.tv.ui.screens.home.HomeScreen
 import com.nuvio.tv.ui.screens.addon.AddonManagerScreen
 import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
 import com.nuvio.tv.ui.screens.calendar.CalendarScreen
-import com.nuvio.tv.ui.screens.library.LibraryScreen
 import com.nuvio.tv.ui.screens.player.PlayerExitReason
 import com.nuvio.tv.ui.screens.player.PlayerScreen
 import com.nuvio.tv.ui.screens.player.playerBackOpensCurrentEpisodeStreams
@@ -1205,15 +1204,6 @@ private fun PlaybackNavHost(
                             returnFocusAllowSeasonAdvance = false
                         )
                     )
-                }
-            )
-        }
-
-        rootComposable(Screen.Library.route) {
-            LibraryScreen(
-                showBuiltInHeader = !hideBuiltInHeaders,
-                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                    navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
                 }
             )
         }

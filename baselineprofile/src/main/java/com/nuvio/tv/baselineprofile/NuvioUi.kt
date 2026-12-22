@@ -26,12 +26,12 @@ internal object Labels {
     const val PLAY = "Play"
     const val PLAY_TRAILER = "Play trailer"
     const val EPISODES = "Episodes"
-    const val LIBRARY = "Library"
     const val SETTINGS = "Settings"
 
     /** Exact texts that identify the detail screen. */
     val DETAIL_MARKERS = listOf(
-        "Add to library",
+        "Add to AniList",
+        "Change AniList status",
         "Mark as watched",
         "Play trailer",
         "Playback unavailable"
@@ -393,7 +393,7 @@ internal fun UiDevice.seedAddonCatalog(packageName: String) {
  */
 internal fun UiDevice.prepareHome(packageName: String) {
     // The drawer entries only exist once the setup is done, so this is the cheap probe.
-    val alreadyConfigured = awaitAnyText(Labels.LIBRARY, Labels.SETTINGS, timeoutMs = 2_000)
+    val alreadyConfigured = awaitAnyText(Labels.SETTINGS, timeoutMs = 2_000)
 
     if (!alreadyConfigured) {
         // First run: account step.
@@ -432,7 +432,7 @@ internal fun UiDevice.prepareHome(packageName: String) {
 
     // The seeding opens the addons screen; leave it so the journeys start from home.
     goBack()
-    awaitAnyText(Labels.LIBRARY, Labels.SETTINGS, timeoutMs = CONTENT_TIMEOUT_MS)
+    awaitAnyText(Labels.SETTINGS, timeoutMs = CONTENT_TIMEOUT_MS)
     waitForIdle()
     Thread.sleep(2_000)
 }

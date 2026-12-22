@@ -20,8 +20,8 @@ internal enum class Journey(val key: String) {
     /** Detail screen to player, including the overlay show/hide cycle. */
     PLAYER("player"),
 
-    /** Drawer walk over the library and the settings screens. */
-    SETTINGS_LIBRARY("settings-library")
+    /** Drawer walk over the settings screens. */
+    SETTINGS("settings")
 }
 
 /** Outcome of a journey, used to report how much of the journey was actually reachable. */
@@ -67,7 +67,7 @@ internal fun UiDevice.performJourney(journey: Journey): JourneyResult {
         Journey.FAST_SCROLL -> fastScrollJourney()
         Journey.NAVIGATION -> navigationJourney()
         Journey.PLAYER -> playerJourney()
-        Journey.SETTINGS_LIBRARY -> settingsLibraryJourney()
+        Journey.SETTINGS -> settingsJourney()
     }
 }
 
@@ -223,16 +223,9 @@ private fun UiDevice.toggleOverlay() {
 }
 
 /**
- * Settings and library walk over the drawer entries.
+ * Settings walk, reached through the drawer.
  */
-private fun UiDevice.settingsLibraryJourney(): JourneyResult {
-    val libraryOpened = openDrawerItem(Labels.LIBRARY)
-    if (libraryOpened) {
-        Thread.sleep(2_000)
-        dpad("down", steps = 3, delayMs = 200L)
-        goBack(steps = 1)
-    }
-
+private fun UiDevice.settingsJourney(): JourneyResult {
     val settingsOpened = openDrawerItem(Labels.SETTINGS)
     if (settingsOpened) {
         Thread.sleep(2_000)
@@ -241,9 +234,9 @@ private fun UiDevice.settingsLibraryJourney(): JourneyResult {
     }
 
     return JourneyResult(
-        journey = Journey.SETTINGS_LIBRARY,
-        degraded = !(libraryOpened && settingsOpened),
-        note = "library=$libraryOpened settings=$settingsOpened"
+        journey = Journey.SETTINGS,
+        degraded = !settingsOpened,
+        note = "settings=$settingsOpened"
     )
 }
 
@@ -298,7 +291,7 @@ private fun UiDevice.openDrawerItem(label: String): Boolean {
 
 /** True when the focus currently sits on one of the drawer entries. */
 private fun UiDevice.isFocusOnSidebar(): Boolean =
-    isFocusOn("Home") || isFocusOn("Search") || isFocusOn("Library") || isFocusOn("Settings")
+    isFocusOn("Home") || isFocusOn("Search") || isFocusOn("Settings")
 
 /** True when the currently focused node carries [label] as its text. */
 private fun UiDevice.focusedTextEquals(label: String): Boolean = isFocusOn(label)
