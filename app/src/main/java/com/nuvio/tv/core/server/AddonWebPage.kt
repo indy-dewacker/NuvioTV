@@ -2262,6 +2262,7 @@ function renderCollections() {
   var container = document.getElementById('collectionsList');
   var empty = document.getElementById('collectionsEmptyState');
   if (!container || !empty) return;
+  updateSaveButtonState();
   container.innerHTML = '';
   if (collections.length === 0) { empty.style.display = 'block'; return; }
   empty.style.display = 'none';
@@ -2523,7 +2524,6 @@ function renderCollections() {
 
     container.appendChild(card);
   });
-  updateSaveButtonState();
 }
 
 function escapeAttr(str) {
