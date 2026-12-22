@@ -106,7 +106,7 @@ fun HeroCarousel(
     onItemClick: (MetaPreview) -> Unit,
     onItemFocus: (MetaPreview) -> Unit = {},
     onActiveItemChanged: (MetaPreview) -> Unit = {},
-    detailStatusFor: (String) -> DetailReleaseStatus? = { null },
+    detailStatusFor: (String) -> DetailReleaseStatus?,
     focusRequester: FocusRequester? = null,
     showBackdrop: Boolean = true,
     fullWidth: Dp = Dp.Unspecified,

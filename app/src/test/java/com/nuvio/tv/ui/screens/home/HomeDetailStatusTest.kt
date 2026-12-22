@@ -17,6 +17,7 @@ import io.mockk.verify
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -90,6 +91,22 @@ class HomeDetailStatusTest {
         assertEquals("Currently Airing", viewModel.modernStatus())
     }
 
+    @Test
+    fun `title focused during the startup grace period gets its details once it ends`() = runBlocking {
+        val repository = repository(flowOf(NetworkResult.Success(meta("Not yet aired"))))
+        val viewModel = newViewModel(repository, startupGrace = true)
+
+        viewModel.onItemFocus(item().copy(id = "mal:2"))
+        viewModel.onItemFocus(item())
+        delay(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS * 3)
+        verify(exactly = 0) { repository.getMetaFromAllAddons(any(), any(), any()) }
+
+        viewModel.awaitDetails()
+
+        assertEquals("Not yet aired", viewModel.carouselStatus())
+        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any(), any()) }
+    }
+
     private suspend fun HomeViewModel.awaitDetails() {
         withTimeout(5_000) { detailStatuses.first { ID in it } }
     }
@@ -151,7 +168,7 @@ class HomeDetailStatusTest {
         links = emptyList()
     )
 
-    private fun newViewModel(metaRepository: MetaRepository): HomeViewModel {
+    private fun newViewModel(metaRepository: MetaRepository, startupGrace: Boolean = false): HomeViewModel {
         val viewModel = HomeViewModel(
             episodeShuffleStore = mockk(relaxed = true),
             episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
@@ -183,7 +200,7 @@ class HomeDetailStatusTest {
                 every { premiereAccounts } returns flowOf()
             }
         )
-        viewModel.startupGracePeriodActive = false
+        if (!startupGrace) viewModel.startupGracePeriodActive = false
         created += viewModel
         return viewModel
     }

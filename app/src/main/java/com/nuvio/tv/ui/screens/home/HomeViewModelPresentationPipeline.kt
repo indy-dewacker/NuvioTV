@@ -319,16 +319,16 @@ private fun HomeViewModel.prefetchDetailMeta(item: MetaPreview) {
 
 /**
  * Warms the addon meta (and watch progress) of the focused item so the detail screen opens fast.
- * Debounced so a fast scroll only prefetches where focus settles.
+ * Debounced so a fast scroll only prefetches where focus settles. Focus during the startup grace
+ * period waits for it to end: a title that keeps focus reports it only once.
  */
 internal fun HomeViewModel.onItemFocusPipeline(item: MetaPreview) {
-    if (startupGracePeriodActive) return
     if (pendingFocusPrefetchItemId == item.id) return
     pendingFocusPrefetchItemId = item.id
     focusPrefetchJob?.cancel()
     focusPrefetchJob = viewModelScope.launch(Dispatchers.IO) {
         try {
-            delay(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS)
+            delay(maxOf(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS, remainingStartupGraceMs()))
             prefetchDetailMeta(item)
             watchProgressRepository.getAllEpisodeProgress(item.id.substringBefore(":")).first()
         } finally {

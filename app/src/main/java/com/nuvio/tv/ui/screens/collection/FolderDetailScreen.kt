@@ -989,6 +989,7 @@ private fun FollowLayoutContent(
             onCatalogItemLongPress = onCatalogItemLongPress,
             onNavigateToFolderDetail = noOpFolderDetail,
             onItemFocus = onItemFocus,
+            detailStatusFor = { null },
             onPreloadAdjacentItem = onPreloadAdjacentItem,
             onSaveFocusState = onSaveFocusState,
             scrollToTopTrigger = scrollToTopTrigger,
