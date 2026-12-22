@@ -74,7 +74,8 @@ internal suspend fun PlayerRuntimeController.fetchAddonSubtitlesNow(
                         clearKeys = currentClearKeys,
                         addonName = currentAddonName,
                         addonLogo = currentAddonLogo,
-                        streamDescription = currentStreamDescription
+                        streamDescription = currentStreamDescription,
+                        subtitles = streamSubtitles
                     )
                 }
             }

@@ -582,6 +582,7 @@ internal fun PlayerRuntimeController.handleStreamRedirect(requestedUrl: String, 
         currentVideoHash = target.behaviorHints?.videoHash
         currentVideoSize = target.behaviorHints?.videoSize
         currentStreamBingeGroup = target.behaviorHints?.bingeGroup
+        streamSubtitles = target.subtitles
         currentAddonName = target.addonName
         currentAddonLogo = target.addonLogo
         currentStreamDescription = target.description
@@ -630,7 +631,8 @@ private fun PlayerRuntimeController.persistSelectedStreamForReuse(
             clearKeys = stream.behaviorHints?.clearKeys,
             addonName = stream.addonName,
             addonLogo = stream.addonLogo,
-            streamDescription = stream.description
+            streamDescription = stream.description,
+            subtitles = stream.subtitles
         )
     }
 }

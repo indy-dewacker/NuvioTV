@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.domain.model.Subtitle
 import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
@@ -28,7 +29,9 @@ data class CachedStreamLink(
     val clearKeys: String? = null,
     val addonName: String? = null,
     val addonLogo: String? = null,
-    val streamDescription: String? = null
+    val streamDescription: String? = null,
+    /** Subtitles the add-on delivered inline with the stream. */
+    val subtitles: List<Subtitle> = emptyList()
 )
 
 /** A cached link is usable only when it holds a URL that is not a magnet or `torrent:` link. */
@@ -49,6 +52,43 @@ internal fun isUsableCachedLink(
 ): Boolean =
     cachedAtMs > 0L && nowMs - cachedAtMs <= maxAgeMs &&
         streamName.isNotBlank() && isPlayableCachedUrl(url)
+
+private fun inlineSubtitlesJson(subtitles: List<Subtitle>): JSONArray = JSONArray().apply {
+    subtitles.forEach { subtitle ->
+        put(
+            JSONObject().apply {
+                put("id", subtitle.id)
+                put("url", subtitle.url)
+                put("lang", subtitle.lang)
+                put("addonName", subtitle.addonName)
+                subtitle.addonLogo?.let { put("addonLogo", it) }
+                subtitle.headers?.let { put("headers", JSONObject(it)) }
+                subtitle.label?.let { put("label", it) }
+            }
+        )
+    }
+}
+
+/** Empty for an entry saved before inline subtitles were kept. */
+private fun parseInlineSubtitles(array: JSONArray?): List<Subtitle> {
+    if (array == null) return emptyList()
+    return (0 until array.length()).mapNotNull { index ->
+        val json = array.optJSONObject(index) ?: return@mapNotNull null
+        val url = json.optString("url", "").ifBlank { null } ?: return@mapNotNull null
+        Subtitle(
+            id = json.optString("id", "").ifBlank { url },
+            url = url,
+            lang = json.optString("lang", ""),
+            addonName = json.optString("addonName", ""),
+            addonLogo = json.optString("addonLogo", "").ifBlank { null },
+            isStreamProvided = true,
+            headers = json.optJSONObject("headers")?.let { headers ->
+                buildMap { headers.keys().forEach { put(it, headers.optString(it, "")) } }
+            },
+            label = json.optString("label", "").ifBlank { null }
+        )
+    }
+}
 
 /** Reads a stored link entry, or null when it is stale, malformed or not playable. */
 private fun parseCachedStreamLink(raw: String, maxAgeMs: Long, nowMs: Long): CachedStreamLink? = runCatching {
@@ -92,7 +132,8 @@ private fun parseCachedStreamLink(raw: String, maxAgeMs: Long, nowMs: Long): Cac
         clearKeys = json.optString("clearKeys", "").ifBlank { null },
         addonName = json.optString("addonName", "").ifBlank { null },
         addonLogo = json.optString("addonLogo", "").ifBlank { null },
-        streamDescription = json.optString("streamDescription", "").ifBlank { null }
+        streamDescription = json.optString("streamDescription", "").ifBlank { null },
+        subtitles = parseInlineSubtitles(json.optJSONArray("subtitles"))
     )
 }.getOrNull()
 
@@ -126,7 +167,8 @@ class StreamLinkCacheDataStore @Inject constructor(
         clearKeys: String? = null,
         addonName: String? = null,
         addonLogo: String? = null,
-        streamDescription: String? = null
+        streamDescription: String? = null,
+        subtitles: List<Subtitle> = emptyList()
     ) {
         val payload = JSONObject().apply {
             put("url", url)
@@ -146,6 +188,7 @@ class StreamLinkCacheDataStore @Inject constructor(
             addonName?.let { put("addonName", it) }
             addonLogo?.let { put("addonLogo", it) }
             streamDescription?.let { put("streamDescription", it) }
+            if (subtitles.isNotEmpty()) put("subtitles", inlineSubtitlesJson(subtitles))
         }.toString()
 
         store().edit { prefs ->

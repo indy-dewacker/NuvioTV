@@ -408,6 +408,8 @@ class StreamScreenViewModel @Inject constructor(
                     autoPlayHandledForSession = true
                     resolvedAutoPlayTarget = true
                     val showOverlay = playerSettings.playerPreference == PlayerPreference.EXTERNAL
+                    // The in-memory copy is gone after a restart or once another stream was picked.
+                    StreamSidecarSubtitles.set(cached.url, cached.subtitles)
                     updateUiStateIfChanged {
                         it.copy(
                             autoPlayPlaybackInfo = StreamPlaybackInfo(
@@ -1332,7 +1334,8 @@ class StreamScreenViewModel @Inject constructor(
                     clearKeys = playbackInfo.clearKeys,
                     addonName = playbackInfo.addonName,
                     addonLogo = playbackInfo.addonLogo,
-                    streamDescription = playbackInfo.streamDescription
+                    streamDescription = playbackInfo.streamDescription,
+                    subtitles = stream.subtitles
                 )
             }
         }
