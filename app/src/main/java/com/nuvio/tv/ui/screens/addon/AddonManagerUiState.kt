@@ -27,7 +27,8 @@ data class PendingChangeInfo(
     val changeId: String,
     val proposedUrls: List<String>,
     val proposedCatalogOrderKeys: List<String> = emptyList(),
-    val proposedDisabledCatalogKeys: List<String> = emptyList(),
+    /** Null keeps the hidden catalogs as they are; empty means no catalog is hidden. */
+    val proposedDisabledCatalogKeys: List<String>? = null,
     val addedUrls: List<String>,
     val removedUrls: List<String>,
     val catalogsReordered: Boolean = false,

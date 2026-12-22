@@ -102,7 +102,20 @@ class AddonManagerViewModelHiddenCatalogTest {
         assertEquals(listOf(HIDDEN_CATALOG), disabledKeys.value)
     }
 
-    private fun TestScope.createViewModel(hidden: List<String>): AddonManagerViewModel {
+    @Test
+    fun `a change without the list keeps the hidden catalogs of a switched-off addon`() = runTest {
+        val vm = createViewModel(hidden = listOf(HIDDEN_CATALOG), addonEnabled = false)
+
+        postFromPhone(vm, """{"urls":["$ADDON_URL"],"disabledCollectionKeys":["$COLLECTION"]}""")
+        confirm(vm)
+
+        assertEquals(listOf(HIDDEN_CATALOG, COLLECTION), disabledKeys.value)
+    }
+
+    private fun TestScope.createViewModel(
+        hidden: List<String>,
+        addonEnabled: Boolean = true
+    ): AddonManagerViewModel {
         disabledKeys.value = hidden
         val addon = Addon(
             id = "anime",
@@ -115,7 +128,8 @@ class AddonManagerViewModelHiddenCatalogTest {
                 CatalogDescriptor(type = ContentType.SERIES, id = id, name = name)
             },
             types = listOf(ContentType.SERIES),
-            resources = emptyList()
+            resources = emptyList(),
+            enabled = addonEnabled
         )
         val vm = AddonManagerViewModel(
             addonRepository = mockk<AddonRepository>(relaxed = true) {

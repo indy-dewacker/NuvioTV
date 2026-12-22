@@ -494,8 +494,7 @@ class AddonManagerViewModel @Inject constructor(
         val resolvedProposedDisabledCatalogKeys = change.proposedDisabledCatalogKeys
             ?.filter { it in availableDisableKeyToName }
             ?.distinct()
-            ?: currentDisabledCatalogKeys.toList()
-        val proposedDisabledSet = resolvedProposedDisabledCatalogKeys.toSet()
+        val proposedDisabledSet = resolvedProposedDisabledCatalogKeys?.toSet() ?: currentDisabledCatalogKeys
         val newlyDisabledCatalogs = (proposedDisabledSet - currentDisabledCatalogKeys)
             .mapNotNull { availableDisableKeyToName[it] }
         val newlyEnabledCatalogs = (currentDisabledCatalogKeys - proposedDisabledSet)
@@ -686,11 +685,11 @@ class AddonManagerViewModel @Inject constructor(
             .filter { it in allValidOrderKeys }
             .distinct()
             .toList()
+        // No list from the phone: keep every stored key, those of switched-off addons included.
         val validDisabledCatalogs = pending.proposedDisabledCatalogKeys
-            .asSequence()
-            .filter { it in availableDisableKeys }
-            .distinct()
-            .toList()
+            ?.filter { it in availableDisableKeys }
+            ?.distinct()
+            ?: disabledHomeCatalogKeys.filter { !it.startsWith("collection_") }
 
         layoutPreferenceDataStore.setHomeCatalogOrderKeys(validCatalogOrder)
         // One write for catalogs and collections: disabledHomeCatalogKeys can still hold the old
