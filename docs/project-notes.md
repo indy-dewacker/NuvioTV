@@ -1,6 +1,7 @@
 # Project notes
 
 ## Build and test
+- Never run `:baselineprofile:assemble` or `connected*`/`install*` tasks as a compile check: they run on every attached device, a real TV included. Compile with `:baselineprofile:compileNonMinifiedReleaseKotlin`.
 
 - Build: `./gradlew :app:assembleDebug` (Gradle 8.13 wrapper; CI uses JDK 17).
 - Test: `./gradlew :app:testDebugUnitTest -Pkotlin.compiler.execution.strategy=in-process`
@@ -88,3 +89,6 @@ Design skills for Claude Code, installed at project scope and committed (`.claud
 2026-12-15 AsrMatchingTest
 2026-12-15 DefaultDataSourceRoutingTest > testRoutingToLocalhostZeroCopyWhenEnabled
 2026-12-15 AniListCompletedSeriesBadgeTest (UncaughtExceptionsBeforeTest leaked from an earlier ui/screens/home test; passed alone and on a package rerun)
+2026-12-22 AniListCompletedSeriesBadgeTest > a mid-session completion badges only the newly completed series (UncaughtExceptionsBeforeTest)
+2026-12-22 AniListCompletedSeriesBadgeTest > a mid-session completion badges only the newly completed series (UncaughtExceptionsBeforeTest: DataStore write leaked from the anilist_catalog_reconcile test's temp dir; listed flaky)
+2026-12-22 AniListCompletedSeriesBadgeTest > a mid-session completion badges only the newly completed series (listed flaky; in the ui.screens.home.* package run it fails with UncaughtExceptionsBeforeTest leaked by a temp-dir DataStore write of AniListCompletedBadgeWithoutMetaTest, passes alone; the rest of that package passed)
