@@ -2,30 +2,294 @@ package com.nuvio.tv.data.anilist
 
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.nuvio.tv.core.di.AniListModule
 import com.nuvio.tv.core.tracking.CardListStatus
-import kotlinx.coroutines.flow.toList
+import com.nuvio.tv.core.tracking.TrackingRefreshIntent
+import java.io.IOException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class AniListBookmarkTest {
     private val stores = InMemoryQueueStores()
 
     @Test
-    fun `the bound stub reports a title as not trackable and ignores picks`() = runTest {
-        val bookmark = AniListModule.bookmark()
+    fun `a title that is not on the list has a state without a status`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
 
-        bookmark.setStatus("mal:52991", CardListStatus.PLANNING, isMovie = false)
-        bookmark.remove("mal:52991")
+        assertEquals(BookmarkState(null, removalLosesData = false), fixture.state("mal:52991"))
+    }
 
-        assertEquals(listOf<BookmarkState?>(null), bookmark.state("mal:52991").toList())
+    @Test
+    fun `an id AniList cannot track has no state and ignores picks`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+
+        fixture.bookmark.setStatus("tt0388629", CardListStatus.PLANNING, isMovie = false)
+        fixture.bookmark.remove("kitsu:7442")
+
+        assertNull(fixture.state("tt0388629"))
+        assertNull(fixture.state("kitsu:7442"))
+        assertEquals(emptyList(), fixture.queue.submitted)
+    }
+
+    @Test
+    fun `a disconnected account has no state and an expired login keeps it`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+
+        fixture.auth.markNeedsReconnection(1)
+        assertEquals(BookmarkState(null, false), fixture.state("mal:52991"))
+
+        fixture.auth.disconnect(1)
+        assertNull(fixture.state("mal:52991"))
+    }
+
+    @Test
+    fun `an AniList id finds the entry stored under its MAL id`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.PAUSED, progress = 3)))
+        fixture.load()
+
+        assertEquals(CardListStatus.PAUSED, fixture.state("anilist:154587")?.status)
+
+        fixture.bookmark.setStatus("anilist:154587", CardListStatus.DROPPED, isMovie = false)
+
+        assertEquals("mal:52991", fixture.queue.submitted.single().entryKey)
+        assertEquals(CardListStatus.DROPPED, fixture.state("mal:52991")?.status)
+    }
+
+    @Test
+    fun `a pick shows in the state and on the card before AniList answers`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.load()
+        fixture.queue.answer = CompletableDeferred()
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PLANNING, isMovie = false)
+
+        assertEquals(CardListStatus.PLANNING, fixture.state("mal:52991")?.status)
+        assertEquals(CardListStatus.PLANNING, fixture.badge("mal:52991"))
+        assertEquals(
+            AniListWriteEvent.StatusSet(AniListStatus.PLANNING),
+            fixture.queue.submitted.single().event
+        )
+    }
+
+    @Test
+    fun `Completed fills the progress and Rewatching resets it`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.COMPLETED, isMovie = false)
+        assertEquals((1..12).map { 1 to it }.toSet(), fixture.watched("mal:52991"))
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.REWATCHING, isMovie = false)
+        assertEquals(emptySet(), fixture.watched("mal:52991"))
+        assertEquals(CardListStatus.REWATCHING, fixture.state("mal:52991")?.status)
+    }
+
+    @Test
+    fun `other picks keep the progress`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+
+        assertEquals((1..5).map { 1 to it }.toSet(), fixture.watched("mal:52991"))
+    }
+
+    @Test
+    fun `a removal takes the status and the card badge away at once`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+        assertEquals(CardListStatus.WATCHING, fixture.badge("mal:52991"))
+        fixture.queue.answer = CompletableDeferred()
+
+        fixture.bookmark.remove("mal:52991")
+
+        assertEquals(BookmarkState(null, false), fixture.state("mal:52991"))
+        assertNull(fixture.badge("mal:52991"))
+        assertEquals(emptySet(), fixture.watched("mal:52991"))
+        assertEquals(AniListWriteEvent.Removed, fixture.queue.submitted.single().event)
+    }
+
+    @Test
+    fun `a removal also hides an episode watched just before`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+        fixture.provider.applyOptimisticRemoval("mal:52991", 1, 4)
+
+        fixture.bookmark.remove("mal:52991")
+
+        assertNull(fixture.state("mal:52991")?.status)
+        assertEquals(emptySet(), fixture.watched("mal:52991"))
+    }
+
+    @Test
+    fun `a queued pick is shown after an offline restart`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.collections.save(1, AniListCollectionSnapshot(42, listOf(entry(AniListStatus.CURRENT, progress = 5))))
+        fixture.api.respond = { throw AniListApiException.Network(IOException("offline")) }
+        fixture.queue.enqueue(1, "mal:52991", AniListWriteEvent.StatusSet(AniListStatus.COMPLETED))
+        fixture.queue.enqueue(1, "mal:21", AniListWriteEvent.StatusSet(AniListStatus.COMPLETED, isMovie = true))
+        val restarted = fixture.restart()
+
+        assertEquals(CardListStatus.COMPLETED, restarted.state("mal:52991").first()?.status)
+        assertEquals(12, restarted.provider.episodeProgress("mal:52991").first().size)
+        assertEquals(setOf("mal:21"), restarted.provider.watchedMovieIds.first())
+    }
+
+    @Test
+    fun `queued watches and unmarks are shown after a restart`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.collections.save(1, AniListCollectionSnapshot(42, listOf(entry(AniListStatus.CURRENT, progress = 5))))
+        fixture.api.respond = { throw AniListApiException.Network(IOException("offline")) }
+        fixture.queue.enqueue(1, "mal:52991", AniListWriteEvent.Watched(7))
+        fixture.queue.enqueue(1, "mal:52991", AniListWriteEvent.Unmarked(3))
+        val restarted = fixture.restart()
+
+        assertEquals(setOf(1 to 1, 1 to 2), restarted.provider.episodeProgress("mal:52991").first().keys)
+    }
+
+    @Test
+    fun `a queued pick survives a successful refresh`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+
+        fixture.load()
+
+        assertEquals(CardListStatus.PAUSED, fixture.state("mal:52991")?.status)
+    }
+
+    @Test
+    fun `a confirmed pick holds until the next refresh`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+
+        fixture.queue.answered()
+        assertEquals(CardListStatus.PAUSED, fixture.state("mal:52991")?.status)
+
+        fixture.api.respond = { listOf(entry(AniListStatus.DROPPED, progress = 5)) }
+        fixture.load()
+        assertEquals(CardListStatus.DROPPED, fixture.state("mal:52991")?.status)
+    }
+
+    @Test
+    fun `a pick confirmed while a refresh is reading the list still shows after it`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+        val list = CompletableDeferred<List<AniListEntry>>()
+        fixture.api.respond = { list.await() }
+        val refresh = async { fixture.load() }
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+        fixture.queue.answered()
+        list.complete(listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        refresh.await()
+
+        assertEquals(CardListStatus.PAUSED, fixture.state("mal:52991")?.status)
+    }
+
+    @Test
+    fun `a refused pick gives way to the list at the next refresh`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 5)))
+        fixture.load()
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+        // The drain before the read is where AniList refuses it: it leaves the queue unsaved.
+        fixture.queue.onDrain = { fixture.queue.answered() }
+
+        fixture.load()
+
+        assertEquals(CardListStatus.WATCHING, fixture.state("mal:52991")?.status)
+    }
+
+    @Test
+    fun `removing loses data only with progress, a score or a date`() = runTest(UnconfinedTestDispatcher()) {
+        val bare = entry(AniListStatus.PLANNING, progress = 0)
+        val cases = listOf(
+            bare to false,
+            bare.copy(progress = 3) to true,
+            bare.copy(hasScore = true) to true,
+            bare.copy(hasStartDate = true) to true,
+            bare.copy(hasCompletionDate = true) to true
+        )
+        val fixture = Fixture(this)
+        cases.forEach { (entry, loses) ->
+            fixture.api.respond = { listOf(entry) }
+            fixture.load()
+
+            assertEquals(BookmarkState(CardListStatus.PLANNING, loses), fixture.state("mal:52991"), "$entry")
+        }
+    }
+
+    @Test
+    fun `a list cached without score and dates loads and may lose data until refreshed`() = runTest(UnconfinedTestDispatcher()) {
+        val old = AniListCollectionCodec.decode(
+            """{"userId":42,"entries":[{"mediaId":154587,"idMal":52991,"status":"PLANNING","progress":0,"episodes":12}]}"""
+        )!!
+        val collections = AniListTrackingProgressProviderTest.InMemoryCollectionStorage()
+        collections.save(1, old)
+        val fixture = Fixture(this, listOf(entry(AniListStatus.PLANNING, progress = 0)), collections)
+        val list = CompletableDeferred<List<AniListEntry>>()
+        fixture.api.respond = { list.await() }
+
+        assertEquals(BookmarkState(CardListStatus.PLANNING, true), fixture.state("mal:52991"))
+
+        list.complete(listOf(entry(AniListStatus.PLANNING, progress = 0)))
+        assertEquals(BookmarkState(CardListStatus.PLANNING, false), fixture.state("mal:52991"))
+    }
+
+    @Test
+    fun `a pick stays with the profile it was made on`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.authStorage.write(2, AniListStoredAuth("tok2", 77, "trinity", expiresAtEpochMs = 10L))
+        fixture.api.respond = {
+            if (fixture.api.lastToken == "tok") listOf(entry(AniListStatus.CURRENT, progress = 5))
+            else listOf(entry(AniListStatus.DROPPED, progress = 1))
+        }
+        fixture.load()
+        fixture.queue.answer = CompletableDeferred()
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.PAUSED, isMovie = false)
+        fixture.activeProfileId.value = 2
+        fixture.load()
+
+        assertEquals(CardListStatus.DROPPED, fixture.state("mal:52991")?.status)
+        assertEquals(listOf(1), fixture.queue.submittedProfiles)
+        assertEquals(42L, fixture.queue.submitted.single().userId)
+
+        fixture.activeProfileId.value = 1
+        assertEquals(CardListStatus.PAUSED, fixture.state("mal:52991")?.status)
+    }
+
+    @Test
+    fun `a pick is sent although nothing observes the title`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        val answer = CompletableDeferred<Unit>()
+        fixture.queue.answer = answer
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.WATCHING, isMovie = false)
+        answer.complete(Unit)
+
+        assertEquals(listOf("mal:52991"), fixture.queue.sent)
     }
 
     @Test
     fun `a queue without its own pending writes lists none`() = runTest {
-        assertEquals(listOf(emptyList<AniListQueuedWrite>()), EmptyAniListWriteQueue().pendingWrites.toList())
+        assertEquals(emptyList(), EmptyAniListWriteQueue().pendingWrites.first())
     }
 
     @Test
@@ -71,5 +335,102 @@ class AniListBookmarkTest {
 
         assertNull(planAniListWrite(AniListWriteEvent.StatusSet(AniListStatus.PAUSED), media))
         assertNull(planAniListWrite(AniListWriteEvent.Removed, media))
+    }
+
+    private fun entry(status: AniListStatus, progress: Int) = AniListEntry(
+        mediaId = 154587, idMal = 52991, status = status, progress = progress, episodes = 12,
+        format = "TV", updatedAtEpochSec = null
+    )
+
+    private class Fixture(
+        testScope: TestScope,
+        initial: List<AniListEntry> = emptyList(),
+        val collections: AniListCollectionStorage = AniListTrackingProgressProviderTest.InMemoryCollectionStorage()
+    ) {
+        private val scope: CoroutineScope = testScope.backgroundScope
+        val activeProfileId = MutableStateFlow(1)
+        val authStorage = InMemoryAniListAuthStorage().apply {
+            write(1, AniListStoredAuth("tok", 42, "neo", expiresAtEpochMs = 10L))
+        }
+        val api = ListApi(initial)
+        val auth = DefaultAniListAuthRepository(api, authStorage, activeProfileId, scope, nowEpochMs = { 0L })
+        val queue = FakeQueue(activeProfileId) { profileId -> authStorage.read(profileId)!!.userId }
+        val provider by lazy { newProvider() }
+        val bookmark by lazy { bookmarkOn(provider) }
+
+        private fun newProvider() = AniListTrackingProgressProvider(
+            api, auth, queue, collections, activeProfileId, scope, now = { 0L }
+        )
+
+        private fun bookmarkOn(provider: AniListTrackingProgressProvider) =
+            DefaultAniListBookmark(auth, provider, queue::submit, activeProfileId, scope)
+
+        /** A new process: nothing in memory, the same disk and queue. */
+        fun restart() = Restarted(newProvider()).also { it.bookmark = bookmarkOn(it.provider) }
+
+        class Restarted(val provider: AniListTrackingProgressProvider) {
+            lateinit var bookmark: AniListBookmark
+            fun state(contentId: String) = bookmark.state(contentId)
+        }
+
+        suspend fun load() = provider.refresh(TrackingRefreshIntent.USER_INITIATED)
+        suspend fun state(contentId: String) = bookmark.state(contentId).first()
+        suspend fun badge(contentId: String) = provider.listStatusLookup.first().statusOf(contentId)
+        suspend fun watched(contentId: String) = provider.episodeProgress(contentId).first().keys
+    }
+
+    /** Keeps every write until [answered], as a queue that cannot reach AniList would. */
+    private class FakeQueue(
+        private val activeProfileId: MutableStateFlow<Int>,
+        private val userIdOf: (Int) -> Long
+    ) : AniListWriteQueue {
+        private val queued = MutableStateFlow<Map<Int, List<AniListQueuedWrite>>>(emptyMap())
+        val submitted = mutableListOf<AniListQueuedWrite>()
+        val submittedProfiles = mutableListOf<Int>()
+        val sent = mutableListOf<String>()
+        var answer: CompletableDeferred<Unit>? = null
+        var onDrain: () -> Unit = {}
+        private var ids = 0
+
+        override val pendingCount = MutableStateFlow(0)
+        override val pendingWrites: Flow<List<AniListQueuedWrite>> =
+            combine(queued, activeProfileId) { all, profileId -> all[profileId].orEmpty() }
+
+        fun enqueue(profileId: Int, entryKey: String, event: AniListWriteEvent): AniListQueuedWrite {
+            val write = AniListQueuedWrite(entryKey, userIdOf(profileId), event, "s${ids++}")
+            queued.update { it + (profileId to it[profileId].orEmpty() + write) }
+            return write
+        }
+
+        suspend fun submit(profileId: Int, entryKey: String, event: AniListWriteEvent) {
+            submittedProfiles += profileId
+            submitted += enqueue(profileId, entryKey, event)
+            answer?.await()
+            sent += entryKey
+        }
+
+        /** AniList decided on everything queued, accepting or refusing it. */
+        fun answered() {
+            queued.value = emptyMap()
+        }
+
+        override suspend fun drain(profileId: Int) = onDrain()
+    }
+
+    private class ListApi(initial: List<AniListEntry>) : AniListApi {
+        var lastToken: String? = null
+        var respond: suspend () -> List<AniListEntry> = { initial }
+
+        override suspend fun animeListCollection(token: String, userId: Long): List<AniListEntry> {
+            lastToken = token
+            return respond()
+        }
+
+        override suspend fun viewer(token: String) = error("unused")
+        override suspend fun mediaWithListEntry(token: String, key: AniListMediaKey) = error("unused")
+        override suspend fun deleteEntry(token: String, listEntryId: Long) = error("unused")
+        override suspend fun saveEntry(
+            token: String, mediaId: Long, progress: Int, status: AniListStatus, startedAt: AniListDate?
+        ) = error("unused")
     }
 }

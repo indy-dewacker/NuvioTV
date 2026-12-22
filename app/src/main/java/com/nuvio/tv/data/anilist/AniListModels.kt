@@ -31,7 +31,11 @@ data class AniListEntry(
     val updatedAtEpochSec: Long?,
     /** The list entry's own id, which a delete needs; null when AniList did not send it. */
     val listEntryId: Long? = null,
-    val hasStartDate: Boolean = false
+    val hasStartDate: Boolean = false,
+    val hasScore: Boolean = false,
+    val hasCompletionDate: Boolean = false,
+    /** A list cached by an older app version: score and dates are not known until the next refresh. */
+    val detailsUnknown: Boolean = false
 )
 
 data class AniListMedia(

@@ -22,10 +22,10 @@ import com.nuvio.tv.data.anilist.AniListWriteQueue
 import com.nuvio.tv.data.anilist.AniListTrackingHistoryWriter
 import com.nuvio.tv.data.anilist.DataStoreAniListWriteQueueStorage
 import com.nuvio.tv.data.anilist.DefaultAniListAuthRepository
+import com.nuvio.tv.data.anilist.DefaultAniListBookmark
 import com.nuvio.tv.data.anilist.DefaultAniListOwnership
 import com.nuvio.tv.data.anilist.DefaultAniListScrobbler
 import com.nuvio.tv.data.anilist.DefaultAniListWriteQueue
-import com.nuvio.tv.data.anilist.NoOpAniListBookmark
 import com.nuvio.tv.data.anilist.OkHttpAniListApi
 import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
@@ -113,7 +113,18 @@ object AniListModule {
 
     @Provides
     @Singleton
-    fun bookmark(): AniListBookmark = NoOpAniListBookmark()
+    fun bookmark(
+        auth: AniListAuthRepository,
+        provider: AniListTrackingProgressProvider,
+        queue: DefaultAniListWriteQueue,
+        profiles: ProfileManager
+    ): AniListBookmark = DefaultAniListBookmark(
+        auth = auth,
+        provider = provider,
+        submit = queue::submit,
+        activeProfileId = profiles.activeProfileId,
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    )
 
     @Provides
     @IntoSet

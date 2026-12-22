@@ -20,7 +20,7 @@ sealed interface AniListWriteEvent {
     /** A status picked with the bookmark. */
     @Serializable
     @SerialName("status")
-    data class StatusSet(val status: AniListStatus) : AniListWriteEvent
+    data class StatusSet(val status: AniListStatus, val isMovie: Boolean = false) : AniListWriteEvent
 
     /** The whole entry removed with the bookmark. */
     @Serializable
