@@ -239,7 +239,7 @@ allowed = [k.strip() for k in degraded_allowed.split(",") if k.strip()]
 def journey_of(test):
     for key, value in (("homeScroll", "home-scroll"), ("fastScroll", "fast-scroll"),
                        ("navigation", "navigation"), ("player", "player"),
-                       ("settingsLibrary", "settings-library")):
+                       ("settings", "settings")):
         if test.startswith(key):
             return value
     return None
