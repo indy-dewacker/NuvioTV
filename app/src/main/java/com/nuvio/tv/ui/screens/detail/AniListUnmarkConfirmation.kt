@@ -17,6 +17,9 @@ sealed interface AniListUnmarkRequest {
      * [removesEntry] when that is episode 1, which removes the entry from the AniList list.
      */
     data class Season(val season: Int, val removesEntry: Boolean = false) : AniListUnmarkRequest
+
+    /** Unmarking a whole series or movie from the hero; [removesEntry] as in [Season], always for a movie. */
+    data class Title(val name: String, val removesEntry: Boolean) : AniListUnmarkRequest
 }
 
 /**

@@ -2214,6 +2214,7 @@
     <string name="anilist_unmark_episode_message">%1$s will be marked unwatched. AniList keeps a single progress count, so every later episode will also be marked unwatched on AniList.</string>
     <string name="anilist_unmark_season_title">Mark season unwatched on AniList?</string>
     <string name="anilist_unmark_season_message">Season %1$d will be marked unwatched. Its progress on AniList will be lowered.</string>
+    <string name="anilist_unmark_title_message">%1$s will be marked unwatched. Its progress on AniList will be lowered.</string>
     <string name="anilist_unmark_removes_message">%1$s will be marked unwatched. Nothing would be left watched, so the entry is removed from your AniList list.</string>
     <string name="anilist_unmark_rewatch_message">%1$s will be marked unwatched. You are rewatching this title, so it stays on your AniList list and its progress is lowered.</string>
     <string name="anilist_unmark_confirm">Mark unwatched</string>

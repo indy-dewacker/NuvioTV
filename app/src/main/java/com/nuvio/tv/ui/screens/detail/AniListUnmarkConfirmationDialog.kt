@@ -11,11 +11,13 @@ internal fun unmarkMessageRes(request: AniListUnmarkRequest, status: CardListSta
     val fromStart = when (request) {
         is AniListUnmarkRequest.Episode -> request.episode <= 1
         is AniListUnmarkRequest.Season -> request.removesEntry
+        is AniListUnmarkRequest.Title -> request.removesEntry
     }
     return when {
         fromStart && status == CardListStatus.REWATCHING -> R.string.anilist_unmark_rewatch_message
         fromStart -> R.string.anilist_unmark_removes_message
         request is AniListUnmarkRequest.Episode -> R.string.anilist_unmark_episode_message
+        request is AniListUnmarkRequest.Title -> R.string.anilist_unmark_title_message
         else -> R.string.anilist_unmark_season_message
     }
 }
@@ -45,6 +47,10 @@ fun AniListUnmarkConfirmationDialog(
             } else {
                 stringResource(messageRes, stringResource(R.string.episodes_season, request.season))
             }
+        }
+        is AniListUnmarkRequest.Title -> {
+            title = stringResource(R.string.anilist_unmark_episode_title)
+            message = stringResource(messageRes, request.name)
         }
     }
     ConfirmDialog(
