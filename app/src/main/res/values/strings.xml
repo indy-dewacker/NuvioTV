@@ -2325,4 +2325,15 @@
     <string name="anilist_connect_success">Connected as %1$s. You can close this page.</string>
     <string name="appearance_app_icon_violet">Violet</string>
     <string name="home_empty_no_sources_title">No content sources</string>
+    <string name="bookmark_add">Add to AniList</string>
+    <string name="bookmark_change">Change AniList status</string>
+    <string name="bookmark_status_watching">Watching</string>
+    <string name="bookmark_status_planning">Planning</string>
+    <string name="bookmark_status_completed">Completed</string>
+    <string name="bookmark_status_paused">Paused</string>
+    <string name="bookmark_status_dropped">Dropped</string>
+    <string name="bookmark_status_rewatching">Rewatching</string>
+    <string name="bookmark_remove">Remove from AniList</string>
+    <string name="bookmark_remove_confirm_title">Remove from AniList?</string>
+    <string name="bookmark_remove_confirm_message">This deletes the AniList entry for %1$s, including its progress, score and dates.</string>
 </resources>

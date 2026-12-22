@@ -16,6 +16,16 @@ sealed interface AniListWriteEvent {
     @Serializable
     @SerialName("unmarked")
     data class Unmarked(val episode: Int?) : AniListWriteEvent
+
+    /** A status picked with the bookmark. */
+    @Serializable
+    @SerialName("status")
+    data class StatusSet(val status: AniListStatus) : AniListWriteEvent
+
+    /** The whole entry removed with the bookmark. */
+    @Serializable
+    @SerialName("removed")
+    data object Removed : AniListWriteEvent
 }
 
 /** One absolute `saveEntry` write; [setStartDate] asks for a start date because the entry has none. */
@@ -84,6 +94,9 @@ private fun planSave(event: AniListWriteEvent, media: AniListMedia): AniListPlan
             val episode = event.episode ?: return AniListPlannedWrite(0, AniListStatus.PLANNING)
             if (entry.progress >= episode) AniListPlannedWrite((episode - 1).coerceAtLeast(0), AniListStatus.CURRENT) else null
         }
+        // No write yet: the write ticket plans these.
+        is AniListWriteEvent.StatusSet -> null
+        AniListWriteEvent.Removed -> null
     }
 }
 

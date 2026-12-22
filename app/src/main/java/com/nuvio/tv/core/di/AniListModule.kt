@@ -13,6 +13,7 @@ import com.nuvio.tv.data.anilist.AndroidAniListCollectionStorage
 import com.nuvio.tv.data.anilist.AndroidAniListAuthStorage
 import com.nuvio.tv.data.anilist.AniListApi
 import com.nuvio.tv.data.anilist.AniListAuthRepository
+import com.nuvio.tv.data.anilist.AniListBookmark
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.AniListScrobbler
 import com.nuvio.tv.data.anilist.AniListTrackingProgressProvider
@@ -24,6 +25,7 @@ import com.nuvio.tv.data.anilist.DefaultAniListAuthRepository
 import com.nuvio.tv.data.anilist.DefaultAniListOwnership
 import com.nuvio.tv.data.anilist.DefaultAniListScrobbler
 import com.nuvio.tv.data.anilist.DefaultAniListWriteQueue
+import com.nuvio.tv.data.anilist.NoOpAniListBookmark
 import com.nuvio.tv.data.anilist.OkHttpAniListApi
 import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
@@ -108,6 +110,10 @@ object AniListModule {
 
     @Provides
     fun writeQueue(queue: DefaultAniListWriteQueue): AniListWriteQueue = queue
+
+    @Provides
+    @Singleton
+    fun bookmark(): AniListBookmark = NoOpAniListBookmark()
 
     @Provides
     @IntoSet
