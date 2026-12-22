@@ -247,6 +247,32 @@ class OkHttpAniListApiTest {
         assertEquals("Validation error", error.message)
     }
 
+    @Test
+    fun `only an AniList error answer is a definitive rejection`() = runBlocking {
+        val errors = """{"errors":[{"message":"Validation error"}],"data":null}"""
+        val answers = listOf(
+            MockResponse().setResponseCode(400).setBody(errors),
+            MockResponse().setResponseCode(404).setBody(errors),
+            MockResponse().setResponseCode(200).setBody(errors),
+            MockResponse().setResponseCode(403).setBody(errors),
+            MockResponse().setResponseCode(200).setBody("<html>Sign in</html>"),
+            MockResponse().setResponseCode(404).setBody("<html>Not here</html>"),
+            MockResponse().setResponseCode(200).setBody("""{"data":{"SaveMediaListEntry":null}}"""),
+            MockResponse().setResponseCode(200).setBody("""{"data":{"DeleteMediaListEntry":{"deleted":false}}}""")
+        )
+
+        val definitive = answers.mapIndexed { index, answer ->
+            server.enqueue(answer)
+            val error = captureFailure {
+                if (index == answers.lastIndex) api.deleteEntry("tok", 9)
+                else api.saveEntry("tok", 1, 1, AniListStatus.CURRENT)
+            }
+            (error as AniListApiException.Invalid).definitive
+        }
+
+        assertEquals(listOf(true, true, true, false, false, false, false, true), definitive)
+    }
+
     private suspend fun captureFailure(block: suspend () -> Any?): Throwable {
         try {
             block()

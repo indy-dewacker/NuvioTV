@@ -7,9 +7,13 @@ import com.nuvio.tv.core.tracking.TrackingMediaKind
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingScrobbleAction
 import com.nuvio.tv.core.tracking.TrackingScrobbleEvent
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -183,6 +187,44 @@ class AniListTrackingWritersTest {
             api.saves
         )
     }
+
+    @Test
+    fun `a batch cancelled during its first request has stored every entry`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, status = AniListStatus.CURRENT, progress = 0)
+        api.afterLookup = { awaitCancellation() }
+        val writer = writer()
+        val caller = launch {
+            writer.addToHistory(1, listOf(episode(5114L, 1), episode(11061L, 2)).map { TrackingHistoryItem(it) })
+        }
+
+        caller.cancelAndJoin()
+
+        assertEquals(listOf("mal:5114", "mal:11061"), stores.storage().read(1).map { it.entryKey })
+    }
+
+    @Test
+    fun `an unmark made while a batch is still sending is not undone by the batch`() =
+        runTest(UnconfinedTestDispatcher()) {
+            api.anime(5114L, status = AniListStatus.CURRENT, progress = 0)
+            api.anime(11061L, episodes = 148, status = AniListStatus.CURRENT, progress = 5)
+            val firstAnswer = CompletableDeferred<Unit>()
+            api.afterLookup = { if (api.lookups.size == 1) firstAnswer.await() }
+            val writer = writer()
+            val batch = launch {
+                writer.addToHistory(1, listOf(episode(5114L, 1), episode(11061L, 12)).map { TrackingHistoryItem(it) })
+            }
+            val unmark = launch { writer.removeFromHistory(1, listOf(episode(11061L, 3))) }
+
+            firstAnswer.complete(Unit)
+            batch.join()
+            unmark.join()
+
+            assertEquals(
+                listOf(saved(1, AniListStatus.CURRENT), saved(2, AniListStatus.CURRENT, mediaId = 110610L)),
+                api.saves
+            )
+            assertEquals(emptyList<AniListQueuedWrite>(), stores.storage().read(1))
+        }
 
     @Test
     fun `an unmark without an episode deletes the entry in one write`() = runTest(UnconfinedTestDispatcher()) {

@@ -1,11 +1,18 @@
 package com.nuvio.tv.data.anilist
 
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import okhttp3.OkHttpClient
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.IOException
@@ -210,7 +217,10 @@ class AniListWriteQueueTest {
             queue.watch("mal:5114", 3)
 
             assertEquals(emptyList<SavedEntry>(), api.saves)
-            assertEquals(listOf(AniListQueuedWrite("mal:5114", 100L, AniListWriteEvent.Watched(3))), stores.storage().read(1))
+            assertEquals(
+                listOf(Triple("mal:5114", 100L, AniListWriteEvent.Watched(3))),
+                stores.storage().read(1).map { Triple(it.entryKey, it.userId, it.event) }
+            )
             assertEquals(emptyList<AniListQueuedWrite>(), stores.storage().read(2))
         }
 
@@ -286,6 +296,109 @@ class AniListWriteQueueTest {
 
         assertEquals(emptyList<SavedEntry>(), api.saves)
         assertEquals(0, queue.pendingCount.first())
+    }
+
+    private fun MockWebServer.queueOverHttp(scope: TestScope) = DefaultAniListWriteQueue(
+        OkHttpAniListApi(OkHttpClient(), url("/").toString()),
+        auth, stores.storage(), active, scope.backgroundScope, warn = {}
+    )
+
+    @Test
+    fun `a 403 or a non-JSON 200 while draining leaves every write queued`() = runTest(UnconfinedTestDispatcher()) {
+        val disabled = MockResponse().setResponseCode(403)
+            .setBody("""{"errors":[{"message":"The AniList API has been temporarily disabled.","status":403}],"data":null}""")
+        val portal = MockResponse().setResponseCode(200).setBody("<html>Sign in to the network</html>")
+        for (key in listOf("mal:5114", "mal:21")) {
+            stores.storage().put(1, AniListQueuedWrite(key, 100L, AniListWriteEvent.Watched(1001)))
+        }
+
+        for (answer in listOf(disabled, portal)) {
+            MockWebServer().use { server ->
+                server.enqueue(answer)
+                val queue = server.queueOverHttp(this)
+                queue.drain(1)
+
+                assertEquals(listOf("mal:5114", "mal:21"), queue.queued().map { it.first })
+            }
+        }
+    }
+
+    @Test
+    fun `a write AniList definitively rejects is dropped and the drain goes on`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        api.saveFailures += network()
+        queue.watch("mal:5114", 3)
+        api.saveFailures += network()
+        queue.watch("mal:21", 1001)
+        api.saveFailures += AniListApiException.Invalid("Validation error", definitive = true)
+
+        queue.drain(1)
+
+        assertEquals(listOf(saved(1001, mediaId = 21L)), api.saves)
+        assertEquals(0, queue.pendingCount.first())
+    }
+
+    @Test
+    fun `a caller cancelled during the request leaves the write queued for a later drain`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val queue = queue()
+            api.afterLookup = { awaitCancellation() }
+            val caller = launch { queue.watch("mal:5114", 3) }
+            assertEquals(1, api.lookups.size)
+
+            caller.cancelAndJoin()
+
+            assertEquals(listOf("mal:5114" to AniListWriteEvent.Watched(3)), queue.queued())
+            api.afterLookup = {}
+            queue.drain(1)
+            assertEquals(listOf(saved(3)), api.saves)
+            assertEquals(0, queue.pendingCount.first())
+        }
+
+    @Test
+    fun `a caller cancelled while waiting its turn leaves the write queued`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        api.afterLookup = { awaitCancellation() }
+        val first = launch { queue.watch("mal:5114", 3) }
+        val second = launch { queue.watch("mal:21", 1001) }
+
+        second.cancelAndJoin()
+
+        assertEquals(listOf("mal:5114", "mal:21"), queue.queued().map { it.first })
+        first.cancelAndJoin()
+    }
+
+    @Test
+    fun `an older write that succeeds keeps a newer one queued meanwhile`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        val firstAnswer = CompletableDeferred<Unit>()
+        api.afterLookup = { if (api.lookups.size == 1) firstAnswer.await() else awaitCancellation() }
+        val older = launch { queue.watch("mal:5114", 3) }
+        val newer = launch { queue.submit(1, "mal:5114", AniListWriteEvent.Unmarked(2)) }
+
+        firstAnswer.complete(Unit)
+        older.join()
+        newer.cancelAndJoin()
+
+        assertEquals(listOf(saved(3)), api.saves)
+        assertEquals(listOf("mal:5114" to AniListWriteEvent.Unmarked(2)), queue.queued())
+    }
+
+    @Test
+    fun `a success does not remove the same mark made again after an unmark`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        val firstAnswer = CompletableDeferred<Unit>()
+        api.afterLookup = { if (api.lookups.size == 1) firstAnswer.await() else awaitCancellation() }
+        val first = launch { queue.watch("mal:5114", 3) }
+        val unmark = launch { queue.submit(1, "mal:5114", AniListWriteEvent.Unmarked(2)) }
+        val again = launch { queue.watch("mal:5114", 3) }
+
+        firstAnswer.complete(Unit)
+        first.join()
+        again.cancelAndJoin()
+        unmark.cancelAndJoin()
+
+        assertEquals(listOf("mal:5114" to AniListWriteEvent.Watched(3)), queue.queued())
     }
 
     @Test

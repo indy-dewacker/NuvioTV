@@ -4,6 +4,7 @@ import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -12,14 +13,17 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
+import java.util.UUID
 
 /**
- * Sends AniList list writes, and keeps the ones AniList has not confirmed in a per-profile queue.
+ * Sends AniList list writes. Each is stored in a per-profile queue before it is sent, and stays there
+ * until AniList accepts or definitively rejects it.
  *
  * Every write is one `mediaWithListEntry` lookup and at most one absolute `saveEntry` or `deleteEntry`, planned by
  * [planAniListWrite] against the entry as it is now, so re-running a queued write is harmless. All
- * writes and drains run one at a time, so an older queued event never lands after a newer one.
+ * sends and drains run one at a time, so an older queued event never lands after a newer one.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultAniListWriteQueue(
@@ -55,17 +59,33 @@ class DefaultAniListWriteQueue(
     }
 
     /** Writes [event] for the AniList entry [entryKey] (`mal:<id>` or `anilist:<id>`) of [profileId]. */
-    suspend fun submit(profileId: Int, entryKey: String, event: AniListWriteEvent) = mutex.withLock {
-        val scope = auth.authScope(profileId) ?: return@withLock
-        val write = AniListQueuedWrite(entryKey, scope.userId, event)
-        if (auth.state(profileId).first() !is AniListAuthState.Connected) {
-            storage.put(profileId, write)
-            return@withLock
-        }
-        when (send(scope, write)) {
-            // An older event for the same entry is superseded by this one, unless it is a later watch.
-            Outcome.DONE -> storage.removeSupersededBy(profileId, write)
-            Outcome.RETRY -> storage.put(profileId, write)
+    suspend fun submit(profileId: Int, entryKey: String, event: AniListWriteEvent) =
+        submit(profileId, mapOf(entryKey to event))
+
+    /**
+     * Writes one event per entry key. All of them are stored before the first is sent, so a caller
+     * cancelled from then on (the screen closed, the process died) leaves them for the next drain.
+     */
+    suspend fun submit(profileId: Int, events: Map<String, AniListWriteEvent>) {
+        // Not cancellable and outside the mutex: a mark is kept even if its caller leaves at once.
+        val (scope, writes) = withContext(NonCancellable) {
+            val scope = auth.authScope(profileId) ?: return@withContext null
+            scope to events.map { (entryKey, event) ->
+                AniListQueuedWrite(entryKey, scope.userId, event, UUID.randomUUID().toString())
+                    .also { storage.put(profileId, it) }
+            }
+        } ?: return
+        for (write in writes) {
+            mutex.withLock {
+                // No longer queued: a newer mark replaced it, or it was sent or dropped while this one
+                // waited. Sending it now could land after that newer mark.
+                if (auth.state(profileId).first() is AniListAuthState.Connected &&
+                    write in storage.read(profileId) &&
+                    send(scope, write) == Outcome.DONE
+                ) {
+                    storage.remove(profileId, write)
+                }
+            }
         }
     }
 
@@ -86,7 +106,7 @@ class DefaultAniListWriteQueue(
                 continue
             }
             when (send(scope, write)) {
-                // Removed only once AniList answered, so a drain cut short re-sends it, never loses it.
+                // Removed only once AniList decided, so a drain cut short re-sends it, never loses it.
                 Outcome.DONE -> storage.remove(profileId, write)
                 Outcome.RETRY -> return@withLock
             }
@@ -120,10 +140,13 @@ class DefaultAniListWriteQueue(
                     auth.markNeedsReconnection(scope.profileId)
                     Outcome.RETRY
                 }
-                is AniListApiException.Invalid -> {
+                is AniListApiException.Invalid -> if (error.definitive) {
                     // A request AniList refuses as such will be refused again; keeping it would block the queue.
                     warn("AniList refused the write for ${write.entryKey}: ${error.message}")
                     Outcome.DONE
+                } else {
+                    warn("No AniList answer for ${write.entryKey}, the write stays queued: ${error.message}")
+                    Outcome.RETRY
                 }
                 is AniListApiException.Network,
                 is AniListApiException.RateLimited,
