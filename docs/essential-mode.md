@@ -94,7 +94,7 @@ Advanced mode is for users who want:
 
 - Essential mode is not a parental-control mode.
 - Essential mode is not a content-filtering mode.
-- Essential mode should not uninstall add-ons, delete libraries, reset user preferences, or disable existing advanced settings without explicit confirmation.
+- Essential mode should not uninstall add-ons, reset user preferences, or disable existing advanced settings without explicit confirmation.
 - Essential mode should not fork the app into a separate build flavor.
 
 ## Recommended Mode Behavior
