@@ -1145,8 +1145,8 @@
     <string name="addon_install_btn">התקנה</string>
     <string name="addon_install_success">%1$s הותקן</string>
     <string name="addon_tracking_consent_title">תוסף מעקב</string>
-    <string name="addon_tracking_consent_body">%1$s הוא תוסף מעקב. Nuvio תשלח אליו את הפעילות שלך: מה שמופעל, מושהה ומופסק יחד עם מיקום ההפעלה, מה שנוסף לספרייה שלך או מוסר ממנה, ומה שסומן כנצפה או כלא נצפה. הנתונים האלה יוצאים מ-Nuvio ומטופלים על ידי מפתח התוסף ועל ידי השירות שאליו הוא מתחבר.</string>
-    <string name="addon_tracking_consent_checkbox">הסכמה לשיתוף פעילות הצפייה והספרייה שלי עם התוסף הזה</string>
+    <string name="addon_tracking_consent_body">%1$s הוא תוסף מעקב. Nuvio תשלח אליו את הפעילות שלך: מה שמופעל, מושהה ומופסק יחד עם מיקום ההפעלה, ומה שסומן כנצפה או כלא נצפה. הנתונים האלה יוצאים מ-Nuvio ומטופלים על ידי מפתח התוסף ועל ידי השירות שאליו הוא מתחבר.</string>
+    <string name="addon_tracking_consent_checkbox">הסכמה לשיתוף פעילות הצפייה שלי עם התוסף הזה</string>
     <string name="addon_tracking_consent_checked">מסומן</string>
     <string name="addon_tracking_consent_unchecked">לא מסומן</string>
     <string name="addon_tracking_consent_cancel">ביטול</string>

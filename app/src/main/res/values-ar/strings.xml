@@ -222,7 +222,6 @@
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">تمت الإضافة للمكتبة</string>
-    <string name="cd_in_library">في المكتبة</string>
     <string name="detail_removed_from_library">تمت الإزالة من المكتبة</string>
     <string name="detail_episode_marked_watched">تم تعليم الحلقة كمشاهَدة</string>
     <string name="detail_episode_marked_unwatched">تم تعليم الحلقة كغير مشاهَدة</string>
@@ -856,8 +855,8 @@
     <string name="layout_custom">مخصص</string>
     <string name="layout_always_show_landscape_clearlogo">إظهار الخلفية مع الشعار دائمًا للملصقات الأفقية</string>
     <string name="layout_always_show_landscape_clearlogo_sub">تجاهل الملصق الأفقي من الإضافة واستخدام الخلفية مع الشعار الشفاف بدلًا منه.</string>
-    <string name="layout_show_library_badge_sub">وضع شارة على شكل إشارة مرجعية على ملصقات العناوين الموجودة في مكتبتك.</string>
-    <string name="layout_show_library_badge">إظهار شارة \"في المكتبة\"</string>
+    <string name="layout_show_library_badge_sub">وضع شارة على الملصقات توضّح حالة العنوان في قائمتك على AniList.</string>
+    <string name="layout_show_library_badge">إظهار شارة حالة AniList</string>
     <string name="layout_hero_description_auto_scroll">التمرير التلقائي للأوصاف</string>
     <string name="layout_hero_description_auto_scroll_sub">تمرير الأوصاف الطويلة ببطء في الشاشة الرئيسية بدلًا من قصّها.</string>
     <string name="web_subtitle_font_title">خطوط الترجمة</string>
@@ -1013,9 +1012,9 @@
     <string name="addon_installing">جارٍ التثبيت</string>
     <string name="addon_install_btn">تثبيت</string>
     <string name="addon_install_success">تم تثبيت %1$s</string>
-    <string name="addon_tracking_consent_body">%1$s إضافة تتبّع. سيرسل Nuvio إليها نشاطك: ما تشغّله وتوقفه مؤقتًا وتنهيه مع موضع التشغيل، وما تضيفه إلى مكتبتك أو تزيله منها، وما تعلّمه كمُشاهَد أو غير مُشاهَد. تنتقل هذه البيانات خارج نطاق Nuvio، وتخضع لمعالجة مطوّر الإضافة والخدمة التي تتصل بها.</string>
+    <string name="addon_tracking_consent_body">%1$s إضافة تتبّع. سيرسل Nuvio إليها نشاطك: ما تشغّله وتوقفه مؤقتًا وتنهيه مع موضع التشغيل، وما تعلّمه كمُشاهَد أو غير مُشاهَد. تنتقل هذه البيانات خارج نطاق Nuvio، وتخضع لمعالجة مطوّر الإضافة والخدمة التي تتصل بها.</string>
     <string name="addon_tracking_consent_cancel">إلغاء</string>
-    <string name="addon_tracking_consent_checkbox">أوافق على مشاركة نشاط مشاهدتي ومكتبتي مع هذه الإضافة</string>
+    <string name="addon_tracking_consent_checkbox">أوافق على مشاركة نشاط مشاهدتي مع هذه الإضافة</string>
     <string name="addon_tracking_consent_checked">محدَّد</string>
     <string name="addon_tracking_consent_install">تثبيت</string>
     <string name="addon_tracking_consent_title">إضافة تتبّع</string>

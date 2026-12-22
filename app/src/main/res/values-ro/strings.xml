@@ -1117,8 +1117,8 @@
     <string name="addon_install_btn">Instalează</string>
     <string name="addon_install_success">%1$s a fost instalat</string>
     <string name="addon_tracking_consent_title">Addon de urmărire</string>
-    <string name="addon_tracking_consent_body">%1$s este un addon de urmărire. Nuvio îi va trimite activitatea ta: ce redai, pui pe pauză și oprești împreună cu poziția de redare, ce adaugi sau elimini din Bibliotecă și ce marchezi ca vizionat sau nevizionat. Aceste date părăsesc Nuvio și sunt gestionate de dezvoltatorul addon-ului și de serviciul la care se conectează.</string>
-    <string name="addon_tracking_consent_checkbox">Sunt de acord să partajez activitatea de vizionare și Biblioteca cu acest addon</string>
+    <string name="addon_tracking_consent_body">%1$s este un addon de urmărire. Nuvio îi va trimite activitatea ta: ce redai, pui pe pauză și oprești împreună cu poziția de redare și ce marchezi ca vizionat sau nevizionat. Aceste date părăsesc Nuvio și sunt gestionate de dezvoltatorul addon-ului și de serviciul la care se conectează.</string>
+    <string name="addon_tracking_consent_checkbox">Sunt de acord să partajez activitatea de vizionare cu acest addon</string>
     <string name="addon_tracking_consent_checked">Bifat</string>
     <string name="addon_tracking_consent_unchecked">Nebifat</string>
     <string name="addon_tracking_consent_cancel">Anulează</string>

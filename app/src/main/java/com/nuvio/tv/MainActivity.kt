@@ -260,9 +260,6 @@ open class MainActivity : ComponentActivity() {
     lateinit var experienceModeDataStore: ExperienceModeDataStore
 
     @Inject
-    lateinit var libraryRepository: com.nuvio.tv.domain.repository.LibraryRepository
-
-    @Inject
     lateinit var aniListProgressProvider: com.nuvio.tv.data.anilist.AniListTrackingProgressProvider
 
     @Inject
@@ -532,15 +529,6 @@ open class MainActivity : ComponentActivity() {
                     )
                 }
                 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-                val libraryMembershipLookup = remember {
-                    val noLibraryMembership = com.nuvio.tv.core.tracking.LibraryMembershipLookup { _, _ -> false }
-                    layoutPreferenceDataStore.showLibraryBadge
-                        .distinctUntilChanged()
-                        .flatMapLatest { showLibraryBadge ->
-                            if (showLibraryBadge) libraryRepository.membershipLookup else flowOf(noLibraryMembership)
-                        }
-                }.collectAsState(initial = com.nuvio.tv.core.tracking.LibraryMembershipLookup { _, _ -> false })
-                @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
                 val listStatusLookup = remember {
                     layoutPreferenceDataStore.showLibraryBadge
                         .distinctUntilChanged()
@@ -550,7 +538,6 @@ open class MainActivity : ComponentActivity() {
                         }
                 }.collectAsState(initial = com.nuvio.tv.core.tracking.NoListStatusLookup)
                 CompositionLocalProvider(
-                    com.nuvio.tv.ui.components.LocalLibraryMembershipLookup provides libraryMembershipLookup,
                     com.nuvio.tv.ui.components.LocalListStatusLookup provides listStatusLookup,
                     LocalDensity provides clampedFontScaleDensity,
                     LocalBringIntoViewSpec provides bringIntoViewSpec,

@@ -71,6 +71,7 @@ fun GridContentCard(
     showLogo: Boolean = false,
     imageCrossfade: Boolean = true,
     isWatched: Boolean = false,
+    // shortcut: unused, only LibraryScreen still passes it; delete together with that screen.
     isInLibrary: Boolean? = null,
     focusRequester: FocusRequester? = null,
     upFocusRequester: FocusRequester? = null,
@@ -346,13 +347,6 @@ fun GridContentCard(
                 } else if (listStatus != null) {
                     ListStatusMarker(
                         status = listStatus,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
-                            .zIndex(2f)
-                    )
-                } else if (isInLibrary ?: LocalLibraryMembershipLookup.current.value.contains(item.id, item.apiType)) {
-                    LibraryMarker(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)

@@ -988,8 +988,8 @@
   <string name="addon_install_btn">Εγκατάσταση</string>
   <string name="addon_install_success">Εγκαταστάθηκε το %1$s</string>
   <string name="addon_tracking_consent_title">Πρόσθετο παρακολούθησης</string>
-  <string name="addon_tracking_consent_body">Το %1$s είναι πρόσθετο παρακολούθησης. Το Nuvio θα του στέλνει τη δραστηριότητά σας: τι αναπαράγετε, τι παγώνετε και τι διακόπτετε μαζί με τη θέση αναπαραγωγής, τι προσθέτετε ή αφαιρείτε από τη βιβλιοθήκη σας και τι σημαίνετε ως προβληθέν ή μη προβληθέν. Αυτά τα δεδομένα φεύγουν από το Nuvio και τα διαχειρίζεται ο δημιουργός του προσθέτου και η υπηρεσία στην οποία συνδέεται.</string>
-  <string name="addon_tracking_consent_checkbox">Συμφωνώ να μοιράζομαι τη δραστηριότητα προβολής και τη βιβλιοθήκη μου με αυτό το πρόσθετο</string>
+  <string name="addon_tracking_consent_body">Το %1$s είναι πρόσθετο παρακολούθησης. Το Nuvio θα του στέλνει τη δραστηριότητά σας: τι αναπαράγετε, τι παγώνετε και τι διακόπτετε μαζί με τη θέση αναπαραγωγής και τι σημαίνετε ως προβληθέν ή μη προβληθέν. Αυτά τα δεδομένα φεύγουν από το Nuvio και τα διαχειρίζεται ο δημιουργός του προσθέτου και η υπηρεσία στην οποία συνδέεται.</string>
+  <string name="addon_tracking_consent_checkbox">Συμφωνώ να μοιράζομαι τη δραστηριότητα προβολής μου με αυτό το πρόσθετο</string>
   <string name="addon_tracking_consent_checked">Επιλεγμένο</string>
   <string name="addon_tracking_consent_unchecked">Μη επιλεγμένο</string>
   <string name="addon_tracking_consent_cancel">Άκυρο</string>

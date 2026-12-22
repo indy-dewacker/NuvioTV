@@ -30,14 +30,10 @@ class LibraryRepositoryLocalTest {
             appContext = mockk<Context>(relaxed = true),
             libraryPreferences = preferences,
             metaRepository = mockk<MetaRepository>(relaxed = true),
-            profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
-            addonEventDispatcher = mockk(relaxed = true)
+            profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
         )
 
         assertEquals(listOf("tt0944947", "mal:1535"), repository.libraryItems.first().map { it.id })
-        val lookup = repository.membershipLookup.first()
-        assertEquals(true, lookup.contains("mal:1535", "series"))
-        assertEquals(false, lookup.contains("tt0000001", "series"))
     }
 
     @Test
@@ -49,8 +45,7 @@ class LibraryRepositoryLocalTest {
             appContext = mockk<Context>(relaxed = true),
             libraryPreferences = preferences,
             metaRepository = mockk<MetaRepository>(relaxed = true),
-            profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
-            addonEventDispatcher = mockk(relaxed = true)
+            profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
         )
         val input = LibraryEntryInput(itemId = "tt0944947", itemType = "series", title = "Game of Thrones")
 
@@ -72,8 +67,7 @@ class LibraryRepositoryLocalTest {
             appContext = mockk<Context>(relaxed = true),
             libraryPreferences = preferences,
             metaRepository = mockk<MetaRepository>(relaxed = true),
-            profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) },
-            addonEventDispatcher = mockk(relaxed = true)
+            profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
         )
 
         repository.toggleDefault(

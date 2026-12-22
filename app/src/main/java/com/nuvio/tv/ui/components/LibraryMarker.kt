@@ -25,17 +25,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import com.nuvio.tv.R
-import com.nuvio.tv.core.tracking.LibraryMembershipLookup
 import com.nuvio.tv.core.tracking.ListStatusLookup
 import com.nuvio.tv.core.tracking.NoListStatusLookup
 import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.ui.theme.NuvioColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.accentBrush
-
-val LocalLibraryMembershipLookup = staticCompositionLocalOf<State<LibraryMembershipLookup>> {
-    mutableStateOf(LibraryMembershipLookup { _, _ -> false })
-}
 
 val LocalListStatusLookup = staticCompositionLocalOf<State<ListStatusLookup>> {
     mutableStateOf(NoListStatusLookup)
@@ -63,7 +58,7 @@ fun ListStatusMarker(
         CardListStatus.DROPPED -> Icons.Default.Close to R.string.cd_list_status_dropped
         CardListStatus.COMPLETED -> Icons.Default.Check to R.string.episodes_cd_watched
     }
-    // Status hues come from the semantic tokens; planning stays on the accent like the library bookmark.
+    // Status hues come from the semantic tokens; planning stays on the accent.
     val fill: Color? = when (status) {
         CardListStatus.WATCHING -> NuvioColors.Info
         CardListStatus.REWATCHING -> NuvioColors.Success
@@ -79,27 +74,6 @@ fun ListStatusMarker(
             .size(size)
             .shadow(10.dp, shape = CircleShape, spotColor = Color.Transparent)
             .background(if (fill != null) SolidColor(fill) else palette.accentBrush(), CircleShape)
-            .padding(iconPadding)
-    )
-}
-
-@Composable
-fun LibraryMarker(
-    modifier: Modifier = Modifier,
-    size: Dp = 21.dp,
-    iconSize: Dp = 14.dp
-) {
-    val palette = NuvioTheme.palette
-    val iconPadding = ((size - iconSize) / 2f).coerceAtLeast(0.dp)
-
-    Icon(
-        imageVector = Icons.Default.Bookmark,
-        tint = palette.onSecondary,
-        contentDescription = stringResource(R.string.cd_in_library),
-        modifier = modifier
-            .size(size)
-            .shadow(10.dp, shape = CircleShape, spotColor = Color.Transparent)
-            .background(palette.accentBrush(), CircleShape)
             .padding(iconPadding)
     )
 }

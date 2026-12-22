@@ -25,8 +25,6 @@ enum class AddonPlayerAction(val wireValue: String) {
 }
 
 enum class AddonLibraryAction(val wireValue: String) {
-    LIBRARY_ADD("libraryAdd"),
-    LIBRARY_REMOVE("libraryRemove"),
     WATCHED("watched"),
     UNWATCHED("unwatched")
 }

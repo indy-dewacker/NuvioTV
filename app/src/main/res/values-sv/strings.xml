@@ -1431,8 +1431,8 @@
     <!-- Missing: AddonManager -->
     <string name="addon_install_success">%1$s har installerats</string>
     <string name="addon_tracking_consent_title">Spårningstillägg</string>
-    <string name="addon_tracking_consent_body">%1$s är ett spårningstillägg. Nuvio skickar information till tillägget om vad du spelar upp, pausar och stoppar samt uppspelningspositionen, vad du lägger till i eller tar bort från biblioteket och vad du markerar som sett eller osett. Informationen skickas utanför Nuvio och hanteras av tilläggets utvecklare och den tjänst som tillägget ansluter till.</string>
-    <string name="addon_tracking_consent_checkbox">Jag samtycker till att dela min visningsaktivitet och mitt bibliotek med det här tillägget</string>
+    <string name="addon_tracking_consent_body">%1$s är ett spårningstillägg. Nuvio skickar information till tillägget om vad du spelar upp, pausar och stoppar samt uppspelningspositionen och vad du markerar som sett eller osett. Informationen skickas utanför Nuvio och hanteras av tilläggets utvecklare och den tjänst som tillägget ansluter till.</string>
+    <string name="addon_tracking_consent_checkbox">Jag samtycker till att dela min visningsaktivitet med det här tillägget</string>
     <string name="addon_tracking_consent_checked">Markerat</string>
     <string name="addon_tracking_consent_unchecked">Omarkerat</string>
     <string name="addon_tracking_consent_cancel">Avbryt</string>

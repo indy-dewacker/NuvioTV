@@ -26,6 +26,7 @@ class WatchProgressRepositoryLocalOnlyTest {
     }
     private val watchedPreferences = mockk<WatchedItemsPreferences>(relaxed = true)
     private val metaRepository = mockk<MetaRepository>(relaxed = true)
+    private val addonEvents = mockk<AddonEventDispatcher>(relaxed = true)
     private val repository = WatchProgressRepositoryImpl(
         watchProgressPreferences = progressPreferences,
         watchProgressSettingsDataStore = mockk(relaxed = true),
@@ -34,9 +35,39 @@ class WatchProgressRepositoryLocalOnlyTest {
         profileManager = profileManager,
         trackingProgressProviders = TrackingProgressProviderRegistry(emptySet()),
         trackingHistoryWriters = TrackingHistoryWriterRegistry(emptySet()),
-        addonEventDispatcher = mockk(relaxed = true),
+        addonEventDispatcher = addonEvents,
         aniListOwnership = FakeAniListOwnership()
     )
+
+    @Test
+    fun `an add-on with the library resource hears an episode being marked and unmarked`() = runTest {
+        coEvery { addonEvents.hasEnabledAddonFor(ADDON_LIBRARY_RESOURCE) } returns true
+        val episode = WatchProgress(
+            contentId = "tt0944947",
+            contentType = "series",
+            name = "Game of Thrones",
+            poster = null,
+            backdrop = null,
+            logo = null,
+            videoId = "tt0944947:1:2",
+            season = 1,
+            episode = 2,
+            episodeTitle = null,
+            position = 3_000L,
+            duration = 10_000L,
+            lastWatched = 100L
+        )
+
+        repository.markAsCompleted(episode)
+        repository.removeFromHistory("tt0944947", "tt0944947:1:2", 1, 2)
+
+        verify(exactly = 1) {
+            addonEvents.libraryVideos("series", "tt0944947", AddonLibraryAction.WATCHED, listOf("tt0944947:1:2"))
+        }
+        verify(exactly = 1) {
+            addonEvents.libraryVideos("series", "tt0944947", AddonLibraryAction.UNWATCHED, listOf("tt0944947:1:2"))
+        }
+    }
 
     @Test
     fun `saving, marking watched, unmarking and deleting tt0111161 changes only the local stores`() = runTest {
