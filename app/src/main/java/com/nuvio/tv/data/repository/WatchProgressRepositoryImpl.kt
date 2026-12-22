@@ -737,10 +737,13 @@ class WatchProgressRepositoryImpl @Inject constructor(
             seasonNumber = season,
             episodeNumber = episode
         )
-        aniListOwner(contentId)?.applyOptimisticRemoval(contentId, season, episode)
-        broadcastHistoryRemoval(profileId, listOf(media))
+        // Local first: a failed save must leave AniList's state alone.
         watchProgressPreferences.removeProgress(contentId, season, episode, profileId)
         watchedItemsPreferences.unmarkAsWatched(contentId, season, episode, profileId = profileId)
+        if (profileManager.activeProfileId.value == profileId) {
+            aniListOwner(contentId)?.applyOptimisticRemoval(contentId, season, episode)
+        }
+        broadcastHistoryRemoval(profileId, listOf(media))
     }
 
     override suspend fun removeFromHistoryBatch(
@@ -855,13 +858,14 @@ class WatchProgressRepositoryImpl @Inject constructor(
             progressPercent = 100f,
             lastWatched = now
         )
+        // Local first: a failed save must leave AniList's state alone.
+        watchProgressPreferences.saveProgress(completed, profileId = profileId)
+        val watchedItem = completed.toWatchedItem(watchedAt = now)
+        watchedItemsPreferences.markAsWatched(watchedItem, profileId = profileId)
         if (profileManager.activeProfileId.value == profileId) {
             optimisticContinueWatchingUpdates.tryEmit(completed)
             aniListOwner(completed.contentId)?.applyOptimisticProgress(completed, quiet = false)
         }
-        watchProgressPreferences.saveProgress(completed, profileId = profileId)
-        val watchedItem = completed.toWatchedItem(watchedAt = now)
-        watchedItemsPreferences.markAsWatched(watchedItem, profileId = profileId)
         if (broadcastTrackingHistory) {
             broadcastHistoryAdd(profileId, listOf(completed.toTrackingHistoryItem(now)))
         }
@@ -909,14 +913,15 @@ class WatchProgressRepositoryImpl @Inject constructor(
             )
         }
 
+        // Local first: a failed save must leave AniList's state alone.
+        watchProgressPreferences.saveProgressBatch(completedList, profileId = profileId)
+        val watchedItems = completedList.map { progress -> progress.toWatchedItem(watchedAt = now) }
+        watchedItemsPreferences.markAsWatchedBatch(watchedItems, profileId = profileId)
         if (profileManager.activeProfileId.value == profileId) {
             completedList.forEach { progress ->
                 aniListOwner(progress.contentId)?.applyOptimisticProgress(progress, quiet = false)
             }
         }
-        watchProgressPreferences.saveProgressBatch(completedList, profileId = profileId)
-        val watchedItems = completedList.map { progress -> progress.toWatchedItem(watchedAt = now) }
-        watchedItemsPreferences.markAsWatchedBatch(watchedItems, profileId = profileId)
         broadcastHistoryAdd(profileId, completedList.map { it.toTrackingHistoryItem(now) })
     }
 
