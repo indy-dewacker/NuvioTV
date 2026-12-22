@@ -23,7 +23,6 @@ import io.mockk.mockkObject
 import io.mockk.slot
 import io.mockk.unmockkObject
 import io.mockk.verify
-import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -31,12 +30,11 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
-/** Essential setup: a phone-proposed addon that needs consent can be granted or declined on the TV. */
+/** The view model side of Essential setup consent; EssentialAddonSetupConsentTvTest covers the screen. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class EssentialAddonSetupConsentTest {
 
@@ -122,19 +120,5 @@ class EssentialAddonSetupConsentTest {
         assertEquals(false, pending?.isApplying)
         coVerify(exactly = 0) { repository.setAddonOrder(any()) }
         verify(exactly = 0) { server.confirmChange(any()) }
-    }
-
-    // No Compose UI tests in this repo, so the screen's wiring is checked in its source.
-    @Test
-    fun `the setup screen shows the consent dialog and wires grant and decline`() {
-        val source = File("src/main/java/com/nuvio/tv/ui/screens/addon/EssentialAddonSetupScreen.kt").readText()
-
-        val dialog = Regex(
-            """if \(pending\.awaitingTrackingConsent\) \{\s*TrackingAddonConsentDialog\((.*?)\n\s*\)\s*\}""",
-            RegexOption.DOT_MATCHES_ALL
-        ).find(source)?.groupValues?.get(1).orEmpty()
-
-        assertTrue(dialog.contains("onInstall = { viewModel.confirmPendingChange(trackingConsentGiven = true) }"))
-        assertTrue(dialog.contains("onDismiss = viewModel::dismissPendingTrackingConsent"))
     }
 }
