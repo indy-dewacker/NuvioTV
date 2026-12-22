@@ -10,3 +10,20 @@ import android.content.Intent
  */
 internal fun isFreshLaunchIntent(hasSavedInstanceState: Boolean, intentFlags: Int): Boolean =
     !hasSavedInstanceState && intentFlags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
+
+/**
+ * The title of the TV home tile that cold-started the activity, null for any other launch. It
+ * belongs to the first main content shown, so a later profile switch starts on Home.
+ */
+internal class ColdStartTileLaunch(private var contentId: String?) {
+
+    /**
+     * The title to open, at most once. The launch is used up even when no layout is chosen yet
+     * and nothing opens.
+     */
+    fun consume(layoutChosen: Boolean): String? {
+        val launchContentId = contentId
+        contentId = null
+        return launchContentId.takeIf { layoutChosen }
+    }
+}

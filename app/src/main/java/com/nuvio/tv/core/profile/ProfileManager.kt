@@ -69,6 +69,8 @@ class ProfileManager @Inject constructor(
         val exists = profiles.value.any { it.id == id }
         if (exists) {
             profileDataStore.setActiveProfile(id)
+            // The caller shows the main content next; it must not start with the previous profile.
+            activeProfileId.first { it == id }
         }
     }
 

@@ -336,7 +336,8 @@ open class MainActivity : ComponentActivity() {
             hasSavedInstanceState = savedInstanceState != null,
             intentFlags = intent?.flags ?: 0
         )
-        val launchContentId = intent?.getStringExtra("contentId")?.takeIf { isFreshLaunch }
+        val coldStartTileLaunch =
+            ColdStartTileLaunch(intent?.getStringExtra("contentId")?.takeIf { isFreshLaunch })
         val launchContentType = intent?.getStringExtra("contentType")
         val launchMode = intent?.getStringExtra("launchMode")
         val launchVideoId = intent?.getStringExtra("videoId")
@@ -724,8 +725,10 @@ open class MainActivity : ComponentActivity() {
                     }
 
                     // Navigate to content when launched from the Continue Watching channel row.
+                    // This effect runs again each time the main content is rebuilt (profile switch).
                     LaunchedEffect(navController) {
-                        if (launchContentId != null && launchContentType != null && layoutChosen) {
+                        val launchContentId = coldStartTileLaunch.consume(layoutChosen)
+                        if (launchContentId != null && launchContentType != null) {
                             if (launchMode == "stream" && launchVideoId != null && launchName != null) {
                                 navController.navigate(
                                     Screen.Stream.createRoute(
