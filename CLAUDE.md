@@ -19,7 +19,7 @@ Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack C
 - Local build setup (JDK 17 via `JAVA_HOME`, `sdk.dir`, a release keystore even for debug builds, the in-process Kotlin flag for parallel runs): see `docs/project-notes.md`.
 - Copy `local.example.properties` to `local.properties` and fill in what you need (`SIMKL_CLIENT_ID` for the Skip Intro mapper, etc.). Placeholders let it build, but backend features will not work.
 - Single build flavor. ApplicationIds are `be.ondie.nuvioanime` (release) and `be.ondie.nuvioanime.debug` (debug). The deep-link scheme is `nuvioanime://` (the `stremio` scheme is kept).
-- Deploy is by sideloading the APK onto the TV (ADR-0007). There is no store release and no in-app updater.
+- Deploy is by sideloading the APK onto the TV (ADR-20261221-2154). There is no store release and no in-app updater.
 - Every build, debug included, is signed with the fork's dedicated release key (ADR-0005), kept outside the repo and in GitHub Actions secrets. Setup, backup and restore: `docs/project-notes.md` (Signing key). Losing it means uninstalling the app to update.
 - CI (`.github/workflows/pr-full-debug-build.yml`, the only workflow) runs a fixed subset of unit tests (stream autoplay, player startup) plus `assembleDebug`, signed from the secrets. Run at least that subset for changes in those areas.
 - Native code is optional and off by default: Dolby Vision Profile 7→8.1 (`DOVI_*` in `local.properties`, sources under `app/src/main/cpp`, prebuilt `libdovi` in `DV7/`), a local FFmpeg downmix decoder (`USE_LOCAL_FFMPEG_DECODER`, module `:ffmpeg-decoder-downmix`), and `libmpv-android/`. `:baselineprofile` is the baseline-profile module.

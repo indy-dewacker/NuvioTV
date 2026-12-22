@@ -11,7 +11,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.Canvas
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.snap
@@ -66,9 +65,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalConfiguration
@@ -827,7 +824,6 @@ private fun EpisodeCard(
     val progressPercent = remember(watchProgress) { watchProgress?.progressPercentage ?: 0f }
     val showProgress = remember(watchProgress) { watchProgress?.isInProgress() == true }
     val showCompletedBadge = isWatched
-    val showNotStartedBadge = !showCompletedBadge && !showProgress
     val isUnavailable = remember(episode.available) { episode.available == false }
     val cardBgColor = NuvioTheme.colors.BackgroundCard
     val isFocusedState = remember { mutableStateOf(false) }
@@ -900,7 +896,6 @@ private fun EpisodeCard(
     val badgeBgColor = remember { Color.Black.copy(alpha = 0.42f) }
     val badgeShape = remember(cardMetrics.episodeBadgeCornerRadius) { RoundedCornerShape(cardMetrics.episodeBadgeCornerRadius) }
     val progressBgColor = remember { Color.Black.copy(alpha = 0.45f) }
-    val notStartedBadgeColor = remember(textSecondary) { textSecondary.copy(alpha = 0.9f) }
     val thumbnailRequest = remember(context, episode.thumbnail, thumbnailWidthPx, thumbnailHeightPx, shouldBlur) {
         ImageRequest.Builder(context)
             .data(episode.thumbnail)
@@ -1250,25 +1245,6 @@ private fun EpisodeCard(
                         maxLines = 1
                     )
                 }
-            } else if (showNotStartedBadge) {
-                val dashEffect = remember { PathEffect.dashPathEffect(floatArrayOf(7f, 5f), 0f) }
-                Canvas(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(
-                            end = cardMetrics.statusBadgeInset,
-                            top = cardMetrics.statusBadgeInset
-                        )
-                        .size(cardMetrics.statusBadgeSize)
-                ) {
-                    drawCircle(
-                        color = notStartedBadgeColor,
-                        style = Stroke(
-                            width = NuvioTheme.spacing.xxs.toPx(),
-                            pathEffect = dashEffect
-                        )
-                    )
-                }
             }
         }
     }
@@ -1370,7 +1346,7 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 episodeBadgeLetterSpacing = 1.0.sp,
                 titleLineHeight = 28.sp,
                 descriptionLineHeight = 22.sp,
-                descriptionMaxLines = 4,
+                descriptionMaxLines = 2,
                 metadataIconSize = NuvioTheme.spacing.lg,
                 imdbLogoWidth = 28.dp,
                 imdbLogoHeight = 14.dp,
@@ -1395,7 +1371,7 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 episodeBadgeLetterSpacing = 0.9.sp,
                 titleLineHeight = 25.sp,
                 descriptionLineHeight = 20.sp,
-                descriptionMaxLines = 4,
+                descriptionMaxLines = 2,
                 metadataIconSize = 15.dp,
                 imdbLogoWidth = 26.dp,
                 imdbLogoHeight = 13.dp,
@@ -1420,7 +1396,7 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 episodeBadgeLetterSpacing = 0.9.sp,
                 titleLineHeight = 22.sp,
                 descriptionLineHeight = 18.sp,
-                descriptionMaxLines = 3,
+                descriptionMaxLines = 2,
                 metadataIconSize = 14.dp,
                 imdbLogoWidth = NuvioTheme.spacing.xl,
                 imdbLogoHeight = NuvioTheme.spacing.md,
@@ -1445,7 +1421,7 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 episodeBadgeLetterSpacing = 0.8.sp,
                 titleLineHeight = 19.sp,
                 descriptionLineHeight = 16.sp,
-                descriptionMaxLines = 3,
+                descriptionMaxLines = 2,
                 metadataIconSize = 13.dp,
                 imdbLogoWidth = 22.dp,
                 imdbLogoHeight = 11.dp,
