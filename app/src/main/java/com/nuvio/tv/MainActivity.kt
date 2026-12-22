@@ -249,7 +249,7 @@ private data class MainUiPrefs(
 )
 
 @AndroidEntryPoint
-open class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var themeDataStore: ThemeDataStore
@@ -730,13 +730,20 @@ open class MainActivity : ComponentActivity() {
                         when (val deepLink = DeepLinkParser.parse(url)) {
                             is AppDeepLink.Meta -> {
                                 pendingDeepLinkUrl.value = null
+                                val current = navController.currentBackStackEntry
+                                val alreadyOpen = isDetailOpenFor(
+                                    link = deepLink,
+                                    currentRoute = current?.destination?.route,
+                                    currentItemId = current?.arguments?.getString("itemId"),
+                                    currentItemType = current?.arguments?.getString("itemType")
+                                )
                                 navController.navigate(
                                     Screen.Detail.createRoute(
                                         itemId = deepLink.id,
                                         itemType = deepLink.type
                                     )
                                 ) {
-                                    launchSingleTop = true
+                                    launchSingleTop = alreadyOpen
                                 }
                             }
                             is AppDeepLink.AddonInstall -> {

@@ -1,6 +1,7 @@
 package com.nuvio.tv
 
 import android.content.Intent
+import com.nuvio.tv.domain.deeplink.AppDeepLink
 import com.nuvio.tv.ui.navigation.Screen
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -53,6 +54,19 @@ internal fun captureCreationDeepLink(pending: MutableStateFlow<String?>, intent:
 internal fun captureNewDeepLink(pending: MutableStateFlow<String?>, intent: Intent?) {
     pending.value = intent?.dataString?.trim()?.takeIf(String::isNotBlank) ?: return
 }
+
+/**
+ * Whether the screen on top is already the Detail screen of the linked title. Only then may the
+ * link reuse it: a single-top navigation from another title's Detail keeps showing that title.
+ */
+internal fun isDetailOpenFor(
+    link: AppDeepLink.Meta,
+    currentRoute: String?,
+    currentItemId: String?,
+    currentItemType: String?
+): Boolean = currentRoute == Screen.Detail.route &&
+    currentItemId == link.id &&
+    currentItemType == link.type
 
 /** The Stream screen for a playable tile, else the Detail screen; null when the intent is no tile. */
 private fun tileLaunchRoute(intent: Intent): String? {
