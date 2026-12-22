@@ -206,7 +206,6 @@
     <string name="episodes_season_actions">Évadműveletek</string>
 
     <string name="detail_added_to_library">Hozzáadva a könyvtárhoz</string>
-    <string name="cd_in_library">A könyvtárban</string>
     <string name="detail_removed_from_library">Eltávolítva a könyvtárból</string>
     <string name="detail_episode_marked_watched">Epizód megjelölve megtekintettként</string>
     <string name="detail_episode_marked_unwatched">Epizód megjelölve nem megtekintettként</string>

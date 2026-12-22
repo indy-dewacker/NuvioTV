@@ -15,7 +15,7 @@ class LibraryFreeTextsTest {
 
     // The word "library" as each translation of these texts spelled it.
     private val library = Regex(
-        "librar|biblio|knižnic|kitaplı|kitaplığ|könyvtár|thư viện|βιβλιοθήκ|مكتبت|المكتبة|ספרי",
+        "librar|libreri|biblio|knižnic|kitaplı|kitaplığ|könyvtár|thư viện|βιβλιοθήκ|مكتبت|المكتبة|ספרי",
         RegexOption.IGNORE_CASE
     )
 

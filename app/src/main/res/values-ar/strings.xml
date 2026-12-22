@@ -222,7 +222,6 @@
 
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">تمت الإضافة للمكتبة</string>
-    <string name="cd_in_library">في المكتبة</string>
     <string name="detail_removed_from_library">تمت الإزالة من المكتبة</string>
     <string name="detail_episode_marked_watched">تم تعليم الحلقة كمشاهَدة</string>
     <string name="detail_episode_marked_unwatched">تم تعليم الحلقة كغير مشاهَدة</string>

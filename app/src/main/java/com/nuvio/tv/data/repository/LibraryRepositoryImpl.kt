@@ -3,7 +3,6 @@ package com.nuvio.tv.data.repository
 import android.util.Log
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.core.tracking.LibraryMembershipLookup
 import com.nuvio.tv.data.local.LibraryPreferences
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.model.LibraryEntry
@@ -55,12 +54,6 @@ class LibraryRepositoryImpl @Inject constructor(
             }
         }
         .distinctUntilChanged()
-
-    override val membershipLookup: Flow<LibraryMembershipLookup> = libraryPreferences.libraryItems
-        .map { items ->
-            val keys = items.mapTo(HashSet()) { item -> item.type.lowercase() to item.id }
-            LibraryMembershipLookup { itemId, itemType -> (itemType.lowercase() to itemId) in keys }
-        }
 
     override fun isInLibrary(itemId: String, itemType: String): Flow<Boolean> =
         libraryPreferences.isInLibrary(itemId = itemId, itemType = itemType).distinctUntilChanged()

@@ -208,7 +208,6 @@
     <string name="episodes_season_actions">Season actions</string>
 
     <string name="detail_added_to_library">Added to library</string>
-    <string name="cd_in_library">In library</string>
     <string name="cd_list_status_watching">Watching</string>
     <string name="cd_list_status_rewatching">Rewatching</string>
     <string name="cd_list_status_planning">Planned</string>

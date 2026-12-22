@@ -157,6 +157,11 @@ class AddonEventDispatcherTest {
     }
 
     @Test
+    fun `an add-on with only the library resource is a tracking add-on`() {
+        assertTrue(trackingAddon("https://library.example", resources = listOf(ADDON_LIBRARY_RESOURCE)).isTrackingAddon)
+    }
+
+    @Test
     fun `hasEnabledAddonFor only counts enabled addons declaring the resource`() = runBlocking {
         val dispatcher = AddonEventDispatcher(
             mockk(relaxed = true),

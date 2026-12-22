@@ -34,9 +34,6 @@ class LibraryRepositoryLocalTest {
         )
 
         assertEquals(listOf("tt0944947", "mal:1535"), repository.libraryItems.first().map { it.id })
-        val lookup = repository.membershipLookup.first()
-        assertEquals(true, lookup.contains("mal:1535", "series"))
-        assertEquals(false, lookup.contains("tt0000001", "series"))
     }
 
     @Test
