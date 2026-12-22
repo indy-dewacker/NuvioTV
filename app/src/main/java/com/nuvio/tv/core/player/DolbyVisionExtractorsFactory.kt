@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicLong
  * App-level Dolby Vision Profile 7 to 8.1 conversion that needs no forked Media3.
  *
  * It wraps a stock [ExtractorsFactory] and, for video tracks of containers whose
- * RPU rides in-band as NAL units (MP4 / fMP4 = length-delimited, TS = Annex-B),
+ * RPU rides in-band as NAL units (MP4 / fMP4 / TS, all Annex-B once Media3 emits them),
  * intercepts the sample stream at the [TrackOutput] level and rewrites the
  * Dolby Vision RPU NAL (type 62) via [DoviBridge], drops the enhancement-layer
  * NAL units, and rewrites the codec string (dvhe.07 becomes dvhe.08).
@@ -92,45 +92,33 @@ internal class DolbyVisionExtractorsFactory(
             )
         }
         val transformRequested = config.active || stripDvRpu || stripHdr10PlusSei || zeroDoviLevel5
-        val nalFormat = nalFormatFor(extractor) ?: return extractor
+        // RPU is in-band in the sample for these containers, so reachable here.
+        val name = extractor.javaClass.name
+        val isMp4 = name.contains("Mp4Extractor") // FragmentedMp4Extractor included
+        if (!isMp4 && !name.contains("TsExtractor")) return extractor
         // Stock Media3 TsExtractor (H265Reader) never emits Dolby Vision format/codecs and
         // delivers sampleData before format(), so only wrap MP4/fMP4 for inspection-only.
-        val supportsInspectionOnly = nalFormat == NalFormat.LENGTH_DELIMITED
-        if (!transformRequested && !(inspectDolbyVisionRpu && supportsInspectionOnly)) {
+        if (!transformRequested && !(inspectDolbyVisionRpu && isMp4)) {
             return extractor
         }
         return DolbyVisionExtractor(
             delegate = extractor,
             config = config,
-            nalFormat = nalFormat,
+            isMp4 = isMp4,
             stripDvRpu = stripDvRpu,
             stripHdr10PlusSei = stripHdr10PlusSei,
             zeroDoviLevel5 = zeroDoviLevel5,
-            inspectDolbyVisionRpu = inspectDolbyVisionRpu && supportsInspectionOnly,
+            inspectDolbyVisionRpu = inspectDolbyVisionRpu && isMp4,
             statsGeneration = statsGeneration,
             inspectSampleRpu = inspectSampleRpu,
             onRpuMetadataDetected = onRpuMetadataDetected
         )
     }
 
-    private fun nalFormatFor(extractor: Extractor): NalFormat? {
-        val name = extractor.javaClass.name
-        return when {
-            // RPU is in-band in the sample for these containers, so reachable here.
-            name.contains("FragmentedMp4Extractor") -> NalFormat.LENGTH_DELIMITED
-            name.contains("Mp4Extractor") -> NalFormat.LENGTH_DELIMITED
-            name.contains("TsExtractor") -> NalFormat.ANNEX_B
-            else -> null
-        }
-    }
-
     private companion object {
         const val STOCK_MATROSKA_EXTRACTOR = "androidx.media3.extractor.mkv.MatroskaExtractor"
     }
 }
-
-/** How HEVC NAL units are framed in the sample stream for a given container. */
-internal enum class NalFormat { ANNEX_B, LENGTH_DELIMITED }
 
 /**
  * Per-playback DV7 to 8.1 conversion diagnostics, fed by the factory/transformer and read
@@ -260,7 +248,7 @@ internal data class DolbyVisionConversionConfig(
 private class DolbyVisionExtractor(
     private val delegate: Extractor,
     private val config: DolbyVisionConversionConfig,
-    private val nalFormat: NalFormat,
+    private val isMp4: Boolean,
     private val stripDvRpu: Boolean = false,
     private val stripHdr10PlusSei: Boolean = false,
     private val zeroDoviLevel5: Boolean = false,
@@ -276,7 +264,7 @@ private class DolbyVisionExtractor(
         val wrapped = DolbyVisionExtractorOutput(
             delegate = output,
             config = config,
-            nalFormat = nalFormat,
+            isMp4 = isMp4,
             stripDvRpu = stripDvRpu,
             stripHdr10PlusSei = stripHdr10PlusSei,
             zeroDoviLevel5 = zeroDoviLevel5,
@@ -313,7 +301,7 @@ private class DolbyVisionExtractor(
 private class DolbyVisionExtractorOutput(
     private val delegate: ExtractorOutput,
     private val config: DolbyVisionConversionConfig,
-    private val nalFormat: NalFormat,
+    private val isMp4: Boolean,
     private val stripDvRpu: Boolean = false,
     private val stripHdr10PlusSei: Boolean = false,
     private val zeroDoviLevel5: Boolean = false,
@@ -331,7 +319,7 @@ private class DolbyVisionExtractorOutput(
             NativeOptimizedVideoTrackOutput(
                 delegate = track,
                 config = config,
-                nalFormat = nalFormat,
+                isMp4 = isMp4,
                 stripDvRpu = stripDvRpu,
                 stripHdr10PlusSei = stripHdr10PlusSei,
                 zeroDoviLevel5 = zeroDoviLevel5,
@@ -358,7 +346,7 @@ private class DolbyVisionExtractorOutput(
 private class NativeOptimizedVideoTrackOutput(
     private val delegate: TrackOutput,
     private val config: DolbyVisionConversionConfig,
-    private val nalFormat: NalFormat,
+    private val isMp4: Boolean,
     private val stripDvRpu: Boolean = false,
     private val stripHdr10PlusSei: Boolean = false,
     private val zeroDoviLevel5: Boolean = false,
@@ -433,8 +421,6 @@ private class NativeOptimizedVideoTrackOutput(
 
     private fun inspectObservedSample(sampleBuf: ByteArray, sampleEnd: Int) {
         if (!shouldInspectRpu || rpuInspectionFinalized || sampleEnd <= 0) return
-        // Stock Media3 Mp4Extractor / FragmentedMp4Extractor write Annex-B start codes
-        // (00 00 00 01) into TrackOutput.sampleData, so RPU inspection always scans Annex-B.
         val metadata = inspectSampleRpu(sampleBuf, sampleEnd, NAL_FORMAT_ANNEX_B, nalLengthFieldLength)
         rpuInspectSamplesChecked++
         if (metadata != null) {
@@ -515,7 +501,12 @@ private class NativeOptimizedVideoTrackOutput(
         val shouldStripDovi = stripDvRpu && strippedCodecs != null && strippedCodecs != format.codecs
         shouldZeroL5 = zeroDoviLevel5 && isHevcDv && !shouldStripDovi
 
-        shouldProcess = rewriteSamples || shouldStripDovi || stripHdr10PlusSei || shouldZeroL5
+        // The rewriter reads every NAL header as HEVC: an H.264 slice looks like an enhancement
+        // layer and would be dropped. TS keeps its existing gating.
+        val canRewrite = !isMp4 || isHevcDv ||
+            format.sampleMimeType.equals(MimeTypes.VIDEO_H265, ignoreCase = true)
+        shouldProcess = canRewrite &&
+            (rewriteSamples || shouldStripDovi || stripHdr10PlusSei || shouldZeroL5)
         shouldInspectRpu = inspectDolbyVisionRpu &&
             isHevcDv &&
             !rpuInspectionFinalized &&
@@ -639,7 +630,6 @@ private class NativeOptimizedVideoTrackOutput(
         val sampleEnd = pendingLen - carrySize
 
         val mode = if (converting) config.conversionMode(profile) else 1
-        val formatVal = if (nalFormat == NalFormat.LENGTH_DELIMITED) 1 else 0
 
         // Inspect source RPU metadata before any conversion or stripping runs.
         if (shouldInspectRpu) {
@@ -649,7 +639,7 @@ private class NativeOptimizedVideoTrackOutput(
         val written = DoviBridge.processVideoSampleNonAllocating(
             sample = pendingBuf,
             sampleLen = sampleEnd,
-            nalFormat = formatVal,
+            nalFormat = NAL_FORMAT_ANNEX_B,
             nalLengthFieldLength = nalLengthFieldLength,
             convertDovi = rewriteSamples,
             doviMode = mode,
@@ -674,6 +664,9 @@ private class NativeOptimizedVideoTrackOutput(
     }
 
     private companion object {
+        // Stock Media3 Mp4Extractor / FragmentedMp4Extractor replace the NAL length fields with
+        // Annex-B start codes (00 00 00 01) before TrackOutput.sampleData, and TS is Annex-B
+        // already, so every sample seen here is Annex-B.
         const val NAL_FORMAT_ANNEX_B = 0
         const val RPU_INSPECT_SAMPLE_LIMIT = 5
         const val MEL_CONFIRM_SAMPLE_LIMIT = 3
