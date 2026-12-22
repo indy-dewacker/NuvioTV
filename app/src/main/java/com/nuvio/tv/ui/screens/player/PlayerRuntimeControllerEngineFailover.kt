@@ -98,6 +98,7 @@ internal fun PlayerRuntimeController.switchToInternalPlayerEngine(
 
     startupEngineFailoverTriggered = false
     userPausedManually = false
+    resetRecoveryRetryLimits()
     resetErrorRetryState()
     hidePlayerEngineSwitchInfoJob?.cancel()
     _uiState.update {

@@ -506,6 +506,7 @@ private fun PlayerRuntimeController.applySelectedStreamState(
         declaredType = stream.declaredType
     )
     parsingErrorProbeAttempted = false
+    resetRecoveryRetryLimits()
     currentStreamBluray = null
     clipPlaylistProbedUrl = null
     resetDiscTitles()
@@ -754,10 +755,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
     persistStreamRouteState(stream)
 
     // Reset stream-state error flags for the new stream.
-    hasRetriedCurrentStreamAfter416 = false
     resetErrorRetryState()
-    hasRetriedCurrentStreamAfterUnexpectedNpe = false
-    hasRetriedCurrentStreamAfterMediaPeriodHolderCrash = false
     subtitleDisabledByPersistedPreference = false
     subtitleAddonRestoredByPersistedPreference = false
     pendingRestoredAddonSubtitle = null
@@ -1244,7 +1242,6 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     subtitleDisabledByPersistedPreference = false
     subtitleAddonRestoredByPersistedPreference = false
     pendingRestoredAddonSubtitle = null
-    hasRetriedCurrentStreamAfter416 = false
     resetErrorRetryState()
     currentVideoId = targetVideoId
     currentSeason = targetVideo?.season ?: _uiState.value.episodeStreamsSeason ?: currentSeason
