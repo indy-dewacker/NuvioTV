@@ -12,6 +12,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -70,7 +71,9 @@ class ProfileManager @Inject constructor(
         if (exists) {
             profileDataStore.setActiveProfile(id)
             // The caller shows the main content next; it must not start with the previous profile.
-            activeProfileId.first { it == id }
+            // Compared with the stored id, not [id]: a delete or another pick may have replaced it.
+            combine(profileDataStore.activeProfileId, activeProfileId) { stored, active -> stored == active }
+                .first { it }
         }
     }
 
