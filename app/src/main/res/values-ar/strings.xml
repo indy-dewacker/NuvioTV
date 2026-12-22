@@ -196,8 +196,6 @@
     <string name="hero_writer">الكاتب: %1$s</string>
     <string name="hero_play">تشغيل</string>
     <string name="hero_play_episode">تشغيل الموسم %1$d الحلقة %2$d</string>
-    <string name="hero_add_to_library">إضافة للمكتبة</string>
-    <string name="hero_remove_from_library">إزالة من المكتبة</string>
     <string name="hero_mark_watched">تعليم كمشاهَد</string>
     <string name="hero_mark_unwatched">تعليم كغير مشاهَد</string>
 
@@ -221,8 +219,6 @@
     <string name="episodes_season_actions">إجراءات الموسم</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">تمت الإضافة للمكتبة</string>
-    <string name="detail_removed_from_library">تمت الإزالة من المكتبة</string>
     <string name="detail_episode_marked_watched">تم تعليم الحلقة كمشاهَدة</string>
     <string name="detail_episode_marked_unwatched">تم تعليم الحلقة كغير مشاهَدة</string>
     <string name="detail_episode_marked_rewatched">تم تعليم الحلقة كمُعاد مشاهدتها</string>
@@ -930,12 +926,6 @@
     <string name="debug_error_dialog_title">خطأ في التشغيل</string>
     <string name="debug_error_dialog_subtitle">حدث خطأ أثناء التشغيل.\n\nخطأ: خطأ تجريبي محاكًى - هذا ليس فشلًا حقيقيًا. المصدر أعاد رمز HTTP 503 (الخدمة غير متوفرة).</string>
     <string name="debug_dismiss">إغلاق</string>
-    <string name="debug_section_library">المكتبة</string>
-    <string name="debug_generate_library_title">إنشاء عناصر للمكتبة</string>
-    <string name="debug_generate_library_subtitle">إضافة أفلام/مسلسلات عشوائية للمكتبة للاختبار</string>
-    <string name="debug_generate_library_placeholder">عدد العناصر</string>
-    <string name="debug_generate_library_button">إنشاء</string>
-    <string name="debug_generating_library">جارٍ الإنشاء\u2026</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">الملفات الشخصية</string>
@@ -977,8 +967,8 @@
     <string name="profile_copy_settings_apply">تطبيق</string>
     <string name="profile_copy_settings_credentials_off">مفاتيح API: لا تنسخ</string>
     <string name="profile_copy_settings_credentials_on">مفاتيح API: نسخ المفاتيح الناقصة</string>
-    <string name="profile_copy_settings_details">تبقى مفاتيح API الموجودة كما هي، وتبقى OAuth والإضافات والملحقات وتخطيط الشاشة الرئيسية ورمز PIN والسجل والمكتبة والتنزيلات والإعدادات الخاصة بالجهاز دون تغيير.</string>
-    <string name="profile_copy_settings_exclusions">تبقى OAuth والإضافات والملحقات وتخطيط الشاشة الرئيسية ورمز PIN والسجل والمكتبة والتنزيلات والإعدادات الخاصة بالجهاز دون تغيير.</string>
+    <string name="profile_copy_settings_details">تبقى مفاتيح API الموجودة كما هي، وتبقى OAuth والإضافات والملحقات وتخطيط الشاشة الرئيسية ورمز PIN والسجل والتنزيلات والإعدادات الخاصة بالجهاز دون تغيير.</string>
+    <string name="profile_copy_settings_exclusions">تبقى OAuth والإضافات والملحقات وتخطيط الشاشة الرئيسية ورمز PIN والسجل والتنزيلات والإعدادات الخاصة بالجهاز دون تغيير.</string>
     <string name="profile_copy_settings_success">نُسخت الإعدادات من %1$s إلى %2$s.</string>
     <string name="profile_copy_settings_error">تعذّر نسخ الإعدادات. تحقق من اتصالك وحاول مجددًا.</string>
     <string name="profile_copy_settings_created_success">أُنشئ الملف الشخصي بإعدادات %1$s.</string>
@@ -1310,7 +1300,6 @@
     <string name="search_error_no_catalogs">لا توجد قوائم قابلة للبحث في الإضافات المثبتة</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">المكتبة</string>
     <string name="calendar_title">التقويم</string>
     <string name="calendar_today">اليوم</string>
     <string name="calendar_tomorrow">غدًا</string>
@@ -1334,11 +1323,8 @@
         <item quantity="many">%d حلقة</item>
         <item quantity="other">%d حلقة</item>
     </plurals>
-    <string name="library_filter_list">القائمة</string>
     <string name="library_filter_type">النوع</string>
     <string name="library_filter_sort">الترتيب</string>
-    <string name="library_filter_genre">التصنيف</string>
-    <string name="library_filter_year">السنة</string>
     <!-- Genre names (from TMDB movie + TV) -->
     <string name="genre_action">أكشن</string>
     <string name="genre_adventure">مغامرة</string>
@@ -1383,40 +1369,6 @@
     <string name="genre_sporting_event">أحداث رياضية</string>
     <string name="genre_superhero">أبطال خارقون</string>
     <string name="genre_suspense">تشويق</string>
-    <string name="library_sort_added_desc">أُضيف حديثًا ↓</string>
-    <string name="library_sort_added_asc">أُضيف قديمًا ↑</string>
-    <string name="library_sort_released_desc">تاريخ الإصدار ↓</string>
-    <string name="library_sort_released_asc">تاريخ الإصدار ↑</string>
-    <string name="library_sort_title_asc">العنوان (أ-ي)</string>
-    <string name="library_sort_title_desc">العنوان (ي-أ)</string>
-    <string name="library_error_sort_failed">تعذّر تحميل ترتيب الفرز. يُعرض ترتيب المزوّد.</string>
-    <string name="library_manage_lists">إدارة القوائم</string>
-    <string name="library_no_lists">لا توجد قوائم شخصية بعد.</string>
-    <string name="library_list_create">أنشئ</string>
-    <string name="library_list_edit">تعديل</string>
-    <string name="library_list_move_up">تحريك للأعلى</string>
-    <string name="library_list_move_down">تحريك للأسفل</string>
-    <string name="library_list_delete">حذف</string>
-    <string name="library_list_close">إغلاق</string>
-    <string name="library_list_name_label">الاسم</string>
-    <string name="library_error_list_name_required">اسم القائمة مطلوب</string>
-    <string name="library_list_description_label">الوصف</string>
-    <string name="library_list_privacy">الخصوصية</string>
-    <string name="library_delete_title">حذف هذه القائمة؟</string>
-    <string name="library_delete_confirm">حذف</string>
-    <string name="library_source_local">محلي</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">محفوظ</string>
-    <string name="library_source_cloud">سحابي</string>
-    <string name="library_watchlist">قائمة المشاهدة</string>
-    <string name="library_syncing_library">جارٍ مزامنة المكتبة…</string>
-    <string name="library_type_all">الكل</string>
-    <string name="library_empty_local_hint">غيّر الفلاتر أو ابدأ بحفظ مفضّلاتك لتظهر هنا</string>
-    <string name="library_empty_title">لا توجد عناصر للعرض</string>
-    <string name="library_list_create_dialog_title">إنشاء قائمة</string>
-    <string name="library_list_edit_dialog_title">تعديل القائمة</string>
-    <string name="library_sync_btn">مزامنة</string>
-    <string name="library_syncing_btn">جارٍ المزامنة…</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1443,7 +1395,7 @@
     <string name="profile_selection_primary_badge">رئيسي</string>
     <string name="profile_selection_options_title">خيارات الملف الشخصي</string>
     <string name="profile_delete_confirm_title">حذف الملف الشخصي؟</string>
-    <string name="profile_delete_confirm_subtitle">سيُحذف هذا الملف الشخصي وجميع بياناته نهائيًا، بما فيها المكتبة وسجل المشاهدة وإعدادات الإضافات، ولا يمكن التراجع عن ذلك.</string>
+    <string name="profile_delete_confirm_subtitle">سيُحذف هذا الملف الشخصي وجميع بياناته نهائيًا، بما فيها سجل المشاهدة وإعدادات الإضافات، ولا يمكن التراجع عن ذلك.</string>
     <string name="profile_delete_btn">حذف الملف الشخصي</string>
     <string name="profile_saving">جارٍ الحفظ…</string>
 
@@ -1489,7 +1441,6 @@
     <string name="nav_home">الرئيسية</string>
     <string name="nav_discover">استكشاف</string>
     <string name="nav_search">البحث</string>
-    <string name="nav_library">المكتبة</string>
     <string name="nav_calendar">التقويم</string>
     <string name="nav_addons">الإضافات</string>
     <string name="nav_movies">أفلام</string>
@@ -1569,9 +1520,6 @@
     <string name="cd_collapse">طي %1$s</string>
 
     <!-- Debug -->
-    <string name="debug_generate_description">عنصر %1$s مُنشأ للتصحيح #%2$d</string>
-    <string name="debug_generate_result_failed">فشل: %1$s</string>
-    <string name="debug_generate_library_result_added">تمت إضافة %1$d عنصر إلى المكتبة</string>
 
     <!-- Collection Management -->
     <string name="collections_header">المجموعات</string>
@@ -1799,25 +1747,9 @@
     <string name="collections_import_error_json_parse">خطأ في تحليل JSON: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">تمت مزامنة المكتبة</string>
-    <string name="library_error_refresh_failed">فشل تحديث المكتبة</string>
-    <string name="library_list_created">تم إنشاء القائمة</string>
-    <string name="library_error_invalid_list">قائمة غير صالحة</string>
-    <string name="library_list_updated">تم تحديث القائمة</string>
-    <string name="library_error_save_list_failed">فشل حفظ القائمة</string>
-    <string name="library_list_deleted">تم حذف القائمة</string>
-    <string name="library_error_delete_list_failed">تعذّر حذف القائمة</string>
-    <string name="library_list_order_updated">تم تحديث ترتيب القوائم</string>
-    <string name="library_error_reorder_lists_failed">فشل إعادة ترتيب القوائم</string>
-    <string name="library_list_fallback_title">قائمة</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">خاصة</string>
-    <string name="library_privacy_link">عبر رابط</string>
-    <string name="library_privacy_friends">للأصدقاء</string>
-    <string name="library_privacy_public">عامة</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">تعذر تحديث المكتبة</string>
     <string name="detail_error_update_watched_failed">تعذر تحديث حالة المشاهدة</string>
     <string name="detail_error_update_episode_watched_failed">تعذر تحديث حالة مشاهدة الحلقة</string>
 
@@ -1877,8 +1809,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_added">تمت الإضافة إلى قائمة المشاهدة</string>
-    <string name="watchlist_removed">تمت الإزالة من قائمة المشاهدة</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 
@@ -1889,7 +1819,6 @@
 
     <!-- Additional Arabic translations -->
     <string name="action_back">رجوع</string>
-    <string name="action_remove_anyway">إزالة على أي حال</string>
     <string name="action_switch">تبديل</string>
     <string name="advanced_nuvio_performance_mode">ذاكرة ExoPlayer الأصلية</string>
     <string name="advanced_nuvio_performance_mode_subtitle">يفعّل مخصّص ذاكرة أصليًا عالي الأداء وذاكرة خارج الكومة وتحسينات للشبكة لتشغيل أكثر سلاسة</string>
@@ -2019,15 +1948,7 @@
     <string name="layout_cw_click_details_upcoming">التفاصيل للحلقات القادمة فقط</string>
     <string name="layout_cw_click_details_upcoming_desc">يفتح التفاصيل للحلقات التي لم تُعرض بعد، والمصدر لبقية الحلقات</string>
     <string name="library_filter_watched">تمت مشاهدته</string>
-    <string name="library_sort_provider_order">ترتيب المزود</string>
-    <string name="library_status_completed">مكتمل</string>
-    <string name="library_status_dropped">متروك</string>
-    <string name="library_status_on_hold">متوقف مؤقتًا</string>
-    <string name="library_status_plan_to_watch">أخطط لمشاهدته</string>
-    <string name="library_status_watching">أشاهده الآن</string>
-    <string name="library_watched_filter_all">الكل</string>
     <string name="library_watched_filter_unwatched">لم تتم مشاهدته</string>
-    <string name="library_watched_filter_watched">تمت مشاهدته</string>
     <string name="playback_buffer_after_rebuffer">المخزن المؤقت بعد الانقطاع</string>
     <string name="playback_buffer_after_rebuffer_sub">مقدار المحتوى الذي يُخزَّن مؤقتًا بعد توقف التشغيل بسبب نفاد المخزن المؤقت. القيم الأعلى تقلل تكرار التوقف.</string>
     <string name="playback_buffer_allow_large">السماح بمخزن مؤقت مستهدَف أكبر</string>
@@ -2229,12 +2150,6 @@
     <string name="tracking_accounts_title">الحسابات</string>
     <string name="tracking_connecting_provider">جارٍ بدء الاتصال بـ %1$s…</string>
     <string name="tracking_finish_connection">إتمام الموافقة على الاتصال</string>
-    <string name="tracking_library_source_dialog_subtitle">اختر الخدمة التي يقرأ منها Nuvio مكتبتك. التشغيل يُسجل في كل خدمة متصلة.</string>
-    <string name="tracking_removal_impact_history">سجل المشاهدة</string>
-    <string name="tracking_removal_impact_history_rating">سجل المشاهدة والتقييم</string>
-    <string name="tracking_removal_impact_rating">التقييم</string>
-    <string name="tracking_removal_message">إزالة “%1$s” من %2$s ستمسح أيضًا %3$s منها. ولا يمكن التراجع عن ذلك.</string>
-    <string name="tracking_removal_title">الإزالة من %1$s؟</string>
     <string name="settings_tracking_completion_title">حد المشاهدة</string>
     <string name="settings_tracking_completion_subtitle">النسبة المئوية من التشغيل المطلوبة لتعليم العنوان كمُشاهَد. علامات شارة النهاية لها الأولوية عند توفرها.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
@@ -2250,7 +2165,6 @@
     <string name="rewatch_prompt_title">سبق أن أنهيت هذا العنوان.</string>
     <string name="rewatch_prompt_confirm">نعم</string>
     <string name="rewatch_prompt_dismiss">لا</string>
-    <string name="tracking_sources_subtitle">اختر من أين يقرأ Nuvio مكتبتك وتقدم مشاهدتك. التشغيل يُسجل في كل خدمة متصلة.</string>
     <string name="tracking_sources_title">المصادر</string>
     <string name="tracking_status_connected">متصل</string>
     <string name="tracking_status_connecting">جارٍ الاتصال</string>

@@ -178,8 +178,6 @@
     <string name="hero_writer">Сценарист: %1$s</string>
     <string name="hero_play">Дивитися</string>
     <string name="hero_play_episode">Дивитися С%1$d, Е%2$d</string>
-    <string name="hero_add_to_library">Додати до бібліотеки</string>
-    <string name="hero_remove_from_library">Видалити з бібліотеки</string>
     <string name="hero_mark_watched">Позначити як переглянуте</string>
     <string name="hero_mark_unwatched">Позначити як непереглянуте</string>
 
@@ -198,8 +196,6 @@
     <string name="play_manually">Відтворити вручну</string>
     <string name="episodes_season_actions">Дії із сезоном</string>
 
-    <string name="detail_added_to_library">Додано до бібліотеки</string>
-    <string name="detail_removed_from_library">Видалено з бібліотеки</string>
     <string name="detail_episode_marked_watched">Епізод позначено як переглянутий</string>
     <string name="detail_episode_marked_unwatched">Епізод позначено як непереглянутий</string>
     <string name="detail_movie_marked_watched">Позначено як переглянуте</string>
@@ -741,12 +737,6 @@
     <string name="debug_error_dialog_title">Помилка відтворення</string>
     <string name="debug_error_dialog_subtitle">Сталася помилка під час відтворення.\n\nПомилка: Тестова симуляція помилки — це не справжній збій. Джерело повернуло HTTP 503 (Сервіс недоступний).</string>
     <string name="debug_dismiss">Закрити</string>
-    <string name="debug_section_library">Бібліотека</string>
-    <string name="debug_generate_library_title">Згенерувати елементи бібліотеки</string>
-    <string name="debug_generate_library_subtitle">Додати випадкові фільми/серіали до бібліотеки для тестування</string>
-    <string name="debug_generate_library_placeholder">Кількість елементів</string>
-    <string name="debug_generate_library_button">Згенерувати</string>
-    <string name="debug_generating_library">Генерація\u2026</string>
 
     <string name="profile_title">Профілі</string>
     <string name="profile_manage_button">Керування профілями</string>
@@ -1050,12 +1040,8 @@
     <string name="search_no_results_subtitle">Спробуйте пошукати з іншими ключовими словами</string>
     <string name="search_error_no_catalogs">У встановлених адонах немає каталогів для пошуку</string>
 
-    <string name="library_title">Бібліотека</string>
-    <string name="library_filter_list">Список</string>
     <string name="library_filter_type">Тип</string>
     <string name="library_filter_sort">Сортування</string>
-    <string name="library_filter_genre">Жанр</string>
-    <string name="library_filter_year">Рік</string>
     <string name="genre_action">Бойовик</string>
     <string name="genre_adventure">Пригоди</string>
     <string name="genre_animation">Мультфільм</string>
@@ -1083,35 +1069,6 @@
     <string name="genre_soap">Мильна опера</string>
     <string name="genre_talk">Ток-шоу</string>
     <string name="genre_war_politics">Війна і Політика</string>
-    <string name="library_sort_added_desc">Додано ↓</string>
-    <string name="library_sort_added_asc">Додано ↑</string>
-    <string name="library_sort_title_asc">Назва А-Я</string>
-    <string name="library_sort_title_desc">Назва Я-А</string>
-    <string name="library_manage_lists">Керування списками</string>
-    <string name="library_no_lists">Поки що немає особистих списків.</string>
-    <string name="library_list_create">Створити</string>
-    <string name="library_list_edit">Редагувати</string>
-    <string name="library_list_move_up">Вгору</string>
-    <string name="library_list_move_down">Вниз</string>
-    <string name="library_list_delete">Видалити</string>
-    <string name="library_list_close">Закрити</string>
-    <string name="library_list_name_label">Назва</string>
-    <string name="library_error_list_name_required">Назва списку обов\'язкова</string>
-    <string name="library_list_description_label">Опис</string>
-    <string name="library_list_privacy">Приватність</string>
-    <string name="library_delete_title">Видалити цей список?</string>
-    <string name="library_delete_confirm">Видалити</string>
-    <string name="library_source_local">ЛОКАЛЬНО</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Збережене</string>
-    <string name="library_source_cloud">Хмара</string>
-    <string name="library_watchlist">Список для перегляду</string>
-    <string name="library_syncing_library">Синхронізація бібліотеки\u2026</string>
-    <string name="library_type_all">Всі</string>
-    <string name="library_list_create_dialog_title">Створити список</string>
-    <string name="library_list_edit_dialog_title">Редагувати список</string>
-    <string name="library_sync_btn">Синхронізувати</string>
-    <string name="library_syncing_btn">Синхронізація\u2026</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1128,7 +1085,7 @@
     <string name="profile_selection_primary_badge">ОСНОВНИЙ</string>
     <string name="profile_selection_options_title">Параметри профілю</string>
     <string name="profile_delete_confirm_title">Видалити профіль?</string>
-    <string name="profile_delete_confirm_subtitle">Це безповоротно видалить профіль та всі його дані, включаючи бібліотеку, історію переглядів та налаштування адонів. Цю дію не можна скасувати.</string>
+    <string name="profile_delete_confirm_subtitle">Це безповоротно видалить профіль та всі його дані, включаючи історію переглядів та налаштування адонів. Цю дію не можна скасувати.</string>
     <string name="profile_delete_btn">Видалити профіль</string>
     <string name="profile_saving">Збереження\u2026</string>
 
@@ -1173,7 +1130,6 @@
     <string name="nav_home">Головна</string>
     <string name="nav_discover">Навігатор</string>
     <string name="nav_search">Пошук</string>
-    <string name="nav_library">Бібліотека</string>
     <string name="nav_addons">Адони</string>
     <string name="nav_movies">Фільми</string>
     <string name="nav_series">Серіали</string>
@@ -1249,9 +1205,6 @@
     <string name="cd_expand">Розгорнути %1$s</string>
     <string name="cd_collapse">Згорнути %1$s</string>
 
-    <string name="debug_generate_description">Згенерований налагодженням елемент %1$s #%2$d</string>
-    <string name="debug_generate_result_failed">Помилка: %1$s</string>
-    <string name="debug_generate_library_result_added">Додано %1$d елементів до бібліотеки</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Колекції</string>
@@ -1467,25 +1420,9 @@
     <string name="collections_import_error_json_parse">Помилка розбору JSON: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Бібліотеку синхронізовано</string>
-    <string name="library_error_refresh_failed">Не вдалося оновити бібліотеку</string>
-    <string name="library_list_created">Список створено</string>
-    <string name="library_error_invalid_list">Невірний список</string>
-    <string name="library_list_updated">Список оновлено</string>
-    <string name="library_error_save_list_failed">Не вдалося зберегти список</string>
-    <string name="library_list_deleted">Список видалено</string>
-    <string name="library_error_delete_list_failed">Не вдалося видалити список</string>
-    <string name="library_list_order_updated">Порядок списків оновлено</string>
-    <string name="library_error_reorder_lists_failed">Не вдалося змінити порядок списків</string>
-    <string name="library_list_fallback_title">Список</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Приватний</string>
-    <string name="library_privacy_link">За посиланням</string>
-    <string name="library_privacy_friends">Для друзів</string>
-    <string name="library_privacy_public">Публічний</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Не вдалося оновити бібліотеку</string>
     <string name="detail_error_update_watched_failed">Не вдалося оновити статус перегляду</string>
     <string name="detail_error_update_episode_watched_failed">Не вдалося оновити статус перегляду епізоду</string>
 
@@ -1545,8 +1482,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Видалено зі списку перегляду</string>
-    <string name="watchlist_added">Додано до списку перегляду</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

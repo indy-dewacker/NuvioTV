@@ -173,8 +173,6 @@
     <string name="hero_writer">編劇：%1$s</string>
     <string name="hero_play">播放</string>
     <string name="hero_play_episode">播放 S%1$d E%2$d</string>
-    <string name="hero_add_to_library">加入媒體庫</string>
-    <string name="hero_remove_from_library">從媒體庫移除</string>
     <string name="hero_mark_watched">標記為已觀看</string>
     <string name="hero_mark_unwatched">標記為未觀看</string>
     <string name="hero_synopsis_read_more">閱讀更多</string>
@@ -195,8 +193,6 @@
     <string name="play_manually">手動播放</string>
     <string name="episodes_season_actions">季數操作</string>
 
-    <string name="detail_added_to_library">已加入媒體庫</string>
-    <string name="detail_removed_from_library">已從媒體庫移除</string>
     <string name="detail_episode_marked_watched">集數已標記為已觀看</string>
     <string name="detail_episode_marked_unwatched">集數已標記為未觀看</string>
     <string name="detail_movie_marked_watched">已標記為已觀看</string>
@@ -328,7 +324,6 @@
     <string name="tracking_accounts_title">帳戶</string>
     <string name="tracking_accounts_subtitle">連接並管理追蹤服務</string>
     <string name="tracking_sources_title">來源</string>
-    <string name="tracking_sources_subtitle">選擇 Nuvio 從哪裡讀取您的媒體庫和觀看進度。播放記錄會同步到所有已連接的服務。</string>
     <string name="tracking_status_connected">已連線</string>
     <string name="tracking_status_disconnected">未連線</string>
     <string name="tracking_status_waiting">正在等待批准</string>
@@ -336,7 +331,6 @@
     <string name="tracking_finish_connection">完成連線批准</string>
     <string name="tracking_connecting_provider">正在啟動 %1$s 連線…</string>
     <string name="tracking_watch_progress_dialog_subtitle">選擇 Nuvio 從哪裡讀取繼續播放和繼續觀看資料。所有已連接的服務仍會保持記錄。</string>
-    <string name="tracking_library_source_dialog_subtitle">選擇 Nuvio 從哪裡讀取您的媒體庫。播放記錄會同步到所有已連接的服務。</string>
     <string name="settings_network">網路速度</string>
     <string name="settings_network_subtitle">延遲與下載診斷</string>
     <string name="settings_advanced">進階</string>
@@ -879,12 +873,6 @@
     <string name="debug_error_dialog_title">播放錯誤</string>
     <string name="debug_error_dialog_subtitle">播放期間發生錯誤。\n\n錯誤：測試模擬錯誤 - 這不是真正的失敗。來源回傳 HTTP 503 (服務無法使用)。</string>
     <string name="debug_dismiss">關閉</string>
-    <string name="debug_section_library">媒體庫</string>
-    <string name="debug_generate_library_title">產生媒體庫項目</string>
-    <string name="debug_generate_library_subtitle">為測試新增隨機電影/節目到媒體庫</string>
-    <string name="debug_generate_library_placeholder">項目數量</string>
-    <string name="debug_generate_library_button">產生</string>
-    <string name="debug_generating_library">產生中…</string>
 
     <string name="profile_title">個人資料</string>
     <string name="profile_manage_button">管理個人資料</string>
@@ -927,8 +915,8 @@
     <string name="profile_copy_settings_apply">套用</string>
     <string name="profile_copy_settings_credentials_off">API 金鑰：不複製</string>
     <string name="profile_copy_settings_credentials_on">API 金鑰：複製缺少的金鑰</string>
-    <string name="profile_copy_settings_details">保留現有 API 金鑰。OAuth、擴充套件、外掛、首頁佈局、PIN、歷史記錄、媒體庫、下載和裝置特定設定保持不變。</string>
-    <string name="profile_copy_settings_exclusions">OAuth、擴充套件、外掛、首頁佈局、PIN、歷史記錄、媒體庫、下載和裝置特定設定保持不變。</string>
+    <string name="profile_copy_settings_details">保留現有 API 金鑰。OAuth、擴充套件、外掛、首頁佈局、PIN、歷史記錄、下載和裝置特定設定保持不變。</string>
+    <string name="profile_copy_settings_exclusions">OAuth、擴充套件、外掛、首頁佈局、PIN、歷史記錄、下載和裝置特定設定保持不變。</string>
     <string name="profile_copy_settings_success">設定已從 %1$s 複製到 %2$s。</string>
     <string name="profile_copy_settings_error">無法複製設定。請檢查您的連線並重試。</string>
     <string name="profile_copy_settings_created_success">已使用來自 %1$s 的設定建立個人資料。</string>
@@ -1234,15 +1222,9 @@
     <string name="search_no_results_subtitle">請嘗試使用不同的關鍵字搜尋</string>
     <string name="search_error_no_catalogs">在已安裝的擴充套件中找不到可搜尋的目錄</string>
 
-    <string name="library_title">媒體庫</string>
-    <string name="library_filter_list">清單</string>
     <string name="library_filter_type">類型</string>
     <string name="library_filter_sort">排序</string>
-    <string name="library_filter_genre">類型</string>
-    <string name="library_filter_year">年份</string>
     <string name="library_filter_watched">已觀看</string>
-    <string name="library_watched_filter_all">全部</string>
-    <string name="library_watched_filter_watched">已觀看</string>
     <string name="library_watched_filter_unwatched">未觀看</string>
     <string name="genre_action">動作</string>
     <string name="genre_adventure">冒險</string>
@@ -1286,41 +1268,6 @@
     <string name="genre_sporting_event">體育賽事</string>
     <string name="genre_superhero">超級英雄</string>
     <string name="genre_suspense">懸疑</string>
-    <string name="library_sort_provider_order">提供者順序</string>
-    <string name="library_sort_added_desc">新增 ↓</string>
-    <string name="library_sort_added_asc">新增 ↑</string>
-    <string name="library_sort_title_asc">標題 A-Z</string>
-    <string name="library_sort_title_desc">標題 Z-A</string>
-    <string name="library_manage_lists">管理清單</string>
-    <string name="library_no_lists">尚無個人清單。</string>
-    <string name="library_list_create">建立</string>
-    <string name="library_list_edit">編輯</string>
-    <string name="library_list_move_up">上移</string>
-    <string name="library_list_move_down">下移</string>
-    <string name="library_list_delete">刪除</string>
-    <string name="library_list_close">關閉</string>
-    <string name="library_list_name_label">名稱</string>
-    <string name="library_error_list_name_required">清單名稱為必填</string>
-    <string name="library_list_description_label">描述</string>
-    <string name="library_list_privacy">隱私</string>
-    <string name="library_delete_title">刪除此清單？</string>
-    <string name="library_delete_confirm">刪除</string>
-    <string name="library_source_local">本地</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">已儲存</string>
-    <string name="library_source_cloud">雲端</string>
-    <string name="library_watchlist">觀看清單</string>
-    <string name="library_status_watching">觀看中</string>
-    <string name="library_status_plan_to_watch">計劃觀看</string>
-    <string name="library_status_on_hold">暫時擱置</string>
-    <string name="library_status_completed">已完成</string>
-    <string name="library_status_dropped">已放棄</string>
-    <string name="library_syncing_library">正在同步媒體庫…</string>
-    <string name="library_type_all">全部</string>
-    <string name="library_list_create_dialog_title">建立清單</string>
-    <string name="library_list_edit_dialog_title">編輯清單</string>
-    <string name="library_sync_btn">同步</string>
-    <string name="library_syncing_btn">同步中…</string>
 
     <!-- 雲端媒體庫倉庫錯誤 -->
 
@@ -1337,7 +1284,7 @@
     <string name="profile_selection_primary_badge">主要</string>
     <string name="profile_selection_options_title">個人資料選項</string>
     <string name="profile_delete_confirm_title">刪除個人資料？</string>
-    <string name="profile_delete_confirm_subtitle">這將永久刪除此個人資料及其所有資料，包括媒體庫、觀看歷史和擴充套件設定。此操作無法復原。</string>
+    <string name="profile_delete_confirm_subtitle">這將永久刪除此個人資料及其所有資料，包括觀看歷史和擴充套件設定。此操作無法復原。</string>
     <string name="profile_delete_btn">刪除個人資料</string>
     <string name="profile_saving">儲存中…</string>
 
@@ -1382,7 +1329,6 @@
     <string name="nav_home">首頁</string>
     <string name="nav_discover">探索</string>
     <string name="nav_search">搜尋</string>
-    <string name="nav_library">媒體庫</string>
     <string name="nav_addons">擴充套件</string>
     <string name="nav_movies">電影</string>
     <string name="nav_series">影集</string>
@@ -1463,9 +1409,6 @@
     <string name="cd_expand">展開 %1$s</string>
     <string name="cd_collapse">摺疊 %1$s</string>
 
-    <string name="debug_generate_description">除錯產生的 %1$s 項目 #%2$d</string>
-    <string name="debug_generate_result_failed">失敗：%1$s</string>
-    <string name="debug_generate_library_result_added">已將 %1$d 個項目新增至媒體庫</string>
 
     <!-- 收藏管理 -->
     <string name="collections_header">收藏</string>
@@ -1681,33 +1624,11 @@
     <string name="collections_import_error_json_parse">JSON 解析錯誤：%1$s</string>
 
     <!-- 媒體庫訊息 -->
-    <string name="library_synced">媒體庫已同步</string>
-    <string name="library_error_refresh_failed">重新整理媒體庫失敗</string>
-    <string name="library_list_created">清單已建立</string>
-    <string name="library_error_invalid_list">無效的清單</string>
-    <string name="library_list_updated">清單已更新</string>
-    <string name="library_error_save_list_failed">儲存清單失敗</string>
-    <string name="library_list_deleted">清單已刪除</string>
-    <string name="library_error_delete_list_failed">刪除清單失敗</string>
-    <string name="library_list_order_updated">清單順序已更新</string>
-    <string name="library_error_reorder_lists_failed">重新排序清單失敗</string>
-    <string name="library_list_fallback_title">清單</string>
     <!-- 媒體庫隱私顯示標籤 -->
-    <string name="library_privacy_private">私人</string>
-    <string name="library_privacy_link">連結</string>
-    <string name="library_privacy_friends">好友</string>
-    <string name="library_privacy_public">公開</string>
 
     <string name="error_open_browser_failed">無法開啟瀏覽器</string>
-    <string name="tracking_removal_title">從 %1$s 中移除？</string>
-    <string name="tracking_removal_message">從 %2$s 中移除「%1$s」也將同時清除其中的%3$s。此操作無法復原。</string>
-    <string name="tracking_removal_impact_history">觀看歷史</string>
-    <string name="tracking_removal_impact_rating">評分</string>
-    <string name="tracking_removal_impact_history_rating">觀看歷史和評分</string>
-    <string name="action_remove_anyway">仍要移除</string>
 
     <!-- 詳情/海報選項錯誤 -->
-    <string name="detail_error_update_library_failed">更新媒體庫失敗</string>
     <string name="detail_error_update_watched_failed">更新已觀看狀態失敗</string>
     <string name="detail_error_update_episode_watched_failed">更新集數已觀看狀態失敗</string>
 
@@ -1767,8 +1688,6 @@
 
     <!-- 個人資料選擇：PIN 覆蓋層訊息 -->
 
-    <string name="watchlist_removed">已從觀看清單移除</string>
-    <string name="watchlist_added">已新增至觀看清單</string>
 
     <!-- Debrid：過濾規則列 -->
 

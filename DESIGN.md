@@ -153,7 +153,7 @@ Mostly flat. **Shadow vocabulary:** card 2dp, focused card and menus 8dp, dialog
 Poster cards, buttons and fields: 12. Backdrop and collection cards, dialogs: 16. Menus 14, side panels 20, sidebar 30. Chips, nav items and sliders: fully round. Badges: 4. Progress bar: 2.
 
 ## Components
-Compose, in `ui/components/`: ContentCard, GridContentCard, HeroCarousel, CatalogRowSection, ContinueWatchingSection, SidebarNavigation, NuvioTopBar, NuvioDialog, ConfirmDialog, InputField, RefreshFilterChip, SourceStatusFilterChip, StreamBadgeChips, WatchedMarker, LibraryMarker, Skeletons/PlaceholderShimmer, EmptyScreenState, ErrorState, TvReorderList.
+Compose, in `ui/components/`: ContentCard, GridContentCard, HeroCarousel, CatalogRowSection, ContinueWatchingSection, SidebarNavigation, NuvioTopBar, NuvioDialog, ConfirmDialog, InputField, RefreshFilterChip, SourceStatusFilterChip, StreamBadgeChips, WatchedMarker, ListStatusMarker, Skeletons/PlaceholderShimmer, EmptyScreenState, ErrorState, TvReorderList.
 
 - **Focus state (all controls):** scale 1.02, 2px `focus-ring` outline, `focus-bg` fill; pressed 0.98; selected 1.01. Reduced motion sets scale 1.
 - **Cards:** 12 radius, 2dp resting.

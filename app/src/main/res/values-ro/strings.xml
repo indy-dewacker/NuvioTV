@@ -176,8 +176,6 @@
     <string name="hero_writer">Scenarist: %1$s</string>
     <string name="hero_play">Redă</string>
     <string name="hero_play_episode">Redă S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Adaugă în bibliotecă</string>
-    <string name="hero_remove_from_library">Elimină din bibliotecă</string>
     <string name="hero_mark_watched">Marchează ca vizionat</string>
     <string name="hero_mark_unwatched">Marchează ca nevizionat</string>
     <string name="hero_synopsis_read_more">Citește mai mult</string>
@@ -201,8 +199,6 @@
     <string name="play_manually">Redă manual</string>
     <string name="episodes_season_actions">Acțiuni sezon</string>
 
-    <string name="detail_added_to_library">Adăugat în bibliotecă</string>
-    <string name="detail_removed_from_library">Eliminat din bibliotecă</string>
     <string name="detail_episode_marked_watched">Episod marcat ca vizionat</string>
     <string name="detail_episode_marked_unwatched">Episod marcat ca nevizionat</string>
     <string name="detail_episode_marked_rewatched">Episod marcat ca revizionat</string>
@@ -351,7 +347,6 @@
     <string name="tracking_accounts_title">Conturi</string>
     <string name="tracking_accounts_subtitle">Conectează și gestionează serviciile de urmărire</string>
     <string name="tracking_sources_title">Surse</string>
-    <string name="tracking_sources_subtitle">Alege de unde citește Nuvio biblioteca și progresul de vizionare. Redarea trimite scrobble către toate serviciile conectate.</string>
     <string name="settings_tracking_completion_title">Prag de vizionare</string>
     <string name="settings_tracking_completion_subtitle">Procentul de redare necesar pentru a marca un titlu ca vizionat. Marcajele de generic de final au prioritate când sunt disponibile.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
@@ -374,7 +369,6 @@
     <string name="tracking_finish_connection">Finalizează aprobarea conexiunii</string>
     <string name="tracking_connecting_provider">Se pornește conexiunea %1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Alege serviciul din care citește Nuvio progresul și Continuă vizionarea. Scrobbling-ul rămâne activ pentru toate serviciile conectate.</string>
-    <string name="tracking_library_source_dialog_subtitle">Alege serviciul din care citește Nuvio Biblioteca ta. Redarea trimite scrobble către toate serviciile conectate.</string>
     <string name="settings_network">Viteză rețea</string>
     <string name="settings_network_subtitle">Diagnosticare latență și descărcare</string>
     <string name="settings_advanced">Avansat</string>
@@ -1033,12 +1027,6 @@
     <string name="debug_error_dialog_title">Eroare de redare</string>
     <string name="debug_error_dialog_subtitle">A apărut o eroare în timpul redării.\n\nEroare: Eroare simulată de test - nu este o problemă reală. Sursa a returnat HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Închide</string>
-    <string name="debug_section_library">Bibliotecă</string>
-    <string name="debug_generate_library_title">Generează elemente în Bibliotecă</string>
-    <string name="debug_generate_library_subtitle">Adaugă filme/seriale aleatorii în bibliotecă pentru testare</string>
-    <string name="debug_generate_library_placeholder">Număr de elemente</string>
-    <string name="debug_generate_library_button">Generează</string>
-    <string name="debug_generating_library">Se generează\u2026</string>
 
     <string name="profile_title">Profiluri</string>
     <string name="profile_manage_button">Gestionează profiluri</string>
@@ -1081,8 +1069,8 @@
     <string name="profile_copy_settings_apply">Aplică</string>
     <string name="profile_copy_settings_credentials_off">Chei API: Nu copia</string>
     <string name="profile_copy_settings_credentials_on">Chei API: Copiază cheile lipsă</string>
-    <string name="profile_copy_settings_details">Cheile API existente sunt păstrate. OAuth, addon-urile, plugin-urile, aranjamentul Acasă, PIN-ul, istoricul, biblioteca, descărcările și setările specifice dispozitivului rămân neschimbate.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, addon-urile, plugin-urile, aranjamentul Acasă, PIN-ul, istoricul, biblioteca, descărcările și setările specifice dispozitivului rămân neschimbate.</string>
+    <string name="profile_copy_settings_details">Cheile API existente sunt păstrate. OAuth, addon-urile, plugin-urile, aranjamentul Acasă, PIN-ul, istoricul, descărcările și setările specifice dispozitivului rămân neschimbate.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, addon-urile, plugin-urile, aranjamentul Acasă, PIN-ul, istoricul, descărcările și setările specifice dispozitivului rămân neschimbate.</string>
     <string name="profile_copy_settings_success">Setările au fost copiate din %1$s în %2$s.</string>
     <string name="profile_copy_settings_error">Nu s-au putut copia setările. Verifică conexiunea și încearcă din nou.</string>
     <string name="profile_copy_settings_created_success">Profil creat cu setările din %1$s.</string>
@@ -1413,15 +1401,9 @@
     <string name="search_no_results_subtitle">Încearcă să cauți cu alte cuvinte cheie</string>
     <string name="search_error_no_catalogs">Nu s-au găsit cataloage în care se poate căuta în addon-urile instalate</string>
 
-    <string name="library_title">Bibliotecă</string>
-    <string name="library_filter_list">Listă</string>
     <string name="library_filter_type">Tip</string>
     <string name="library_filter_sort">Sortare</string>
-    <string name="library_filter_genre">Gen</string>
-    <string name="library_filter_year">An</string>
     <string name="library_filter_watched">Vizionat</string>
-    <string name="library_watched_filter_all">Toate</string>
-    <string name="library_watched_filter_watched">Vizionate</string>
     <string name="library_watched_filter_unwatched">Nevizionate</string>
     <string name="genre_action">Acțiune</string>
     <string name="genre_adventure">Aventură</string>
@@ -1465,46 +1447,6 @@
     <string name="genre_sporting_event">Eveniment sportiv</string>
     <string name="genre_superhero">Supereroi</string>
     <string name="genre_suspense">Suspans</string>
-    <string name="library_sort_provider_order">Ordine furnizor</string>
-    <string name="library_sort_added_desc">Adăugate ↓</string>
-    <string name="library_sort_added_asc">Adăugate ↑</string>
-    <string name="library_sort_released_desc">Lansare ↓</string>
-    <string name="library_sort_released_asc">Lansare ↑</string>
-    <string name="library_sort_title_asc">Titlu A-Z</string>
-    <string name="library_sort_title_desc">Titlu Z-A</string>
-    <string name="library_error_sort_failed">Nu s-a putut încărca ordinea de sortare. Se afișează ordinea furnizorului.</string>
-    <string name="library_manage_lists">Gestionează listele</string>
-    <string name="library_no_lists">Nu ai încă liste personale.</string>
-    <string name="library_list_create">Creează</string>
-    <string name="library_list_edit">Editează</string>
-    <string name="library_list_move_up">Mută în sus</string>
-    <string name="library_list_move_down">Mută în jos</string>
-    <string name="library_list_delete">Șterge</string>
-    <string name="library_list_close">Închide</string>
-    <string name="library_list_name_label">Nume</string>
-    <string name="library_error_list_name_required">Numele listei este obligatoriu</string>
-    <string name="library_list_description_label">Descriere</string>
-    <string name="library_list_privacy">Confidențialitate</string>
-    <string name="library_delete_title">Ștergi această listă?</string>
-    <string name="library_delete_confirm">Șterge</string>
-    <string name="library_source_local">LOCAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Salvate</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">De vizionat</string>
-    <string name="library_status_watching">În vizionare</string>
-    <string name="library_status_plan_to_watch">De vizionat</string>
-    <string name="library_status_on_hold">În așteptare</string>
-    <string name="library_status_completed">Finalizate</string>
-    <string name="library_status_dropped">Abandonate</string>
-    <string name="library_syncing_library">Se sincronizează Biblioteca\u2026</string>
-    <string name="library_type_all">Toate</string>
-    <string name="library_empty_title">Nimic de afișat</string>
-    <string name="library_empty_local_hint">Schimbă filtrele sau începe să salvezi titlurile preferate ca să apară aici</string>
-    <string name="library_list_create_dialog_title">Creează listă</string>
-    <string name="library_list_edit_dialog_title">Editează lista</string>
-    <string name="library_sync_btn">Sincronizează</string>
-    <string name="library_syncing_btn">Se sincronizează\u2026</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1521,7 +1463,7 @@
     <string name="profile_selection_primary_badge">PRINCIPAL</string>
     <string name="profile_selection_options_title">Opțiuni profil</string>
     <string name="profile_delete_confirm_title">Ștergi profilul?</string>
-    <string name="profile_delete_confirm_subtitle">Această acțiune va șterge definitiv profilul și toate datele lui, inclusiv biblioteca, istoricul de vizionare și setările addon-urilor. Acțiunea nu poate fi anulată.</string>
+    <string name="profile_delete_confirm_subtitle">Această acțiune va șterge definitiv profilul și toate datele lui, inclusiv istoricul de vizionare și setările addon-urilor. Acțiunea nu poate fi anulată.</string>
     <string name="profile_delete_btn">Șterge profilul</string>
     <string name="profile_saving">Se salvează\u2026</string>
 
@@ -1566,7 +1508,6 @@
     <string name="nav_home">Acasă</string>
     <string name="nav_discover">Descoperă</string>
     <string name="nav_search">Căutare</string>
-    <string name="nav_library">Bibliotecă</string>
     <string name="nav_addons">Addon-uri</string>
     <string name="nav_movies">Filme</string>
     <string name="nav_series">Seriale</string>
@@ -1653,9 +1594,6 @@
     <string name="cd_expand">Extinde %1$s</string>
     <string name="cd_collapse">Restrânge %1$s</string>
 
-    <string name="debug_generate_description">Element %1$s generat pentru debug #%2$d</string>
-    <string name="debug_generate_result_failed">Eșuat: %1$s</string>
-    <string name="debug_generate_library_result_added">S-au adăugat %1$d elemente în bibliotecă</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Colecții</string>
@@ -1883,33 +1821,11 @@
     <string name="collections_import_error_json_parse">Eroare de parsare JSON: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Bibliotecă sincronizată</string>
-    <string name="library_error_refresh_failed">Nu s-a putut actualiza biblioteca</string>
-    <string name="library_list_created">Listă creată</string>
-    <string name="library_error_invalid_list">Listă invalidă</string>
-    <string name="library_list_updated">Listă actualizată</string>
-    <string name="library_error_save_list_failed">Nu s-a putut salva lista</string>
-    <string name="library_list_deleted">Listă ștearsă</string>
-    <string name="library_error_delete_list_failed">Nu s-a putut șterge lista</string>
-    <string name="library_list_order_updated">Ordinea listelor a fost actualizată</string>
-    <string name="library_error_reorder_lists_failed">Nu s-au putut reordona listele</string>
-    <string name="library_list_fallback_title">Listă</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privată</string>
-    <string name="library_privacy_link">Prin link</string>
-    <string name="library_privacy_friends">Prieteni</string>
-    <string name="library_privacy_public">Publică</string>
 
     <string name="error_open_browser_failed">Nu s-a putut deschide browserul</string>
-    <string name="tracking_removal_title">Elimini din %1$s?</string>
-    <string name="tracking_removal_message">Eliminarea „%1$s” din %2$s va șterge și %3$s de acolo. Această acțiune nu poate fi anulată.</string>
-    <string name="tracking_removal_impact_history">istoricul de vizionare</string>
-    <string name="tracking_removal_impact_rating">nota</string>
-    <string name="tracking_removal_impact_history_rating">istoricul de vizionare și nota</string>
-    <string name="action_remove_anyway">Elimină oricum</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Nu s-a putut actualiza biblioteca</string>
     <string name="detail_error_update_watched_failed">Nu s-a putut actualiza starea de vizionare</string>
     <string name="detail_error_update_episode_watched_failed">Nu s-a putut actualiza starea de vizionare a episodului</string>
 
@@ -1969,8 +1885,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Eliminat din lista de vizionare</string>
-    <string name="watchlist_added">Adăugat în lista de vizionare</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

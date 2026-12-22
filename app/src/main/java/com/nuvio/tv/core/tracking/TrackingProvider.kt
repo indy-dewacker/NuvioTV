@@ -20,8 +20,6 @@ enum class TrackingProviderId(val storageId: String) {
 
 enum class TrackingCapability {
     AUTHENTICATION,
-    LIBRARY_READ,
-    LIBRARY_WRITE,
     WATCHED_READ,
     WATCHED_WRITE,
     PROGRESS_READ,

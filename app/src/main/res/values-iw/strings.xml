@@ -184,8 +184,6 @@
     <string name="hero_writer">כתיבה: %1$s</string>
     <string name="hero_play">הפעלה</string>
     <string name="hero_play_episode">הפעלת S%1$d, E%2$d</string>
-    <string name="hero_add_to_library">הוספה לספרייה</string>
-    <string name="hero_remove_from_library">הסרה מהספרייה</string>
     <string name="hero_mark_watched">סימון כנצפה</string>
     <string name="hero_mark_unwatched">סימון כלא נצפה</string>
     <string name="hero_synopsis_read_more">להמשיך לקרוא</string>
@@ -209,8 +207,6 @@
     <string name="play_manually">הפעלה ידנית</string>
     <string name="episodes_season_actions">פעולות עבור העונה הזו</string>
 
-    <string name="detail_added_to_library">התווסף לספרייה</string>
-    <string name="detail_removed_from_library">הוסר מהספרייה</string>
     <string name="detail_episode_marked_watched">הפרק סומן כנצפה</string>
     <string name="detail_episode_marked_unwatched">הפרק סומן כלא נצפה</string>
     <string name="detail_episode_marked_rewatched">הפרק סומן כנצפה מחדש</string>
@@ -359,7 +355,6 @@
     <string name="tracking_accounts_title">חשבונות</string>
     <string name="tracking_accounts_subtitle">חיבור וניהול שירותי מעקב</string>
     <string name="tracking_sources_title">מקורות</string>
-    <string name="tracking_sources_subtitle">יש לבחור מאיפה Nuvio קוראת את הספרייה והתקדמות הצפייה שלך. הצפייה תסונכרן לכל שירות מחובר.</string>
     <string name="settings_tracking_completion_title">סף צפייה</string>
     <string name="settings_tracking_completion_subtitle">אחוז ההפעלה הנדרש כדי לסמן כותרת כנצפתה. סימוני סוף קרדיטים מקבלים עדיפות כשהם זמינים.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
@@ -382,7 +377,6 @@
     <string name="tracking_finish_connection">השלמת אישור החיבור</string>
     <string name="tracking_connecting_provider">מתחיל חיבור ל-%1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">יש לבחור את השירות ש-Nuvio קוראת ממנו להמשך צפייה. הסקרובלינג נשאר פעיל עבור כל שירות מחובר.</string>
-    <string name="tracking_library_source_dialog_subtitle">יש לבחור את השירות ש-Nuvio קוראת ממנו את הספרייה שלך. הצפייה מסונכרנת לכל שירות מחובר.</string>
     <string name="settings_network">מהירות רשת</string>
     <string name="settings_network_subtitle">אבחון זמן תגובה ומהירות הורדה</string>
     <string name="settings_advanced">מתקדם</string>
@@ -1061,12 +1055,6 @@
     <string name="debug_error_dialog_title">שגיאת הפעלה</string>
     <string name="debug_error_dialog_subtitle">אירעה שגיאה במהלך ההפעלה.\n\nשגיאה: שגיאה מדומה לבדיקה - זו אינה כשל אמיתי. המקור החזיר HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">סגירה</string>
-    <string name="debug_section_library">ספרייה</string>
-    <string name="debug_generate_library_title">יצירת פריטי ספרייה</string>
-    <string name="debug_generate_library_subtitle">הוספת סרטים/סדרות אקראיים לספרייה לצורך בדיקה</string>
-    <string name="debug_generate_library_placeholder">מספר פריטים</string>
-    <string name="debug_generate_library_button">יצירה</string>
-    <string name="debug_generating_library">יוצר…</string>
 
     <string name="profile_title">פרופילים</string>
     <string name="profile_manage_button">ניהול פרופילים</string>
@@ -1109,8 +1097,8 @@
     <string name="profile_copy_settings_apply">החלה</string>
     <string name="profile_copy_settings_credentials_off">מפתחות API: לא להעתיק</string>
     <string name="profile_copy_settings_credentials_on">מפתחות API: העתקת מפתחות חסרים</string>
-    <string name="profile_copy_settings_details">מפתחות API קיימים נשמרים. הרשאות OAuth, תוספים, פלאגינים, פריסת דף הבית, סיסמה, היסטוריה, ספרייה, הורדות והגדרות ספציפיות למכשיר נשארות ללא שינוי.</string>
-    <string name="profile_copy_settings_exclusions">הרשאות OAuth, תוספים, פלאגינים, פריסת דף הבית, סיסמה, היסטוריה, ספרייה, הורדות והגדרות ספציפיות למכשיר נשארות ללא שינוי.</string>
+    <string name="profile_copy_settings_details">מפתחות API קיימים נשמרים. הרשאות OAuth, תוספים, פלאגינים, פריסת דף הבית, סיסמה, היסטוריה, הורדות והגדרות ספציפיות למכשיר נשארות ללא שינוי.</string>
+    <string name="profile_copy_settings_exclusions">הרשאות OAuth, תוספים, פלאגינים, פריסת דף הבית, סיסמה, היסטוריה, הורדות והגדרות ספציפיות למכשיר נשארות ללא שינוי.</string>
     <string name="profile_copy_settings_success">ההגדרות הועתקו מ-%1$s אל %2$s.</string>
     <string name="profile_copy_settings_error">לא ניתן היה להעתיק את ההגדרות. יש לבדוק את החיבור ולנסות שוב.</string>
     <string name="profile_copy_settings_created_success">הפרופיל נוצר עם הגדרות מ-%1$s.</string>
@@ -1442,7 +1430,6 @@
     <string name="search_no_results_subtitle">כדאי לנסות לחפש במילים אחרות</string>
     <string name="search_error_no_catalogs">אף אחד מהתוספים המותקנים לא תומך בחיפוש.</string>
 
-    <string name="library_title">ספרייה</string>
     <string name="calendar_title">לוח שנה</string>
     <string name="calendar_today">היום</string>
     <string name="calendar_tomorrow">מחר</string>
@@ -1464,14 +1451,9 @@
         <item quantity="two">שני פרקים</item>
         <item quantity="other">%d פרקים</item>
     </plurals>
-    <string name="library_filter_list">רשימה</string>
     <string name="library_filter_type">סוג</string>
     <string name="library_filter_sort">מיון</string>
-    <string name="library_filter_genre">ז׳אנר</string>
-    <string name="library_filter_year">שנה</string>
     <string name="library_filter_watched">נצפה</string>
-    <string name="library_watched_filter_all">הכול</string>
-    <string name="library_watched_filter_watched">נצפה</string>
     <string name="library_watched_filter_unwatched">לא נצפה</string>
     <string name="genre_action">אקשן</string>
     <string name="genre_adventure">הרפתקאות</string>
@@ -1515,46 +1497,6 @@
     <string name="genre_sporting_event">אירוע ספורט</string>
     <string name="genre_superhero">גיבור-על</string>
     <string name="genre_suspense">מתח</string>
-    <string name="library_sort_provider_order">לפי סדר ספק</string>
-    <string name="library_sort_added_desc">התווסף ↓</string>
-    <string name="library_sort_added_asc">התווסף ↑</string>
-    <string name="library_sort_released_desc">יצא לאור ↓</string>
-    <string name="library_sort_released_asc">יצא לאור ↑</string>
-    <string name="library_sort_title_asc">כותרת א׳-ת׳</string>
-    <string name="library_sort_title_desc">כותרת ת׳-א׳</string>
-    <string name="library_error_sort_failed">לא ניתן היה לטעון את סדר המיון. מוצג סדר הספק.</string>
-    <string name="library_manage_lists">ניהול רשימות</string>
-    <string name="library_no_lists">אין רשימות אישיות עדיין.</string>
-    <string name="library_list_create">יצירה</string>
-    <string name="library_list_edit">עריכה</string>
-    <string name="library_list_move_up">הזזה למעלה</string>
-    <string name="library_list_move_down">הזזה למטה</string>
-    <string name="library_list_delete">מחיקה</string>
-    <string name="library_list_close">סגירה</string>
-    <string name="library_list_name_label">שם</string>
-    <string name="library_error_list_name_required">נדרש שם לרשימה</string>
-    <string name="library_list_description_label">תיאור</string>
-    <string name="library_list_privacy">פרטיות</string>
-    <string name="library_delete_title">למחוק רשימה זו?</string>
-    <string name="library_delete_confirm">מחיקה</string>
-    <string name="library_source_local">מקומי</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">נשמר</string>
-    <string name="library_source_cloud">ענן</string>
-    <string name="library_watchlist">רשימת צפייה</string>
-    <string name="library_status_watching">בצפייה</string>
-    <string name="library_status_plan_to_watch">מתוכנן לצפייה</string>
-    <string name="library_status_on_hold">בהמתנה</string>
-    <string name="library_status_completed">הושלם</string>
-    <string name="library_status_dropped">ננטש</string>
-    <string name="library_syncing_library">מסנכרן ספרייה…</string>
-    <string name="library_type_all">הכול</string>
-    <string name="library_empty_title">אין פריטים להצגה</string>
-    <string name="library_empty_local_hint">יש לשנות את המסננים או להתחיל לשמור מועדפים כדי לראות אותם כאן</string>
-    <string name="library_list_create_dialog_title">יצירת רשימה</string>
-    <string name="library_list_edit_dialog_title">עריכת רשימה</string>
-    <string name="library_sync_btn">סנכרון</string>
-    <string name="library_syncing_btn">מסנכרן…</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1571,7 +1513,7 @@
     <string name="profile_selection_primary_badge">ראשי</string>
     <string name="profile_selection_options_title">אפשרויות פרופיל</string>
     <string name="profile_delete_confirm_title">למחוק פרופיל?</string>
-    <string name="profile_delete_confirm_subtitle">פעולה זו תמחק לצמיתות את הפרופיל וכל הנתונים שלו כולל ספרייה, היסטוריית צפייה והגדרות תוסף. לא ניתן לבטל פעולה זו.</string>
+    <string name="profile_delete_confirm_subtitle">פעולה זו תמחק לצמיתות את הפרופיל וכל הנתונים שלו כולל היסטוריית צפייה והגדרות תוסף. לא ניתן לבטל פעולה זו.</string>
     <string name="profile_delete_btn">מחיקת פרופיל</string>
     <string name="profile_saving">שומר…</string>
 
@@ -1616,7 +1558,6 @@
     <string name="nav_home">בית</string>
     <string name="nav_discover">גילוי</string>
     <string name="nav_search">חיפוש</string>
-    <string name="nav_library">ספרייה</string>
     <string name="nav_calendar">לוח שנה</string>
     <string name="nav_addons">תוספים</string>
     <string name="nav_movies">סרטים</string>
@@ -1704,9 +1645,6 @@
     <string name="cd_expand">הרחבת %1$s</string>
     <string name="cd_collapse">כיווץ %1$s</string>
 
-    <string name="debug_generate_description">פריט %1$s שנוצר לצורכי דיבאג #%2$d</string>
-    <string name="debug_generate_result_failed">נכשל: %1$s</string>
-    <string name="debug_generate_library_result_added">נוספו %1$d פריטים לספרייה</string>
 
     <!-- Collection Management -->
     <string name="collections_header">אוספים</string>
@@ -1934,33 +1872,11 @@
     <string name="collections_import_error_json_parse">שגיאת פענוח JSON: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">הספרייה סונכרנה</string>
-    <string name="library_error_refresh_failed">ריענון הספרייה נכשל</string>
-    <string name="library_list_created">הרשימה נוצרה</string>
-    <string name="library_error_invalid_list">רשימה לא תקינה</string>
-    <string name="library_list_updated">הרשימה עודכנה</string>
-    <string name="library_error_save_list_failed">שמירת הרשימה נכשלה</string>
-    <string name="library_list_deleted">הרשימה נמחקה</string>
-    <string name="library_error_delete_list_failed">מחיקת הרשימה נכשלה</string>
-    <string name="library_list_order_updated">סדר הרשימה עודכן</string>
-    <string name="library_error_reorder_lists_failed">שינוי סדר הרשימות נכשל</string>
-    <string name="library_list_fallback_title">רשימה</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">פרטי</string>
-    <string name="library_privacy_link">קישור</string>
-    <string name="library_privacy_friends">חברים</string>
-    <string name="library_privacy_public">ציבורי</string>
 
     <string name="error_open_browser_failed">פתיחת הדפדפן נכשלה</string>
-    <string name="tracking_removal_title">להסיר מ-%1$s?</string>
-    <string name="tracking_removal_message">הסרת “%1$s” מ-%2$s תמחק גם את %3$s שם. לא ניתן לבטל פעולה זו.</string>
-    <string name="tracking_removal_impact_history">היסטוריית הצפייה</string>
-    <string name="tracking_removal_impact_rating">הדירוג</string>
-    <string name="tracking_removal_impact_history_rating">היסטוריית הצפייה והדירוג</string>
-    <string name="action_remove_anyway">הסרה בכל זאת</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">נכשל בעדכון הספרייה</string>
     <string name="detail_error_update_watched_failed">נכשל בעדכון סטטוס הצפייה</string>
     <string name="detail_error_update_episode_watched_failed">עדכון סטטוס הצפייה בפרק נכשל</string>
 
@@ -2020,8 +1936,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">הוסר מרשימת צפייה</string>
-    <string name="watchlist_added">התווסף לרשימת צפייה</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

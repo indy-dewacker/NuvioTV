@@ -93,8 +93,6 @@
     <string name="hero_writer">Manusförfattare: %1$s</string>
     <string name="hero_play">Spela upp</string>
     <string name="hero_play_episode">Spela upp S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Lägg till i biblioteket</string>
-    <string name="hero_remove_from_library">Ta bort från biblioteket</string>
     <string name="hero_mark_watched">Markera som sedd</string>
     <string name="hero_mark_unwatched">Markera som osedd</string>
     <string name="hero_synopsis_read_more">Läs mer</string>
@@ -120,8 +118,6 @@
     <string name="episodes_season_actions">Säsongsåtgärder</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">Tillagd i biblioteket</string>
-    <string name="detail_removed_from_library">Borttagen från biblioteket</string>
     <string name="detail_episode_marked_watched">Avsnittet har markerats som sett</string>
     <string name="detail_episode_marked_unwatched">Avsnittet har markerats som osett</string>
     <string name="detail_episode_marked_rewatched">Avsnittet har markerats som sett igen</string>
@@ -220,7 +216,6 @@
     <string name="tracking_accounts_title">Konton</string>
     <string name="tracking_accounts_subtitle">Anslut och hantera tjänster för visningshistorik</string>
     <string name="tracking_sources_title">Källor</string>
-    <string name="tracking_sources_subtitle">Välj varifrån Nuvio hämtar ditt bibliotek och dina uppspelningspositioner. Det du tittar på registreras hos alla anslutna tjänster.</string>
     <string name="settings_tracking_completion_title">Gräns för att markera som sedd</string>
     <string name="settings_tracking_completion_subtitle">Hur stor andel av en titel du behöver se innan den markeras som sedd. En markör för eftertexter har företräde om det finns en.</string>
     <string name="settings_tracking_completion_value">%1$s %%</string>
@@ -243,7 +238,6 @@
     <string name="tracking_finish_connection">Slutför godkännandet av anslutningen</string>
     <string name="tracking_connecting_provider">Ansluter till %1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta uppspelningspositioner och Fortsätt titta från. Det du tittar på registreras fortfarande hos alla anslutna tjänster.</string>
-    <string name="tracking_library_source_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta ditt bibliotek från. Det du tittar på registreras hos alla anslutna tjänster.</string>
     <string name="settings_debug">Felsökning</string>
     <string name="settings_integrations_section">Integrationer</string>
     <string name="settings_animeskip_subtitle">Tidsstämplar för att hoppa över anime-intro/outro</string>
@@ -775,8 +769,8 @@
     <string name="profile_copy_settings_apply">Använd</string>
     <string name="profile_copy_settings_credentials_off">API-nycklar: kopiera inga</string>
     <string name="profile_copy_settings_credentials_on">API-nycklar: kopiera de nycklar som saknas</string>
-    <string name="profile_copy_settings_details">Befintliga API-nycklar behålls. OAuth, tillägg, insticksmoduler, startsidans layout, PIN-kod, historik, bibliotek, hämtningar och enhetsspecifika inställningar påverkas inte.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, tillägg, insticksmoduler, startsidans layout, PIN-kod, historik, bibliotek, hämtningar och enhetsspecifika inställningar påverkas inte.</string>
+    <string name="profile_copy_settings_details">Befintliga API-nycklar behålls. OAuth, tillägg, insticksmoduler, startsidans layout, PIN-kod, historik, hämtningar och enhetsspecifika inställningar påverkas inte.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, tillägg, insticksmoduler, startsidans layout, PIN-kod, historik, hämtningar och enhetsspecifika inställningar påverkas inte.</string>
     <string name="profile_copy_settings_success">Inställningarna kopierades från %1$s till %2$s.</string>
     <string name="profile_copy_settings_error">Det gick inte att kopiera inställningarna. Kontrollera anslutningen och försök igen.</string>
     <string name="profile_copy_settings_created_success">Profilen skapades med inställningarna från %1$s.</string>
@@ -1016,7 +1010,6 @@
     <string name="search_voice_unavailable">Röstsökning är inte tillgänglig på denna enhet.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">Bibliotek</string>
     <string name="calendar_title">Kalender</string>
     <string name="calendar_today">I dag</string>
     <string name="calendar_tomorrow">I morgon</string>
@@ -1037,14 +1030,9 @@
         <item quantity="one">%d avsnitt</item>
         <item quantity="other">%d avsnitt</item>
     </plurals>
-    <string name="library_filter_list">Lista</string>
     <string name="library_filter_type">Typ</string>
     <string name="library_filter_sort">Sortera</string>
-    <string name="library_filter_genre">Genre</string>
-    <string name="library_filter_year">År</string>
     <string name="library_filter_watched">Sett</string>
-    <string name="library_watched_filter_all">Alla</string>
-    <string name="library_watched_filter_watched">Sedda</string>
     <string name="library_watched_filter_unwatched">Osedda</string>
     <!-- Genre names -->
     <string name="genre_action">Action</string>
@@ -1090,42 +1078,6 @@
     <string name="genre_sporting_event">Sportevenemang</string>
     <string name="genre_superhero">Superhjältar</string>
     <string name="genre_suspense">Spänning</string>
-    <string name="library_sort_provider_order">Källans ordning</string>
-    <string name="library_sort_added_desc">Tillagd ↓</string>
-    <string name="library_sort_added_asc">Tillagd ↑</string>
-    <string name="library_sort_released_desc">Utgivningsdatum ↓</string>
-    <string name="library_sort_released_asc">Utgivningsdatum ↑</string>
-    <string name="library_sort_title_asc">Titel A-Ö</string>
-    <string name="library_sort_title_desc">Titel Ö-A</string>
-    <string name="library_error_sort_failed">Det gick inte att läsa in sorteringsordningen. Källans ordning visas.</string>
-    <string name="library_manage_lists">Hantera listor</string>
-    <string name="library_no_lists">Inga personliga listor ännu.</string>
-    <string name="library_list_create">Skapa</string>
-    <string name="library_list_edit">Redigera</string>
-    <string name="library_list_move_up">Flytta upp</string>
-    <string name="library_list_move_down">Flytta ner</string>
-    <string name="library_list_delete">Radera</string>
-    <string name="library_list_close">Stäng</string>
-    <string name="library_list_name_label">Namn</string>
-    <string name="library_error_list_name_required">Ange ett namn på listan</string>
-    <string name="library_list_description_label">Beskrivning</string>
-    <string name="library_list_privacy">Sekretess</string>
-    <string name="library_delete_title">Radera denna lista?</string>
-    <string name="library_delete_confirm">Radera</string>
-    <string name="library_source_local">LOKAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Sparat</string>
-    <string name="library_source_cloud">Moln</string>
-    <string name="library_watchlist">Bevakningslista</string>
-    <string name="library_status_watching">Tittar på</string>
-    <string name="library_status_plan_to_watch">Planerar att se</string>
-    <string name="library_status_on_hold">På paus</string>
-    <string name="library_status_completed">Sett klart</string>
-    <string name="library_status_dropped">Slutat titta</string>
-    <string name="library_syncing_library">Synkroniserar bibliotek\u2026</string>
-    <string name="library_type_all">Alla</string>
-    <string name="library_empty_title">Inget att visa</string>
-    <string name="library_empty_local_hint">Ändra filtren eller spara favoriter så visas de här.</string>
 
     <!-- AccountSettingsContent -->
 
@@ -1150,7 +1102,7 @@
     <string name="profile_selection_primary_badge">PRIMÄR</string>
     <string name="profile_selection_options_title">Profilalternativ</string>
     <string name="profile_delete_confirm_title">Radera profil?</string>
-    <string name="profile_delete_confirm_subtitle">Profilen och alla dess uppgifter tas bort permanent, inklusive bibliotek, visningshistorik och tilläggsinställningar. Det går inte att ångra.</string>
+    <string name="profile_delete_confirm_subtitle">Profilen och alla dess uppgifter tas bort permanent, inklusive visningshistorik och tilläggsinställningar. Det går inte att ångra.</string>
     <string name="profile_delete_btn">Radera profil</string>
     <string name="profile_saving">Sparar\u2026</string>
 
@@ -1203,7 +1155,6 @@
     <string name="nav_home">Hem</string>
     <string name="nav_discover">Utforska</string>
     <string name="nav_search">Sök</string>
-    <string name="nav_library">Bibliotek</string>
     <string name="nav_calendar">Kalender</string>
     <string name="nav_addons">Tillägg</string>
     <string name="nav_movies">Filmer</string>
@@ -1213,7 +1164,6 @@
     <string name="cd_expand_sidebar">Expandera sidofält</string>
 
     <!-- Update flow errors -->
-    <string name="watchlist_added">Tillagd i bevakningslistan</string>
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <!-- Debrid: selection count + size range labels -->
     <!-- Subtitle selection: unknown language fallback -->
@@ -1420,7 +1370,6 @@
         <item quantity="one">%d klipp</item>
         <item quantity="other">%d klipp</item>
     </plurals>
-    <string name="watchlist_removed">Borttagen från bevakningslistan</string>
 
     <!-- Missing: ErrorState (streams) -->
     <string name="error_stream_no_supported_addon">Inget installerat tillägg stödjer strömmar för \"%1$s\".</string>
@@ -1605,12 +1554,6 @@
     <string name="collection_editor_untitled_collection">Namnlös samling</string>
 
     <!-- Missing: Debug library -->
-    <string name="debug_section_library">Bibliotek</string>
-    <string name="debug_generate_library_title">Generera biblioteksobjekt</string>
-    <string name="debug_generate_library_subtitle">Lägg till slumpmässiga filmer/serier i biblioteket för testning</string>
-    <string name="debug_generate_library_placeholder">Antal objekt</string>
-    <string name="debug_generate_library_button">Generera</string>
-    <string name="debug_generating_library">Genererar\u2026</string>
 
     <!-- Missing: Cast detail -->
 
@@ -1915,10 +1858,6 @@
     <string name="discover_disabled_subtitle">Aktivera Utforska i layoutinställningarna.</string>
 
     <!-- Library -->
-    <string name="library_list_create_dialog_title">Skapa lista</string>
-    <string name="library_list_edit_dialog_title">Redigera lista</string>
-    <string name="library_sync_btn">Synka</string>
-    <string name="library_syncing_btn">Synkar…</string>
     <!-- Cloud library repository errors -->
 
     <!-- Error messages (shared) -->
@@ -2001,9 +1940,6 @@
     <string name="cd_collapse">Fäll ihop %1$s</string>
 
     <!-- Debug -->
-    <string name="debug_generate_description">Debug-genererat %1$s objekt #%2$d</string>
-    <string name="debug_generate_result_failed">Misslyckades: %1$s</string>
-    <string name="debug_generate_library_result_added">Lade till %1$d objekt i biblioteket</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Samlingar</string>
@@ -2224,31 +2160,9 @@
     <string name="collections_import_error_source_required_fields">Samling ”%1$s”, mapp ”%2$s”, källa %3$d: obligatoriska fält saknas</string>
     <string name="collections_import_error_json_parse">Det gick inte att tolka JSON: %1$s</string>
     <!-- Library messages -->
-    <string name="library_synced">Biblioteket har synkroniserats</string>
-    <string name="library_error_refresh_failed">Det gick inte att uppdatera biblioteket</string>
-    <string name="library_list_created">Listan har skapats</string>
-    <string name="library_error_invalid_list">Ogiltig lista</string>
-    <string name="library_list_updated">Listan har uppdaterats</string>
-    <string name="library_error_save_list_failed">Det gick inte att spara listan</string>
-    <string name="library_list_deleted">Listan har tagits bort</string>
-    <string name="library_error_delete_list_failed">Det gick inte att ta bort listan</string>
-    <string name="library_list_order_updated">Listornas ordning har ändrats</string>
-    <string name="library_error_reorder_lists_failed">Det gick inte att ändra listornas ordning</string>
-    <string name="library_list_fallback_title">Lista</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privat</string>
-    <string name="library_privacy_link">Via länk</string>
-    <string name="library_privacy_friends">Vänner</string>
-    <string name="library_privacy_public">Offentlig</string>
     <string name="error_open_browser_failed">Det gick inte att öppna webbläsaren</string>
-    <string name="tracking_removal_title">Ta bort från %1$s?</string>
-    <string name="tracking_removal_message">Om du tar bort ”%1$s” från %2$s rensas även följande uppgifter där: %3$s. Det går inte att ångra.</string>
-    <string name="tracking_removal_impact_history">visningshistorik</string>
-    <string name="tracking_removal_impact_rating">betyg</string>
-    <string name="tracking_removal_impact_history_rating">visningshistorik och betyg</string>
-    <string name="action_remove_anyway">Ta bort ändå</string>
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Det gick inte att uppdatera biblioteket</string>
     <string name="detail_error_update_watched_failed">Det gick inte att ändra visningsstatus</string>
     <string name="detail_error_update_episode_watched_failed">Det gick inte att ändra avsnittets visningsstatus</string>
     <!-- Search errors -->

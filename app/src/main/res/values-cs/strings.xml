@@ -177,8 +177,6 @@
     <string name="hero_writer">Scenárista: %1$s</string>
     <string name="hero_play">Přehrát</string>
     <string name="hero_play_episode">Přehrát S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Přidat do knihovny</string>
-    <string name="hero_remove_from_library">Odebrat z knihovny</string>
     <string name="hero_mark_watched">Označit jako zhlédnuté</string>
     <string name="hero_mark_unwatched">Označit jako nezhlédnuté</string>
     <string name="hero_synopsis_read_more">Zobrazit více</string>
@@ -199,8 +197,6 @@
     <string name="play_manually">Přehrát ručně</string>
     <string name="episodes_season_actions">Akce sezóny</string>
 
-    <string name="detail_added_to_library">Přidáno do knihovny</string>
-    <string name="detail_removed_from_library">Odebráno z knihovny</string>
     <string name="detail_episode_marked_watched">Epizoda označena jako zhlédnutá</string>
     <string name="detail_episode_marked_unwatched">Epizoda označena jako nezhlédnutá</string>
     <string name="detail_movie_marked_watched">Označeno jako zhlédnuté</string>
@@ -803,12 +799,6 @@
     <string name="debug_error_dialog_title">Chyba přehrávání</string>
     <string name="debug_error_dialog_subtitle">Během přehrávání došlo k chybě.\n\nChyba: Test simulované chyby - toto není skutečné selhání. Zdroj vrátil HTTP 503 (Služba nedostupná).</string>
     <string name="debug_dismiss">Zavřít</string>
-    <string name="debug_section_library">Knihovna</string>
-    <string name="debug_generate_library_title">Generovat položky knihovny</string>
-    <string name="debug_generate_library_subtitle">Přidat náhodné filmy/seriály do knihovny pro testování</string>
-    <string name="debug_generate_library_placeholder">Počet položek</string>
-    <string name="debug_generate_library_button">Generovat</string>
-    <string name="debug_generating_library">Generování…</string>
 
     <string name="profile_title">Profily</string>
     <string name="profile_manage_button">Spravovat profily</string>
@@ -1126,12 +1116,8 @@
     <string name="search_no_results_subtitle">Zkuste hledat s jinými klíčovými slovy</string>
     <string name="search_error_no_catalogs">V nainstalovaných doplňcích nebyly nalezeny žádné prohledávatelné katalogy</string>
 
-    <string name="library_title">Knihovna</string>
-    <string name="library_filter_list">Seznam</string>
     <string name="library_filter_type">Typ</string>
     <string name="library_filter_sort">Řazení</string>
-    <string name="library_filter_genre">Žánr</string>
-    <string name="library_filter_year">Rok</string>
     <string name="genre_action">Akční</string>
     <string name="genre_adventure">Dobrodružný</string>
     <string name="genre_animation">Animovaný</string>
@@ -1159,35 +1145,6 @@
     <string name="genre_soap">Telenovela</string>
     <string name="genre_talk">Talk show</string>
     <string name="genre_war_politics">Válka a politika</string>
-    <string name="library_sort_added_desc">Přidáno ↓</string>
-    <string name="library_sort_added_asc">Přidáno ↑</string>
-    <string name="library_sort_title_asc">Název A-Z</string>
-    <string name="library_sort_title_desc">Název Z-A</string>
-    <string name="library_manage_lists">Spravovat seznamy</string>
-    <string name="library_no_lists">Zatím žádné osobní seznamy.</string>
-    <string name="library_list_create">Vytvořit</string>
-    <string name="library_list_edit">Upravit</string>
-    <string name="library_list_move_up">Přesunout nahoru</string>
-    <string name="library_list_move_down">Přesunout dolů</string>
-    <string name="library_list_delete">Smazat</string>
-    <string name="library_list_close">Zavřít</string>
-    <string name="library_list_name_label">Název</string>
-    <string name="library_error_list_name_required">Název seznamu je vyžadován</string>
-    <string name="library_list_description_label">Popis</string>
-    <string name="library_list_privacy">Soukromí</string>
-    <string name="library_delete_title">Smazat tento seznam?</string>
-    <string name="library_delete_confirm">Smazat</string>
-    <string name="library_source_local">MÍSTNÍ</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Uloženo</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">Watchlist</string>
-    <string name="library_syncing_library">Synchronizace knihovny…</string>
-    <string name="library_type_all">Vše</string>
-    <string name="library_list_create_dialog_title">Vytvořit seznam</string>
-    <string name="library_list_edit_dialog_title">Upravit seznam</string>
-    <string name="library_sync_btn">Synchronizovat</string>
-    <string name="library_syncing_btn">Synchronizace…</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1204,7 +1161,7 @@
     <string name="profile_selection_primary_badge">PRIMÁRNÍ</string>
     <string name="profile_selection_options_title">Možnosti profilu</string>
     <string name="profile_delete_confirm_title">Smazat profil?</string>
-    <string name="profile_delete_confirm_subtitle">Toto trvale smaže tento profil a všechna jeho data včetně knihovny, historie sledování a nastavení doplňků. Tuto akci nelze vrátit zpět.</string>
+    <string name="profile_delete_confirm_subtitle">Toto trvale smaže tento profil a všechna jeho data včetně historie sledování a nastavení doplňků. Tuto akci nelze vrátit zpět.</string>
     <string name="profile_delete_btn">Smazat profil</string>
     <string name="profile_saving">Ukládání…</string>
 
@@ -1249,7 +1206,6 @@
     <string name="nav_home">Domů</string>
     <string name="nav_discover">Objevovat</string>
     <string name="nav_search">Hledat</string>
-    <string name="nav_library">Knihovna</string>
     <string name="nav_addons">Doplňky</string>
     <string name="nav_movies">Filmy</string>
     <string name="nav_series">Seriály</string>
@@ -1325,9 +1281,6 @@
     <string name="cd_expand">Rozbalit %1$s</string>
     <string name="cd_collapse">Sbalit %1$s</string>
 
-    <string name="debug_generate_description">Laděním generovaná %1$s položka #%2$d</string>
-    <string name="debug_generate_result_failed">Selhalo: %1$s</string>
-    <string name="debug_generate_library_result_added">Přidáno %1$d položek do knihovny</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Kolekce</string>
@@ -1543,25 +1496,9 @@
     <string name="collections_import_error_json_parse">Chyba parsování JSON: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Knihovna synchronizována</string>
-    <string name="library_error_refresh_failed">Obnovení knihovny selhalo</string>
-    <string name="library_list_created">Seznam vytvořen</string>
-    <string name="library_error_invalid_list">Neplatný seznam</string>
-    <string name="library_list_updated">Seznam aktualizován</string>
-    <string name="library_error_save_list_failed">Uložení seznamu selhalo</string>
-    <string name="library_list_deleted">Seznam odstraněn</string>
-    <string name="library_error_delete_list_failed">Odstranění seznamu selhalo</string>
-    <string name="library_list_order_updated">Pořadí seznamu aktualizováno</string>
-    <string name="library_error_reorder_lists_failed">Změna pořadí seznamů selhala</string>
-    <string name="library_list_fallback_title">Seznam</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Soukromý</string>
-    <string name="library_privacy_link">Odkaz</string>
-    <string name="library_privacy_friends">Přátelé</string>
-    <string name="library_privacy_public">Veřejný</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Aktualizace knihovny selhala</string>
     <string name="detail_error_update_watched_failed">Aktualizace stavu zhlédnutí selhala</string>
     <string name="detail_error_update_episode_watched_failed">Aktualizace stavu zhlédnutí epizody selhala</string>
 
@@ -1621,8 +1558,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Odebráno z watchlistu</string>
-    <string name="watchlist_added">Přidáno do watchlistu</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

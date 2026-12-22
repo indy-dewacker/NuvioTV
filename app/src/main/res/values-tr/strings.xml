@@ -179,8 +179,6 @@
     <string name="hero_writer">Yazar: %1$s</string>
     <string name="hero_play">Oynat</string>
     <string name="hero_play_episode">Oynat S%1$d B%2$d</string>
-    <string name="hero_add_to_library">Kütüphaneye ekle</string>
-    <string name="hero_remove_from_library">Kütüphaneden kaldır</string>
     <string name="hero_mark_watched">İzlendi olarak işaretle</string>
     <string name="hero_mark_unwatched">İzlenmedi olarak işaretle</string>
     <string name="hero_synopsis_read_more">Devamını oku</string>
@@ -203,8 +201,6 @@
     <string name="episodes_season_actions">Sezon ayarları</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">Kütüphaneye eklendi</string>
-    <string name="detail_removed_from_library">Kütüphaneden kaldırıldı</string>
     <string name="detail_episode_marked_watched">Bölüm izlendi olarak işaretlendi</string>
     <string name="detail_episode_marked_unwatched">Bölüm izlenmedi olarak işaretlendi</string>
     <string name="detail_movie_marked_watched">İzlendi olarak işaretlendi</string>
@@ -355,7 +351,6 @@
     <string name="tracking_accounts_title">Hesaplar</string>
     <string name="tracking_accounts_subtitle">Takip servislerini bağla ve yönet</string>
     <string name="tracking_sources_title">Kaynaklar</string>
-    <string name="tracking_sources_subtitle">Nuvio\'nun kütüphane ve izleme ilerlemesini nereden okuyacağını seç. Oynatma, bağlı tüm servislere scrobble edilir.</string>
     <string name="tracking_status_connected">Bağlı</string>
     <string name="tracking_status_disconnected">Bağlı değil</string>
     <string name="tracking_status_waiting">Onay bekleniyor</string>
@@ -363,7 +358,6 @@
     <string name="tracking_finish_connection">Bağlantı onayını tamamla</string>
     <string name="tracking_connecting_provider">%1$s bağlantısı başlatılıyor…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Nuvio\'nun devam etme ve İzlemeye Devam Et için okuyacağı servisi seç. Scrobbling bağlı tüm servislerde açık kalır.</string>
-    <string name="tracking_library_source_dialog_subtitle">Nuvio\'nun Kütüphane için okuyacağı servisi seç. Oynatma, bağlı tüm servislere scrobble edilir.</string>
     <string name="settings_network">Ağ Hızı</string>
     <string name="settings_network_subtitle">Gecikme ve indirme hızı testleri</string>
     <string name="settings_advanced">Gelişmiş</string>
@@ -1038,12 +1032,6 @@
     <string name="debug_error_dialog_title">Oynatma Hatası</string>
     <string name="debug_error_dialog_subtitle">Oynatma sırasında bir hata oluştu.\n\nHata: Test simülasyon hatası - bu gerçek bir hata değil. Kaynak HTTP 503 döndürdü (Hizmet Kullanılamıyor).</string>
     <string name="debug_dismiss">Kapat</string>
-    <string name="debug_section_library">Kütüphane</string>
-    <string name="debug_generate_library_title">Kütüphane Öğeleri Oluştur</string>
-    <string name="debug_generate_library_subtitle">Test için kütüphaneye rastgele film/dizi ekle</string>
-    <string name="debug_generate_library_placeholder">Öğe sayısı</string>
-    <string name="debug_generate_library_button">Oluştur</string>
-    <string name="debug_generating_library">Oluşturuluyor\u2026</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profiller</string>
@@ -1087,8 +1075,8 @@
     <string name="profile_copy_settings_apply">Uygula</string>
     <string name="profile_copy_settings_credentials_off">API Anahtarları: Kopyalama</string>
     <string name="profile_copy_settings_credentials_on">API Anahtarları: Eksik Anahtarları Kopyala</string>
-    <string name="profile_copy_settings_details">Mevcut API anahtarları korunur. OAuth, eklentiler, uzantılar, ana sayfa düzeni, PIN, geçmiş, kütüphane, indirmeler ve cihaza özel ayarlar değişmez.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, eklentiler, uzantılar, ana sayfa düzeni, PIN, geçmiş, kütüphane, indirmeler ve cihaza özel ayarlar değişmez.</string>
+    <string name="profile_copy_settings_details">Mevcut API anahtarları korunur. OAuth, eklentiler, uzantılar, ana sayfa düzeni, PIN, geçmiş, indirmeler ve cihaza özel ayarlar değişmez.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, eklentiler, uzantılar, ana sayfa düzeni, PIN, geçmiş, indirmeler ve cihaza özel ayarlar değişmez.</string>
     <string name="profile_copy_settings_success">Ayarlar %1$s profilinden %2$s profiline kopyalandı.</string>
     <string name="profile_copy_settings_error">Ayarlar kopyalanamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="profile_copy_settings_created_success">Profil, %1$s ayarlarıyla oluşturuldu.</string>
@@ -1419,15 +1407,9 @@
     <string name="search_voice_unavailable">Bu cihazda sesli arama kullanılamıyor.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">Kütüphane</string>
-    <string name="library_filter_list">Liste</string>
     <string name="library_filter_type">Tür</string>
     <string name="library_filter_sort">Sırala</string>
-    <string name="library_filter_genre">Kategori</string>
-    <string name="library_filter_year">Yıl</string>
     <string name="library_filter_watched">İzleme Durumu</string>
-    <string name="library_watched_filter_all">Tümü</string>
-    <string name="library_watched_filter_watched">İzlendi</string>
     <string name="library_watched_filter_unwatched">İzlenmedi</string>
     <!-- Genre names (from TMDB movie + TV) -->
     <string name="genre_action">Aksiyon</string>
@@ -1473,42 +1455,6 @@
     <string name="genre_sporting_event">Spor Etkinliği</string>
     <string name="genre_superhero">Süper Kahraman</string>
     <string name="genre_suspense">Heyecan</string>
-    <string name="library_sort_provider_order">Sağlayıcı Sırası</string>
-    <string name="library_sort_added_desc">En Son Eklenenler</string>
-    <string name="library_sort_added_asc">İlk Eklenenler</string>
-    <string name="library_sort_released_desc">Yayın Tarihi ↓</string>
-    <string name="library_sort_released_asc">Yayın Tarihi ↑</string>
-    <string name="library_sort_title_asc">A\'dan Z\'ye İsim</string>
-    <string name="library_sort_title_desc">Z\'den A\'ya İsim</string>
-    <string name="library_error_sort_failed">Sıralama düzeni yüklenemedi. Sağlayıcı sırası gösteriliyor.</string>
-    <string name="library_manage_lists">Listeleri Yönet</string>
-    <string name="library_no_lists">Henüz kişisel liste yok.</string>
-    <string name="library_list_create">Oluştur</string>
-    <string name="library_list_edit">Düzenle</string>
-    <string name="library_list_move_up">Yukarı Taşı</string>
-    <string name="library_list_move_down">Aşağı Taşı</string>
-    <string name="library_list_delete">Sil</string>
-    <string name="library_list_close">Kapat</string>
-    <string name="library_list_name_label">Liste Adı</string>
-    <string name="library_error_list_name_required">Liste adı gerekli</string>
-    <string name="library_list_description_label">Açıklama</string>
-    <string name="library_list_privacy">Gizlilik</string>
-    <string name="library_delete_title">Listeyi silmek istediğinizden emin misiniz?</string>
-    <string name="library_delete_confirm">Sil</string>
-    <string name="library_source_local">YEREL</string>
-    <string name="library_source_nuvio">NUVİO</string>
-    <string name="library_source_saved">Kaydedildi</string>
-    <string name="library_source_cloud">Bulut</string>
-    <string name="library_watchlist">İzleme Listesi</string>
-    <string name="library_status_watching">İzleniyor</string>
-    <string name="library_status_plan_to_watch">İzlenecekler</string>
-    <string name="library_status_on_hold">Beklemede</string>
-    <string name="library_status_completed">Tamamlandı</string>
-    <string name="library_status_dropped">Bırakıldı</string>
-    <string name="library_syncing_library">Kütüphane senkronize ediliyor\u2026</string>
-    <string name="library_type_all">Tümü</string>
-    <string name="library_empty_title">Görüntülenecek öğe yok</string>
-    <string name="library_empty_local_hint">Filtrelerinizi değiştirin veya buradakileri görmek için favorilerinizi kaydetmeye başlayın</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1535,7 +1481,7 @@
     <string name="profile_selection_primary_badge">YÖNETİCİ</string>
     <string name="profile_selection_options_title">Profil Özelleştirmeleri</string>
     <string name="profile_delete_confirm_title">Bu Profil Silinsin mi?</string>
-    <string name="profile_delete_confirm_subtitle">Bu işlem, profili ve o profile ait kişisel kütüphane, izleme geçmişi ve tüm eklenti tercihlerini kalıcı olarak sistemden siler. Bu eylem geri döndürülemez.</string>
+    <string name="profile_delete_confirm_subtitle">Bu işlem, profili ve o profile ait izleme geçmişi ve tüm eklenti tercihlerini kalıcı olarak sistemden siler. Bu eylem geri döndürülemez.</string>
     <string name="profile_delete_btn">Profili Tamamen Sil</string>
     <string name="profile_saving">Kaydediliyor\u2026</string>
 
@@ -1588,7 +1534,6 @@
     <string name="nav_home">Ana Menü</string>
     <string name="nav_discover">Keşfet</string>
     <string name="nav_search">Ara</string>
-    <string name="nav_library">Kütüphanem</string>
     <string name="nav_addons">Eklentiler</string>
     <string name="nav_movies">Filmler</string>
     <string name="nav_series">Diziler</string>
@@ -1597,7 +1542,6 @@
     <string name="cd_expand_sidebar">Panel Sekmesini Büyüt</string>
 
     <!-- Update flow errors -->
-    <string name="watchlist_added">İzleme listesine eklendi</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 
@@ -1735,7 +1679,6 @@
     <string name="unit_speed_mb_s">%1$s MB/s</string>
     <string name="playback_estimated_memory_usage">Tahmini bellek kullanımı: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
-    <string name="watchlist_removed">İzleme listesinden kaldırıldı</string>
 
     <!-- Account Screen -->
 
@@ -1748,10 +1691,6 @@
     <string name="discover_disabled_subtitle">Ayarlardan Arama Keşfet\'i açın</string>
 
     <!-- Library -->
-    <string name="library_list_create_dialog_title">Liste Oluştur</string>
-    <string name="library_list_edit_dialog_title">Listeyi Düzenle</string>
-    <string name="library_sync_btn">Senkronize Et</string>
-    <string name="library_syncing_btn">Senkronize ediliyor...</string>
 
     <!-- Error messages (shared) -->
     <string name="error_network_required">Bu özelliği kullanmak için Wi-Fi veya Ethernet\'e bağlanın</string>
@@ -1837,9 +1776,6 @@
     <string name="cd_collapse">%1$s öğesini daralt</string>
 
     <!-- Debug -->
-    <string name="debug_generate_description">Hata ayıklama için %1$s öğesi oluşturuldu #%2$d</string>
-    <string name="debug_generate_result_failed">Başarısız: %1$s</string>
-    <string name="debug_generate_library_result_added">Kütüphaneye %1$d öğe eklendi</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Koleksiyonlar</string>
@@ -2067,33 +2003,11 @@
     <string name="collections_import_error_json_parse">JSON ayrıştırma hatası: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Kütüphane senkronize edildi</string>
-    <string name="library_error_refresh_failed">Kütüphane yenilenemedi</string>
-    <string name="library_list_created">Liste oluşturuldu</string>
-    <string name="library_error_invalid_list">Geçersiz liste</string>
-    <string name="library_list_updated">Liste güncellendi</string>
-    <string name="library_error_save_list_failed">Liste kaydedilemedi</string>
-    <string name="library_list_deleted">Liste silindi</string>
-    <string name="library_error_delete_list_failed">Liste silinemedi</string>
-    <string name="library_list_order_updated">Liste sırası güncellendi</string>
-    <string name="library_error_reorder_lists_failed">Listeler yeniden sıralanamadı</string>
-    <string name="library_list_fallback_title">Liste</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Gizli</string>
-    <string name="library_privacy_link">Bağlantı</string>
-    <string name="library_privacy_friends">Arkadaşlar</string>
-    <string name="library_privacy_public">Herkese Açık</string>
 
     <string name="error_open_browser_failed">Tarayıcı açılamadı</string>
-    <string name="tracking_removal_title">%1$s üzerinden kaldırılsın mı?</string>
-    <string name="tracking_removal_message">“%1$s” kaydını %2$s üzerinden kaldırmak, oradaki %3$s verisini de siler. Bu işlem geri alınamaz.</string>
-    <string name="tracking_removal_impact_history">izleme geçmişini</string>
-    <string name="tracking_removal_impact_rating">puanını</string>
-    <string name="tracking_removal_impact_history_rating">izleme geçmişini ve puanını</string>
-    <string name="action_remove_anyway">Yine de kaldır</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Kütüphane güncellenemedi</string>
     <string name="detail_error_update_watched_failed">İzlenme durumu güncellenemedi</string>
     <string name="detail_error_update_episode_watched_failed">Bölüm izlenme durumu güncellenemedi</string>
     <string name="meta_error_detail_no_metadata_for_id">bu içerik için bilgi döndürmedi</string>

@@ -27,7 +27,6 @@ class LegacyServerDataPurgeTest {
 
     private val progressKey = stringPreferencesKey("watch_progress_map")
     private val watchedKey = stringSetPreferencesKey("watched_items")
-    private val libraryKey = stringSetPreferencesKey("library_items")
     private val orderKey = stringPreferencesKey("home_catalog_order_keys")
     private val disabledKey = stringPreferencesKey("disabled_home_catalog_keys")
     private val heroKeysKey = stringPreferencesKey("hero_catalog_keys")
@@ -60,13 +59,6 @@ class LegacyServerDataPurgeTest {
                 """{"contentId":"anilist:99","contentType":"series","watchedAt":3}"""
             )
         }
-        store(profile, "library_preferences").edit {
-            it[libraryKey] = setOf(
-                """{"id":"srv1:abc:2","type":"movie","name":"A"}""",
-                """{"id":"mal:21","type":"series","name":"B"}""",
-                """{"id":"anilist:99","type":"series","name":"C"}"""
-            )
-        }
         store(profile, "layout_settings").edit {
             it[orderKey] = """["addon.a_movie_top","server.conn1_movie_lib","nuvio-server://conn1_movie_x","addon.b_series_new"]"""
             it[disabledKey] = """["server.conn1_series_y","addon.c_movie_z"]"""
@@ -90,17 +82,13 @@ class LegacyServerDataPurgeTest {
     }
 
     @Test
-    fun `watched items and library drop srv1 and keep mal and anilist`() = runTest {
+    fun `watched items drop srv1 and keep mal and anilist`() = runTest {
         seed(1)
         purge().purgeAll()
         val watched = store(1, "watched_items_preferences").value[watchedKey]!!
         assertEquals(2, watched.size)
         assertTrue(watched.any { "mal:21" in it } && watched.any { "anilist:99" in it })
         assertFalse(watched.any { "srv1:" in it })
-        val library = store(1, "library_preferences").value[libraryKey]!!
-        assertEquals(2, library.size)
-        assertFalse(library.any { "srv1:" in it })
-        assertTrue(library.contains("""{"id":"mal:21","type":"series","name":"B"}"""))
     }
 
     @Test
@@ -134,7 +122,7 @@ class LegacyServerDataPurgeTest {
                 listOf("tt1234567"),
                 store(profile, "watch_progress_recent_preferences").value.str(progressKey)!!.progressKeys()
             )
-            assertFalse(store(profile, "library_preferences").value[libraryKey]!!.any { "srv1:" in it })
+            assertFalse(store(profile, "watched_items_preferences").value[watchedKey]!!.any { "srv1:" in it })
         }
     }
 
@@ -159,7 +147,7 @@ class LegacyServerDataPurgeTest {
             listOf("tt1234567"),
             store(1, "watch_progress_archive_preferences").value.str(progressKey)!!.progressKeys()
         )
-        assertFalse(store(1, "library_preferences").value[libraryKey]!!.any { "srv1:" in it })
+        assertFalse(store(1, "watched_items_preferences").value[watchedKey]!!.any { "srv1:" in it })
         assertTrue(serverCredentials.isEmpty())
     }
 
@@ -175,7 +163,7 @@ class LegacyServerDataPurgeTest {
             wipeSyncClientIdentity = { identityWiped++ }
         )
         purge.purgeAll()
-        assertFalse(store(1, "library_preferences").value[libraryKey]!!.any { "srv1:" in it })
+        assertFalse(store(1, "layout_settings").value[orderKey]!!.contains("server."))
         assertEquals(1, identityWiped)
     }
 
