@@ -4,6 +4,9 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.tracking.CardListStatus
+import com.nuvio.tv.data.anilist.AniListBookmark
+import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.core.player.StreamAutoPlayPolicy
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.network.NetworkResult
@@ -11,7 +14,6 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.repository.parseContentIds
 import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.core.tracking.TrackingHistoryItem
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
@@ -24,7 +26,6 @@ import com.nuvio.tv.domain.model.withAnimeFieldsFrom
 import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.domain.model.isSeriesWithWatchableEpisodes
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
-import com.nuvio.tv.domain.repository.LibraryRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import com.nuvio.tv.data.local.WatchedItemsPreferences
@@ -60,7 +61,6 @@ private const val TAG = "MetaDetailsViewModel"
 class MetaDetailsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val metaRepository: MetaRepository,
-    private val libraryRepository: LibraryRepository,
     private val watchProgressRepository: WatchProgressRepository,
     private val watchedItemsPreferences: WatchedItemsPreferences,
     private val watchProgressSettingsDataStore: com.nuvio.tv.data.local.WatchProgressSettingsDataStore,
@@ -72,6 +72,7 @@ class MetaDetailsViewModel @Inject constructor(
     private val metaDetailsSessionState: MetaDetailsSessionState,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     aniListOwnership: com.nuvio.tv.data.anilist.AniListOwnership,
+    private val aniListBookmark: AniListBookmark,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
     private val itemId: String = savedStateHandle["itemId"] ?: ""
@@ -114,8 +115,12 @@ class MetaDetailsViewModel @Inject constructor(
     /** An unmark of an AniList-owned episode or season waiting for the user's confirmation. */
     val aniListUnmarkConfirmation: StateFlow<AniListUnmarkRequest?> = aniListUnmarkGate.pending
 
+    /** Null when AniList cannot track the title: the hero has no bookmark. */
+    val bookmark: StateFlow<BookmarkState?> = _effectiveContentId
+        .flatMapLatest { aniListBookmark.state(it) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     init {
-        observeLibraryState()
         observeWatchProgress()
         observeMovieResumeProgress()
         observeWatchedEpisodes()
@@ -166,7 +171,8 @@ class MetaDetailsViewModel @Inject constructor(
             is MetaDetailsEvent.OnSeasonSelected -> selectSeason(event.season)
             is MetaDetailsEvent.OnEpisodeClick -> { /* Navigate to stream */ }
             MetaDetailsEvent.OnPlayClick -> { /* Start playback */ }
-            MetaDetailsEvent.OnToggleLibrary -> toggleLibrary()
+            is MetaDetailsEvent.OnBookmarkStatusPicked -> pickBookmarkStatus(event.status)
+            MetaDetailsEvent.OnBookmarkRemoved -> aniListBookmark.remove(_effectiveContentId.value)
             MetaDetailsEvent.OnRetry -> loadMeta()
             MetaDetailsEvent.OnBackPress -> { /* Handle in screen */ }
             MetaDetailsEvent.OnToggleMovieWatched -> toggleMovieWatched()
@@ -179,42 +185,6 @@ class MetaDetailsViewModel @Inject constructor(
             is MetaDetailsEvent.OnMarkPreviousSeasonsWatched -> markPreviousSeasonsWatched(event.season)
             is MetaDetailsEvent.OnShowMessage -> showMessage(event.message, event.isError)
             MetaDetailsEvent.OnClearMessage -> clearMessage()
-        }
-    }
-
-    private fun observeLibraryState() {
-        // Observe library/watchlist on the *same* (id, type) pair that
-        // `toggleLibrary` writes via `meta.toLibraryEntryInput()`. Falling back
-        // to navigation (itemId, itemType) until meta loads keeps the button
-        // responsive but pre-meta (when toggle is unavailable anyway).
-        val canonicalKey = _uiState
-            .map { state ->
-                val id = state.meta?.id?.takeIf { it.isNotBlank() } ?: itemId
-                val type = state.meta?.apiType?.takeIf { it.isNotBlank() } ?: itemType
-                id to type
-            }
-            .distinctUntilChanged()
-
-        viewModelScope.launch {
-            canonicalKey
-                .flatMapLatest { (id, type) -> libraryRepository.isInLibrary(itemId = id, itemType = type) }
-                .distinctUntilChanged()
-                .collectLatest { inLibrary ->
-                    _uiState.update { state ->
-                        if (state.isInLibrary == inLibrary) state else state.copy(isInLibrary = inLibrary)
-                    }
-                }
-        }
-
-        viewModelScope.launch {
-            canonicalKey
-                .flatMapLatest { (id, type) -> libraryRepository.isInWatchlist(itemId = id, itemType = type) }
-                .distinctUntilChanged()
-                .collectLatest { inWatchlist ->
-                    _uiState.update { state ->
-                        if (state.isInWatchlist == inWatchlist) state else state.copy(isInWatchlist = inWatchlist)
-                    }
-                }
         }
     }
 
@@ -1099,32 +1069,13 @@ class MetaDetailsViewModel @Inject constructor(
     // Same rule the player uses to resume, so Resume never restarts from 0
     private fun shouldResumeProgress(progress: WatchProgress): Boolean = progress.isInProgress()
 
-    private fun toggleLibrary() {
-        if (_uiState.value.defaultLibraryTogglePending) return
+    private fun pickBookmarkStatus(status: CardListStatus) {
         val meta = _uiState.value.meta ?: return
-        viewModelScope.launch {
-            val input = meta.toLibraryEntryInput()
-            val wasInWatchlist = _uiState.value.isInWatchlist
-            val wasInLibrary = _uiState.value.isInLibrary
-            _uiState.update { it.copy(defaultLibraryTogglePending = true) }
-            runCatching {
-                libraryRepository.toggleDefault(input)
-            }.onSuccess {
-                _uiState.update { it.copy(defaultLibraryTogglePending = false) }
-                val message = if (wasInLibrary || wasInWatchlist) {
-                    localizedContext.getString(R.string.detail_removed_from_library)
-                } else {
-                    localizedContext.getString(R.string.detail_added_to_library)
-                }
-                showMessage(message)
-            }.onFailure { error ->
-                _uiState.update { it.copy(defaultLibraryTogglePending = false) }
-                showMessage(
-                    message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed),
-                    isError = true
-                )
-            }
-        }
+        aniListBookmark.setStatus(
+            contentId = _effectiveContentId.value,
+            status = status,
+            isMovie = meta.apiType.equals("movie", ignoreCase = true)
+        )
     }
 
     private fun toggleMovieWatched() {
@@ -1565,30 +1516,6 @@ class MetaDetailsViewModel @Inject constructor(
                 state.copy(userMessage = null, userMessageIsError = false)
             }
         }
-    }
-
-    private fun Meta.toLibraryEntryInput(): LibraryEntryInput {
-        val year = Regex("(\\d{4})").find(releaseInfo ?: "")
-            ?.groupValues
-            ?.getOrNull(1)
-            ?.toIntOrNull()
-        val parsedIds = parseContentIds(id)
-        return LibraryEntryInput(
-            itemId = id,
-            itemType = apiType,
-            title = name,
-            year = year,
-            imdbId = parsedIds.imdb,
-            tmdbId = parsedIds.tmdb,
-            poster = poster,
-            posterShape = posterShape,
-            background = background,
-            logo = logo,
-            description = description,
-            releaseInfo = releaseInfo,
-            genres = genres,
-            addonBaseUrl = preferredAddonBaseUrl
-        )
     }
 
     fun getNextEpisodeInfo(): String? {

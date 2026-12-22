@@ -13,11 +13,8 @@ data class MetaDetailsUiState(
     val selectedSeason: Int = 1,
     val seasons: List<Int> = emptyList(),
     val episodesForSeason: List<Video> = emptyList(),
-    val isInLibrary: Boolean = false,
     val nextToWatch: NextToWatch? = null,
     val episodeProgressMap: Map<Pair<Int, Int>, WatchProgress> = emptyMap(),
-    val isInWatchlist: Boolean = false,
-    val defaultLibraryTogglePending: Boolean = false,
     val isMovieWatched: Boolean = false,
     val isMovieWatchedPending: Boolean = false,
     val watchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
@@ -37,7 +34,8 @@ sealed class MetaDetailsEvent {
     data class OnSeasonSelected(val season: Int) : MetaDetailsEvent()
     data class OnEpisodeClick(val video: Video) : MetaDetailsEvent()
     data object OnPlayClick : MetaDetailsEvent()
-    data object OnToggleLibrary : MetaDetailsEvent()
+    data class OnBookmarkStatusPicked(val status: com.nuvio.tv.core.tracking.CardListStatus) : MetaDetailsEvent()
+    data object OnBookmarkRemoved : MetaDetailsEvent()
     data object OnRetry : MetaDetailsEvent()
     data object OnBackPress : MetaDetailsEvent()
     data object OnToggleMovieWatched : MetaDetailsEvent()
