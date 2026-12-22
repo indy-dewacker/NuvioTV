@@ -1453,7 +1453,7 @@ async function loadState() {
     originalDisabledCollectionKeys = disabledCollectionKeys.slice();
     availableCatalogs = catalogs.map(function(c) {
       return { key: c.key, addonName: c.addonName, catalogName: c.catalogName, type: c.type,
-        addonId: c.key.split('_')[0] || '', catalogId: c.key.split('_').slice(2).join('_') || '' };
+        addonId: c.addonId, catalogId: c.catalogId };
     });
     buildUnifiedCatalogList();
     setConnectionLost(false);
@@ -2193,16 +2193,19 @@ function updateFolderHideTitle(ci, fi, checked) {
 function addCatalogSource(ci, fi) {
   var sel = document.getElementById('src-sel-' + ci + '-' + fi);
   if (!sel || !sel.value) return;
-  addCatalogSourceByVal(ci, fi, sel.value);
+  addCatalogSourceByIndex(ci, fi, sel.value);
 }
 
-function addCatalogSourceByVal(ci, fi, val) {
-  var parts = val.split('::');
-  if (parts.length < 3) return;
-  var src = { addonId: parts[0], type: parts[1], catalogId: parts[2] };
+function isSameCatalog(a, b) {
+  return a.addonId === b.addonId && a.type === b.type && a.catalogId === b.catalogId;
+}
+
+function addCatalogSourceByIndex(ci, fi, index) {
+  var src = availableCatalogs[index];
+  if (!src) return;
   var folder = collections[ci].folders[fi];
   var existing = getFolderSources(folder);
-  var dup = existing.some(function(s) { return s.addonId === src.addonId && s.type === src.type && s.catalogId === src.catalogId; });
+  var dup = existing.some(function(s) { return isSameCatalog(s, src); });
   if (dup) return;
   existing.push(addonSourceFromCatalog(src));
   getFolderSources(folder);
@@ -2229,9 +2232,7 @@ function moveCatalogSource(ci, fi, si, dir) {
 
 function catalogSourceLabel(src) {
   if (!isAddonSource(src)) return src.title || src.catalogId || '';
-  var match = availableCatalogs.find(function(c) {
-    return c.key === src.addonId + '_' + src.type + '_' + src.catalogId;
-  });
+  var match = availableCatalogs.find(function(c) { return isSameCatalog(c, src); });
   if (match) return match.catalogName + ' - ' + localizedCatalogType(match.type) + ' (' + match.addonName + ')';
   return src.catalogId + ' - ' + localizedCatalogType(src.type) + ' (' + src.addonId + ')';
 }
@@ -2383,10 +2384,9 @@ function renderCollections() {
 
       var existingSources = getFolderSources(folder).filter(isAddonSource);
       var sourceListHtml = '';
-      availableCatalogs.filter(function(c) { return c.type !== 'collection'; }).forEach(function(c) {
-        var val = c.key.split('_')[0] + '::' + c.type + '::' + c.key.split('_').slice(2).join('_');
-        var parts = val.split('::');
-        var alreadyAdded = existingSources.some(function(s) { return s.addonId === parts[0] && s.type === parts[1] && s.catalogId === parts[2]; });
+      availableCatalogs.forEach(function(c, index) {
+        if (c.type === 'collection') return;
+        var alreadyAdded = existingSources.some(function(s) { return isSameCatalog(s, c); });
         var label = c.catalogName + ' - ' + localizedCatalogType(c.type) + ' (' + c.addonName + ')';
         if (alreadyAdded) {
           sourceListHtml += '<div class="source-item" data-label="' + escapeAttr(label) + '" style="padding:0.4rem 0.75rem;opacity:0.4">' +
@@ -2394,7 +2394,7 @@ function renderCollections() {
             '<span style="font-size:0.7rem;color:rgba(130,200,130,0.85);flex-shrink:0">' + escapeHtml(i18n.added) + '</span>' +
           '</div>';
         } else {
-          sourceListHtml += '<div class="source-item" data-label="' + escapeAttr(label) + '" style="cursor:pointer;padding:0.4rem 0.75rem" onclick="addCatalogSourceByVal(' + ci + ',' + fi + ',\'' + escapeAttr(val) + '\')">' +
+          sourceListHtml += '<div class="source-item" data-label="' + escapeAttr(label) + '" style="cursor:pointer;padding:0.4rem 0.75rem" onclick="addCatalogSourceByIndex(' + ci + ',' + fi + ',' + index + ')">' +
             '<span class="source-label" style="color:rgba(255,255,255,0.45)">' + escapeHtml(label) + '</span>' +
             '<span style="font-size:0.7rem;color:rgba(255,255,255,0.2);flex-shrink:0">' + escapeHtml(i18n.add) + '</span>' +
           '</div>';
