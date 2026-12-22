@@ -134,7 +134,7 @@ class AniListCompletedBadgeWithoutMetaTest {
             addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = repository,
-            libraryRepository = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true),
             metaRepository = metaRepository,
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),

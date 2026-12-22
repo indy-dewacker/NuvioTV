@@ -22,6 +22,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -43,6 +44,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.isSeriesLikeType
+import com.nuvio.tv.data.anilist.BookmarkState
+import com.nuvio.tv.ui.components.BookmarkStatusPicker
+import com.nuvio.tv.ui.components.bookmarkMenuLabel
 import com.nuvio.tv.ui.components.ErrorState
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.LocalStartupLoadingState
@@ -123,6 +127,7 @@ fun HomeScreen(
     // Track that catalog loading has started at least once (isLoading went true→false).
     var catalogLoadingStarted by rememberSaveable { mutableStateOf(false) }
     var posterMenuTarget by remember { mutableStateOf<HomePosterMenuTarget?>(null) }
+    var bookmarkPickerTarget by remember { mutableStateOf<HomePosterMenuTarget?>(null) }
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -146,7 +151,6 @@ fun HomeScreen(
     val onCatalogItemLongPress: (MetaPreview, String) -> Unit = remember {
         { item, addonBaseUrl ->
             posterMenuTarget = HomePosterMenuTarget(item, addonBaseUrl)
-            viewModel.refreshPosterLibraryStatus(item)
         }
     }
 
@@ -430,35 +434,50 @@ fun HomeScreen(
         }
     }
 
-    val selectedPoster = posterMenuTarget
+    val selectedPoster = posterMenuTarget ?: bookmarkPickerTarget
     if (selectedPoster != null) {
         val item = selectedPoster.item
-        val statusKey = homeItemStatusKey(item.id, item.apiType)
-        val isSeries = isSeriesLikeType(item.apiType)
-        HomePosterMenuDialog(
-            title = item.name,
-            isInLibrary = uiState.posterLibraryMembership[statusKey] == true,
-            isLibraryPending = statusKey in uiState.posterLibraryPending,
-            isWatched = movieWatchedStatus[statusKey] == true,
-            isWatchedPending = statusKey in uiState.movieWatchedPending,
-            onDismiss = { posterMenuTarget = null },
-            onDetails = {
-                onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
-                posterMenuTarget = null
-            },
-            onToggleLibrary = {
-                viewModel.togglePosterLibrary(item, selectedPoster.addonBaseUrl)
-                posterMenuTarget = null
-            },
-            onToggleWatched = {
-                if (isSeries) {
-                    viewModel.togglePosterSeriesWatched(item)
-                } else {
-                    viewModel.togglePosterMovieWatched(item)
-                }
-                posterMenuTarget = null
+        // One collection for the menu and the picker it opens, so the picker never starts empty.
+        key(item.id) {
+            val bookmark by remember { viewModel.bookmarkState(item.id) }
+                .collectAsStateWithLifecycle(initialValue = null)
+            val bookmarkState = bookmark
+            if (posterMenuTarget != null) {
+                val statusKey = homeItemStatusKey(item.id, item.apiType)
+                val isSeries = isSeriesLikeType(item.apiType)
+                HomePosterMenuDialog(
+                    title = item.name,
+                    bookmarkState = bookmarkState,
+                    isWatched = movieWatchedStatus[statusKey] == true,
+                    isWatchedPending = statusKey in uiState.movieWatchedPending,
+                    onDismiss = { posterMenuTarget = null },
+                    onDetails = {
+                        onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
+                        posterMenuTarget = null
+                    },
+                    onBookmark = {
+                        bookmarkPickerTarget = selectedPoster
+                        posterMenuTarget = null
+                    },
+                    onToggleWatched = {
+                        if (isSeries) {
+                            viewModel.togglePosterSeriesWatched(item)
+                        } else {
+                            viewModel.togglePosterMovieWatched(item)
+                        }
+                        posterMenuTarget = null
+                    }
+                )
+            } else if (bookmarkState != null) {
+                BookmarkStatusPicker(
+                    title = item.name,
+                    state = bookmarkState,
+                    onPick = { viewModel.setBookmarkStatus(item, it) },
+                    onRemove = { viewModel.removeBookmark(item.id) },
+                    onDismiss = { bookmarkPickerTarget = null }
+                )
             }
-        )
+        }
     }
 }
 
@@ -643,15 +662,14 @@ private fun ModernHomeRoute(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun HomePosterMenuDialog(
+internal fun HomePosterMenuDialog(
     title: String,
-    isInLibrary: Boolean,
-    isLibraryPending: Boolean,
+    bookmarkState: BookmarkState?,
     isWatched: Boolean,
     isWatchedPending: Boolean,
     onDismiss: () -> Unit,
     onDetails: () -> Unit,
-    onToggleLibrary: () -> Unit,
+    onBookmark: () -> Unit,
     onToggleWatched: () -> Unit
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
@@ -678,22 +696,17 @@ private fun HomePosterMenuDialog(
             Text(stringResource(R.string.cw_action_go_to_details))
         }
 
-        Button(
-            onClick = onToggleLibrary,
-            enabled = !isLibraryPending,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(
-                if (isInLibrary) {
-                    stringResource(R.string.hero_remove_from_library)
-                } else {
-                    stringResource(R.string.hero_add_to_library)
-                }
-            )
+        bookmarkMenuLabel(bookmarkState)?.let { label ->
+            Button(
+                onClick = onBookmark,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            ) {
+                Text(stringResource(label))
+            }
         }
 
         Button(

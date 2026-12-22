@@ -257,7 +257,7 @@ class HomeLibraryPremieresStartupTest {
             addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
-            libraryRepository = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true),
             metaRepository = metaRepository,
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,

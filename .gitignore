@@ -62,6 +62,7 @@ AGENTS.md
 /PR.md
 docs/*
 !docs/apk-baseline.md
+!docs/design/
 status-page/
 # twocommit workflow
 .claude/worktrees/
