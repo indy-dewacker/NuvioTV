@@ -205,6 +205,35 @@ internal fun EpisodeOptionsOverlay(
         else -> stringResource(R.string.episodes_dialog_subtitle)
     }
     val actions = buildList {
+        add(
+            EpisodeOverlayAction(
+                label = stringResource(
+                    when {
+                        isCurrentlyPlaying -> R.string.sources_playing
+                        isPlayEnabled -> R.string.episodes_play
+                        else -> R.string.playback_no_stream_addon
+                    }
+                ),
+                enabled = isPlayEnabled && !isCurrentlyPlaying,
+                onClick = onPlay
+            )
+        )
+        if (showPlayManually && isPlayEnabled) {
+            add(
+                EpisodeOverlayAction(
+                    label = stringResource(R.string.play_manually),
+                    onClick = onPlayManually
+                )
+            )
+        }
+        if (hasProgress && isPlayEnabled) {
+            add(
+                EpisodeOverlayAction(
+                    label = stringResource(R.string.cw_action_start_from_beginning),
+                    onClick = onStartFromBeginning
+                )
+            )
+        }
         if (showWatchedActions) {
             add(
                 EpisodeOverlayAction(
@@ -250,35 +279,6 @@ internal fun EpisodeOptionsOverlay(
                         ratingVisited = true
                         showRating = true
                     }
-                )
-            )
-        }
-        add(
-            EpisodeOverlayAction(
-                label = stringResource(
-                    when {
-                        isCurrentlyPlaying -> R.string.sources_playing
-                        isPlayEnabled -> R.string.episodes_play
-                        else -> R.string.playback_unavailable
-                    }
-                ),
-                enabled = isPlayEnabled && !isCurrentlyPlaying,
-                onClick = onPlay
-            )
-        )
-        if (showPlayManually && isPlayEnabled) {
-            add(
-                EpisodeOverlayAction(
-                    label = stringResource(R.string.play_manually),
-                    onClick = onPlayManually
-                )
-            )
-        }
-        if (hasProgress && isPlayEnabled) {
-            add(
-                EpisodeOverlayAction(
-                    label = stringResource(R.string.cw_action_start_from_beginning),
-                    onClick = onStartFromBeginning
                 )
             )
         }

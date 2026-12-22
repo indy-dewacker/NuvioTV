@@ -24,6 +24,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import com.nuvio.tv.ui.theme.NuvioColors
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -856,12 +857,15 @@ fun MetaDetailsScreen(
                     .align(Alignment.TopCenter)
                     .padding(top = NuvioTheme.spacing.xl)
                     .background(
-                        color = if (uiState.userMessageIsError) {
-                            Color(0xFF5A1C1C)
+                        color = NuvioTheme.colors.BackgroundElevated,
+                        shape = RoundedCornerShape(12.dp)
+                    )
+                    .then(
+                        if (uiState.userMessageIsError) {
+                            Modifier.border(2.dp, NuvioColors.Error, RoundedCornerShape(12.dp))
                         } else {
-                            NuvioTheme.colors.BackgroundElevated
-                        },
-                        shape = RoundedCornerShape(10.dp)
+                            Modifier
+                        }
                     )
                     .padding(horizontal = 18.dp, vertical = 10.dp)
             ) {
@@ -1696,8 +1700,18 @@ private fun MetaDetailsContent(
             // Hero as first item in the lazy column
             item(key = "hero", contentType = "hero") {
                 Box(modifier = Modifier.bringIntoViewResponder(heroNoScrollResponder)) {
+                    val regularEpisodes = remember(meta.videos) {
+                        meta.videos.mapNotNull { video ->
+                            val season = video.season?.takeIf { it > 0 } ?: return@mapNotNull null
+                            video.episode?.let { season to it }
+                        }.distinct()
+                    }
                     HeroContentSection(
                         meta = meta,
+                        episodeCount = if (isSeries) regularEpisodes.size else 0,
+                        watchedEpisodeCount = regularEpisodes.count {
+                            it in watchedEpisodes || episodeProgressMap[it]?.isCompleted() == true
+                        },
                         nextEpisode = nextEpisode,
                         nextToWatch = nextToWatch,
                         onPlayClick = { if (shufflePoolEmpty) showRandomEpisodeOverlay = true else heroPlayClick() },
@@ -1842,95 +1856,103 @@ private fun MetaDetailsContent(
                                         focusHeroFromOffscreen()
                                 }
                         ) {
-                            EpisodesRow(
-                                episodes = rowEpisodes,
-                                episodeProgressMap = episodeProgressMap,
-                                watchedEpisodes = watchedEpisodes,
-                                episodeWatchedPendingKeys = episodeWatchedPendingKeys,
-                                blurUnwatchedEpisodes = blurUnwatchedEpisodes,
-                                episodeOptionsOverlayStyle = episodeOptionsOverlayStyle,
-                                posterCardCornerRadiusDp = posterCardCornerRadiusDp,
-                                onEpisodeClick = episodeClick,
-                                canPlayEpisode = canPlayEpisode,
-                                onEpisodeManualPlayClick = episodeManualClick,
-                                onEpisodeStartFromBeginningClick = { video ->
-                                    if (canPlayEpisode(video)) markEpisodeRestore(video.id)
-                                    onEpisodeStartFromBeginningClick(video)
-                                },
-                                showManualPlayOption = showManualPlayOption,
-                                onToggleEpisodeWatched = onToggleEpisodeWatched,
-                                onMarkSeasonWatched = onMarkSeasonWatched,
-                                onMarkSeasonUnwatched = onMarkSeasonUnwatched,
-                                isSeasonFullyWatched = isSeasonFullyWatched(rowSeason),
-                                selectedSeason = rowSeason,
-                                onMarkPreviousEpisodesWatched = onMarkPreviousEpisodesWatched,
-                                upFocusRequester = if (showSeasonTabs) selectedSeasonFocusRequester else heroPlayFocusRequester,
-                                episodeFocusRequesters = rowEpisodeFocusRequesters,
-                                onSeasonEdgeReached = onSeasonEdgeReached@{ direction ->
-                                    if (pendingRestoreType == RestoreTarget.EPISODE || pendingSeasonEdgeFocus != null) {
-                                        return@onSeasonEdgeReached false
-                                    }
-                                    val currentIndex = seasonOrder.indexOf(selectedSeason)
-                                    val targetSeason = seasonOrder.getOrNull(currentIndex + direction)
-                                    if (currentIndex < 0 || targetSeason == null) return@onSeasonEdgeReached false
-                                    dismissReturnEpisodeFocus()
-                                    seasonEdgePageScroll = listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
-                                    pendingSeasonEdgeFocus = targetSeason to direction
-                                    onSeasonSelected(targetSeason)
-                                    true
-                                },
-                                restoreEpisodeId = visibleEpisodeRestoreId,
-                                restoreFocusToken = if (isCurrentRow && pendingRestoreType == RestoreTarget.EPISODE) restoreFocusToken else 0,
-                                onRestoreFocusHandled = {
-                                    val isStaleEpisodeRestore =
-                                        pendingRestoreType == RestoreTarget.EPISODE &&
-                                            pendingRestoreEpisodeId != null &&
-                                            visibleEpisodeRestoreId != null &&
-                                            pendingRestoreEpisodeId != visibleEpisodeRestoreId
-                                    if (!isStaleEpisodeRestore) {
-                                        clearPendingRestore()
-                                    }
-                                },
-                                onEpisodeFocused = { episodeId ->
-                                    lastFocusedEpisodeIdBySeason[rowSeason] = episodeId
-                                    if (lastDetailDpadKey == KeyEvent.KEYCODE_DPAD_UP && !showSeasonTabs) {
-                                        val episodeListItemIndex = 1 + if (showSeasonTabs) 1 else 0
-                                        val episodeItem = listState.layoutInfo.visibleItemsInfo
-                                            .firstOrNull { it.index == episodeListItemIndex }
-                                        if (episodeItem == null || episodeItem.offset < 0) {
-                                            coroutineScope.launch {
-                                                listState.animateScrollToItem(episodeListItemIndex)
+                            Column {
+                                Text(
+                                    text = stringResource(R.string.detail_hold_for_options),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = NuvioTheme.extendedColors.textSecondary,
+                                    modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl)
+                                )
+                                EpisodesRow(
+                                    episodes = rowEpisodes,
+                                    episodeProgressMap = episodeProgressMap,
+                                    watchedEpisodes = watchedEpisodes,
+                                    episodeWatchedPendingKeys = episodeWatchedPendingKeys,
+                                    blurUnwatchedEpisodes = blurUnwatchedEpisodes,
+                                    episodeOptionsOverlayStyle = episodeOptionsOverlayStyle,
+                                    posterCardCornerRadiusDp = posterCardCornerRadiusDp,
+                                    onEpisodeClick = episodeClick,
+                                    canPlayEpisode = canPlayEpisode,
+                                    onEpisodeManualPlayClick = episodeManualClick,
+                                    onEpisodeStartFromBeginningClick = { video ->
+                                        if (canPlayEpisode(video)) markEpisodeRestore(video.id)
+                                        onEpisodeStartFromBeginningClick(video)
+                                    },
+                                    showManualPlayOption = showManualPlayOption,
+                                    onToggleEpisodeWatched = onToggleEpisodeWatched,
+                                    onMarkSeasonWatched = onMarkSeasonWatched,
+                                    onMarkSeasonUnwatched = onMarkSeasonUnwatched,
+                                    isSeasonFullyWatched = isSeasonFullyWatched(rowSeason),
+                                    selectedSeason = rowSeason,
+                                    onMarkPreviousEpisodesWatched = onMarkPreviousEpisodesWatched,
+                                    upFocusRequester = if (showSeasonTabs) selectedSeasonFocusRequester else heroPlayFocusRequester,
+                                    episodeFocusRequesters = rowEpisodeFocusRequesters,
+                                    onSeasonEdgeReached = onSeasonEdgeReached@{ direction ->
+                                        if (pendingRestoreType == RestoreTarget.EPISODE || pendingSeasonEdgeFocus != null) {
+                                            return@onSeasonEdgeReached false
+                                        }
+                                        val currentIndex = seasonOrder.indexOf(selectedSeason)
+                                        val targetSeason = seasonOrder.getOrNull(currentIndex + direction)
+                                        if (currentIndex < 0 || targetSeason == null) return@onSeasonEdgeReached false
+                                        dismissReturnEpisodeFocus()
+                                        seasonEdgePageScroll = listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
+                                        pendingSeasonEdgeFocus = targetSeason to direction
+                                        onSeasonSelected(targetSeason)
+                                        true
+                                    },
+                                    restoreEpisodeId = visibleEpisodeRestoreId,
+                                    restoreFocusToken = if (isCurrentRow && pendingRestoreType == RestoreTarget.EPISODE) restoreFocusToken else 0,
+                                    onRestoreFocusHandled = {
+                                        val isStaleEpisodeRestore =
+                                            pendingRestoreType == RestoreTarget.EPISODE &&
+                                                pendingRestoreEpisodeId != null &&
+                                                visibleEpisodeRestoreId != null &&
+                                                pendingRestoreEpisodeId != visibleEpisodeRestoreId
+                                        if (!isStaleEpisodeRestore) {
+                                            clearPendingRestore()
+                                        }
+                                    },
+                                    onEpisodeFocused = { episodeId ->
+                                        lastFocusedEpisodeIdBySeason[rowSeason] = episodeId
+                                        if (lastDetailDpadKey == KeyEvent.KEYCODE_DPAD_UP && !showSeasonTabs) {
+                                            val episodeListItemIndex = 1 + if (showSeasonTabs) 1 else 0
+                                            val episodeItem = listState.layoutInfo.visibleItemsInfo
+                                                .firstOrNull { it.index == episodeListItemIndex }
+                                            if (episodeItem == null || episodeItem.offset < 0) {
+                                                coroutineScope.launch {
+                                                    listState.animateScrollToItem(episodeListItemIndex)
+                                                }
                                             }
                                         }
-                                    }
-                                },
-                                scrollToEpisodeId = if (!isCurrentRow || lastFocusedEpisodeIdBySeason[rowSeason] != null) {
-                                    null
-                                } else if (!initialEpisodeScrollDone && pendingRestoreType != RestoreTarget.EPISODE) {
-                                    val ntwId = nextToWatch?.nextVideoId
-                                        ?: nextToWatch?.let { ntw -> rowEpisodes.firstOrNull { it.season == ntw.nextSeason && it.episode == ntw.nextEpisode }?.id }
-                                    if (ntwId != null) {
-                                        ntwId
-                                    } else if (nextToWatch != null) {
-                                        // nextToWatch resolved but target is in a different season — mark done and fall through.
-                                        initialEpisodeScrollDone = true
-                                        defaultSeriesVideo?.id?.takeIf { defaultId -> rowEpisodes.any { it.id == defaultId } }
-                                    } else {
-                                        // nextToWatch not yet calculated — emit null so LaunchedEffect waits.
+                                    },
+                                    scrollToEpisodeId = if (!isCurrentRow || lastFocusedEpisodeIdBySeason[rowSeason] != null) {
                                         null
-                                    }
-                                } else if (lastFocusedEpisodeIdBySeason[rowSeason] == null && !initialEpisodeScrollDone && pendingRestoreType != RestoreTarget.EPISODE) {
-                                    // Initial scroll not yet done; fall back to default only if user hasn't focused anything yet.
-                                    defaultSeriesVideo?.id?.takeIf { defaultId -> rowEpisodes.any { it.id == defaultId } }
-                                } else null,
-                                onScrollToEpisodeHandled = {
-                                    initialEpisodeScrollDone = true
-                                },
-                                anchorEpisodeId = lastFocusedEpisodeIdBySeason[rowSeason],
-                                windowResetKey = meta.id,
-                                ratingMedia = { video -> meta.ratingReference(video) },
-                                isInteractive = isCurrentRow
-                            )
+                                    } else if (!initialEpisodeScrollDone && pendingRestoreType != RestoreTarget.EPISODE) {
+                                        val ntwId = nextToWatch?.nextVideoId
+                                            ?: nextToWatch?.let { ntw -> rowEpisodes.firstOrNull { it.season == ntw.nextSeason && it.episode == ntw.nextEpisode }?.id }
+                                        if (ntwId != null) {
+                                            ntwId
+                                        } else if (nextToWatch != null) {
+                                            // nextToWatch resolved but target is in a different season — mark done and fall through.
+                                            initialEpisodeScrollDone = true
+                                            defaultSeriesVideo?.id?.takeIf { defaultId -> rowEpisodes.any { it.id == defaultId } }
+                                        } else {
+                                            // nextToWatch not yet calculated — emit null so LaunchedEffect waits.
+                                            null
+                                        }
+                                    } else if (lastFocusedEpisodeIdBySeason[rowSeason] == null && !initialEpisodeScrollDone && pendingRestoreType != RestoreTarget.EPISODE) {
+                                        // Initial scroll not yet done; fall back to default only if user hasn't focused anything yet.
+                                        defaultSeriesVideo?.id?.takeIf { defaultId -> rowEpisodes.any { it.id == defaultId } }
+                                    } else null,
+                                    onScrollToEpisodeHandled = {
+                                        initialEpisodeScrollDone = true
+                                    },
+                                    anchorEpisodeId = lastFocusedEpisodeIdBySeason[rowSeason],
+                                    windowResetKey = meta.id,
+                                    ratingMedia = { video -> meta.ratingReference(video) },
+                                    isInteractive = isCurrentRow
+                                )
+                            }
                         }
                     }
             }

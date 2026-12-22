@@ -6,6 +6,7 @@
 package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -136,7 +137,17 @@ fun SynopsisDescription(
                             } else {
                                 Color.Transparent
                             },
-                            shape = RoundedCornerShape(8.dp)
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                        .then(
+                            if (isFocused) {
+                                Modifier.border(
+                                    NuvioTheme.focusRing.border(2.dp),
+                                    RoundedCornerShape(12.dp)
+                                )
+                            } else {
+                                Modifier
+                            }
                         )
                         .then(
                             if (upFocusRequester != null || downFocusRequester != null) {
