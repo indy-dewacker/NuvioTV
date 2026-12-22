@@ -2,6 +2,7 @@ package com.nuvio.tv.data.anilist
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -405,6 +406,37 @@ class AniListWriteQueueTest {
             listOf("mal:5114" to AniListWriteEvent.Unmarked(2), "mal:5114" to AniListWriteEvent.Watched(3)),
             queue.queued()
         )
+    }
+
+    @Test
+    fun `a write replaced while an older one is being sent is not sent`() = runTest(UnconfinedTestDispatcher()) {
+        val triggers = mapOf<String, suspend (DefaultAniListWriteQueue) -> Unit>(
+            "drain" to { queue -> queue.drain(1) },
+            "submit" to { queue -> queue.watch("mal:5114", 12) }
+        )
+        for ((name, trigger) in triggers) {
+            stores.stores.clear()
+            api.saves.clear()
+            api.repeats.clear()
+            api.anime(5114L, episodes = 12, status = AniListStatus.COMPLETED, progress = 12)
+            val queue = queue()
+            api.offline = true
+            queue.pick(AniListStatus.REPEATING)
+            queue.watch("mal:5114", 12)
+            api.offline = false
+            var unmark: Job? = null
+            api.afterLookup = {
+                if (unmark == null) unmark = launch { queue.submit(1, "mal:5114", AniListWriteEvent.Unmarked(12)) }
+            }
+
+            trigger(queue)
+            unmark?.join()
+
+            assertEquals(name, listOf(AniListStatus.REPEATING to 0), savedStates())
+            assertEquals(name, listOf<Int?>(null), api.repeats)
+            assertEquals(name, AniListStatus.REPEATING to 0, entry())
+            assertEquals(name, 0, queue.pendingCount.first())
+        }
     }
 
     private suspend fun DefaultAniListWriteQueue.pick(status: AniListStatus, entryKey: String = "mal:5114") =

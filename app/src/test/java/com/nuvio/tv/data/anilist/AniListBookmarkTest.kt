@@ -20,6 +20,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import com.nuvio.tv.domain.model.WatchProgress
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AniListBookmarkTest {
@@ -289,6 +290,23 @@ class AniListBookmarkTest {
     }
 
     @Test
+    fun `removing a movie watched since the last read loses data`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.load()
+        fixture.provider.applyOptimisticProgress(watchedMovie("mal:21"), quiet = false)
+
+        assertEquals(BookmarkState(CardListStatus.COMPLETED, removalLosesData = true), fixture.state("mal:21"))
+
+        fixture.api.respond = { throw AniListApiException.Network(IOException("offline")) }
+        fixture.queue.enqueue(1, "mal:5", AniListWriteEvent.Watched(episode = null, isMovie = true))
+
+        assertEquals(
+            BookmarkState(CardListStatus.COMPLETED, removalLosesData = true),
+            fixture.restart().state("mal:5").first()
+        )
+    }
+
+    @Test
     fun `a list cached without score and dates loads and may lose data until refreshed`() = runTest(UnconfinedTestDispatcher()) {
         val old = AniListCollectionCodec.decode(
             """{"userId":42,"entries":[{"mediaId":154587,"idMal":52991,"status":"PLANNING","progress":0,"episodes":12}]}"""
@@ -375,6 +393,12 @@ class AniListBookmarkTest {
             storage.read(1)
         )
     }
+
+    private fun watchedMovie(contentId: String) = WatchProgress(
+        contentId = contentId, contentType = "movie", name = contentId, poster = null, backdrop = null,
+        logo = null, videoId = contentId, season = null, episode = null, episodeTitle = null,
+        position = 0L, duration = 0L, lastWatched = 0L, progressPercent = 100f
+    )
 
     private fun entry(status: AniListStatus, progress: Int) = AniListEntry(
         mediaId = 154587, idMal = 52991, status = status, progress = progress, episodes = 12,

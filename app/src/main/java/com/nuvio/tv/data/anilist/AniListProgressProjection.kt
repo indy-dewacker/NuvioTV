@@ -58,7 +58,8 @@ private fun AniListWatchEntry.relisted(): AniListWatchEntry =
     if (removed) copy(status = AniListStatus.CURRENT, progress = 0, hasUserData = false, removed = false) else this
 
 /** [episode] null completes the entry. */
-internal fun AniListWatchEntry.afterWatched(episode: Int?): AniListWatchEntry = relisted().let { entry ->
+internal fun AniListWatchEntry.afterWatched(episode: Int?): AniListWatchEntry =
+    relisted().copy(hasUserData = true).let { entry ->
     if (episode == null) {
         entry.copy(status = AniListStatus.COMPLETED)
     } else {

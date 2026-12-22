@@ -99,6 +99,8 @@ class DefaultAniListWriteQueue(
 
     /** Sends one stored write and removes it once AniList decided, so one cut short is re-sent, not lost. */
     private suspend fun sendQueued(scope: AniListAuthScope, write: AniListQueuedWrite): Outcome {
+        // A newer write can replace this one while the ones before it are being sent.
+        if (write !in storage.read(scope.profileId)) return Outcome.DONE
         // Made for another AniList account than the one the profile holds now: dropped unsent.
         val outcome = if (write.userId != scope.userId) Outcome.DONE else send(scope, write)
         if (outcome == Outcome.DONE) storage.remove(scope.profileId, write)
