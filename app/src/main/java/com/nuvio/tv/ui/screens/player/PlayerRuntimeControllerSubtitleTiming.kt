@@ -31,7 +31,7 @@ private fun OkHttpClient.Builder.subtitleDownloadDefaults(): OkHttpClient.Builde
     .followSslRedirects(true)
     .addNetworkInterceptor(ForwardedStreamHeaderGuard)
 
-// Validating client. Interceptors are cleared so playbackHttpClient's trust-all SSL fallback can't
+// Validating client. Interceptors are cleared so playbackHttpClient's SSL fallback can't
 // resend stream credentials; executeSubtitleRequest handles the fallback instead.
 internal val subtitleHttpClient: OkHttpClient by lazy {
     PlayerPlaybackNetworking.playbackHttpClient.newBuilder()
@@ -41,8 +41,8 @@ internal val subtitleHttpClient: OkHttpClient by lazy {
         .build()
 }
 
-internal val subtitleUnvalidatedTlsHttpClient: OkHttpClient by lazy {
-    PlayerPlaybackNetworking.trustAllPlaybackHttpClient.newBuilder()
+internal val subtitlePrivateHostTlsHttpClient: OkHttpClient by lazy {
+    PlayerPlaybackNetworking.privateHostTlsPlaybackHttpClient.newBuilder()
         .addInterceptor(PlayerPlaybackNetworking.userAgentFallbackInterceptor)
         .subtitleDownloadDefaults()
         .build()
@@ -408,12 +408,13 @@ internal fun buildSubtitleRequest(
 
 /**
  * Tries [validated] first. On any SSLException, reruns the whole redirect chain on [permissive] without
- * host-scoped stream or subtitle headers, so self-signed hosts still work.
+ * host-scoped stream or subtitle headers, so self-signed private network hosts still work. [permissive]
+ * verifies public hosts.
  */
 internal fun executeSubtitleRequest(
     request: Request,
     validated: OkHttpClient = subtitleHttpClient,
-    permissive: OkHttpClient = subtitleUnvalidatedTlsHttpClient
+    permissive: OkHttpClient = subtitlePrivateHostTlsHttpClient
 ): okhttp3.Response =
     try {
         validated.newCall(request).execute()

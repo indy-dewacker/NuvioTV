@@ -274,7 +274,7 @@ class SubtitleCredentialScopeTest {
                 .retryOnConnectionFailure(false)
                 .sslSocketFactory(tls.socketFactory, tls.trustManager)
                 .build()
-            val permissive = subtitleUnvalidatedTlsHttpClient.newBuilder()
+            val permissive = subtitlePrivateHostTlsHttpClient.newBuilder()
                 .dns(loopbackOnly)
                 .retryOnConnectionFailure(false)
                 .build()

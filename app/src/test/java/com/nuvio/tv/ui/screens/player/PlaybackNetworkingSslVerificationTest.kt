@@ -20,8 +20,8 @@ class PlaybackNetworkingSslVerificationTest {
         // Standard OkHttpClient uses system default SSLSocketFactory
         // rather than an overridden custom SSLContext that breaks SNI and TLS 1.3 on public CDNs.
         assertNotEquals(
-            "Primary client must not use custom trust-all HostnameVerifier as default",
-            PlayerPlaybackNetworking.trustAllPlaybackHttpClient.hostnameVerifier,
+            "Primary client must not use the fallback client's HostnameVerifier as default",
+            PlayerPlaybackNetworking.privateHostTlsPlaybackHttpClient.hostnameVerifier,
             primaryClient.hostnameVerifier
         )
 
@@ -45,21 +45,21 @@ class PlaybackNetworkingSslVerificationTest {
     }
 
     @Test
-    fun `verifyTrustAllClientIsConfiguredForUntrustedLocalFallback()`() {
-        val trustAllClient = PlayerPlaybackNetworking.trustAllPlaybackHttpClient
+    fun `verifyFallbackClientIsConfiguredForPrivateNetworkServers()`() {
+        val fallbackClient = PlayerPlaybackNetworking.privateHostTlsPlaybackHttpClient
 
-        assertNotNull("Trust-all fallback client must be initialized", trustAllClient)
-        assertNotNull("Trust-all client must have custom SSLSocketFactory", trustAllClient.sslSocketFactory)
-        assertNotNull("Trust-all client must have custom HostnameVerifier", trustAllClient.hostnameVerifier)
+        assertNotNull("Fallback client must be initialized", fallbackClient)
+        assertNotNull("Fallback client must have custom SSLSocketFactory", fallbackClient.sslSocketFactory)
+        assertNotNull("Fallback client must have custom HostnameVerifier", fallbackClient.hostnameVerifier)
 
         // Timeouts and retry policies match primary client
-        assertEquals(15_000, trustAllClient.connectTimeoutMillis.toLong())
-        assertEquals(15_000, trustAllClient.readTimeoutMillis.toLong())
-        assertTrue(trustAllClient.retryOnConnectionFailure)
+        assertEquals(15_000, fallbackClient.connectTimeoutMillis.toLong())
+        assertEquals(15_000, fallbackClient.readTimeoutMillis.toLong())
+        assertTrue(fallbackClient.retryOnConnectionFailure)
     }
 
     @Test
-    fun `verifySSLExceptionTriggersAutomaticFallbackToTrustAllClient()`() {
+    fun `verifySSLExceptionTriggersAutomaticFallback()`() {
         val primaryClient = PlayerPlaybackNetworking.playbackHttpClient
 
         var primaryAttempted = false
@@ -96,7 +96,7 @@ class PlaybackNetworkingSslVerificationTest {
             fallbackInterceptor!!.intercept(mockChain)
         } catch (t: Throwable) {
             caughtThrowable = t
-            // Interceptor caught SSLException from primary chain and attempted fallback to trustAllClient
+            // Interceptor caught SSLException from primary chain and attempted fallback to fallbackClient
             fallbackAttempted = true
         }
 
