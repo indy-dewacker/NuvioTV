@@ -169,15 +169,16 @@ class MetaRepositoryPreferredAddonTypeTest {
     }
 
     private fun newRepository(api: AddonApi, vararg addons: Addon): MetaRepositoryImpl =
-        newRepository(api, flowOf(addons.toList()))
+        newRepository(api, flowOf(addons.toList()), addons.toList())
 
-    private fun newRepository(api: AddonApi, addonsFlow: Flow<List<Addon>>): MetaRepositoryImpl {
+    private fun newRepository(api: AddonApi, addonsFlow: Flow<List<Addon>>, currentAddons: List<Addon> = emptyList()): MetaRepositoryImpl {
         val context = mockk<Context>(relaxed = true) {
             every { getString(any()) } returns "Episode"
             every { getString(any(), *anyVararg()) } returns "No supported addon"
         }
         val addonRepository = mockk<AddonRepository>(relaxed = true) {
             every { getInstalledAddons() } returns addonsFlow
+            every { currentInstalledAddons() } returns currentAddons
         }
         return MetaRepositoryImpl(context = context, api = api, addonRepository = addonRepository)
     }

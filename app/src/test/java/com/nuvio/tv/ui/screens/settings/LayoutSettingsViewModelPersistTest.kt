@@ -3,8 +3,10 @@ package com.nuvio.tv.ui.screens.settings
 import android.content.Context
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.domain.repository.MetaRepository
 import io.mockk.coVerify
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -35,5 +37,24 @@ class LayoutSettingsViewModelPersistTest {
         runCurrent()
 
         coVerify(exactly = 1) { layoutPrefs.setHideUnreleasedContent(true) }
+    }
+
+    @Test
+    fun `changing prefer external meta addon clears cached metadata`() = runTest(mainDispatcher.dispatcher) {
+        val metaRepository = mockk<MetaRepository>(relaxed = true)
+        val viewModel = LayoutSettingsViewModel(
+            context = mockk<Context>(relaxed = true),
+            layoutPreferenceDataStore = mockk(relaxed = true),
+            streamBadgeSettingsDataStore = mockk(relaxed = true),
+            watchProgressSettingsDataStore = mockk(relaxed = true),
+            addonRepository = mockk(relaxed = true),
+            metaRepository = metaRepository
+        )
+        runCurrent()
+
+        viewModel.onEvent(LayoutSettingsEvent.SetPreferExternalMetaAddonDetail(true))
+        runCurrent()
+
+        verify(exactly = 1) { metaRepository.clearCache() }
     }
 }

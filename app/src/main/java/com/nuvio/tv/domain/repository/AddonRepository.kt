@@ -6,6 +6,10 @@ import kotlinx.coroutines.flow.Flow
 
 interface AddonRepository {
     fun getInstalledAddons(): Flow<List<Addon>>
+
+    /** The latest list from [getInstalledAddons] without waiting: empty until a list has loaded. */
+    fun currentInstalledAddons(): List<Addon>
+
     suspend fun fetchAddon(baseUrl: String): NetworkResult<Addon>
     suspend fun addAddon(url: String)
     suspend fun removeAddon(url: String)
