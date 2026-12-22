@@ -71,14 +71,16 @@ class DefaultAniListWriteQueue(
         val (scope, writes) = withContext(NonCancellable) {
             val scope = auth.authScope(profileId) ?: return@withContext null
             scope to events.map { (entryKey, event) ->
-                AniListQueuedWrite(entryKey, scope.userId, event)
-                    .apply { submissionId = UUID.randomUUID().toString() }
+                AniListQueuedWrite(entryKey, scope.userId, event, UUID.randomUUID().toString())
                     .also { storage.put(profileId, it) }
             }
         } ?: return
         for (write in writes) {
             mutex.withLock {
+                // No longer queued: a newer mark replaced it, or it was sent or dropped while this one
+                // waited. Sending it now could land after that newer mark.
                 if (auth.state(profileId).first() is AniListAuthState.Connected &&
+                    write in storage.read(profileId) &&
                     send(scope, write) == Outcome.DONE
                 ) {
                     storage.remove(profileId, write)

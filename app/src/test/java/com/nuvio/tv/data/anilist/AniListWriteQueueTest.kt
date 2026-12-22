@@ -217,7 +217,10 @@ class AniListWriteQueueTest {
             queue.watch("mal:5114", 3)
 
             assertEquals(emptyList<SavedEntry>(), api.saves)
-            assertEquals(listOf(AniListQueuedWrite("mal:5114", 100L, AniListWriteEvent.Watched(3))), stores.storage().read(1))
+            assertEquals(
+                listOf(Triple("mal:5114", 100L, AniListWriteEvent.Watched(3))),
+                stores.storage().read(1).map { Triple(it.entryKey, it.userId, it.event) }
+            )
             assertEquals(emptyList<AniListQueuedWrite>(), stores.storage().read(2))
         }
 

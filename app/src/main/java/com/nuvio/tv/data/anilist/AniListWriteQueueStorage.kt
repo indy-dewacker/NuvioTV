@@ -20,14 +20,10 @@ import kotlinx.serialization.json.Json
 data class AniListQueuedWrite(
     val entryKey: String,
     val userId: Long,
-    val event: AniListWriteEvent
-) {
-    /**
-     * Tells two submissions of the same mark apart, so confirming the older one keeps the newer.
-     * Outside the constructor on purpose: equality is about what is written, not who asked.
-     */
-    var submissionId: String = ""
-}
+    val event: AniListWriteEvent,
+    /** Tells two submissions of the same mark apart, so confirming the older one keeps the newer. */
+    val submissionId: String = ""
+)
 
 /** Per-profile, persistent, ordered queue holding at most one write per entry key. */
 class DataStoreAniListWriteQueueStorage(
@@ -54,7 +50,7 @@ class DataStoreAniListWriteQueueStorage(
 
     /** Removes [write] only while it is still the one queued for its entry. */
     suspend fun remove(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
-        queue.filterNot { it == write && it.submissionId == write.submissionId }
+        queue.filterNot { it == write }
     }
 
     suspend fun clear(profileId: Int) {
