@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.util.toDetailReleaseStatus
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
 import kotlinx.coroutines.Dispatchers
@@ -306,10 +307,13 @@ internal fun HomeViewModel.observeModernHomePresentationPipeline() {
 private fun HomeViewModel.prefetchDetailMeta(item: MetaPreview) {
     if (!backgroundMetaPrefetchedIds.add(item.id)) return
     viewModelScope.launch(Dispatchers.IO) {
-        metaRepository.getMetaFromAllAddons(
+        val result = metaRepository.getMetaFromAllAddons(
             type = item.apiType,
             id = item.id
         ).first { it !is NetworkResult.Loading }
+        if (result is NetworkResult.Success) {
+            _detailStatuses.update { it + (item.id to result.data.toDetailReleaseStatus()) }
+        }
     }
 }
 

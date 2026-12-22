@@ -79,6 +79,7 @@ import coil3.Image
 import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.CardDepthSurface
+import com.nuvio.tv.core.util.DetailReleaseStatus
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.catalogRowStableKey
 import com.nuvio.tv.domain.model.PosterShape
@@ -115,6 +116,7 @@ fun GridHomeContent(
     onCatalogItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     onItemFocus: (com.nuvio.tv.domain.model.MetaPreview) -> Unit = {},
+    detailStatusFor: (String) -> DetailReleaseStatus? = { null },
     catalogSeeAllLabel: String? = null,
     onSaveGridFocusState: (Int, Int, String?) -> Unit,
     onFocusedRowKeyChanged: (String?) -> Unit = {},
@@ -495,10 +497,12 @@ fun GridHomeContent(
                                 focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                                 initialActiveIndex = savedHeroIndex.intValue,
-                                onItemFocus = {
+                                onItemFocus = { item ->
                                     lastFocusedGridItemKey.value = "hero"
                                     activeCwRowKey.value = null
+                                    onItemFocus(item)
                                 },
+                                detailStatusFor = detailStatusFor,
                                 onActiveItemChanged = { item ->
                                     val idx = gridItem.items.indexOfFirst { it.id == item.id }
                                     if (idx >= 0) savedHeroIndex.intValue = idx
@@ -687,10 +691,12 @@ fun GridHomeContent(
                                 focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
                                 initialActiveIndex = savedHeroIndex.intValue,
-                                onItemFocus = {
+                                onItemFocus = { item ->
                                     lastFocusedGridItemKey.value = "hero"
                                     activeCwRowKey.value = null
+                                    onItemFocus(item)
                                 },
+                                detailStatusFor = detailStatusFor,
                                 onActiveItemChanged = { item ->
                                     val idx = gridItem.items.indexOfFirst { it.id == item.id }
                                     if (idx >= 0) savedHeroIndex.intValue = idx

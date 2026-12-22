@@ -50,6 +50,7 @@ import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import com.nuvio.tv.ui.util.asStable
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import com.nuvio.tv.core.util.DetailReleaseStatus
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CollectionFolder
@@ -103,6 +104,7 @@ fun ClassicHomeContent(
     isCatalogItemWatched: (MetaPreview) -> Boolean = { false },
     onCatalogItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     onItemFocus: (MetaPreview) -> Unit = {},
+    detailStatusFor: (String) -> DetailReleaseStatus? = { null },
     catalogSeeAllLabel: String? = null,
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     onFocusedRowKeyChanged: (String?) -> Unit = {},
@@ -578,6 +580,7 @@ fun ClassicHomeContent(
                     },
                     showBackdrop = false,
                     onItemFocus = handleHeroFocus,
+                    detailStatusFor = detailStatusFor,
                     initialActiveIndex = savedHeroIndex.intValue,
                     onItemClick = { item ->
                         onNavigateToDetail(
