@@ -350,7 +350,13 @@ fun CatalogRowSection(
             null
         }
 
-        CompositionLocalProvider(LocalBringIntoViewSpec provides horizontalBringIntoViewSpec) {
+        val impliedStatus = rememberImpliedListStatus(
+            remember(catalogRow.items) { catalogRow.items.map { it.id } }
+        )
+        CompositionLocalProvider(
+            LocalBringIntoViewSpec provides horizontalBringIntoViewSpec,
+            LocalImpliedListStatus provides impliedStatus
+        ) {
         LazyRow(
             state = listState,
             modifier = Modifier

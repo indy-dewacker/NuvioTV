@@ -189,7 +189,6 @@ private fun AgendaDayRow(
                     useEpisodeThumbnails = useEpisodeThumbnails,
                     blurUnwatchedEpisodes = blurUnwatchedEpisodes && key !in watchedKeys,
                     isFocused = focused,
-                    showAiredBadge = false,
                     modifier = Modifier
                         .then(
                             if (index == 0 && firstItemFocusRequester != null) {

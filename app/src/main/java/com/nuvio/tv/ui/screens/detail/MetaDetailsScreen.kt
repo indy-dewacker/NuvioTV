@@ -580,7 +580,8 @@ fun MetaDetailsScreen(
             uiState.error != null -> {
                 ErrorState(
                     message = uiState.error ?: stringResource(R.string.error_generic),
-                    onRetry = { viewModel.onEvent(MetaDetailsEvent.OnRetry) }
+                    onRetry = { viewModel.onEvent(MetaDetailsEvent.OnRetry) },
+                    requestFocus = true
                 )
             }
             uiState.meta != null -> {

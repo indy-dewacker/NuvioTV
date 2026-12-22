@@ -4,9 +4,14 @@ import android.util.Log
 import kotlinx.coroutines.CancellationException
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.LocaleCache
+import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.util.isUnreleased
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.domain.model.findCollectionCatalog
+import com.nuvio.tv.domain.model.skipStep
+import com.nuvio.tv.domain.model.supportsExtra
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
@@ -15,10 +20,12 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
 
 private data class CoreLayoutPrefs(
     val layout: HomeLayout,
@@ -303,14 +310,88 @@ internal fun HomeViewModel.observeModernHomePresentationPipeline() {
     }
 }
 
-private fun HomeViewModel.prefetchDetailMeta(item: MetaPreview) {
-    if (!backgroundMetaPrefetchedIds.add(item.id)) return
+private fun HomeViewModel.prefetchDetailMeta(type: String, id: String) {
+    if (!backgroundMetaPrefetchedIds.add(id)) return
     viewModelScope.launch(Dispatchers.IO) {
-        metaRepository.getMetaFromAllAddons(
-            type = item.apiType,
-            id = item.id
+        val result = metaRepository.getMetaFromAllAddons(
+            type = type,
+            id = id
         ).first { it !is NetworkResult.Loading }
+        val meta = (result as? NetworkResult.Success)?.data ?: return@launch
+        if (meta.malScore != null || meta.genres.isNotEmpty()) {
+            updateHeroExtras(id) { it.copy(malScore = meta.malScore, genres = meta.genres) }
+        }
     }
+}
+
+private fun HomeViewModel.updateHeroExtras(key: String, change: (HeroMetaExtras) -> HeroMetaExtras) =
+    heroMetaExtras.update { it + (key to change(it[key] ?: HeroMetaExtras())) }
+
+/**
+ * Looks up what the hero of a focused Continue Watching card or folder still misses. Catalog titles
+ * go through [onItemFocusPipeline]. Debounced like it, and held back until startup has settled.
+ */
+internal fun HomeViewModel.onHeroFocusPipeline(payload: ModernPayload) {
+    heroFocusJob?.cancel()
+    heroFocusJob = viewModelScope.launch {
+        do delay(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS) while (startupGracePeriodActive)
+        when (payload) {
+            is ModernPayload.Catalog -> Unit
+            is ModernPayload.ContinueWatching -> {
+                val contentId = payload.item.contentId()
+                prefetchDetailMeta(payload.item.contentType(), contentId)
+                val planned = aniListBookmark.plannedEpisodes(contentId).firstOrNull { it != null }
+                updateHeroExtras(contentId) { it.copy(plannedEpisodes = planned) }
+            }
+            is ModernPayload.CollectionFolder -> {
+                if (heroMetaExtras.value[payload.heroExtrasKey]?.summary != null) return@launch
+                val titles = withContext(Dispatchers.IO) { folderTitles(payload) }
+                folderSummary(titles) { appContext.getString(R.string.home_folder_summary_more, it) }
+                    ?.let { summary -> updateHeroExtras(payload.heroExtrasKey) { it.copy(summary = summary) } }
+            }
+        }
+    }
+}
+
+/** The titles in the folder's first catalog, or none when that catalog cannot be read. */
+private suspend fun HomeViewModel.folderTitles(payload: ModernPayload.CollectionFolder): List<String> {
+    val source = collectionsCache.firstOrNull { it.id == payload.collectionId }
+        ?.folders?.firstOrNull { it.id == payload.folderId }
+        ?.catalogSources?.firstOrNull()
+        ?: return emptyList()
+    val (addon, catalog) = addonsCache.sortedByDescending { it.id == source.addonId }
+        .firstNotNullOfOrNull { addon ->
+            addon.catalogs.findCollectionCatalog(source.type, source.catalogId)?.let { addon to it }
+        }
+        ?: return emptyList()
+    val genre = source.genre?.takeIf { it.isNotBlank() && !it.equals("None", ignoreCase = true) }
+    val result = catalogRepository.getCatalog(
+        addonBaseUrl = addon.baseUrl,
+        addonId = addon.id,
+        addonName = addon.displayName,
+        catalogId = source.catalogId,
+        catalogName = catalog.name,
+        type = catalog.apiType,
+        skip = 0,
+        skipStep = catalog.skipStep(),
+        extraArgs = genre?.let { mapOf("genre" to it) } ?: emptyMap(),
+        supportsSkip = catalog.supportsExtra("skip")
+    ).firstOrNull { it !is NetworkResult.Loading }
+    val row = (result as? NetworkResult.Success)?.data ?: return emptyList()
+    val today = LocalDate.now()
+    return row.items
+        .filterNot { uiState.value.hideUnreleasedContent && it.isUnreleased(today) }
+        .map { it.name }
+}
+
+private const val FOLDER_SUMMARY_TITLES = 4
+
+/** Names the first few of [titles]; [more] words it when the folder holds others too. */
+internal fun folderSummary(titles: List<String>, more: (String) -> String): String? {
+    val named = titles.filter { it.isNotBlank() }.distinct()
+    if (named.isEmpty()) return null
+    val shown = named.take(FOLDER_SUMMARY_TITLES).joinToString(", ")
+    return if (named.size > FOLDER_SUMMARY_TITLES) more(shown) else shown
 }
 
 /**
@@ -325,7 +406,7 @@ internal fun HomeViewModel.onItemFocusPipeline(item: MetaPreview) {
     focusPrefetchJob = viewModelScope.launch(Dispatchers.IO) {
         try {
             delay(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS)
-            prefetchDetailMeta(item)
+            prefetchDetailMeta(item.apiType, item.id)
             watchProgressRepository.getAllEpisodeProgress(item.id.substringBefore(":")).first()
         } finally {
             if (pendingFocusPrefetchItemId == item.id) pendingFocusPrefetchItemId = null
@@ -341,7 +422,7 @@ internal fun HomeViewModel.preloadAdjacentItemPipeline(item: MetaPreview) {
     adjacentItemPrefetchJob = viewModelScope.launch(Dispatchers.IO) {
         try {
             delay(HomeViewModel.EXTERNAL_META_PREFETCH_ADJACENT_DEBOUNCE_MS)
-            prefetchDetailMeta(item)
+            prefetchDetailMeta(item.apiType, item.id)
         } finally {
             if (pendingAdjacentPrefetchItemId == item.id) pendingAdjacentPrefetchItemId = null
         }

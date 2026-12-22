@@ -133,8 +133,6 @@
 
     <string name="continue_watching">繼續觀看</string>
     <string name="cw_upcoming">即將播出</string>
-    <string name="cw_next_up">下一集</string>
-    <string name="cw_next_up_short">下一集</string>
     <string name="cw_new_episode">新集數</string>
     <string name="cw_new_episode_short">新</string>
     <string name="cw_new_season">新季數</string>
@@ -160,9 +158,6 @@
     </plurals>
     <string name="cw_action_go_to_details">前往詳情</string>
     <string name="cw_action_start_from_beginning">從頭開始播放</string>
-    <string name="cw_action_remove">移除</string>
-    <string name="cw_dialog_subtitle">選擇您要對此項目進行的操作。</string>
-    <string name="home_poster_dialog_subtitle">標題操作</string>
 
     <string name="catalog_from_addon">來自 %1$s</string>
     <string name="action_see_all">查看全部</string>

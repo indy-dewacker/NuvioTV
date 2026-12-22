@@ -103,7 +103,8 @@ fun NuvioTheme(
         LocalAppTheme provides appTheme,
         LocalThemePalette provides palette,
         LocalSettingsUiStyle provides settingsUiStyle,
-        LocalNuvioFocusRingStyle provides focusRingStyle
+        LocalNuvioFocusRingStyle provides focusRingStyle,
+        LocalReducedMotion provides rememberReducedMotion()
     ) {
         MaterialTheme(
             colorScheme = materialColorScheme,

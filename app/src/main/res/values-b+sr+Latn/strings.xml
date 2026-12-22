@@ -133,8 +133,6 @@
 
     <string name="continue_watching">Nastavi gledanje</string>
     <string name="cw_upcoming">Uskoro</string>
-    <string name="cw_next_up">Sledeće na redu</string>
-    <string name="cw_next_up_short">Sledeće</string>
     <string name="cw_new_episode">Nova epizoda</string>
     <string name="cw_new_episode_short">Novo</string>
     <string name="cw_new_season">Nova sezona</string>
@@ -171,9 +169,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Idi na detalje</string>
     <string name="cw_action_start_from_beginning">Pusti od početka</string>
-    <string name="cw_action_remove">Ukloni</string>
-    <string name="cw_dialog_subtitle">Izaberite šta želite da uradite sa ovom stavkom.</string>
-    <string name="home_poster_dialog_subtitle">Akcije za naslov</string>
 
     <string name="catalog_from_addon">iz %1$s</string>
     <string name="action_see_all">Prikaži sve</string>

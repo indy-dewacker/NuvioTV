@@ -49,6 +49,8 @@ interface TrackingProgressProvider {
     suspend fun removeProgress(contentId: String, season: Int?, episode: Int?)
     fun applyOptimisticProgress(progress: WatchProgress, quiet: Boolean)
     fun applyOptimisticRemoval(contentId: String, season: Int?, episode: Int?)
+    /** Remembers what the app shows for [contentId] now; the returned call shows that again. */
+    fun optimisticRestorePoint(contentId: String): () -> Unit = {}
     fun clearOptimistic()
     fun retainsLocalProgress(contentId: String): Boolean = false
     fun retainsLocalWatchedEpisode(item: WatchedItem): Boolean = false

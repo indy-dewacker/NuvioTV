@@ -15,11 +15,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -30,7 +29,6 @@ import com.nuvio.tv.core.tracking.NoListStatusLookup
 import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.ui.theme.NuvioColors
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.theme.accentBrush
 
 val LocalListStatusLookup = staticCompositionLocalOf<State<ListStatusLookup>> {
     mutableStateOf(NoListStatusLookup)
@@ -41,14 +39,39 @@ val LocalListStatusLookup = staticCompositionLocalOf<State<ListStatusLookup>> {
 fun rememberListStatus(itemId: String): CardListStatus? =
     LocalListStatusLookup.current.value.statusOf(itemId)
 
+/**
+ * The status that the row around a card already names, such as Planning in a Planning row. A marker
+ * for that status would only repeat the row title, so [ListStatusMarker] leaves it out.
+ */
+val LocalImpliedListStatus = staticCompositionLocalOf<CardListStatus?> { null }
+
+private const val IMPLIED_STATUS_MIN_ITEMS = 3
+private const val IMPLIED_STATUS_SHARE = 0.8f
+
+/** The status nearly all of [statuses] share, or null for a mixed row. */
+internal fun impliedListStatus(statuses: List<CardListStatus?>): CardListStatus? {
+    if (statuses.size < IMPLIED_STATUS_MIN_ITEMS) return null
+    val (status, count) = statuses.filterNotNull().groupingBy { it }.eachCount().maxByOrNull { it.value } ?: return null
+    return status.takeIf { count >= statuses.size * IMPLIED_STATUS_SHARE }
+}
+
+@Composable
+fun rememberImpliedListStatus(itemIds: List<String>): CardListStatus? {
+    val lookup = LocalListStatusLookup.current.value
+    return remember(itemIds, lookup) { impliedListStatus(itemIds.map(lookup::statusOf)) }
+}
+
+/** Keeps card markers clear of the badge that addons draw into a poster's top right corner. */
+val PosterMarkerTopInset = 32.dp
+
 @Composable
 fun ListStatusMarker(
     status: CardListStatus,
     modifier: Modifier = Modifier,
-    size: Dp = 21.dp,
-    iconSize: Dp = 14.dp
+    size: Dp = 20.dp,
+    iconSize: Dp = 12.dp
 ) {
-    val palette = NuvioTheme.palette
+    if (status == LocalImpliedListStatus.current) return
     val iconPadding = ((size - iconSize) / 2f).coerceAtLeast(0.dp)
     val (icon: ImageVector, description: Int) = when (status) {
         CardListStatus.WATCHING -> Icons.Default.PlayArrow to R.string.cd_list_status_watching
@@ -58,22 +81,21 @@ fun ListStatusMarker(
         CardListStatus.DROPPED -> Icons.Default.Close to R.string.cd_list_status_dropped
         CardListStatus.COMPLETED -> Icons.Default.Check to R.string.episodes_cd_watched
     }
-    // Status hues come from the semantic tokens; planning stays on the accent.
-    val fill: Color? = when (status) {
+    // A dark disc with a tinted icon, so the focus ring stays the brightest thing on the card.
+    val tint: Color = when (status) {
         CardListStatus.WATCHING -> NuvioColors.Info
         CardListStatus.REWATCHING -> NuvioColors.Success
         CardListStatus.PAUSED -> NuvioColors.Warning
         CardListStatus.DROPPED -> NuvioColors.Error
-        CardListStatus.PLANNING, CardListStatus.COMPLETED -> null
+        CardListStatus.PLANNING, CardListStatus.COMPLETED -> NuvioTheme.colors.TextPrimary
     }
     Icon(
         imageVector = icon,
-        tint = if (fill != null) Color(0xFF111111) else palette.onSecondary,
+        tint = tint,
         contentDescription = stringResource(description),
         modifier = modifier
             .size(size)
-            .shadow(10.dp, shape = CircleShape, spotColor = Color.Transparent)
-            .background(if (fill != null) SolidColor(fill) else palette.accentBrush(), CircleShape)
+            .background(NuvioTheme.colors.Background.copy(alpha = 0.72f), CircleShape)
             .padding(iconPadding)
     )
 }

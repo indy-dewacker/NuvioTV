@@ -541,7 +541,7 @@ fun ContentCard(
                     WatchedMarker(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
-                            .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                            .padding(end = NuvioTheme.spacing.sm, top = PosterMarkerTopInset)
                             .zIndex(2f)
                     )
                 } else if (listStatus != null) {
@@ -549,7 +549,7 @@ fun ContentCard(
                         status = listStatus,
                         modifier = Modifier
                             .align(Alignment.TopEnd)
-                            .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                            .padding(end = NuvioTheme.spacing.sm, top = PosterMarkerTopInset)
                             .zIndex(2f)
                     )
                 }

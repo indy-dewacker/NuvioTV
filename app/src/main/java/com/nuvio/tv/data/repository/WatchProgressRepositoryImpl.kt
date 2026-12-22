@@ -693,6 +693,19 @@ class WatchProgressRepositoryImpl @Inject constructor(
         watchProgressPreferences.removeProgress(contentId, season, episode, profileId)
     }
 
+    override suspend fun removeProgressWithUndo(contentId: String): suspend () -> Unit {
+        val profileId = profileManager.activeProfileId.value
+        val removed = watchProgressPreferences.getAllRawEntries(profileId).values
+            .filter { it.contentId == contentId }
+        val restoreOptimistic = aniListOwner(contentId)?.optimisticRestorePoint(contentId)
+        removeProgress(contentId, season = null, episode = null)
+        return {
+            // The entries go straight to storage: they were watched before, so nothing is announced again.
+            watchProgressPreferences.saveProgressBatch(removed, profileId = profileId)
+            if (profileManager.activeProfileId.value == profileId) restoreOptimistic?.invoke()
+        }
+    }
+
     override suspend fun removeFromHistory(contentId: String, videoId: String?, season: Int?, episode: Int?) {
         if (!addonEventDispatcher.hasEnabledAddonFor(ADDON_LIBRARY_RESOURCE)) {
             removeFromHistoryInternal(contentId, videoId, season, episode)

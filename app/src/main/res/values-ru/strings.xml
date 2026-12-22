@@ -103,8 +103,6 @@
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Продолжить просмотр</string>
     <string name="cw_upcoming">Скоро</string>
-    <string name="cw_next_up">Далее</string>
-    <string name="cw_next_up_short">Далее</string>
     <string name="cw_new_episode">Новый эпизод</string>
     <string name="cw_new_episode_short">Новый</string>
     <string name="cw_new_season">Новый сезон</string>
@@ -134,9 +132,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Перейти к деталям</string>
     <string name="cw_action_start_from_beginning">Начать сначала</string>
-    <string name="cw_action_remove">Удалить</string>
-    <string name="cw_dialog_subtitle">Выберите действие для этого элемента.</string>
-    <string name="home_poster_dialog_subtitle">Действия с тайтлом</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">от %1$s</string>

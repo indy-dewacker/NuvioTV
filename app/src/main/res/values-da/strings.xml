@@ -133,8 +133,6 @@
 
     <string name="continue_watching">Fortsæt med at se</string>
     <string name="cw_upcoming">Kommende</string>
-    <string name="cw_next_up">Næste</string>
-    <string name="cw_next_up_short">Næste</string>
     <string name="cw_new_episode">Ny episode</string>
     <string name="cw_new_episode_short">Ny</string>
     <string name="cw_new_season">Ny sæson</string>
@@ -160,9 +158,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Gå til detaljer</string>
     <string name="cw_action_start_from_beginning">Start fra begyndelsen</string>
-    <string name="cw_action_remove">Fjern</string>
-    <string name="cw_dialog_subtitle">Vælg hvad du vil gøre med dette element.</string>
-    <string name="home_poster_dialog_subtitle">Titelhandlinger</string>
 
     <string name="catalog_from_addon">fra %1$s</string>
     <string name="action_see_all">Se alle</string>

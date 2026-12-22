@@ -50,6 +50,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
@@ -1472,8 +1473,24 @@ private fun LegacySidebarScaffold(
                     discoverIsRoot = Screen.Discover.route in rootRoutes
                 )
             }
+            if (showSidebar && sidebarCollapsed && drawerState.currentValue == DrawerValue.Closed) {
+                CollapsedSidebarCue(modifier = Modifier.align(Alignment.CenterStart))
+            }
         }
     }
+}
+
+/** Shows that a menu waits past the start edge when the collapsed sidebar leaves nothing else in view. */
+@Composable
+private fun CollapsedSidebarCue(modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+        contentDescription = null,
+        tint = NuvioTheme.colors.TextSecondary,
+        modifier = modifier
+            .padding(start = NuvioTheme.spacing.md)
+            .size(NuvioTheme.spacing.xl)
+    )
 }
 
 @Composable
@@ -1876,6 +1893,14 @@ private fun ModernSidebarScaffold(
                     hideBuiltInHeaders = hideBuiltInHeaders
                 )
             }
+        }
+
+        if (showSidebar && sidebarCollapsed && sidebarShowCollapsedPill) {
+            CollapsedSidebarCue(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .graphicsLayer { alpha = 1f - sidebarExpandProgress }
+            )
         }
 
         if (showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) {

@@ -65,6 +65,10 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.unit.toSize
+import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.detail.formatMalScoreBadge
+import androidx.compose.ui.res.stringResource
+import coil3.request.transformations
 import com.nuvio.tv.ui.components.AutoScrollingText
 import com.nuvio.tv.ui.components.HeroAgeRatingStatusBadges
 import com.nuvio.tv.ui.components.heroAgeRatingBadgeText
@@ -266,6 +270,7 @@ internal fun ModernHeroScene(
 ) {
     ModernHeroMediaLayer(
         heroBackdrop = { state().heroBackdrop },
+        backdropIsCover = { state().heroBackdropIsCover },
         modifier = modifier,
         requestWidthPx = requestWidthPx,
         requestHeightPx = requestHeightPx
@@ -277,9 +282,13 @@ internal fun ModernHeroScene(
     )
 }
 
+/** Strong enough to dissolve the lettering of a folder cover into color. */
+private const val COVER_BACKDROP_BLUR_RADIUS = 90
+
 @Composable
 internal fun ModernHeroMediaLayer(
     heroBackdrop: () -> String?,
+    backdropIsCover: () -> Boolean = { false },
     modifier: Modifier,
     requestWidthPx: Int,
     requestHeightPx: Int
@@ -289,15 +298,21 @@ internal fun ModernHeroMediaLayer(
 
     // Backdrop URL is managed upstream (heroSceneStateLambda freezes it during rapid nav / scroll).
     val rawBackdrop by remember { derivedStateOf { latestHeroBackdrop.value() } }
+    val latestBackdropIsCover = rememberUpdatedState(backdropIsCover)
+    val rawIsCover by remember { derivedStateOf { latestBackdropIsCover.value() } }
     val displayedBackdropRef = remember { arrayOf(HeroBackdropState.lastDisplayedUrl ?: rawBackdrop) }
+    val displayedIsCoverRef = remember { booleanArrayOf(false) }
     val displayedBackdrop = if (rawBackdrop != null) {
+        displayedIsCoverRef[0] = rawIsCover
         rawBackdrop!!.also { displayedBackdropRef[0] = it }
     } else {
         displayedBackdropRef[0]
     }
+    val displayedIsCover = displayedIsCoverRef[0]
     val imageModel = remember(
         localContext,
         displayedBackdrop,
+        displayedIsCover,
         requestWidthPx,
         requestHeightPx
     ) {
@@ -305,6 +320,11 @@ internal fun ModernHeroMediaLayer(
             ImageRequest.Builder(localContext)
                 .data(rawUrl)
                 .size(width = requestWidthPx, height = requestHeightPx)
+                .apply {
+                    if (displayedIsCover) {
+                        transformations(com.nuvio.tv.ui.util.BlurTransformation(radius = COVER_BACKDROP_BLUR_RADIUS))
+                    }
+                }
                 .build()
         }
     }
@@ -328,7 +348,7 @@ internal fun ModernHeroMediaLayer(
     }
     // Keep HeroBackdropState in sync for navigation transitions.
     LaunchedEffect(displayedBackdrop) {
-        displayedBackdrop?.let { HeroBackdropState.update(it) }
+        if (!displayedIsCover) displayedBackdrop?.let { HeroBackdropState.update(it) }
     }
 
     Box(modifier = modifier) {
@@ -497,6 +517,11 @@ internal fun HeroTitleBlock(
     }
 }
 
+private const val HERO_GENRE_COUNT = 2
+
+/** What a title won, not what it is about, so it must not take a genre's place. */
+private const val AWARD_GENRE = "Award Winning"
+
 @Composable
 private fun HeroTitleContent(
     previewProvider: () -> HeroPreview?,
@@ -513,7 +538,7 @@ private fun HeroTitleContent(
     val metaSpacing = NuvioTheme.spacing.sm * metaScale
     val context = LocalContext.current
     val density = LocalDensity.current
-    val headlineLarge = MaterialTheme.typography.headlineLarge
+    val displayCompact = MaterialTheme.typography.displayMedium
     val labelMedium = MaterialTheme.typography.labelMedium
     val bodyMedium = MaterialTheme.typography.bodyMedium
     val logoMaxWidthPx = remember(density) { with(density) { 220.dp.roundToPx() } }
@@ -528,10 +553,10 @@ private fun HeroTitleContent(
                 .build()
         }
     }
-    val scaledTitleStyle = remember(headlineLarge, titleScale) {
-        headlineLarge.copy(
-            fontSize = headlineLarge.fontSize * titleScale,
-            lineHeight = headlineLarge.lineHeight * titleScale
+    val scaledTitleStyle = remember(displayCompact, titleScale) {
+        displayCompact.copy(
+            fontSize = displayCompact.fontSize * titleScale,
+            lineHeight = displayCompact.lineHeight * titleScale
         )
     }
     val scaledDescriptionStyle = remember(bodyMedium, descriptionScale) {
@@ -592,33 +617,52 @@ private fun HeroTitleContent(
         val secondaryDetails = secondaryMeta.details
         val hasSecondaryBadge = ageRatingBadge != null || statusBadge != null
 
+        preview.episodeTitle?.takeIf { it.isNotBlank() }?.let { episodeTitle ->
+            NuvioFastText(
+                text = episodeTitle,
+                style = MaterialTheme.typography.titleMedium,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(metaSpacing)
         ) {
-            val leadingMetaText = remember(preview.contentTypeText, preview.genres, context) {
-                buildList {
-                    preview.contentTypeText?.takeIf { it.isNotBlank() }?.let(::add)
-                    preview.genres.firstOrNull()?.takeIf { it.isNotBlank() }?.let { genre ->
-                        add(com.nuvio.tv.ui.util.localizedGenreLabel(context, genre))
-                    }
-                }.joinToString(separator = " • ")
+            val episodeOfTotal = preview.episodeOfTotal()?.let { (episode, total) ->
+                stringResource(R.string.episode_number_of_total, episode, total)
             }
-            val hasLeadingMeta = leadingMetaText.isNotBlank()
+            val leadingMeta = remember(episodeOfTotal, preview.contentTypeText, preview.genres, context) {
+                buildList {
+                    (episodeOfTotal ?: preview.contentTypeText)?.takeIf { it.isNotBlank() }?.let(::add)
+                    preview.genres
+                        .filter { it.isNotBlank() && !it.equals(AWARD_GENRE, ignoreCase = true) }
+                        .take(HERO_GENRE_COUNT)
+                        .forEach { genre -> add(com.nuvio.tv.ui.util.localizedGenreLabel(context, genre)) }
+                }
+            }
+            val hasLeadingMeta = leadingMeta.isNotEmpty()
 
             val runtimeText = preview.runtimeText
             val yearText = preview.yearText
-            val hasTrailingMeta = !runtimeText.isNullOrBlank() || !yearText.isNullOrBlank()
+            val scoreText = preview.malScore?.let { score ->
+                formatMalScoreBadge(stringResource(R.string.detail_score_label_mal), score)
+            }
+            val hasTrailingMeta = !runtimeText.isNullOrBlank() || !yearText.isNullOrBlank() || scoreText != null
 
-            if (hasLeadingMeta) {
+            leadingMeta.forEachIndexed { index, text ->
+                if (index > 0) HeroMetaDivider(metaScale)
                 NuvioFastText(
-                    text = leadingMetaText,
+                    text = text,
                     style = labelMedium,
                     color = NuvioTheme.colors.TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = if (hasTrailingMeta) {
+                    // Only the last one gives way, so the year and the score always fit.
+                    modifier = if (hasTrailingMeta && index == leadingMeta.lastIndex) {
                         Modifier.weight(1f, fill = false)
                     } else {
                         Modifier
@@ -650,6 +694,18 @@ private fun HeroTitleContent(
                             text = yearText,
                             style = labelMedium,
                             color = NuvioTheme.colors.TextSecondary,
+                            maxLines = 1
+                        )
+                    }
+                    // Last on the line: it arrives after the rest, so nothing beside it moves.
+                    if (scoreText != null) {
+                        if (!runtimeText.isNullOrBlank() || !yearText.isNullOrBlank()) {
+                            HeroMetaDivider(metaScale)
+                        }
+                        NuvioFastText(
+                            text = scoreText,
+                            style = labelMedium,
+                            color = NuvioTheme.colors.TextPrimary,
                             maxLines = 1
                         )
                     }

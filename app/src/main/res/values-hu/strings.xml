@@ -133,8 +133,6 @@
 
     <string name="continue_watching">Nézés folytatása</string>
     <string name="cw_upcoming">Hamarosan</string>
-    <string name="cw_next_up">Következő epizód</string>
-    <string name="cw_next_up_short">Következő</string>
     <string name="cw_new_episode">Új epizód</string>
     <string name="cw_new_episode_short">Új</string>
     <string name="cw_new_season">Új évad</string>
@@ -167,9 +165,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Ugrás a részletekhez</string>
     <string name="cw_action_start_from_beginning">Indítás az elejétől</string>
-    <string name="cw_action_remove">Eltávolítás</string>
-    <string name="cw_dialog_subtitle">Válaszd ki a műveletet.</string>
-    <string name="home_poster_dialog_subtitle">Műveletek</string>
 
     <string name="catalog_from_addon">forrás: %1$s</string>
     <string name="action_see_all">Összes megtekintése</string>

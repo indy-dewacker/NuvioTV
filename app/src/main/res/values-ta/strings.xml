@@ -137,7 +137,6 @@
         <!-- ContinueWatchingSection -->
     <string name="continue_watching">தொடர்ந்து பார்க்க</string>
     <string name="cw_upcoming">வரவுள்ளது</string>
-    <string name="cw_next_up">அடுத்து</string>
     <string name="cw_new_episode">புதிய அத்தியாயம்</string>
     <string name="cw_new_season">புதிய சீசன்</string>
     <string name="cw_resume">தொடர்க</string>
@@ -148,9 +147,6 @@
     <string name="cw_airs_date">ஒளிபரப்பு %1$s</string>
     <string name="cw_action_go_to_details">விவரங்களுக்கு செல்</string>
     <string name="cw_action_start_from_beginning">தொடக்கத்திலிருந்து தொடங்கு</string>
-    <string name="cw_action_remove">நீக்கு</string>
-    <string name="cw_dialog_subtitle">இந்த உருப்படிக்கு என்ன செய்ய வேண்டும் என்பதை தேர்வு செய்யவும்.</string>
-    <string name="home_poster_dialog_subtitle">தலைப்பு செயல்கள்</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">%1$s இலிருந்து</string>

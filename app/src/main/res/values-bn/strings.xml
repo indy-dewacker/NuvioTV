@@ -130,8 +130,6 @@
     <string name="error_stream_tried_issues">স্ট্রিম অ্যাডনগুলো চেষ্টা করা হয়েছে: %1$s। স্ট্রিম লোড করা যায়নি, id=%2$s (type=%3$s)। সমস্যাগুলো: %4$s।</string>
     <string name="continue_watching">দেখা চালিয়ে যান</string>
     <string name="cw_upcoming">আসন্ন</string>
-    <string name="cw_next_up">পরবর্তী পর্ব</string>
-    <string name="cw_next_up_short">পরবর্তী</string>
     <string name="cw_new_episode">নতুন পর্ব</string>
     <string name="cw_new_episode_short">নতুন</string>
     <string name="cw_new_season">নতুন সিজন</string>
@@ -148,9 +146,6 @@
     <string name="cw_airs_tomorrow_short">আগামীকাল</string>
     <string name="cw_action_go_to_details">বিস্তারিত দেখুন</string>
     <string name="cw_action_start_from_beginning">শুরু থেকে শুরু করুন</string>
-    <string name="cw_action_remove">সরান</string>
-    <string name="cw_dialog_subtitle">এই আইটেমটি নিয়ে আপনি কী করতে চান তা বেছে নিন।</string>
-    <string name="home_poster_dialog_subtitle">টাইটেল অ্যাকশন</string>
     <string name="catalog_from_addon">%1$s থেকে</string>
     <string name="action_see_all">সবগুলো দেখুন</string>
     <string name="action_load_more">আরও লোড করুন</string>

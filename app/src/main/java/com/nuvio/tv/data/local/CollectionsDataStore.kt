@@ -290,7 +290,7 @@ class CollectionsDataStore @Inject constructor(
         title = title,
         backdropImageUrl = backdropImageUrl,
         pinToTop = pinToTop,
-        focusGlowEnabled = focusGlowEnabled ?: true,
+        focusGlowEnabled = focusGlowEnabled ?: false,
         viewMode = FolderViewMode.fromString(viewMode),
         showAllTab = showAllTab,
         folders = folders.map { folder ->
