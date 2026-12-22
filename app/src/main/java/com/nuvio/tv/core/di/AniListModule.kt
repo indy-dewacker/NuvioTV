@@ -13,6 +13,7 @@ import com.nuvio.tv.data.anilist.AndroidAniListCollectionStorage
 import com.nuvio.tv.data.anilist.AndroidAniListAuthStorage
 import com.nuvio.tv.data.anilist.AniListApi
 import com.nuvio.tv.data.anilist.AniListAuthRepository
+import com.nuvio.tv.data.anilist.AniListBookmark
 import com.nuvio.tv.data.anilist.AniListOwnership
 import com.nuvio.tv.data.anilist.AniListScrobbler
 import com.nuvio.tv.data.anilist.AniListTrackingProgressProvider
@@ -21,6 +22,7 @@ import com.nuvio.tv.data.anilist.AniListWriteQueue
 import com.nuvio.tv.data.anilist.AniListTrackingHistoryWriter
 import com.nuvio.tv.data.anilist.DataStoreAniListWriteQueueStorage
 import com.nuvio.tv.data.anilist.DefaultAniListAuthRepository
+import com.nuvio.tv.data.anilist.DefaultAniListBookmark
 import com.nuvio.tv.data.anilist.DefaultAniListOwnership
 import com.nuvio.tv.data.anilist.DefaultAniListScrobbler
 import com.nuvio.tv.data.anilist.DefaultAniListWriteQueue
@@ -108,6 +110,21 @@ object AniListModule {
 
     @Provides
     fun writeQueue(queue: DefaultAniListWriteQueue): AniListWriteQueue = queue
+
+    @Provides
+    @Singleton
+    fun bookmark(
+        auth: AniListAuthRepository,
+        provider: AniListTrackingProgressProvider,
+        queue: DefaultAniListWriteQueue,
+        profiles: ProfileManager
+    ): AniListBookmark = DefaultAniListBookmark(
+        auth = auth,
+        provider = provider,
+        submit = queue::submit,
+        activeProfileId = profiles.activeProfileId,
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    )
 
     @Provides
     @IntoSet

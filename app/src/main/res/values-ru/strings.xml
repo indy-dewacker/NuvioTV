@@ -148,8 +148,6 @@
     <string name="hero_writer">Сценарист: %1$s</string>
     <string name="hero_play">Смотреть</string>
     <string name="hero_play_episode">Смотреть С%1$d, Э%2$d</string>
-    <string name="hero_add_to_library">Добавить в библиотеку</string>
-    <string name="hero_remove_from_library">Удалить из библиотеки</string>
     <string name="hero_mark_watched">Отметить как просмотренное</string>
     <string name="hero_mark_unwatched">Отметить как непросмотренное</string>
     <string name="hero_synopsis_read_more">Читать далее</string>
@@ -171,8 +169,6 @@
     <string name="episodes_season_actions">Действия с сезоном</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">Добавлено в библиотеку</string>
-    <string name="detail_removed_from_library">Удалено из библиотеки</string>
     <string name="detail_episode_marked_watched">Эпизод отмечен как просмотренный</string>
     <string name="detail_episode_marked_unwatched">Эпизод отмечен как непросмотренный</string>
     <string name="detail_movie_marked_watched">Отмечено как просмотренное</string>
@@ -246,7 +242,6 @@
     <string name="tracking_accounts_title">Аккаунты</string>
     <string name="tracking_accounts_subtitle">Подключение и управление сервисами отслеживания</string>
     <string name="tracking_sources_title">Источники</string>
-    <string name="tracking_sources_subtitle">Выберите, откуда Nuvio считывает вашу библиотеку и прогресс просмотра. Воспроизведение скробблится во все подключённые сервисы.</string>
     <string name="tracking_status_connected">Подключено</string>
     <string name="tracking_status_disconnected">Не подключено</string>
     <string name="tracking_status_waiting">Ожидание подтверждения</string>
@@ -254,7 +249,6 @@
     <string name="tracking_finish_connection">Завершить подтверждение подключения</string>
     <string name="tracking_connecting_provider">Подключение к %1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Выберите сервис, из которого Nuvio считывает продолжение просмотра и раздел «Продолжить просмотр». Скробблинг остаётся активным для всех подключённых сервисов.</string>
-    <string name="tracking_library_source_dialog_subtitle">Выберите сервис, из которого Nuvio считывает вашу Библиотеку. Воспроизведение скробблится во все подключённые сервисы.</string>
     <string name="settings_network">Скорость сети</string>
     <string name="settings_network_subtitle">Диагностика задержки и скорости загрузки</string>
     <string name="settings_advanced">Дополнительно</string>
@@ -582,12 +576,6 @@
     <string name="debug_error_dialog_title">Ошибка воспроизведения</string>
     <string name="debug_error_dialog_subtitle">Произошла ошибка во время воспроизведения.\n\nОшибка: Тестовая симуляция ошибки - это не настоящий сбой. Источник вернул HTTP 503 (Сервис недоступен).</string>
     <string name="debug_dismiss">Закрыть</string>
-    <string name="debug_section_library">Библиотека</string>
-    <string name="debug_generate_library_title">Сгенерировать элементы библиотеки</string>
-    <string name="debug_generate_library_subtitle">Добавить случайные фильмы/сериалы в библиотеку для тестирования</string>
-    <string name="debug_generate_library_placeholder">Количество элементов</string>
-    <string name="debug_generate_library_button">Сгенерировать</string>
-    <string name="debug_generating_library">Генерация\u2026</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Профили</string>
@@ -629,8 +617,8 @@
     <string name="profile_copy_settings_apply">Применить</string>
     <string name="profile_copy_settings_credentials_off">API-ключи: не копировать</string>
     <string name="profile_copy_settings_credentials_on">API-ключи: копировать отсутствующие ключи</string>
-    <string name="profile_copy_settings_details">Существующие API-ключи сохраняются. OAuth, аддоны, плагины, макет главного экрана, PIN-код, история, библиотека, загрузки и настройки, специфичные для устройства, остаются без изменений.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, аддоны, плагины, макет главного экрана, PIN-код, история, библиотека, загрузки и настройки, специфичные для устройства, остаются без изменений.</string>
+    <string name="profile_copy_settings_details">Существующие API-ключи сохраняются. OAuth, аддоны, плагины, макет главного экрана, PIN-код, история, загрузки и настройки, специфичные для устройства, остаются без изменений.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, аддоны, плагины, макет главного экрана, PIN-код, история, загрузки и настройки, специфичные для устройства, остаются без изменений.</string>
     <string name="profile_copy_settings_success">Настройки скопированы из %1$s в %2$s.</string>
     <string name="profile_copy_settings_error">Не удалось скопировать настройки. Проверьте подключение и попробуйте ещё раз.</string>
     <string name="profile_copy_settings_created_success">Профиль создан с настройками из %1$s.</string>
@@ -884,15 +872,9 @@
     <string name="search_voice_unavailable">Голосовой поиск недоступен на этом устройстве.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">Библиотека</string>
-    <string name="library_filter_list">Список</string>
     <string name="library_filter_type">Тип</string>
     <string name="library_filter_sort">Сортировка</string>
-    <string name="library_filter_genre">Жанр</string>
-    <string name="library_filter_year">Год</string>
     <string name="library_filter_watched">Просмотрено</string>
-    <string name="library_watched_filter_all">Все</string>
-    <string name="library_watched_filter_watched">Просмотренные</string>
     <string name="library_watched_filter_unwatched">Непросмотренные</string>
     <!-- Genre names (from TMDB movie + TV) -->    
     <string name="genre_action">Боевик</string>
@@ -938,28 +920,6 @@
     <string name="genre_sporting_event">Спортивное событие</string>
     <string name="genre_superhero">Супергерои</string>
     <string name="genre_suspense">Саспенс</string>
-    <string name="library_sort_provider_order">Порядок провайдера</string>
-    <string name="library_sort_added_desc">Добавлено ↓</string>
-    <string name="library_sort_added_asc">Добавлено ↑</string>
-    <string name="library_sort_title_asc">Название А-Я</string>
-    <string name="library_sort_title_desc">Название Я-А</string>
-    <string name="library_manage_lists">Управление списками</string>
-    <string name="library_no_lists">Пока нет личных списков.</string>
-    <string name="library_list_create">Создать</string>
-    <string name="library_list_edit">Редактировать</string>
-    <string name="library_list_move_up">Вверх</string>
-    <string name="library_list_move_down">Вниз</string>
-    <string name="library_list_delete">Удалить</string>
-    <string name="library_list_close">Закрыть</string>
-    <string name="library_list_name_label">Название</string>
-    <string name="library_list_description_label">Описание</string>
-    <string name="library_list_privacy">Приватность</string>
-    <string name="library_delete_title">Удалить этот список?</string>
-    <string name="library_delete_confirm">Удалить</string>
-    <string name="library_source_local">ЛОКАЛЬНО</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_syncing_library">Синхронизация библиотеки\u2026</string>
-    <string name="library_type_all">Все</string>
 
     <!-- AccountSettingsContent -->
 
@@ -984,7 +944,7 @@
     <string name="profile_selection_primary_badge">ОСНОВНОЙ</string>
     <string name="profile_selection_options_title">Опции профиля</string>
     <string name="profile_delete_confirm_title">Удалить профиль?</string>
-    <string name="profile_delete_confirm_subtitle">Это безвозвратно удалит профиль и все его данные, включая библиотеку, историю просмотров и настройки аддонов. Это действие нельзя отменить.</string>
+    <string name="profile_delete_confirm_subtitle">Это безвозвратно удалит профиль и все его данные, включая историю просмотров и настройки аддонов. Это действие нельзя отменить.</string>
     <string name="profile_delete_btn">Удалить профиль</string>
     <string name="profile_saving">Сохранение\u2026</string>
 
@@ -1036,13 +996,10 @@
     <string name="nav_home">Главная</string>
     <string name="nav_discover">Навигатор</string>
     <string name="nav_search">Поиск</string>
-    <string name="nav_library">Библиотека</string>
     <string name="nav_addons">Аддоны</string>
     <string name="nav_settings">Настройки</string>
     <string name="cd_expand_sidebar">Развернуть боковую панель</string>
 
-    <string name="watchlist_added">Добавлено в список просмотра</string>
-    <string name="watchlist_removed">Удалено из списка просмотра</string>
 
     <!-- Account Screen -->
 
@@ -1055,10 +1012,6 @@
     <string name="discover_disabled_subtitle">Включите Навигатор в настройках поиска</string>
 
     <!-- Library -->
-    <string name="library_list_create_dialog_title">Создать список</string>
-    <string name="library_list_edit_dialog_title">Редактировать список</string>
-    <string name="library_sync_btn">Синхронизировать</string>
-    <string name="library_syncing_btn">Синхронизация\u2026</string>
 
     <!-- Error messages (shared) -->
     <string name="error_network_required">Подключитесь к Wi-Fi или Ethernet, чтобы использовать эту функцию</string>
@@ -1126,8 +1079,6 @@
     <string name="cd_collapse">Свернуть %1$s</string>
 
     <!-- Debug -->
-    <string name="debug_generate_description">Сгенерированный отладкой элемент %1$s #%2$d</string>
-    <string name="debug_generate_result_failed">Ошибка: %1$s</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Коллекции</string>
@@ -1547,22 +1498,12 @@
     <string name="still_watching_setting_sub">Спрашивать после нескольких подряд идущих эпизодов.</string>
     <string name="still_watching_threshold_title">Порог эпизодов</string>
     <string name="still_watching_threshold_sub">Количество автовоспроизведённых эпизодов перед запросом.</string>
-    <string name="library_error_list_name_required">Название списка обязательно</string>
-    <string name="library_source_saved">Сохранённое</string>
-    <string name="library_source_cloud">Облако</string>
-    <string name="library_watchlist">Список для просмотра</string>
-    <string name="library_status_watching">Смотрю</string>
-    <string name="library_status_plan_to_watch">Буду смотреть</string>
-    <string name="library_status_on_hold">Отложено</string>
-    <string name="library_status_completed">Просмотрено</string>
-    <string name="library_status_dropped">Брошено</string>
     <string name="audio_dv_sub">Преобразовать Dolby Vision Profile 7 в стандартный HEVC для устройств без аппаратной поддержки DV</string>
     <string name="nav_movies">Фильмы</string>
     <string name="nav_series">Сериалы</string>
     <string name="action_select">Выбрать</string>
     <string name="error_unknown">Неизвестная ошибка</string>
     <string name="addon_error_not_found">Аддон не найден</string>
-    <string name="debug_generate_library_result_added">Добавлено %1$d элементов в библиотеку</string>
     <string name="collections_delete_confirm_title">Удалить коллекцию?</string>
     <string name="collections_delete_confirm">Удалить</string>
     <string name="collections_delete_confirm_subtitle">Это навсегда удалит \"%1$s\". Действие нельзя отменить.</string>
@@ -1685,29 +1626,7 @@
     <string name="collections_import_error_source_invalid">Коллекция \"%1$s\", папка \"%2$s\", источник %3$d: неверный формат</string>
     <string name="collections_import_error_source_required_fields">Коллекция \"%1$s\", папка \"%2$s\", источник %3$d: отсутствуют обязательные поля</string>
     <string name="collections_import_error_json_parse">Ошибка разбора JSON: %1$s</string>
-    <string name="library_synced">Библиотека синхронизирована</string>
-    <string name="library_error_refresh_failed">Не удалось обновить библиотеку</string>
-    <string name="library_list_created">Список создан</string>
-    <string name="library_error_invalid_list">Неверный список</string>
-    <string name="library_list_updated">Список обновлён</string>
-    <string name="library_error_save_list_failed">Не удалось сохранить список</string>
-    <string name="library_list_deleted">Список удалён</string>
-    <string name="library_error_delete_list_failed">Не удалось удалить список</string>
-    <string name="library_list_order_updated">Порядок списков обновлён</string>
-    <string name="library_error_reorder_lists_failed">Не удалось изменить порядок списков</string>
-    <string name="library_list_fallback_title">Список</string>
-    <string name="library_privacy_private">Приватный</string>
-    <string name="library_privacy_link">По ссылке</string>
-    <string name="library_privacy_friends">Для друзей</string>
-    <string name="library_privacy_public">Публичный</string>
     <string name="error_open_browser_failed">Не удалось открыть браузер</string>
-    <string name="tracking_removal_title">Удалить из %1$s?</string>
-    <string name="tracking_removal_message">Удаление «%1$s» из %2$s также очистит его %3$s там. Это действие нельзя отменить.</string>
-    <string name="tracking_removal_impact_history">историю просмотра</string>
-    <string name="tracking_removal_impact_rating">рейтинг</string>
-    <string name="tracking_removal_impact_history_rating">историю просмотра и рейтинг</string>
-    <string name="action_remove_anyway">Всё равно удалить</string>
-    <string name="detail_error_update_library_failed">Не удалось обновить библиотеку</string>
     <string name="detail_error_update_watched_failed">Не удалось обновить статус просмотра</string>
     <string name="detail_error_update_episode_watched_failed">Не удалось обновить статус просмотра эпизода</string>
     <string name="search_error_load_addons_failed">Не удалось загрузить аддоны</string>

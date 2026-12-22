@@ -171,6 +171,7 @@ import com.nuvio.tv.ui.navigation.LocalNavViewModelStoreOwner
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.routeOrHomeIfRemoved
+import com.nuvio.tv.ui.navigation.sidebarRoutes
 import com.nuvio.tv.ui.navigation.rememberNavSessionViewModelStoreOwner
 import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
@@ -258,9 +259,6 @@ open class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var experienceModeDataStore: ExperienceModeDataStore
-
-    @Inject
-    lateinit var libraryRepository: com.nuvio.tv.domain.repository.LibraryRepository
 
     @Inject
     lateinit var aniListProgressProvider: com.nuvio.tv.data.anilist.AniListTrackingProgressProvider
@@ -532,15 +530,6 @@ open class MainActivity : ComponentActivity() {
                     )
                 }
                 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-                val libraryMembershipLookup = remember {
-                    val noLibraryMembership = com.nuvio.tv.core.tracking.LibraryMembershipLookup { _, _ -> false }
-                    layoutPreferenceDataStore.showLibraryBadge
-                        .distinctUntilChanged()
-                        .flatMapLatest { showLibraryBadge ->
-                            if (showLibraryBadge) libraryRepository.membershipLookup else flowOf(noLibraryMembership)
-                        }
-                }.collectAsState(initial = com.nuvio.tv.core.tracking.LibraryMembershipLookup { _, _ -> false })
-                @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
                 val listStatusLookup = remember {
                     layoutPreferenceDataStore.showLibraryBadge
                         .distinctUntilChanged()
@@ -550,7 +539,6 @@ open class MainActivity : ComponentActivity() {
                         }
                 }.collectAsState(initial = com.nuvio.tv.core.tracking.NoListStatusLookup)
                 CompositionLocalProvider(
-                    com.nuvio.tv.ui.components.LocalLibraryMembershipLookup provides libraryMembershipLookup,
                     com.nuvio.tv.ui.components.LocalListStatusLookup provides listStatusLookup,
                     LocalDensity provides clampedFontScaleDensity,
                     LocalBringIntoViewSpec provides bringIntoViewSpec,
@@ -868,83 +856,58 @@ open class MainActivity : ComponentActivity() {
                     }
 
                     val rootRoutes = remember(discoverLocation, hideCalendar) {
-                        buildSet {
-                            add(Screen.Home.route)
-                            add(Screen.Search.route)
-                            add(Screen.Library.route)
-                            if (!hideCalendar) {
-                                add(Screen.Calendar.route)
-                            }
-                            add(Screen.Settings.route)
-                            if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
-                                add(Screen.Discover.route)
-                            }
-                        }
+                        sidebarRoutes(
+                            showDiscover = discoverLocation == DiscoverLocation.IN_SIDEBAR,
+                            showCalendar = !hideCalendar
+                        ).toSet()
                     }
 
                     val strNavHome = stringResource(R.string.nav_home)
                     val strNavDiscover = stringResource(R.string.nav_discover)
                     val strNavSearch = stringResource(R.string.nav_search)
-                    val strNavLibrary = stringResource(R.string.nav_library)
                     val strNavCalendar = stringResource(R.string.nav_calendar)
                     val strNavSettings = stringResource(R.string.nav_settings)
                     val drawerItems = remember(
                         strNavHome,
                         strNavDiscover,
                         strNavSearch,
-                        strNavLibrary,
                         strNavCalendar,
                         strNavSettings,
                         discoverLocation,
                         hideCalendar
                     ) {
-                        buildList {
-                            add(
-                                DrawerItem(
-                                    route = Screen.Home.route,
+                        sidebarRoutes(
+                            showDiscover = discoverLocation == DiscoverLocation.IN_SIDEBAR,
+                            showCalendar = !hideCalendar
+                        ).map { route ->
+                            when (route) {
+                                Screen.Home.route -> DrawerItem(
+                                    route = route,
                                     label = strNavHome,
                                     icon = Icons.Default.Home
                                 )
-                            )
-                            if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
-                                add(
-                                    DrawerItem(
-                                        route = Screen.Discover.route,
-                                        label = strNavDiscover,
-                                        icon = Icons.Default.Explore
-                                    )
+                                Screen.Discover.route -> DrawerItem(
+                                    route = route,
+                                    label = strNavDiscover,
+                                    icon = Icons.Default.Explore
                                 )
-                            }
-                            add(
-                                DrawerItem(
-                                    route = Screen.Search.route,
+                                Screen.Search.route -> DrawerItem(
+                                    route = route,
                                     label = strNavSearch,
                                     iconRes = R.raw.sidebar_search
                                 )
-                            )
-                            add(
-                                DrawerItem(
-                                    route = Screen.Library.route,
-                                    label = strNavLibrary,
-                                    iconRes = R.raw.sidebar_library
+                                Screen.Calendar.route -> DrawerItem(
+                                    route = route,
+                                    label = strNavCalendar,
+                                    icon = Icons.Default.CalendarMonth
                                 )
-                            )
-                            if (!hideCalendar) {
-                                add(
-                                    DrawerItem(
-                                        route = Screen.Calendar.route,
-                                        label = strNavCalendar,
-                                        icon = Icons.Default.CalendarMonth
-                                    )
-                                )
-                            }
-                            add(
-                                DrawerItem(
-                                    route = Screen.Settings.route,
+                                Screen.Settings.route -> DrawerItem(
+                                    route = route,
                                     label = strNavSettings,
                                     iconRes = R.raw.sidebar_settings
                                 )
-                            )
+                                else -> error("No sidebar entry for $route")
+                            }
                         }
                     }
                     val selectedDrawerRoute = drawerItems.firstOrNull { item ->

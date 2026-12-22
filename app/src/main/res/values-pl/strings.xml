@@ -55,8 +55,6 @@
     <string name="hero_writer">Scenarzysta: %1$s</string>
     <string name="hero_play">Odtwórz</string>
     <string name="hero_play_episode">Odtwórz S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Dodaj do biblioteki</string>
-    <string name="hero_remove_from_library">Usuń z biblioteki</string>
     <string name="hero_mark_watched">Oznacz jako obejrzane</string>
     <string name="hero_mark_unwatched">Oznacz jako nieobejrzane</string>
 
@@ -76,9 +74,6 @@
     <string name="episodes_season_actions">Akcje sezonu</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">Dodano do biblioteki</string>
-    <string name="cd_in_library">W bibliotece</string>
-    <string name="detail_removed_from_library">Usunięto z biblioteki</string>
     <string name="detail_episode_marked_watched">Odcinek oznaczony jako obejrzany</string>
     <string name="detail_episode_marked_unwatched">Odcinek oznaczony jako nieobejrzany</string>
     <string name="detail_movie_marked_watched">Oznaczono jako obejrzane</string>
@@ -436,7 +431,7 @@
     <string name="layout_show_unaired_next_up">Pokaż niewyemitowane odcinki</string>
     <string name="layout_show_unaired_next_up_sub">Uwzględnij nadchodzące odcinki w Kontynuuj oglądanie przed ich emisją.</string>
     <string name="layout_show_premieres_in_cw">Pokaż premiery w Kontynuuj oglądanie</string>
-    <string name="layout_show_premieres_in_cw_sub">Pokaż pierwszy odcinek nowych seriali z biblioteki w Kontynuuj oglądanie.</string>
+    <string name="layout_show_premieres_in_cw_sub">Pokaż pierwszy odcinek nowych seriali z list Watching i Planning na AniList w Kontynuuj oglądanie.</string>
     <string name="layout_cw_card_style_card">Karta</string>
     <string name="layout_cw_card_style_wide">Szeroka</string>
     <string name="layout_cw_card_style_poster">Plakat</string>
@@ -484,8 +479,8 @@
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Zawsze tło z logo dla poziomych plakatów</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignoruj poziomy plakat z dodatku i użyj tła z nakładką logo.</string>
-    <string name="layout_show_library_badge">Pokaż znacznik \"W bibliotece\"</string>
-    <string name="layout_show_library_badge_sub">Oznaczaj plakaty tytułów z biblioteki znacznikiem zakładki.</string>
+    <string name="layout_show_library_badge">Pokaż znacznik statusu AniList</string>
+    <string name="layout_show_library_badge_sub">Oznaczaj plakaty statusem tytułu na Twojej liście AniList.</string>
     <string name="layout_hero_description_auto_scroll">Automatyczne przewijanie opisów</string>
     <string name="layout_hero_description_auto_scroll_sub">Powoli przewijaj długie opisy na ekranie głównym zamiast je ucinać.</string>
     <string name="web_subtitle_font_title">Czcionki napisów</string>
@@ -551,7 +546,7 @@
     <string name="profile_saving">Zapisywanie…</string>
     <string name="profile_selection_options_title">Opcje profilu</string>
     <string name="profile_delete_confirm_title">Usunąć profil?</string>
-    <string name="profile_delete_confirm_subtitle">Spowoduje to trwałe usunięcie tego profilu i wszystkich jego danych, w tym biblioteki, historii oglądania i ustawień dodatków. Tej operacji nie można cofnąć.</string>
+    <string name="profile_delete_confirm_subtitle">Spowoduje to trwałe usunięcie tego profilu i wszystkich jego danych, w tym historii oglądania i ustawień dodatków. Tej operacji nie można cofnąć.</string>
     <string name="profile_delete_btn">Usuń profil</string>
 
     <!-- AddonManagerScreen -->
@@ -760,14 +755,13 @@
     <string name="search_voice_unavailable">Wyszukiwanie głosowe jest niedostępne na tym urządzeniu.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">Biblioteka</string>
     <string name="calendar_title">Kalendarz</string>
     <string name="calendar_today">Dziś</string>
     <string name="calendar_tomorrow">Jutro</string>
     <string name="calendar_yesterday">Wczoraj</string>
     <string name="calendar_updating">Aktualizowanie…</string>
     <string name="calendar_empty_title">Brak nadchodzących odcinków</string>
-    <string name="calendar_empty_subtitle">Tutaj pojawiają się nowe odcinki seriali z biblioteki i tych, które oglądasz</string>
+    <string name="calendar_empty_subtitle">Tutaj pojawiają się nowe odcinki seriali z list Watching i Planning na AniList</string>
     <string name="calendar_view_month">Miesiąc</string>
     <string name="calendar_view_agenda">Agenda</string>
     <string name="calendar_previous_month">Poprzedni miesiąc</string>
@@ -783,31 +777,9 @@
         <item quantity="many">%d odcinków</item>
         <item quantity="other">%d odcinka</item>
     </plurals>
-    <string name="library_filter_list">Lista</string>
     <string name="library_filter_type">Typ</string>
     <string name="library_filter_sort">Sortuj</string>
-    <string name="library_sort_added_desc">Dodane ↓</string>
-    <string name="library_sort_added_asc">Dodane ↑</string>
-    <string name="library_sort_title_asc">Tytuł A-Z</string>
-    <string name="library_sort_title_desc">Tytuł Z-A</string>
     <string name="cw_action_start_from_beginning">Zacznij od początku</string>
-    <string name="library_manage_lists">Zarządzaj listami</string>
-    <string name="library_no_lists">Brak osobistych list.</string>
-    <string name="library_list_create">Utwórz</string>
-    <string name="library_list_edit">Edytuj</string>
-    <string name="library_list_move_up">Przesuń w górę</string>
-    <string name="library_list_move_down">Przesuń w dół</string>
-    <string name="library_list_delete">Usuń</string>
-    <string name="library_list_close">Zamknij</string>
-    <string name="library_list_name_label">Nazwa</string>
-    <string name="library_list_description_label">Opis</string>
-    <string name="library_list_privacy">Prywatność</string>
-    <string name="library_delete_title">Usunąć tę listę?</string>
-    <string name="library_delete_confirm">Usuń</string>
-    <string name="library_source_local">LOKALNA</string>
-    <string name="library_type_all">Wszystkie</string>
-    <string name="library_empty_title">Brak elementów do wyświetlenia</string>
-    <string name="library_empty_local_hint">Zmień filtry lub zacznij zapisywać ulubione, aby zobaczyć je tutaj</string>
 
     <!-- AccountSettingsContent -->
 
@@ -878,7 +850,6 @@
     <string name="nav_home">Główna</string>
     <string name="nav_discover">Odkrywaj</string>
     <string name="nav_search">Szukaj</string>
-    <string name="nav_library">Biblioteka</string>
     <string name="nav_calendar">Kalendarz</string>
     <string name="nav_addons">Dodatki</string>
     <string name="nav_settings">Ustawienia</string>
@@ -904,8 +875,6 @@
     <string name="movie_status_rumored">Plotki</string>
     <string name="movie_status_in_production">W produkcji</string>
     <string name="movie_status_post_production">Postprodukcja</string>
-    <string name="watchlist_added">Dodano do listy</string>
-    <string name="watchlist_removed">Usunięto z listy</string>
     <string name="audio_mix_label">Wzmocnienie (PCM)</string>
     <string name="audio_mix_persist_on">Zachowaj między sesjami: WŁ</string>
     <string name="audio_mix_persist_off">Zachowaj między sesjami: WYŁ</string>
@@ -983,8 +952,8 @@
     <string name="addon_error_invalid_scheme">URL dodatku musi zaczynać się od http lub https</string>
     <string name="addon_install_success">Zainstalowano %1$s</string>
     <string name="addon_tracking_consent_title">Dodatek śledzący</string>
-    <string name="addon_tracking_consent_body">%1$s to dodatek śledzący. Nuvio będzie wysyłać do niego Twoją aktywność: co odtwarzasz, wstrzymujesz i zatrzymujesz wraz z pozycją odtwarzania, co dodajesz do biblioteki lub z niej usuwasz oraz co oznaczasz jako obejrzane lub nieobejrzane. Te dane opuszczają Nuvio i trafiają do twórcy dodatku oraz serwisu, z którym się łączy.</string>
-    <string name="addon_tracking_consent_checkbox">Zgadzam się na udostępnianie temu dodatkowi mojej aktywności oglądania i biblioteki</string>
+    <string name="addon_tracking_consent_body">%1$s to dodatek śledzący. Nuvio będzie wysyłać do niego Twoją aktywność: co odtwarzasz, wstrzymujesz i zatrzymujesz wraz z pozycją odtwarzania oraz co oznaczasz jako obejrzane lub nieobejrzane. Te dane opuszczają Nuvio i trafiają do twórcy dodatku oraz serwisu, z którym się łączy.</string>
+    <string name="addon_tracking_consent_checkbox">Zgadzam się na udostępnianie temu dodatkowi mojej aktywności oglądania</string>
     <string name="addon_tracking_consent_checked">Zaznaczone</string>
     <string name="addon_tracking_consent_unchecked">Niezaznaczone</string>
     <string name="addon_tracking_consent_cancel">Anuluj</string>
@@ -1009,21 +978,9 @@
     <string name="profile_pin_overlay_change_verify_kicker">Wymagana weryfikacja bezpieczeństwa.</string>
     <string name="profile_pin_overlay_remove_verify_kicker">Wymagana weryfikacja bezpieczeństwa.</string>
 
-    <string name="debug_section_library">Biblioteka</string>
-    <string name="debug_generate_library_title">Generuj elementy biblioteki</string>
-    <string name="debug_generate_library_subtitle">Dodaj losowe filmy/seriale do biblioteki w celach testowych</string>
-    <string name="debug_generate_library_placeholder">Liczba elementów</string>
-    <string name="debug_generate_library_button">Generuj</string>
-    <string name="debug_generating_library">Generowanie\u2026</string>
 
-    <string name="library_filter_genre">Gatunek</string>
-    <string name="library_filter_year">Rok</string>
     <string name="library_filter_watched">Obejrzane</string>
-    <string name="library_watched_filter_all">Wszystko</string>
-    <string name="library_watched_filter_watched">Obejrzane</string>
     <string name="library_watched_filter_unwatched">Nieobejrzane</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_syncing_library">Synchronizacja biblioteki\u2026</string>
 
     <string name="genre_action">Akcja</string>
     <string name="genre_action_adventure">Akcja i przygoda</string>
@@ -1092,8 +1049,6 @@
     <string name="cd_expand">Rozwiń %1$s</string>
     <string name="cd_collapse">Zwiń %1$s</string>
 
-    <string name="debug_generate_description">Element wygenerowany przez debug %1$s nr %2$d</string>
-    <string name="debug_generate_result_failed">Błąd: %1$s</string>
 
     <string name="discover_disabled_title">Odkrywaj jest wyłączone</string>
     <string name="discover_disabled_subtitle">Włącz Odkrywaj w wyszukiwarce w ustawieniach</string>
@@ -1104,10 +1059,6 @@
     <string name="home_error_no_addons">Brak zainstalowanych dodatków</string>
     <string name="home_error_no_catalog_addons">Brak zainstalowanych dodatków katalogowych</string>
 
-    <string name="library_list_create_dialog_title">Utwórz listę</string>
-    <string name="library_list_edit_dialog_title">Edytuj listę</string>
-    <string name="library_sync_btn">Synchronizuj</string>
-    <string name="library_syncing_btn">Synchronizowanie…</string>
 
     <string name="player_aspect_tunneling_unavailable">Niedostępne podczas tunelowanego odtwarzania</string>
     <string name="player_aspect_mode_slight_zoom">Lekkie powiększenie</string>
@@ -1465,7 +1416,6 @@
     <string name="collections_import_no_data">Brak danych do importu</string>
     <string name="collections_import_paste_json_required">Wklej JSON kolekcji, aby zaimportować</string>
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
-    <string name="debug_generate_library_result_added">Dodano %1$d elementów do biblioteki</string>
     <string name="error_unknown">Nieznany błąd</string>
     <string name="experience_mode_confirm_advanced_subtitle">Pokaże pełny panel ustawień, w tym zaawansowaną konfigurację, katalogi, kolekcje i opcje dostrajania.</string>
     <string name="experience_mode_confirm_advanced_title">Przełączyć na Zaawansowany?</string>
@@ -1479,13 +1429,6 @@
     <string name="experience_mode_switch_to_essential">Przełącz na Podstawowy</string>
     <string name="experience_mode_switch_to_essential_subtitle">Ukryj zaawansowane opcje bez zmiany zapisanych wartości.</string>
     <string name="folder_detail_not_found">Nie znaleziono folderu</string>
-    <string name="library_error_list_name_required">Nazwa listy jest wymagana</string>
-    <string name="library_watchlist">Lista do obejrzenia</string>
-    <string name="library_status_watching">Oglądane</string>
-    <string name="library_status_plan_to_watch">Do obejrzenia</string>
-    <string name="library_status_on_hold">Wstrzymane</string>
-    <string name="library_status_completed">Ukończone</string>
-    <string name="library_status_dropped">Porzucone</string>
     <string name="nav_movies">Filmy</string>
     <string name="nav_series">Seriale</string>
     <string name="playback_auto_skip_segments">Automatyczne pomijanie</string>
@@ -1588,7 +1531,6 @@
     <string name="collections_import_error_sources_array">Kolekcja \"%1$s\", folder \"%2$s\": \"sources\" musi być tablicą</string>
     <string name="detail_all_previous_seasons_watched">Wszystkie poprzednie sezony już obejrzane</string>
     <string name="detail_error_update_episode_watched_failed">Nie udało się zaktualizować statusu obejrzenia odcinka</string>
-    <string name="detail_error_update_library_failed">Nie udało się zaktualizować biblioteki</string>
     <string name="detail_error_update_watched_failed">Nie udało się zaktualizować statusu obejrzenia</string>
     <string name="episodes_mark_previous_seasons_watched">Oznacz poprzednie sezony jako obejrzane</string>
     <string name="essential_addon_continue_for_now">Kontynuuj na razie</string>
@@ -1633,22 +1575,6 @@
     <string name="layout_discover_location_in_search_desc">Odkrywaj pojawia się w zakładce Szukaj.</string>
     <string name="layout_discover_location_in_sidebar">Pokaż w panelu bocznym</string>
     <string name="layout_discover_location_in_sidebar_desc">Odkrywaj ma własny element w panelu bocznym.</string>
-    <string name="library_error_delete_list_failed">Nie udało się usunąć listy</string>
-    <string name="library_error_invalid_list">Nieprawidłowa lista</string>
-    <string name="library_error_refresh_failed">Nie udało się odświeżyć biblioteki</string>
-    <string name="library_error_reorder_lists_failed">Nie udało się zmienić kolejności list</string>
-    <string name="library_error_save_list_failed">Nie udało się zapisać listy</string>
-    <string name="library_error_sort_failed">Nie udało się załadować kolejności sortowania. Wyświetlanie w kolejności dostawcy.</string>
-    <string name="library_list_created">Lista utworzona</string>
-    <string name="library_list_deleted">Lista usunięta</string>
-    <string name="library_list_fallback_title">Lista</string>
-    <string name="library_list_order_updated">Kolejność list zaktualizowana</string>
-    <string name="library_list_updated">Lista zaktualizowana</string>
-    <string name="library_privacy_friends">Znajomi</string>
-    <string name="library_privacy_link">Link</string>
-    <string name="library_privacy_private">Prywatna</string>
-    <string name="library_privacy_public">Publiczna</string>
-    <string name="library_synced">Biblioteka zsynchronizowana</string>
     <string name="licenses_attributions_exoplayer_body">Używany jako silnik odtwarzania Android. Licencjonowany na licencji Apache, wersja 2.0.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_introdb_body">Nuvio korzysta z API IntroDB do znaczników czasu intro, podsumowań, napisów końcowych i podglądów dostarczanych przez społeczność. Nuvio nie jest powiązane z IntroDB.</string>
@@ -1734,8 +1660,6 @@
     <!-- Debrid -->
     <string name="addons_badge_disabled">Wyłączony</string>
     <string name="debrid_disconnect">Rozłącz</string>
-    <string name="library_source_cloud">Chmura</string>
-    <string name="library_source_saved">Zapisane</string>
 
     <string name="audio_dv5_to_dv81_title">Konwertuj DV5 na DV8.1</string>
     <string name="audio_dv5_to_dv81_sub">Sygnalizuj strumienie Profile 5 jako Profile 8.1 dla wyjścia kompatybilnego z HDR10. Pomaga na urządzeniach bez natywnego dekodera DV5.</string>
@@ -2089,23 +2013,14 @@
 
     <!-- Missing translations added -->
     <string name="action_back">Wstecz</string>
-    <string name="action_remove_anyway">Usuń mimo to</string>
     <string name="cd_clear_search">Wyczyść wyszukiwanie</string>
     <string name="error_open_browser_failed">Nie udało się otworzyć przeglądarki</string>
-    <string name="library_sort_provider_order">Kolejność dostawcy</string>
     <string name="settings_tracking_title">Śledzenie</string>
     <string name="tracking_accounts_title">Konta</string>
     <string name="tracking_accounts_subtitle">Połącz i zarządzaj usługami śledzenia</string>
     <string name="tracking_connecting_provider">Rozpoczynanie połączenia z %1$s…</string>
     <string name="tracking_finish_connection">Zakończ zatwierdzanie połączenia</string>
-    <string name="tracking_library_source_dialog_subtitle">Wybierz usługę, z której Nuvio czyta Bibliotekę. Scrobblowanie odtwarzania działa dla każdej połączonej usługi.</string>
-    <string name="tracking_removal_impact_history">historia oglądania</string>
-    <string name="tracking_removal_impact_history_rating">historia oglądania i ocena</string>
-    <string name="tracking_removal_impact_rating">ocena</string>
-    <string name="tracking_removal_message">Uswając \"%1$s\" z %2$s, \"%3$s\" także zostanie wyczyszczona. Tego nie można cofnąć.</string>
-    <string name="tracking_removal_title">Usunąć z %1$s?</string>
     <string name="tracking_sources_title">Źródła</string>
-    <string name="tracking_sources_subtitle">Wybierz skąd Nuvio czyta bibliotekę i postęp oglądania. Scrobblowanie odtwarzania działa dla każdej połączonej usługi.</string>
     <string name="tracking_status_connected">Połączono</string>
     <string name="tracking_status_connecting">Łączenie</string>
     <string name="tracking_status_disconnected">Nie połączono</string>
@@ -2179,9 +2094,9 @@
     <string name="profile_copy_settings_created_success">Profil utworzony z ustawieniami z %1$s.</string>
     <string name="profile_copy_settings_credentials_off">Klucze API: Nie kopiuj</string>
     <string name="profile_copy_settings_credentials_on">Klucze API: Kopiuj brakujące klucze</string>
-    <string name="profile_copy_settings_details">Istniejące klucze API zostają zachowane. OAuth, dodatki, wtyczki, układ ekranu głównego, PIN, historia, biblioteka, pobrane i ustawienia urządzenia pozostają niezmienione.</string>
+    <string name="profile_copy_settings_details">Istniejące klucze API zostają zachowane. OAuth, dodatki, wtyczki, układ ekranu głównego, PIN, historia, pobrane i ustawienia urządzenia pozostają niezmienione.</string>
     <string name="profile_copy_settings_error">Nie udało się skopiować ustawień. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, dodatki, wtyczki, układ ekranu głównego, PIN, historia, biblioteka, pobrane i ustawienia urządzenia pozostają niezmienione.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, dodatki, wtyczki, układ ekranu głównego, PIN, historia, pobrane i ustawienia urządzenia pozostają niezmienione.</string>
     <string name="profile_copy_settings_from">Kopiuj z</string>
     <string name="profile_copy_settings_label">Kopiuj ustawienia</string>
     <string name="profile_copy_settings_primary_source">%1$s (Główny)</string>
@@ -2254,8 +2169,6 @@
 
     <string name="layout_detail_group_episodes">Odcinki</string>
     <string name="layout_detail_group_metadata">Metadane</string>
-    <string name="library_sort_released_asc">Premiera ↑</string>
-    <string name="library_sort_released_desc">Premiera ↓</string>
 
 
     <string name="playback_exo_chapters_title">Pokaż rozdziały</string>

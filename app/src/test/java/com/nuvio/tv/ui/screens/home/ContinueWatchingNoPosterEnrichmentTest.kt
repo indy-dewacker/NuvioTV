@@ -145,7 +145,7 @@ class ContinueWatchingNoPosterEnrichmentTest {
         }
         val calendarRepository = mockk<CalendarRepository>(relaxed = true) {
             every { premieres } returns flowOf(emptyList())
-            every { premiereRefreshIds } returns flowOf(emptySet())
+            every { premiereAccounts } returns flowOf()
         }
         val viewModel = HomeViewModel(
             episodeShuffleStore = episodeShuffleStore,
@@ -155,7 +155,7 @@ class ContinueWatchingNoPosterEnrichmentTest {
             addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
-            libraryRepository = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true),
             metaRepository = mockk(relaxed = true),
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,

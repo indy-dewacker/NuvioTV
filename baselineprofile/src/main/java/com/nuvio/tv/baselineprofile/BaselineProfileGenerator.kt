@@ -71,10 +71,10 @@ class BaselineProfileGenerator {
         collectJourney(Journey.PLAYER)
     }
 
-    /** Drawer walk over the library and the settings screens. */
+    /** Drawer walk over the settings screens. */
     @Test
-    fun generateSettingsLibrary() {
-        collectJourney(Journey.SETTINGS_LIBRARY)
+    fun generateSettings() {
+        collectJourney(Journey.SETTINGS)
     }
 
     /**

@@ -1,5 +1,7 @@
 package com.nuvio.tv.data.anilist
 
+import kotlinx.serialization.Serializable
+
 enum class AniListStatus {
     CURRENT,
     PLANNING,
@@ -29,7 +31,13 @@ data class AniListEntry(
     val updatedAtEpochSec: Long?,
     /** The list entry's own id, which a delete needs; null when AniList did not send it. */
     val listEntryId: Long? = null,
-    val hasStartDate: Boolean = false
+    val hasStartDate: Boolean = false,
+    val hasScore: Boolean = false,
+    val hasCompletionDate: Boolean = false,
+    /** How often the title was rewatched to the end; read fresh for each write, so never cached. */
+    val repeat: Int = 0,
+    /** A list cached by an older app version: score and dates are not known until the next refresh. */
+    val detailsUnknown: Boolean = false
 )
 
 data class AniListMedia(
@@ -40,16 +48,23 @@ data class AniListMedia(
     val listEntry: AniListEntry?
 )
 
+@Serializable
 data class AniListAiringEpisode(val episode: Int, val airingAtEpochSec: Long)
 
 /** A Watching or Planning title with its not-yet-aired episodes. */
+@Serializable
 data class AniListAiringShow(
     val id: Long,
     val idMal: Long?,
     val title: String,
     val poster: String?,
     val banner: String?,
-    val episodes: List<AniListAiringEpisode>
+    val episodes: List<AniListAiringEpisode>,
+    val status: AniListStatus = AniListStatus.CURRENT,
+    val progress: Int = 0,
+    val format: String? = null,
+    /** When episode 1 airs or aired; null when AniList does not say. */
+    val firstEpisodeAiringAtEpochSec: Long? = null
 )
 
 sealed class AniListApiException(message: String, cause: Throwable? = null) : Exception(message, cause) {

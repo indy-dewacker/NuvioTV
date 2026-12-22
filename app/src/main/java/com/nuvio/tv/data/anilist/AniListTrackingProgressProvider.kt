@@ -5,6 +5,8 @@ import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.domain.model.WatchProgress
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -19,6 +21,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -47,6 +50,15 @@ class AniListTrackingProgressProvider(
 
     private val cache = MutableStateFlow<Cache?>(null)
     private val optimistic = MutableStateFlow<Map<String, AniListWatchEntry>>(emptyMap())
+
+    /**
+     * Bookmark picks and queued writes, shown over the list until a read that started after AniList
+     * decided on them. Each carries its AniList account, so it never shows for another one.
+     */
+    private val held = MutableStateFlow<List<AniListQueuedWrite>>(emptyList())
+
+    /** Picks handed to the queue that it may not list as pending yet. */
+    private val submitting: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val cacheMutex = Mutex()
     private val refreshMutex = Mutex()
     private var inFlight: Deferred<Unit>? = null
@@ -57,14 +69,28 @@ class AniListTrackingProgressProvider(
             combine(activeProfileId, auth.state) { profileId, _ -> profileId }
                 .collectLatest { profileId -> followScope(profileId) }
         }
+        scope.launch {
+            var previous = emptyList<AniListQueuedWrite>()
+            writeQueue.pendingWrites.collect { pending ->
+                val replaced = replacedUnsent(previous, pending)
+                previous = pending
+                val replacedEntries = replaced.mapTo(hashSetOf()) { it.entry }
+                held.update { current ->
+                    current.filterNot { write ->
+                        write in replaced ||
+                            (write.isPick && write.submissionId !in submitting && write.entry in replacedEntries)
+                    }.mergedWith(pending)
+                }
+            }
+        }
     }
 
     override val isAuthenticated: Flow<Boolean> =
         auth.state.map { state -> state is AniListAuthState.Connected }.distinctUntilChanged()
 
     private val projection: Flow<AniListProgressProjection> =
-        combine(cache, optimistic, activeProfileId) { cached, overrides, profileId ->
-            projectionOf(cached?.takeIf { it.profileId == profileId }, overrides)
+        combine(cache, optimistic, held, activeProfileId, auth.state) { cached, overrides, writes, profileId, state ->
+            projectionOf(cached?.takeIf { it.profileId == profileId }, overrides, writes, state)
         }
 
     override val remoteProgressLoaded: Flow<Boolean> =
@@ -79,6 +105,8 @@ class AniListTrackingProgressProvider(
     /** The list status per catalog item; empty until a list is cached, and it never blocks. */
     val listStatusLookup: Flow<ListStatusLookup> = projection.map { it.listStatusLookup }.loadOnStart()
 
+    override val rewatchingSeriesIds: Flow<Set<String>> = projection.map { it.rewatchingSeriesIds }.loadOnStart()
+
     override val watchedMovieIds: Flow<Set<String>> = projection.map { it.watchedMovieIds }.loadOnStart()
 
     override fun episodeProgress(contentId: String): Flow<Map<Pair<Int, Int>, WatchProgress>> =
@@ -89,6 +117,56 @@ class AniListTrackingProgressProvider(
     /** AniList counts episodes per entry from 1, so only the episode number is compared with the progress. */
     override fun isWatched(contentId: String, videoId: String?, season: Int?, episode: Int?): Flow<Boolean> =
         projection.map { it.isWatched(contentId, episode) }.loadOnStart()
+
+    /** The list entry of [contentId] as it shows now, or null when it is not on the list. */
+    internal fun listEntry(contentId: String): Flow<AniListWatchEntry?> =
+        projection.map { it.entry(contentId) }.loadOnStart()
+
+    /** Shows [event], picked for [contentId], at once; [pickSubmitted] follows when the queue has it. */
+    internal fun showPick(userId: Long, contentId: String, event: AniListWriteEvent): AniListQueuedWrite? {
+        val key = keyOf(contentId) ?: return null
+        val pick = AniListQueuedWrite(key, userId, event, PICK_ID_PREFIX + UUID.randomUUID())
+        submitting += pick.submissionId
+        held.update { it + pick }
+        // An episode marked just before sits above the held writes, so the pick goes on top of it too.
+        optimistic.update { overrides ->
+            val marked = overrides[key]?.let { aniListEntryAfter(it, key, event) }
+            if (marked == null) overrides else overrides + (key to marked)
+        }
+        return pick
+    }
+
+    /**
+     * The queue has [pick] now. While it lists a write for that entry, the queue's copy is the one
+     * shown, as the pick may have been replaced unsent. Otherwise AniList decided and the pick stays.
+     */
+    internal suspend fun pickSubmitted(pick: AniListQueuedWrite) {
+        submitting -= pick.submissionId
+        val queued = writeQueue.pendingWrites.first().filter { it.entry == pick.entry }
+        if (queued.isNotEmpty()) held.update { current -> (current - pick).mergedWith(queued) }
+    }
+
+    /** Writes that left the queue because a newer one for their entry took their place. */
+    private fun replacedUnsent(
+        previous: List<AniListQueuedWrite>,
+        pending: List<AniListQueuedWrite>
+    ): Set<AniListQueuedWrite> {
+        val previousIds = previous.mapTo(hashSetOf(), AniListQueuedWrite::submissionId)
+        val pendingIds = pending.mapTo(hashSetOf(), AniListQueuedWrite::submissionId)
+        val added = pending.filterNot { it.submissionId in previousIds }.mapTo(hashSetOf()) { it.entry }
+        return previous.filterTo(hashSetOf()) { it.submissionId !in pendingIds && it.entry in added }
+    }
+
+    private fun List<AniListQueuedWrite>.mergedWith(queued: List<AniListQueuedWrite>): List<AniListQueuedWrite> {
+        val ids = queued.mapTo(hashSetOf(), AniListQueuedWrite::submissionId)
+        return filterNot { it.submissionId in ids } + queued
+    }
+
+    private val AniListQueuedWrite.entry: Pair<Long, String>
+        get() = userId to entryKey
+
+    private val AniListQueuedWrite.isPick: Boolean
+        get() = submissionId.startsWith(PICK_ID_PREFIX)
 
     override suspend fun watchedShowEpisodes(): Map<String, Set<Pair<Int, Int>>> {
         refresh(TrackingRefreshIntent.AUTOMATIC)
@@ -113,17 +191,8 @@ class AniListTrackingProgressProvider(
         optimistic.value = optimistic.value.let { overrides ->
             val base = overrides[key] ?: currentProjection().entry(key)
             val episode = progress.episode
-            val next = when {
-                episode != null -> (base ?: emptyEntry(key, isMovie = false)).let { entry ->
-                    entry.copy(
-                        progress = maxOf(entry.progress, episode),
-                        status = if (entry.status == AniListStatus.COMPLETED) entry.status else AniListStatus.CURRENT
-                    )
-                }
-                else -> (base ?: emptyEntry(key, isMovie = progress.contentType == "movie"))
-                    .copy(status = AniListStatus.COMPLETED)
-            }
-            overrides + (key to next)
+            val isMovie = episode == null && progress.contentType == "movie"
+            overrides + (key to (base ?: emptyWatchEntry(key, isMovie)).afterWatched(episode))
         }
     }
 
@@ -132,15 +201,7 @@ class AniListTrackingProgressProvider(
         val key = keyOf(contentId) ?: return
         optimistic.value = optimistic.value.let { overrides ->
             val base = overrides[key] ?: currentProjection().entry(key) ?: return
-            val next = if (episode != null) {
-                base.copy(
-                    progress = minOf(base.watchedCount, episode - 1).coerceAtLeast(0),
-                    status = if (base.status == AniListStatus.COMPLETED) AniListStatus.CURRENT else base.status
-                )
-            } else {
-                base.copy(progress = 0, status = AniListStatus.CURRENT)
-            }
-            overrides + (key to next)
+            overrides + (key to base.afterUnmarked(episode))
         }
     }
 
@@ -164,6 +225,11 @@ class AniListTrackingProgressProvider(
             // The queue keeps what it could not send; the read goes ahead.
         }
         val authScope = auth.authScope(profileId) ?: return
+        // What AniList has decided on before the read is in the list this read returns.
+        val pendingIds = writeQueue.pendingWrites.first().mapTo(hashSetOf(), AniListQueuedWrite::submissionId)
+        val settled = held.value.filter {
+            it.userId == authScope.userId && it.submissionId !in pendingIds && it.submissionId !in submitting
+        }.toSet()
         val entries = try {
             api.animeListCollection(authScope.accessToken, authScope.userId)
         } catch (cancellation: CancellationException) {
@@ -189,6 +255,7 @@ class AniListTrackingProgressProvider(
             }
             cache.value = Cache(profileId, authScope.userId, entries)
             optimistic.value = emptyMap()
+            held.update { current -> current.filterNot { it in settled } }
             refreshMark = RefreshMark(profileId, authScope.userId, now() + AUTOMATIC_INTERVAL_MS)
         }
     }
@@ -201,11 +268,7 @@ class AniListTrackingProgressProvider(
 
     /** Restores the active profile's disk copy for its AniList account, and drops it on disconnect. */
     private suspend fun followScope(profileId: Int) = cacheMutex.withLock {
-        val userId = when (val state = auth.state(profileId).first()) {
-            is AniListAuthState.Connected -> state.userId
-            is AniListAuthState.NeedsReconnection -> state.userId
-            AniListAuthState.Disconnected -> null
-        }
+        val userId = auth.state(profileId).first().userId
         val current = cache.value
         if (current != null && current.profileId == profileId && current.userId == userId) return@withLock
         cache.value = null
@@ -218,25 +281,31 @@ class AniListTrackingProgressProvider(
         if (activeProfileId.value == profileId) cache.value = Cache(profileId, userId, restored.entries)
     }
 
-    private fun currentProjection(): AniListProgressProjection =
-        projectionOf(cache.value?.takeIf { it.profileId == activeProfileId.value }, optimistic.value)
-
-    private fun projectionOf(cached: Cache?, overrides: Map<String, AniListWatchEntry>): AniListProgressProjection =
-        AniListProgressProjection(cached?.entries.orEmpty(), overrides)
-
-    private fun keyOf(contentId: String): String? =
-        currentProjection().entry(contentId)?.key ?: AniListProgressProjection.keyOf(contentId)
-
-    private fun emptyEntry(key: String, isMovie: Boolean) = AniListWatchEntry(
-        key = key,
-        mediaId = null,
-        idMal = null,
-        status = AniListStatus.CURRENT,
-        progress = 0,
-        episodes = null,
-        isMovie = isMovie,
-        updatedAtEpochSec = null
+    private fun currentProjection(): AniListProgressProjection = projectionOf(
+        cache.value?.takeIf { it.profileId == activeProfileId.value },
+        optimistic.value,
+        held.value,
+        auth.state.value
     )
+
+    private fun projectionOf(
+        cached: Cache?,
+        overrides: Map<String, AniListWatchEntry>,
+        writes: List<AniListQueuedWrite>,
+        state: AniListAuthState
+    ): AniListProgressProjection {
+        val userId = state.userId
+        return AniListProgressProjection(cached?.entries.orEmpty(), overrides, writes.filter { it.userId == userId })
+    }
+
+    private val AniListAuthState.userId: Long?
+        get() = when (this) {
+            is AniListAuthState.Connected -> userId
+            is AniListAuthState.NeedsReconnection -> userId
+            AniListAuthState.Disconnected -> null
+        }
+
+    private fun keyOf(contentId: String): String? = currentProjection().keyFor(contentId)
 
     private fun <T> Flow<T>.loadOnStart(): Flow<T> = onStart {
         scope.launch { refresh(TrackingRefreshIntent.AUTOMATIC) }
@@ -245,5 +314,6 @@ class AniListTrackingProgressProvider(
     companion object {
         const val AUTOMATIC_INTERVAL_MS = 15L * 60 * 1_000
         const val ERROR_RETRY_MS = 60_000L
+        private const val PICK_ID_PREFIX = "pick:"
     }
 }

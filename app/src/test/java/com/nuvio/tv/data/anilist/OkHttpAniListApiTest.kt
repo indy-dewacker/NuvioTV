@@ -98,6 +98,29 @@ class OkHttpAniListApiTest {
     }
 
     @Test
+    fun `mediaWithListEntry asks for and maps the score and the completion date`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"Media":{"id":21,"idMal":21,"episodes":12,"format":"TV",
+                   "mediaListEntry":{"status":"COMPLETED","progress":12,"score":7.5,"completedAt":{"year":2025}}}}}"""
+            )
+        )
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"Media":{"id":21,"idMal":21,"episodes":12,"format":"TV",
+                   "mediaListEntry":{"status":"PLANNING","progress":0,"score":0,"completedAt":{"year":null}}}}}"""
+            )
+        )
+
+        val scored = api.mediaWithListEntry("tok", AniListMediaKey.Mal(21))?.listEntry
+        val bare = api.mediaWithListEntry("tok", AniListMediaKey.Mal(21))?.listEntry
+
+        assertEquals(true to true, scored?.hasScore to scored?.hasCompletionDate)
+        assertEquals(false to false, bare?.hasScore to bare?.hasCompletionDate)
+        assertTrue(server.takeRequest().jsonBody().query().contains("score startedAt { year } completedAt { year }"))
+    }
+
+    @Test
     fun `mediaWithListEntry returns null when AniList answers Not Found`() = runBlocking {
         server.enqueue(
             MockResponse().setResponseCode(404).setBody(
@@ -121,10 +144,28 @@ class OkHttpAniListApiTest {
 
         assertEquals(AniListEntry(5114, 5114, AniListStatus.CURRENT, 13, 64, "TV", 1700000100L), saved)
         val body = server.takeRequest().jsonBody()
-        assertTrue(body.query().contains("SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, startedAt: \$startedAt)"))
+        assertTrue(body.query().contains("SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, startedAt: \$startedAt, repeat: \$repeat)"))
         assertEquals("5114", body.variable("mediaId").content)
         assertEquals("13", body.variable("progress").content)
         assertEquals("CURRENT", body.variable("status").content)
+        assertTrue("repeat" !in body.getValue("variables").jsonObject)
+    }
+
+    @Test
+    fun `saveEntry sends the rewatch count and the entry's count is read back`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"SaveMediaListEntry":{"status":"COMPLETED","progress":12,"repeat":2,
+                   "media":{"id":21,"idMal":21,"episodes":12,"format":"TV"}}}}"""
+            )
+        )
+
+        val saved = api.saveEntry("tok", mediaId = 21, progress = 12, status = AniListStatus.COMPLETED, repeat = 2)
+
+        assertEquals(2, saved.repeat)
+        val body = server.takeRequest().jsonBody()
+        assertEquals("2", body.variable("repeat").content)
+        assertTrue(body.query().contains("completedAt { year } repeat"))
     }
 
     @Test
@@ -150,14 +191,19 @@ class OkHttpAniListApiTest {
     }
 
     @Test
-    fun `airingSchedule maps upcoming episodes and skips shows with none`() = runBlocking {
+    fun `airingSchedule maps list state, upcoming episodes and the first episode air time`() = runBlocking {
         server.enqueue(
             MockResponse().setBody(
                 """{"data":{"MediaListCollection":{"lists":[{"entries":[
-                  {"media":{"id":1,"idMal":10,"title":{"romaji":"Romaji","english":"English"},
+                  {"status":"CURRENT","progress":2,"media":{"id":1,"idMal":10,"format":"TV",
+                    "title":{"romaji":"Romaji","english":"English"},
                     "coverImage":{"extraLarge":"c"},"bannerImage":"b",
+                    "firstAiring":{"nodes":[{"episode":1,"airingAt":1700000000}]},
                     "airingSchedule":{"nodes":[{"episode":3,"airingAt":1800000000}]}}},
-                  {"media":{"id":2,"idMal":null,"title":{"romaji":"Done"},"airingSchedule":{"nodes":[]}}}
+                  {"status":"PLANNING","progress":0,"media":{"id":2,"idMal":null,"title":{"romaji":"Soon"},
+                    "airingSchedule":{"nodes":[{"episode":1,"airingAt":1800000000}]}}},
+                  {"status":"PLANNING","media":{"id":3,"title":{"romaji":"Unknown"},
+                    "firstAiring":{"nodes":[{"episode":14,"airingAt":1700000000}]},"airingSchedule":{"nodes":[]}}}
                 ]}]}}}"""
             )
         )
@@ -168,7 +214,18 @@ class OkHttpAniListApiTest {
             listOf(
                 AniListAiringShow(
                     id = 1, idMal = 10, title = "English", poster = "c", banner = "b",
-                    episodes = listOf(AniListAiringEpisode(3, 1800000000L))
+                    episodes = listOf(AniListAiringEpisode(3, 1800000000L)),
+                    status = AniListStatus.CURRENT, progress = 2, format = "TV",
+                    firstEpisodeAiringAtEpochSec = 1700000000L
+                ),
+                AniListAiringShow(
+                    id = 2, idMal = null, title = "Soon", poster = null, banner = null,
+                    episodes = listOf(AniListAiringEpisode(1, 1800000000L)),
+                    status = AniListStatus.PLANNING, firstEpisodeAiringAtEpochSec = 1800000000L
+                ),
+                AniListAiringShow(
+                    id = 3, idMal = null, title = "Unknown", poster = null, banner = null,
+                    episodes = emptyList(), status = AniListStatus.PLANNING
                 )
             ),
             shows

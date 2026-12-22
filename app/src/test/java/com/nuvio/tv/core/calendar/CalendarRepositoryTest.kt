@@ -3,17 +3,19 @@ package com.nuvio.tv.core.calendar
 import android.content.Context
 import com.nuvio.tv.core.player.PlayerSessionTracker
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.data.anilist.AniListAiringEpisode
+import com.nuvio.tv.data.anilist.AniListAiringShow
+import com.nuvio.tv.data.anilist.AniListStatus
 import com.nuvio.tv.data.local.CalendarStore
 import com.nuvio.tv.data.local.CalendarSnapshot
 import com.nuvio.tv.domain.model.CalendarEpisode
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.EpisodeSchedule
 import com.nuvio.tv.domain.model.EpisodeScheduleResult
-import com.nuvio.tv.domain.model.LibraryEntry
-import com.nuvio.tv.domain.repository.LibraryRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.delay
@@ -61,11 +63,11 @@ class CalendarRepositoryTest {
 
     @Test
     fun `first refresh fetches every series and saves them locally`() = runBlocking {
-        val repository = newRepository(libraryIds = (1..8).map { "tt$it" })
+        val repository = newRepository(watching = (1..8).map { "mal:$it" })
 
         refreshAndWait(repository, 1)
 
-        assertEquals((1..8).map { "tt$it" }.toSet(), fetched.toSet())
+        assertEquals((1..8).map { "mal:$it" }.toSet(), fetched.toSet())
         assertTrue(peakConcurrency.get() <= CALENDAR_FETCH_CONCURRENCY)
         assertEquals(8, repository.series.first().size)
         assertEquals(8, newStore().read("local_p1").series.size)
@@ -73,7 +75,7 @@ class CalendarRepositoryTest {
 
     @Test
     fun `a second refresh with nothing due makes no requests`() = runBlocking {
-        val repository = newRepository(libraryIds = listOf("tt1", "tt2"))
+        val repository = newRepository(watching = listOf("mal:1", "mal:2"))
         refreshAndWait(repository, 1)
         fetched.clear()
 
@@ -84,14 +86,14 @@ class CalendarRepositoryTest {
 
     @Test
     fun `expiring the calendar makes every series due again`() = runBlocking {
-        val repository = newRepository(libraryIds = listOf("tt1", "tt2"))
+        val repository = newRepository(watching = listOf("mal:1", "mal:2"))
         refreshAndWait(repository, 1)
         fetched.clear()
 
         repository.expireAll()
         refreshAndWait(repository, 2)
 
-        assertEquals(setOf("tt1", "tt2"), fetched.toSet())
+        assertEquals(setOf("mal:1", "mal:2"), fetched.toSet())
     }
 
     @Test
@@ -99,23 +101,23 @@ class CalendarRepositoryTest {
         val store = newStore()
         val now = System.currentTimeMillis()
         // A snapshot a signed-in session saved under its account key is left alone, not migrated.
-        store.write("user_p2", CalendarSnapshot(series = listOf(storedSeries("tt9", "From the account", now))))
-        store.write("local_p2", CalendarSnapshot(series = listOf(storedSeries("tt1", "Stored locally", now))))
-        val repository = newRepository(libraryIds = listOf("tt1", "tt2"), profileId = 2)
+        store.write("user_p2", CalendarSnapshot(series = listOf(storedSeries("mal:9", "From the account", now))))
+        store.write("local_p2", CalendarSnapshot(series = listOf(storedSeries("mal:1", "Stored locally", now))))
+        val repository = newRepository(watching = listOf("mal:1", "mal:2"), profileId = 2)
 
-        assertEquals("Stored locally", repository.series.first().single { it.contentId == "tt1" }.name)
+        assertEquals("Stored locally", repository.series.first().single { it.contentId == "mal:1" }.name)
 
         refreshAndWait(repository, 1)
 
-        assertEquals(listOf("tt2"), fetched.toList())
-        assertEquals(setOf("tt1", "tt2"), newStore().read("local_p2").series.map { it.contentId }.toSet())
-        assertEquals(listOf("tt9"), newStore().read("user_p2").series.map { it.contentId })
+        assertEquals(listOf("mal:2"), fetched.toList())
+        assertEquals(setOf("mal:1", "mal:2"), newStore().read("local_p2").series.map { it.contentId }.toSet())
+        assertEquals(listOf("mal:9"), newStore().read("user_p2").series.map { it.contentId })
         assertTrue(newStore().read("local_p1").series.isEmpty())
     }
 
     @Test
     fun `fetching waits while the player is open`() = runBlocking {
-        val repository = newRepository(libraryIds = listOf("tt1"))
+        val repository = newRepository(watching = listOf("mal:1"))
         val session = PlayerSessionTracker.open()
         try {
             repository.refresh()
@@ -126,7 +128,44 @@ class CalendarRepositoryTest {
         }
 
         withTimeout(5_000) { repository.completedRefreshes.first { it >= 1 } }
-        assertEquals(listOf("tt1"), fetched.toList())
+        assertEquals(listOf("mal:1"), fetched.toList())
+    }
+
+    @Test
+    fun `Watching and Planning titles show their upcoming episodes and nothing else does`() = runBlocking {
+        val watching = show("mal:1", AniListStatus.CURRENT)
+        val planning = show("mal:2", AniListStatus.PLANNING, upcoming = true)
+        val repository = newRepository(shows = listOf(watching, planning))
+        newStore().write("local_p1", CalendarSnapshot(series = listOf(storedSeries("tt7", "Watched yesterday", 0L))))
+        refreshAndWait(repository, 1)
+
+        val series = repository.series.first()
+
+        assertEquals(listOf("mal:1", "mal:2"), series.map { it.contentId })
+        assertEquals("Name mal:1", series.first().name)
+        assertEquals("mal:2:1:4", series.last().episodes.single().videoId)
+        assertEquals(listOf("mal:1"), fetched.toList())
+    }
+
+    @Test
+    fun `an empty AniList list leaves the calendar and premieres empty`() = runBlocking {
+        val repository = newRepository(shows = emptyList())
+        newStore().write("local_p1", CalendarSnapshot(series = listOf(storedSeries("tt7", "Old", 0L))))
+        refreshAndWait(repository, 1)
+
+        assertTrue(repository.series.first().isEmpty())
+        assertTrue(repository.premieres.first().isEmpty())
+    }
+
+    @Test
+    fun `reading premieres for 300 Planning titles sends no add-on request`() = runBlocking {
+        val shows = (1..300).map { show("mal:$it", AniListStatus.PLANNING, upcoming = true) }
+        val repository = newRepository(shows = shows)
+
+        repository.refreshPremieres()
+
+        assertEquals(300, repository.premieres.first().size)
+        coVerify(exactly = 0) { metaRepository.getEpisodeSchedule(any(), any()) }
     }
 
     private suspend fun refreshAndWait(repository: CalendarRepository, runs: Int) {
@@ -139,30 +178,38 @@ class CalendarRepositoryTest {
         return CalendarStore(context)
     }
 
-    private fun newRepository(libraryIds: List<String>, profileId: Int = 1): CalendarRepository {
+    private fun newRepository(
+        watching: List<String> = emptyList(),
+        profileId: Int = 1,
+        shows: List<AniListAiringShow> = watching.map { show(it, AniListStatus.CURRENT) }
+    ): CalendarRepository {
         val profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(profileId) }
-        val libraryRepository = mockk<LibraryRepository> {
-            every { libraryItems } returns flowOf(libraryIds.mapIndexed { index, id -> libraryEntry(id, index.toLong()) })
-        }
         val watchProgressRepository = mockk<WatchProgressRepository> {
             every { allProgress } returns flowOf(emptyList())
-            every { watchedItems } returns flowOf(emptyList())
-            every { observeNextUpSeeds() } returns flowOf(emptyList())
-            every { isDroppedShow(any()) } returns false
             coEvery { getWatchedShowEpisodes() } returns emptyMap()
             coEvery { getShowIdSiblings() } returns emptyMap()
+        }
+        val airing = mockk<AniListAiringCalendar>(relaxed = true) {
+            every { this@mockk.shows } returns flowOf(shows)
+            every { account } returns flowOf(null)
         }
         return CalendarRepository(
             store = newStore(),
             metaRepository = metaRepository,
             profileManager = profileManager,
-            libraryRepository = libraryRepository,
             watchProgressRepository = watchProgressRepository,
-            cwEnrichmentCache = mockk {
-                every { snapshotVersion } returns MutableStateFlow(0)
-                coEvery { getNextUpSnapshot() } returns emptyList()
-            },
-            aniListAiring = mockk(relaxed = true) { every { series } returns flowOf(emptyList()) }
+            aniListAiring = airing
+        )
+    }
+
+    private fun show(contentId: String, status: AniListStatus, upcoming: Boolean = false): AniListAiringShow {
+        val id = contentId.substringAfter(':').toLong()
+        val airingAt = Instant.now().plusSeconds(3 * 86_400L).epochSecond
+        return AniListAiringShow(
+            id, id, contentId, null, null,
+            episodes = if (upcoming) listOf(AniListAiringEpisode(4, airingAt)) else emptyList(),
+            status = status,
+            firstEpisodeAiringAtEpochSec = airingAt
         )
     }
 
@@ -176,18 +223,4 @@ class CalendarRepositoryTest {
     )
 
     private fun upcomingRelease(): String = Instant.now().plusSeconds(3 * 86_400L).toString()
-
-    private fun libraryEntry(id: String, listedAt: Long) = LibraryEntry(
-        id = id,
-        type = "series",
-        name = id,
-        poster = null,
-        background = null,
-        logo = null,
-        description = null,
-        releaseInfo = null,
-        genres = emptyList(),
-        addonBaseUrl = null,
-        listedAt = listedAt
-    )
 }

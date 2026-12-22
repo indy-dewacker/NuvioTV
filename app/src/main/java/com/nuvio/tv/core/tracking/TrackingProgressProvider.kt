@@ -15,6 +15,10 @@ interface TrackingProgressProvider {
     val nextUpSeeds: Flow<List<WatchProgress>>
     val watchedMovieIds: Flow<Set<String>>
 
+    /** Every id of each series being rewatched; such a series is not fully watched. */
+    val rewatchingSeriesIds: Flow<Set<String>>
+        get() = flowOf(emptySet())
+
     /**
      * The ids in [watchedMovieIds] that the provider itself reports or has accepted, without
      * optimistic entries it has not confirmed. A single item marked watched while this provider is

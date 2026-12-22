@@ -73,7 +73,7 @@ class HomeStoredServerKeyTest {
                 every { getCatalog(any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } returns emptyFlow()
             },
             watchProgressRepository = mockk(relaxed = true),
-            libraryRepository = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true),
             metaRepository = mockk(relaxed = true),
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true) {
@@ -87,7 +87,7 @@ class HomeStoredServerKeyTest {
             tvRecommendationManager = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
-                every { premiereRefreshIds } returns flowOf(emptySet())
+                every { premiereAccounts } returns flowOf()
             }
         )
         vm.startupGracePeriodActive = false

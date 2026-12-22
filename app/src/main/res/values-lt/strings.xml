@@ -73,8 +73,6 @@
     <string name="hero_writer">Scenaristas: %1$s</string>
     <string name="hero_play">Leisti</string>
     <string name="hero_play_episode">Leisti %1$d sez., %2$d ep.</string>
-    <string name="hero_add_to_library">Pridėti į biblioteką</string>
-    <string name="hero_remove_from_library">Pašalinti iš bibliotekos</string>
     <string name="hero_mark_watched">Pažymėti kaip žiūrėtą</string>
     <string name="hero_mark_unwatched">Pažymėti kaip nežiūrėtą</string>
 
@@ -94,8 +92,6 @@
     <string name="episodes_season_actions">Sezono veiksmai</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">Pridėta į biblioteką</string>
-    <string name="detail_removed_from_library">Pašalinta iš bibliotekos</string>
     <string name="detail_episode_marked_watched">Serija pažymėta kaip žiūrėta</string>
     <string name="detail_episode_marked_unwatched">Serija pažymėta kaip nežiūrėta</string>
     <string name="detail_movie_marked_watched">Pažymėta kaip žiūrėta</string>
@@ -574,29 +570,8 @@
     <string name="search_voice_unavailable">Balsinė paieška šiame įrenginyje neprieinama.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">Biblioteka</string>
-    <string name="library_filter_list">Sąrašas</string>
     <string name="library_filter_type">Tipas</string>
     <string name="library_filter_sort">Rūšiuoti</string>
-    <string name="library_sort_added_desc">Pridėta (nuo naujausių)</string>
-    <string name="library_sort_added_asc">Pridėta (nuo seniausių)</string>
-    <string name="library_sort_title_asc">Pavadinimas A-Z</string>
-    <string name="library_sort_title_desc">Pavadinimas Z-A</string>
-    <string name="library_manage_lists">Valdyti sąrašus</string>
-    <string name="library_no_lists">Asmeninių sąrašų dar nėra.</string>
-    <string name="library_list_create">Sukurti</string>
-    <string name="library_list_edit">Redaguoti</string>
-    <string name="library_list_move_up">Pakelti</string>
-    <string name="library_list_move_down">Nuleisti</string>
-    <string name="library_list_delete">Ištrinti</string>
-    <string name="library_list_close">Uždaryti</string>
-    <string name="library_list_name_label">Pavadinimas</string>
-    <string name="library_list_description_label">Aprašymas</string>
-    <string name="library_list_privacy">Privatumas</string>
-    <string name="library_delete_title">Ištrinti šį sąrašą?</string>
-    <string name="library_delete_confirm">Ištrinti</string>
-    <string name="library_source_local">VIETINĖ</string>
-    <string name="library_type_all">Visi</string>
 
     <!-- AccountSettingsContent -->
 
@@ -621,7 +596,7 @@
     <string name="profile_selection_primary_badge">Pagrindinis</string>
     <string name="profile_selection_options_title">Profilio parinktys</string>
     <string name="profile_delete_confirm_title">Ištrinti profilį?</string>
-    <string name="profile_delete_confirm_subtitle">Šis profilis ir visi jo duomenys, įskaitant biblioteką, žiūrėjimo istoriją ir priedų nustatymus, bus negrįžtamai ištrinti. Šio veiksmo atšaukti negalima.</string>
+    <string name="profile_delete_confirm_subtitle">Šis profilis ir visi jo duomenys, įskaitant žiūrėjimo istoriją ir priedų nustatymus, bus negrįžtamai ištrinti. Šio veiksmo atšaukti negalima.</string>
     <string name="profile_delete_btn">Ištrinti</string>
     <string name="profile_saving">Išsaugoma…</string>
 
@@ -672,13 +647,10 @@
     <string name="nav_home">Pagrindinis</string>
     <string name="nav_discover">Atrasti</string>
     <string name="nav_search">Paieška</string>
-    <string name="nav_library">Biblioteka</string>
     <string name="nav_addons">Priedai</string>
     <string name="nav_settings">Nustatymai</string>
     <string name="cd_expand_sidebar">Išskleisti šoninę juostą</string>
 
-    <string name="watchlist_added">Pridėta į žiūrėjimo sąrašą</string>
-    <string name="watchlist_removed">Pašalinta iš žiūrėjimo sąrašo</string>
     <string name="playback_player_auto">Automatiškai (Geriausia turiniui)</string>
     <string name="playback_player_auto_desc">ExoPlayer filmams ir serialams · MPV animė</string>
     <string name="tv_channel_continue_watching">Tęsti žiūrėjimą</string>
@@ -864,7 +836,6 @@
     <string name="tracking_accounts_title">Paskyros</string>
     <string name="tracking_accounts_subtitle">Prijungti ir tvarkyti stebėjimo paslaugas</string>
     <string name="tracking_sources_title">Šaltiniai</string>
-    <string name="tracking_sources_subtitle">Pasirinkite, iš kur „Nuvio“ gauna biblioteką ir žiūrėjimo progresą. Atkūrimas registruojamas visose prijungtose paslaugose.</string>
     <string name="tracking_status_connected">Prijungta</string>
     <string name="tracking_status_disconnected">Neprijungta</string>
     <string name="tracking_status_waiting">Laukiama patvirtinimo</string>
@@ -872,7 +843,6 @@
     <string name="tracking_finish_connection">Užbaikite ryšio patvirtinimą</string>
     <string name="tracking_connecting_provider">Pradedamas ryšys su %1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Pasirinkite paslaugą, iš kurios „Nuvio“ gauna duomenis atkūrimui tęsti ir „Tęsti žiūrėjimą“. Peržiūros registruojamos visose prijungtose paslaugose.</string>
-    <string name="tracking_library_source_dialog_subtitle">Pasirinkite paslaugą, iš kurios „Nuvio“ gauna biblioteką. Atkūrimas registruojamas visose prijungtose paslaugose.</string>
     <string name="settings_network">Tinklo sparta</string>
     <string name="settings_network_subtitle">Delsos ir atsisiuntimo diagnostika</string>
     <string name="settings_advanced">Išplėstiniai</string>
@@ -1252,12 +1222,6 @@
     <string name="debug_progress_indicator_large">Didelis</string>
     <string name="debug_buffer_logs_title">Įjungti BUFFER žurnalus</string>
     <string name="debug_buffer_logs_subtitle">Periodiškai įrašyti grotuvo buferio diagnostiką į logcat (pagal nutylėjimą išjungta)</string>
-    <string name="debug_section_library">Biblioteka</string>
-    <string name="debug_generate_library_title">Generuoti bibliotekos elementus</string>
-    <string name="debug_generate_library_subtitle">Pridėti atsitiktinius filmus ir serialus į biblioteką bandymui</string>
-    <string name="debug_generate_library_placeholder">Elementų skaičius</string>
-    <string name="debug_generate_library_button">Generuoti</string>
-    <string name="debug_generating_library">Generuojama\u2026</string>
     <string name="profile_edit_header">Redaguoti profilį</string>
     <string name="profile_editor_tab_avatar">Avataras</string>
     <string name="profile_editor_tab_background">Fonas</string>
@@ -1276,8 +1240,8 @@
     <string name="profile_copy_settings_apply">Taikyti</string>
     <string name="profile_copy_settings_credentials_off">API raktai: nekopijuoti</string>
     <string name="profile_copy_settings_credentials_on">API raktai: kopijuoti trūkstamus</string>
-    <string name="profile_copy_settings_details">Esami API raktai išsaugomi. OAuth, priedai, įskiepiai, pradžios ekrano išdėstymas, PIN, istorija, biblioteka, atsisiuntimai ir įrenginio nustatymai nesikeičia.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, priedai, įskiepiai, pradžios ekrano išdėstymas, PIN, istorija, biblioteka, atsisiuntimai ir įrenginio nustatymai nesikeičia.</string>
+    <string name="profile_copy_settings_details">Esami API raktai išsaugomi. OAuth, priedai, įskiepiai, pradžios ekrano išdėstymas, PIN, istorija, atsisiuntimai ir įrenginio nustatymai nesikeičia.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, priedai, įskiepiai, pradžios ekrano išdėstymas, PIN, istorija, atsisiuntimai ir įrenginio nustatymai nesikeičia.</string>
     <string name="profile_copy_settings_success">Nustatymai nukopijuoti iš profilio „%1$s“ į profilį „%2$s“.</string>
     <string name="profile_copy_settings_error">Nepavyko nukopijuoti nustatymų. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="profile_copy_settings_created_success">Profilis sukurtas naudojant profilio „%1$s“ nustatymus.</string>
@@ -1443,11 +1407,7 @@
     <string name="search_no_results_title">Rezultatų nėra</string>
     <string name="search_no_results_subtitle">Pabandykite ieškoti pagal kitus raktažodžius</string>
     <string name="search_error_no_catalogs">Įdiegtuose prieduose nerasta katalogų, kuriuose galima ieškoti</string>
-    <string name="library_filter_genre">Žanras</string>
-    <string name="library_filter_year">Metai</string>
     <string name="library_filter_watched">Peržiūrėta</string>
-    <string name="library_watched_filter_all">Visi</string>
-    <string name="library_watched_filter_watched">Peržiūrėta</string>
     <string name="library_watched_filter_unwatched">Neperžiūrėta</string>
     <string name="genre_action">Veiksmo</string>
     <string name="genre_adventure">Nuotykių</string>
@@ -1491,25 +1451,6 @@
     <string name="genre_sporting_event">Sporto renginys</string>
     <string name="genre_superhero">Superherojai</string>
     <string name="genre_suspense">Įtampos</string>
-    <string name="library_sort_provider_order">Teikėjo tvarka</string>
-    <string name="library_sort_released_desc">Išleidimo data ↓</string>
-    <string name="library_sort_released_asc">Išleidimo data ↑</string>
-    <string name="library_error_sort_failed">Nepavyko įkelti rūšiavimo tvarkos. Rodoma teikėjo tvarka.</string>
-    <string name="library_error_list_name_required">Būtinas sąrašo pavadinimas</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Išsaugota</string>
-    <string name="library_source_cloud">Debesis</string>
-    <string name="library_watchlist">Žiūrėjimo sąrašas</string>
-    <string name="library_status_watching">Žiūrima</string>
-    <string name="library_status_plan_to_watch">Planuojama žiūrėti</string>
-    <string name="library_status_on_hold">Atidėta</string>
-    <string name="library_status_completed">Baigta</string>
-    <string name="library_status_dropped">Nutraukta</string>
-    <string name="library_syncing_library">Sinchronizuojama biblioteka\u2026</string>
-    <string name="library_list_create_dialog_title">Sukurti sąrašą</string>
-    <string name="library_list_edit_dialog_title">Redaguoti sąrašą</string>
-    <string name="library_sync_btn">Sinchronizuoti</string>
-    <string name="library_syncing_btn">Sinchronizuojama\u2026</string>
 
     <!-- Account, sync, plugins, discovery and collections -->
     <string name="audio_dv_title">DV7 – HEVC pakaitalas</string>
@@ -1569,9 +1510,6 @@
     <string name="cd_donation_qr">Paramos QR kodas</string>
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
-    <string name="debug_generate_description">Derinimo metu sukurtas %1$s elementas Nr. %2$d</string>
-    <string name="debug_generate_result_failed">Nepavyko: %1$s</string>
-    <string name="debug_generate_library_result_added">Į biblioteką pridėta elementų: %1$d</string>
     <string name="collections_header">Kolekcijos</string>
     <string name="collections_delete_confirm_title">Ištrinti kolekciją?</string>
     <string name="collections_delete_confirm">Ištrinti</string>
@@ -1767,29 +1705,7 @@
     <string name="collections_import_error_source_invalid">Kolekcija \"%1$s\", aplankas \"%2$s\", šaltinis %3$d: netinkamas formatas</string>
     <string name="collections_import_error_source_required_fields">Kolekcija \"%1$s\", aplankas \"%2$s\", šaltinis %3$d: trūksta privalomų laukų</string>
     <string name="collections_import_error_json_parse">JSON analizės klaida: %1$s</string>
-    <string name="library_synced">Biblioteka sinchronizuota</string>
-    <string name="library_error_refresh_failed">Nepavyko atnaujinti bibliotekos</string>
-    <string name="library_list_created">Sąrašas sukurtas</string>
-    <string name="library_error_invalid_list">Netinkamas sąrašas</string>
-    <string name="library_list_updated">Sąrašas atnaujintas</string>
-    <string name="library_error_save_list_failed">Nepavyko išsaugoti sąrašo</string>
-    <string name="library_list_deleted">Sąrašas ištrintas</string>
-    <string name="library_error_delete_list_failed">Nepavyko ištrinti sąrašo</string>
-    <string name="library_list_order_updated">Sąrašų tvarka atnaujinta</string>
-    <string name="library_error_reorder_lists_failed">Nepavyko pakeisti sąrašų tvarkos</string>
-    <string name="library_list_fallback_title">Sąrašas</string>
-    <string name="library_privacy_private">Privatus</string>
-    <string name="library_privacy_link">Pagal nuorodą</string>
-    <string name="library_privacy_friends">Draugams</string>
-    <string name="library_privacy_public">Viešas</string>
     <string name="error_open_browser_failed">Nepavyko atidaryti naršyklės</string>
-    <string name="tracking_removal_title">Pašalinti iš %1$s?</string>
-    <string name="tracking_removal_message">Pašalinus „%1$s“ iš %2$s, ten taip pat bus ištrinta: %3$s. Šio veiksmo atšaukti negalima.</string>
-    <string name="tracking_removal_impact_history">peržiūrų istorija</string>
-    <string name="tracking_removal_impact_rating">įvertinimas</string>
-    <string name="tracking_removal_impact_history_rating">peržiūrų istorija ir įvertinimas</string>
-    <string name="action_remove_anyway">Vis tiek pašalinti</string>
-    <string name="detail_error_update_library_failed">Nepavyko atnaujinti bibliotekos</string>
     <string name="detail_error_update_watched_failed">Nepavyko atnaujinti peržiūros būsenos</string>
     <string name="detail_error_update_episode_watched_failed">Nepavyko atnaujinti epizodo peržiūros būsenos</string>
     <string name="search_error_load_addons_failed">Nepavyko įkelti priedų</string>

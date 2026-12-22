@@ -87,8 +87,6 @@
     <string name="hero_writer">Skribent: %1$s</string>
     <string name="hero_play">Spill av</string>
     <string name="hero_play_episode">Spill av S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Legg til i biblioteket</string>
-    <string name="hero_remove_from_library">Fjern fra biblioteket</string>
     <string name="hero_mark_watched">Merk som sett</string>
     <string name="hero_mark_unwatched">Merk som usett</string>
 
@@ -108,8 +106,6 @@
     <string name="episodes_season_actions">Sesonghandlinger</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">Lagt til i biblioteket</string>
-    <string name="detail_removed_from_library">Fjernet fra biblioteket</string>
     <string name="detail_episode_marked_watched">Episode markert som sett</string>
     <string name="detail_episode_marked_unwatched">Episode markert som usett</string>
     <string name="detail_movie_marked_watched">Merket som sett</string>
@@ -425,12 +421,6 @@
     <string name="debug_error_dialog_title">Avspillingsfeil</string>
     <string name="debug_error_dialog_subtitle">En feil oppstod under avspilling.\n\nFeil: Testsimulert feil - dette er ikke en virkelig feil. Kildereturnert HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Avvis</string>
-    <string name="debug_section_library">Bibliotek</string>
-    <string name="debug_generate_library_title">Generer bibliotekselementer</string>
-    <string name="debug_generate_library_subtitle">Legg tilfeldige filmer/serier til biblioteket for testing</string>
-    <string name="debug_generate_library_placeholder">Antall elementer</string>
-    <string name="debug_generate_library_button">Generer</string>
-    <string name="debug_generating_library">Genererer\u2026</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profiler</string>
@@ -639,29 +629,8 @@
     <string name="search_voice_unavailable">Røstsøk er utilgjengelig på denne enheten.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">Bibliotek</string>
-    <string name="library_filter_list">Liste</string>
     <string name="library_filter_type">Type</string>
     <string name="library_filter_sort">Sortering</string>
-    <string name="library_sort_added_desc">Lagt til ↓</string>
-    <string name="library_sort_added_asc">Lagt til ↑</string>
-    <string name="library_sort_title_asc">Tittel A-Å</string>
-    <string name="library_sort_title_desc">Tittel Å-A</string>
-    <string name="library_manage_lists">Administrer lister</string>
-    <string name="library_no_lists">Ingen personlige lister ennå.</string>
-    <string name="library_list_create">Opprett</string>
-    <string name="library_list_edit">Rediger</string>
-    <string name="library_list_move_up">Flytt opp</string>
-    <string name="library_list_move_down">Flytt ned</string>
-    <string name="library_list_delete">Slett</string>
-    <string name="library_list_close">Lukk</string>
-    <string name="library_list_name_label">Navn</string>
-    <string name="library_list_description_label">Beskrivelse</string>
-    <string name="library_list_privacy">Personvern</string>
-    <string name="library_delete_title">Slett denne listen?</string>
-    <string name="library_delete_confirm">Slett</string>
-    <string name="library_source_local">LOKAL</string>
-    <string name="library_type_all">Alle</string>
 
     <!-- AccountSettingsContent -->
 
@@ -686,7 +655,7 @@
     <string name="profile_selection_primary_badge">PRIMÆR</string>
     <string name="profile_selection_options_title">Profilalternativer</string>
     <string name="profile_delete_confirm_title">Slett profil?</string>
-    <string name="profile_delete_confirm_subtitle">Dette vil permanent slette denne profilen og alle dens data inkludert bibliotek, seehistorikk og tileggsinnstillinger. Dette kan ikke angres.</string>
+    <string name="profile_delete_confirm_subtitle">Dette vil permanent slette denne profilen og alle dens data inkludert seehistorikk og tileggsinnstillinger. Dette kan ikke angres.</string>
     <string name="profile_delete_btn">Slett profil</string>
     <string name="profile_saving">Lagrer\u2026</string>
 
@@ -737,13 +706,10 @@
     <string name="nav_home">Hjem</string>
     <string name="nav_discover">Oppdagelse</string>
     <string name="nav_search">Søk</string>
-    <string name="nav_library">Bibliotek</string>
     <string name="nav_addons">Tillegg</string>
     <string name="nav_settings">Innstillinger</string>
     <string name="cd_expand_sidebar">Utvid sidestolpe</string>
 
-    <string name="watchlist_added">Lagt til ønskelisten</string>
-    <string name="watchlist_removed">Fjernet fra ønskelisten</string>
     <string name="playback_player_auto">Automatisk (Best for innhold)</string>
     <string name="playback_player_auto_desc">ExoPlayer for filmer og serier · MPV for anime</string>
 </resources>

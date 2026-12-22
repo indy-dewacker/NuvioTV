@@ -179,8 +179,6 @@
     <string name="hero_writer">Autor: %1$s</string>
     <string name="hero_play">Abspielen</string>
     <string name="hero_play_episode">Spiel S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Zur Bibliothek hinzufügen</string>
-    <string name="hero_remove_from_library">Aus Bibliothek entfernen</string>
     <string name="hero_mark_watched">Als gesehen markieren</string>
     <string name="hero_mark_unwatched">Als nicht angesehen markieren</string>
 
@@ -201,8 +199,6 @@
     <string name="episodes_season_actions">Aktionen für Staffel</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">Zur Bibliothek hinzugefügt</string>
-    <string name="detail_removed_from_library">Aus Bibliothek entfernt</string>
     <string name="detail_episode_marked_watched">Episode als gesehen markiert</string>
     <string name="detail_episode_marked_unwatched">Episode als nicht angesehen markiert</string>
     <string name="detail_movie_marked_watched">Als gesehen markiert</string>
@@ -678,12 +674,6 @@
     <string name="debug_error_dialog_title">Wiedergabefehler</string>
     <string name="debug_error_dialog_subtitle">Während der Wiedergabe ist ein Fehler aufgetreten.\n\nFehler: Simulierter Testfehler – dies ist kein echter Fehler. Quelle hat HTTP 503 (Dienst nicht verfügbar) zurückgegeben.</string>
     <string name="debug_dismiss">Schließen</string>
-	<string name="debug_section_library">Bibliothek</string>
-    <string name="debug_generate_library_title">Generiere Bibliothek-Einträge</string>
-    <string name="debug_generate_library_subtitle">Fügt für Tests zufällige Filme und Serien der Bibliothek hinzu.</string>
-    <string name="debug_generate_library_placeholder">Anzahl Einträge</string>
-    <string name="debug_generate_library_button">Generieren</string>
-    <string name="debug_generating_library">Generiert\u2026</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profile</string>
@@ -983,12 +973,8 @@
     <string name="search_voice_unavailable">Die Sprachsuche ist auf diesem Gerät nicht verfügbar.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">Bibliothek</string>
-    <string name="library_filter_list">Liste</string>
     <string name="library_filter_type">Typ</string>
     <string name="library_filter_sort">Sortieren</string>
-    <string name="library_filter_genre">Genre</string>
-    <string name="library_filter_year">Jahr</string>
     <!-- Genre names (from TMDB movie + TV) -->
     <string name="genre_action">Action</string>
     <string name="genre_adventure">Abenteuer</string>
@@ -1018,29 +1004,6 @@
     <string name="genre_soap">Soap</string>
     <string name="genre_talk">Talk</string>
     <string name="genre_war_politics">Krieg &amp; Politik</string>
-    <string name="library_sort_added_desc">Hinzugefügt ↓</string>
-    <string name="library_sort_added_asc">Hinzugefügt ↑</string>
-    <string name="library_sort_title_asc">Titel A-Z</string>
-    <string name="library_sort_title_desc">Titel Z-A</string>
-    <string name="library_manage_lists">Listen verwalten</string>
-    <string name="library_no_lists">Noch keine persönlichen Listen.</string>
-    <string name="library_list_create">Erstellen</string>
-    <string name="library_list_edit">Bearbeiten</string>
-    <string name="library_list_move_up">Nach oben verschieben</string>
-    <string name="library_list_move_down">Nach unten verschieben</string>
-    <string name="library_list_delete">Löschen</string>
-    <string name="library_list_close">Schließen</string>
-    <string name="library_list_name_label">Name</string>
-    <string name="library_error_list_name_required">Listen-Name ist notwendig</string>
-    <string name="library_list_description_label">Beschreibung</string>
-    <string name="library_list_privacy">Datenschutz</string>
-    <string name="library_delete_title">Diese Liste löschen?</string>
-    <string name="library_delete_confirm">Löschen</string>
-    <string name="library_source_local">LOKAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_watchlist">Watchlist</string>
-    <string name="library_syncing_library">Synchronisiere Bibliothek\u2026</string>
-    <string name="library_type_all">Alle</string>
 
     <!-- AccountSettingsContent -->
 
@@ -1065,7 +1028,7 @@
     <string name="profile_selection_primary_badge">PRIMÄR</string>
     <string name="profile_selection_options_title">Profiloptionen</string>
     <string name="profile_delete_confirm_title">Profil löschen?</string>
-    <string name="profile_delete_confirm_subtitle">Dadurch werden dieses Profil und alle zugehörigen Daten, einschließlich Bibliothek, Verlauf und Add-on-Einstellungen, dauerhaft gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
+    <string name="profile_delete_confirm_subtitle">Dadurch werden dieses Profil und alle zugehörigen Daten, einschließlich Verlauf und Add-on-Einstellungen, dauerhaft gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
     <string name="profile_delete_btn">Profil löschen</string>
     <string name="profile_saving">Speichern\u2026</string>
 
@@ -1116,7 +1079,6 @@
     <string name="nav_home">Startseite</string>
     <string name="nav_discover">Entdecken</string>
     <string name="nav_search">Suchen</string>
-    <string name="nav_library">Bibliothek</string>
     <string name="nav_addons">Addons</string>
     <string name="nav_movies">Filme</string>
     <string name="nav_series">Serien</string>
@@ -1124,8 +1086,6 @@
     <string name="action_select">Auswählen</string>
     <string name="cd_expand_sidebar">Seitenleiste erweitern</string>
 
-    <string name="watchlist_added">Zur Beobachtungsliste hinzugefügt</string>
-    <string name="watchlist_removed">Aus Beobachtungsliste entfernt</string>
 
     <!-- Account Screen -->
 
@@ -1138,10 +1098,6 @@
     <string name="discover_disabled_subtitle">Schalte Entdecken in den Layout-Einstellungen ein</string>
 
     <!-- Library -->
-    <string name="library_list_create_dialog_title">Liste erstellen</string>
-    <string name="library_list_edit_dialog_title">Liste bearbeiten</string>
-    <string name="library_sync_btn">Synchronisieren</string>
-    <string name="library_syncing_btn">Synchronisiere\u2026</string>
 
     <!-- Error messages (shared) -->
     <string name="error_network_required">Mit Wi-Fi oder Ethernet verbinden um diese Funktion nutzen zu können</string>
@@ -1212,9 +1168,6 @@
     <string name="cd_collapse">Collapse %1$s</string>
 
     <!-- Debug -->
-    <string name="debug_generate_description">Debug-generated %1$s item #%2$d</string>
-    <string name="debug_generate_result_failed">Failed: %1$s</string>
-    <string name="debug_generate_library_result_added">Added %1$d items to library</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Collections</string>
@@ -1428,25 +1381,9 @@
     <string name="collections_import_error_json_parse">JSON parse error: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Bibliothek synchronisiert</string>
-    <string name="library_error_refresh_failed">Bibliothek-Synchronisierung fehlgeschlagen</string>
-    <string name="library_list_created">Liste erstellt</string>
-    <string name="library_error_invalid_list">Liste ungültig</string>
-    <string name="library_list_updated">Liste aktualisiert</string>
-    <string name="library_error_save_list_failed">Liste konnte nicht gespeichert werden</string>
-    <string name="library_list_deleted">Liste gelöscht</string>
-    <string name="library_error_delete_list_failed">Löschen der Liste fehlgeschlagen</string>
-    <string name="library_list_order_updated">Listen-Reihenfolge aktualisiert</string>
-    <string name="library_error_reorder_lists_failed">Listen-Anordnung fehlgeschlagen</string>
-    <string name="library_list_fallback_title">Liste</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privat</string>
-    <string name="library_privacy_link">Link</string>
-    <string name="library_privacy_friends">Freunde</string>
-    <string name="library_privacy_public">Öffentlich</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Failed to update library</string>
     <string name="detail_error_update_watched_failed">Failed to update watched status</string>
     <string name="detail_error_update_episode_watched_failed">Failed to update episode watched status</string>
 

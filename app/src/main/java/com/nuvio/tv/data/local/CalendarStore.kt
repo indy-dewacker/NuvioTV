@@ -2,6 +2,7 @@ package com.nuvio.tv.data.local
 
 import android.content.Context
 import android.util.Log
+import com.nuvio.tv.data.anilist.AniListAiringShow
 import com.nuvio.tv.domain.model.CalendarSeries
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -24,12 +25,20 @@ data class CalendarRetry(
     @SerialName("retry_at") val retryAt: Long
 )
 
+/** The last AniList Watching and Planning read, kept so a failed refresh or a restart still shows it. */
+@Serializable
+data class CalendarAniListList(
+    @SerialName("user_id") val userId: Long,
+    val shows: List<AniListAiringShow>
+)
+
 @Serializable
 data class CalendarSnapshot(
     val series: List<CalendarSeries> = emptyList(),
     val cursor: String? = null,
     val pending: Set<String> = emptySet(),
-    val retries: Map<String, CalendarRetry> = emptyMap()
+    val retries: Map<String, CalendarRetry> = emptyMap(),
+    @SerialName("anilist") val aniList: CalendarAniListList? = null
 )
 
 @OptIn(ExperimentalSerializationApi::class)

@@ -2740,6 +2740,21 @@ internal suspend fun observeAniListCompletions(
 }
 
 /**
+ * Takes the badge off every series AniList reports being rewatched, also one an older session
+ * stored or another badge source added again.
+ */
+internal suspend fun observeAniListRewatches(
+    holder: WatchedSeriesStateHolder,
+    watchProgressRepository: WatchProgressRepository
+) {
+    combine(
+        holder.fullyWatchedSeriesIds,
+        watchProgressRepository.observeAniListRewatchingSeries()
+    ) { badged, rewatching -> badged.intersect(rewatching) }
+        .collect { stale -> if (stale.isNotEmpty()) holder.remove(stale) }
+}
+
+/**
  * Resolves meta for every series with watched episodes and publishes the poster badges.
  * Uses getWatchedShowEpisodes() as the single source of truth, except for the series AniList
  * reports completed, which are badged from the AniList list without meta.

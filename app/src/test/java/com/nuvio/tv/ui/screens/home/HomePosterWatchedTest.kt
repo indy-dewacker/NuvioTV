@@ -147,7 +147,7 @@ class HomePosterWatchedTest {
             addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
-            libraryRepository = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true),
             metaRepository = mockk(relaxed = true),
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),
@@ -159,7 +159,7 @@ class HomePosterWatchedTest {
             tvRecommendationManager = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())
-                every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())
+                every { premiereAccounts } returns kotlinx.coroutines.flow.flowOf()
             }
         )
         viewModel.startupGracePeriodActive = false

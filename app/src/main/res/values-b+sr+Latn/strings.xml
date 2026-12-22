@@ -184,8 +184,6 @@
     <string name="hero_writer">Scenarista: %1$s</string>
     <string name="hero_play">Pusti</string>
     <string name="hero_play_episode">Pusti S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Dodaj u biblioteku</string>
-    <string name="hero_remove_from_library">Ukloni iz biblioteke</string>
     <string name="hero_mark_watched">Označi kao odgledano</string>
     <string name="hero_mark_unwatched">Označi kao neodgledano</string>
     <string name="hero_synopsis_read_more">Pročitaj više</string>
@@ -209,9 +207,6 @@
     <string name="play_manually">Pusti ručno</string>
     <string name="episodes_season_actions">Akcije za mezonu</string>
 
-    <string name="detail_added_to_library">Dodato u biblioteku</string>
-    <string name="cd_in_library">U biblioteci</string>
-    <string name="detail_removed_from_library">Uklonjeno iz biblioteke</string>
     <string name="detail_episode_marked_watched">Epizoda označena kao odgledana</string>
     <string name="detail_episode_marked_unwatched">Epizoda označena kao neodgledana</string>
     <string name="detail_episode_marked_rewatched">Epizoda je označena kao ponovo odgledana</string>
@@ -360,7 +355,6 @@
     <string name="tracking_accounts_title">Nalozi</string>
     <string name="tracking_accounts_subtitle">Povežite i upravljajte uslugama praćenja</string>
     <string name="tracking_sources_title">Izvori</string>
-    <string name="tracking_sources_subtitle">Izaberite odakle Nuvio čita vašu biblioteku i napredak gledanja. Reprodukcija se skrobluje na svaku povezanu uslugu.</string>
     <string name="settings_tracking_completion_title">Prag za odgledano</string>
     <string name="settings_tracking_completion_subtitle">Procenat reprodukcije potreban da bi naslov bio označen kao odgledan. Oznake odjavne špice imaju prednost kada su dostupne.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
@@ -383,7 +377,6 @@
     <string name="tracking_finish_connection">Završi odobrenje veze</string>
     <string name="tracking_connecting_provider">Pokretanje %1$s veze…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Izaberite uslugu koju Nuvio čita za nastavak i Nastavak gledanja. Skrobovanje ostaje aktivno za svaku povezanu uslugu.</string>
-    <string name="tracking_library_source_dialog_subtitle">Izaberite uslugu koju Nuvio čita za vašu Biblioteku. Reprodukcija se skrobluje na svaku povezanu uslugu.</string>
     <string name="settings_network">Brzina mreže</string>
     <string name="settings_network_subtitle">Dijagnostika kašnjenja i preuzimanja</string>
     <string name="settings_advanced">Napredno</string>
@@ -892,7 +885,7 @@
     <string name="layout_show_unaired_next_up">Prikaži neemitovane sledeće epizode</string>
     <string name="layout_show_unaired_next_up_sub">Uključi predstojeće epizode u Nastavak gledanja pre nego što se emituju.</string>
     <string name="layout_show_premieres_in_cw">Prikaži premijere u Nastavku gledanja</string>
-    <string name="layout_show_premieres_in_cw_sub">Prikaži prvu epizodu novih serija iz vaše biblioteke u Nastavku gledanja.</string>
+    <string name="layout_show_premieres_in_cw_sub">Prikaži prvu epizodu novih serija sa vaših AniList lista Watching i Planning u Nastavku gledanja.</string>
     <string name="layout_cw_card_style_card">Kartica</string>
     <string name="layout_cw_card_style_wide">Široko</string>
     <string name="layout_cw_card_style_poster">Poster</string>
@@ -974,8 +967,8 @@
     <string name="layout_custom">Prilagođeno</string>
     <string name="layout_always_show_landscape_clearlogo">Uvek pozadina sa logom za horizontalne postere</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Zanemari horizontalni poster iz dodatka i umesto njega koristi pozadinsku sliku sa clearlogo prikazom.</string>
-    <string name="layout_show_library_badge">Prikaži oznaku \"U biblioteci\"</string>
-    <string name="layout_show_library_badge_sub">Označi postere naslova iz vaše biblioteke oznakom obeleživača.</string>
+    <string name="layout_show_library_badge">Prikaži oznaku AniList statusa</string>
+    <string name="layout_show_library_badge_sub">Označi postere statusom naslova na vašoj AniList listi.</string>
     <string name="layout_hero_description_auto_scroll">Automatsko pomeranje opisa</string>
     <string name="layout_hero_description_auto_scroll_sub">Polako pomeraj duge opise na Početnoj umesto da budu odsečeni.</string>
     <string name="web_subtitle_font_title">Fontovi za titlove</string>
@@ -1062,12 +1055,6 @@
     <string name="debug_error_dialog_title">Greška u reprodukciji</string>
     <string name="debug_error_dialog_subtitle">Došlo je do greške tokom reprodukcije.\n\nGreška: Test simulirane greške - ovo nije stvarni otkaz. Izvor je vratio HTTP 503 (Usluga nedostupna).</string>
     <string name="debug_dismiss">Odbaci</string>
-    <string name="debug_section_library">Biblioteka</string>
-    <string name="debug_generate_library_title">Generiši stavke biblioteke</string>
-    <string name="debug_generate_library_subtitle">Dodaj nasumične filmove/serije u biblioteku radi testiranja</string>
-    <string name="debug_generate_library_placeholder">Broj stavki</string>
-    <string name="debug_generate_library_button">Generiši</string>
-    <string name="debug_generating_library">Generisanje\u2026</string>
 
     <string name="profile_title">Profili</string>
     <string name="profile_manage_button">Upravljaj profilima</string>
@@ -1110,8 +1097,8 @@
     <string name="profile_copy_settings_apply">Primeni</string>
     <string name="profile_copy_settings_credentials_off">API ključevi: Ne kopiraj</string>
     <string name="profile_copy_settings_credentials_on">API ključevi: Kopiraj nedostajuće ključeve</string>
-    <string name="profile_copy_settings_details">Postojeći API ključevi se čuvaju. OAuth, dodaci, plugini, raspored početne, PIN, istorija, biblioteka, preuzimanja i podešavanja specifična za uređaj ostaju nepromenjena.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, dodaci, plugini, raspored početne, PIN, istorija, biblioteka, preuzimanja i podešavanja specifična za uređaj ostaju nepromenjena.</string>
+    <string name="profile_copy_settings_details">Postojeći API ključevi se čuvaju. OAuth, dodaci, plugini, raspored početne, PIN, istorija, preuzimanja i podešavanja specifična za uređaj ostaju nepromenjena.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, dodaci, plugini, raspored početne, PIN, istorija, preuzimanja i podešavanja specifična za uređaj ostaju nepromenjena.</string>
     <string name="profile_copy_settings_success">Podešavanja kopirana iz %1$s u %2$s.</string>
     <string name="profile_copy_settings_error">Nije moguće kopirati podešavanja. Proverite vezu i pokušajte ponovo.</string>
     <string name="profile_copy_settings_created_success">Profil je kreiran sa podešavanjima iz %1$s.</string>
@@ -1146,8 +1133,8 @@
     <string name="addon_install_btn">Instaliraj</string>
     <string name="addon_install_success">Instalirano %1$s</string>
     <string name="addon_tracking_consent_title">Dodatak za praćenje</string>
-    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Nuvio će mu slati vašu aktivnost: šta puštate, pauzirate i zaustavljate, uz poziciju reprodukcije, šta dodajete u biblioteku ili uklanjate iz nje i šta označavate kao odgledano ili neodgledano. Ovi podaci napuštaju Nuvio i njima upravljaju programer dodatka i usluga sa kojom se povezuje.</string>
-    <string name="addon_tracking_consent_checkbox">Pristajem da delim svoju aktivnost gledanja i biblioteku sa ovim dodatkom</string>
+    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Nuvio će mu slati vašu aktivnost: šta puštate, pauzirate i zaustavljate, uz poziciju reprodukcije i šta označavate kao odgledano ili neodgledano. Ovi podaci napuštaju Nuvio i njima upravljaju programer dodatka i usluga sa kojom se povezuje.</string>
+    <string name="addon_tracking_consent_checkbox">Pristajem da delim svoju aktivnost gledanja sa ovim dodatkom</string>
     <string name="addon_tracking_consent_checked">Označeno</string>
     <string name="addon_tracking_consent_unchecked">Nije označeno</string>
     <string name="addon_tracking_consent_cancel">Otkaži</string>
@@ -1444,14 +1431,13 @@
     <string name="search_no_results_subtitle">Pokušajte sa drugim ključnim rečima</string>
     <string name="search_error_no_catalogs">Nisu pronađeni pretraživi katalozi u instaliranim dodacima</string>
 
-    <string name="library_title">Biblioteka</string>
     <string name="calendar_title">Kalendar</string>
     <string name="calendar_today">Danas</string>
     <string name="calendar_tomorrow">Sutra</string>
     <string name="calendar_yesterday">Juče</string>
     <string name="calendar_updating">Ažuriranje…</string>
     <string name="calendar_empty_title">Nema predstojećih epizoda</string>
-    <string name="calendar_empty_subtitle">Ovde se prikazuju nove epizode serija iz vaše biblioteke i serija koje gledate</string>
+    <string name="calendar_empty_subtitle">Ovde se prikazuju nove epizode serija sa vaših AniList lista Watching i Planning</string>
     <string name="calendar_view_month">Mesec</string>
     <string name="calendar_view_agenda">Raspored</string>
     <string name="calendar_previous_month">Prethodni mesec</string>
@@ -1466,14 +1452,9 @@
         <item quantity="few">%d epizode</item>
         <item quantity="other">%d epizoda</item>
     </plurals>
-    <string name="library_filter_list">Lista</string>
     <string name="library_filter_type">Tip</string>
     <string name="library_filter_sort">Sortiranje</string>
-    <string name="library_filter_genre">Žanr</string>
-    <string name="library_filter_year">Godina</string>
     <string name="library_filter_watched">Odgledano</string>
-    <string name="library_watched_filter_all">Sve</string>
-    <string name="library_watched_filter_watched">Odgledano</string>
     <string name="library_watched_filter_unwatched">Neodgledano</string>
     <string name="genre_action">Akcija</string>
     <string name="genre_adventure">Avantura</string>
@@ -1517,46 +1498,6 @@
     <string name="genre_sporting_event">Sportski događaj</string>
     <string name="genre_superhero">Superheroji</string>
     <string name="genre_suspense">Napetost</string>
-    <string name="library_sort_provider_order">Redosled provajdera</string>
-    <string name="library_sort_added_desc">Dodato ↓</string>
-    <string name="library_sort_added_asc">Dodato ↑</string>
-    <string name="library_sort_released_desc">Objavljeno ↓</string>
-    <string name="library_sort_released_asc">Objavljeno ↑</string>
-    <string name="library_sort_title_asc">Naslov A-Z</string>
-    <string name="library_sort_title_desc">Naslov Z-A</string>
-    <string name="library_error_sort_failed">Učitavanje redosleda sortiranja nije uspelo. Prikazuje se redosled provajdera.</string>
-    <string name="library_manage_lists">Upravljaj listama</string>
-    <string name="library_no_lists">Još nema ličnih lista.</string>
-    <string name="library_list_create">Kreiraj</string>
-    <string name="library_list_edit">Izmeni</string>
-    <string name="library_list_move_up">Pomeri gore</string>
-    <string name="library_list_move_down">Pomeri dole</string>
-    <string name="library_list_delete">Obriši</string>
-    <string name="library_list_close">Zatvori</string>
-    <string name="library_list_name_label">Naziv</string>
-    <string name="library_error_list_name_required">Naziv liste je obavezan</string>
-    <string name="library_list_description_label">Opis</string>
-    <string name="library_list_privacy">Privatnost</string>
-    <string name="library_delete_title">Obrisati ovu listu?</string>
-    <string name="library_delete_confirm">Obriši</string>
-    <string name="library_source_local">LOKALNO</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Sačuvano</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">Lista za gledanje</string>
-    <string name="library_status_watching">Gledam</string>
-    <string name="library_status_plan_to_watch">Planiram da gledam</string>
-    <string name="library_status_on_hold">Na čekanju</string>
-    <string name="library_status_completed">Završeno</string>
-    <string name="library_status_dropped">Napušteno</string>
-    <string name="library_syncing_library">Sinhronizacija biblioteke\u2026</string>
-    <string name="library_type_all">Sve</string>
-    <string name="library_empty_title">Nema stavki za prikaz</string>
-    <string name="library_empty_local_hint">Promenite filtere ili počnite da čuvate omiljene naslove da biste ih videli ovde</string>
-    <string name="library_list_create_dialog_title">Kreiraj listu</string>
-    <string name="library_list_edit_dialog_title">Izmeni listu</string>
-    <string name="library_sync_btn">Sinhronizuj</string>
-    <string name="library_syncing_btn">Sinhronizacija\u2026</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1573,7 +1514,7 @@
     <string name="profile_selection_primary_badge">PRIMARNI</string>
     <string name="profile_selection_options_title">Opcije profila</string>
     <string name="profile_delete_confirm_title">Obrisati profil?</string>
-    <string name="profile_delete_confirm_subtitle">Ovo će trajno obrisati ovaj profil i sve njegove podatke uključujući biblioteku, istoriju gledanja i podešavanja dodataka. Ovo se ne može opozvati.</string>
+    <string name="profile_delete_confirm_subtitle">Ovo će trajno obrisati ovaj profil i sve njegove podatke uključujući istoriju gledanja i podešavanja dodataka. Ovo se ne može opozvati.</string>
     <string name="profile_delete_btn">Obriši profil</string>
     <string name="profile_saving">Čuvanje\u2026</string>
 
@@ -1618,7 +1559,6 @@
     <string name="nav_home">Početna</string>
     <string name="nav_discover">Otkrijte</string>
     <string name="nav_search">Pretraga</string>
-    <string name="nav_library">Biblioteka</string>
     <string name="nav_calendar">Kalendar</string>
     <string name="nav_addons">Dodaci</string>
     <string name="nav_movies">Filmovi</string>
@@ -1706,9 +1646,6 @@
     <string name="cd_expand">Proširi %1$s</string>
     <string name="cd_collapse">Skupi %1$s</string>
 
-    <string name="debug_generate_description">Debug generisana %1$s stavka #%2$d</string>
-    <string name="debug_generate_result_failed">Nije uspelo: %1$s</string>
-    <string name="debug_generate_library_result_added">Dodato %1$d stavki u biblioteku</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Kolekcije</string>
@@ -1936,33 +1873,11 @@
     <string name="collections_import_error_json_parse">Greška pri raščlanjivanju JSON-a: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Biblioteka je sinhronizovana</string>
-    <string name="library_error_refresh_failed">Osvežavanje biblioteke nije uspelo</string>
-    <string name="library_list_created">Lista je kreirana</string>
-    <string name="library_error_invalid_list">Nevažeća lista</string>
-    <string name="library_list_updated">Lista je ažurirana</string>
-    <string name="library_error_save_list_failed">Čuvanje liste nije uspelo</string>
-    <string name="library_list_deleted">Lista je obrisana</string>
-    <string name="library_error_delete_list_failed">Brisanje liste nije uspelo</string>
-    <string name="library_list_order_updated">Redosled lista je ažuriran</string>
-    <string name="library_error_reorder_lists_failed">Promena redosleda lista nije uspela</string>
-    <string name="library_list_fallback_title">Lista</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privatno</string>
-    <string name="library_privacy_link">Preko veze</string>
-    <string name="library_privacy_friends">Prijatelji</string>
-    <string name="library_privacy_public">Javno</string>
 
     <string name="error_open_browser_failed">Otvaranje veb-pregledača nije uspelo</string>
-    <string name="tracking_removal_title">Ukloniti iz %1$s?</string>
-    <string name="tracking_removal_message">Uklanjanjem „%1$s“ iz %2$s takođe ćete tamo obrisati i %3$s. Ova radnja se ne može opozvati.</string>
-    <string name="tracking_removal_impact_history">istoriju gledanja</string>
-    <string name="tracking_removal_impact_rating">ocenu</string>
-    <string name="tracking_removal_impact_history_rating">istoriju gledanja i ocenu</string>
-    <string name="action_remove_anyway">Ipak ukloni</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Ažuriranje biblioteke nije uspelo</string>
     <string name="detail_error_update_watched_failed">Ažuriranje statusa gledanja nije uspelo</string>
     <string name="detail_error_update_episode_watched_failed">Ažuriranje statusa gledanja epizode nije uspelo</string>
 
@@ -2022,8 +1937,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Uklonjeno sa liste za gledanje</string>
-    <string name="watchlist_added">Dodato na listu za gledanje</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

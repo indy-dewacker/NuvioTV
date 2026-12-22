@@ -7,6 +7,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -23,7 +24,8 @@ import java.util.UUID
  *
  * Every write is one `mediaWithListEntry` lookup and at most one absolute `saveEntry` or `deleteEntry`, planned by
  * [planAniListWrite] against the entry as it is now, so re-running a queued write is harmless. All
- * sends and drains run one at a time, so an older queued event never lands after a newer one.
+ * sends and drains run one at a time and go through the queue in order, so a write is never sent before
+ * an older one still waiting for its entry.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultAniListWriteQueue(
@@ -36,7 +38,9 @@ class DefaultAniListWriteQueue(
 ) : AniListWriteQueue {
     private val mutex = Mutex()
 
-    override val pendingCount: Flow<Int> = activeProfileId.flatMapLatest(storage::count)
+    override val pendingWrites: Flow<List<AniListQueuedWrite>> = activeProfileId.flatMapLatest(storage::writes)
+
+    override val pendingCount: Flow<Int> = pendingWrites.map { it.size }.distinctUntilChanged()
 
     init {
         scope.launch {
@@ -76,17 +80,31 @@ class DefaultAniListWriteQueue(
             }
         } ?: return
         for (write in writes) {
-            mutex.withLock {
-                // No longer queued: a newer mark replaced it, or it was sent or dropped while this one
-                // waited. Sending it now could land after that newer mark.
-                if (auth.state(profileId).first() is AniListAuthState.Connected &&
-                    write in storage.read(profileId) &&
-                    send(scope, write) == Outcome.DONE
-                ) {
-                    storage.remove(profileId, write)
-                }
-            }
+            mutex.withLock { sendThrough(scope, write) }
         }
+    }
+
+    /** Sends the writes waiting for [write]'s entry, oldest first, up to [write] itself. */
+    private suspend fun sendThrough(scope: AniListAuthScope, write: AniListQueuedWrite) {
+        val profileId = scope.profileId
+        if (auth.state(profileId).first() !is AniListAuthState.Connected) return
+        val queue = storage.read(profileId)
+        // No longer queued: a newer write replaced it, or it was sent or dropped while this one waited.
+        val last = queue.indexOf(write)
+        if (last < 0) return
+        for (queued in queue.take(last + 1)) {
+            if (queued.entryKey == write.entryKey && sendQueued(scope, queued) == Outcome.RETRY) return
+        }
+    }
+
+    /** Sends one stored write and removes it once AniList decided, so one cut short is re-sent, not lost. */
+    private suspend fun sendQueued(scope: AniListAuthScope, write: AniListQueuedWrite): Outcome {
+        // A newer write can replace this one while the ones before it are being sent.
+        if (write !in storage.read(scope.profileId)) return Outcome.DONE
+        // Made for another AniList account than the one the profile holds now: dropped unsent.
+        val outcome = if (write.userId != scope.userId) Outcome.DONE else send(scope, write)
+        if (outcome == Outcome.DONE) storage.remove(scope.profileId, write)
+        return outcome
     }
 
     override suspend fun drain(profileId: Int) = mutex.withLock {
@@ -100,16 +118,7 @@ class DefaultAniListWriteQueue(
         }
         val scope = auth.authScope(profileId) ?: return@withLock
         for (write in storage.read(profileId)) {
-            if (write.userId != scope.userId) {
-                // Made for another AniList account than the one the profile holds now.
-                storage.remove(profileId, write)
-                continue
-            }
-            when (send(scope, write)) {
-                // Removed only once AniList decided, so a drain cut short re-sends it, never loses it.
-                Outcome.DONE -> storage.remove(profileId, write)
-                Outcome.RETRY -> return@withLock
-            }
+            if (sendQueued(scope, write) == Outcome.RETRY) return@withLock
         }
     }
 
@@ -127,7 +136,8 @@ class DefaultAniListWriteQueue(
             when (plan) {
                 is AniListPlan.Save -> api.saveEntry(
                     scope.accessToken, media.id, plan.write.progress, plan.write.status,
-                    startedAt = if (plan.write.setStartDate) today() else null
+                    startedAt = if (plan.write.setStartDate) today() else null,
+                    repeat = plan.write.repeat
                 )
                 is AniListPlan.Delete -> api.deleteEntry(scope.accessToken, plan.listEntryId)
             }

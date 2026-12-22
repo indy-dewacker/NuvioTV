@@ -180,8 +180,6 @@
     <string name="hero_writer">Író: %1$s</string>
     <string name="hero_play">Lejátszás</string>
     <string name="hero_play_episode">Lejátszás S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Hozzáadás a könyvtárhoz</string>
-    <string name="hero_remove_from_library">Eltávolítás a könyvtárból</string>
     <string name="hero_mark_watched">Megjelölés megtekintettként</string>
     <string name="hero_mark_unwatched">Megjelölés nem megtekintettként</string>
     <string name="hero_synopsis_read_more">Bővebben</string>
@@ -205,9 +203,6 @@
     <string name="play_manually">Lejátszás forrásválasztással</string>
     <string name="episodes_season_actions">Évadműveletek</string>
 
-    <string name="detail_added_to_library">Hozzáadva a könyvtárhoz</string>
-    <string name="cd_in_library">A könyvtárban</string>
-    <string name="detail_removed_from_library">Eltávolítva a könyvtárból</string>
     <string name="detail_episode_marked_watched">Epizód megjelölve megtekintettként</string>
     <string name="detail_episode_marked_unwatched">Epizód megjelölve nem megtekintettként</string>
     <string name="detail_episode_marked_rewatched">Epizód megjelölve újranézettként</string>
@@ -355,7 +350,6 @@
     <string name="tracking_accounts_title">Fiókok</string>
     <string name="tracking_accounts_subtitle">Követési szolgáltatások csatlakoztatása és kezelése</string>
     <string name="tracking_sources_title">Források</string>
-    <string name="tracking_sources_subtitle">Válaszd ki, honnan töltse be a Nuvio a könyvtáradat és a megtekintési állapotot. A lejátszási adatokat minden csatlakoztatott szolgáltatásnak elküldi.</string>
     <string name="settings_tracking_completion_title">Megtekintési küszöbérték</string>
     <string name="settings_tracking_completion_subtitle">A lejátszás hány százalékánál kerüljön a cím megtekintettként megjelölésre. Ha elérhető, a stáblista jelölése az irányadó.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
@@ -378,7 +372,6 @@
     <string name="tracking_finish_connection">Kapcsolat jóváhagyásának befejezése</string>
     <string name="tracking_connecting_provider">%1$s csatlakoztatása folyamatban...</string>
     <string name="tracking_watch_progress_dialog_subtitle">Válaszd ki, melyik szolgáltatás alapján tudja a Nuvio, hol hagytad abba a lejátszást, és mi kerüljön a Nézés folytatása sorba. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
-    <string name="tracking_library_source_dialog_subtitle">Válaszd ki, melyik szolgáltatásból olvassa a Nuvio a Könyvtáradat. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
     <string name="settings_network">Hálózati sebesség</string>
     <string name="settings_network_subtitle">Késleltetés és letöltés diagnosztikája</string>
     <string name="settings_advanced">Haladó</string>
@@ -887,7 +880,7 @@
     <string name="layout_show_unaired_next_up">Még le nem adott következő epizódok megjelenítése</string>
     <string name="layout_show_unaired_next_up_sub">A még adásba nem került, közelgő epizódok megjelenítése a Nézés folytatása sorban.</string>
     <string name="layout_show_premieres_in_cw">Premierek megjelenítése a Nézés folytatásában</string>
-    <string name="layout_show_premieres_in_cw_sub">A könyvtáradban lévő új sorozatok első epizódjának megjelenítése a Nézés folytatása sorban.</string>
+    <string name="layout_show_premieres_in_cw_sub">Az AniList Watching és Planning listáidon lévő új sorozatok első epizódjának megjelenítése a Nézés folytatása sorban.</string>
     <string name="layout_cw_card_style_card">Kártya</string>
     <string name="layout_cw_card_style_wide">Széles</string>
     <string name="layout_cw_card_style_poster">Poszter</string>
@@ -969,8 +962,8 @@
     <string name="layout_custom">Egyéni</string>
     <string name="layout_always_show_landscape_clearlogo">Fekvő posztereknél mindig háttérkép logóval</string>
     <string name="layout_always_show_landscape_clearlogo_sub">A kiegészítő fekvő posztere helyett a háttérkép jelenik meg a tartalom logójával.</string>
-    <string name="layout_show_library_badge">„A könyvtárban” jelvény megjelenítése</string>
-    <string name="layout_show_library_badge_sub">A könyvtáradban lévő címek posztereinek megjelölése könyvjelző-jelvénnyel.</string>
+    <string name="layout_show_library_badge">AniList állapotjelvény megjelenítése</string>
+    <string name="layout_show_library_badge_sub">A poszterek megjelölése a cím AniList-listádon szereplő állapotával.</string>
     <string name="layout_hero_description_auto_scroll">Leírások automatikus görgetése</string>
     <string name="layout_hero_description_auto_scroll_sub">A kezdőlapon a hosszú leírásokat levágás helyett lassan görgeti.</string>
     <string name="web_subtitle_font_title">Feliratbetűtípusok</string>
@@ -1057,12 +1050,6 @@
     <string name="debug_error_dialog_title">Lejátszási hiba</string>
     <string name="debug_error_dialog_subtitle">Hiba történt a lejátszás során.\n\nHiba: Szimulált teszthiba – ez nem valódi összeomlás. A forrás HTTP 503 (Service Unavailable) kódot küldött.</string>
     <string name="debug_dismiss">Bezárás</string>
-    <string name="debug_section_library">Könyvtár</string>
-    <string name="debug_generate_library_title">Könyvtárelemek generálása</string>
-    <string name="debug_generate_library_subtitle">Véletlenszerű filmek és sorozatok hozzáadása a könyvtárhoz tesztelés céljából</string>
-    <string name="debug_generate_library_placeholder">Elemek száma</string>
-    <string name="debug_generate_library_button">Generálás</string>
-    <string name="debug_generating_library">Generálás...</string>
 
     <string name="profile_title">Profilok</string>
     <string name="profile_manage_button">Profilok kezelése</string>
@@ -1105,8 +1092,8 @@
     <string name="profile_copy_settings_apply">Alkalmazás</string>
     <string name="profile_copy_settings_credentials_off">API-kulcsok: másolás nélkül</string>
     <string name="profile_copy_settings_credentials_on">API-kulcsok: a hiányzók másolása</string>
-    <string name="profile_copy_settings_details">A meglévő API-kulcsok megmaradnak. Az OAuth-kapcsolatok, kiegészítők, bővítmények, kezdőlapelrendezés, PIN-kód, előzmények, könyvtár, letöltések és eszközspecifikus beállítások nem változnak.</string>
-    <string name="profile_copy_settings_exclusions">Az OAuth-kapcsolatok, kiegészítők, bővítmények, kezdőlapelrendezés, PIN-kód, előzmények, könyvtár, letöltések és eszközspecifikus beállítások nem változnak.</string>
+    <string name="profile_copy_settings_details">A meglévő API-kulcsok megmaradnak. Az OAuth-kapcsolatok, kiegészítők, bővítmények, kezdőlapelrendezés, PIN-kód, előzmények, letöltések és eszközspecifikus beállítások nem változnak.</string>
+    <string name="profile_copy_settings_exclusions">Az OAuth-kapcsolatok, kiegészítők, bővítmények, kezdőlapelrendezés, PIN-kód, előzmények, letöltések és eszközspecifikus beállítások nem változnak.</string>
     <string name="profile_copy_settings_success">Beállítások átmásolva: %1$s → %2$s.</string>
     <string name="profile_copy_settings_error">Nem sikerült átmásolni a beállításokat. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="profile_copy_settings_created_success">A profil létrejött. A beállítások forrása: %1$s.</string>
@@ -1141,8 +1128,8 @@
     <string name="addon_install_btn">Telepítés</string>
     <string name="addon_install_success">Telepítve: %1$s</string>
     <string name="addon_tracking_consent_title">Aktivitáskövető kiegészítő</string>
-    <string name="addon_tracking_consent_body">A(z) %1$s egy aktivitáskövető kiegészítő. A Nuvio elküldi neki a tevékenységedet: mit indítasz el, szüneteltetsz és állítasz le (a lejátszási pozícióval együtt), mit adsz hozzá a könyvtáradhoz vagy távolítasz el onnan, és mit jelölsz megtekintettként vagy nem megtekintettként. Ezek az adatok elhagyják a Nuviót, és a kiegészítő fejlesztője, valamint az általa használt szolgáltatás kezeli őket.</string>
-    <string name="addon_tracking_consent_checkbox">Hozzájárulok, hogy a megtekintési aktivitásomat és a könyvtáramat megosszam ezzel a kiegészítővel</string>
+    <string name="addon_tracking_consent_body">A(z) %1$s egy aktivitáskövető kiegészítő. A Nuvio elküldi neki a tevékenységedet: mit indítasz el, szüneteltetsz és állítasz le (a lejátszási pozícióval együtt), és mit jelölsz megtekintettként vagy nem megtekintettként. Ezek az adatok elhagyják a Nuviót, és a kiegészítő fejlesztője, valamint az általa használt szolgáltatás kezeli őket.</string>
+    <string name="addon_tracking_consent_checkbox">Hozzájárulok, hogy a megtekintési aktivitásomat megosszam ezzel a kiegészítővel</string>
     <string name="addon_tracking_consent_checked">Bejelölve</string>
     <string name="addon_tracking_consent_unchecked">Nincs bejelölve</string>
     <string name="addon_tracking_consent_cancel">Mégse</string>
@@ -1440,14 +1427,13 @@
     <string name="search_no_results_subtitle">Próbálkozz más kulcsszavakkal</string>
     <string name="search_error_no_catalogs">Nincsenek kereshető katalógusok a telepített kiegészítőkben</string>
 
-    <string name="library_title">Könyvtár</string>
     <string name="calendar_title">Naptár</string>
     <string name="calendar_today">Ma</string>
     <string name="calendar_tomorrow">Holnap</string>
     <string name="calendar_yesterday">Tegnap</string>
     <string name="calendar_updating">Frissítés...</string>
     <string name="calendar_empty_title">Nincsenek közelgő epizódok</string>
-    <string name="calendar_empty_subtitle">A könyvtáradban lévő és az általad nézett sorozatok új epizódjai itt jelennek meg</string>
+    <string name="calendar_empty_subtitle">Az AniList Watching és Planning listáidon lévő sorozatok új epizódjai itt jelennek meg</string>
     <string name="calendar_view_month">Hónap</string>
     <string name="calendar_view_agenda">Napirend</string>
     <string name="calendar_previous_month">Előző hónap</string>
@@ -1461,14 +1447,9 @@
         <item quantity="one">%d epizód</item>
         <item quantity="other">%d epizód</item>
     </plurals>
-    <string name="library_filter_list">Lista</string>
     <string name="library_filter_type">Típus</string>
     <string name="library_filter_sort">Rendezés</string>
-    <string name="library_filter_genre">Műfaj</string>
-    <string name="library_filter_year">Év</string>
     <string name="library_filter_watched">Megtekintett</string>
-    <string name="library_watched_filter_all">Összes</string>
-    <string name="library_watched_filter_watched">Megtekintett</string>
     <string name="library_watched_filter_unwatched">Nem megtekintett</string>
     <string name="genre_action">Akció</string>
     <string name="genre_adventure">Kaland</string>
@@ -1512,46 +1493,6 @@
     <string name="genre_sporting_event">Sportesemény</string>
     <string name="genre_superhero">Szuperhős</string>
     <string name="genre_suspense">Feszültségkeltő</string>
-    <string name="library_sort_provider_order">Szolgáltató szerinti sorrend</string>
-    <string name="library_sort_added_desc">Hozzáadva ↓</string>
-    <string name="library_sort_added_asc">Hozzáadva ↑</string>
-    <string name="library_sort_released_desc">Megjelenés szerint ↓</string>
-    <string name="library_sort_released_asc">Megjelenés szerint ↑</string>
-    <string name="library_sort_title_asc">Cím A-Z</string>
-    <string name="library_sort_title_desc">Cím Z-A</string>
-    <string name="library_error_sort_failed">Nem sikerült betölteni a rendezési sorrendet. A szolgáltatói sorrend látható.</string>
-    <string name="library_manage_lists">Listák kezelése</string>
-    <string name="library_no_lists">Még nincsenek saját listák.</string>
-    <string name="library_list_create">Létrehozás</string>
-    <string name="library_list_edit">Szerkesztés</string>
-    <string name="library_list_move_up">Mozgatás felfelé</string>
-    <string name="library_list_move_down">Mozgatás lefelé</string>
-    <string name="library_list_delete">Törlés</string>
-    <string name="library_list_close">Bezárás</string>
-    <string name="library_list_name_label">Név</string>
-    <string name="library_error_list_name_required">A lista neve kötelező</string>
-    <string name="library_list_description_label">Leírás</string>
-    <string name="library_list_privacy">Adatvédelem</string>
-    <string name="library_delete_title">Törlöd ezt a listát?</string>
-    <string name="library_delete_confirm">Törlés</string>
-    <string name="library_source_local">HELYI</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Mentett</string>
-    <string name="library_source_cloud">Felhő</string>
-    <string name="library_watchlist">Megnézendők</string>
-    <string name="library_status_watching">Nézem</string>
-    <string name="library_status_plan_to_watch">Megnézendő</string>
-    <string name="library_status_on_hold">Félretéve</string>
-    <string name="library_status_completed">Befejezve</string>
-    <string name="library_status_dropped">Félbehagyva</string>
-    <string name="library_syncing_library">Könyvtár szinkronizálása...</string>
-    <string name="library_type_all">Összes</string>
-    <string name="library_empty_title">Nincs megjeleníthető elem</string>
-    <string name="library_empty_local_hint">Módosítsd a szűrőket, vagy ments el kedvenceket, hogy itt megjelenjenek</string>
-    <string name="library_list_create_dialog_title">Lista létrehozása</string>
-    <string name="library_list_edit_dialog_title">Lista szerkesztése</string>
-    <string name="library_sync_btn">Szinkronizálás</string>
-    <string name="library_syncing_btn">Szinkronizálás...</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1568,7 +1509,7 @@
     <string name="profile_selection_primary_badge">ELSŐDLEGES</string>
     <string name="profile_selection_options_title">Profil beállításai</string>
     <string name="profile_delete_confirm_title">Törlöd a profilt?</string>
-    <string name="profile_delete_confirm_subtitle">Ez véglegesen törli a profilt és annak minden adatát, beleértve a könyvtárat, az előzményeket és a kiegészítő beállításokat. Ez a művelet nem vonható vissza.</string>
+    <string name="profile_delete_confirm_subtitle">Ez véglegesen törli a profilt és annak minden adatát, beleértve az előzményeket és a kiegészítő beállításokat. Ez a művelet nem vonható vissza.</string>
     <string name="profile_delete_btn">Profil törlése</string>
     <string name="profile_saving">Mentés...</string>
 
@@ -1613,7 +1554,6 @@
     <string name="nav_home">Kezdőlap</string>
     <string name="nav_discover">Felfedezés</string>
     <string name="nav_search">Keresés</string>
-    <string name="nav_library">Könyvtár</string>
     <string name="nav_calendar">Naptár</string>
     <string name="nav_addons">Kiegészítők</string>
     <string name="nav_movies">Filmek</string>
@@ -1701,9 +1641,6 @@
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
 
-    <string name="debug_generate_description">Debug-generált %1$s elem #%2$d</string>
-    <string name="debug_generate_result_failed">Sikertelen: %1$s</string>
-    <string name="debug_generate_library_result_added">%1$d elem hozzáadva a könyvtárhoz</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Gyűjtemények</string>
@@ -1931,33 +1868,11 @@
     <string name="collections_import_error_json_parse">JSON értelmezési hiba: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Könyvtár szinkronizálva</string>
-    <string name="library_error_refresh_failed">A könyvtár frissítése sikertelen</string>
-    <string name="library_list_created">Lista létrehozva</string>
-    <string name="library_error_invalid_list">Érvénytelen lista</string>
-    <string name="library_list_updated">Lista frissítve</string>
-    <string name="library_error_save_list_failed">Nem sikerült elmenteni a listát</string>
-    <string name="library_list_deleted">Lista törölve</string>
-    <string name="library_error_delete_list_failed">Nem sikerült törölni a listát</string>
-    <string name="library_list_order_updated">Lista sorrendje frissítve</string>
-    <string name="library_error_reorder_lists_failed">A listák átrendezése sikertelen</string>
-    <string name="library_list_fallback_title">Lista</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privát</string>
-    <string name="library_privacy_link">Hivatkozással rendelkező bárki</string>
-    <string name="library_privacy_friends">Ismerősök</string>
-    <string name="library_privacy_public">Nyilvános</string>
 
     <string name="error_open_browser_failed">Nem sikerült megnyitni a böngészőt</string>
-    <string name="tracking_removal_title">Eltávolítás innen: %1$s?</string>
-    <string name="tracking_removal_message">A(z) „%1$s” eltávolítása a(z) %2$s szolgáltatásból az ottani %3$s is törli. Ez a művelet nem vonható vissza.</string>
-    <string name="tracking_removal_impact_history">megtekintési előzményeket</string>
-    <string name="tracking_removal_impact_rating">értékelést</string>
-    <string name="tracking_removal_impact_history_rating">megtekintési előzményeket és értékelést</string>
-    <string name="action_remove_anyway">Eltávolítás mégis</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">A könyvtár frissítése sikertelen</string>
     <string name="detail_error_update_watched_failed">A megtekintési állapot frissítése sikertelen</string>
     <string name="detail_error_update_episode_watched_failed">Az epizód megtekintési állapotának frissítése sikertelen</string>
 
@@ -2017,8 +1932,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Eltávolítva a megnézendők közül</string>
-    <string name="watchlist_added">Hozzáadva a megnézendőkhöz</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

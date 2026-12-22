@@ -173,8 +173,6 @@
     <string name="hero_writer">脚本: %1$s</string>
     <string name="hero_play">再生</string>
     <string name="hero_play_episode">S%1$d E%2$d を再生</string>
-    <string name="hero_add_to_library">ライブラリに追加</string>
-    <string name="hero_remove_from_library">ライブラリから削除</string>
     <string name="hero_mark_watched">視聴済みにする</string>
     <string name="hero_mark_unwatched">未視聴にする</string>
     <string name="hero_synopsis_read_more">もっと見る</string>
@@ -195,8 +193,6 @@
     <string name="play_manually">手動で再生</string>
     <string name="episodes_season_actions">シーズンの操作</string>
 
-    <string name="detail_added_to_library">ライブラリに追加しました</string>
-    <string name="detail_removed_from_library">ライブラリから削除しました</string>
     <string name="detail_episode_marked_watched">エピソードを視聴済みにしました</string>
     <string name="detail_episode_marked_unwatched">エピソードを未視聴にしました</string>
     <string name="detail_movie_marked_watched">視聴済みにしました</string>
@@ -342,7 +338,6 @@
     <string name="tracking_accounts_title">アカウント</string>
     <string name="tracking_accounts_subtitle">トラッキングサービスを接続・管理</string>
     <string name="tracking_sources_title">ソース</string>
-    <string name="tracking_sources_subtitle">Nuvioがライブラリと視聴進行状況を読み取る場所を選択。再生スクロブルはすべての接続サービスに送信されます。</string>
     <string name="tracking_status_connected">接続済み</string>
     <string name="tracking_status_disconnected">未接続</string>
     <string name="tracking_status_waiting">承認待ち</string>
@@ -350,7 +345,6 @@
     <string name="tracking_finish_connection">接続承認を完了</string>
     <string name="tracking_connecting_provider">%1$s接続を開始中…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Nuvioが再開と視聴を続けるに読み取るサービスを選択。スクロブルは接続されているすべてのサービスでアクティブなままです。</string>
-    <string name="tracking_library_source_dialog_subtitle">Nuvioがライブラリに読み取るサービスを選択。再生スクロブルはすべての接続サービスに送信されます。</string>
     <string name="settings_network">通信速度</string>
     <string name="settings_network_subtitle">レイテンシとダウンロードの診断</string>
     <string name="settings_advanced">詳細設定</string>
@@ -965,12 +959,6 @@
     <string name="debug_error_dialog_title">再生エラー</string>
     <string name="debug_error_dialog_subtitle">再生中にエラーが発生しました。\n\nエラー: テストシミュレーションエラー - 実際の障害ではありません。ソースがHTTP 503(サービス利用不可)を返しました</string>
     <string name="debug_dismiss">閉じる</string>
-    <string name="debug_section_library">ライブラリ</string>
-    <string name="debug_generate_library_title">ライブラリアイテムを生成</string>
-    <string name="debug_generate_library_subtitle">テスト用にランダムな映画/番組をライブラリに追加</string>
-    <string name="debug_generate_library_placeholder">アイテム数</string>
-    <string name="debug_generate_library_button">生成</string>
-    <string name="debug_generating_library">生成中\u2026</string>
 
     <string name="profile_title">プロフィール</string>
     <string name="profile_manage_button">プロフィールを管理</string>
@@ -1013,8 +1001,8 @@
     <string name="profile_copy_settings_apply">適用</string>
     <string name="profile_copy_settings_credentials_off">APIキー: コピーしない</string>
     <string name="profile_copy_settings_credentials_on">APIキー: 不足しているキーをコピー</string>
-    <string name="profile_copy_settings_details">既存のAPIキーは保持されます。OAuth、アドオン、プラグイン、ホームレイアウト、PIN、履歴、ライブラリ、ダウンロード、デバイス固有の設定は変更されません。</string>
-    <string name="profile_copy_settings_exclusions">OAuth、アドオン、プラグイン、ホームレイアウト、PIN、履歴、ライブラリ、ダウンロード、デバイス固有の設定は変更されません。</string>
+    <string name="profile_copy_settings_details">既存のAPIキーは保持されます。OAuth、アドオン、プラグイン、ホームレイアウト、PIN、履歴、ダウンロード、デバイス固有の設定は変更されません。</string>
+    <string name="profile_copy_settings_exclusions">OAuth、アドオン、プラグイン、ホームレイアウト、PIN、履歴、ダウンロード、デバイス固有の設定は変更されません。</string>
     <string name="profile_copy_settings_success">設定を%1$sから%2$sにコピーしました。</string>
     <string name="profile_copy_settings_error">設定をコピーできませんでした。接続を確認してもう一度お試しください。</string>
     <string name="profile_copy_settings_created_success">%1$sの設定でプロフィールを作成しました。</string>
@@ -1333,15 +1321,9 @@
     <string name="search_no_results_subtitle">別のキーワードで検索してみてください</string>
     <string name="search_error_no_catalogs">インストール済みアドオンに検索可能なカタログがありません</string>
 
-    <string name="library_title">ライブラリ</string>
-    <string name="library_filter_list">リスト</string>
     <string name="library_filter_type">タイプ</string>
     <string name="library_filter_sort">並び替え</string>
-    <string name="library_filter_genre">ジャンル</string>
-    <string name="library_filter_year">年</string>
     <string name="library_filter_watched">視聴状態</string>
-    <string name="library_watched_filter_all">すべて</string>
-    <string name="library_watched_filter_watched">視聴済み</string>
     <string name="library_watched_filter_unwatched">未視聴</string>
     <string name="genre_action">アクション</string>
     <string name="genre_adventure">アドベンチャー</string>
@@ -1385,44 +1367,6 @@
     <string name="genre_sporting_event">スポーツイベント</string>
     <string name="genre_superhero">スーパーヒーロー</string>
     <string name="genre_suspense">サスペンス</string>
-    <string name="library_sort_provider_order">プロバイダー順</string>
-    <string name="library_sort_added_desc">追加日 ↓</string>
-    <string name="library_sort_added_asc">追加日 ↑</string>
-    <string name="library_sort_released_desc">公開日 ↓</string>
-    <string name="library_sort_released_asc">公開日 ↑</string>
-    <string name="library_sort_title_asc">タイトル A-Z</string>
-    <string name="library_sort_title_desc">タイトル Z-A</string>
-    <string name="library_error_sort_failed">並べ替え順を読み込めませんでした。プロバイダー順で表示しています。</string>
-    <string name="library_manage_lists">リストを管理</string>
-    <string name="library_no_lists">個人リストはまだありません</string>
-    <string name="library_list_create">作成</string>
-    <string name="library_list_edit">編集</string>
-    <string name="library_list_move_up">上に移動</string>
-    <string name="library_list_move_down">下に移動</string>
-    <string name="library_list_delete">削除</string>
-    <string name="library_list_close">閉じる</string>
-    <string name="library_list_name_label">名前</string>
-    <string name="library_error_list_name_required">リスト名は必須です</string>
-    <string name="library_list_description_label">説明</string>
-    <string name="library_list_privacy">プライバシー</string>
-    <string name="library_delete_title">このリストを削除しますか？</string>
-    <string name="library_delete_confirm">削除</string>
-    <string name="library_source_local">ローカル</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">保存済み</string>
-    <string name="library_source_cloud">クラウド</string>
-    <string name="library_watchlist">ウォッチリスト</string>
-    <string name="library_status_watching">視聴中</string>
-    <string name="library_status_plan_to_watch">視聴予定</string>
-    <string name="library_status_on_hold">保留</string>
-    <string name="library_status_completed">完了</string>
-    <string name="library_status_dropped">中断</string>
-    <string name="library_syncing_library">ライブラリを同期中\u2026</string>
-    <string name="library_type_all">すべて</string>
-    <string name="library_list_create_dialog_title">リストを作成</string>
-    <string name="library_list_edit_dialog_title">リストを編集</string>
-    <string name="library_sync_btn">同期</string>
-    <string name="library_syncing_btn">同期中\u2026</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1439,7 +1383,7 @@
     <string name="profile_selection_primary_badge">プライマリ</string>
     <string name="profile_selection_options_title">プロフィールオプション</string>
     <string name="profile_delete_confirm_title">プロフィールを削除しますか？</string>
-    <string name="profile_delete_confirm_subtitle">このプロフィールとすべてのデータ(ライブラリ・視聴履歴・アドオン設定)が完全に削除されます。この操作は取り消せません</string>
+    <string name="profile_delete_confirm_subtitle">このプロフィールとすべてのデータ(視聴履歴・アドオン設定)が完全に削除されます。この操作は取り消せません</string>
     <string name="profile_delete_btn">プロフィールを削除</string>
     <string name="profile_saving">保存中\u2026</string>
 
@@ -1484,7 +1428,6 @@
     <string name="nav_home">ホーム</string>
     <string name="nav_discover">ディスカバー</string>
     <string name="nav_search">検索</string>
-    <string name="nav_library">ライブラリ</string>
     <string name="nav_addons">アドオン</string>
     <string name="nav_movies">映画</string>
     <string name="nav_series">シリーズ</string>
@@ -1570,9 +1513,6 @@
     <string name="cd_expand">%1$sを展開</string>
     <string name="cd_collapse">%1$sを折りたたむ</string>
 
-    <string name="debug_generate_description">デバッグ生成 %1$s アイテム #%2$d</string>
-    <string name="debug_generate_result_failed">失敗: %1$s</string>
-    <string name="debug_generate_library_result_added">%1$d個のアイテムをライブラリに追加しました</string>
 
     <!-- Collection Management -->
     <string name="collections_header">コレクション</string>
@@ -1789,33 +1729,11 @@
     <string name="collections_import_error_json_parse">JSON解析エラー: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">ライブラリを同期しました</string>
-    <string name="library_error_refresh_failed">ライブラリの更新に失敗しました</string>
-    <string name="library_list_created">リストを作成しました</string>
-    <string name="library_error_invalid_list">無効なリスト</string>
-    <string name="library_list_updated">リストを更新しました</string>
-    <string name="library_error_save_list_failed">リストの保存に失敗しました</string>
-    <string name="library_list_deleted">リストを削除しました</string>
-    <string name="library_error_delete_list_failed">リストの削除に失敗しました</string>
-    <string name="library_list_order_updated">リストの順序を更新しました</string>
-    <string name="library_error_reorder_lists_failed">リストの並べ替えに失敗しました</string>
-    <string name="library_list_fallback_title">リスト</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">非公開</string>
-    <string name="library_privacy_link">リンク</string>
-    <string name="library_privacy_friends">友達</string>
-    <string name="library_privacy_public">公開</string>
 
     <string name="error_open_browser_failed">ブラウザを開けませんでした</string>
-    <string name="tracking_removal_title">%1$sから削除しますか？</string>
-    <string name="tracking_removal_message">「%1$s」を%2$sから削除すると、その%3$sもクリアされます。この操作は取り消せません。</string>
-    <string name="tracking_removal_impact_history">視聴履歴</string>
-    <string name="tracking_removal_impact_rating">評価</string>
-    <string name="tracking_removal_impact_history_rating">視聴履歴と評価</string>
-    <string name="action_remove_anyway">それでも削除</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">ライブラリの更新に失敗しました</string>
     <string name="detail_error_update_watched_failed">視聴状態の更新に失敗しました</string>
     <string name="detail_error_update_episode_watched_failed">エピソードの視聴状態更新に失敗しました</string>
 
@@ -1875,8 +1793,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">ウォッチリストから削除しました</string>
-    <string name="watchlist_added">ウォッチリストに追加しました</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

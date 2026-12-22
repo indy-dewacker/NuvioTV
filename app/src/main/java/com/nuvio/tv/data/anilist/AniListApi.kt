@@ -2,6 +2,7 @@ package com.nuvio.tv.data.anilist
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
@@ -29,13 +30,15 @@ interface AniListApi {
         mediaId: Long,
         progress: Int,
         status: AniListStatus,
-        startedAt: AniListDate? = null
+        startedAt: AniListDate? = null,
+        /** The rewatch count; null leaves it as it is. */
+        repeat: Int? = null
     ): AniListEntry
 
     /** Removes the list entry [listEntryId] from the user's list. */
     suspend fun deleteEntry(token: String, listEntryId: Long)
 
-    /** Upcoming episodes of the titles on the user's Watching and Planning lists. */
+    /** The titles on the user's Watching and Planning lists, with their upcoming and first episode air times. */
     suspend fun airingSchedule(token: String, userId: Long): List<AniListAiringShow> = emptyList()
 }
 
@@ -94,12 +97,14 @@ class OkHttpAniListApi(
         mediaId: Long,
         progress: Int,
         status: AniListStatus,
-        startedAt: AniListDate?
+        startedAt: AniListDate?,
+        repeat: Int?
     ): AniListEntry {
         val variables = buildJsonObject {
             put("mediaId", mediaId)
             put("progress", progress)
             put("status", status.name)
+            if (repeat != null) put("repeat", repeat)
             if (startedAt != null) {
                 put("startedAt", buildJsonObject {
                     put("year", startedAt.year)
@@ -126,30 +131,41 @@ class OkHttpAniListApi(
         val lists = data.objectOrNull("MediaListCollection")?.arrayOrNull("lists").orEmpty()
         return lists
             .flatMap { list -> (list as? JsonObject)?.arrayOrNull("entries").orEmpty() }
-            .mapNotNull { entry -> (entry as? JsonObject)?.objectOrNull("media")?.let(::parseAiringShow) }
+            .mapNotNull { entry -> (entry as? JsonObject)?.let(::parseAiringShow) }
             .distinctBy(AniListAiringShow::id)
     }
 
-    private fun parseAiringShow(media: JsonObject): AniListAiringShow? {
+    private fun parseAiringShow(entry: JsonObject): AniListAiringShow? {
+        val media = entry.objectOrNull("media") ?: return null
         val id = media.long("id") ?: return null
+        val rawStatus = entry.string("status")
+        val status = AniListStatus.entries.firstOrNull { it.name == rawStatus } ?: return null
         val title = media.objectOrNull("title")
-        val episodes = media.objectOrNull("airingSchedule")?.arrayOrNull("nodes").orEmpty()
-            .mapNotNull { node ->
-                val obj = node as? JsonObject ?: return@mapNotNull null
-                val episode = obj.int("episode")?.takeIf { it > 0 } ?: return@mapNotNull null
-                val airingAt = obj.long("airingAt")?.takeIf { it > 0L } ?: return@mapNotNull null
-                AniListAiringEpisode(episode, airingAt)
-            }
-        if (episodes.isEmpty()) return null
+        val episodes = parseAiringNodes(media.objectOrNull("airingSchedule"))
+        // Episode 1 is in the first schedule page once it has aired, and among the upcoming ones before.
+        val premiere = (parseAiringNodes(media.objectOrNull("firstAiring")) + episodes)
+            .firstOrNull { it.episode == 1 }
         return AniListAiringShow(
             id = id,
             idMal = media.long("idMal"),
             title = title?.string("english") ?: title?.string("romaji") ?: title?.string("native").orEmpty(),
             poster = media.objectOrNull("coverImage")?.string("extraLarge"),
             banner = media.string("bannerImage"),
-            episodes = episodes
+            episodes = episodes,
+            status = status,
+            progress = entry.int("progress") ?: 0,
+            format = media.string("format"),
+            firstEpisodeAiringAtEpochSec = premiere?.airingAtEpochSec
         )
     }
+
+    private fun parseAiringNodes(connection: JsonObject?): List<AniListAiringEpisode> =
+        connection?.arrayOrNull("nodes").orEmpty().mapNotNull { node ->
+            val obj = node as? JsonObject ?: return@mapNotNull null
+            val episode = obj.int("episode")?.takeIf { it > 0 } ?: return@mapNotNull null
+            val airingAt = obj.long("airingAt")?.takeIf { it > 0L } ?: return@mapNotNull null
+            AniListAiringEpisode(episode, airingAt)
+        }
 
     private suspend fun execute(
         token: String,
@@ -231,7 +247,11 @@ class OkHttpAniListApi(
             format = format,
             updatedAtEpochSec = entry.long("updatedAt")?.takeIf { it > 0L },
             listEntryId = entry.long("id"),
-            hasStartDate = entry.objectOrNull("startedAt")?.int("year") != null
+            hasStartDate = entry.objectOrNull("startedAt")?.int("year") != null,
+            // 0 is AniList's "no score" in every score format.
+            hasScore = ((entry["score"] as? JsonPrimitive)?.doubleOrNull ?: 0.0) > 0.0,
+            hasCompletionDate = entry.objectOrNull("completedAt")?.int("year") != null,
+            repeat = entry.int("repeat") ?: 0
         )
     }
 
@@ -242,7 +262,7 @@ class OkHttpAniListApi(
         const val INVALID_TOKEN_MESSAGE = "Invalid token"
         const val NOT_FOUND_MESSAGE = "Not Found."
         const val MEDIA_FIELDS = "id idMal episodes format"
-        const val ENTRY_FIELDS = "id status progress updatedAt startedAt { year }"
+        const val ENTRY_FIELDS = "id status progress updatedAt score startedAt { year } completedAt { year } repeat"
         const val VIEWER_QUERY = "query { Viewer { id name } }"
         const val LIST_COLLECTION_QUERY =
             "query (\$userId: Int) { MediaListCollection(userId: \$userId, type: ANIME) " +
@@ -255,13 +275,15 @@ class OkHttpAniListApi(
                 "{ $MEDIA_FIELDS mediaListEntry { $ENTRY_FIELDS } } }"
         const val AIRING_QUERY =
             "query (\$userId: Int) { MediaListCollection(userId: \$userId, type: ANIME, " +
-                "status_in: [CURRENT, PLANNING]) { lists { entries { media { id idMal " +
+                "status_in: [CURRENT, PLANNING]) { lists { entries { status progress media { id idMal format " +
                 "title { romaji english native } coverImage { extraLarge } bannerImage " +
+                "firstAiring: airingSchedule(perPage: 5) { nodes { episode airingAt } } " +
                 "airingSchedule(notYetAired: true, perPage: 25) { nodes { episode airingAt } } } } } } }"
         const val SAVE_ENTRY_MUTATION =
-            "mutation (\$mediaId: Int, \$progress: Int, \$status: MediaListStatus, \$startedAt: FuzzyDateInput) " +
+            "mutation (\$mediaId: Int, \$progress: Int, \$status: MediaListStatus, \$startedAt: FuzzyDateInput, " +
+                "\$repeat: Int) " +
                 "{ SaveMediaListEntry(mediaId: \$mediaId, progress: \$progress, status: \$status, " +
-                "startedAt: \$startedAt) { $ENTRY_FIELDS media { $MEDIA_FIELDS } } }"
+                "startedAt: \$startedAt, repeat: \$repeat) { $ENTRY_FIELDS media { $MEDIA_FIELDS } } }"
         const val DELETE_ENTRY_MUTATION =
             "mutation (\$id: Int) { DeleteMediaListEntry(id: \$id) { deleted } }"
     }

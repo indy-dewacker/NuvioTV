@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.R
+import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.data.anilist.AniListAuthState
 import com.nuvio.tv.data.anilist.isAniListOwned
@@ -99,4 +101,22 @@ class AniListUnmarkGateTest {
         episode = episode,
         overview = null
     )
+
+    @Test
+    fun `a rewatch turns the entry removal message into a lowered progress message`() {
+        val first = AniListUnmarkRequest.Episode(video("kitsu:7442:1", 1, 1), 1, 1)
+        val later = AniListUnmarkRequest.Episode(episode3, 1, 3)
+        val wholeSeason = AniListUnmarkRequest.Season(1, removesEntry = true)
+        val partSeason = AniListUnmarkRequest.Season(2, removesEntry = false)
+        val rewatching = CardListStatus.REWATCHING
+        val watching = CardListStatus.WATCHING
+
+        assertEquals(R.string.anilist_unmark_removes_message, unmarkMessageRes(first, watching))
+        assertEquals(R.string.anilist_unmark_removes_message, unmarkMessageRes(first, null))
+        assertEquals(R.string.anilist_unmark_removes_message, unmarkMessageRes(wholeSeason, watching))
+        assertEquals(R.string.anilist_unmark_rewatch_message, unmarkMessageRes(first, rewatching))
+        assertEquals(R.string.anilist_unmark_rewatch_message, unmarkMessageRes(wholeSeason, rewatching))
+        assertEquals(R.string.anilist_unmark_episode_message, unmarkMessageRes(later, rewatching))
+        assertEquals(R.string.anilist_unmark_season_message, unmarkMessageRes(partSeason, rewatching))
+    }
 }

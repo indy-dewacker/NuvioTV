@@ -3,9 +3,12 @@ package com.nuvio.tv.ui.screens.detail
 import androidx.lifecycle.SavedStateHandle
 import com.nuvio.tv.TestPreferencesStore
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.core.tracking.TrackingMediaReference
+import com.nuvio.tv.data.anilist.AniListBookmark
 import com.nuvio.tv.data.anilist.AniListAuthState
 import com.nuvio.tv.data.anilist.AniListOwnership
+import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.data.anilist.isAniListOwned
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
@@ -135,7 +138,59 @@ class MetaDetailsViewModelAniListUnmarkTest {
         coVerify(exactly = 1) { seasonRepository.removeFromHistoryBatch(any(), any(), any()) }
     }
 
-    private fun viewModel(): Pair<MetaDetailsViewModel, WatchProgressRepository> {
+    @Test
+    fun `the bookmark follows what AniList reports for the title`() {
+        val bookmark = FakeBookmark(BookmarkState(CardListStatus.PLANNING, removalLosesData = false))
+        val (viewModel, _) = viewModel(bookmark)
+
+        assertEquals(BookmarkState(CardListStatus.PLANNING, false), viewModel.bookmark.value)
+        assertEquals(listOf(PARENT), bookmark.asked)
+
+        bookmark.current.value = null
+
+        assertNull(viewModel.bookmark.value)
+    }
+
+    @Test
+    fun `picking a status calls setStatus once with it`() {
+        val bookmark = FakeBookmark(BookmarkState(null, removalLosesData = false))
+        val (viewModel, _) = viewModel(bookmark)
+
+        viewModel.onEvent(MetaDetailsEvent.OnBookmarkStatusPicked(CardListStatus.PAUSED))
+
+        assertEquals(listOf(Triple(PARENT, CardListStatus.PAUSED, false)), bookmark.picks)
+        assertEquals(emptyList<String>(), bookmark.removals)
+    }
+
+    @Test
+    fun `choosing remove calls remove once`() {
+        val bookmark = FakeBookmark(BookmarkState(CardListStatus.PAUSED, removalLosesData = true))
+        val (viewModel, _) = viewModel(bookmark)
+
+        viewModel.onEvent(MetaDetailsEvent.OnBookmarkRemoved)
+
+        assertEquals(listOf(PARENT), bookmark.removals)
+        assertEquals(emptyList<Triple<String, CardListStatus, Boolean>>(), bookmark.picks)
+    }
+
+    private class FakeBookmark(initial: BookmarkState?) : AniListBookmark {
+        val current = MutableStateFlow(initial)
+        val asked = mutableListOf<String>()
+        val picks = mutableListOf<Triple<String, CardListStatus, Boolean>>()
+        val removals = mutableListOf<String>()
+
+        override fun state(contentId: String) = current.also { asked += contentId }
+        override fun setStatus(contentId: String, status: CardListStatus, isMovie: Boolean) {
+            picks += Triple(contentId, status, isMovie)
+        }
+        override fun remove(contentId: String) {
+            removals += contentId
+        }
+    }
+
+    private fun viewModel(
+        bookmark: AniListBookmark = FakeBookmark(null)
+    ): Pair<MetaDetailsViewModel, WatchProgressRepository> {
         val profileManager = mockk<ProfileManager>(relaxed = true)
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
         val store = TestPreferencesStore()
@@ -160,7 +215,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
         val viewModel = MetaDetailsViewModel(
             context = mockk(relaxed = true),
             metaRepository = metaRepository,
-            libraryRepository = mockk(relaxed = true),
             watchProgressRepository = repository,
             watchedItemsPreferences = WatchedItemsPreferences(factory, profileManager),
             watchProgressSettingsDataStore = mockk(relaxed = true),
@@ -172,6 +226,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
             metaDetailsSessionState = mockk(relaxed = true),
             watchedSeriesStateHolder = watchedSeriesStateHolder,
             aniListOwnership = RuleOwnership(),
+            aniListBookmark = bookmark,
             savedStateHandle = SavedStateHandle(mapOf("itemId" to PARENT, "itemType" to "series"))
         )
         viewModel.showMetaForTest(meta())

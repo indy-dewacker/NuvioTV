@@ -167,8 +167,6 @@
     <string name="hero_writer">Skenaristi: %1$s</string>
     <string name="hero_play">Luaj</string>
     <string name="hero_play_episode">Luaj S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Shto në bibliotekë</string>
-    <string name="hero_remove_from_library">Hiq nga biblioteka</string>
     <string name="hero_mark_watched">Shëno si të shikuar</string>
     <string name="hero_mark_unwatched">Shëno si të pashikuar</string>
     <string name="hero_synopsis_read_more">Lexo më shumë</string>
@@ -187,8 +185,6 @@
     <string name="episodes_play">Luaj</string>
     <string name="play_manually">Luaj manualisht</string>
     <string name="episodes_season_actions">Veprimet e sezonit</string>
-    <string name="detail_added_to_library">U shtua në bibliotekë</string>
-    <string name="detail_removed_from_library">U hoq nga biblioteka</string>
     <string name="detail_episode_marked_watched">Episodi u shënua si i shikuar</string>
     <string name="detail_episode_marked_unwatched">Episodi u shënua si i pashikuar</string>
     <string name="detail_movie_marked_watched">U shënua si i shikuar</string>
@@ -292,7 +288,6 @@
     <string name="tracking_accounts_title">Llogaritë</string>
     <string name="tracking_accounts_subtitle">Lidh dhe menaxho shërbimet e gjurmimit</string>
     <string name="tracking_sources_title">Burimet</string>
-    <string name="tracking_sources_subtitle">Zgjidh nga ku Nuvio lexon bibliotekën dhe progresin e shikimit. Scrobbling i riprodhimit mbetet aktiv për çdo shërbim të lidhur.</string>
     <string name="tracking_status_connected">Lidhur</string>
     <string name="tracking_status_disconnected">Jo i lidhur</string>
     <string name="tracking_status_waiting">Në pritje të miratimit</string>
@@ -300,7 +295,6 @@
     <string name="tracking_finish_connection">Përfundo miratimin e lidhjes</string>
     <string name="tracking_connecting_provider">Duke nisur lidhjen me %1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Zgjidh shërbimin nga i cili Nuvio lexon për vazhdim dhe Vazhdo shikimin. Scrobbling mbetet aktiv për çdo shërbim të lidhur.</string>
-    <string name="tracking_library_source_dialog_subtitle">Zgjidh shërbimin nga i cili Nuvio lexon Bibliotekën. Scrobbling i riprodhimit mbetet aktiv për çdo shërbim të lidhur.</string>
     <string name="settings_network">Shpejtësia e rrjetit</string>
     <string name="settings_network_subtitle">Diagnostikimi i vonesës dhe shkarkimit</string>
     <string name="settings_advanced">Të avancuara</string>
@@ -798,12 +792,6 @@
     <string name="debug_error_dialog_title">Gabim riprodhimi</string>
     <string name="debug_error_dialog_subtitle">Ndodhi një gabim gjatë riprodhimit.\n\nGabim: Gabim testues i simuluar - ky nuk është një dështim real. Burimi ktheu HTTP 503 (Shërbimi nuk është i disponueshëm).</string>
     <string name="debug_dismiss">Mbyll</string>
-    <string name="debug_section_library">Biblioteka</string>
-    <string name="debug_generate_library_title">Gjenero artikuj të bibliotekës</string>
-    <string name="debug_generate_library_subtitle">Shto filma/seriale të rastësishme në bibliotekë për testim</string>
-    <string name="debug_generate_library_placeholder">Numri i artikujve</string>
-    <string name="debug_generate_library_button">Gjenero</string>
-    <string name="debug_generating_library">Duke gjeneruar\u2026</string>
     <string name="profile_title">Profilet</string>
     <string name="profile_manage_button">Menaxho profilet</string>
     <string name="profile_manage_title">Menaxho profilet</string>
@@ -1111,15 +1099,9 @@
     <string name="search_no_results_title">Nuk ka rezultate</string>
     <string name="search_no_results_subtitle">Provo të kërkosh me fjalë kyçe të tjera</string>
     <string name="search_error_no_catalogs">Nuk u gjetën katalogë të kërkueshëm në shtesat e instaluara</string>
-    <string name="library_title">Biblioteka</string>
-    <string name="library_filter_list">Lista</string>
     <string name="library_filter_type">Lloji</string>
     <string name="library_filter_sort">Renditja</string>
-    <string name="library_filter_genre">Zhanri</string>
-    <string name="library_filter_year">Viti</string>
     <string name="library_filter_watched">Shikuar</string>
-    <string name="library_watched_filter_all">Të gjitha</string>
-    <string name="library_watched_filter_watched">Shikuar</string>
     <string name="library_watched_filter_unwatched">Të pashikuara</string>
     <string name="genre_action">Aksion</string>
     <string name="genre_adventure">Aventurë</string>
@@ -1148,41 +1130,6 @@
     <string name="genre_soap">Telenovelë</string>
     <string name="genre_talk">Talk show</string>
     <string name="genre_war_politics">Luftë dhe Politikë</string>
-    <string name="library_sort_provider_order">Renditja e ofruesit</string>
-    <string name="library_sort_added_desc">Shtuar ↓</string>
-    <string name="library_sort_added_asc">Shtuar ↑</string>
-    <string name="library_sort_title_asc">Titulli A-Z</string>
-    <string name="library_sort_title_desc">Titulli Z-A</string>
-    <string name="library_manage_lists">Menaxho listat</string>
-    <string name="library_no_lists">Ende nuk ka lista personale.</string>
-    <string name="library_list_create">Krijo</string>
-    <string name="library_list_edit">Redakto</string>
-    <string name="library_list_move_up">Zhvendos lart</string>
-    <string name="library_list_move_down">Zhvendos poshtë</string>
-    <string name="library_list_delete">Fshi</string>
-    <string name="library_list_close">Mbyll</string>
-    <string name="library_list_name_label">Emri</string>
-    <string name="library_error_list_name_required">Kërkohet emri i listës</string>
-    <string name="library_list_description_label">Përshkrimi</string>
-    <string name="library_list_privacy">Privatësia</string>
-    <string name="library_delete_title">Të fshihet kjo listë?</string>
-    <string name="library_delete_confirm">Fshi</string>
-    <string name="library_source_local">LOKAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Ruajtur</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">Lista e shikimit</string>
-    <string name="library_status_watching">Duke shikuar</string>
-    <string name="library_status_plan_to_watch">Planifikuar për t’u shikuar</string>
-    <string name="library_status_on_hold">Në pritje</string>
-    <string name="library_status_completed">Përfunduar</string>
-    <string name="library_status_dropped">Braktisur</string>
-    <string name="library_syncing_library">Duke sinkronizuar bibliotekën\u2026</string>
-    <string name="library_type_all">Të gjitha</string>
-    <string name="library_list_create_dialog_title">Krijo listë</string>
-    <string name="library_list_edit_dialog_title">Redakto listën</string>
-    <string name="library_sync_btn">Sinkronizo</string>
-    <string name="library_syncing_btn">Duke sinkronizuar\u2026</string>
     <!-- Cloud library repository errors -->
     <!-- AccountSettingsContent -->
     <string name="auth_qr_title">Hyr me QR</string>
@@ -1195,7 +1142,7 @@
     <string name="profile_selection_primary_badge">KRYESOR</string>
     <string name="profile_selection_options_title">Opsionet e profilit</string>
     <string name="profile_delete_confirm_title">Të fshihet profili?</string>
-    <string name="profile_delete_confirm_subtitle">Kjo do ta fshijë përgjithmonë këtë profil dhe të gjitha të dhënat e tij, përfshirë bibliotekën, historikun e shikimit dhe cilësimet e shtesave. Kjo nuk mund të zhbëhet.</string>
+    <string name="profile_delete_confirm_subtitle">Kjo do ta fshijë përgjithmonë këtë profil dhe të gjitha të dhënat e tij, përfshirë historikun e shikimit dhe cilësimet e shtesave. Kjo nuk mund të zhbëhet.</string>
     <string name="profile_delete_btn">Fshi profilin</string>
     <string name="profile_saving">Duke ruajtur\u2026</string>
     <string name="catalog_see_all_from">nga %1$s</string>
@@ -1230,7 +1177,6 @@
     <string name="nav_home">Faqja kryesore</string>
     <string name="nav_discover">Zbulo</string>
     <string name="nav_search">Kërko</string>
-    <string name="nav_library">Biblioteka</string>
     <string name="nav_addons">Shtesa</string>
     <string name="nav_movies">Filma</string>
     <string name="nav_series">Seriale</string>
@@ -1292,9 +1238,6 @@
     <string name="cd_donation_qr">Kodi QR i donacionit</string>
     <string name="cd_expand">Zgjero %1$s</string>
     <string name="cd_collapse">Palos %1$s</string>
-    <string name="debug_generate_description">Artikulli %1$s #%2$d i gjeneruar për debug</string>
-    <string name="debug_generate_result_failed">Dështoi: %1$s</string>
-    <string name="debug_generate_library_result_added">U shtuan %1$d artikuj në bibliotekë</string>
     <!-- Collection Management -->
     <string name="collections_header">Koleksionet</string>
     <string name="collections_delete_confirm_title">Të fshihet koleksioni?</string>
@@ -1501,31 +1444,9 @@
     <string name="collections_import_error_source_required_fields">Koleksioni \"%1$s\", dosja \"%2$s\", burimi %3$d: mungojnë fushat e kërkuara</string>
     <string name="collections_import_error_json_parse">Gabim në analizimin e JSON: %1$s</string>
     <!-- Library messages -->
-    <string name="library_synced">Biblioteka u sinkronizua</string>
-    <string name="library_error_refresh_failed">Rifreskimi i bibliotekës dështoi</string>
-    <string name="library_list_created">Lista u krijua</string>
-    <string name="library_error_invalid_list">Listë e pavlefshme</string>
-    <string name="library_list_updated">Lista u përditësua</string>
-    <string name="library_error_save_list_failed">Ruajtja e listës dështoi</string>
-    <string name="library_list_deleted">Lista u fshi</string>
-    <string name="library_error_delete_list_failed">Fshirja e listës dështoi</string>
-    <string name="library_list_order_updated">Renditja e listave u përditësua</string>
-    <string name="library_error_reorder_lists_failed">Riorganizimi i listave dështoi</string>
-    <string name="library_list_fallback_title">Lista</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Private</string>
-    <string name="library_privacy_link">Lidhje</string>
-    <string name="library_privacy_friends">Miqtë</string>
-    <string name="library_privacy_public">Publike</string>
     <string name="error_open_browser_failed">Hapja e shfletuesit dështoi</string>
-    <string name="tracking_removal_title">Të hiqet nga %1$s?</string>
-    <string name="tracking_removal_message">Heqja e “%1$s” nga %2$s do të pastrojë gjithashtu %3$s e tij atje. Kjo nuk mund të zhbëhet.</string>
-    <string name="tracking_removal_impact_history">historiku i shikimit</string>
-    <string name="tracking_removal_impact_rating">vlerësimi</string>
-    <string name="tracking_removal_impact_history_rating">historiku i shikimit dhe vlerësimi</string>
-    <string name="action_remove_anyway">Hiq gjithsesi</string>
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Përditësimi i bibliotekës dështoi</string>
     <string name="detail_error_update_watched_failed">Përditësimi i statusit të shikimit dështoi</string>
     <string name="detail_error_update_episode_watched_failed">Përditësimi i statusit të shikimit të episodit dështoi</string>
     <!-- Search errors -->
@@ -1571,8 +1492,6 @@
     <string name="stream_error_fetch_failed">Marrja e transmetimeve dështoi</string>
     <!-- Home: poster long-press list picker errors -->
     <!-- Profile selection: PIN overlay messages -->
-    <string name="watchlist_removed">U hoq nga lista e shikimit</string>
-    <string name="watchlist_added">U shtua në listën e shikimit</string>
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <!-- Debrid: selection count + size range labels -->
     <!-- Subtitle selection: unknown language fallback -->

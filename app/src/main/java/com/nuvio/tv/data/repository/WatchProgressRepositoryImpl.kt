@@ -576,6 +576,10 @@ class WatchProgressRepositoryImpl @Inject constructor(
     }
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    override fun observeAniListRewatchingSeries(): Flow<Set<String>> =
+        aniListState.flatMapLatest { aniList -> aniList?.rewatchingSeriesIds ?: flowOf(emptySet()) }
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     override fun observeAniListCompletedSeries(): Flow<Set<String>> =
         aniListState.flatMapLatest { aniList ->
             if (aniList == null) {

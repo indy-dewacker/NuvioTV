@@ -163,8 +163,6 @@
     <string name="hero_writer">எழுத்தாளர்: %1$s</string>
     <string name="hero_play">இயக்கு</string>
     <string name="hero_play_episode">இயக்கு S%1$d E%2$d</string>
-    <string name="hero_add_to_library">நூலகத்தில் சேர்</string>
-    <string name="hero_remove_from_library">நூலகத்திலிருந்து நீக்கு</string>
     <string name="hero_mark_watched">பார்த்ததாக குறி</string>
     <string name="hero_mark_unwatched">பார்க்காததாக குறி</string>
 
@@ -185,8 +183,6 @@
     <string name="episodes_season_actions">சீசன் செயல்கள்</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">நூலகத்தில் சேர்க்கப்பட்டது</string>
-    <string name="detail_removed_from_library">நூலகத்திலிருந்து நீக்கப்பட்டது</string>
     <string name="detail_episode_marked_watched">அத்தியாயம் பார்த்ததாக குறிக்கப்பட்டது</string>
     <string name="detail_episode_marked_unwatched">அத்தியாயம் பார்க்காததாக குறிக்கப்பட்டது</string>
     <string name="detail_movie_marked_watched">பார்த்ததாக குறிக்கப்பட்டது</string>
@@ -662,12 +658,6 @@
     <string name="debug_error_dialog_title">இயக்கப் பிழை</string>
     <string name="debug_error_dialog_subtitle">இயக்கத்தின் போது ஒரு பிழை ஏற்பட்டது.\n\nபிழை: சோதனைக்காக உருவாக்கப்பட்ட பிழை - இது உண்மையான தோல்வி அல்ல. மூலம் HTTP 503 (சேவை கிடைக்கவில்லை) என்பதை திருப்பியது.</string>
     <string name="debug_dismiss">மூடு</string>
-    <string name="debug_section_library">நூலகம்</string>
-    <string name="debug_generate_library_title">நூலக உருப்படிகள் உருவாக்கு</string>
-    <string name="debug_generate_library_subtitle">சோதனைக்காக சீரற்ற திரைப்படங்கள்/நிகழ்ச்சிகளை நூலகத்தில் சேர்க்கவும்</string>
-    <string name="debug_generate_library_placeholder">உருப்படிகளின் எண்ணிக்கை</string>
-    <string name="debug_generate_library_button">உருவாக்கு</string>
-    <string name="debug_generating_library">உருவாக்கப்படுகிறது…</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">சுயவிவரங்கள்</string>
@@ -967,12 +957,8 @@
     <string name="search_voice_unavailable">இந்த சாதனத்தில் குரல் தேடல் கிடைக்காது.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">நூலகம்</string>
-    <string name="library_filter_list">பட்டியல்</string>
     <string name="library_filter_type">வகை</string>
     <string name="library_filter_sort">வரிசைப்படுத்து</string>
-    <string name="library_filter_genre">வகைமை</string>
-    <string name="library_filter_year">ஆண்டு</string>
     <!-- Genre names (from TMDB movie + TV) -->
     <string name="genre_action">அதிரடி</string>
     <string name="genre_adventure">சாகசம்</string>
@@ -1002,29 +988,6 @@
     <string name="genre_soap">சோப்</string>
     <string name="genre_talk">உரையாடல்</string>
     <string name="genre_war_politics">போர் &amp; அரசியல்</string>
-    <string name="library_sort_added_desc">சேர்த்தது ↓</string>
-    <string name="library_sort_added_asc">சேர்த்தது ↑</string>
-    <string name="library_sort_title_asc">தலைப்பு A-Z</string>
-    <string name="library_sort_title_desc">தலைப்பு Z-A</string>
-    <string name="library_manage_lists">பட்டியல்களை நிர்வகி</string>
-    <string name="library_no_lists">தனிப்பட்ட பட்டியல்கள் இன்னும் இல்லை.</string>
-    <string name="library_list_create">உருவாக்கு</string>
-    <string name="library_list_edit">திருத்து</string>
-    <string name="library_list_move_up">மேலே நகர்த்து</string>
-    <string name="library_list_move_down">கீழே நகர்த்து</string>
-    <string name="library_list_delete">அழி</string>
-    <string name="library_list_close">மூடு</string>
-    <string name="library_list_name_label">பெயர்</string>
-    <string name="library_error_list_name_required">பட்டியல் பெயர் அவசியம்</string>
-    <string name="library_list_description_label">விளக்கம்</string>
-    <string name="library_list_privacy">தனியுரிமை</string>
-    <string name="library_delete_title">இந்த பட்டியலை அழிக்கவா?</string>
-    <string name="library_delete_confirm">அழி</string>
-    <string name="library_source_local">உள்ளகம்</string>
-    <string name="library_source_nuvio">நூவியோ</string>
-    <string name="library_watchlist">பார்க்க வேண்டிய பட்டியல்</string>
-    <string name="library_syncing_library">நூலகம் ஒத்திசைக்கப்படுகிறது\u2026</string>
-    <string name="library_type_all">அனைத்தும்</string>
 
         <!-- AccountSettingsContent -->
 
@@ -1049,7 +1012,7 @@
     <string name="profile_selection_primary_badge">முதன்மை</string>
     <string name="profile_selection_options_title">சுயவிவர விருப்பங்கள்</string>
     <string name="profile_delete_confirm_title">சுயவிவரத்தை நீக்கவா?</string>
-    <string name="profile_delete_confirm_subtitle">இது இந்த சுயவிவரத்தையும் அதன் அனைத்து தரவுகளையும், நூலகம், பார்வை வரலாறு மற்றும் அடான் அமைப்புகள் உட்பட நிரந்தரமாக நீக்கும். இதை மீட்டெடுக்க முடியாது.</string>
+    <string name="profile_delete_confirm_subtitle">இது இந்த சுயவிவரத்தையும் அதன் அனைத்து தரவுகளையும், பார்வை வரலாறு மற்றும் அடான் அமைப்புகள் உட்பட நிரந்தரமாக நீக்கும். இதை மீட்டெடுக்க முடியாது.</string>
     <string name="profile_delete_btn">சுயவிவரம் நீக்கு</string>
     <string name="profile_saving">சேமிக்கப்படுகிறது\u2026</string>
 
@@ -1101,7 +1064,6 @@
     <string name="nav_home">முகப்பு</string>
     <string name="nav_discover">கண்டறிதல்</string>
     <string name="nav_search">தேடல்</string>
-    <string name="nav_library">நூலகம்</string>
     <string name="nav_addons">அடான்கள்</string>
     <string name="nav_movies">திரைப்படங்கள்</string>
     <string name="nav_series">தொடர்கள்</string>
@@ -1109,8 +1071,6 @@
     <string name="action_select">தேர்ந்தெடு</string>
     <string name="cd_expand_sidebar">பக்கப்பட்டியை விரிவாக்கு</string>
 
-    <string name="watchlist_added">பார்ப்புப் பட்டியலில் சேர்க்கப்பட்டது</string>
-    <string name="watchlist_removed">பார்ப்புப் பட்டியலிலிருந்து அகற்றப்பட்டது</string>
 
     <!-- Account Screen -->
 
@@ -1123,10 +1083,6 @@
     <string name="discover_disabled_subtitle">வடிவமைப்பு அமைப்புகளில் கண்டறிதலை இயக்கு</string>
 
     <!-- Library -->
-    <string name="library_list_create_dialog_title">பட்டியல் உருவாக்கு</string>
-    <string name="library_list_edit_dialog_title">பட்டியல் திருத்து</string>
-    <string name="library_sync_btn">ஒத்திசை</string>
-    <string name="library_syncing_btn">ஒத்திசைக்கப்படுகிறது\u2026</string>
 
     <!-- Error messages (shared) -->
     <string name="error_network_required">இந்த அம்சத்தை பயன்படுத்த வைஃபை அல்லது ஈதர்நெட்டுடன் இணைக்கவும்</string>
@@ -1197,9 +1153,6 @@
     <string name="cd_collapse">சுருக்கு %1$s</string>
 
     <!-- Debug -->
-    <string name="debug_generate_description">டீபக் உருவாக்கிய %1$s உருப்பு #%2$d</string>
-    <string name="debug_generate_result_failed">தோல்வி: %1$s</string>
-    <string name="debug_generate_library_result_added">நூலகத்தில் %1$d உருப்படிகள் சேர்க்கப்பட்டன</string>
 
     <!-- Collection Management -->
     <string name="collections_header">தொகுப்புகள்</string>
@@ -1415,25 +1368,9 @@
     <string name="collections_import_error_json_parse">JSON பகுப்பாய்வு பிழை: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">நூலகம் ஒத்திசைக்கப்பட்டது</string>
-    <string name="library_error_refresh_failed">நூலகத்தைப் புதுப்பிக்க முடியவில்லை</string>
-    <string name="library_list_created">பட்டியல் உருவாக்கப்பட்டது</string>
-    <string name="library_error_invalid_list">தவறான பட்டியல்</string>
-    <string name="library_list_updated">பட்டியல் புதுப்பிக்கப்பட்டது</string>
-    <string name="library_error_save_list_failed">பட்டியலைச் சேமிக்க முடியவில்லை</string>
-    <string name="library_list_deleted">பட்டியல் நீக்கப்பட்டது</string>
-    <string name="library_error_delete_list_failed">பட்டியலை நீக்க முடியவில்லை</string>
-    <string name="library_list_order_updated">பட்டியல் வரிசை புதுப்பிக்கப்பட்டது</string>
-    <string name="library_error_reorder_lists_failed">பட்டியல்களை மறுவரிசைப்படுத்த முடியவில்லை</string>
-    <string name="library_list_fallback_title">பட்டியல்</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">தனிப்பட்டது</string>
-    <string name="library_privacy_link">இணைப்பு</string>
-    <string name="library_privacy_friends">நண்பர்கள்</string>
-    <string name="library_privacy_public">பொது</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">நூலகத்தைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="detail_error_update_watched_failed">பார்த்த நிலையைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="detail_error_update_episode_watched_failed">அத்தியாயம் பார்த்த நிலையைப் புதுப்பிக்க முடியவில்லை</string>
 

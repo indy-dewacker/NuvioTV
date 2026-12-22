@@ -56,7 +56,10 @@ internal object AniListCollectionCodec {
                     progress = entry.progress,
                     episodes = entry.episodes,
                     format = entry.format,
-                    updatedAt = entry.updatedAtEpochSec
+                    updatedAt = entry.updatedAtEpochSec,
+                    hasStartDate = entry.hasStartDate.takeUnless { entry.detailsUnknown },
+                    hasScore = entry.hasScore.takeUnless { entry.detailsUnknown },
+                    hasCompletionDate = entry.hasCompletionDate.takeUnless { entry.detailsUnknown }
                 )
             }
         )
@@ -75,7 +78,12 @@ internal object AniListCollectionCodec {
                     progress = entry.progress,
                     episodes = entry.episodes,
                     format = entry.format,
-                    updatedAtEpochSec = entry.updatedAt
+                    updatedAtEpochSec = entry.updatedAt,
+                    hasStartDate = entry.hasStartDate == true,
+                    hasScore = entry.hasScore == true,
+                    hasCompletionDate = entry.hasCompletionDate == true,
+                    detailsUnknown = entry.hasStartDate == null || entry.hasScore == null ||
+                        entry.hasCompletionDate == null
                 )
             }
         )
@@ -92,6 +100,9 @@ internal object AniListCollectionCodec {
         val progress: Int,
         val episodes: Int? = null,
         val format: String? = null,
-        val updatedAt: Long? = null
+        val updatedAt: Long? = null,
+        val hasStartDate: Boolean? = null,
+        val hasScore: Boolean? = null,
+        val hasCompletionDate: Boolean? = null
     )
 }

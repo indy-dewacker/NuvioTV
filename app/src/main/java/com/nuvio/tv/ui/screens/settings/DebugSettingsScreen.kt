@@ -33,7 +33,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -49,7 +48,6 @@ import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.components.InputField
 
 @Composable
 fun DebugSettingsContent(
@@ -141,27 +139,6 @@ fun DebugSettingsContent(
                     subtitle = stringResource(R.string.debug_buffer_logs_subtitle),
                     checked = uiState.bufferLogsEnabled,
                     onToggle = { viewModel.onEvent(DebugSettingsEvent.ToggleBufferLogs(it)) }
-                )
-            }
-
-            // ── Library Testing ──
-            item(key = "debug_library_header") {
-                Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
-                Text(
-                    text = stringResource(R.string.debug_section_library),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.padding(bottom = NuvioTheme.spacing.xs)
-                )
-            }
-
-            item(key = "debug_generate_library") {
-                DebugGenerateLibraryCard(
-                    isLoading = uiState.generateLibraryLoading,
-                    result = uiState.generateLibraryResult,
-                    onGenerate = { count ->
-                        viewModel.onEvent(DebugSettingsEvent.GenerateLibraryItems(count))
-                    }
                 )
             }
         }
@@ -386,58 +363,6 @@ private fun DebugDialogButton(
                 .fillMaxWidth()
                 .padding(vertical = NuvioTheme.spacing.md, horizontal = NuvioTheme.spacing.lg),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-    }
-}
-
-@Composable
-private fun DebugGenerateLibraryCard(
-    isLoading: Boolean,
-    result: String?,
-    onGenerate: (count: Int) -> Unit
-) {
-    var countText by remember { mutableStateOf("") }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(NuvioTheme.spacing.xs),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Text(
-            text = stringResource(R.string.debug_generate_library_title),
-            style = MaterialTheme.typography.titleMedium,
-            color = NuvioTheme.colors.TextPrimary
-        )
-        Text(
-            text = stringResource(R.string.debug_generate_library_subtitle),
-            style = MaterialTheme.typography.bodySmall,
-            color = NuvioTheme.colors.TextSecondary
-        )
-
-        InputField(
-            value = countText,
-            onValueChange = { countText = it.filter { c -> c.isDigit() } },
-            placeholder = stringResource(R.string.debug_generate_library_placeholder),
-            keyboardType = KeyboardType.Number
-        )
-
-        if (result != null) {
-            Text(
-                text = result,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (result.startsWith("Failed")) NuvioTheme.colors.Error else NuvioTheme.colors.Secondary
-            )
-        }
-
-        DebugDialogButton(
-            text = if (isLoading) stringResource(R.string.debug_generating_library) else stringResource(R.string.debug_generate_library_button),
-            onClick = {
-                val count = countText.replace(Regex("[^0-9]"), "").toIntOrNull()
-                if (!isLoading && count != null && count > 0) {
-                    onGenerate(count)
-                }
-            }
         )
     }
 }

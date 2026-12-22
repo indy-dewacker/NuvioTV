@@ -94,6 +94,29 @@ class AniListCompletedSeriesBadgeTest {
         job.cancel()
     }
 
+    @Test
+    fun `a series moved to Rewatching loses its badge and nothing else`() = runTest {
+        holder.updateWithValidation(
+            ids = setOf(COMPLETED, FULLY_WATCHED),
+            validatedIds = setOf(COMPLETED, FULLY_WATCHED, STILL_WATCHING),
+            revalidateAt = mapOf(COMPLETED to Long.MAX_VALUE, STILL_WATCHING to Long.MAX_VALUE)
+        )
+        val rewatching = MutableStateFlow(emptySet<String>())
+        val repository = mockk<WatchProgressRepository> {
+            every { observeAniListRewatchingSeries() } returns rewatching
+        }
+        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
+            observeAniListRewatches(holder, repository)
+        }
+
+        rewatching.value = setOf(COMPLETED)
+
+        assertEquals(setOf(FULLY_WATCHED), holder.fullyWatchedSeriesIds.value)
+        assertFalse(holder.isSeriesValidationFresh(COMPLETED))
+        assertTrue(holder.isSeriesValidationFresh(STILL_WATCHING))
+        job.cancel()
+    }
+
     private companion object {
         const val COMPLETED = "mal:11061"
         const val STILL_WATCHING = "mal:5114"

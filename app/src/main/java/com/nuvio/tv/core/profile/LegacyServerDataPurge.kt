@@ -114,11 +114,6 @@ class LegacyServerDataPurge internal constructor(
         purgeStore(profileId, WATCHED_FEATURE) { prefs ->
             dropSetRows(prefs, "watched_items", "contentId")
         }
-        purgeStore(profileId, LIBRARY_FEATURE) { prefs ->
-            dropSetRows(prefs, "library_items", "id")
-            dropSetRows(prefs, "library_pending_upserts", "contentId")
-            dropSetRows(prefs, "library_pending_deletes", "contentId")
-        }
         purgeStore(profileId, LAYOUT_FEATURE) { dropLayoutKeys(it) }
     }
 
@@ -256,7 +251,6 @@ class LegacyServerDataPurge internal constructor(
             "watch_progress_archive_preferences"
         )
         private const val WATCHED_FEATURE = "watched_items_preferences"
-        private const val LIBRARY_FEATURE = "library_preferences"
         private const val LAYOUT_FEATURE = "layout_settings"
         private val CATALOG_KEY_LIST_PREFS = listOf(
             "home_catalog_order_keys",

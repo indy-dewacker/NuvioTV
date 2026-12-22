@@ -99,6 +99,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import com.nuvio.tv.R
+import com.nuvio.tv.core.tracking.CardListStatus
+import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -451,6 +453,7 @@ fun MetaDetailsScreen(
     val playbackAvailability = LocalPlaybackAvailability.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val posterCardCornerRadiusDp by viewModel.posterCardCornerRadiusDp.collectAsStateWithLifecycle()
+    val bookmark by viewModel.bookmark.collectAsStateWithLifecycle()
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(
         initialValue = false
     )
@@ -751,7 +754,7 @@ fun MetaDetailsScreen(
                     seasons = uiState.seasons,
                     selectedSeason = uiState.selectedSeason,
                     episodesForSeason = uiState.episodesForSeason,
-                    isInLibrary = uiState.isInLibrary,
+                    bookmark = bookmark,
                     nextToWatch = uiState.nextToWatch,
                     episodeProgressMap = uiState.episodeProgressMap,
                     watchedEpisodes = uiState.watchedEpisodes,
@@ -817,7 +820,8 @@ fun MetaDetailsScreen(
                         )
                     },
                     showManualPlayOption = effectiveAutoplayEnabled,
-                    onToggleLibrary = { viewModel.onEvent(MetaDetailsEvent.OnToggleLibrary) },
+                    onBookmarkStatusPicked = { viewModel.onEvent(MetaDetailsEvent.OnBookmarkStatusPicked(it)) },
+                    onBookmarkRemoved = { viewModel.onEvent(MetaDetailsEvent.OnBookmarkRemoved) },
                     onToggleMovieWatched = { viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched) },
                     onToggleEpisodeWatched = { video ->
                         viewModel.onEvent(MetaDetailsEvent.OnToggleEpisodeWatched(video))
@@ -846,7 +850,8 @@ fun MetaDetailsScreen(
             AniListUnmarkConfirmationDialog(
                 request = request,
                 onConfirm = { viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed) },
-                onDismiss = { viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkCancelled) }
+                onDismiss = { viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkCancelled) },
+                status = bookmark?.status
             )
         }
 
@@ -895,7 +900,7 @@ private fun MetaDetailsContent(
     seasons: List<Int>,
     selectedSeason: Int,
     episodesForSeason: List<Video>,
-    isInLibrary: Boolean,
+    bookmark: BookmarkState?,
     nextToWatch: NextToWatch?,
     episodeProgressMap: Map<Pair<Int, Int>, WatchProgress>,
     watchedEpisodes: Set<Pair<Int, Int>>,
@@ -919,7 +924,8 @@ private fun MetaDetailsContent(
     onPlayManuallyClick: (String) -> Unit,
     onPlayStartFromBeginningClick: (String) -> Unit = {},
     showManualPlayOption: Boolean,
-    onToggleLibrary: () -> Unit,
+    onBookmarkStatusPicked: (CardListStatus) -> Unit,
+    onBookmarkRemoved: () -> Unit,
     onToggleMovieWatched: () -> Unit,
     onToggleEpisodeWatched: (Video) -> Unit,
     onMarkSeasonWatched: (Int) -> Unit,
@@ -1721,8 +1727,9 @@ private fun MetaDetailsContent(
                         } else {
                             null
                         },
-                        isInLibrary = isInLibrary,
-                        onToggleLibrary = onToggleLibrary,
+                        bookmark = bookmark,
+                        onBookmarkStatusPicked = onBookmarkStatusPicked,
+                        onBookmarkRemoved = onBookmarkRemoved,
                         isMovieWatched = isMovieWatched,
                         isMovieWatchedPending = isMovieWatchedPending,
                         onToggleMovieWatched = onToggleMovieWatched,

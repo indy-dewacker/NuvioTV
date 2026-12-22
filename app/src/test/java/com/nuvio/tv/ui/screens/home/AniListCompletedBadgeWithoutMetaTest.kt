@@ -134,7 +134,7 @@ class AniListCompletedBadgeWithoutMetaTest {
             addonRefreshSignal = AddonRefreshSignal(),
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = repository,
-            libraryRepository = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true),
             metaRepository = metaRepository,
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),
@@ -146,7 +146,7 @@ class AniListCompletedBadgeWithoutMetaTest {
             tvRecommendationManager = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
-                every { premiereRefreshIds } returns flowOf(emptySet())
+                every { premiereAccounts } returns flowOf()
             }
         )
         viewModel.startupGracePeriodActive = false

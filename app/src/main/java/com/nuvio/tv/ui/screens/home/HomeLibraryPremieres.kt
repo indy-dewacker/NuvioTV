@@ -79,12 +79,15 @@ internal fun libraryPremiereCards(
     )
 }
 
-private fun ContinueWatchingItem.NextUp.premiereEnrichmentKey(): String = "${info.contentId}|${info.videoId}"
+// Not keyed by video id: the enrichment itself replaces that with the add-on's.
+private fun ContinueWatchingItem.NextUp.premiereEnrichmentKey(): String = "${info.contentId}|premiere"
 
 internal fun ContinueWatchingItem.NextUp.withPremiereEnrichment(enriched: CachedPremiereEnrichment?): ContinueWatchingItem.NextUp {
     if (enriched == null) return this
     return copy(
         info = info.copy(
+            videoId = enriched.videoId ?: info.videoId,
+            backdrop = enriched.backdrop ?: info.backdrop,
             logo = info.logo ?: enriched.logo,
             episodeTitle = info.episodeTitle ?: enriched.episodeTitle,
             episodeDescription = enriched.episodeDescription ?: info.episodeDescription,
@@ -139,7 +142,9 @@ private suspend fun HomeViewModel.enrichLibraryPremieres(cards: List<ContinueWat
             genres = info.genres,
             releaseInfo = info.releaseInfo,
             contentLanguage = info.contentLanguage,
-            storedAtMs = System.currentTimeMillis()
+            storedAtMs = System.currentTimeMillis(),
+            videoId = info.videoId,
+            backdrop = info.backdrop
         )
         enrichedAny = true
     }
@@ -288,9 +293,9 @@ internal fun HomeViewModel.observeLibraryPremiereRefresh() {
     viewModelScope.launch {
         initialCwResolved.first { it }
         delay(PREMIERE_REFRESH_DELAY_MS)
-        calendarRepository.premiereRefreshIds.collect { ids ->
+        calendarRepository.premiereAccounts.collect {
             lastLibraryPremiereRefreshAtMs = SystemClock.elapsedRealtime()
-            calendarRepository.refresh(ids)
+            calendarRepository.refreshPremieres()
         }
     }
 }
@@ -300,5 +305,5 @@ internal fun HomeViewModel.refreshLibraryPremieresIfStale() {
     val nowMs = SystemClock.elapsedRealtime()
     if (lastLibraryPremiereRefreshAtMs == 0L || nowMs - lastLibraryPremiereRefreshAtMs < PREMIERE_REFRESH_TTL_MS) return
     lastLibraryPremiereRefreshAtMs = nowMs
-    viewModelScope.launch { calendarRepository.refresh(calendarRepository.premiereRefreshIds.first()) }
+    viewModelScope.launch { calendarRepository.refreshPremieres() }
 }

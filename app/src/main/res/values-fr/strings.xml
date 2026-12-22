@@ -181,8 +181,6 @@
     <string name="hero_writer">Scénariste&#160;: %1$s</string>
     <string name="hero_play">Regarder</string>
     <string name="hero_play_episode">Regarder S%1$d E%2$d</string>
-    <string name="hero_add_to_library">Ajouter à la bibliothèque</string>
-    <string name="hero_remove_from_library">Retirer de la bibliothèque</string>
     <string name="hero_mark_watched">Marquer comme vu</string>
     <string name="hero_mark_unwatched">Marquer comme non vu</string>
     <string name="hero_synopsis_read_more">Lire la suite</string>
@@ -206,9 +204,6 @@
     <string name="play_manually">Regarder manuellement</string>
     <string name="episodes_season_actions">Actions sur la saison</string>
 
-    <string name="detail_added_to_library">Ajouté à la bibliothèque.</string>
-    <string name="cd_in_library">Dans la bibliothèque</string>
-    <string name="detail_removed_from_library">Retiré de la bibliothèque.</string>
     <string name="detail_episode_marked_watched">Épisode marqué comme vu.</string>
     <string name="detail_episode_marked_unwatched">Épisode marqué comme non vu.</string>
     <string name="detail_episode_marked_rewatched">Épisode marqué comme revu.</string>
@@ -356,7 +351,6 @@
     <string name="tracking_accounts_title">Comptes</string>
     <string name="tracking_accounts_subtitle">Connecter et gérer les services de suivi.</string>
     <string name="tracking_sources_title">Sources</string>
-    <string name="tracking_sources_subtitle">Choisissez d’où Nuvio lit votre bibliothèque et votre progression de visionnage. La lecture est scrobblée vers tous les services connectés.</string>
     <string name="settings_tracking_completion_title">Seuil de visionnage</string>
     <string name="settings_tracking_completion_subtitle">Pourcentage de lecture requis pour marquer un titre comme vu. Les repères de générique de fin sont prioritaires lorsqu’ils sont disponibles.</string>
     <string name="settings_tracking_completion_value">%1$s&#160;%%</string>
@@ -379,7 +373,6 @@
     <string name="tracking_finish_connection">Terminer l’approbation de la connexion.</string>
     <string name="tracking_connecting_provider">Démarrage de la connexion à %1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Choisissez le service que Nuvio lit pour la reprise et la section Continuer à regarder. Le scrobbling reste actif pour tous les services connectés.</string>
-    <string name="tracking_library_source_dialog_subtitle">Choisissez le service que Nuvio lit pour votre bibliothèque. La lecture est scrobblée vers tous les services connectés.</string>
     <string name="settings_network">Débit réseau</string>
     <string name="settings_network_subtitle">Diagnostics de la latence et du débit descendant</string>
     <string name="settings_advanced">Avancé</string>
@@ -888,7 +881,7 @@
     <string name="layout_show_unaired_next_up">Afficher les prochains épisodes non diffusés</string>
     <string name="layout_show_unaired_next_up_sub">Inclure les épisodes à venir dans Continuer à regarder avant leur diffusion.</string>
     <string name="layout_show_premieres_in_cw">Afficher les premières dans Continuer à regarder</string>
-    <string name="layout_show_premieres_in_cw_sub">Afficher le premier épisode des nouvelles séries de votre bibliothèque dans Continuer à regarder.</string>
+    <string name="layout_show_premieres_in_cw_sub">Afficher le premier épisode des nouvelles séries de vos listes AniList Watching et Planning dans Continuer à regarder.</string>
     <string name="layout_cw_card_style_card">Carte</string>
     <string name="layout_cw_card_style_wide">Large</string>
     <string name="layout_cw_card_style_poster">Affiche</string>
@@ -976,8 +969,8 @@
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Toujours utiliser l’arrière-plan avec logo pour les affiches paysage</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignorer l’affiche paysage fournie par l’addon et utiliser à la place l’arrière-plan avec le logo en superposition.</string>
-    <string name="layout_show_library_badge">Afficher le badge «&#160;Dans la bibliothèque&#160;»</string>
-    <string name="layout_show_library_badge_sub">Marquer les affiches des titres de votre bibliothèque d’un badge en forme de marque-page.</string>
+    <string name="layout_show_library_badge">Afficher le badge de statut AniList</string>
+    <string name="layout_show_library_badge_sub">Marquer les affiches avec le statut du titre dans votre liste AniList.</string>
     <string name="layout_hero_description_auto_scroll">Défilement automatique des descriptions</string>
     <string name="layout_hero_description_auto_scroll_sub">Faire défiler lentement les longues descriptions sur l’écran d’accueil au lieu de les couper.</string>
     <string name="web_subtitle_font_title">Polices des sous-titres</string>
@@ -1064,12 +1057,6 @@
     <string name="debug_error_dialog_title">Erreur de lecture</string>
     <string name="debug_error_dialog_subtitle">Une erreur est survenue pendant la lecture.\n\nErreur&#160;: erreur simulée de test, il ne s’agit pas d’une vraie panne. La source a renvoyé HTTP 503 (service indisponible).</string>
     <string name="debug_dismiss">Fermer</string>
-    <string name="debug_section_library">Bibliothèque</string>
-    <string name="debug_generate_library_title">Générer des éléments de bibliothèque</string>
-    <string name="debug_generate_library_subtitle">Ajouter des films et des séries aléatoires à la bibliothèque pour les tests.</string>
-    <string name="debug_generate_library_placeholder">Nombre d’éléments</string>
-    <string name="debug_generate_library_button">Générer</string>
-    <string name="debug_generating_library">Génération en cours…</string>
 
     <string name="profile_title">Profils</string>
     <string name="profile_manage_button">Gérer les profils</string>
@@ -1112,8 +1099,8 @@
     <string name="profile_copy_settings_apply">Appliquer</string>
     <string name="profile_copy_settings_credentials_off">Clés API&#160;: ne pas copier</string>
     <string name="profile_copy_settings_credentials_on">Clés API&#160;: copier les clés manquantes</string>
-    <string name="profile_copy_settings_details">Les clés API existantes sont conservées. Les connexions OAuth, les addons, les plugins, la disposition de l’accueil, le code PIN, l’historique, la bibliothèque, les téléchargements et les paramètres propres à l’appareil restent inchangés.</string>
-    <string name="profile_copy_settings_exclusions">Les connexions OAuth, les addons, les plugins, la disposition de l’accueil, le code PIN, l’historique, la bibliothèque, les téléchargements et les paramètres propres à l’appareil restent inchangés.</string>
+    <string name="profile_copy_settings_details">Les clés API existantes sont conservées. Les connexions OAuth, les addons, les plugins, la disposition de l’accueil, le code PIN, l’historique, les téléchargements et les paramètres propres à l’appareil restent inchangés.</string>
+    <string name="profile_copy_settings_exclusions">Les connexions OAuth, les addons, les plugins, la disposition de l’accueil, le code PIN, l’historique, les téléchargements et les paramètres propres à l’appareil restent inchangés.</string>
     <string name="profile_copy_settings_success">Paramètres copiés de %1$s vers %2$s.</string>
     <string name="profile_copy_settings_error">Impossible de copier les paramètres. Vérifiez votre connexion et réessayez.</string>
     <string name="profile_copy_settings_created_success">Profil créé avec les paramètres de %1$s.</string>
@@ -1148,8 +1135,8 @@
     <string name="addon_install_btn">Installer</string>
     <string name="addon_install_success">%1$s installé.</string>
     <string name="addon_tracking_consent_title">Addon de suivi</string>
-    <string name="addon_tracking_consent_body">%1$s est un addon de suivi. Nuvio lui enverra votre activité&#160;: ce que vous lancez, mettez en pause et arrêtez avec la position de lecture, ce que vous ajoutez à votre bibliothèque ou en retirez, et ce que vous marquez comme vu ou non vu. Ces données quittent Nuvio et sont traitées par le développeur de l’addon et par le service auquel il se connecte.</string>
-    <string name="addon_tracking_consent_checkbox">J’accepte de partager mon activité de visionnage et ma bibliothèque avec cet addon</string>
+    <string name="addon_tracking_consent_body">%1$s est un addon de suivi. Nuvio lui enverra votre activité&#160;: ce que vous lancez, mettez en pause et arrêtez avec la position de lecture, et ce que vous marquez comme vu ou non vu. Ces données quittent Nuvio et sont traitées par le développeur de l’addon et par le service auquel il se connecte.</string>
+    <string name="addon_tracking_consent_checkbox">J’accepte de partager mon activité de visionnage avec cet addon</string>
     <string name="addon_tracking_consent_checked">Coché</string>
     <string name="addon_tracking_consent_unchecked">Non coché</string>
     <string name="addon_tracking_consent_cancel">Annuler</string>
@@ -1447,14 +1434,13 @@
     <string name="search_no_results_subtitle">Essayez avec d’autres mots-clés.</string>
     <string name="search_error_no_catalogs">Aucun catalogue pouvant faire l’objet d’une recherche n’a été trouvé dans les addons installés.</string>
 
-    <string name="library_title">Bibliothèque</string>
     <string name="calendar_title">Calendrier</string>
     <string name="calendar_today">Aujourd’hui</string>
     <string name="calendar_tomorrow">Demain</string>
     <string name="calendar_yesterday">Hier</string>
     <string name="calendar_updating">Mise à jour…</string>
     <string name="calendar_empty_title">Aucun épisode à venir</string>
-    <string name="calendar_empty_subtitle">Les nouveaux épisodes des séries de votre bibliothèque et de celles que vous regardez apparaissent ici.</string>
+    <string name="calendar_empty_subtitle">Les nouveaux épisodes des séries de vos listes AniList Watching et Planning apparaissent ici.</string>
     <string name="calendar_view_month">Mois</string>
     <string name="calendar_view_agenda">Agenda</string>
     <string name="calendar_previous_month">Mois précédent</string>
@@ -1468,14 +1454,9 @@
         <item quantity="one">%d épisode</item>
         <item quantity="other">%d épisodes</item>
     </plurals>
-    <string name="library_filter_list">Liste</string>
     <string name="library_filter_type">Type</string>
     <string name="library_filter_sort">Tri</string>
-    <string name="library_filter_genre">Genre</string>
-    <string name="library_filter_year">Année</string>
     <string name="library_filter_watched">Vus</string>
-    <string name="library_watched_filter_all">Tous</string>
-    <string name="library_watched_filter_watched">Vus</string>
     <string name="library_watched_filter_unwatched">Non vus</string>
     <string name="genre_action">Action</string>
     <string name="genre_adventure">Aventure</string>
@@ -1519,46 +1500,6 @@
     <string name="genre_sporting_event">Événement sportif</string>
     <string name="genre_superhero">Super-héros</string>
     <string name="genre_suspense">Suspense</string>
-    <string name="library_sort_provider_order">Ordre du fournisseur</string>
-    <string name="library_sort_added_desc">Ajoutés ↓</string>
-    <string name="library_sort_added_asc">Ajoutés ↑</string>
-    <string name="library_sort_released_desc">Sortie ↓</string>
-    <string name="library_sort_released_asc">Sortie ↑</string>
-    <string name="library_sort_title_asc">Titre A-Z</string>
-    <string name="library_sort_title_desc">Titre Z-A</string>
-    <string name="library_error_sort_failed">Impossible de charger l’ordre de tri. Affichage de l’ordre du fournisseur.</string>
-    <string name="library_manage_lists">Gérer les listes</string>
-    <string name="library_no_lists">Aucune liste personnelle pour le moment.</string>
-    <string name="library_list_create">Créer</string>
-    <string name="library_list_edit">Modifier</string>
-    <string name="library_list_move_up">Monter</string>
-    <string name="library_list_move_down">Descendre</string>
-    <string name="library_list_delete">Supprimer</string>
-    <string name="library_list_close">Fermer</string>
-    <string name="library_list_name_label">Nom</string>
-    <string name="library_error_list_name_required">Le nom de la liste est obligatoire.</string>
-    <string name="library_list_description_label">Description</string>
-    <string name="library_list_privacy">Confidentialité</string>
-    <string name="library_delete_title">Supprimer cette liste&#160;?</string>
-    <string name="library_delete_confirm">Supprimer</string>
-    <string name="library_source_local">LOCAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Enregistrés</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">Liste de suivi</string>
-    <string name="library_status_watching">En cours</string>
-    <string name="library_status_plan_to_watch">À regarder</string>
-    <string name="library_status_on_hold">En pause</string>
-    <string name="library_status_completed">Terminés</string>
-    <string name="library_status_dropped">Abandonnés</string>
-    <string name="library_syncing_library">Synchronisation de la bibliothèque…</string>
-    <string name="library_type_all">Tout</string>
-    <string name="library_empty_title">Aucun élément à afficher</string>
-    <string name="library_empty_local_hint">Modifiez vos filtres ou commencez à enregistrer vos favoris pour les voir ici.</string>
-    <string name="library_list_create_dialog_title">Créer une liste</string>
-    <string name="library_list_edit_dialog_title">Modifier la liste</string>
-    <string name="library_sync_btn">Synchroniser</string>
-    <string name="library_syncing_btn">Synchronisation…</string>
 
     <!-- Cloud library repository errors -->
 
@@ -1575,7 +1516,7 @@
     <string name="profile_selection_primary_badge">PRINCIPAL</string>
     <string name="profile_selection_options_title">Options du profil</string>
     <string name="profile_delete_confirm_title">Supprimer le profil&#160;?</string>
-    <string name="profile_delete_confirm_subtitle">Cela supprimera définitivement ce profil et toutes ses données, y compris la bibliothèque, l’historique de visionnage et les paramètres des addons. Cette action est irréversible.</string>
+    <string name="profile_delete_confirm_subtitle">Cela supprimera définitivement ce profil et toutes ses données, y compris l’historique de visionnage et les paramètres des addons. Cette action est irréversible.</string>
     <string name="profile_delete_btn">Supprimer le profil</string>
     <string name="profile_saving">Enregistrement…</string>
 
@@ -1620,7 +1561,6 @@
     <string name="nav_home">Accueil</string>
     <string name="nav_discover">Découvrir</string>
     <string name="nav_search">Rechercher</string>
-    <string name="nav_library">Bibliothèque</string>
     <string name="nav_calendar">Calendrier</string>
     <string name="nav_addons">Addons</string>
     <string name="nav_movies">Films</string>
@@ -1708,9 +1648,6 @@
     <string name="cd_expand">Développer %1$s</string>
     <string name="cd_collapse">Réduire %1$s</string>
 
-    <string name="debug_generate_description">Élément %1$s n°&#160;%2$d généré en mode débogage.</string>
-    <string name="debug_generate_result_failed">Échec&#160;: %1$s</string>
-    <string name="debug_generate_library_result_added">Éléments ajoutés à la bibliothèque&#160;: %1$d</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Collections</string>
@@ -1938,33 +1875,11 @@
     <string name="collections_import_error_json_parse">Erreur d’analyse du JSON&#160;: %1$s.</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Bibliothèque synchronisée.</string>
-    <string name="library_error_refresh_failed">Échec de l’actualisation de la bibliothèque.</string>
-    <string name="library_list_created">Liste créée</string>
-    <string name="library_error_invalid_list">Liste invalide.</string>
-    <string name="library_list_updated">Liste mise à jour.</string>
-    <string name="library_error_save_list_failed">Échec de l’enregistrement de la liste.</string>
-    <string name="library_list_deleted">Liste supprimée</string>
-    <string name="library_error_delete_list_failed">Échec de la suppression de la liste.</string>
-    <string name="library_list_order_updated">Ordre des listes mis à jour.</string>
-    <string name="library_error_reorder_lists_failed">Échec de la réorganisation des listes.</string>
-    <string name="library_list_fallback_title">Liste</string>
     <!-- Library privacy display labels (mapped from API value, not used as a key) -->
-    <string name="library_privacy_private">Privée</string>
-    <string name="library_privacy_link">Lien</string>
-    <string name="library_privacy_friends">Amis</string>
-    <string name="library_privacy_public">Publique</string>
 
     <string name="error_open_browser_failed">Impossible d’ouvrir le navigateur.</string>
-    <string name="tracking_removal_title">Retirer de %1$s&#160;?</string>
-    <string name="tracking_removal_message">Retirer «&#160;%1$s&#160;» de %2$s effacera également les données suivantes sur ce service&#160;: %3$s. Cette action est irréversible.</string>
-    <string name="tracking_removal_impact_history">l’historique de visionnage</string>
-    <string name="tracking_removal_impact_rating">la note</string>
-    <string name="tracking_removal_impact_history_rating">l’historique de visionnage et la note</string>
-    <string name="action_remove_anyway">Retirer quand même</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Échec de la mise à jour de la bibliothèque.</string>
     <string name="detail_error_update_watched_failed">Échec de la mise à jour du statut de visionnage.</string>
     <string name="detail_error_update_episode_watched_failed">Échec de la mise à jour du statut de visionnage de l’épisode.</string>
 
@@ -2024,8 +1939,6 @@
 
     <!-- Profile selection: PIN overlay messages -->
 
-    <string name="watchlist_removed">Retiré de la liste de suivi</string>
-    <string name="watchlist_added">Ajouté à la liste de suivi</string>
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
 

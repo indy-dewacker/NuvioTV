@@ -55,10 +55,10 @@ class NuvioFrameMetricsBenchmark {
     fun playerWithoutCompilation() = measure(Journey.PLAYER, WITHOUT_COMPILATION)
 
     @Test
-    fun settingsLibraryWithBaselineProfile() = measure(Journey.SETTINGS_LIBRARY, WITH_PROFILE)
+    fun settingsWithBaselineProfile() = measure(Journey.SETTINGS, WITH_PROFILE)
 
     @Test
-    fun settingsLibraryWithoutCompilation() = measure(Journey.SETTINGS_LIBRARY, WITHOUT_COMPILATION)
+    fun settingsWithoutCompilation() = measure(Journey.SETTINGS, WITHOUT_COMPILATION)
 
     private fun measure(journey: Journey, compilationMode: CompilationMode) {
         val device = uiDevice()

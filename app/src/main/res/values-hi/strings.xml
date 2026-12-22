@@ -82,8 +82,6 @@
     <string name="hero_writer">लेखक: %1$s</string>
     <string name="hero_play">चलाएँ</string>
     <string name="hero_play_episode">चलाएँ S%1$d E%2$d</string>
-    <string name="hero_add_to_library">लाइब्रेरी में जोड़ें</string>
-    <string name="hero_remove_from_library">लाइब्रेरी से हटाएँ</string>
     <string name="hero_mark_watched">देख लिया</string>
     <string name="hero_mark_unwatched">नहीं देखा</string>
 
@@ -103,8 +101,6 @@
     <string name="episodes_season_actions">सीज़न एक्शन</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">लाइब्रेरी में जोड़ा गया</string>
-    <string name="detail_removed_from_library">लाइब्रेरी से हटाया गया</string>
     <string name="detail_episode_marked_watched">एपिसोड को देखा हुआ मार्क किया गया</string>
     <string name="detail_episode_marked_unwatched">एपिसोड को अनदेखा मार्क किया गया</string>
     <string name="detail_movie_marked_watched">देखा हुआ मार्क किया गया</string>
@@ -582,29 +578,8 @@
     <string name="search_voice_unavailable">इस डिवाइस पर वॉइस सर्च उपलब्ध नहीं है।</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">लाइब्रेरी</string>
-    <string name="library_filter_list">लिस्ट</string>
     <string name="library_filter_type">प्रकार</string>
     <string name="library_filter_sort">सॉर्ट</string>
-    <string name="library_sort_added_desc">जोड़ा गया ↓</string>
-    <string name="library_sort_added_asc">जोड़ा गया ↑</string>
-    <string name="library_sort_title_asc">टाइटल A-Z</string>
-    <string name="library_sort_title_desc">टाइटल Z-A</string>
-    <string name="library_manage_lists">लिस्ट मैनेज करें</string>
-    <string name="library_no_lists">अभी कोई व्यक्तिगत लिस्ट नहीं है।</string>
-    <string name="library_list_create">बनाएँ</string>
-    <string name="library_list_edit">संपादित करें</string>
-    <string name="library_list_move_up">ऊपर ले जाएँ</string>
-    <string name="library_list_move_down">नीचे ले जाएँ</string>
-    <string name="library_list_delete">हटाएँ</string>
-    <string name="library_list_close">बंद करें</string>
-    <string name="library_list_name_label">नाम</string>
-    <string name="library_list_description_label">विवरण</string>
-    <string name="library_list_privacy">गोपनीयता</string>
-    <string name="library_delete_title">क्या इस लिस्ट को हटाएँ?</string>
-    <string name="library_delete_confirm">हटाएँ</string>
-    <string name="library_source_local">लोकल</string>
-    <string name="library_type_all">सभी</string>
 
     <!-- AccountSettingsContent -->
 
@@ -629,7 +604,7 @@
     <string name="profile_selection_primary_badge">प्राइमरी</string>
     <string name="profile_selection_options_title">प्रोफाइल विकल्प</string>
     <string name="profile_delete_confirm_title">प्रोफाइल हटाएँ?</string>
-    <string name="profile_delete_confirm_subtitle">यह प्रोफाइल और उससे जुड़ा सभी डेटा स्थायी रूप से हटा देगा जिसमें लाइब्रेरी, वॉच हिस्ट्री और ऐडऑन सेटिंग शामिल हैं। इसे वापस नहीं किया जा सकता।</string>
+    <string name="profile_delete_confirm_subtitle">यह प्रोफाइल और उससे जुड़ा सभी डेटा स्थायी रूप से हटा देगा जिसमें वॉच हिस्ट्री और ऐडऑन सेटिंग शामिल हैं। इसे वापस नहीं किया जा सकता।</string>
     <string name="profile_delete_btn">प्रोफाइल हटाएँ</string>
     <string name="profile_saving">सेव हो रहा है\u2026</string>
 
@@ -680,7 +655,6 @@
     <string name="nav_home">होम</string>
     <string name="nav_discover">डिस्कवर</string>
     <string name="nav_search">खोज</string>
-    <string name="nav_library">लाइब्रेरी</string>
     <string name="nav_addons">ऐडऑन</string>
     <string name="nav_settings">सेटिंग्स</string>
     <string name="cd_expand_sidebar">साइडबार विस्तार करें</string>

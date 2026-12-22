@@ -179,8 +179,6 @@
     <string name="hero_writer">Penulis: %1$s</string>
     <string name="hero_play">Putar</string>
     <string name="hero_play_episode">Putar M%1$d E%2$d</string>
-    <string name="hero_add_to_library">Tambah ke pustaka</string>
-    <string name="hero_remove_from_library">Hapus dari pustaka</string>
     <string name="hero_mark_watched">Tandai sudah ditonton</string>
     <string name="hero_mark_unwatched">Tandai belum ditonton</string>
 
@@ -201,8 +199,6 @@
     <string name="episodes_season_actions">Aksi musim</string>
 
     <!-- MetaDetailsViewModel -->
-    <string name="detail_added_to_library">Ditambahkan ke pustaka</string>
-    <string name="detail_removed_from_library">Dihapus dari pustaka</string>
     <string name="detail_episode_marked_watched">Episode ditandai sudah ditonton</string>
     <string name="detail_episode_marked_unwatched">Episode ditandai belum ditonton</string>
     <string name="detail_movie_marked_watched">Ditandai sudah ditonton</string>
@@ -687,12 +683,6 @@
     <string name="debug_error_dialog_title">Error Pemutaran</string>
     <string name="debug_error_dialog_subtitle">Terjadi error saat pemutaran.\n\nError: Error simulasi pengujian - ini bukan kegagalan nyata. Sumber menghasilkan HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Tutup</string>
-    <string name="debug_section_library">Pustaka</string>
-    <string name="debug_generate_library_title">Buat Item Pustaka</string>
-    <string name="debug_generate_library_subtitle">Tambahkan film/serial acak ke pustaka untuk pengujian</string>
-    <string name="debug_generate_library_placeholder">Jumlah item</string>
-    <string name="debug_generate_library_button">Buat</string>
-    <string name="debug_generating_library">Membuat\u2026</string>
 
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profil</string>
@@ -999,12 +989,8 @@
     <string name="search_voice_unavailable">Pencarian suara tidak tersedia di perangkat ini.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_title">Pustaka</string>
-    <string name="library_filter_list">Daftar</string>
     <string name="library_filter_type">Tipe</string>
     <string name="library_filter_sort">Urutkan</string>
-    <string name="library_filter_genre">Genre</string>
-    <string name="library_filter_year">Tahun</string>
     <!-- Genre names -->
     <string name="genre_action">Aksi</string>
     <string name="genre_adventure">Petualangan</string>
@@ -1034,31 +1020,6 @@
     <string name="genre_soap">Sinetron</string>
     <string name="genre_talk">Talk Show</string>
     <string name="genre_war_politics">Perang &amp; Politik</string>
-    <string name="library_sort_added_desc">Ditambahkan ↓</string>
-    <string name="library_sort_added_asc">Ditambahkan ↑</string>
-    <string name="library_sort_title_asc">Judul A-Z</string>
-    <string name="library_sort_title_desc">Judul Z-A</string>
-    <string name="library_manage_lists">Kelola Daftar</string>
-    <string name="library_no_lists">Belum ada daftar pribadi.</string>
-    <string name="library_list_create">Buat</string>
-    <string name="library_list_edit">Edit</string>
-    <string name="library_list_move_up">Pindah ke Atas</string>
-    <string name="library_list_move_down">Pindah ke Bawah</string>
-    <string name="library_list_delete">Hapus</string>
-    <string name="library_list_close">Tutup</string>
-    <string name="library_list_name_label">Nama</string>
-    <string name="library_error_list_name_required">Nama daftar diperlukan</string>
-    <string name="library_list_description_label">Deskripsi</string>
-    <string name="library_list_privacy">Privasi</string>
-    <string name="library_delete_title">Hapus daftar ini?</string>
-    <string name="library_delete_confirm">Hapus</string>
-    <string name="library_source_local">LOKAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
-    <string name="library_source_saved">Tersimpan</string>
-    <string name="library_source_cloud">Cloud</string>
-    <string name="library_watchlist">Daftar Tonton</string>
-    <string name="library_syncing_library">Menyinkronkan pustaka\u2026</string>
-    <string name="library_type_all">Semua</string>
 
     <!-- AccountSettingsContent -->
 
@@ -1083,7 +1044,7 @@
     <string name="profile_selection_primary_badge">UTAMA</string>
     <string name="profile_selection_options_title">Opsi Profil</string>
     <string name="profile_delete_confirm_title">Hapus Profil?</string>
-    <string name="profile_delete_confirm_subtitle">Ini akan menghapus profil ini secara permanen beserta semua datanya termasuk pustaka, riwayat tonton, dan pengaturan addon. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="profile_delete_confirm_subtitle">Ini akan menghapus profil ini secara permanen beserta semua datanya termasuk riwayat tonton, dan pengaturan addon. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="profile_delete_btn">Hapus Profil</string>
     <string name="profile_saving">Menyimpan\u2026</string>
 
@@ -1135,7 +1096,6 @@
     <string name="nav_home">Beranda</string>
     <string name="nav_discover">Penemuan</string>
     <string name="nav_search">Pencarian</string>
-    <string name="nav_library">Pustaka</string>
     <string name="nav_addons">Addon</string>
     <string name="nav_movies">Film</string>
     <string name="nav_series">Serial</string>
@@ -1143,8 +1103,6 @@
     <string name="action_select">Pilih</string>
     <string name="cd_expand_sidebar">Luaskan bilah sisi</string>
 
-    <string name="watchlist_added">Ditambahkan ke daftar tonton</string>
-    <string name="watchlist_removed">Dihapus dari daftar tonton</string>
 
     <!-- Account Screen -->
 
@@ -1157,10 +1115,6 @@
     <string name="discover_disabled_subtitle">Aktifkan Penemuan di pengaturan Tata Letak</string>
 
     <!-- Library -->
-    <string name="library_list_create_dialog_title">Buat Daftar</string>
-    <string name="library_list_edit_dialog_title">Edit Daftar</string>
-    <string name="library_sync_btn">Sinkronkan</string>
-    <string name="library_syncing_btn">Menyinkronkan\u2026</string>
 
     <!-- Error messages (shared) -->
     <string name="error_network_required">Hubungkan ke Wi-Fi atau Ethernet untuk menggunakan fitur ini</string>
@@ -1231,9 +1185,6 @@
     <string name="cd_collapse">Ciutkan %1$s</string>
 
     <!-- Debug -->
-    <string name="debug_generate_description">Item debug yang dibuat %1$s #%2$d</string>
-    <string name="debug_generate_result_failed">Gagal: %1$s</string>
-    <string name="debug_generate_library_result_added">Menambahkan %1$d item ke pustaka</string>
 
     <!-- Collection Management -->
     <string name="collections_header">Koleksi</string>
@@ -1449,25 +1400,9 @@
     <string name="collections_import_error_json_parse">Error parse JSON: %1$s</string>
 
     <!-- Library messages -->
-    <string name="library_synced">Pustaka disinkronkan</string>
-    <string name="library_error_refresh_failed">Gagal memperbarui pustaka</string>
-    <string name="library_list_created">Daftar dibuat</string>
-    <string name="library_error_invalid_list">Daftar tidak valid</string>
-    <string name="library_list_updated">Daftar diperbarui</string>
-    <string name="library_error_save_list_failed">Gagal menyimpan daftar</string>
-    <string name="library_list_deleted">Daftar dihapus</string>
-    <string name="library_error_delete_list_failed">Gagal menghapus daftar</string>
-    <string name="library_list_order_updated">Urutan daftar diperbarui</string>
-    <string name="library_error_reorder_lists_failed">Gagal menyusun ulang daftar</string>
-    <string name="library_list_fallback_title">Daftar</string>
     <!-- Library privacy display labels -->
-    <string name="library_privacy_private">Pribadi</string>
-    <string name="library_privacy_link">Tautan</string>
-    <string name="library_privacy_friends">Teman</string>
-    <string name="library_privacy_public">Publik</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Gagal memperbarui pustaka</string>
     <string name="detail_error_update_watched_failed">Gagal memperbarui status tonton</string>
     <string name="detail_error_update_episode_watched_failed">Gagal memperbarui status tonton episode</string>
 
@@ -1575,7 +1510,6 @@
     <string name="tracking_accounts_title">Akun</string>
     <string name="tracking_accounts_subtitle">Hubungkan dan kelola layanan pelacakan</string>
     <string name="tracking_sources_title">Sumber</string>
-    <string name="tracking_sources_subtitle">Pilih tempat Nuvio membaca pustaka dan progres tontonan Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
     <string name="tracking_status_connected">Terhubung</string>
     <string name="tracking_status_disconnected">Tidak terhubung</string>
     <string name="tracking_status_waiting">Menunggu persetujuan</string>
@@ -1583,7 +1517,6 @@
     <string name="tracking_finish_connection">Selesaikan persetujuan koneksi</string>
     <string name="tracking_connecting_provider">Memulai koneksi %1$s…</string>
     <string name="tracking_watch_progress_dialog_subtitle">Pilih layanan yang dibaca Nuvio untuk melanjutkan dan Lanjutkan Menonton. Scrobbling tetap aktif untuk setiap layanan yang terhubung.</string>
-    <string name="tracking_library_source_dialog_subtitle">Pilih layanan yang dibaca Nuvio untuk Pustaka Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
     <string name="external_auto_next_loading">Memuat episode berikutnya…</string>
     <string name="advanced_playback_issue_reports">Laporan masalah pemutaran</string>
     <string name="advanced_playback_issue_reports_subtitle">Tampilkan tombol laporan selama pemutaran, pemuatan lama, dan error pemutaran</string>
@@ -1863,8 +1796,8 @@
     <string name="profile_copy_settings_apply">Terapkan</string>
     <string name="profile_copy_settings_credentials_off">API Key: Jangan Disalin</string>
     <string name="profile_copy_settings_credentials_on">API Key: Salin Key yang Belum Ada</string>
-    <string name="profile_copy_settings_details">API key yang sudah ada dipertahankan. OAuth, add-on, plugin, tata letak beranda, PIN, riwayat, pustaka, unduhan, dan pengaturan khusus perangkat tidak berubah.</string>
-    <string name="profile_copy_settings_exclusions">OAuth, add-on, plugin, tata letak beranda, PIN, riwayat, pustaka, unduhan, dan pengaturan khusus perangkat tidak berubah.</string>
+    <string name="profile_copy_settings_details">API key yang sudah ada dipertahankan. OAuth, add-on, plugin, tata letak beranda, PIN, riwayat, unduhan, dan pengaturan khusus perangkat tidak berubah.</string>
+    <string name="profile_copy_settings_exclusions">OAuth, add-on, plugin, tata letak beranda, PIN, riwayat, unduhan, dan pengaturan khusus perangkat tidak berubah.</string>
     <string name="profile_copy_settings_success">Pengaturan disalin dari %1$s ke %2$s.</string>
     <string name="profile_copy_settings_error">Tidak dapat menyalin pengaturan. Periksa koneksi Anda dan coba lagi.</string>
     <string name="profile_copy_settings_created_success">Profil dibuat dengan pengaturan dari %1$s.</string>
@@ -1902,8 +1835,6 @@
     <string name="subtitle_style_brightness_hdr">Kecerahan (HDR)</string>
     <string name="cd_remove_recent_search">Hapus %1$s dari pencarian terbaru</string>
     <string name="library_filter_watched">Sudah Ditonton</string>
-    <string name="library_watched_filter_all">Semua</string>
-    <string name="library_watched_filter_watched">Sudah Ditonton</string>
     <string name="library_watched_filter_unwatched">Belum Ditonton</string>
     <string name="genre_anime">Anime</string>
     <string name="genre_biography">Biografi</string>
@@ -1920,15 +1851,6 @@
     <string name="genre_sporting_event">Acara Olahraga</string>
     <string name="genre_superhero">Superhero</string>
     <string name="genre_suspense">Suspense</string>
-    <string name="library_sort_provider_order">Urutan Penyedia</string>
-    <string name="library_sort_released_desc">Rilis ↓</string>
-    <string name="library_sort_released_asc">Rilis ↑</string>
-    <string name="library_error_sort_failed">Tidak dapat memuat urutan. Menampilkan urutan penyedia.</string>
-    <string name="library_status_watching">Sedang Ditonton</string>
-    <string name="library_status_plan_to_watch">Rencana Ditonton</string>
-    <string name="library_status_on_hold">Ditunda</string>
-    <string name="library_status_completed">Selesai</string>
-    <string name="library_status_dropped">Dihentikan</string>
     <string name="audio_dv_sub">Petakan Dolby Vision Profile 7 ke HEVC standar untuk perangkat tanpa dukungan DV perangkat keras</string>
     <string name="player_chapter_number">Bab %1$d</string>
     <string name="player_chapters">Bab</string>
@@ -1942,12 +1864,6 @@
     <string name="cd_clear_search">Kosongkan pencarian</string>
     <string name="collections_editor_catalog_missing">Katalog tidak tersedia</string>
     <string name="error_open_browser_failed">Gagal membuka browser</string>
-    <string name="tracking_removal_title">Hapus dari %1$s?</string>
-    <string name="tracking_removal_message">Menghapus “%1$s” dari %2$s juga akan mengosongkan %3$s di sana. Tindakan ini tidak dapat dibatalkan.</string>
-    <string name="tracking_removal_impact_history">riwayat tontonan</string>
-    <string name="tracking_removal_impact_rating">rating</string>
-    <string name="tracking_removal_impact_history_rating">riwayat tontonan dan rating</string>
-    <string name="action_remove_anyway">Tetap hapus</string>
     <string name="subtitle_language_unknown">Tidak diketahui</string>
     <string name="external_playback_notification_text">Memutar di pemutar eksternal</string>
     <string name="external_playback_channel_description">Menjaga aplikasi tetap aktif selama pemutaran di pemutar eksternal</string>
