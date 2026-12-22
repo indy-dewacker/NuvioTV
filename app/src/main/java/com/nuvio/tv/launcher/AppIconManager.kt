@@ -22,7 +22,7 @@ data class AppIconSettingsState(
 class AppIconManager @Inject constructor(
     @param:ApplicationContext private val context: Context
 ) {
-    private val launcherClasses = mapOf(
+    internal val launcherClasses = mapOf(
         AppIconOption.ORIGINAL to "com.nuvio.tv.launcher.AppIconDefault",
         AppIconOption.ARCTIC_BLUE to "com.nuvio.tv.launcher.AppIconArcticBlue",
         AppIconOption.EMERALD to "com.nuvio.tv.launcher.AppIconEmerald",
