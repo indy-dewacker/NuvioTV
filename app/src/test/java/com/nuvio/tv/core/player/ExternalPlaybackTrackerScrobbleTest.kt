@@ -10,7 +10,9 @@ import com.nuvio.tv.core.tracking.TrackingProvider
 import com.nuvio.tv.core.tracking.TrackingProviderDescriptor
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingProviderRegistry
+import com.nuvio.tv.core.tracking.TrackingScrobbleAction
 import com.nuvio.tv.core.tracking.TrackingScrobbleCoordinator
+import com.nuvio.tv.core.tracking.TrackingScrobbleEvent
 import com.nuvio.tv.core.tracking.TrackingScrobbler
 import com.nuvio.tv.data.anilist.AniListStatus
 import com.nuvio.tv.data.anilist.DefaultAniListOwnership
@@ -44,6 +46,9 @@ class ExternalPlaybackTrackerScrobbleTest {
     private val api = FakeAniListApi().apply { anime(5114L, status = AniListStatus.CURRENT, progress = 12) }
     private val watchProgress = mockk<WatchProgressRepository>(relaxed = true)
 
+    /** Every scrobble the tracker sent, also the ones AniList ignores. */
+    private val scrobbles = mutableListOf<Pair<TrackingScrobbleAction, Double>>()
+
     private val episode13 = listOf(SavedEntry("token-1-100", 51140L, 13, AniListStatus.CURRENT))
 
     @Test
@@ -72,6 +77,10 @@ class ExternalPlaybackTrackerScrobbleTest {
         play(parse(resultIntent(endBy = "user", position = 720_000, duration = 1_440_000)))
 
         coVerify(exactly = 1) { watchProgress.saveProgress(match { it.position == 720_000L }, 1) }
+        assertEquals(
+            listOf(TrackingScrobbleAction.START to 0.0, TrackingScrobbleAction.STOP to 50.0),
+            scrobbles
+        )
         assertEquals(0, api.requestCount)
     }
 
@@ -82,7 +91,7 @@ class ExternalPlaybackTrackerScrobbleTest {
 
         // The second result was processed: it is saved locally, unfinished.
         coVerify(exactly = 1) { watchProgress.saveProgress(match { !it.isCompleted() }, 1) }
-        assertEquals(0, api.requestCount)
+        assertEquals(emptyList<Pair<TrackingScrobbleAction, Double>>(), scrobbles)
     }
 
     private fun parse(intent: Intent): ExternalPlayerResult? =
@@ -140,7 +149,7 @@ class ExternalPlaybackTrackerScrobbleTest {
                 capabilities = setOf(TrackingCapability.SCROBBLE)
             )
             override val isAuthenticated = MutableStateFlow(true)
-            override val scrobbler: TrackingScrobbler = DefaultAniListScrobbler(queue, activeProfile)
+            override val scrobbler: TrackingScrobbler = RecordingScrobbler(DefaultAniListScrobbler(queue, activeProfile))
         }
         return ExternalPlaybackTracker(
             appContext = mockk<Context>(relaxed = true),
@@ -158,5 +167,14 @@ class ExternalPlaybackTrackerScrobbleTest {
                 every { activeProfileId } returns this@ExternalPlaybackTrackerScrobbleTest.activeProfile
             }
         )
+    }
+
+    private inner class RecordingScrobbler(
+        private val delegate: TrackingScrobbler
+    ) : TrackingScrobbler by delegate {
+        override suspend fun scrobble(action: TrackingScrobbleAction, event: TrackingScrobbleEvent) {
+            scrobbles += action to event.progressPercent
+            delegate.scrobble(action, event)
+        }
     }
 }

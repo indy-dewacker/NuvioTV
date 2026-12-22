@@ -1405,8 +1405,6 @@ class ExternalPlaybackTracker @Inject constructor(
                     currentTimeMs = if (positionMs <= 0L && reportedCompletion) effectiveDuration else positionMs,
                     durationMs = effectiveDuration
                 )
-            }
-            if (progressPercent > 0f) {
                 val scrobbleItem = buildScrobbleItem(metadata)
                 if (scrobbleItem != null) {
                     // The external player reports its start when it is already over, so the item's
