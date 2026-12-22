@@ -1,6 +1,8 @@
 package com.nuvio.tv
 
 import android.content.Intent
+import com.nuvio.tv.domain.deeplink.AppDeepLink
+import com.nuvio.tv.ui.navigation.Screen
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -129,6 +131,18 @@ class LaunchIntentReplayTest {
             "returnToDetailOnBack=true",
             "returnToHomeOnBack=true"
         ).forEach { assertTrue("$it missing in $route", it in arguments) }
+    }
+
+    @Test
+    fun `a link reuses the open Detail screen only for the same title`() {
+        val link = AppDeepLink.Meta(type = "series", id = "tt0944947")
+        val detail = Screen.Detail.route
+
+        assertTrue(isDetailOpenFor(link, detail, "tt0944947", "series"))
+        assertFalse(isDetailOpenFor(link, detail, "tt0903747", "series"))
+        assertFalse(isDetailOpenFor(link, detail, "tt0944947", "movie"))
+        assertFalse(isDetailOpenFor(link, Screen.Home.route, null, null))
+        assertFalse(isDetailOpenFor(link, null, null, null))
     }
 
     /** The extras a Continue Watching or Watch Next tile carries. */
