@@ -111,7 +111,7 @@ class MetaDetailsViewModel @Inject constructor(
     private val _optimisticUnmarks = mutableSetOf<Pair<Int, Int>>()
     private val aniListUnmarkGate = AniListUnmarkGate(aniListOwnership::ownsWrite)
 
-    /** An unmark of an AniList-owned episode or season waiting for the user's confirmation. */
+    /** An unmark of an AniList-owned episode, season or whole title waiting for the user's confirmation. */
     val aniListUnmarkConfirmation: StateFlow<AniListUnmarkRequest?> = aniListUnmarkGate.pending
 
     /** Null when AniList cannot track the title: the hero has no bookmark. */
@@ -1077,14 +1077,23 @@ class MetaDetailsViewModel @Inject constructor(
         )
     }
 
-    private fun toggleMovieWatched() {
+    private fun toggleMovieWatched(confirmedUnmark: Boolean = false) {
         val meta = _uiState.value.meta ?: return
         if (_uiState.value.isMovieWatchedPending) return
+        if (confirmedUnmark && !_uiState.value.isMovieWatched) return
         if (meta.isSeriesWithWatchableEpisodes()) {
-            toggleSeriesWatched(meta)
+            toggleSeriesWatched(meta, confirmedUnmark)
             return
         }
         if (!meta.isWatchedAsOneItem()) return
+        if (!confirmedUnmark && _uiState.value.isMovieWatched) {
+            val media = buildTrackingMediaReference(
+                contentType = "movie",
+                parentMetaId = _effectiveContentId.value,
+                videoId = resolveFallbackVideoId()
+            )
+            if (aniListUnmarkGate.holds(media, AniListUnmarkRequest.Title(meta.name, removesEntry = true))) return
+        }
 
         viewModelScope.launch {
             _uiState.update { it.copy(isMovieWatchedPending = true) }
@@ -1106,16 +1115,31 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
-    private fun toggleSeriesWatched(meta: Meta) {
+    private fun toggleSeriesWatched(meta: Meta, confirmedUnmark: Boolean) {
         val markWatched = !_uiState.value.isMovieWatched
+        val targets = meta.watchableEpisodes().filter { video ->
+            isEpisodeWatched(video.season!!, video.episode!!) != markWatched
+        }
+        if (!markWatched && !confirmedUnmark) {
+            val request = AniListUnmarkRequest.Title(
+                name = meta.name,
+                removesEntry = targets.any { it.episode!! <= 1 }
+            )
+            // An episode id can name the AniList entry when the series id does not.
+            val held = targets.any { video ->
+                val media = buildTrackingMediaReference(
+                    contentType = "series",
+                    parentMetaId = _effectiveContentId.value,
+                    videoId = video.id,
+                    seasonNumber = video.season,
+                    episodeNumber = video.episode
+                )
+                aniListUnmarkGate.holds(media, request)
+            }
+            if (held) return
+        }
         viewModelScope.launch {
             _uiState.update { it.copy(isMovieWatchedPending = true) }
-            val targets = meta.watchableEpisodes().filter { video ->
-                val key = video.season!! to video.episode!!
-                val watched = _uiState.value.episodeProgressMap[key]?.isCompleted() == true ||
-                    key in _uiState.value.watchedEpisodes
-                watched != markWatched
-            }
             val keys = targets.map { it.season!! to it.episode!! }.toSet()
             if (markWatched) {
                 _optimisticUnmarks -= keys
@@ -1162,6 +1186,7 @@ class MetaDetailsViewModel @Inject constructor(
         when (val request = aniListUnmarkGate.confirm() ?: return) {
             is AniListUnmarkRequest.Episode -> toggleEpisodeWatched(request.video, confirmedUnmark = true)
             is AniListUnmarkRequest.Season -> markSeasonUnwatched(request.season, confirmed = true)
+            is AniListUnmarkRequest.Title -> toggleMovieWatched(confirmedUnmark = true)
         }
     }
 
