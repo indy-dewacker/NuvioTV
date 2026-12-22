@@ -705,7 +705,14 @@ class ExternalPlaybackTracker @Inject constructor(
             // Player sends only end_by=playback_completion). An explicit 100% forces
             // WatchProgress.isCompleted(), which makes the repository flag the item watched
             // (and sync it) regardless of the reported position/duration.
-            saveProgress(metadata, result.positionMs, result.durationMs, session, explicitPercent = 100f)
+            saveProgress(
+                metadata,
+                result.positionMs,
+                result.durationMs,
+                session,
+                explicitPercent = 100f,
+                reportedCompletion = !result.endedByUser
+            )
             // Try to auto-advance to the next episode.
             if (!superseded) maybeTriggerAutoNextEpisode(metadata)
         } else {
@@ -1353,7 +1360,8 @@ class ExternalPlaybackTracker @Inject constructor(
         positionMs: Long,
         durationMs: Long?,
         session: LaunchSession,
-        explicitPercent: Float? = null
+        explicitPercent: Float? = null,
+        reportedCompletion: Boolean = false
     ) {
         val effectiveDuration = durationMs ?: 0L
         val startPositionMs = session.startPositionMs
@@ -1416,9 +1424,9 @@ class ExternalPlaybackTracker @Inject constructor(
                 Log.w(TAG, "Watch progress could not be saved", error)
             }
 
-            val reportedCompletion = explicitPercent != null && explicitPercent >= 100f
-            // A completion counts as finished whatever position came with it: some players return
-            // none, or one that was reset at the end of the file.
+            // A completion the player reported counts as finished whatever position came with it:
+            // some players return none, or one that was reset at the end of the file. One inferred
+            // from the position of a user exit keeps its real percentage.
             val progressPercent = when {
                 reportedCompletion -> 100f
                 effectiveDuration > 0L ->

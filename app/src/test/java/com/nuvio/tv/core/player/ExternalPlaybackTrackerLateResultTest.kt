@@ -37,7 +37,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** A result whose duration lookup is still running when another external playback starts. */
+/**
+ * What an external player's result saves, scrobbles and clears, also when its duration lookup is
+ * still running while another external playback starts.
+ */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ExternalPlaybackTrackerLateResultTest {
     @get:Rule
@@ -222,6 +225,91 @@ class ExternalPlaybackTrackerLateResultTest {
         tracker().onActivityResult(position(300_000, duration = 1_200_000))
         assertEquals(listOf(Saved("mal:2:1", 300_000, 1_200_000, false)), saved)
     }
+
+    @Test
+    fun `a user exit past 90 percent saves the episode as completed and scrobbles start and stop`() = runTest {
+        finish(position(1_300_000, duration = 1_440_000))
+
+        assertEquals(listOf(Saved("mal:1:1", 1_300_000, 1_440_000, true)), saved)
+        assertStartThenStopAt(90.28)
+    }
+
+    @Test
+    fun `a user exit halfway saves the episode as in progress`() = runTest {
+        finish(position(600_000, duration = 1_440_000))
+
+        assertEquals(listOf(Saved("mal:1:1", 600_000, 1_440_000, false)), saved)
+    }
+
+    @Test
+    fun `a reported completion halfway saves the episode as completed`() = runTest {
+        finish(completion(600_000, duration = 1_440_000))
+
+        assertEquals(listOf(Saved("mal:1:1", 600_000, 1_440_000, true)), saved)
+        assertStartThenStopAt(100.0)
+    }
+
+    @Test
+    fun `a completion without position or duration saves the episode as completed`() = runTest {
+        finish(completion(0, duration = null))
+
+        assertEquals(listOf(Saved("mal:1:1", 0, 0, true)), saved)
+    }
+
+    @Test
+    fun `a completion under 30 seconds is ignored and one of 30 seconds is saved`() = runTest {
+        finish(completion(29_999, duration = 29_999))
+
+        assertEquals(emptyList<Saved>(), saved)
+        assertEquals(emptyList<TrackingScrobbleAction>(), scrobbles.map { it.first })
+
+        finish(completion(30_000, duration = 30_000))
+
+        assertEquals(listOf(Saved("mal:1:1", 30_000, 30_000, true)), saved)
+    }
+
+    @Test
+    fun `a result without duration uses the previously saved one`() = runTest {
+        savedProgress = progress(duration = 1_440_000)
+
+        finish(position(1_300_000))
+
+        assertEquals(listOf(Saved("mal:1:1", 1_300_000, 1_440_000, true)), saved)
+        assertStartThenStopAt(90.28)
+    }
+
+    @Test
+    fun `no result clears the pending session without saving or scrobbling`() = runTest {
+        val tracker = tracker()
+        tracker.launchTracking(titleA)
+        assertTrue(tracker.isTracking)
+        assertFalse(preferences.all.isEmpty())
+
+        tracker.onActivityResult(null)
+        testScheduler.runCurrent()
+
+        assertFalse(tracker.isTracking)
+        assertTrue(preferences.all.isEmpty())
+        assertEquals(emptyList<Saved>(), saved)
+        assertEquals(emptyList<TrackingScrobbleAction>(), scrobbles.map { it.first })
+    }
+
+    private fun assertStartThenStopAt(percent: Double) {
+        assertEquals(listOf(TrackingScrobbleAction.START, TrackingScrobbleAction.STOP), scrobbles.map { it.first })
+        assertEquals(0.0, scrobbles.first().second.progressPercent, 0.0)
+        assertEquals(percent, scrobbles.last().second.progressPercent, 0.01)
+    }
+
+    /** Plays [titleA] from the start until the player returns [result]. */
+    private fun TestScope.finish(result: ExternalPlayerResult) {
+        val tracker = tracker()
+        tracker.launchTracking(titleA)
+        tracker.onActivityResult(result)
+        testScheduler.runCurrent()
+    }
+
+    private fun completion(positionMs: Long, duration: Long?) =
+        ExternalPlayerResult(positionMs = positionMs, durationMs = duration, endedByUser = false)
 
     private fun assertAdvanced(tracker: ExternalPlaybackTracker) {
         assertEquals(listOf(Saved("mal:1:1", 1_400_000, 1_440_000, true)), saved)
