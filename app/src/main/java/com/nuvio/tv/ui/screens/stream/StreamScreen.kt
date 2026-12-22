@@ -518,6 +518,7 @@ fun StreamScreen(
                 onDismiss = {
                     showPlayerChoiceDialog = false
                     pendingPlaybackInfo = null
+                    viewModel.onEvent(StreamScreenEvent.OnPlayerChoiceDismissed)
                 }
             )
         }
