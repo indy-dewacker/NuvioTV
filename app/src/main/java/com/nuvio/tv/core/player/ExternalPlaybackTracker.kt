@@ -1386,13 +1386,16 @@ class ExternalPlaybackTracker @Inject constructor(
                 Log.w(TAG, "Watch progress could not be saved", error)
             }
 
-            val progressPercent = if (effectiveDuration > 0L) {
-                (positionMs.toFloat() / effectiveDuration.toFloat() * 100f).coerceIn(0f, 100f)
-            } else {
-                0f
-            }
             val reportedCompletion = explicitPercent != null && explicitPercent >= 100f
-            if (progressPercent > 0f || reportedCompletion) {
+            // A completion counts as finished whatever position came with it: some players return
+            // none, or one that was reset at the end of the file.
+            val progressPercent = when {
+                reportedCompletion -> 100f
+                effectiveDuration > 0L ->
+                    (positionMs.toFloat() / effectiveDuration.toFloat() * 100f).coerceIn(0f, 100f)
+                else -> 0f
+            }
+            if (progressPercent > 0f) {
                 addonEventDispatcher.player(
                     target = AddonPlayerEventTarget(
                         type = metadata.contentType,
