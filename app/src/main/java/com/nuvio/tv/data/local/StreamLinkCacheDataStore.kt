@@ -53,6 +53,9 @@ internal fun isUsableCachedLink(
     cachedAtMs > 0L && nowMs - cachedAtMs <= maxAgeMs &&
         streamName.isNotBlank() && isPlayableCachedUrl(url)
 
+private fun JSONObject.toStringMap(): Map<String, String> =
+    keys().asSequence().associateWith { optString(it, "") }
+
 private fun inlineSubtitlesJson(subtitles: List<Subtitle>): JSONArray = JSONArray().apply {
     subtitles.forEach { subtitle ->
         put(
@@ -72,19 +75,16 @@ private fun inlineSubtitlesJson(subtitles: List<Subtitle>): JSONArray = JSONArra
 /** Empty for an entry saved before inline subtitles were kept. */
 private fun parseInlineSubtitles(array: JSONArray?): List<Subtitle> {
     if (array == null) return emptyList()
-    return (0 until array.length()).mapNotNull { index ->
-        val json = array.optJSONObject(index) ?: return@mapNotNull null
-        val url = json.optString("url", "").ifBlank { null } ?: return@mapNotNull null
+    return (0 until array.length()).map { index ->
+        val json = array.getJSONObject(index)
         Subtitle(
-            id = json.optString("id", "").ifBlank { url },
-            url = url,
+            id = json.getString("id"),
+            url = json.getString("url"),
             lang = json.optString("lang", ""),
             addonName = json.optString("addonName", ""),
             addonLogo = json.optString("addonLogo", "").ifBlank { null },
             isStreamProvided = true,
-            headers = json.optJSONObject("headers")?.let { headers ->
-                buildMap { headers.keys().forEach { put(it, headers.optString(it, "")) } }
-            },
+            headers = json.optJSONObject("headers")?.toStringMap(),
             label = json.optString("label", "").ifBlank { null }
         )
     }
@@ -95,12 +95,7 @@ private fun parseCachedStreamLink(raw: String, maxAgeMs: Long, nowMs: Long): Cac
     val json = JSONObject(raw)
     val cachedAtMs = json.optLong("cachedAtMs", 0L)
 
-    val headersJson = json.optJSONObject("headers")
-    val headers = buildMap {
-        headersJson?.keys()?.forEach { headerKey ->
-            put(headerKey, headersJson.optString(headerKey, ""))
-        }
-    }.filterValues { it.isNotEmpty() }
+    val headers = json.optJSONObject("headers")?.toStringMap().orEmpty().filterValues { it.isNotEmpty() }
 
     val url = json.optString("url", "")
     val streamName = json.optString("streamName", "")

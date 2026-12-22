@@ -44,9 +44,7 @@ class SavedLinkSubtitlesTest {
 
     @Test
     fun `the rewrite after computing a video hash keeps the inline subtitles`() = runTest {
-        mockkObject(OpenSubtitlesHasher)
-        coEvery { OpenSubtitlesHasher.compute(any(), any(), any()) } returns
-            OpenSubtitlesHasher.Result(hash = "00000000000000aa", fileSize = 1_000L)
+        computedHash("00000000000000aa")
 
         val listed = controller().fetchAddonSubtitlesNow()
 
@@ -54,6 +52,36 @@ class SavedLinkSubtitlesTest {
         assertEquals(listOf(subtitle("s1")), listed)
         assertEquals("00000000000000aa", saved?.videoHash)
         assertEquals(listOf(subtitle("s1")), saved?.subtitles)
+    }
+
+    @Test
+    fun `a player restored without its in-memory subtitles keeps the ones saved for the link`() = runTest {
+        // Picked with credentials in the URL; the player holds the link without them.
+        saveLink("https://user:pass@addon.example/play/movie-tt1-0")
+        subtitles = emptyList()
+        computedHash("00000000000000cc")
+
+        controller().fetchAddonSubtitlesNow()
+
+        val saved = savedLink()
+        assertEquals("$BASE-0", saved?.url)
+        assertEquals("00000000000000cc", saved?.videoHash)
+        assertEquals(listOf(subtitle("s1")), saved?.subtitles)
+    }
+
+    @Test
+    fun `a rewrite for another stream does not inherit the saved subtitles`() = runTest {
+        saveLink("$BASE-0")
+        url = "$BASE-1"
+        subtitles = emptyList()
+        computedHash("00000000000000dd")
+
+        controller().fetchAddonSubtitlesNow()
+
+        val saved = savedLink()
+        assertEquals("$BASE-1", saved?.url)
+        assertEquals("00000000000000dd", saved?.videoHash)
+        assertEquals(emptyList<Subtitle>(), saved?.subtitles)
     }
 
     @Test
@@ -96,15 +124,27 @@ class SavedLinkSubtitlesTest {
         assertEquals("$BASE-1", saved?.url)
         assertEquals(listOf(subtitle("s2")), saved?.subtitles)
 
-        mockkObject(OpenSubtitlesHasher)
-        coEvery { OpenSubtitlesHasher.compute(any(), any(), any()) } returns
-            OpenSubtitlesHasher.Result(hash = "00000000000000bb", fileSize = 1_000L)
+        computedHash("00000000000000bb")
         controller.fetchAddonSubtitlesNow()
 
         val rewritten = savedLink()
         assertEquals("00000000000000bb", rewritten?.videoHash)
         assertEquals(listOf(subtitle("s2")), rewritten?.subtitles)
     }
+
+    private fun computedHash(hash: String) {
+        mockkObject(OpenSubtitlesHasher)
+        coEvery { OpenSubtitlesHasher.compute(any(), any(), any()) } returns
+            OpenSubtitlesHasher.Result(hash = hash, fileSize = 1_000L)
+    }
+
+    private suspend fun saveLink(url: String) = linkCache.save(
+        contentKey = "movie|tt1",
+        url = url,
+        streamName = "Source",
+        headers = emptyMap(),
+        subtitles = listOf(subtitle("s1"))
+    )
 
     private suspend fun savedLink() = linkCache.getValid("movie|tt1", maxAgeMs = 3_600_000L)
 
