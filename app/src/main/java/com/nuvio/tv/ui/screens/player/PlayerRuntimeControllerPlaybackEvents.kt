@@ -2289,7 +2289,8 @@ fun PlayerRuntimeController.onEvent(
             pendingAudioPcmFallbackRebuild = true
             audioDisabledForcedStreamUrls.add(currentStreamUrl)
             retryCurrentStreamWithAudioDisabled(
-                _exoPlayer?.currentPosition ?: _playbackTimeline.value.currentPosition
+                fromPositionMs = _exoPlayer?.currentPosition ?: _playbackTimeline.value.currentPosition,
+                startPaused = false
             )
         }
         PlayerEvent.OnShowStreamInfo -> {

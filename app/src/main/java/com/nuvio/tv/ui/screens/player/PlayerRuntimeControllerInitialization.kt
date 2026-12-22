@@ -222,8 +222,9 @@ internal fun PlayerRuntimeController.initializePlayer(
             resetLoadingOverlayForNewStream()
             _uiState.update { it.copy(canPlayWithoutAudio = false) }
             if (startPaused) {
+                // The first-ready step stays armed: it never plays a paused start, and tunneled
+                // playback needs it to count as started.
                 userPausedManually = true
-                shouldEnforceAutoplayOnFirstReady = false
             }
             val applyPcmFallbackOnStartup = pendingAudioPcmFallbackRebuild
             val applyDv7FallbackOnStartup = forceDv7ToHevc
