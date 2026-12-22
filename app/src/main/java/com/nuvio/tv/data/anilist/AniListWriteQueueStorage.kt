@@ -25,7 +25,7 @@ data class AniListQueuedWrite(
     val submissionId: String = ""
 )
 
-/** Per-profile, persistent, ordered queue holding at most one write per entry key. */
+/** Per-profile, persistent queue; the writes for one entry are kept in the order they were made. */
 class DataStoreAniListWriteQueueStorage(
     private val storeFor: (profileId: Int) -> DataStore<Preferences>
 ) {
@@ -36,19 +36,23 @@ class DataStoreAniListWriteQueueStorage(
         decode(storeFor(profileId).data.first())
 
     /**
-     * Replaces the write already queued for the same entry and appends [write] at the end, unless the
-     * queued one is a later watch ([aniListEventSupersedes]): then the queue stays as it is.
+     * Appends [write], merging it only with the last write queued for its entry ([mergeAniListEvents]);
+     * when that older one already covers it, the queue stays as it is. A removal drops all of the
+     * entry's writes before it.
      */
     suspend fun put(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
-        val queued = queue.firstOrNull { it.entryKey == write.entryKey }
-        if (queued != null && !aniListEventSupersedes(write.event, queued.event)) {
-            queue
-        } else {
-            queue.filterNot { it.entryKey == write.entryKey } + write
+        if (write.event is AniListWriteEvent.Removed) {
+            return@update queue.filterNot { it.entryKey == write.entryKey } + write
+        }
+        val last = queue.lastOrNull { it.entryKey == write.entryKey } ?: return@update queue + write
+        when (mergeAniListEvents(last.event, write.event)) {
+            null -> queue + write
+            write.event -> queue - last + write
+            else -> queue
         }
     }
 
-    /** Removes [write] only while it is still the one queued for its entry. */
+    /** Removes [write] only while it is still queued. */
     suspend fun remove(profileId: Int, write: AniListQueuedWrite) = update(profileId) { queue ->
         queue.filterNot { it == write }
     }
@@ -57,8 +61,9 @@ class DataStoreAniListWriteQueueStorage(
         storeFor(profileId).edit { preferences -> preferences.remove(QUEUE_KEY) }
     }
 
-    fun count(profileId: Int): Flow<Int> =
-        storeFor(profileId).data.map { decode(it).size }.distinctUntilChanged()
+    /** The queued writes, oldest first. */
+    fun writes(profileId: Int): Flow<List<AniListQueuedWrite>> =
+        storeFor(profileId).data.map(::decode).distinctUntilChanged()
 
     private suspend fun update(profileId: Int, transform: (List<AniListQueuedWrite>) -> List<AniListQueuedWrite>) {
         storeFor(profileId).edit { preferences ->

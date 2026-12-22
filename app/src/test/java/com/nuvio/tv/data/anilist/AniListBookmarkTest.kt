@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
 class AniListBookmarkTest {
     private val stores = InMemoryQueueStores()
@@ -57,19 +56,5 @@ class AniListBookmarkTest {
             ),
             storage.read(1)
         )
-    }
-
-    @Test
-    fun `status and removal events plan no write yet`() {
-        val media = AniListMedia(
-            id = 10,
-            idMal = 1,
-            episodes = 12,
-            format = "TV",
-            listEntry = AniListEntry(10, 1, AniListStatus.CURRENT, 3, 12, "TV", null, listEntryId = 11, hasStartDate = true)
-        )
-
-        assertNull(planAniListWrite(AniListWriteEvent.StatusSet(AniListStatus.PAUSED), media))
-        assertNull(planAniListWrite(AniListWriteEvent.Removed, media))
     }
 }

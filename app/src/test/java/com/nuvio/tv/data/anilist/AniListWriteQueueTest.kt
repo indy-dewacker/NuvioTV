@@ -10,12 +10,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.IOException
+import java.util.concurrent.TimeUnit
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AniListWriteQueueTest {
@@ -398,7 +401,251 @@ class AniListWriteQueueTest {
         again.cancelAndJoin()
         unmark.cancelAndJoin()
 
-        assertEquals(listOf("mal:5114" to AniListWriteEvent.Watched(3)), queue.queued())
+        assertEquals(
+            listOf("mal:5114" to AniListWriteEvent.Unmarked(2), "mal:5114" to AniListWriteEvent.Watched(3)),
+            queue.queued()
+        )
+    }
+
+    private suspend fun DefaultAniListWriteQueue.pick(status: AniListStatus, entryKey: String = "mal:5114") =
+        submit(1, entryKey, AniListWriteEvent.StatusSet(status))
+
+    private suspend fun DefaultAniListWriteQueue.remove() = submit(1, "mal:5114", AniListWriteEvent.Removed)
+
+    private fun entry() = api.media.getValue(AniListMediaKey.Mal(5114L)).listEntry?.let { it.status to it.progress }
+
+    private fun watching(progress: Int, episodes: Int? = 12) =
+        api.anime(5114L, episodes = episodes, status = AniListStatus.CURRENT, progress = progress)
+
+    private fun savedStates() = api.saves.map { it.status to it.progress }
+
+    @Test
+    fun `offline, a status keeps the queued episode and lands after it`() = runTest(UnconfinedTestDispatcher()) {
+        watching(5)
+        val queue = queue()
+        api.offline = true
+        queue.watch("mal:5114", 6)
+        queue.pick(AniListStatus.PAUSED)
+        assertEquals(2, queue.pendingCount.first())
+
+        api.offline = false
+        queue.drain(1)
+
+        assertEquals(AniListStatus.PAUSED to 6, entry())
+        assertEquals(0, queue.pendingCount.first())
+    }
+
+    @Test
+    fun `offline, completed then rewatching ends at rewatching from zero`() = runTest(UnconfinedTestDispatcher()) {
+        watching(5)
+        val queue = queue()
+        api.offline = true
+        queue.pick(AniListStatus.COMPLETED)
+        queue.pick(AniListStatus.REPEATING)
+
+        api.offline = false
+        queue.drain(1)
+
+        assertEquals(listOf(AniListStatus.COMPLETED to 12, AniListStatus.REPEATING to 0), savedStates())
+        assertEquals(AniListStatus.REPEATING to 0, entry())
+    }
+
+    @Test
+    fun `a rewatching write sent again after progress moved writes nothing`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, episodes = 12, status = AniListStatus.COMPLETED, progress = 12)
+        val queue = queue()
+        queue.pick(AniListStatus.REPEATING)
+        api.anime(5114L, episodes = 12, status = AniListStatus.REPEATING, progress = 3)
+
+        queue.pick(AniListStatus.REPEATING)
+
+        assertEquals(listOf(AniListStatus.REPEATING to 0), savedStates())
+        assertEquals(AniListStatus.REPEATING to 3, entry())
+        assertEquals(0, queue.pendingCount.first())
+    }
+
+    @Test
+    fun `offline, status, watch and status are sent in order`() = runTest(UnconfinedTestDispatcher()) {
+        watching(5)
+        val queue = queue()
+        api.offline = true
+        queue.pick(AniListStatus.PAUSED)
+        queue.watch("mal:5114", 7)
+        queue.pick(AniListStatus.DROPPED)
+
+        api.offline = false
+        queue.drain(1)
+
+        assertEquals(
+            listOf(AniListStatus.PAUSED to 5, AniListStatus.CURRENT to 7, AniListStatus.DROPPED to 7),
+            savedStates()
+        )
+    }
+
+    @Test
+    fun `offline, the same status twice queues one write`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        api.offline = true
+        queue.pick(AniListStatus.PAUSED)
+        queue.pick(AniListStatus.PAUSED)
+
+        assertEquals(listOf("mal:5114" to AniListWriteEvent.StatusSet(AniListStatus.PAUSED)), queue.queued())
+    }
+
+    @Test
+    fun `the same status picked again while connected sends the waiting one`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        api.offline = true
+        queue.pick(AniListStatus.PAUSED)
+        api.offline = false
+
+        queue.pick(AniListStatus.PAUSED)
+
+        assertEquals(listOf(AniListStatus.PAUSED to 2), savedStates())
+        assertEquals(0, queue.pendingCount.first())
+    }
+
+    @Test
+    fun `offline, a removal drops what was queued and a later status starts fresh`() =
+        runTest(UnconfinedTestDispatcher()) {
+            watching(5)
+            api.anime(21L, mediaId = 21L, episodes = null, status = AniListStatus.CURRENT, progress = 1000)
+            val queue = queue()
+            api.offline = true
+            queue.watch("mal:21", 1001)
+            queue.watch("mal:5114", 6)
+            queue.remove()
+
+            assertEquals(
+                listOf("mal:21" to AniListWriteEvent.Watched(1001), "mal:5114" to AniListWriteEvent.Removed),
+                queue.queued()
+            )
+            queue.pick(AniListStatus.PLANNING)
+            api.offline = false
+            queue.drain(1)
+
+            assertEquals(listOf(51141L), api.deletes)
+            assertEquals(listOf(AniListStatus.CURRENT to 1001, AniListStatus.PLANNING to 0), savedStates())
+            assertEquals(AniListStatus.PLANNING to 0, entry())
+        }
+
+    @Test
+    fun `removing a title that is not on the list sends nothing and leaves the queue`() =
+        runTest(UnconfinedTestDispatcher()) {
+            api.anime(5114L)
+            val queue = queue()
+
+            queue.remove()
+
+            assertEquals(1, api.lookups.size)
+            assertEquals(emptyList<Long>(), api.deletes)
+            assertEquals(emptyList<SavedEntry>(), api.saves)
+            assertEquals(0, queue.pendingCount.first())
+        }
+
+    @Test
+    fun `a new write sends the older one for its entry first and leaves other entries`() =
+        runTest(UnconfinedTestDispatcher()) {
+            watching(5)
+            val queue = queue()
+            api.offline = true
+            queue.watch("mal:21", 1001)
+            queue.watch("mal:5114", 6)
+            api.offline = false
+
+            queue.pick(AniListStatus.PAUSED)
+
+            assertEquals(listOf(AniListStatus.CURRENT to 6, AniListStatus.PAUSED to 6), savedStates())
+            assertEquals(listOf("mal:21" to AniListWriteEvent.Watched(1001)), queue.queued())
+        }
+
+    @Test
+    fun `a temporary error holds the later writes of the entry, also after a restart`() =
+        runTest(UnconfinedTestDispatcher()) {
+            watching(5)
+            api.saveFailures += network()
+            queue().watch("mal:5114", 6)
+            api.saveFailures += AniListApiException.Server(503)
+
+            val restarted = queue()
+            restarted.pick(AniListStatus.PAUSED)
+
+            assertEquals(emptyList<SavedEntry>(), api.saves)
+            assertEquals(
+                listOf(
+                    "mal:5114" to AniListWriteEvent.Watched(6),
+                    "mal:5114" to AniListWriteEvent.StatusSet(AniListStatus.PAUSED)
+                ),
+                restarted.queued()
+            )
+            queue().drain(1)
+            assertEquals(listOf(AniListStatus.CURRENT to 6, AniListStatus.PAUSED to 6), savedStates())
+        }
+
+    @Test
+    fun `a status picked on an expired login is sent after reconnecting`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        auth.markNeedsReconnection(1)
+        queue.pick(AniListStatus.DROPPED)
+        assertEquals(1, queue.pendingCount.first())
+
+        auth.connect(1)
+
+        assertEquals(listOf(AniListStatus.DROPPED to 2), savedStates())
+        assertEquals(0, queue.pendingCount.first())
+    }
+
+    @Test
+    fun `a manual disconnect drops a picked status`() = runTest(UnconfinedTestDispatcher()) {
+        val queue = queue()
+        auth.markNeedsReconnection(1)
+        queue.pick(AniListStatus.DROPPED)
+        assertEquals(1, queue.pendingCount.first())
+
+        auth.disconnect(1)
+
+        assertEquals(0, queue.pendingCount.first())
+    }
+
+    @Test
+    fun `pending writes are the active profile's, oldest first`() = runTest(UnconfinedTestDispatcher()) {
+        auth.connect(2, userId = 200L)
+        val queue = queue()
+        api.offline = true
+        queue.pick(AniListStatus.PAUSED)
+        queue.watch("mal:21", 1001)
+
+        assertEquals(
+            listOf("mal:5114" to AniListWriteEvent.StatusSet(AniListStatus.PAUSED), "mal:21" to AniListWriteEvent.Watched(1001)),
+            queue.pendingWrites.first().map { it.entryKey to it.event }
+        )
+        active.value = 2
+        assertEquals(emptyList<AniListQueuedWrite>(), queue.pendingWrites.first())
+    }
+
+    @Test
+    fun `a status write sends neither score nor dates`() = runTest(UnconfinedTestDispatcher()) {
+        stores.storage().put(1, AniListQueuedWrite("mal:5114", 100L, AniListWriteEvent.StatusSet(AniListStatus.PAUSED), "a"))
+        MockWebServer().use { server ->
+            server.enqueue(MockResponse().setBody(
+                """{"data":{"Media":{"id":7,"idMal":5114,"episodes":12,"format":"TV","mediaListEntry":""" +
+                    """{"id":70,"status":"CURRENT","progress":5,"score":8,"startedAt":{"year":2025}}}}}"""
+            ))
+            server.enqueue(MockResponse().setBody(
+                """{"data":{"SaveMediaListEntry":{"id":70,"status":"PAUSED","progress":5,""" +
+                    """"media":{"id":7,"idMal":5114,"episodes":12,"format":"TV"}}}}"""
+            ))
+            val queue = server.queueOverHttp(this)
+
+            queue.drain(1)
+
+            server.takeRequest()
+            val save = checkNotNull(server.takeRequest(5, TimeUnit.SECONDS)) { "no save was sent" }
+            val variables = Json.parseToJsonElement(save.body.readUtf8())
+                .jsonObject.getValue("variables")
+            assertEquals(Json.parseToJsonElement("""{"mediaId":7,"progress":5,"status":"PAUSED"}"""), variables)
+            assertEquals(emptyList<AniListQueuedWrite>(), stores.storage().read(1))
+        }
     }
 
     @Test

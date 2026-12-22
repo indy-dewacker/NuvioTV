@@ -56,10 +56,12 @@ fun aniListMediaKey(entryKey: String): AniListMediaKey? {
  * The single write [event] asks for on [media], or null when the list already says enough.
  *
  * Watches never move progress backwards and never touch a COMPLETED or REPEATING entry; an explicit
- * unmark is the one write allowed on a COMPLETED entry.
+ * unmark is the one write allowed on a COMPLETED entry. A picked status writes no dates, and a removal
+ * of a title that is not on the list is nothing to do.
  */
 fun planAniListWrite(event: AniListWriteEvent, media: AniListMedia): AniListPlan? {
     val entry = media.listEntry
+    if (event is AniListWriteEvent.Removed) return entry?.listEntryId?.let(AniListPlan::Delete)
     if (event is AniListWriteEvent.Unmarked) {
         if (entry == null) return null
         // Unmarking from the first episode on leaves nothing watched: the entry goes off the list.
@@ -94,21 +96,45 @@ private fun planSave(event: AniListWriteEvent, media: AniListMedia): AniListPlan
             val episode = event.episode ?: return AniListPlannedWrite(0, AniListStatus.PLANNING)
             if (entry.progress >= episode) AniListPlannedWrite((episode - 1).coerceAtLeast(0), AniListStatus.CURRENT) else null
         }
-        // No write yet: the write ticket plans these.
-        is AniListWriteEvent.StatusSet -> null
+        is AniListWriteEvent.StatusSet -> planStatus(event.status, media)
+        // A removal saves nothing: planAniListWrite turns it into a delete.
         AniListWriteEvent.Removed -> null
     }
 }
 
+private fun planStatus(status: AniListStatus, media: AniListMedia): AniListPlannedWrite? {
+    val entry = media.listEntry
+    val progress = entry?.progress ?: 0
+    return when (status) {
+        AniListStatus.COMPLETED -> {
+            val total = media.episodes ?: 1.takeIf { media.format == MOVIE_FORMAT }
+            AniListPlannedWrite(total ?: progress, status)
+        }
+        // Only a finished title starts over: resetting any other entry would destroy partial progress.
+        AniListStatus.REPEATING ->
+            if (entry?.status == AniListStatus.COMPLETED) AniListPlannedWrite(0, status) else null
+        AniListStatus.CURRENT,
+        AniListStatus.PLANNING,
+        AniListStatus.PAUSED,
+        AniListStatus.DROPPED -> AniListPlannedWrite(progress, status)
+    }
+}
+
 /**
- * Whether [newer] replaces [queued] for the same entry. Watches never move progress backwards, so a
- * queued episode watch gives way only to an unmark or to a watch of the same or a later episode.
+ * The one event that stands for [queued] followed by [newer] on the same entry, or null when both have
+ * to be sent. [queued] is the last write waiting for the entry; a removal is handled by the queue.
+ *
+ * Watches never move progress backwards, so of two episode watches the later or equal episode wins.
  */
-fun aniListEventSupersedes(newer: AniListWriteEvent, queued: AniListWriteEvent): Boolean {
-    if (newer !is AniListWriteEvent.Watched || queued !is AniListWriteEvent.Watched) return true
-    val newerEpisode = newer.episode ?: return true
-    val queuedEpisode = queued.episode ?: return true
-    return newerEpisode >= queuedEpisode
+fun mergeAniListEvents(queued: AniListWriteEvent, newer: AniListWriteEvent): AniListWriteEvent? = when {
+    queued is AniListWriteEvent.Watched && newer is AniListWriteEvent.Watched -> {
+        val queuedEpisode = queued.episode
+        val newerEpisode = newer.episode
+        if (queuedEpisode != null && newerEpisode != null && newerEpisode < queuedEpisode) queued else newer
+    }
+    queued is AniListWriteEvent.Watched && newer is AniListWriteEvent.Unmarked -> newer
+    queued is AniListWriteEvent.StatusSet && queued == newer -> newer
+    else -> null
 }
 
 private const val MOVIE_FORMAT = "MOVIE"
