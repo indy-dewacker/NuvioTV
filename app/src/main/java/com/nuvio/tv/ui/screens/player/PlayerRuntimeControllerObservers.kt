@@ -751,8 +751,11 @@ internal fun PlayerRuntimeController.retryCurrentStreamWithSafeAudioFallback(fro
     scheduleDeferredPlayerReinitialize(fromPositionMs = fromPositionMs)
 }
 
-internal fun PlayerRuntimeController.retryCurrentStreamWithAudioDisabled(fromPositionMs: Long) {
-    scheduleDeferredPlayerReinitialize(fromPositionMs = fromPositionMs)
+internal fun PlayerRuntimeController.retryCurrentStreamWithAudioDisabled(
+    fromPositionMs: Long,
+    startPaused: Boolean = userPausedManually
+) {
+    scheduleDeferredPlayerReinitialize(fromPositionMs = fromPositionMs, startPaused = startPaused)
 }
 
 internal fun PlayerRuntimeController.retryCurrentStreamWithDolbyVisionFallback(fromPositionMs: Long) {
@@ -952,9 +955,14 @@ internal fun PlayerRuntimeController.handleVc1PlaybackFailure(errorMessage: Stri
     }
 }
 
+/**
+ * Releases the player and rebuilds it on the same stream. An automatic recovery keeps the user's
+ * pause, read here because the rebuild clears it; an action that must play passes [startPaused] false.
+ */
 internal fun PlayerRuntimeController.scheduleDeferredPlayerReinitialize(
     fromPositionMs: Long,
-    clearResumeProgress: Boolean = false
+    clearResumeProgress: Boolean = false,
+    startPaused: Boolean = userPausedManually
 ) {
     cancelFirstFrameWatchdog()
     cancelStallWatchdog()
@@ -972,7 +980,7 @@ internal fun PlayerRuntimeController.scheduleDeferredPlayerReinitialize(
         yield()
         runCatching {
             releasePlayer(flushPlaybackState = true)
-            reinitializeCurrentStream()
+            reinitializeCurrentStream(startPaused = startPaused)
         }.onFailure { e ->
             _uiState.update {
                 it.copy(
