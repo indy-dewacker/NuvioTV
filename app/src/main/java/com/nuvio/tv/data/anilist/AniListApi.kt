@@ -2,6 +2,7 @@ package com.nuvio.tv.data.anilist
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
@@ -242,7 +243,10 @@ class OkHttpAniListApi(
             format = format,
             updatedAtEpochSec = entry.long("updatedAt")?.takeIf { it > 0L },
             listEntryId = entry.long("id"),
-            hasStartDate = entry.objectOrNull("startedAt")?.int("year") != null
+            hasStartDate = entry.objectOrNull("startedAt")?.int("year") != null,
+            // 0 is AniList's "no score" in every score format.
+            hasScore = ((entry["score"] as? JsonPrimitive)?.doubleOrNull ?: 0.0) > 0.0,
+            hasCompletionDate = entry.objectOrNull("completedAt")?.int("year") != null
         )
     }
 
@@ -253,7 +257,7 @@ class OkHttpAniListApi(
         const val INVALID_TOKEN_MESSAGE = "Invalid token"
         const val NOT_FOUND_MESSAGE = "Not Found."
         const val MEDIA_FIELDS = "id idMal episodes format"
-        const val ENTRY_FIELDS = "id status progress updatedAt startedAt { year }"
+        const val ENTRY_FIELDS = "id status progress updatedAt score startedAt { year } completedAt { year }"
         const val VIEWER_QUERY = "query { Viewer { id name } }"
         const val LIST_COLLECTION_QUERY =
             "query (\$userId: Int) { MediaListCollection(userId: \$userId, type: ANIME) " +

@@ -98,6 +98,29 @@ class OkHttpAniListApiTest {
     }
 
     @Test
+    fun `mediaWithListEntry asks for and maps the score and the completion date`() = runBlocking {
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"Media":{"id":21,"idMal":21,"episodes":12,"format":"TV",
+                   "mediaListEntry":{"status":"COMPLETED","progress":12,"score":7.5,"completedAt":{"year":2025}}}}}"""
+            )
+        )
+        server.enqueue(
+            MockResponse().setBody(
+                """{"data":{"Media":{"id":21,"idMal":21,"episodes":12,"format":"TV",
+                   "mediaListEntry":{"status":"PLANNING","progress":0,"score":0,"completedAt":{"year":null}}}}}"""
+            )
+        )
+
+        val scored = api.mediaWithListEntry("tok", AniListMediaKey.Mal(21))?.listEntry
+        val bare = api.mediaWithListEntry("tok", AniListMediaKey.Mal(21))?.listEntry
+
+        assertEquals(true to true, scored?.hasScore to scored?.hasCompletionDate)
+        assertEquals(false to false, bare?.hasScore to bare?.hasCompletionDate)
+        assertTrue(server.takeRequest().jsonBody().query().contains("score startedAt { year } completedAt { year }"))
+    }
+
+    @Test
     fun `mediaWithListEntry returns null when AniList answers Not Found`() = runBlocking {
         server.enqueue(
             MockResponse().setResponseCode(404).setBody(
