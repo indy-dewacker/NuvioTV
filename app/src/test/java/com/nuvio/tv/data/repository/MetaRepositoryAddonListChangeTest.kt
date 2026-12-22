@@ -24,6 +24,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import retrofit2.Response
 import java.util.concurrent.CopyOnWriteArrayList
@@ -48,6 +49,38 @@ class MetaRepositoryAddonListChangeTest {
         harness.urls.value = listOf(y)
 
         harness.expectNothingCachedThenMetaFrom("Y")
+    }
+
+    @Test
+    fun `the old profile's meta is not served while the new profile's manifest is still loading`() = runTest {
+        val harness = Harness(this, listOf(x))
+        harness.openAndExpect("X")
+        val gate = CompletableDeferred<Unit>().also { harness.yManifestGate = it }
+
+        harness.urls.value = listOf(y)
+
+        assertNull(harness.meta.getCachedMeta("series", contentId))
+        assertTrue(harness.meta.getMetaFromAllAddons("series", contentId).last() is NetworkResult.Error)
+        assertTrue(harness.meta.getMetaFromPrimaryAddon("series", contentId).last() is NetworkResult.Error)
+
+        gate.complete(Unit)
+        harness.expectNothingCachedThenMetaFrom("Y")
+    }
+
+    @Test
+    fun `a lookup during a profile switch waits for the new profile's manifest`() = runTest {
+        val harness = Harness(this, listOf(x))
+        harness.openAndExpect("X")
+        val gate = CompletableDeferred<Unit>().also { harness.yManifestGate = it }
+        harness.urls.value = listOf(y)
+
+        val all = async { harness.meta.getMetaFromAllAddons("series", contentId).last() }
+        val primary = async { harness.meta.getMetaFromPrimaryAddon("series", contentId).last() }
+        testScheduler.runCurrent()
+        gate.complete(Unit)
+
+        assertEquals("Y", all.await().meta().name)
+        assertEquals("Y", primary.await().meta().name)
     }
 
     @Test
@@ -195,8 +228,13 @@ class MetaRepositoryAddonListChangeTest {
         @Volatile
         var xGate: CompletableDeferred<Unit>? = null
 
+        /** Holds back Y's manifest while set. */
+        @Volatile
+        var yManifestGate: CompletableDeferred<Unit>? = null
+
         private val api = mockk<AddonApi> {
             coEvery { getManifest(any()) } coAnswers {
+                if (firstArg<String>().startsWith(y)) yManifestGate?.await()
                 Response.success(
                     AddonManifestDto(
                         id = firstArg(),

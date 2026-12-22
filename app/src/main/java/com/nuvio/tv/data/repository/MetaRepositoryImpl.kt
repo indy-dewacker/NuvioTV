@@ -697,15 +697,18 @@ class MetaRepositoryImpl @Inject constructor(
         addonRepository.currentInstalledAddons().enabledAddons()
 
     /**
-     * Installed, enabled addons. Waits up to [INSTALLED_ADDONS_WAIT_MS] for a real
-     * list instead of taking the StateFlow's empty seed. Returns empty if nothing
-     * arrives in time, leaving callers to use the type as given or raise their
-     * own no-addon error.
+     * Installed, enabled addons. Waits up to [INSTALLED_ADDONS_WAIT_MS] for a list
+     * with a loaded manifest instead of taking the StateFlow's empty seed or the
+     * placeholders published while a profile switch loads. Returns the list as it is
+     * if none arrives in time, leaving callers to use the type as given or raise
+     * their own no-addon error.
      */
     private suspend fun installedAddonsOrEmpty(): List<Addon> =
         withTimeoutOrNull(INSTALLED_ADDONS_WAIT_MS) {
-            addonRepository.getInstalledAddons().filter { it.isNotEmpty() }.firstOrNull()
-        }.orEmpty().enabledAddons()
+            addonRepository.getInstalledAddons()
+                .filter { addons -> addons.any { it.resources.isNotEmpty() } }
+                .firstOrNull()
+        }?.enabledAddons() ?: currentEnabledAddons()
 
     private fun buildMetaUrl(baseUrl: String, type: String, id: String): String {
         val (basePath, baseQuery) = splitAddonBaseUrl(baseUrl)

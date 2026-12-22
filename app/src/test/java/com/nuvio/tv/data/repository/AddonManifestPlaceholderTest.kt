@@ -8,12 +8,14 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -26,6 +28,7 @@ import java.io.IOException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * An installed addon whose manifest cannot be fetched must still be emitted, so it stays visible
@@ -246,6 +249,60 @@ class AddonManifestPlaceholderTest {
         )
     }
 
+    /**
+     * Until the first new manifest answers, the old addons must not stay published: they belong to
+     * another profile, or were just replaced. The new ones are listed as placeholders, never as an
+     * empty list, which MainActivity reads as "no addons installed".
+     */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    @Test
+    fun `replaced addons leave the list before the new manifests answer`() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val urls = MutableStateFlow(listOf(addonUrl))
+        val gate = AtomicReference<CompletableDeferred<Unit>?>(null)
+        val harness = newRepository(reachable = true, dispatcher = dispatcher, urls = urls, manifestGate = gate)
+        val emissions = mutableListOf<List<String>>()
+        backgroundScope.launch(dispatcher) {
+            harness.repository.getInstalledAddons().collect { list ->
+                emissions += list.map { "${it.baseUrl} ${it.version}" }
+            }
+        }
+        gate.set(CompletableDeferred())
+
+        urls.value = listOf("https://b.example", "https://c.example")
+        val whileLoading = emissions.toList()
+        gate.get()!!.complete(Unit)
+
+        assertEquals(
+            listOf(listOf("$addonUrl 1.0.0"), listOf("https://b.example ", "https://c.example ")),
+            whileLoading
+        )
+        assertEquals(listOf("https://b.example 1.0.0", "https://c.example 1.0.0"), emissions.last())
+    }
+
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    @Test
+    fun `recomputing the same failed addons publishes nothing until they answer`() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val names = MutableStateFlow(emptyMap<String, String>())
+        val gate = AtomicReference<CompletableDeferred<Unit>?>(null)
+        val harness = newRepository(userSetNames = names, dispatcher = dispatcher, manifestGate = gate)
+        val emissions = mutableListOf<List<String>>()
+        backgroundScope.launch(dispatcher) {
+            harness.repository.getInstalledAddons().collect { list -> emissions += list.map { it.displayName } }
+        }
+        gate.set(CompletableDeferred())
+        val callsBefore = harness.manifestCalls.get()
+
+        names.value = mapOf(addonUrl to "Renamed")
+
+        assertEquals("the list was recomputed", callsBefore + 1, harness.manifestCalls.get())
+        assertEquals(listOf(listOf("addon.example")), emissions)
+
+        gate.get()!!.complete(Unit)
+        assertEquals(listOf(listOf("addon.example"), listOf("Renamed")), emissions)
+    }
+
     private fun newContext(): Context = mockk(relaxed = true)
 
     private data class Harness(
@@ -259,13 +316,16 @@ class AddonManifestPlaceholderTest {
         userSetNames: kotlinx.coroutines.flow.Flow<Map<String, String>> = flowOf(emptyMap()),
         reachable: Boolean = false,
         dispatcher: CoroutineDispatcher = Dispatchers.IO,
-        clock: () -> Long = System::currentTimeMillis
+        clock: () -> Long = System::currentTimeMillis,
+        urls: kotlinx.coroutines.flow.Flow<List<String>> = flowOf(listOf(addonUrl)),
+        manifestGate: AtomicReference<CompletableDeferred<Unit>?> = AtomicReference(null)
     ): Harness {
         val manifestCalls = AtomicInteger()
         val isReachable = AtomicBoolean(reachable)
         val api = mockk<AddonApi>()
         coEvery { api.getManifest(any()) } coAnswers {
             manifestCalls.incrementAndGet()
+            manifestGate.get()?.await()
             if (!isReachable.get()) throw IOException("offline")
             Response.success(
                 AddonManifestDto(id = "test-addon", name = REAL_NAME, version = REAL_VERSION)
@@ -273,7 +333,7 @@ class AddonManifestPlaceholderTest {
         }
 
         val preferences = mockk<AddonPreferences>()
-        every { preferences.installedAddonUrls } returns flowOf(listOf(addonUrl))
+        every { preferences.installedAddonUrls } returns urls
         every { preferences.userSetNames } returns userSetNames
         every { preferences.addonEnabledStates } returns flowOf(emptyMap())
         coEvery { preferences.removeAddon(any()) } returns true

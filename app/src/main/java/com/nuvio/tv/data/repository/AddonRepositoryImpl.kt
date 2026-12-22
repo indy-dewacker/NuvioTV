@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.SharingStarted
@@ -192,6 +193,10 @@ class AddonRepositoryImpl(
         }
     }
 
+    /** The list last handed to [installedAddonsFlow], which its own builder cannot read yet. */
+    @Volatile
+    private var publishedAddons: List<Addon> = emptyList()
+
     @OptIn(ExperimentalCoroutinesApi::class)
     private val installedAddonsFlow: kotlinx.coroutines.flow.StateFlow<List<Addon>> =
         combine(
@@ -217,6 +222,15 @@ class AddonRepositoryImpl(
                 }
                 if (cached.isNotEmpty()) {
                     emit(applyDisplayNames(cached, userNames, enabledByUrl))
+                } else {
+                    // After a profile switch the published list can hold addons that are not
+                    // installed here. Replace it before waiting on the network. Placeholders, not
+                    // an empty list: MainActivity opens the addon setup on an empty one.
+                    val canonicalUrls = urls.map(::canonicalizeUrl)
+                    if (publishedAddons.any { canonicalizeUrl(it.baseUrl) !in canonicalUrls }) {
+                        val placeholders = canonicalUrls.map { placeholderAddon(it, userNames, enabled = true) }
+                        emit(applyDisplayNames(placeholders, userNames, enabledByUrl))
+                    }
                 }
 
                 val hasCacheMiss = urls.any { url ->
@@ -260,6 +274,7 @@ class AddonRepositoryImpl(
                 }
             }.flowOn(dispatcher)
         }
+        .onEach { publishedAddons = it }
         .stateIn(syncScope, SharingStarted.Eagerly, emptyList<Addon>())
 
     override fun getInstalledAddons(): Flow<List<Addon>> = installedAddonsFlow
