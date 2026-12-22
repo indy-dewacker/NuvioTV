@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.ReportDrawnWhen
@@ -441,43 +442,73 @@ fun HomeScreen(
         key(item.id) {
             val bookmark by remember { viewModel.bookmarkState(item.id) }
                 .collectAsStateWithLifecycle(initialValue = null)
-            val bookmarkState = bookmark
-            if (posterMenuTarget != null) {
-                val statusKey = homeItemStatusKey(item.id, item.apiType)
-                val isSeries = isSeriesLikeType(item.apiType)
-                HomePosterMenuDialog(
-                    title = item.name,
-                    bookmarkState = bookmarkState,
-                    isWatched = movieWatchedStatus[statusKey] == true,
-                    isWatchedPending = statusKey in uiState.movieWatchedPending,
-                    onDismiss = { posterMenuTarget = null },
-                    onDetails = {
-                        onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
-                        posterMenuTarget = null
-                    },
-                    onBookmark = {
-                        bookmarkPickerTarget = selectedPoster
-                        posterMenuTarget = null
-                    },
-                    onToggleWatched = {
-                        if (isSeries) {
-                            viewModel.togglePosterSeriesWatched(item)
-                        } else {
-                            viewModel.togglePosterMovieWatched(item)
-                        }
-                        posterMenuTarget = null
+            val statusKey = homeItemStatusKey(item.id, item.apiType)
+            HomePosterDialogs(
+                title = item.name,
+                bookmarkState = bookmark,
+                menuOpen = posterMenuTarget != null,
+                isWatched = movieWatchedStatus[statusKey] == true,
+                isWatchedPending = statusKey in uiState.movieWatchedPending,
+                onMenuDismiss = { posterMenuTarget = null },
+                onDetails = {
+                    onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
+                    posterMenuTarget = null
+                },
+                onBookmark = {
+                    bookmarkPickerTarget = selectedPoster
+                    posterMenuTarget = null
+                },
+                onToggleWatched = {
+                    if (isSeriesLikeType(item.apiType)) {
+                        viewModel.togglePosterSeriesWatched(item)
+                    } else {
+                        viewModel.togglePosterMovieWatched(item)
                     }
-                )
-            } else if (bookmarkState != null) {
-                BookmarkStatusPicker(
-                    title = item.name,
-                    state = bookmarkState,
-                    onPick = { viewModel.setBookmarkStatus(item, it) },
-                    onRemove = { viewModel.removeBookmark(item.id) },
-                    onDismiss = { bookmarkPickerTarget = null }
-                )
-            }
+                    posterMenuTarget = null
+                },
+                onPick = { viewModel.setBookmarkStatus(item, it) },
+                onRemove = { viewModel.removeBookmark(item.id) },
+                onPickerDismiss = { bookmarkPickerTarget = null }
+            )
         }
+    }
+}
+
+/** The long-press menu of a Home poster and the status picker its bookmark button hands over to. */
+@Composable
+internal fun HomePosterDialogs(
+    title: String,
+    bookmarkState: BookmarkState?,
+    menuOpen: Boolean,
+    isWatched: Boolean,
+    isWatchedPending: Boolean,
+    onMenuDismiss: () -> Unit,
+    onDetails: () -> Unit,
+    onBookmark: () -> Unit,
+    onToggleWatched: () -> Unit,
+    onPick: (CardListStatus) -> Unit,
+    onRemove: () -> Unit,
+    onPickerDismiss: () -> Unit
+) {
+    if (menuOpen) {
+        HomePosterMenuDialog(
+            title = title,
+            bookmarkState = bookmarkState,
+            isWatched = isWatched,
+            isWatchedPending = isWatchedPending,
+            onDismiss = onMenuDismiss,
+            onDetails = onDetails,
+            onBookmark = onBookmark,
+            onToggleWatched = onToggleWatched
+        )
+    } else if (bookmarkState != null) {
+        BookmarkStatusPicker(
+            title = title,
+            state = bookmarkState,
+            onPick = onPick,
+            onRemove = onRemove,
+            onDismiss = onPickerDismiss
+        )
     }
 }
 

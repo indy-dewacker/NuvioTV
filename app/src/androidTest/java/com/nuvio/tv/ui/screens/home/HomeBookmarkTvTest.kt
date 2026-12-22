@@ -1,6 +1,11 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.view.KeyEvent
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
@@ -12,6 +17,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.tv.material3.Button
+import androidx.tv.material3.Text
 import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.ui.components.BookmarkStatusPicker
@@ -63,6 +70,42 @@ class HomeBookmarkTvTest {
                 )
             }
         }
+    }
+
+    /** Two cards with the real menu to picker hand-off; the second one is opened. */
+    private fun showCardsAndOpenMenu() {
+        composeRule.setContent {
+            NuvioTheme {
+                var menuOpen by remember { mutableStateOf(false) }
+                var pickerOpen by remember { mutableStateOf(false) }
+                Column {
+                    Button(onClick = {}) { Text("First card") }
+                    Button(onClick = { menuOpen = true }) { Text("Second card") }
+                }
+                if (menuOpen || pickerOpen) {
+                    HomePosterDialogs(
+                        title = "One Piece",
+                        bookmarkState = BookmarkState(CardListStatus.WATCHING, false),
+                        menuOpen = menuOpen,
+                        isWatched = false,
+                        isWatchedPending = false,
+                        onMenuDismiss = { menuOpen = false },
+                        onDetails = {},
+                        onBookmark = {
+                            pickerOpen = true
+                            menuOpen = false
+                        },
+                        onToggleWatched = {},
+                        onPick = { picks += it },
+                        onRemove = {},
+                        onPickerDismiss = { pickerOpen = false }
+                    )
+                }
+            }
+        }
+        select("Second card")
+        select("Change AniList status")
+        awaitFocus("Watching")
     }
 
     private fun sendKey(action: Int, code: Int) {
@@ -268,6 +311,27 @@ class HomeBookmarkTvTest {
         select("Go to details")
 
         composeRule.runOnIdle { assertEquals(1, detailClicks) }
+    }
+
+    @Test
+    fun focusReturnsToTheOpenedCardAfterAPick() {
+        showCardsAndOpenMenu()
+
+        select("Paused")
+
+        awaitFocus("Second card")
+        composeRule.runOnIdle { assertEquals(listOf(CardListStatus.PAUSED), picks) }
+    }
+
+    @Test
+    fun focusReturnsToTheOpenedCardAfterBack() {
+        showCardsAndOpenMenu()
+
+        sendKey(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK)
+        sendKey(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK)
+
+        node("Paused").assertDoesNotExist()
+        awaitFocus("Second card")
     }
 
     private companion object {

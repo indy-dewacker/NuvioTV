@@ -98,7 +98,7 @@ fun BookmarkStatusPicker(
     val initialFocus = remember { FocusRequester() }
     // After a cancelled removal the focus goes back to the row that asked.
     val focusRemove = cancelledRemoval && state.status != null
-    val focusedStatus = state.status?.takeIf { it in statuses } ?: statuses.first()
+    val focusedStatus = state.status ?: statuses.first()
     NuvioDialog(onDismiss = onDismiss, title = title) {
         // Wait for the dialog's window: after the confirmation closes, an earlier request is
         // overridden by the window's default focus on the first row.
