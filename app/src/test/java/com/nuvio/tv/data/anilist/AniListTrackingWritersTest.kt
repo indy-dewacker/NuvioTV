@@ -8,8 +8,11 @@ import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingScrobbleAction
 import com.nuvio.tv.core.tracking.TrackingScrobbleEvent
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -182,6 +185,20 @@ class AniListTrackingWritersTest {
             listOf(saved(2, AniListStatus.CURRENT), saved(2, AniListStatus.CURRENT, mediaId = 110610L)),
             api.saves
         )
+    }
+
+    @Test
+    fun `a batch cancelled during its first request has stored every entry`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, status = AniListStatus.CURRENT, progress = 0)
+        api.afterLookup = { awaitCancellation() }
+        val writer = writer()
+        val caller = launch {
+            writer.addToHistory(1, listOf(episode(5114L, 1), episode(11061L, 2)).map { TrackingHistoryItem(it) })
+        }
+
+        caller.cancelAndJoin()
+
+        assertEquals(listOf("mal:5114", "mal:11061"), stores.storage().read(1).map { it.entryKey })
     }
 
     @Test

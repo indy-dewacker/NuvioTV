@@ -50,7 +50,7 @@ class AniListTrackingHistoryWriter(
         val byEntry = items
             .mapNotNull { item -> aniListEntryKey(item.media.ids)?.let { key -> key to item.media } }
             .groupBy(keySelector = { it.first }, valueTransform = { it.second })
-        byEntry.forEach { (entryKey, media) -> queue.submit(profileId, entryKey, media.watchedEvent()) }
+        queue.submit(profileId, byEntry.mapValues { (_, media) -> media.watchedEvent() })
         return TrackingMutationResult(attemptedCount = byEntry.values.sumOf { it.size })
     }
 
@@ -62,10 +62,11 @@ class AniListTrackingHistoryWriter(
         val byEntry = items
             .mapNotNull { media -> aniListEntryKey(media.ids)?.let { key -> key to media.episode?.number } }
             .groupBy(keySelector = { it.first }, valueTransform = { it.second })
-        byEntry.forEach { (entryKey, episodes) ->
+        val events = byEntry.mapValues { (_, episodes) ->
             val lowest = if (episodes.any { it == null }) null else episodes.filterNotNull().min()
-            queue.submit(profileId, entryKey, AniListWriteEvent.Unmarked(lowest))
+            AniListWriteEvent.Unmarked(lowest)
         }
+        queue.submit(profileId, events)
         return TrackingMutationResult(attemptedCount = byEntry.values.sumOf { it.size })
     }
 }

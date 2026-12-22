@@ -117,7 +117,7 @@ class OkHttpAniListApi(
         val deleted = execute(token, DELETE_ENTRY_MUTATION, buildJsonObject { put("id", listEntryId) })
             .data.objectOrNull("DeleteMediaListEntry")
         if (deleted?.get("deleted")?.let { (it as? JsonPrimitive)?.contentOrNull } == "false") {
-            throw AniListApiException.Invalid("AniList did not delete the entry")
+            throw AniListApiException.Invalid("AniList did not delete the entry", definitive = true)
         }
     }
 
@@ -192,7 +192,10 @@ class OkHttpAniListApi(
             // AniList answers a missing Media with HTTP 404, "Not Found." and a null field.
             notFoundIsEmpty && notFound -> GraphQlResponse(data ?: JsonObject(emptyMap()))
             else -> throw AniListApiException.Invalid(
-                errorMessages.firstOrNull() ?: "AniList request failed with HTTP $code"
+                errorMessages.firstOrNull() ?: "AniList request failed with HTTP $code",
+                // A 403 (API disabled, edge block) or a body without GraphQL errors (captive
+                // portal) says nothing about the request itself.
+                definitive = errorMessages.isNotEmpty() && (code in 200..299 || code == 400 || code == 404)
             )
         }
     }

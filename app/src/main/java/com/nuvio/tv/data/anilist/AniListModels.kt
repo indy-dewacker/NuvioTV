@@ -57,5 +57,6 @@ sealed class AniListApiException(message: String, cause: Throwable? = null) : Ex
     class RateLimited(val retryAfterSeconds: Long?) : AniListApiException("AniList rate limit reached")
     class Server(val httpCode: Int) : AniListApiException("AniList server error HTTP $httpCode")
     class Network(cause: Throwable) : AniListApiException("AniList request failed", cause)
-    class Invalid(message: String) : AniListApiException(message)
+    /** [definitive] only when AniList itself refused the request: sending it again cannot succeed. */
+    class Invalid(message: String, val definitive: Boolean = false) : AniListApiException(message)
 }
