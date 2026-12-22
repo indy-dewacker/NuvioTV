@@ -120,6 +120,9 @@ internal class ParallelRangeDataSource(
         private const val ESCALATE_AFTER_MS = 2_000L
         private const val ESCALATE_POLL_EXTENSION_MS = 3_000L
 
+        /** Statuses that say the link itself is dead, unlike a rate limit or a server fault. */
+        private val REJECTED_LINK_STATUSES = setOf(400, 401, 403, 404, 410)
+
         private const val RATE_LIMIT_MAX_BACKOFF_RETRIES = 3
         private const val RATE_LIMIT_BACKOFF_BASE_MS = 500L
 
@@ -162,6 +165,9 @@ internal class ParallelRangeDataSource(
         ) {
             @Volatile var resolvedUri: Uri? = null
             @Volatile var totalLength: Long = -1L
+
+            /** Set once the server rejects [resolvedUri]; shared with the bootstrap entry holding the same link. */
+            @Volatile var linkRejected = AtomicBoolean(false)
             val futures = ConcurrentHashMap<Long, CompletableFuture<DownloadedChunk>>()
             val lastTouch = ConcurrentHashMap<Long, Long>()
             val abandoned = AtomicBoolean(false)
@@ -328,7 +334,7 @@ internal class ParallelRangeDataSource(
                 val existing = currentChunkSession
                 if (existing != null) {
                     val fresh = SystemClock.uptimeMillis() - existing.lastUsedAtMs <= RETAINED_SESSION_TTL_MS
-                    if (fresh && !existing.abandoned.get() &&
+                    if (fresh && !existing.abandoned.get() && !existing.linkRejected.get() &&
                         existing.requestUri == requestUri && existing.chunkSize == chunkSz &&
                         existing.requestHeaders == requestHeaders
                     ) {
@@ -343,7 +349,7 @@ internal class ParallelRangeDataSource(
                 if (pending != null) {
                     val pendingFresh = SystemClock.uptimeMillis() - pending.lastUsedAtMs <= RETAINED_SESSION_TTL_MS
 
-                    val pendingMatches = pendingFresh && !pending.abandoned.get() &&
+                    val pendingMatches = pendingFresh && !pending.abandoned.get() && !pending.linkRejected.get() &&
                         pending.requestUri == requestUri && pending.chunkSize == chunkSz
                     pendingChunkSession = null
                     if (pendingMatches) {
@@ -414,7 +420,7 @@ internal class ParallelRangeDataSource(
         ): ChunkSession? {
             synchronized(sessionLock) {
                 val live = currentChunkSession
-                if (live != null && !live.abandoned.get() && live.requestUri == requestUri &&
+                if (live != null && !live.abandoned.get() && !live.linkRejected.get() && live.requestUri == requestUri &&
                     live.chunkSize == chunkSz && live.requestHeaders == requestHeaders
                 ) {
                     return null
@@ -532,7 +538,8 @@ internal class ParallelRangeDataSource(
         val totalFileLength: Long,
         val bootstrapData: ByteArray,
         val bootstrapSize: Int,
-        val createdAtUptimeMs: Long
+        val createdAtUptimeMs: Long,
+        val linkRejected: AtomicBoolean = AtomicBoolean(false)
     )
 
     private var resolvedUri: Uri? = null
@@ -607,7 +614,8 @@ internal class ParallelRangeDataSource(
                        originalDataSpec != null &&
                        originalDataSpec?.uri == dataSpec.uri &&
                        position == dataSpec.position &&
-                       totalFileLength != C.LENGTH_UNSET.toLong()
+                       totalFileLength != C.LENGTH_UNSET.toLong() &&
+                       session?.linkRejected?.get() != true
 
         closed.set(false)
 
@@ -668,7 +676,9 @@ internal class ParallelRangeDataSource(
             return bytesRemaining
         }
 
-        (consumeBootstrapCache(dataSpec) ?: PrefetchWindowStore.consumeHead(dataSpec))?.let { cached ->
+        val bootstrapEntry = consumeBootstrapCache(dataSpec)?.takeUnless { it.linkRejected.get() }
+            ?: PrefetchWindowStore.consumeHead(dataSpec)
+        bootstrapEntry?.let { cached ->
             resolvedUri = cached.resolvedUri
             onResolvedUri(resolvedUri)
             totalFileLength = cached.totalFileLength
@@ -679,6 +689,7 @@ internal class ParallelRangeDataSource(
 
             attachedSession.resolvedUri = resolvedUri
             attachedSession.totalLength = totalFileLength
+            attachedSession.linkRejected = cached.linkRejected
             Log.d(
                 TAG,
                 "Reusing bootstrap window for immediate reopen at ${cached.startPosition}, " +
@@ -777,7 +788,8 @@ internal class ParallelRangeDataSource(
                         totalFileLength = totalFileLength,
                         bootstrapData = chunk.buffer.byteBuffer.array(),
                         bootstrapSize = chunk.size,
-                        createdAtUptimeMs = SystemClock.uptimeMillis()
+                        createdAtUptimeMs = SystemClock.uptimeMillis(),
+                        linkRejected = attachedSession.linkRejected
                     )
                 )
             }
@@ -1229,7 +1241,16 @@ internal class ParallelRangeDataSource(
 
             if (future.isCancelled || activeSession.abandoned.get()) throw IOException("Cancelled")
             Log.d(TAG, "Starting chunk download: idx=$chunkIndex, range=$start-$end")
-            ds.open(spec)
+            try {
+                ds.open(spec)
+            } catch (e: HttpDataSource.InvalidResponseCodeException) {
+                if (e.responseCode in REJECTED_LINK_STATUSES) {
+                    // Only the next open asks the add-on URL again: a fresh link may be another file.
+                    activeSession.linkRejected.set(true)
+                    PrefetchWindowStore.drop(activeSession.requestUri)
+                }
+                throw e
+            }
 
             val expectedBytes = if (sessionLength > 0L) end - start else -1L
             val chunk = readIntoChunk(activeSession, chunkIndex, ds, future, expectedBytes, allowStallRestart)
@@ -1812,6 +1833,11 @@ internal object PrefetchWindowStore {
             tailEntries[entry.requestUri] = entry
         }
         Log.i(TAG, "PREFETCH_WINDOW put tail start=${entry.startPosition} bytes=${entry.bootstrapSize}")
+    }
+
+    fun drop(uri: Uri) {
+        synchronized(headEntries) { headEntries.remove(uri) }
+        synchronized(tailEntries) { tailEntries.remove(uri) }
     }
 
     fun consumeHead(dataSpec: DataSpec): ParallelRangeDataSource.BootstrapCacheEntry? {
