@@ -2075,7 +2075,7 @@ fun PlayerRuntimeController.onEvent(
             endDetectionArmed = false
             mpvEofSeenClear = false
             exoEndOverrunHandled = false
-            hasRetriedCurrentStreamAfter416 = false
+            resetRecoveryRetryLimits()
             playbackIssueReportRequestVersion.incrementAndGet()
             resetErrorRetryState()
             lastPlaybackIssueError = null
