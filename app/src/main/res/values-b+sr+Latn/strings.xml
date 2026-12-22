@@ -892,7 +892,7 @@
     <string name="layout_show_unaired_next_up">Prikaži neemitovane sledeće epizode</string>
     <string name="layout_show_unaired_next_up_sub">Uključi predstojeće epizode u Nastavak gledanja pre nego što se emituju.</string>
     <string name="layout_show_premieres_in_cw">Prikaži premijere u Nastavku gledanja</string>
-    <string name="layout_show_premieres_in_cw_sub">Prikaži prvu epizodu novih serija iz vaše biblioteke u Nastavku gledanja.</string>
+    <string name="layout_show_premieres_in_cw_sub">Prikaži prvu epizodu novih serija sa vaših AniList lista Watching i Planning u Nastavku gledanja.</string>
     <string name="layout_cw_card_style_card">Kartica</string>
     <string name="layout_cw_card_style_wide">Široko</string>
     <string name="layout_cw_card_style_poster">Poster</string>
@@ -1451,7 +1451,7 @@
     <string name="calendar_yesterday">Juče</string>
     <string name="calendar_updating">Ažuriranje…</string>
     <string name="calendar_empty_title">Nema predstojećih epizoda</string>
-    <string name="calendar_empty_subtitle">Ovde se prikazuju nove epizode serija iz vaše biblioteke i serija koje gledate</string>
+    <string name="calendar_empty_subtitle">Ovde se prikazuju nove epizode serija sa vaših AniList lista Watching i Planning</string>
     <string name="calendar_view_month">Mesec</string>
     <string name="calendar_view_agenda">Raspored</string>
     <string name="calendar_previous_month">Prethodni mesec</string>

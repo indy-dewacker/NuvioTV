@@ -1,11 +1,9 @@
 package com.nuvio.tv.core.calendar
 
-import com.nuvio.tv.domain.model.LibraryEntry
-import com.nuvio.tv.domain.model.WatchProgress
-import com.nuvio.tv.domain.model.WatchedItem
+import com.nuvio.tv.data.anilist.AniListAiringShow
+import com.nuvio.tv.data.anilist.AniListStatus
 
 internal const val CALENDAR_MAX_TARGETS = 150
-internal const val CALENDAR_RECENT_PROGRESS_MS = 90L * 24 * 3_600_000L
 private const val AMBIGUOUS_SIBLING = "__ambiguous__"
 private val VIDEO_SERIES_NAMESPACES = setOf("kitsu", "mal", "anilist", "anidb", "tmdb", "tvdb")
 
@@ -18,60 +16,15 @@ data class CalendarTarget(
     val logo: String?
 )
 
-internal fun calendarTargets(
-    library: List<LibraryEntry>,
-    progress: List<WatchProgress>,
-    nowMs: Long,
-    isDropped: (String) -> Boolean = { false },
-    watched: List<WatchedItem> = emptyList(),
-    seeds: List<WatchProgress> = emptyList(),
-    siblings: Map<String, Set<String>> = emptyMap(),
-    upcomingIds: Set<String> = emptySet(),
+/** Watching series keep the past and upcoming episodes their add-on knows; Planning needs no request. */
+internal fun watchingTargets(
+    shows: List<AniListAiringShow>,
     limit: Int = CALENDAR_MAX_TARGETS
-): List<CalendarTarget> {
-    val targets = ArrayList<CalendarTarget>()
-    val followedIds = HashSet<String>()
-    fun follow(target: CalendarTarget) {
-        val ids = siblings.validSiblingIds(target.contentId)
-        if (ids.any { it in followedIds }) return
-        followedIds += ids
-        targets += target
-    }
-    val recentCutoff = nowMs - CALENDAR_RECENT_PROGRESS_MS
-    fun isLeftOut(contentId: String) = isDropped(contentId)
-    val recentProgress = progress.asSequence()
-        .filter { it.contentType.isEpisodic() && it.lastWatched >= recentCutoff && it.contentId.isTrackable() }
-        .map { item ->
-            item.lastWatched to CalendarTarget(item.contentId, item.contentType, item.name, item.poster, item.backdrop, item.logo)
-        }
-    val recentWatches = watched.asSequence()
-        .filter { it.contentType.isEpisodic() && it.watchedAt >= recentCutoff && it.contentId.isTrackable() }
-        .map { item ->
-            item.watchedAt to CalendarTarget(item.contentId, item.contentType, item.title, item.poster, null, null)
-        }
-    (recentProgress + recentWatches)
-        .filterNot { (_, target) -> isLeftOut(target.contentId) }
-        .sortedByDescending { (watchedAt, _) -> watchedAt }
-        .forEach { (_, target) -> follow(target) }
-    library.asSequence()
-        .filter { it.type.isEpisodic() && it.id.isTrackable() }
-        .filterNot { isDropped(it.id) }
-        .sortedByDescending { it.listedAt }
-        .forEach { entry ->
-            follow(CalendarTarget(entry.id, entry.type, entry.name, entry.poster, entry.background, entry.logo))
-        }
-    seeds.asSequence()
-        .filter { it.contentType.isEpisodic() && it.contentId.isTrackable() }
-        .filterNot { isLeftOut(it.contentId) }
-        .sortedByDescending { it.lastWatched }
-        .forEach { seed ->
-            follow(CalendarTarget(seed.contentId, seed.contentType, seed.name, seed.poster, seed.backdrop, seed.logo))
-        }
-    val upcomingPastLimit = targets.drop(limit).filter { target ->
-        siblings.validSiblingIds(target.contentId).any { it in upcomingIds }
-    }
-    return targets.take(limit) + upcomingPastLimit
-}
+): List<CalendarTarget> = shows.asSequence()
+    .filter { it.status == AniListStatus.CURRENT && it.format != "MOVIE" }
+    .map { CalendarTarget(it.contentId, "series", it.title, it.poster, it.banner, null) }
+    .take(limit)
+    .toList()
 
 internal fun Map<String, Set<String>>.validSiblingIds(id: String): Set<String> {
     val known = this[id] ?: return setOf(id)
@@ -93,8 +46,3 @@ internal fun videoSeriesId(videoId: String): String? {
     return videoId.substring(0, second)
 }
 
-
-private fun String.isEpisodic(): Boolean =
-    equals("series", ignoreCase = true) || equals("tv", ignoreCase = true)
-
-private fun String.isTrackable(): Boolean = isNotBlank()

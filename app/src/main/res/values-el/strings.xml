@@ -1268,7 +1268,7 @@
   <string name="calendar_yesterday">Χθες</string>
   <string name="calendar_updating">Ενημέρωση…</string>
   <string name="calendar_empty_title">Δεν υπάρχουν επερχόμενα επεισόδια</string>
-  <string name="calendar_empty_subtitle">Τα νέα επεισόδια των σειρών της βιβλιοθήκης σας και όσων παρακολουθείτε εμφανίζονται εδώ</string>
+  <string name="calendar_empty_subtitle">Τα νέα επεισόδια των σειρών στις λίστες Watching και Planning του AniList εμφανίζονται εδώ</string>
   <string name="calendar_view_month">Μήνας</string>
   <string name="calendar_view_agenda">Ατζέντα</string>
   <string name="calendar_previous_month">Προηγούμενος μήνας</string>

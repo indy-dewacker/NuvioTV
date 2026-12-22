@@ -146,7 +146,7 @@ class AniListCompletedBadgeWithoutMetaTest {
             tvRecommendationManager = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
-                every { premiereRefreshIds } returns flowOf(emptySet())
+                every { premiereAccounts } returns flowOf()
             }
         )
         viewModel.startupGracePeriodActive = false

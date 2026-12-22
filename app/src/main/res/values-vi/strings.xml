@@ -888,7 +888,7 @@
     <string name="layout_show_unaired_next_up">Hiển thị tập tiếp theo chưa phát sóng</string>
     <string name="layout_show_unaired_next_up_sub">Bao gồm các tập sắp phát sóng trong Tiếp tục xem trước khi phát sóng.</string>
     <string name="layout_show_premieres_in_cw">Hiển thị mục Ra mắt trong Tiếp tục xem</string>
-    <string name="layout_show_premieres_in_cw_sub">Hiển thị tập đầu tiên của các loạt phim mới từ thư viện của bạn trong Tiếp tục xem.</string>
+    <string name="layout_show_premieres_in_cw_sub">Hiển thị tập đầu tiên của các loạt phim mới trong danh sách Watching và Planning trên AniList trong Tiếp tục xem.</string>
     <string name="layout_cw_card_style_card">Thẻ</string>
     <string name="layout_cw_card_style_wide">Ngang</string>
     <string name="layout_cw_card_style_poster">Poster</string>
@@ -1454,7 +1454,7 @@
     <string name="calendar_yesterday">Hôm qua</string>
     <string name="calendar_updating">Đang cập nhật…</string>
     <string name="calendar_empty_title">Không có tập sắp phát sóng</string>
-    <string name="calendar_empty_subtitle">Các tập mới của loạt phim trong thư viện và chương trình bạn đang xem sẽ xuất hiện tại đây</string>
+    <string name="calendar_empty_subtitle">Các tập mới của loạt phim trong danh sách Watching và Planning trên AniList sẽ xuất hiện tại đây</string>
     <string name="calendar_view_month">Tháng</string>
     <string name="calendar_view_agenda">Danh sách</string>
     <string name="calendar_previous_month">Tháng trước</string>

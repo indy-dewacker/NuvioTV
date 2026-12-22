@@ -2134,7 +2134,7 @@
     <string name="calendar_yesterday">Včera</string>
     <string name="calendar_updating">Aktualizuje sa…</string>
     <string name="calendar_empty_title">Žiadne nadchádzajúce epizódy</string>
-    <string name="calendar_empty_subtitle">Nové epizódy seriálov vo vašej knižnici a seriálov, ktoré sledujete, sa zobrazia tu</string>
+    <string name="calendar_empty_subtitle">Nové epizódy seriálov z vašich zoznamov Watching a Planning na AniList sa zobrazia tu</string>
     <string name="calendar_view_month">Mesiac</string>
     <string name="calendar_view_agenda">Agenda</string>
     <string name="calendar_previous_month">Predchádzajúci mesiac</string>
@@ -2149,6 +2149,6 @@
     <string name="layout_hide_calendar">Skryť kalendár</string>
     <string name="layout_hide_calendar_sub">Odstrániť kalendár z bočného panela.</string>
     <string name="layout_show_premieres_in_cw">Zobrazovať premiéry v sekcii Pokračovať v sledovaní</string>
-    <string name="layout_show_premieres_in_cw_sub">Zobrazí prvú epizódu nových seriálov z vašej knižnice v sekcii Pokračovať v sledovaní.</string>
+    <string name="layout_show_premieres_in_cw_sub">Zobrazí prvú epizódu nových seriálov z vašich zoznamov Watching a Planning na AniList v sekcii Pokračovať v sledovaní.</string>
     <string name="home_empty_no_sources_title">Žiadne zdroje obsahu</string>
 </resources>

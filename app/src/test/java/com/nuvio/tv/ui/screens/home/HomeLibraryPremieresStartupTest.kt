@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.home
 
 import com.nuvio.tv.core.addon.AddonRefreshSignal
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.calendar.AniListListAccount
 import com.nuvio.tv.core.calendar.CalendarRepository
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
@@ -15,6 +16,7 @@ import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.EpisodeShuffle
 import com.nuvio.tv.domain.repository.WatchProgressRepository
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
@@ -152,9 +154,24 @@ class HomeLibraryPremieresStartupTest {
         assertEquals(0, subscriptions.get())
     }
 
+    @Test
+    fun `home reads the AniList lists once continue watching is resolved`() = runBlocking {
+        val calendar = mockk<CalendarRepository>(relaxed = true) {
+            every { premieres } returns flowOf(emptyList())
+            every { premiereAccounts } returns flowOf(AniListListAccount(1, 5L))
+        }
+        val viewModel = newViewModel(premieresFlow = flowOf(emptyList()), calendar = calendar)
+
+        viewModel._initialCwResolved.value = true
+        viewModel.observeLibraryPremiereRefresh()
+
+        coVerify(timeout = 15_000) { calendar.refreshPremieres() }
+    }
+
     private fun newViewModel(
         premieresFlow: Flow<List<CalendarSeries>>,
-        showPremieresInCw: Flow<Boolean> = MutableStateFlow(true)
+        showPremieresInCw: Flow<Boolean> = MutableStateFlow(true),
+        calendar: CalendarRepository? = null
     ): HomeViewModel {
         val profileManager = mockk<ProfileManager>(relaxed = true) {
             every { activeProfileReady } returns MutableStateFlow(false)
@@ -179,9 +196,9 @@ class HomeLibraryPremieresStartupTest {
         val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true) {
             every { this@mockk.showPremieresInCw } returns showPremieresInCw
         }
-        val calendarRepository = mockk<CalendarRepository>(relaxed = true) {
+        val calendarRepository = calendar ?: mockk<CalendarRepository>(relaxed = true) {
             every { premieres } returns premieresFlow
-            every { premiereRefreshIds } returns flowOf(emptySet())
+            every { premiereAccounts } returns flowOf()
         }
 
         val viewModel = HomeViewModel(

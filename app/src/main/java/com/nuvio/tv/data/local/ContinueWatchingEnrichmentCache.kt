@@ -73,7 +73,9 @@ data class CachedPremiereEnrichment(
     val genres: List<String> = emptyList(),
     val releaseInfo: String? = null,
     val contentLanguage: String? = null,
-    val storedAtMs: Long = 0L
+    val storedAtMs: Long = 0L,
+    val videoId: String? = null,
+    val backdrop: String? = null
 )
 
 @Singleton

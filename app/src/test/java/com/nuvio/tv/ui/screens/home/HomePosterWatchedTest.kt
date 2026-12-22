@@ -159,7 +159,7 @@ class HomePosterWatchedTest {
             tvRecommendationManager = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())
-                every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())
+                every { premiereAccounts } returns kotlinx.coroutines.flow.flowOf()
             }
         )
         viewModel.startupGracePeriodActive = false

@@ -159,6 +159,17 @@ class HomeLibraryPremieresTest {
         assertTrue(result.isPremiere)
     }
 
+    @Test
+    fun `enrichment gives the card the add-on's video id`() {
+        val card = cards(series("mal:7", "2026-12-06")).single()
+
+        val result = card.withPremiereEnrichment(CachedPremiereEnrichment(key = "mal:7|premiere", videoId = "mal:7:1")).info
+
+        assertEquals("mal:7:1", result.videoId)
+        assertEquals("mal:7", result.contentId)
+        assertEquals(1, result.episode)
+    }
+
     private fun cards(vararg series: CalendarSeries) = libraryPremiereCards(
         series = series.toList(),
         nowMs = now,
