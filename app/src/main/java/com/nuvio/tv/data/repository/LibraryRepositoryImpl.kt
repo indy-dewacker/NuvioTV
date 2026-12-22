@@ -29,7 +29,6 @@ class LibraryRepositoryImpl @Inject constructor(
     private val libraryPreferences: LibraryPreferences,
     private val metaRepository: MetaRepository,
     private val profileManager: ProfileManager,
-    private val addonEventDispatcher: AddonEventDispatcher,
 ) : LibraryRepository {
 
     private val hydratedLogoIds = mutableSetOf<String>()
@@ -70,10 +69,6 @@ class LibraryRepositoryImpl @Inject constructor(
         libraryPreferences.isInLibrary(itemId = itemId, itemType = itemType).distinctUntilChanged()
 
     override suspend fun toggleDefault(item: LibraryEntryInput) {
-        withAddonLibraryEvent(item) { toggleDefaultInternal(item) }
-    }
-
-    private suspend fun toggleDefaultInternal(item: LibraryEntryInput) {
         val profileId = profileManager.activeProfileId.value
         val isInLocal = libraryPreferences.containsItem(
             itemId = item.itemId,
@@ -90,23 +85,6 @@ class LibraryRepositoryImpl @Inject constructor(
             libraryPreferences.addItem(
                 item = item.toSavedLibraryItem(),
                 profileId = profileId
-            )
-        }
-    }
-
-    private suspend inline fun withAddonLibraryEvent(
-        item: LibraryEntryInput,
-        mutation: () -> Unit
-    ) {
-        if (!addonEventDispatcher.hasEnabledAddonFor(ADDON_LIBRARY_RESOURCE)) return mutation()
-        val wasInLibrary = isInLibrary(item.itemId, item.itemType).first()
-        mutation()
-        val isInLibraryNow = isInLibrary(item.itemId, item.itemType).first()
-        if (wasInLibrary != isInLibraryNow) {
-            addonEventDispatcher.library(
-                type = item.itemType,
-                id = item.itemId,
-                action = if (isInLibraryNow) AddonLibraryAction.LIBRARY_ADD else AddonLibraryAction.LIBRARY_REMOVE
             )
         }
     }

@@ -1004,8 +1004,8 @@
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Always Backdrop with Logo for Landscape Posters</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignore landscape poster from addon and use backdrop with clearlogo overlay instead.</string>
-    <string name="layout_show_library_badge">Show \"In Library\" Badge</string>
-    <string name="layout_show_library_badge_sub">Mark posters of titles in your library with a bookmark badge.</string>
+    <string name="layout_show_library_badge">Show AniList Status Badge</string>
+    <string name="layout_show_library_badge_sub">Mark posters with the title\'s status on your AniList list.</string>
     <string name="layout_hero_description_auto_scroll">Auto-scroll Descriptions</string>
     <string name="layout_hero_description_auto_scroll_sub">Slowly scroll long descriptions on the Home screen instead of cutting them off.</string>
     <string name="web_subtitle_font_title">Subtitle Fonts</string>
@@ -1177,8 +1177,8 @@
     <string name="addon_install_btn">Install</string>
     <string name="addon_install_success">Installed %1$s</string>
     <string name="addon_tracking_consent_title">Tracking addon</string>
-    <string name="addon_tracking_consent_body">%1$s is a tracking addon. Nuvio will send it your activity: what you play, pause and stop with the playback position, what you add to or remove from your library, and what you mark as watched or unwatched. This data leaves Nuvio and is handled by the addon\'s developer and the service it connects to.</string>
-    <string name="addon_tracking_consent_checkbox">I agree to share my watch activity and library with this addon</string>
+    <string name="addon_tracking_consent_body">%1$s is a tracking addon. Nuvio will send it your activity: what you play, pause and stop with the playback position, and what you mark as watched or unwatched. This data leaves Nuvio and is handled by the addon\'s developer and the service it connects to.</string>
+    <string name="addon_tracking_consent_checkbox">I agree to share my watch activity with this addon</string>
     <string name="addon_tracking_consent_checked">Checked</string>
     <string name="addon_tracking_consent_unchecked">Not checked</string>
     <string name="addon_tracking_consent_cancel">Cancel</string>

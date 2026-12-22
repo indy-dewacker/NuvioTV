@@ -2069,8 +2069,8 @@
 
     <string name="sub_outline_width">Šírka obrysu</string>
     <string name="addon_tracking_consent_title">Doplnok na sledovanie</string>
-    <string name="addon_tracking_consent_body">%1$s je doplnok na sledovanie. Nuvio mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, čo pridáte do knižnice alebo z nej odstránite, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú Nuvio a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
-    <string name="addon_tracking_consent_checkbox">Súhlasím so zdieľaním aktivity sledovania a knižnice s týmto doplnkom</string>
+    <string name="addon_tracking_consent_body">%1$s je doplnok na sledovanie. Nuvio mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú Nuvio a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
+    <string name="addon_tracking_consent_checkbox">Súhlasím so zdieľaním aktivity sledovania s týmto doplnkom</string>
     <string name="addon_tracking_consent_checked">Začiarknuté</string>
     <string name="addon_tracking_consent_unchecked">Nezačiarknuté</string>
     <string name="addon_tracking_consent_cancel">Zrušiť</string>

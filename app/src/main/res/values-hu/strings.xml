@@ -969,8 +969,8 @@
     <string name="layout_custom">Egyéni</string>
     <string name="layout_always_show_landscape_clearlogo">Fekvő posztereknél mindig háttérkép logóval</string>
     <string name="layout_always_show_landscape_clearlogo_sub">A kiegészítő fekvő posztere helyett a háttérkép jelenik meg a tartalom logójával.</string>
-    <string name="layout_show_library_badge">„A könyvtárban” jelvény megjelenítése</string>
-    <string name="layout_show_library_badge_sub">A könyvtáradban lévő címek posztereinek megjelölése könyvjelző-jelvénnyel.</string>
+    <string name="layout_show_library_badge">AniList állapotjelvény megjelenítése</string>
+    <string name="layout_show_library_badge_sub">A poszterek megjelölése a cím AniList-listádon szereplő állapotával.</string>
     <string name="layout_hero_description_auto_scroll">Leírások automatikus görgetése</string>
     <string name="layout_hero_description_auto_scroll_sub">A kezdőlapon a hosszú leírásokat levágás helyett lassan görgeti.</string>
     <string name="web_subtitle_font_title">Feliratbetűtípusok</string>
@@ -1141,8 +1141,8 @@
     <string name="addon_install_btn">Telepítés</string>
     <string name="addon_install_success">Telepítve: %1$s</string>
     <string name="addon_tracking_consent_title">Aktivitáskövető kiegészítő</string>
-    <string name="addon_tracking_consent_body">A(z) %1$s egy aktivitáskövető kiegészítő. A Nuvio elküldi neki a tevékenységedet: mit indítasz el, szüneteltetsz és állítasz le (a lejátszási pozícióval együtt), mit adsz hozzá a könyvtáradhoz vagy távolítasz el onnan, és mit jelölsz megtekintettként vagy nem megtekintettként. Ezek az adatok elhagyják a Nuviót, és a kiegészítő fejlesztője, valamint az általa használt szolgáltatás kezeli őket.</string>
-    <string name="addon_tracking_consent_checkbox">Hozzájárulok, hogy a megtekintési aktivitásomat és a könyvtáramat megosszam ezzel a kiegészítővel</string>
+    <string name="addon_tracking_consent_body">A(z) %1$s egy aktivitáskövető kiegészítő. A Nuvio elküldi neki a tevékenységedet: mit indítasz el, szüneteltetsz és állítasz le (a lejátszási pozícióval együtt), és mit jelölsz megtekintettként vagy nem megtekintettként. Ezek az adatok elhagyják a Nuviót, és a kiegészítő fejlesztője, valamint az általa használt szolgáltatás kezeli őket.</string>
+    <string name="addon_tracking_consent_checkbox">Hozzájárulok, hogy a megtekintési aktivitásomat megosszam ezzel a kiegészítővel</string>
     <string name="addon_tracking_consent_checked">Bejelölve</string>
     <string name="addon_tracking_consent_unchecked">Nincs bejelölve</string>
     <string name="addon_tracking_consent_cancel">Mégse</string>

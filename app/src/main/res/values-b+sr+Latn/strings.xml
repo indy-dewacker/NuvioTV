@@ -974,8 +974,8 @@
     <string name="layout_custom">Prilagođeno</string>
     <string name="layout_always_show_landscape_clearlogo">Uvek pozadina sa logom za horizontalne postere</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Zanemari horizontalni poster iz dodatka i umesto njega koristi pozadinsku sliku sa clearlogo prikazom.</string>
-    <string name="layout_show_library_badge">Prikaži oznaku \"U biblioteci\"</string>
-    <string name="layout_show_library_badge_sub">Označi postere naslova iz vaše biblioteke oznakom obeleživača.</string>
+    <string name="layout_show_library_badge">Prikaži oznaku AniList statusa</string>
+    <string name="layout_show_library_badge_sub">Označi postere statusom naslova na vašoj AniList listi.</string>
     <string name="layout_hero_description_auto_scroll">Automatsko pomeranje opisa</string>
     <string name="layout_hero_description_auto_scroll_sub">Polako pomeraj duge opise na Početnoj umesto da budu odsečeni.</string>
     <string name="web_subtitle_font_title">Fontovi za titlove</string>
@@ -1146,8 +1146,8 @@
     <string name="addon_install_btn">Instaliraj</string>
     <string name="addon_install_success">Instalirano %1$s</string>
     <string name="addon_tracking_consent_title">Dodatak za praćenje</string>
-    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Nuvio će mu slati vašu aktivnost: šta puštate, pauzirate i zaustavljate, uz poziciju reprodukcije, šta dodajete u biblioteku ili uklanjate iz nje i šta označavate kao odgledano ili neodgledano. Ovi podaci napuštaju Nuvio i njima upravljaju programer dodatka i usluga sa kojom se povezuje.</string>
-    <string name="addon_tracking_consent_checkbox">Pristajem da delim svoju aktivnost gledanja i biblioteku sa ovim dodatkom</string>
+    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Nuvio će mu slati vašu aktivnost: šta puštate, pauzirate i zaustavljate, uz poziciju reprodukcije i šta označavate kao odgledano ili neodgledano. Ovi podaci napuštaju Nuvio i njima upravljaju programer dodatka i usluga sa kojom se povezuje.</string>
+    <string name="addon_tracking_consent_checkbox">Pristajem da delim svoju aktivnost gledanja sa ovim dodatkom</string>
     <string name="addon_tracking_consent_checked">Označeno</string>
     <string name="addon_tracking_consent_unchecked">Nije označeno</string>
     <string name="addon_tracking_consent_cancel">Otkaži</string>

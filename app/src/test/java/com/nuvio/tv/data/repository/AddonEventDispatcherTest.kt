@@ -82,11 +82,11 @@ class AddonEventDispatcherTest {
             )
         )
 
-        dispatcher.library("series", "kitsu:48239", AddonLibraryAction.LIBRARY_ADD)
+        dispatcher.library("series", "kitsu:48239", AddonLibraryAction.WATCHED)
 
         coVerify(timeout = 2_000) { api.sendEvent(match { it.startsWith("https://all.example/") }) }
         Thread.sleep(200)
-        assertEquals(listOf("https://all.example/library/series/kitsu%3A48239/action=libraryAdd.json"), delivered)
+        assertEquals(listOf("https://all.example/library/series/kitsu%3A48239/action=watched.json"), delivered)
     }
 
     @Test
@@ -95,7 +95,7 @@ class AddonEventDispatcherTest {
         val api = recordingApi(delivered)
         val dispatcher = AddonEventDispatcher(api, repositoryWith(trackingAddon("https://all.example")))
 
-        dispatcher.library("series", "srv1:conn:item", AddonLibraryAction.LIBRARY_ADD)
+        dispatcher.library("series", "srv1:conn:item", AddonLibraryAction.UNWATCHED)
 
         coVerify(timeout = 2_000) { api.sendEvent(match { it.startsWith("https://all.example/") }) }
         assertEquals(1, delivered.size)
@@ -149,6 +149,11 @@ class AddonEventDispatcherTest {
             listOf("start", "pause", "start", "stop"),
             delivered.map { it.substringAfter("action=").substringBefore('&') }
         )
+    }
+
+    @Test
+    fun `the library resource only reports watched marks`() {
+        assertEquals(listOf("watched", "unwatched"), AddonLibraryAction.entries.map { it.wireValue })
     }
 
     @Test

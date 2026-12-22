@@ -1130,8 +1130,8 @@
     <string name="addon_install_btn">Instaliraj</string>
     <string name="addon_install_success">Instalirano: %1$s</string>
     <string name="addon_tracking_consent_title">Dodatak za praćenje</string>
-    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Nuvio će mu slati tvoju aktivnost: što reproduciraš, pauziraš i zaustavljaš zajedno s položajem reprodukcije, što dodaješ u biblioteku ili iz nje uklanjaš te što označavaš kao pogledano ili nepogledano. Ti podaci napuštaju Nuvio, a njima upravljaju razvijatelj dodatka i usluga s kojom se povezuje.</string>
-    <string name="addon_tracking_consent_checkbox">Pristajem dijeliti svoju aktivnost gledanja i biblioteku s ovim dodatkom</string>
+    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Nuvio će mu slati tvoju aktivnost: što reproduciraš, pauziraš i zaustavljaš zajedno s položajem reprodukcije te što označavaš kao pogledano ili nepogledano. Ti podaci napuštaju Nuvio, a njima upravljaju razvijatelj dodatka i usluga s kojom se povezuje.</string>
+    <string name="addon_tracking_consent_checkbox">Pristajem dijeliti svoju aktivnost gledanja s ovim dodatkom</string>
     <string name="addon_tracking_consent_checked">Označeno</string>
     <string name="addon_tracking_consent_unchecked">Nije označeno</string>
     <string name="addon_tracking_consent_cancel">Odustani</string>

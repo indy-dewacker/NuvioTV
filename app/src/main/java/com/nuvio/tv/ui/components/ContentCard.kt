@@ -100,7 +100,6 @@ fun ContentCard(
     focusedPosterBackdropExpandDelaySeconds: Int = 3,
     descriptionAutoScrollEnabled: Boolean = false,
     isWatched: Boolean = false,
-    isInLibrary: Boolean? = null,
     onFocus: (MetaPreview) -> Unit = {},
     onBackdropExpandedChanged: ((Boolean) -> Unit)? = null,
     expandedDownFocusRequester: FocusRequester? = null,
@@ -548,13 +547,6 @@ fun ContentCard(
                 } else if (listStatus != null) {
                     ListStatusMarker(
                         status = listStatus,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
-                            .zIndex(2f)
-                    )
-                } else if (isInLibrary ?: LocalLibraryMembershipLookup.current.value.contains(item.id, item.apiType)) {
-                    LibraryMarker(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)

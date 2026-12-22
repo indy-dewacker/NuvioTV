@@ -976,8 +976,8 @@
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Luôn dùng phông nền kèm logo cho poster ngang</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Bỏ qua poster ngang từ tiện ích và thay thế bằng phông nền có chèn lớp phủ logo trong suốt.</string>
-    <string name="layout_show_library_badge">Hiển thị nhãn \"Trong thư viện\"</string>
-    <string name="layout_show_library_badge_sub">Đánh dấu poster các nội dung trong thư viện của bạn bằng biểu tượng dấu trang.</string>
+    <string name="layout_show_library_badge">Hiển thị nhãn trạng thái AniList</string>
+    <string name="layout_show_library_badge_sub">Đánh dấu poster bằng trạng thái của nội dung trong danh sách AniList của bạn.</string>
     <string name="layout_hero_description_auto_scroll">Tự động cuộn phần mô tả</string>
     <string name="layout_hero_description_auto_scroll_sub">Cuộn chậm các phần mô tả dài trên Trang chủ thay vì cắt ngắn.</string>
     <string name="web_subtitle_font_title">Phông chữ phụ đề</string>
@@ -1148,8 +1148,8 @@
     <string name="addon_install_btn">Cài đặt</string>
     <string name="addon_install_success">Đã cài đặt %1$s</string>
     <string name="addon_tracking_consent_title">Tiện ích theo dõi</string>
-    <string name="addon_tracking_consent_body">%1$s là một tiện ích theo dõi. Nuvio sẽ gửi cho tiện ích này hoạt động của bạn: những gì bạn phát, tạm dừng và dừng kèm vị trí phát lại, nội dung bạn thêm vào hoặc xóa khỏi thư viện và nội dung bạn đánh dấu đã xem hoặc chưa xem. Dữ liệu này sẽ rời khỏi Nuvio và được xử lý bởi nhà phát triển tiện ích cùng dịch vụ mà nó kết nối tới.</string>
-    <string name="addon_tracking_consent_checkbox">Tôi đồng ý chia sẻ hoạt động xem và thư viện với tiện ích này</string>
+    <string name="addon_tracking_consent_body">%1$s là một tiện ích theo dõi. Nuvio sẽ gửi cho tiện ích này hoạt động của bạn: những gì bạn phát, tạm dừng và dừng kèm vị trí phát lại và nội dung bạn đánh dấu đã xem hoặc chưa xem. Dữ liệu này sẽ rời khỏi Nuvio và được xử lý bởi nhà phát triển tiện ích cùng dịch vụ mà nó kết nối tới.</string>
+    <string name="addon_tracking_consent_checkbox">Tôi đồng ý chia sẻ hoạt động xem với tiện ích này</string>
     <string name="addon_tracking_consent_checked">Đã chọn</string>
     <string name="addon_tracking_consent_unchecked">Chưa chọn</string>
     <string name="addon_tracking_consent_cancel">Hủy</string>
