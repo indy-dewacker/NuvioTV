@@ -1745,6 +1745,7 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
         autoSubtitleSelected = true
         Log.d(PlayerRuntimeController.TAG, "AUTO_SUB stop: preferred=none")
         if (isUsingMpvEngine()) {
+            cancelPendingMpvAddonSubtitle()
             mpvView?.disableSubtitles()
         }
         return
@@ -1989,6 +1990,7 @@ internal fun PlayerRuntimeController.applySubtitlePreferences(preferred: String,
     if (isUsingMpvEngine()) {
         mpvView?.applySubtitleLanguagePreferences(preferred, secondary)
         if (preferred == "none") {
+            cancelPendingMpvAddonSubtitle()
             mpvView?.disableSubtitles()
             _uiState.update {
                 it.copy(
