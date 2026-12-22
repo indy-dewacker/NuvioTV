@@ -137,8 +137,6 @@
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Lanjutkan Menonton</string>
     <string name="cw_upcoming">Akan Datang</string>
-    <string name="cw_next_up">Selanjutnya</string>
-    <string name="cw_next_up_short">Lanjut</string>
     <string name="cw_new_episode">Episode Baru</string>
     <string name="cw_new_episode_short">Baru</string>
     <string name="cw_new_season">Musim Baru</string>
@@ -164,9 +162,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Lihat detail</string>
     <string name="cw_action_start_from_beginning">Mulai dari awal</string>
-    <string name="cw_action_remove">Hapus</string>
-    <string name="cw_dialog_subtitle">Pilih apa yang ingin Anda lakukan dengan item ini.</string>
-    <string name="home_poster_dialog_subtitle">Aksi judul</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">dari %1$s</string>

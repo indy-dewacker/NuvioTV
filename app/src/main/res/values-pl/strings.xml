@@ -14,8 +14,6 @@
     <string name="continue_watching">Kontynuuj oglądanie</string>
     <string name="cw_upcoming">Nadchodzące</string>
     <string name="upcoming_section_title">Nadchodzące</string>
-    <string name="cw_next_up">Następny odcinek</string>
-    <string name="cw_next_up_short">Następny</string>
     <string name="cw_resume">Wznów</string>
     <string name="cw_percent_watched">%1$d%% obejrzane</string>
     <string name="cw_hours_min_left">Zostało %1$d h %2$d min</string>
@@ -41,9 +39,6 @@
         <item quantity="other">Za %d dni</item>
     </plurals>
     <string name="cw_action_go_to_details">Przejdź do szczegółów</string>
-    <string name="cw_action_remove">Usuń</string>
-    <string name="cw_dialog_subtitle">Wybierz co chcesz zrobić z tym elementem.</string>
-    <string name="home_poster_dialog_subtitle">Akcje tytułu</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">z %1$s</string>

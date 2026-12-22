@@ -59,6 +59,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.CwNewSeasonBadgeColor
 import com.nuvio.tv.ui.components.CwPremiereBadgeColor
 import com.nuvio.tv.ui.components.LightweightCard
+import com.nuvio.tv.ui.components.episodeLabel
 import com.nuvio.tv.ui.components.continueWatchingImageModel
 import com.nuvio.tv.ui.components.continueWatchingShouldBlur
 import com.nuvio.tv.ui.util.BlurTransformation
@@ -325,9 +326,9 @@ private fun StatusChip(info: NextUpInfo) {
 
 @Composable
 private fun episodeLine(info: NextUpInfo): String {
-    val code = stringResource(R.string.season_episode_format, info.season, info.episode)
+    val code = episodeLabel(LocalContext.current, info.contentId, info.season, info.episode)
     val title = info.episodeTitle?.takeIf { it.isNotBlank() }
-    return if (title == null) code else "$code · $title"
+    return if (title == null) code else "$code • $title"
 }
 
 @Composable

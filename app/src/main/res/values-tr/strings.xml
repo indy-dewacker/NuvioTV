@@ -137,8 +137,6 @@
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">İzlemeye Devam Et</string>
     <string name="cw_upcoming">Yaklaşanlar</string>
-    <string name="cw_next_up">Sıradaki</string>
-    <string name="cw_next_up_short">Sıradaki</string>
     <string name="cw_new_episode">Yeni Bölüm</string>
     <string name="cw_new_episode_short">Yeni</string>
     <string name="cw_new_season">Yeni Sezon</string>
@@ -164,9 +162,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Detaylara git</string>
     <string name="cw_action_start_from_beginning">Baştan başla</string>
-    <string name="cw_action_remove">Kaldır</string>
-    <string name="cw_dialog_subtitle">Bu öğe ile ne yapmak istediğinizi seçin.</string>
-    <string name="home_poster_dialog_subtitle">İçerik işlemleri</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">Kaynak: %1$s</string>

@@ -161,6 +161,8 @@ private fun buildLightweightCardModifier(
     }
 
     val bridge = remember { LightweightCardFocusBridge() }
+    @Suppress("NAME_SHADOWING")
+    val focusedScale = com.nuvio.tv.ui.theme.focusScale(focusedScale)
 
     return modifier
         .then(

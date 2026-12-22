@@ -46,8 +46,6 @@
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Fortsett å se</string>
     <string name="cw_upcoming">Kommende</string>
-    <string name="cw_next_up">Neste</string>
-    <string name="cw_next_up_short">Neste</string>
     <string name="cw_new_episode">Ny episode</string>
     <string name="cw_new_episode_short">Ny</string>
     <string name="cw_new_season">Ny sesong</string>
@@ -73,9 +71,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Gå til detaljer</string>
     <string name="cw_action_start_from_beginning">Start fra begynnelsen</string>
-    <string name="cw_action_remove">Fjern</string>
-    <string name="cw_dialog_subtitle">Velg hva du vil gjøre med denne gjenstanden.</string>
-    <string name="home_poster_dialog_subtitle">Tittelhandlinger</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">fra %1$s</string>

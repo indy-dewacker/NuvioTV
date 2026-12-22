@@ -137,8 +137,6 @@
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Weiter ansehen</string>
     <string name="cw_upcoming">Demnächst</string>
-    <string name="cw_next_up">Als nächstes</string>
-    <string name="cw_next_up_short">Nächste</string>
     <string name="cw_new_episode">Neue Folge</string>
     <string name="cw_new_episode_short">Neu</string>
     <string name="cw_new_season">Neue Staffel</string>
@@ -164,9 +162,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Zu den Details gehen</string>
     <string name="cw_action_start_from_beginning">Von Anfang an starten</string>
-    <string name="cw_action_remove">Entfernen</string>
-    <string name="cw_dialog_subtitle">Wählen Sie aus, was Sie mit diesem Element tun möchten.</string>
-    <string name="home_poster_dialog_subtitle">Titelaktionen</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">aus %1$s</string>

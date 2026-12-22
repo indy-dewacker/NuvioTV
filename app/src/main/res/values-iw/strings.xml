@@ -133,8 +133,6 @@
 
     <string name="continue_watching">המשך בצפייה</string>
     <string name="cw_upcoming">בקרוב</string>
-    <string name="cw_next_up">הפרק הבא</string>
-    <string name="cw_next_up_short">הבא</string>
     <string name="cw_new_episode">פרק חדש</string>
     <string name="cw_new_episode_short">חדש</string>
     <string name="cw_new_season">עונה חדשה</string>
@@ -171,9 +169,6 @@
     </plurals>
     <string name="cw_action_go_to_details">מעבר לפרטים</string>
     <string name="cw_action_start_from_beginning">צפייה מההתחלה</string>
-    <string name="cw_action_remove">הסרה</string>
-    <string name="cw_dialog_subtitle">מה לעשות עם הפריט הזה?</string>
-    <string name="home_poster_dialog_subtitle">פעולות עבור הכותרת הזו</string>
 
     <string name="catalog_from_addon">מ-%1$s</string>
     <string name="action_see_all">הצגת הכול</string>

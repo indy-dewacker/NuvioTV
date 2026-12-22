@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** [status] null: the title is not on the list. [removalLosesData]: the entry has progress, a score or dates. */
@@ -17,6 +18,9 @@ data class BookmarkState(val status: CardListStatus?, val removalLosesData: Bool
 interface AniListBookmark {
     /** Null when AniList cannot track the title: the bookmark is hidden. */
     fun state(contentId: String): Flow<BookmarkState?>
+
+    /** How many episodes AniList plans for the title; null while unknown or when it is not on the list. */
+    fun plannedEpisodes(contentId: String): Flow<Int?> = flowOf(null)
 
     /** Returns at once; the work outlives the caller's screen. */
     fun setStatus(contentId: String, status: CardListStatus, isMovie: Boolean)
@@ -43,6 +47,9 @@ class DefaultAniListBookmark(
             )
         }.distinctUntilChanged()
     }
+
+    override fun plannedEpisodes(contentId: String): Flow<Int?> =
+        provider.listEntry(contentId).map { it?.episodes }.distinctUntilChanged()
 
     override fun setStatus(contentId: String, status: CardListStatus, isMovie: Boolean) =
         write(contentId, AniListWriteEvent.StatusSet(status.toAniListStatus(), isMovie))

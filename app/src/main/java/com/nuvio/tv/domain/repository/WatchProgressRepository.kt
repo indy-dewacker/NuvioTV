@@ -147,6 +147,9 @@ interface WatchProgressRepository {
     
     suspend fun removeProgress(contentId: String, season: Int? = null, episode: Int? = null)
 
+    /** Removes all progress of [contentId] like [removeProgress]; the returned call puts it back. */
+    suspend fun removeProgressWithUndo(contentId: String): suspend () -> Unit
+
     suspend fun removeFromHistory(contentId: String, videoId: String? = null, season: Int? = null, episode: Int? = null)
 
     /**

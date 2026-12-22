@@ -133,8 +133,6 @@
 
     <string name="continue_watching">Verder kijken</string>
     <string name="cw_upcoming">Aankomend</string>
-    <string name="cw_next_up">Volgende aflevering</string>
-    <string name="cw_next_up_short">Volgende</string>
     <string name="cw_new_episode">Nieuwe aflevering</string>
     <string name="cw_new_episode_short">Nieuw</string>
     <string name="cw_new_season">Nieuw seizoen</string>
@@ -160,9 +158,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Naar details gaan</string>
     <string name="cw_action_start_from_beginning">Vanaf het begin starten</string>
-    <string name="cw_action_remove">Verwijderen</string>
-    <string name="cw_dialog_subtitle">Kies wat je wilt doen met dit item.</string>
-    <string name="home_poster_dialog_subtitle">Titelacties</string>
 
     <string name="catalog_from_addon">van %1$s</string>
     <string name="action_see_all">Alles bekijken</string>

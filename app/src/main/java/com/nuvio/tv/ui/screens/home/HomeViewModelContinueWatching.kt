@@ -3009,11 +3009,29 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
     episode: Int? = null,
     isNextUp: Boolean = false
 ) {
+    val before = _uiState.value
+    val title = (before.continueWatchingItems + before.upcomingItems)
+        .firstOrNull { it.contentId() == contentId }
+        ?.let { item ->
+            when (item) {
+                is ContinueWatchingItem.InProgress -> item.progress.name
+                is ContinueWatchingItem.NextUp -> item.info.name
+            }
+        }
+        .orEmpty()
     if (isNextUp) {
+        val profileId = profileManager.activeProfileId.value
         val dismissKey = nextUpDismissKey(contentId, season, episode)
         removeNextUpCardLocally(dismissKey)
         viewModelScope.launch {
             watchProgressSettingsDataStore.addDismissedNextUpKey(dismissKey)
+            offerContinueWatchingUndo(
+                RemovedFromContinueWatching(title, deletedPosition = false),
+                contentId = contentId,
+                before = before
+            ) {
+                watchProgressSettingsDataStore.removeDismissedNextUpKeysForContent(contentId, profileId)
+            }
         }
         return
     }
@@ -3036,14 +3054,58 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
                 }
             )
         }
-        val targetSeason = if (isNextUp) season else null
-        val targetEpisode = if (isNextUp) episode else null
-        watchProgressRepository.removeProgress(
+        val restore = watchProgressRepository.removeProgressWithUndo(contentId)
+        offerContinueWatchingUndo(
+            RemovedFromContinueWatching(title, deletedPosition = true),
             contentId = contentId,
-            season = targetSeason,
-            episode = targetEpisode
+            before = before,
+            restore = restore
         )
     }
+}
+
+private fun HomeViewModel.offerContinueWatchingUndo(
+    removed: RemovedFromContinueWatching,
+    contentId: String,
+    before: HomeUiState,
+    restore: suspend () -> Unit
+) {
+    continueWatchingRestore = {
+        restore()
+        // Show the card at once; the pipeline run below then settles the rows from storage.
+        _uiState.update { state ->
+            state.copy(
+                continueWatchingItems = state.continueWatchingItems.withRestored(before.continueWatchingItems, contentId),
+                upcomingItems = state.upcomingItems.withRestored(before.upcomingItems, contentId)
+            )
+        }
+        cwPipelineRefreshTrigger.value++
+    }
+    removedFromContinueWatching.value = removed
+}
+
+internal fun HomeViewModel.undoContinueWatchingRemoval() {
+    val restore = continueWatchingRestore
+    dismissContinueWatchingUndo()
+    if (restore != null) viewModelScope.launch { restore() }
+}
+
+internal fun HomeViewModel.dismissContinueWatchingUndo() {
+    continueWatchingRestore = null
+    removedFromContinueWatching.value = null
+}
+
+/** Puts the cards of [contentId] back where [before] had them, unless the row shows it again. */
+internal fun List<ContinueWatchingItem>.withRestored(
+    before: List<ContinueWatchingItem>,
+    contentId: String
+): List<ContinueWatchingItem> {
+    if (any { it.contentId() == contentId }) return this
+    val restored = toMutableList()
+    before.forEachIndexed { index, item ->
+        if (item.contentId() == contentId) restored.add(index.coerceAtMost(restored.size), item)
+    }
+    return restored
 }
 
 /**

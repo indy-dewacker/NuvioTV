@@ -37,12 +37,14 @@ fun FocusMarqueeText(
     val textDirection = remember(text) { text.contentLayoutDirection() }
     val needsDirectionOverride = textDirection != currentDirection
 
-    val textModifier = if (focused) {
+    // basicMarquee keeps scrolling when animations are turned off, so it has to be left out here.
+    val scrolls = focused && !com.nuvio.tv.ui.theme.LocalReducedMotion.current
+    val textModifier = if (scrolls) {
         modifier.basicMarquee(iterations = MarqueeIterations, velocity = MarqueeVelocity)
     } else {
         modifier
     }
-    val textOverflow = if (focused) TextOverflow.Clip else TextOverflow.Ellipsis
+    val textOverflow = if (scrolls) TextOverflow.Clip else TextOverflow.Ellipsis
 
     val content = @Composable {
         Text(

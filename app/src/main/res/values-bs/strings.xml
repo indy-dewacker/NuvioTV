@@ -103,7 +103,6 @@
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Nastavi Gledati</string>
     <string name="cw_upcoming">Nadolazeće</string>
-    <string name="cw_next_up">Sljedeće Na Redu</string>
     <string name="cw_new_episode">Nova Epizoda</string>
     <string name="cw_new_season">Nova Sezona</string>
     <string name="cw_resume">Nastavi</string>
@@ -121,9 +120,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Idi na detalje</string>
     <string name="cw_action_start_from_beginning">Počni ispočetka</string>
-    <string name="cw_action_remove">Ukloni</string>
-    <string name="cw_dialog_subtitle">Odaberi šta želiš uraditi s ovom stavkom.</string>
-    <string name="home_poster_dialog_subtitle">Akcije za naslov</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">od %1$s</string>

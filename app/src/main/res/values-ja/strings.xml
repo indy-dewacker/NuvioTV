@@ -133,8 +133,6 @@
 
     <string name="continue_watching">視聴を続ける</string>
     <string name="cw_upcoming">近日公開</string>
-    <string name="cw_next_up">次のエピソード</string>
-    <string name="cw_next_up_short">次</string>
     <string name="cw_new_episode">新着エピソード</string>
     <string name="cw_new_episode_short">新着</string>
     <string name="cw_new_season">新シーズン</string>
@@ -160,9 +158,6 @@
     </plurals>
     <string name="cw_action_go_to_details">詳細へ</string>
     <string name="cw_action_start_from_beginning">最初から再生</string>
-    <string name="cw_action_remove">削除</string>
-    <string name="cw_dialog_subtitle">このアイテムに対する操作を選択してください</string>
-    <string name="home_poster_dialog_subtitle">タイトルの操作</string>
 
     <string name="catalog_from_addon">%1$s から</string>
     <string name="action_see_all">すべて表示</string>

@@ -530,9 +530,9 @@ internal fun ModernRowSection(
             } else Modifier
         )
     ) {
-        val titleMediumStyle = MaterialTheme.typography.titleMedium
-        val rowTitleStyle = remember(titleMediumStyle) {
-            titleMediumStyle.copy(fontWeight = FontWeight.SemiBold)
+        val sectionTitleStyle = MaterialTheme.typography.headlineMedium
+        val rowTitleStyle = remember(sectionTitleStyle) {
+            sectionTitleStyle.copy(fontWeight = FontWeight.SemiBold)
         }
         val rowTitle = row.title
         val textColor = NuvioTheme.colors.TextPrimary
@@ -867,7 +867,13 @@ internal fun ModernRowSection(
                 }
         }
 
-        CompositionLocalProvider(LocalBringIntoViewSpec provides horizontalBringIntoViewSpec) {
+        val impliedStatus = com.nuvio.tv.ui.components.rememberImpliedListStatus(
+            remember(row.items) { row.items.list.mapNotNull { it.metaPreview?.id } }
+        )
+        CompositionLocalProvider(
+            LocalBringIntoViewSpec provides horizontalBringIntoViewSpec,
+            com.nuvio.tv.ui.components.LocalImpliedListStatus provides impliedStatus
+        ) {
             val usesPlaceholderShimmer = row.showsPlaceholderShimmer()
             val placeholderShimmerOffsetState = if (usesPlaceholderShimmer) {
                 sharedPlaceholderShimmerOffsetState
@@ -1453,7 +1459,7 @@ private fun ModernCarouselCard(
                 WatchedMarker(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                        .padding(end = NuvioTheme.spacing.sm, top = com.nuvio.tv.ui.components.PosterMarkerTopInset)
                         .zIndex(2f)
                 )
             } else if (listStatus != null) {
@@ -1461,7 +1467,7 @@ private fun ModernCarouselCard(
                     status = listStatus,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                        .padding(end = NuvioTheme.spacing.sm, top = com.nuvio.tv.ui.components.PosterMarkerTopInset)
                         .zIndex(2f)
                 )
             }

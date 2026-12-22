@@ -44,6 +44,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     companion object {
         private const val TAG = "LayoutPreferenceDS"
         private const val FEATURE = "layout_settings"
+        private const val HOME_LONG_PRESS_HINT_LIMIT = 3
         private const val DEFAULT_POSTER_CARD_WIDTH_DP = 126
         private const val DEFAULT_POSTER_CARD_HEIGHT_DP = 189
         private const val DEFAULT_POSTER_CARD_CORNER_RADIUS_DP = 12
@@ -115,6 +116,8 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val smoothBringIntoViewEnabledKey = booleanPreferencesKey("smooth_bring_into_view_enabled")
     private val fastHorizontalNavigationEnabledKey = booleanPreferencesKey("fast_horizontal_navigation_enabled")
     private val followAddonsOrderKey = booleanPreferencesKey("follow_addons_order")
+    private val homeCardMenuUsedKey = booleanPreferencesKey("home_card_menu_used")
+    private val homeLongPressHintCountKey = intPreferencesKey("home_long_press_hint_count")
     private val composeHighlighterEnabledKey = booleanPreferencesKey("compose_highlighter_enabled")
 
     private fun <T> profileFlow(extract: (prefs: androidx.datastore.preferences.core.Preferences) -> T): Flow<T> =
@@ -418,6 +421,19 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     val followAddonsOrder: Flow<Boolean> = profileFlow { prefs ->
         prefs[followAddonsOrderKey] ?: false
+    }
+
+    /** Due until the viewer opens a card's menu, and at most [HOME_LONG_PRESS_HINT_LIMIT] times. */
+    val homeLongPressHintDue: Flow<Boolean> = profileFlow { prefs ->
+        prefs[homeCardMenuUsedKey] != true && (prefs[homeLongPressHintCountKey] ?: 0) < HOME_LONG_PRESS_HINT_LIMIT
+    }
+
+    suspend fun addHomeLongPressHintShown() {
+        store().edit { prefs -> prefs[homeLongPressHintCountKey] = (prefs[homeLongPressHintCountKey] ?: 0) + 1 }
+    }
+
+    suspend fun setHomeCardMenuUsed() {
+        store().edit { prefs -> prefs[homeCardMenuUsedKey] = true }
     }
 
     val composeHighlighterEnabled: Flow<Boolean> = profileFlow { prefs ->
