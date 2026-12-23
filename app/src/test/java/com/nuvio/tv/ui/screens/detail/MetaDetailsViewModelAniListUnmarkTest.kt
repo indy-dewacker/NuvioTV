@@ -12,6 +12,7 @@ import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.data.anilist.isAniListOwned
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.ContentType
@@ -365,9 +366,11 @@ class MetaDetailsViewModelAniListUnmarkTest {
         // next coroutine test in the JVM fails with UncaughtExceptionsBeforeTest.
         // A real holder: its updateWithValidation default argument reads a field a mock leaves null.
         val watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager)
-        // loadMeta reads these with first(), which throws on a relaxed mock's empty flow.
+        // loadMeta and computeNextToWatch read these with first(), which throws on a relaxed mock's empty flow.
         val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true)
         every { layoutPreferenceDataStore.preferExternalMetaAddonDetail } returns MutableStateFlow(false)
+        val watchProgressSettings = mockk<WatchProgressSettingsDataStore>(relaxed = true)
+        every { watchProgressSettings.nextUpFromFurthestEpisode } returns MutableStateFlow(true)
         val metaRepository = mockk<MetaRepository>(relaxed = true)
         every { metaRepository.getMetaFromAllAddons(any(), any(), any()) } returns emptyFlow()
 
@@ -376,7 +379,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
             metaRepository = metaRepository,
             watchProgressRepository = repository,
             watchedItemsPreferences = WatchedItemsPreferences(factory, profileManager),
-            watchProgressSettingsDataStore = mockk(relaxed = true),
+            watchProgressSettingsDataStore = watchProgressSettings,
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             episodeShuffleStore = mockk(relaxed = true),
             episodeShuffle = mockk(relaxed = true),
