@@ -10,6 +10,7 @@ import com.nuvio.tv.data.local.EpisodeShuffleProfile
 import com.nuvio.tv.data.local.EpisodeShuffleStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.ContentType
@@ -286,6 +287,8 @@ class MetaDetailsViewModelWatchedFailureTest {
             every { watchedItems.getWatchedEpisodesWithTimestamps(any()) } returns flowOf(emptyMap())
             val layoutPreferences = mockk<LayoutPreferenceDataStore>(relaxed = true)
             every { layoutPreferences.preferExternalMetaAddonDetail } returns MutableStateFlow(false)
+            val watchProgressSettings = mockk<WatchProgressSettingsDataStore>(relaxed = true)
+            every { watchProgressSettings.nextUpFromFurthestEpisode } returns MutableStateFlow(true)
             val metaRepository = mockk<MetaRepository>(relaxed = true)
             every { metaRepository.getMetaFromAllAddons(any(), any(), any()) } returns emptyFlow()
             val shuffleStore = mockk<EpisodeShuffleStore>(relaxed = true)
@@ -296,7 +299,7 @@ class MetaDetailsViewModelWatchedFailureTest {
                 metaRepository = metaRepository,
                 watchProgressRepository = repository,
                 watchedItemsPreferences = watchedItems,
-                watchProgressSettingsDataStore = mockk(relaxed = true),
+                watchProgressSettingsDataStore = watchProgressSettings,
                 layoutPreferenceDataStore = layoutPreferences,
                 episodeShuffleStore = shuffleStore,
                 episodeShuffle = mockk(relaxed = true),
