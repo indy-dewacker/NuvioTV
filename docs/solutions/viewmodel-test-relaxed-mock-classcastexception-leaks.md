@@ -16,3 +16,5 @@ Two things. A relaxed mock of a `StateFlow<T>` property returns a flow whose `va
 ## Fix
 
 In the test, stub every flow the ViewModel collects with a real `MutableStateFlow` holding a real value (e.g. a state object, an empty `Set`). Use a real `WatchedSeriesStateHolder(factory, profileManager)` with mocked `ProfileDataStoreFactory` and `ProfileManager` (the manager's `activeProfileId` stubbed with a real `StateFlow`) in place of a mock. See `MetaDetailsViewModelAniListUnmarkTest`.
+
+A plain `Flow` that the ViewModel reads with `first()` needs a stub too: on a relaxed mock it is empty and leaks `NoSuchElementException: Expected at least one element` (#142, `nextUpFromFurthestEpisode`).
