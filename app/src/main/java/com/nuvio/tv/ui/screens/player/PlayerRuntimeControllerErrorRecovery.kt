@@ -348,6 +348,7 @@ internal fun PlayerRuntimeController.resetRecoveryRetryLimits() {
     hasRetriedCurrentStreamAfterUnexpectedNpe = false
     hasRetriedCurrentStreamAfterMediaPeriodHolderCrash = false
     hasRetriedCurrentStreamAfter416 = false
+    linkRefreshAttempted = false
 }
 
 internal fun PlayerRuntimeController.scheduleStableProgressReset() {
@@ -358,6 +359,7 @@ internal fun PlayerRuntimeController.scheduleStableProgressReset() {
         if (player.playbackState == Player.STATE_READY && player.isPlaying) {
             // Seconds of steady playback confirm a tunneled stream really decodes.
             tunneledFirstFrameAssumed = false
+            linkRefreshAttempted = false
             resetErrorRetryState()
         }
     }

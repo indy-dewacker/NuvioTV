@@ -240,8 +240,11 @@ class PlayerRuntimeController(
         navigationArgs.fromLinkCache && it.isNotBlank()
     }
 
-    /** Last URL refetched after a playback error, so a link is refreshed at most once. */
-    internal var linkRefreshAttemptedUrl: String? = null
+    /**
+     * Set once the source's link was refetched after a playback error. A refreshed link keeps it, so a
+     * dead source that signs a new URL every time is not refetched again until it has played steadily.
+     */
+    internal var linkRefreshAttempted = false
 
     /** URL picked by auto source selection; only this source falls back to the next match on failure. */
     internal var autoSelectedSourceUrl: String? = currentStreamUrl.takeIf {

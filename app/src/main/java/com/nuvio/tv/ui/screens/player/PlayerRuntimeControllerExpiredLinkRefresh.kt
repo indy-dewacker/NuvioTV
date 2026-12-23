@@ -23,7 +23,7 @@ internal data class CachedSourceIdentity(
  * - a link reopened from the reuse-last-link cache, which may have expired since it was saved;
  * - a link with expiring credentials in its URL, which may already be stale when picked from
  *   cached results or may expire during playback.
- * Each failed URL is refreshed at most once.
+ * A source is refreshed once, and again only after it has played steadily or a new one is picked.
  *
  * Returns `true` when a refresh was started and the error must not be shown yet.
  */
@@ -32,8 +32,8 @@ internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(errorMessag
     if (failedUrl.isBlank()) return false
     val fromLinkCache = failedUrl == linkCacheSourceUrl
     if (!fromLinkCache && !failedUrl.hasLikelyExpiringPlaybackCredentials()) return false
-    if (failedUrl == linkRefreshAttemptedUrl) return false
-    linkRefreshAttemptedUrl = failedUrl
+    if (linkRefreshAttempted) return false
+    linkRefreshAttempted = true
     linkCacheSourceUrl = null
 
     val state = _uiState.value
@@ -74,6 +74,8 @@ internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(errorMessag
         val wasAutoSelected = failedUrl == autoSelectedSourceUrl
         // Saves the fresh link for reuse and resumes from the saved position.
         switchToSourceStream(refreshed)
+        // The switch clears the limits of a new stream; this one is still the same source.
+        linkRefreshAttempted = true
         if (wasAutoSelected) autoSelectedSourceUrl = currentStreamUrl
     }
     return true
