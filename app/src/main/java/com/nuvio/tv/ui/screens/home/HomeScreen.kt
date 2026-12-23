@@ -63,6 +63,7 @@ import com.nuvio.tv.ui.components.PosterCardStyle
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlin.math.roundToInt
 
 private data class HomePosterMenuTarget(
@@ -460,10 +461,12 @@ fun HomeScreen(
         key(item.id) {
             val bookmark by remember { viewModel.bookmarkState(item.id) }
                 .collectAsStateWithLifecycle(initialValue = null)
+            val bookmarkOffered = rememberBookmarkOffered { viewModel.bookmarkOffered(item.id) }
             val statusKey = homeItemStatusKey(item.id, item.apiType)
             HomePosterDialogs(
                 title = item.name,
                 bookmarkState = bookmark,
+                bookmarkOffered = bookmarkOffered,
                 menuOpen = posterMenuTarget != null,
                 isWatched = movieWatchedStatus[statusKey] == true,
                 isWatchedPending = statusKey in uiState.movieWatchedPending,
@@ -492,11 +495,19 @@ fun HomeScreen(
     }
 }
 
+/** True until [offered] says otherwise: the watched button must not show for a moment on a title with a bookmark. */
+@Composable
+internal fun rememberBookmarkOffered(offered: () -> Flow<Boolean>): Boolean {
+    val isOffered by remember { offered() }.collectAsStateWithLifecycle(initialValue = true)
+    return isOffered
+}
+
 /** The long-press menu of a Home poster and the status picker its bookmark button hands over to. */
 @Composable
 internal fun HomePosterDialogs(
     title: String,
     bookmarkState: BookmarkState?,
+    bookmarkOffered: Boolean,
     menuOpen: Boolean,
     isWatched: Boolean,
     isWatchedPending: Boolean,
@@ -512,6 +523,7 @@ internal fun HomePosterDialogs(
         HomePosterMenuDialog(
             title = title,
             bookmarkState = bookmarkState,
+            bookmarkOffered = bookmarkOffered,
             isWatched = isWatched,
             isWatchedPending = isWatchedPending,
             onDismiss = onMenuDismiss,
@@ -726,6 +738,7 @@ private fun ModernHomeRoute(
 internal fun HomePosterMenuDialog(
     title: String,
     bookmarkState: BookmarkState?,
+    bookmarkOffered: Boolean,
     isWatched: Boolean,
     isWatchedPending: Boolean,
     onDismiss: () -> Unit,
@@ -771,23 +784,26 @@ internal fun HomePosterMenuDialog(
             }
         }
 
-        Button(
-            onClick = onToggleWatched,
-            enabled = !isWatchedPending,
-            modifier = Modifier.fillMaxWidth(),
-            scale = ButtonDefaults.scale(focusedScale = focusScale()),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(
-                if (isWatched) {
-                    stringResource(R.string.hero_mark_unwatched)
-                } else {
-                    stringResource(R.string.hero_mark_watched)
-                }
-            )
+        // The bookmark is the only whole-title control of a title that has one (ADR-20261222-1729).
+        if (!bookmarkOffered) {
+            Button(
+                onClick = onToggleWatched,
+                enabled = !isWatchedPending,
+                modifier = Modifier.fillMaxWidth(),
+                scale = ButtonDefaults.scale(focusedScale = focusScale()),
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            ) {
+                Text(
+                    if (isWatched) {
+                        stringResource(R.string.hero_mark_unwatched)
+                    } else {
+                        stringResource(R.string.hero_mark_watched)
+                    }
+                )
+            }
         }
     }
 }

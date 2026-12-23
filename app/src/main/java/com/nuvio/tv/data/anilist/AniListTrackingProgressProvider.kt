@@ -122,6 +122,10 @@ class AniListTrackingProgressProvider(
     internal fun listEntry(contentId: String): Flow<AniListWatchEntry?> =
         projection.map { it.entry(contentId) }.loadOnStart()
 
+    /** Every id the title of [contentId] is known by; just [contentId] when it is not on the list. */
+    internal fun idsOf(contentId: String): Set<String> =
+        currentProjection().entry(contentId)?.aliases.orEmpty() + contentId
+
     /** Shows [event], picked for [contentId], at once; [pickSubmitted] follows when the queue has it. */
     internal fun showPick(userId: Long, contentId: String, event: AniListWriteEvent): AniListQueuedWrite? {
         val key = keyOf(contentId) ?: return null

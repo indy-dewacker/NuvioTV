@@ -104,6 +104,31 @@ class WatchProgressRepositoryLocalAniListReadsTest {
     }
 
     @Test
+    fun `while the login has expired a series picked as Completed gives no local Next Up seed`() = runBlocking {
+        val completed = MutableStateFlow(false)
+        val harness = harness(
+            aniListReadRouting = false,
+            localItems = listOf(
+                watchedEpisode(LOCAL_SERIES, 2),
+                watchedEpisode(ANIME_SERIES, 2),
+                watchedEpisode(ANIME_COMPLETED_SERIES, 2)
+            ),
+            completedSeries = completed
+        )
+        val seeds = harness.repository.observeNextUpSeeds().map { all -> all.map { it.contentId to it.episode }.toSet() }
+        val withoutThePick = setOf(LOCAL_SERIES to 2, ANIME_SERIES to 2)
+        val all = withoutThePick + (ANIME_COMPLETED_SERIES to 2)
+        assertEquals(all, seeds.first())
+
+        completed.value = true
+        assertEquals(withoutThePick, withTimeoutOrNull(TIMEOUT_MS) { seeds.first { it != all } })
+
+        // Another status brings it back: nothing was marked watched locally.
+        completed.value = false
+        assertEquals(all, withTimeoutOrNull(TIMEOUT_MS) { seeds.first { it != withoutThePick } })
+    }
+
+    @Test
     fun `only anime series AniList completed are reported completed`() = runBlocking {
         val harness = harness()
 
@@ -124,7 +149,8 @@ class WatchProgressRepositoryLocalAniListReadsTest {
 
     private fun harness(
         aniListReadRouting: Boolean = true,
-        localItems: List<WatchedItem> = listOf(watchedEpisode(LOCAL_SERIES, 2))
+        localItems: List<WatchedItem> = listOf(watchedEpisode(LOCAL_SERIES, 2)),
+        completedSeries: MutableStateFlow<Boolean> = MutableStateFlow(true)
     ): Harness = runBlocking {
         val profileManager = mockk<ProfileManager>()
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
@@ -154,9 +180,13 @@ class WatchProgressRepositoryLocalAniListReadsTest {
             val episode = arg<Int?>(3)
             // Title level: every series but the CURRENT one is a COMPLETED entry here, even a tt id the
             // repository must not ask about.
-            flowOf(
-                if (episode == null) contentId != ANIME_SERIES else contentId == ANIME_SERIES && episode <= 3
-            )
+            if (episode == null && contentId == ANIME_COMPLETED_SERIES) {
+                completedSeries
+            } else {
+                flowOf(
+                    if (episode == null) contentId != ANIME_SERIES else contentId == ANIME_SERIES && episode <= 3
+                )
+            }
         }
         coEvery { aniList.watchedShowEpisodes() } returns mapOf(ANIME_SERIES to setOf(1 to 1, 1 to 2, 1 to 3))
         val ownership = FakeAniListOwnership(aniListReadRouting)

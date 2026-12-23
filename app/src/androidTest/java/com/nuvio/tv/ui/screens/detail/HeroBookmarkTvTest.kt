@@ -24,6 +24,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.core.tracking.ListStatusLookup
 import com.nuvio.tv.data.anilist.BookmarkState
@@ -49,10 +50,12 @@ class HeroBookmarkTvTest {
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
 
     private var bookmark by mutableStateOf<BookmarkState?>(null)
+    private var bookmarkOffered by mutableStateOf(false)
     private var lookupStatus by mutableStateOf<CardListStatus?>(null)
     private var pickerStatus: CardListStatus? = null
     private val picks = mutableListOf<CardListStatus>()
     private var removals = 0
+    private val shuffle get() = instrumentation.targetContext.getString(R.string.random_episode_title)
 
     private val videos = (1..12).map {
         Video("mal:52991:$it", "Episode $it", "2023-09-29", null, season = 1, episode = it, overview = null)
@@ -75,6 +78,28 @@ class HeroBookmarkTvTest {
         capture("detail-hero-no-bookmark")
         press(KeyEvent.KEYCODE_DPAD_RIGHT)
         compose.onNodeWithContentDescription("Mark as watched").assertIsFocused()
+    }
+
+    @Test
+    fun rightFromTheBookmarkGoesStraightToTheNextAction() {
+        show(BookmarkState(CardListStatus.PAUSED, removalLosesData = true))
+
+        compose.onAllNodesWithContentDescription("Mark as watched").assertCountEquals(0)
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        compose.onNodeWithContentDescription("Change AniList status").assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        compose.onNodeWithContentDescription(shuffle).assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_LEFT)
+        compose.onNodeWithContentDescription("Change AniList status").assertIsFocused()
+    }
+
+    @Test
+    fun theWatchedButtonStaysHiddenWhileTheBookmarkLoads() {
+        show(null, offered = true)
+
+        compose.onAllNodesWithContentDescription("Mark as watched").assertCountEquals(0)
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        compose.onNodeWithContentDescription(shuffle).assertIsFocused()
     }
 
     @Test
@@ -140,7 +165,10 @@ class HeroBookmarkTvTest {
         press(KeyEvent.KEYCODE_DPAD_RIGHT)
         compose.onNodeWithContentDescription("Change AniList status").assertIsFocused()
 
-        compose.runOnIdle { bookmark = null }
+        compose.runOnIdle {
+            bookmark = null
+            bookmarkOffered = false
+        }
 
         compose.onAllNodesWithContentDescription("Change AniList status").assertCountEquals(0)
         compose.onNodeWithText("Play").assertIsFocused()
@@ -158,8 +186,9 @@ class HeroBookmarkTvTest {
         compose.onNodeWithText("Pick paused").assertIsDisplayed()
     }
 
-    private fun show(initial: BookmarkState?, lookup: CardListStatus? = null) {
+    private fun show(initial: BookmarkState?, lookup: CardListStatus? = null, offered: Boolean = initial != null) {
         bookmark = initial
+        bookmarkOffered = offered
         lookupStatus = lookup
         val play = FocusRequester()
         compose.setContent {
@@ -184,6 +213,8 @@ class HeroBookmarkTvTest {
             meta, null, NextToWatch(null, false, null, null, null, "Play"), onPlayClick = {},
             playButtonFocusRequester = play, episodeCount = 12,
             bookmark = bookmark,
+            bookmarkOffered = bookmarkOffered,
+            showRandomEpisodeButton = true,
             onBookmarkStatusPicked = {
                 picks += it
                 bookmark = BookmarkState(it, removalLosesData = false)

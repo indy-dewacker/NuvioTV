@@ -1,11 +1,17 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.TestPreferencesStore
 import com.nuvio.tv.core.addon.AddonRefreshSignal
+import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coVerify
@@ -14,9 +20,12 @@ import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -89,6 +98,55 @@ class HomePosterWatchedTest {
     }
 
     @Test
+    fun `Home marks every episode of a series watched and unmarks them again`() {
+        for (id in listOf("mal:5114", "tt0903747")) {
+            val repository = watchProgressRepository(watchedIds = emptySet())
+            val viewModel = newViewModel(repository, seriesMeta(id))
+            val series = youtubeVideo().copy(id = id, type = ContentType.SERIES, rawType = "series")
+            val status = { viewModel._uiState.value.movieWatchedStatus[homeItemStatusKey(id, "series")] }
+
+            viewModel.togglePosterSeriesWatched(series)
+
+            coVerify(timeout = 2_000, exactly = 1) {
+                repository.markAsCompletedBatch(
+                    match { marked -> marked.map { Triple(it.contentId, it.season, it.episode) } == listOf(Triple(id, 1, 1), Triple(id, 1, 2)) }
+                )
+            }
+            awaitNothingPending(viewModel)
+            assertEquals(true, status())
+
+            viewModel.togglePosterSeriesWatched(series)
+
+            coVerify(timeout = 2_000, exactly = 1) {
+                repository.removeFromHistoryBatch(id, any(), listOf(Triple(1, 1, "$id:1"), Triple(1, 2, "$id:2")))
+            }
+            awaitNothingPending(viewModel)
+            assertEquals(false, status())
+        }
+    }
+
+    @Test
+    fun `Home marks a movie watched and unmarks a watched one`() {
+        for (id in listOf("mal:199", "tt0245429")) {
+            val movie = youtubeVideo().copy(id = id, type = ContentType.MOVIE, rawType = "movie")
+            val unwatched = watchProgressRepository(watchedIds = emptySet())
+            newViewModel(unwatched).togglePosterMovieWatched(movie)
+            coVerify(timeout = 2_000, exactly = 1) {
+                unwatched.markAsCompleted(match<WatchProgress> { it.contentId == id && it.contentType == "movie" }, any<Boolean>())
+            }
+
+            val watched = watchProgressRepository(watchedIds = setOf(id))
+            val viewModel = newViewModel(watched)
+            viewModel.reconcilePosterStatusObserversPipeline(
+                listOf(youtubeRow().copy(type = ContentType.MOVIE, rawType = "movie", items = listOf(movie)))
+            )
+            viewModel.togglePosterMovieWatched(movie)
+            coVerify(timeout = 2_000, exactly = 1) { watched.removeFromHistory(id, any(), any(), any()) }
+            coVerify(exactly = 0) { watched.markAsCompleted(any(), any<Boolean>()) }
+        }
+    }
+
+    @Test
     fun `Home reports a watched youtube video as watched, so its menu offers to unmark it`() {
         val viewModel = newViewModel(watchProgressRepository(watchedIds = setOf(VIDEO_ID)))
 
@@ -130,7 +188,24 @@ class HomePosterWatchedTest {
         items = listOf(youtubeVideo())
     )
 
-    private fun newViewModel(watchProgressRepository: WatchProgressRepository): HomeViewModel {
+    private fun awaitNothingPending(viewModel: HomeViewModel) = runBlocking {
+        withTimeout(2_000) { viewModel._uiState.first { it.movieWatchedPending.isEmpty() } }
+    }
+
+    private fun seriesMeta(id: String) = Meta(
+        id = id, type = ContentType.SERIES, name = "Show", poster = null, posterShape = PosterShape.POSTER,
+        background = null, logo = null, description = null, releaseInfo = null, genres = emptyList(),
+        runtime = null, director = emptyList(), cast = emptyList(),
+        videos = listOf(1, 2).map { episode ->
+            Video(
+                id = "$id:$episode", title = "Episode $episode", released = null, thumbnail = null,
+                season = 1, episode = episode, overview = null
+            )
+        },
+        country = null, awards = null, language = null, links = emptyList()
+    )
+
+    private fun newViewModel(watchProgressRepository: WatchProgressRepository, meta: Meta? = null): HomeViewModel {
         val profileManager = mockk<com.nuvio.tv.core.profile.ProfileManager>(relaxed = true) {
             every { activeProfileReady } returns MutableStateFlow(false)
             every { activeProfileId } returns MutableStateFlow(1)
@@ -139,6 +214,8 @@ class HomePosterWatchedTest {
             mockk<com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache>(relaxed = true) {
                 every { cacheCleared } returns MutableStateFlow(0)
             }
+        val store = TestPreferencesStore()
+        val factory = mockk<ProfileDataStoreFactory> { every { get(any(), any()) } returns store }
         val viewModel = HomeViewModel(
             episodeShuffleStore = mockk(relaxed = true),
             episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
@@ -148,12 +225,17 @@ class HomePosterWatchedTest {
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
             aniListBookmark = mockk(relaxed = true),
-            metaRepository = mockk(relaxed = true),
+            metaRepository = mockk(relaxed = true) {
+                if (meta != null) {
+                    every { getMetaFromPrimaryAddon(any(), meta.id) } returns flowOf(NetworkResult.Success(meta))
+                }
+            },
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),
             playerSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = mockk(relaxed = true),
-            watchedSeriesStateHolder = mockk(relaxed = true),
+            // Real: its updateWithValidation default argument reads a field a mock leaves null.
+            watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager),
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
             tvRecommendationManager = mockk(relaxed = true),

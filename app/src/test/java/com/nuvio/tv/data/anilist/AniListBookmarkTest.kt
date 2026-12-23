@@ -2,18 +2,26 @@ package com.nuvio.tv.data.anilist
 
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.nuvio.tv.TestPreferencesStore
+import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent
+import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.WatchProgressPreferences
+import io.mockk.every
+import io.mockk.mockk
 import java.io.IOException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -54,6 +62,97 @@ class AniListBookmarkTest {
 
         fixture.auth.disconnect(1)
         assertNull(fixture.state("mal:52991"))
+    }
+
+    @Test
+    fun `the bookmark is offered on AniList ids until the account is disconnected`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        val offered = mutableListOf<Boolean>()
+        backgroundScope.launch { fixture.bookmark.offered("mal:5114").collect(offered::add) }
+
+        assertEquals(true, fixture.bookmark.offered("anilist:154587").first())
+        assertEquals(false, fixture.bookmark.offered("tt0903747").first())
+        assertEquals(false, fixture.bookmark.offered("kitsu:7442").first())
+
+        fixture.auth.markNeedsReconnection(1)
+        assertEquals(listOf(true), offered)
+
+        fixture.auth.disconnect(1)
+        assertEquals(listOf(true, false), offered)
+    }
+
+    @Test
+    fun `the bookmark is offered while the list is still being read`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.api.respond = { awaitCancellation() }
+
+        assertEquals(true, fixture.bookmark.offered("mal:5114").first())
+    }
+
+    @Test
+    fun `picking completed clears the positions of that title at once`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.savePositions()
+        // AniList never answers: the positions must not wait for it.
+        fixture.queue.answer = CompletableDeferred()
+
+        fixture.bookmark.setStatus("mal:199", CardListStatus.COMPLETED, isMovie = true)
+        assertEquals(setOf("mal:52991", "mal:5299"), fixture.stoppedTitles())
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.COMPLETED, isMovie = false)
+        assertEquals(setOf("mal:5299"), fixture.stoppedTitles())
+    }
+
+    @Test
+    fun `picking completed clears positions saved under the title's other id`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this, listOf(entry(AniListStatus.CURRENT, progress = 2)))
+        fixture.load()
+        fixture.positions.saveProgress(stopped("mal:52991", episode = 3))
+
+        fixture.bookmark.setStatus("anilist:154587", CardListStatus.COMPLETED, isMovie = false)
+
+        assertEquals(emptySet(), fixture.stoppedTitles())
+    }
+
+    @Test
+    fun `picking completed clears the positions while the login has expired`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.savePositions()
+        fixture.auth.markNeedsReconnection(1)
+
+        fixture.bookmark.setStatus("mal:199", CardListStatus.COMPLETED, isMovie = true)
+
+        assertEquals(setOf("mal:52991", "mal:5299"), fixture.stoppedTitles())
+    }
+
+    /** What takes the title out of the local Next Up seeds then (WatchProgressRepositoryLocalAniListReadsTest). */
+    @Test
+    fun `only a Completed pick counts the title as watched while the login has expired`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.auth.markNeedsReconnection(1)
+        suspend fun watched() = fixture.provider.isWatched("mal:52991", null, null, null).first()
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.WATCHING, isMovie = false)
+        assertEquals(false, watched())
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.COMPLETED, isMovie = false)
+        assertEquals(true, watched())
+
+        fixture.auth.disconnect(1)
+        assertEquals(false, watched())
+    }
+
+    @Test
+    fun `other statuses and a removal keep the positions`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.savePositions()
+
+        (CardListStatus.entries - CardListStatus.COMPLETED).forEach { status ->
+            fixture.bookmark.setStatus("mal:199", status, isMovie = true)
+        }
+        fixture.bookmark.remove("mal:199")
+
+        assertEquals(400L, fixture.positions.getAllRawEntries()["mal:199"]?.position)
     }
 
     @Test
@@ -425,8 +524,23 @@ class AniListBookmarkTest {
             api, auth, queue, collections, activeProfileId, scope, now = { 0L }
         )
 
-        private fun bookmarkOn(provider: AniListTrackingProgressProvider) =
-            DefaultAniListBookmark(auth, provider, queue::submit, activeProfileId, scope)
+        val positions = positionStore(activeProfileId)
+
+        private fun bookmarkOn(provider: AniListTrackingProgressProvider) = DefaultAniListBookmark(
+            auth, provider, queue::submit,
+            clearPositions = { profileId, contentId -> positions.removeProgress(contentId, profileId = profileId) },
+            activeProfileId, scope
+        )
+
+        /** A movie, a series episode and a series whose id starts like the other one's, each at 40%. */
+        suspend fun savePositions() {
+            positions.saveProgress(stopped("mal:199", episode = null))
+            positions.saveProgress(stopped("mal:52991", episode = 3))
+            positions.saveProgress(stopped("mal:5299", episode = 3))
+        }
+
+        /** The titles with a saved position, read from storage: the store's flows follow it later. */
+        suspend fun stoppedTitles() = positions.getAllRawEntries().values.map { it.contentId }.toSet()
 
         /** A new process: nothing in memory, the same disk and queue. */
         fun restart() = Restarted(newProvider()).also { it.bookmark = bookmarkOn(it.provider) }
@@ -440,6 +554,25 @@ class AniListBookmarkTest {
         suspend fun state(contentId: String) = bookmark.state(contentId).first()
         suspend fun badge(contentId: String) = provider.listStatusLookup.first().statusOf(contentId)
         suspend fun watched(contentId: String) = provider.episodeProgress(contentId).first().keys
+    }
+
+    private companion object {
+        fun stopped(contentId: String, episode: Int?) = WatchProgress(
+            contentId = contentId, contentType = if (episode == null) "movie" else "series", name = contentId,
+            poster = null, backdrop = null, logo = null, videoId = contentId, season = episode?.let { 1 },
+            episode = episode, episodeTitle = null, position = 400L, duration = 1_000L, lastWatched = 1L
+        )
+
+        fun positionStore(activeProfileId: MutableStateFlow<Int>): WatchProgressPreferences {
+            val stores = mutableMapOf<Pair<Int, String>, TestPreferencesStore>()
+            val factory = mockk<ProfileDataStoreFactory>()
+            every { factory.get(any(), any()) } answers {
+                stores.getOrPut(firstArg<Int>() to secondArg<String>()) { TestPreferencesStore() }
+            }
+            val profiles = mockk<ProfileManager>()
+            every { profiles.activeProfileId } returns activeProfileId
+            return WatchProgressPreferences(factory, profiles)
+        }
     }
 
     /** Keeps every write until [answered], as a queue that cannot reach AniList would. */
