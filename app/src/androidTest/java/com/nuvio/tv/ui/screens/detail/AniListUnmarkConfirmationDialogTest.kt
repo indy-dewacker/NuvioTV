@@ -1,10 +1,12 @@
 package com.nuvio.tv.ui.screens.detail
 
+import android.view.KeyEvent
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -33,6 +35,13 @@ class AniListUnmarkConfirmationDialogTest {
         }
     }
 
+    // A remote, not performClick: TV buttons ignore touch.
+    private fun press(keyCode: Int) {
+        composeRule.waitForIdle()
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(keyCode)
+        composeRule.waitForIdle()
+    }
+
     @Test
     fun opensWithTitleMessageAndBothActions() {
         showSeasonDialog()
@@ -48,7 +57,10 @@ class AniListUnmarkConfirmationDialogTest {
     fun confirmCallsOnConfirmOnly() {
         showSeasonDialog()
 
-        composeRule.onNodeWithText("Mark unwatched").performClick()
+        composeRule.onNodeWithText("Cancel").assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        composeRule.onNodeWithText("Mark unwatched").assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
 
         composeRule.runOnIdle {
             assertEquals(1, confirms)
@@ -60,7 +72,8 @@ class AniListUnmarkConfirmationDialogTest {
     fun cancelCallsOnDismissOnly() {
         showSeasonDialog()
 
-        composeRule.onNodeWithText("Cancel").performClick()
+        composeRule.onNodeWithText("Cancel").assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
 
         composeRule.runOnIdle {
             assertEquals(0, confirms)
