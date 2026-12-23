@@ -73,13 +73,17 @@ internal fun AniListWatchEntry.afterWatched(episode: Int?): AniListWatchEntry =
     }
 }
 
-/** AniList keeps a counter, so unwatching episode N also unwatches every later one; null unwatches all. */
+private fun AniListWatchEntry.offList(): AniListWatchEntry = copy(progress = 0, hasUserData = false, removed = true)
+
+/**
+ * AniList keeps a counter, so unwatching episode N also unwatches every later one; null unwatches all.
+ * Unmarking from the first episode on takes the entry off the list, except during a rewatch, as
+ * [planAniListWrite] does.
+ */
 internal fun AniListWatchEntry.afterUnmarked(episode: Int?): AniListWatchEntry = when {
     removed -> this
-    episode == null -> copy(
-        progress = 0,
-        status = if (status == AniListStatus.REPEATING) status else AniListStatus.CURRENT
-    )
+    (episode ?: 1) <= 1 && status != AniListStatus.REPEATING -> offList()
+    episode == null -> copy(progress = 0)
     else -> copy(
         progress = minOf(watchedCount, episode - 1).coerceAtLeast(0),
         status = if (status == AniListStatus.COMPLETED) AniListStatus.CURRENT else status
@@ -99,7 +103,7 @@ internal fun aniListEntryAfter(current: AniListWatchEntry?, key: String, event: 
                 }
             )
         }
-        AniListWriteEvent.Removed -> current?.copy(progress = 0, hasUserData = false, removed = true)
+        AniListWriteEvent.Removed -> current?.offList()
         is AniListWriteEvent.Watched -> {
             val isMovie = event.isMovie || current?.isMovie == true
             // A whole-series mark writes only for a movie.
