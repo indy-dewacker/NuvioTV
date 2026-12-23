@@ -23,7 +23,7 @@ scripts/gradle-test.sh '*StreamAutoPlaySelector*'   # same, from Git Bash: finds
 - Deploy is by sideloading the APK onto the TV (ADR-20261221-2154). There is no store release and no in-app updater.
 - Every build, debug included, is signed with the fork's dedicated release key (ADR-0005), kept outside the repo and in GitHub Actions secrets. Setup, backup and restore: `docs/project-notes.md` (Signing key). Losing it means uninstalling the app to update.
 - CI (`.github/workflows/pr-full-debug-build.yml`, the only workflow) runs a fixed subset of unit tests (stream autoplay, player startup) plus `assembleDebug`, signed from the secrets. Run at least that subset for changes in those areas.
-- Native code is optional and off by default: Dolby Vision Profile 7→8.1 (`DOVI_*` in `local.properties`, sources under `app/src/main/cpp`, prebuilt `libdovi` in `DV7/`), a local FFmpeg downmix decoder (`USE_LOCAL_FFMPEG_DECODER`, module `:ffmpeg-decoder-downmix`), and `libmpv-android/`. `:baselineprofile` is the baseline-profile module.
+- Native code is optional and off by default: Dolby Vision Profile 7→8.1 (`DOVI_*` in `local.properties`, sources under `app/src/main/cpp`, prebuilt `libdovi` in `DV7/`) and a local FFmpeg downmix decoder (`USE_LOCAL_FFMPEG_DECODER`, module `:ffmpeg-decoder-downmix`). `:baselineprofile` is the baseline-profile module.
 
 ## Architecture
 
