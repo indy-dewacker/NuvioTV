@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T17:51:03.763Z",
+  "generatedAt": "2026-12-23T09:48:57.000Z",
   "title": "Design System: Nuvio Anime",
   "extensions": {
     "colorMeta": {
@@ -265,6 +265,10 @@
         "displayName": "Display",
         "purpose": "hero titles."
       },
+      "display-compact": {
+        "displayName": "Display compact",
+        "purpose": "hero titles on Home and the details screen, which share the screen with other content."
+      },
       "headline": {
         "displayName": "Headline",
         "purpose": "screen titles."
@@ -427,9 +431,9 @@
     {
       "name": "List Status Marker",
       "kind": "custom",
-      "description": "21px AniList status disc on card art. Planning uses the accent; Watching uses info.",
-      "html": "<span class=\"ds-status\" role=\"img\" aria-label=\"Planning\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z\"/></svg></span> <span class=\"ds-status ds-status-watching\" role=\"img\" aria-label=\"Watching\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg></span>",
-      "css": ".ds-status{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#f5f5f5;color:#111111;}.ds-status-watching{background:#29b6f6;}"
+      "description": "20px dark disc with a tinted AniList status icon on card art. Hidden when the row already names that status.",
+      "html": "<span class=\"ds-status\" role=\"img\" aria-label=\"Planning\"><svg viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z\"/></svg></span> <span class=\"ds-status ds-status-watching\" role=\"img\" aria-label=\"Watching\"><svg viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg></span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(13,13,13,.72);color:#ffffff;}.ds-status-watching{color:#29b6f6;}"
     }
   ],
   "narrative": {
@@ -473,6 +477,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "6109fce4d2608d1018444c4fb239fe591afa3aac8976abb5b3fede00b7b0be26"
+    "digest": "8fa5a65fa5a98bdbe2551ae8038600a13f2b3435c88b022e4c615509c50cae98"
   }
 }
