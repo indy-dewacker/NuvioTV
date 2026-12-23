@@ -6,6 +6,7 @@ import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import io.mockk.every
 import io.mockk.mockk
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -14,10 +15,11 @@ import org.junit.Test
 
 class LayoutPreferenceDataStoreHomeCatalogTest {
     // One set of DataStores outlives the store instances, as the files on disk outlive an app restart.
-    private val stores = mutableMapOf<Pair<Int, String>, TestPreferencesStore>()
+    // Concurrent: the store's eager flows ask for a DataStore from their own IO scope.
+    private val stores = ConcurrentHashMap<Pair<Int, String>, TestPreferencesStore>()
     private val factory = mockk<ProfileDataStoreFactory> {
         every { get(any(), any()) } answers {
-            stores.getOrPut(firstArg<Int>() to secondArg<String>()) { TestPreferencesStore() }
+            stores.computeIfAbsent(firstArg<Int>() to secondArg<String>()) { TestPreferencesStore() }
         }
     }
     private val profiles = mockk<ProfileManager> {
