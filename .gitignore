@@ -62,6 +62,11 @@ AGENTS.md
 /PR.md
 docs/*
 !docs/apk-baseline.md
+!docs/project-notes.md
+!docs/essential-mode.md
+!docs/adr/
+!docs/solutions/
+!docs/design-system/
 !docs/design/
 docs/design/*
 !docs/design/anilist-bookmark/
