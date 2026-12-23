@@ -122,6 +122,14 @@ class MetaDetailsViewModel @Inject constructor(
         .flatMapLatest { aniListBookmark.state(it) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /**
+     * The hero has a bookmark, so no whole-title watched button. True until known: the button must not
+     * show for a moment on a title with a bookmark.
+     */
+    val bookmarkOffered: StateFlow<Boolean> = _effectiveContentId
+        .flatMapLatest { aniListBookmark.offered(it) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
     init {
         observeWatchProgress()
         observeMovieResumeProgress()
@@ -1090,14 +1098,6 @@ class MetaDetailsViewModel @Inject constructor(
             return
         }
         if (!meta.isWatchedAsOneItem()) return
-        if (!confirmedUnmark && _uiState.value.isMovieWatched) {
-            val media = buildTrackingMediaReference(
-                contentType = "movie",
-                parentMetaId = _effectiveContentId.value,
-                videoId = resolveFallbackVideoId()
-            )
-            if (aniListUnmarkGate.holds(media, AniListUnmarkRequest.Title(meta.name, removesEntry = true))) return
-        }
 
         viewModelScope.launch {
             _uiState.update { it.copy(isMovieWatchedPending = true) }

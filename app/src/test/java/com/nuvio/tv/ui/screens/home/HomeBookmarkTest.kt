@@ -102,6 +102,22 @@ class HomeBookmarkTest {
     }
 
     @Test
+    fun `picking Completed again still goes through, to clear a position saved since`() {
+        assertEquals(
+            CardListStatus.COMPLETED,
+            bookmarkStatusToWrite(current = CardListStatus.COMPLETED, picked = CardListStatus.COMPLETED)
+        )
+    }
+
+    @Test
+    fun `Home knows which titles have a bookmark before their state is read`() = runBlocking {
+        val viewModel = newViewModel(FakeBookmark(mapOf("mal:21" to null)))
+
+        assertEquals(true, viewModel.bookmarkOffered("mal:21").first())
+        assertEquals(false, viewModel.bookmarkOffered("tt0388629").first())
+    }
+
+    @Test
     fun `Home reads the bookmark state of the long-pressed title`() = runBlocking {
         val bookmark = FakeBookmark(mapOf("mal:21" to BookmarkState(CardListStatus.WATCHING, true)))
         val viewModel = newViewModel(bookmark)
@@ -136,9 +152,11 @@ class HomeBookmarkTest {
         assertEquals(listOf("mal:21"), bookmark.removals)
     }
 
-    private class FakeBookmark(private val states: Map<String, BookmarkState> = emptyMap()) : AniListBookmark {
+    private class FakeBookmark(private val states: Map<String, BookmarkState?> = emptyMap()) : AniListBookmark {
         val picks = mutableListOf<Triple<String, CardListStatus, Boolean>>()
         val removals = mutableListOf<String>()
+
+        override fun offered(contentId: String): Flow<Boolean> = flowOf(contentId in states)
 
         override fun state(contentId: String): Flow<BookmarkState?> = flowOf(states[contentId])
 

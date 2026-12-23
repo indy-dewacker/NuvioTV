@@ -18,7 +18,10 @@ sealed interface AniListUnmarkRequest {
      */
     data class Season(val season: Int, val removesEntry: Boolean = false) : AniListUnmarkRequest
 
-    /** Unmarking a whole series or movie from the hero; [removesEntry] as in [Season], always for a movie. */
+    /**
+     * Unmarking a whole series from the hero; [removesEntry] as in [Season]. The series has no bookmark,
+     * or it would have no watched button, but the ids of its episodes name the AniList entry.
+     */
     data class Title(val name: String, val removesEntry: Boolean) : AniListUnmarkRequest
 }
 

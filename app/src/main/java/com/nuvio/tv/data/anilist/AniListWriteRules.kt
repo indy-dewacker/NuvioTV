@@ -65,8 +65,9 @@ fun aniListMediaKey(entryKey: String): AniListMediaKey? {
  *
  * Watches never move progress backwards and never touch a COMPLETED entry; an explicit unmark is the
  * one write allowed on it. A REPEATING entry stays REPEATING until its last episode, which completes it
- * and counts the rewatch (ADR-20261222-0911); no write during a rewatch deletes it or sets a date. A
- * picked status writes no dates, and a removal of a title that is not on the list is nothing to do.
+ * and counts the rewatch (ADR-20261222-0911), as picking COMPLETED does (ADR-20261222-1729); no write
+ * during a rewatch deletes it or sets a date. A picked status writes no dates, and a removal of a title
+ * that is not on the list is nothing to do.
  */
 fun planAniListWrite(event: AniListWriteEvent, media: AniListMedia): AniListPlan? {
     val entry = media.listEntry
@@ -138,7 +139,9 @@ private fun planStatus(status: AniListStatus, media: AniListMedia): AniListPlann
     return when (status) {
         AniListStatus.COMPLETED -> {
             val total = media.episodes ?: 1.takeIf { media.format == MOVIE_FORMAT }
-            AniListPlannedWrite(total ?: progress, status)
+            // Finishes the rewatch. Sent again, the entry is COMPLETED and nothing is added.
+            val repeat = entry?.takeIf { it.status == AniListStatus.REPEATING }?.let { it.repeat + 1 }
+            AniListPlannedWrite(total ?: progress, status, repeat = repeat)
         }
         // Only a finished title starts over: resetting any other entry would destroy partial progress.
         AniListStatus.REPEATING ->

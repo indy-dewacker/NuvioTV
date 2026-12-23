@@ -29,6 +29,7 @@ import com.nuvio.tv.data.anilist.DefaultAniListWriteQueue
 import com.nuvio.tv.data.anilist.OkHttpAniListApi
 import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.WatchProgressPreferences
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -117,11 +118,13 @@ object AniListModule {
         auth: AniListAuthRepository,
         provider: AniListTrackingProgressProvider,
         queue: DefaultAniListWriteQueue,
-        profiles: ProfileManager
+        profiles: ProfileManager,
+        watchProgress: WatchProgressPreferences
     ): AniListBookmark = DefaultAniListBookmark(
         auth = auth,
         provider = provider,
         submit = queue::submit,
+        clearPositions = { profileId, contentId -> watchProgress.removeProgress(contentId, profileId = profileId) },
         activeProfileId = profiles.activeProfileId,
         scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     )

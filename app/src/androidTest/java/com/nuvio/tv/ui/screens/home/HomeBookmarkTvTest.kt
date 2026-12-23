@@ -55,12 +55,13 @@ class HomeBookmarkTvTest {
         }
     }
 
-    private fun showMenu(state: BookmarkState?) {
+    private fun showMenu(state: BookmarkState?, offered: Boolean = state != null) {
         composeRule.setContent {
             NuvioTheme {
                 HomePosterMenuDialog(
                     title = "One Piece",
                     bookmarkState = state,
+                    bookmarkOffered = offered,
                     isWatched = false,
                     isWatchedPending = false,
                     onDismiss = { dismisses++ },
@@ -86,6 +87,7 @@ class HomeBookmarkTvTest {
                     HomePosterDialogs(
                         title = "One Piece",
                         bookmarkState = BookmarkState(CardListStatus.WATCHING, false),
+                        bookmarkOffered = true,
                         menuOpen = menuOpen,
                         isWatched = false,
                         isWatchedPending = false,
@@ -299,6 +301,15 @@ class HomeBookmarkTvTest {
 
         node("Change AniList status").assertIsDisplayed()
         node("Add to AniList").assertDoesNotExist()
+        node("Mark as watched").assertDoesNotExist()
+    }
+
+    @Test
+    fun menuHasNoWatchedButtonWhileTheBookmarkLoads() {
+        showMenu(state = null, offered = true)
+
+        node("Go to details").assertIsDisplayed()
+        node("Mark as watched").assertDoesNotExist()
     }
 
     @Test

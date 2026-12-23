@@ -460,10 +460,14 @@ fun HomeScreen(
         key(item.id) {
             val bookmark by remember { viewModel.bookmarkState(item.id) }
                 .collectAsStateWithLifecycle(initialValue = null)
+            // Offered until known: the watched button must not show for a moment on a title with a bookmark.
+            val bookmarkOffered by remember { viewModel.bookmarkOffered(item.id) }
+                .collectAsStateWithLifecycle(initialValue = true)
             val statusKey = homeItemStatusKey(item.id, item.apiType)
             HomePosterDialogs(
                 title = item.name,
                 bookmarkState = bookmark,
+                bookmarkOffered = bookmarkOffered,
                 menuOpen = posterMenuTarget != null,
                 isWatched = movieWatchedStatus[statusKey] == true,
                 isWatchedPending = statusKey in uiState.movieWatchedPending,
@@ -497,6 +501,7 @@ fun HomeScreen(
 internal fun HomePosterDialogs(
     title: String,
     bookmarkState: BookmarkState?,
+    bookmarkOffered: Boolean,
     menuOpen: Boolean,
     isWatched: Boolean,
     isWatchedPending: Boolean,
@@ -512,6 +517,7 @@ internal fun HomePosterDialogs(
         HomePosterMenuDialog(
             title = title,
             bookmarkState = bookmarkState,
+            bookmarkOffered = bookmarkOffered,
             isWatched = isWatched,
             isWatchedPending = isWatchedPending,
             onDismiss = onMenuDismiss,
@@ -726,6 +732,7 @@ private fun ModernHomeRoute(
 internal fun HomePosterMenuDialog(
     title: String,
     bookmarkState: BookmarkState?,
+    bookmarkOffered: Boolean,
     isWatched: Boolean,
     isWatchedPending: Boolean,
     onDismiss: () -> Unit,
@@ -771,23 +778,26 @@ internal fun HomePosterMenuDialog(
             }
         }
 
-        Button(
-            onClick = onToggleWatched,
-            enabled = !isWatchedPending,
-            modifier = Modifier.fillMaxWidth(),
-            scale = ButtonDefaults.scale(focusedScale = focusScale()),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(
-                if (isWatched) {
-                    stringResource(R.string.hero_mark_unwatched)
-                } else {
-                    stringResource(R.string.hero_mark_watched)
-                }
-            )
+        // The bookmark is the only whole-title control of a title that has one (ADR-20261222-1729).
+        if (!bookmarkOffered) {
+            Button(
+                onClick = onToggleWatched,
+                enabled = !isWatchedPending,
+                modifier = Modifier.fillMaxWidth(),
+                scale = ButtonDefaults.scale(focusedScale = focusScale()),
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            ) {
+                Text(
+                    if (isWatched) {
+                        stringResource(R.string.hero_mark_unwatched)
+                    } else {
+                        stringResource(R.string.hero_mark_watched)
+                    }
+                )
+            }
         }
     }
 }

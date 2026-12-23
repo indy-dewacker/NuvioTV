@@ -454,6 +454,7 @@ fun MetaDetailsScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val posterCardCornerRadiusDp by viewModel.posterCardCornerRadiusDp.collectAsStateWithLifecycle()
     val bookmark by viewModel.bookmark.collectAsStateWithLifecycle()
+    val bookmarkOffered by viewModel.bookmarkOffered.collectAsStateWithLifecycle()
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(
         initialValue = false
     )
@@ -756,6 +757,7 @@ fun MetaDetailsScreen(
                     selectedSeason = uiState.selectedSeason,
                     episodesForSeason = uiState.episodesForSeason,
                     bookmark = bookmark,
+                    bookmarkOffered = bookmarkOffered,
                     nextToWatch = uiState.nextToWatch,
                     episodeProgressMap = uiState.episodeProgressMap,
                     watchedEpisodes = uiState.watchedEpisodes,
@@ -902,6 +904,7 @@ private fun MetaDetailsContent(
     selectedSeason: Int,
     episodesForSeason: List<Video>,
     bookmark: BookmarkState?,
+    bookmarkOffered: Boolean,
     nextToWatch: NextToWatch?,
     episodeProgressMap: Map<Pair<Int, Int>, WatchProgress>,
     watchedEpisodes: Set<Pair<Int, Int>>,
@@ -1729,6 +1732,7 @@ private fun MetaDetailsContent(
                             null
                         },
                         bookmark = bookmark,
+                        bookmarkOffered = bookmarkOffered,
                         onBookmarkStatusPicked = onBookmarkStatusPicked,
                         onBookmarkRemoved = onBookmarkRemoved,
                         isMovieWatched = isMovieWatched,

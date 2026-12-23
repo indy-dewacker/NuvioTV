@@ -219,6 +219,38 @@ class AniListWriteRulesTest {
     }
 
     @Test
+    fun `completed on a rewatch counts it once`() {
+        val completed = picked(AniListStatus.COMPLETED)
+        assertEquals(
+            AniListPlannedWrite(12, AniListStatus.COMPLETED, repeat = 2),
+            plan(completed, media(AniListStatus.REPEATING, progress = 3, episodes = 12, repeat = 1))
+        )
+        assertEquals(
+            AniListPlannedWrite(12, AniListStatus.COMPLETED),
+            plan(completed, media(AniListStatus.COMPLETED, progress = 12, episodes = 12, repeat = 2))
+        )
+    }
+
+    @Test
+    fun `completed on any other status leaves the rewatch count alone`() {
+        for (status in AniListStatus.entries - AniListStatus.REPEATING) {
+            assertEquals(
+                status.name,
+                AniListPlannedWrite(12, AniListStatus.COMPLETED),
+                plan(picked(AniListStatus.COMPLETED), media(status, progress = 3, episodes = 12, repeat = 1))
+            )
+        }
+    }
+
+    @Test
+    fun `completed writes no start date on an entry without one`() {
+        assertEquals(
+            AniListPlannedWrite(12, AniListStatus.COMPLETED, setStartDate = false),
+            plan(picked(AniListStatus.COMPLETED), media(AniListStatus.CURRENT, progress = 3, episodes = 12, hasStartDate = false))
+        )
+    }
+
+    @Test
     fun `completed keeps the progress when the total is unknown`() {
         assertEquals(
             AniListPlannedWrite(5, AniListStatus.COMPLETED),

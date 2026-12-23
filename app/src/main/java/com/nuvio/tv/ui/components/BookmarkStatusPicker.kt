@@ -52,9 +52,12 @@ internal fun bookmarkPickerStatuses(current: CardListStatus?): List<CardListStat
     }
 }
 
-/** What a pick has to write: null when [picked] is already set. */
+/**
+ * What a pick has to write: null when [picked] is already set. Completed goes through again, as it also
+ * clears playback positions, which a title can have been given since.
+ */
 internal fun bookmarkStatusToWrite(current: CardListStatus?, picked: CardListStatus): CardListStatus? =
-    picked.takeIf { it != current }
+    picked.takeIf { it != current || it == CardListStatus.COMPLETED }
 
 private fun CardListStatus.labelRes(): Int = when (this) {
     CardListStatus.WATCHING -> R.string.bookmark_status_watching

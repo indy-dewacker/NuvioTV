@@ -125,6 +125,8 @@ fun HeroContentSection(
     isPlayEnabled: Boolean = true,
     onPlayLongPress: (() -> Unit)? = null,
     bookmark: BookmarkState? = null,
+    /** The title gets a bookmark, also while [bookmark] is still loading: there is no watched button then. */
+    bookmarkOffered: Boolean = bookmark != null,
     onBookmarkStatusPicked: (CardListStatus) -> Unit = {},
     onBookmarkRemoved: () -> Unit = {},
     statusPicker: BookmarkPicker = { title, state, onPick, onRemove, onDismiss ->
@@ -154,9 +156,7 @@ fun HeroContentSection(
     val isSeriesApi = remember(meta.apiType) {
         meta.apiType.equals("series", ignoreCase = true) || meta.apiType.equals("tv", ignoreCase = true)
     }
-    val canToggleWatched = remember(meta) {
-        meta.isWatchedAsOneItem() || meta.isSeriesWithWatchableEpisodes()
-    }
+    val showWatchedButton = remember(meta, bookmarkOffered) { showsWatchedButton(meta, bookmarkOffered) }
     val logoModel =remember(context, meta.logo) {
         meta.logo?.let { logo ->
             ImageRequest.Builder(context)
@@ -301,8 +301,8 @@ fun HeroContentSection(
                             }
                         }
 
-                        Box(Modifier.trackFocus("watched", focusedActionKey) { focusedActionKey = it }) {
-                            if (canToggleWatched) {
+                        if (showWatchedButton) {
+                            Box(Modifier.trackFocus("watched", focusedActionKey) { focusedActionKey = it }) {
                                 ActionIconButton(
                                     icon = if (isMovieWatched) {
                                         Icons.Default.Visibility
@@ -691,6 +691,10 @@ private fun Modifier.trackFocus(key: String, current: String?, onChange: (String
     onFocusChanged {
         if (it.hasFocus) onChange(key) else if (current == key) onChange(null)
     }
+
+/** The bookmark is the only whole-title control of a title that has one (ADR-20261222-1729). */
+internal fun showsWatchedButton(meta: Meta, bookmarkOffered: Boolean): Boolean =
+    !bookmarkOffered && (meta.isWatchedAsOneItem() || meta.isSeriesWithWatchableEpisodes())
 
 private fun bookmarkLabelRes(state: BookmarkState): Int =
     if (state.status != null) R.string.bookmark_change else R.string.bookmark_add

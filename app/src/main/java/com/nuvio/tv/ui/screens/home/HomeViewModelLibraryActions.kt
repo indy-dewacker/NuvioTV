@@ -13,6 +13,8 @@ import kotlinx.coroutines.launch
 
 fun HomeViewModel.bookmarkState(contentId: String): Flow<BookmarkState?> = aniListBookmark.state(contentId)
 
+fun HomeViewModel.bookmarkOffered(contentId: String): Flow<Boolean> = aniListBookmark.offered(contentId)
+
 fun HomeViewModel.setBookmarkStatus(item: MetaPreview, status: CardListStatus) {
     aniListBookmark.setStatus(item.id, status, isMovie = item.apiType.equals("movie", ignoreCase = true))
 }

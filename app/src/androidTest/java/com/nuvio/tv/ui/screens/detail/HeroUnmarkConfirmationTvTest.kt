@@ -62,7 +62,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** The hero watched button on the detail screen asks before it unmarks an AniList title (#179). */
+/**
+ * The hero watched button on the detail screen asks before it unmarks a series whose episodes are on
+ * AniList (#179). The series itself has no AniList id, or it would have a bookmark and no button.
+ */
 @RunWith(AndroidJUnit4::class)
 class HeroUnmarkConfirmationTvTest {
 
@@ -98,7 +101,7 @@ class HeroUnmarkConfirmationTvTest {
 
         composeRule.waitUntil(TIMEOUT_MS) { removals.isNotEmpty() }
         waitForGone(isDialog())
-        assertEquals(listOf("mal:52991 1:1 1:2"), removals.toList())
+        assertEquals(listOf("tt22248376 1:1 1:2"), removals.toList())
     }
 
     @Test
@@ -115,18 +118,13 @@ class HeroUnmarkConfirmationTvTest {
     }
 
     @Test
-    fun aWatchedMovieIsUnmarkedOnlyAfterConfirming() {
+    fun aWatchedMovieIsUnmarkedAtOnce() {
         show(movie)
         press(heroUnmark)
 
-        waitFor(inDialog(hasText(string(R.string.anilist_unmark_removes_message, "Spirited Away"))))
-        assertEquals(emptyList<String>(), removals.toList())
-
-        press(inDialog(button(R.string.anilist_unmark_confirm)))
-
         composeRule.waitUntil(TIMEOUT_MS) { removals.isNotEmpty() }
         waitForGone(isDialog())
-        assertEquals(listOf("mal:199"), removals.toList())
+        assertEquals(listOf("tt0245429"), removals.toList())
     }
 
     private fun show(meta: Meta) {
@@ -172,12 +170,12 @@ class HeroUnmarkConfirmationTvTest {
         waitFor(heroUnmark)
     }
 
-    private val series = meta("mal:52991", ContentType.SERIES, "Frieren").copy(
+    private val series = meta("tt22248376", ContentType.SERIES, "Frieren").copy(
         videos = (1..2).map {
             Video("mal:52991:$it", "Episode $it", "2023-09-29", null, season = 1, episode = it, overview = null)
         }
     )
-    private val movie = meta("mal:199", ContentType.MOVIE, "Spirited Away")
+    private val movie = meta("tt0245429", ContentType.MOVIE, "Spirited Away")
 
     private fun meta(id: String, type: ContentType, name: String) = Meta(
         id = id, type = type, name = name, poster = null, posterShape = PosterShape.POSTER,
@@ -231,6 +229,7 @@ class HeroUnmarkConfirmationTvTest {
     }
 
     private object NoBookmark : AniListBookmark {
+        override fun offered(contentId: String) = flowOf(false)
         override fun state(contentId: String) = flowOf(null)
         override fun setStatus(contentId: String, status: CardListStatus, isMovie: Boolean) = error("unused")
         override fun remove(contentId: String) = error("unused")

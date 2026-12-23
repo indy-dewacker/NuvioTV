@@ -511,6 +511,37 @@ class AniListWriteQueueTest {
     }
 
     @Test
+    fun `completed picked on a rewatch counts it once when picked again`() = runTest(UnconfinedTestDispatcher()) {
+        api.anime(5114L, episodes = 12, status = AniListStatus.REPEATING, progress = 3, repeat = 1)
+        val queue = queue()
+
+        queue.pick(AniListStatus.COMPLETED)
+        queue.pick(AniListStatus.COMPLETED)
+
+        assertEquals(AniListStatus.COMPLETED to 12, entry())
+        assertEquals(2, api.media.getValue(AniListMediaKey.Mal(5114L)).listEntry?.repeat)
+    }
+
+    @Test
+    fun `completed picked offline on a rewatch is counted once, also when its answer got lost`() =
+        runTest(UnconfinedTestDispatcher()) {
+            api.anime(5114L, episodes = 12, status = AniListStatus.REPEATING, progress = 3, repeat = 1)
+            val queue = queue()
+            api.offline = true
+            queue.pick(AniListStatus.COMPLETED)
+            assertEquals(1, queue.pendingCount.first())
+
+            api.offline = false
+            api.lostAnswers.add(network())
+            queue.drain(1)
+            queue.drain(1)
+
+            assertEquals(AniListStatus.COMPLETED to 12, entry())
+            assertEquals(2, api.media.getValue(AniListMediaKey.Mal(5114L)).listEntry?.repeat)
+            assertEquals(0, queue.pendingCount.first())
+        }
+
+    @Test
     fun `offline, status, watch and status are sent in order`() = runTest(UnconfinedTestDispatcher()) {
         watching(5)
         val queue = queue()

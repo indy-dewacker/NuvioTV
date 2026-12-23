@@ -35,6 +35,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -139,8 +140,8 @@ class MetaDetailsViewModelAniListUnmarkTest {
     }
 
     @Test
-    fun `unmarking a fully watched AniList series from the hero waits, and Confirm removes it once`() {
-        val (viewModel, repository) = viewModel(episodes = listOf(1, 2))
+    fun `unmarking a watched series from the hero waits when its episodes are on AniList, and Confirm removes it once`() {
+        val (viewModel, repository) = imdbSeriesViewModel(episodes = listOf(1, 2))
 
         viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
         viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
@@ -154,9 +155,9 @@ class MetaDetailsViewModelAniListUnmarkTest {
         assertNull(viewModel.aniListUnmarkConfirmation.value)
         coVerify(exactly = 1) {
             repository.removeFromHistoryBatch(
-                PARENT,
+                "tt0903747",
                 null,
-                listOf(Triple(1, 1, "kitsu:7442:1"), Triple(1, 2, "kitsu:7442:2"))
+                listOf(Triple(1, 1, "mal:16498:1"), Triple(1, 2, "mal:16498:2"))
             )
         }
         coVerify(exactly = 1) { repository.removeFromHistoryBatch(any(), any(), any()) }
@@ -164,7 +165,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
 
     @Test
     fun `cancelling a series unmark writes nothing and the series stays watched`() {
-        val (viewModel, repository) = viewModel()
+        val (viewModel, repository) = imdbSeriesViewModel()
 
         viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
         viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkCancelled)
@@ -181,7 +182,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
     @Test
     fun `a series that is no longer watched when confirmed is left alone`() {
         val progress = MutableStateFlow(emptyMap<Pair<Int, Int>, WatchProgress>())
-        val (viewModel, repository) = viewModel(progress = progress)
+        val (viewModel, repository) = imdbSeriesViewModel(progress = progress)
         viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
 
         progress.value = emptyMap()
@@ -192,7 +193,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
 
     @Test
     fun `an episode id that names the AniList entry holds the series unmark too`() {
-        val (viewModel, repository) = viewModel(parent = "tt0903747", videoId = { "mal:16498:$it" })
+        val (viewModel, repository) = imdbSeriesViewModel()
 
         viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
 
@@ -217,46 +218,35 @@ class MetaDetailsViewModelAniListUnmarkTest {
     }
 
     @Test
-    fun `unmarking a watched AniList movie waits, and Confirm removes it once`() {
-        val (viewModel, repository) = movieViewModel()
+    fun `a movie without a bookmark marks and unmarks at once`() {
+        val (watchedViewModel, watchedRepository) = movieViewModel(parent = "tt0245429")
+        watchedViewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        assertNull(watchedViewModel.aniListUnmarkConfirmation.value)
+        coVerify(exactly = 1) { watchedRepository.removeFromHistory("tt0245429", null, null, null) }
 
-        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
-
-        assertEquals(AniListUnmarkRequest.Title("Film", removesEntry = true), viewModel.aniListUnmarkConfirmation.value)
-        repository.verifyNothingWritten()
-
-        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed)
-        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed)
-
-        assertNull(viewModel.aniListUnmarkConfirmation.value)
-        coVerify(exactly = 1) { repository.removeFromHistory(PARENT, null, null, null) }
-        coVerify(exactly = 1) { repository.removeFromHistory(any(), any(), any(), any()) }
-    }
-
-    @Test
-    fun `cancelling a movie unmark writes nothing and the movie stays watched`() {
-        val (viewModel, repository) = movieViewModel()
-
-        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
-        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkCancelled)
-
-        assertNull(viewModel.aniListUnmarkConfirmation.value)
-        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
-        assertEquals(AniListUnmarkRequest.Title("Film", removesEntry = true), viewModel.aniListUnmarkConfirmation.value)
-        repository.verifyNothingWritten()
-    }
-
-    @Test
-    fun `a movie AniList does not own unmarks at once, and an unwatched AniList movie marks at once`() {
-        val (imdbViewModel, imdbRepository) = movieViewModel(parent = "tt0245429")
-        imdbViewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
-        assertNull(imdbViewModel.aniListUnmarkConfirmation.value)
-        coVerify(exactly = 1) { imdbRepository.removeFromHistory("tt0245429", null, null, null) }
-
-        val (unwatchedViewModel, unwatchedRepository) = movieViewModel(watched = false)
+        val (unwatchedViewModel, unwatchedRepository) = movieViewModel(parent = "tt0245429", watched = false)
         unwatchedViewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
         assertNull(unwatchedViewModel.aniListUnmarkConfirmation.value)
-        coVerify(exactly = 1) { unwatchedRepository.markAsCompleted(match { it.contentId == PARENT }, any<Boolean>()) }
+        coVerify(exactly = 1) {
+            unwatchedRepository.markAsCompleted(match { it.contentId == "tt0245429" }, any<Boolean>())
+        }
+    }
+
+    @Test
+    fun `with AniList disconnected, an anime series and movie unmark at once`() {
+        val (seriesViewModel, seriesRepository) = viewModel(account = AniListAuthState.Disconnected)
+        seriesViewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        coVerify(exactly = 1) {
+            seriesRepository.removeFromHistoryBatch(
+                PARENT,
+                null,
+                listOf(Triple(1, 3, "kitsu:7442:3"), Triple(1, 4, "kitsu:7442:4"))
+            )
+        }
+
+        val (movieViewModel, movieRepository) = movieViewModel(parent = PARENT, account = AniListAuthState.Disconnected)
+        movieViewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        coVerify(exactly = 1) { movieRepository.removeFromHistory(PARENT, null, null, null) }
     }
 
     private fun WatchProgressRepository.verifyNothingWritten() {
@@ -277,6 +267,24 @@ class MetaDetailsViewModelAniListUnmarkTest {
         bookmark.current.value = null
 
         assertNull(viewModel.bookmark.value)
+    }
+
+    @Test
+    fun `a title with a bookmark has no watched button, also while its state loads`() {
+        val bookmark = FakeBookmark(initial = null, offered = true)
+        val (viewModel, _) = viewModel(bookmark)
+        val series = viewModel.uiState.value.meta!!
+        val movie = meta(PARENT).copy(type = ContentType.MOVIE, videos = emptyList())
+
+        assertNull(viewModel.bookmark.value)
+        assertFalse(showsWatchedButton(series, viewModel.bookmarkOffered.value))
+        assertFalse(showsWatchedButton(movie, viewModel.bookmarkOffered.value))
+
+        // AniList is disconnected.
+        bookmark.isOffered.value = false
+
+        assertTrue(showsWatchedButton(series, viewModel.bookmarkOffered.value))
+        assertTrue(showsWatchedButton(movie, viewModel.bookmarkOffered.value))
     }
 
     @Test
@@ -301,12 +309,14 @@ class MetaDetailsViewModelAniListUnmarkTest {
         assertEquals(emptyList<Triple<String, CardListStatus, Boolean>>(), bookmark.picks)
     }
 
-    private class FakeBookmark(initial: BookmarkState?) : AniListBookmark {
+    private class FakeBookmark(initial: BookmarkState?, offered: Boolean = initial != null) : AniListBookmark {
+        val isOffered = MutableStateFlow(offered)
         val current = MutableStateFlow(initial)
         val asked = mutableListOf<String>()
         val picks = mutableListOf<Triple<String, CardListStatus, Boolean>>()
         val removals = mutableListOf<String>()
 
+        override fun offered(contentId: String) = isOffered
         override fun state(contentId: String) = current.also { asked += contentId }
         override fun setStatus(contentId: String, status: CardListStatus, isMovie: Boolean) {
             picks += Triple(contentId, status, isMovie)
@@ -316,17 +326,24 @@ class MetaDetailsViewModelAniListUnmarkTest {
         }
     }
 
+    /** A series without a bookmark whose episodes AniList tracks. */
+    private fun imdbSeriesViewModel(
+        episodes: List<Int> = listOf(3, 4),
+        progress: MutableStateFlow<Map<Pair<Int, Int>, WatchProgress>> = MutableStateFlow(emptyMap())
+    ) = viewModel(parent = "tt0903747", episodes = episodes, videoId = { "mal:16498:$it" }, progress = progress)
+
     private fun viewModel(
         bookmark: AniListBookmark = FakeBookmark(null),
         parent: String = PARENT,
         episodes: List<Int> = listOf(3, 4),
         videoId: (Int) -> String = { "kitsu:7442:$it" },
-        progress: MutableStateFlow<Map<Pair<Int, Int>, WatchProgress>> = MutableStateFlow(emptyMap())
+        progress: MutableStateFlow<Map<Pair<Int, Int>, WatchProgress>> = MutableStateFlow(emptyMap()),
+        account: AniListAuthState = connected
     ): Pair<MetaDetailsViewModel, WatchProgressRepository> {
         val repository = mockk<WatchProgressRepository>(relaxed = true)
         every { repository.getAllEpisodeProgress(any()) } returns progress
         every { repository.isWatchedByVideoId(any(), any()) } returns null
-        val viewModel = buildViewModel(repository, bookmark, parent, "series")
+        val viewModel = buildViewModel(repository, bookmark, parent, "series", account)
         viewModel.showMetaForTest(
             meta(parent).copy(videos = episodes.map { video(it).copy(id = videoId(it)) })
         )
@@ -338,12 +355,13 @@ class MetaDetailsViewModelAniListUnmarkTest {
 
     private fun movieViewModel(
         parent: String = PARENT,
-        watched: Boolean = true
+        watched: Boolean = true,
+        account: AniListAuthState = connected
     ): Pair<MetaDetailsViewModel, WatchProgressRepository> {
         val repository = mockk<WatchProgressRepository>(relaxed = true)
         every { repository.isWatched(any(), any(), any(), any()) } returns MutableStateFlow(watched)
         every { repository.getProgress(any()) } returns MutableStateFlow(null)
-        val viewModel = buildViewModel(repository, FakeBookmark(null), parent, "movie")
+        val viewModel = buildViewModel(repository, FakeBookmark(null), parent, "movie", account)
         viewModel.showMetaForTest(
             meta(parent).copy(type = ContentType.MOVIE, name = "Film", videos = emptyList())
         )
@@ -354,7 +372,8 @@ class MetaDetailsViewModelAniListUnmarkTest {
         repository: WatchProgressRepository,
         bookmark: AniListBookmark,
         parent: String,
-        itemType: String
+        itemType: String,
+        account: AniListAuthState
     ): MetaDetailsViewModel {
         val profileManager = mockk<ProfileManager>(relaxed = true)
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
@@ -387,14 +406,13 @@ class MetaDetailsViewModelAniListUnmarkTest {
             profileManager = profileManager,
             metaDetailsSessionState = mockk(relaxed = true),
             watchedSeriesStateHolder = watchedSeriesStateHolder,
-            aniListOwnership = RuleOwnership(),
+            aniListOwnership = RuleOwnership(account),
             aniListBookmark = bookmark,
             savedStateHandle = SavedStateHandle(mapOf("itemId" to parent, "itemType" to itemType))
         )
     }
 
-    private class RuleOwnership : AniListOwnership {
-        private val state = AniListAuthState.Connected(42, "neo", 2_000_000_000_000L)
+    private class RuleOwnership(private val state: AniListAuthState) : AniListOwnership {
         override fun ownsWrite(media: TrackingMediaReference) = isAniListOwned(media.ids, state)
         override val readRoutingActive: StateFlow<Boolean> = MutableStateFlow(false)
         override fun isAniListContentId(contentId: String?) = error("unused")
@@ -449,5 +467,6 @@ class MetaDetailsViewModelAniListUnmarkTest {
 
     private companion object {
         const val PARENT = "mal:16498"
+        val connected = AniListAuthState.Connected(42, "neo", 2_000_000_000_000L)
     }
 }
