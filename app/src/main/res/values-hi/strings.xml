@@ -42,8 +42,6 @@
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">देखना जारी रखें</string>
     <string name="cw_upcoming">आने वाला</string>
-    <string name="cw_next_up">अगला</string>
-    <string name="cw_next_up_short">अगला</string>
     <string name="cw_new_episode">नया एपिसोड</string>
     <string name="cw_new_episode_short">नया</string>
     <string name="cw_resume">जारी रखें</string>
@@ -68,9 +66,6 @@
     </plurals>
     <string name="cw_action_go_to_details">विवरण देखें</string>
     <string name="cw_action_start_from_beginning">शुरुआत से चलाएँ</string>
-    <string name="cw_action_remove">हटाएँ</string>
-    <string name="cw_dialog_subtitle">इस आइटम के साथ क्या करना है चुनें।</string>
-    <string name="home_poster_dialog_subtitle">टाइटल एक्शन</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">%1$s से</string>

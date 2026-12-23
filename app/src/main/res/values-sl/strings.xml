@@ -134,7 +134,6 @@
 	<!-- ContinueWatchingSection -->
     <string name="continue_watching">Nadaljuj z gledanjem</string>
     <string name="cw_upcoming">Prihajajoče</string>
-    <string name="cw_next_up">Naslednje na vrsti</string>
 	<string name="cw_new_episode">Nova epizoda</string>
     <string name="cw_new_season">Nova sezona</string>												  
 	<string name="cw_resume">Nadaljuj</string>
@@ -153,9 +152,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Pojdi na podrobnosti</string>
     <string name="cw_action_start_from_beginning">Začni od začetka</string>											   
-	<string name="cw_action_remove">Odstrani</string>											   
-    <string name="cw_dialog_subtitle">Izberite, kaj želite storiti s tem elementom.</string>
-	<string name="home_poster_dialog_subtitle">Dejanja naslova</string>																 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">od %1$s</string>
     <string name="action_see_all">Prikaži vse</string>

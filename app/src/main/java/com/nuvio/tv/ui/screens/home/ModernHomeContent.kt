@@ -6,6 +6,8 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.runtime.withFrameNanos
+import android.os.SystemClock
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -131,6 +133,8 @@ fun ModernHomeContent(
     onItemFocus: (MetaPreview) -> Unit = {},
     detailStatusFor: (String) -> DetailReleaseStatus?,
     onPreloadAdjacentItem: (MetaPreview) -> Unit = {},
+    heroMetaExtras: State<Map<String, HeroMetaExtras>> = NoHeroMetaExtras,
+    onHeroFocus: (ModernPayload) -> Unit = {},
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     onFocusedRowKeyChanged: (String?) -> Unit = {},
     scrollToTopTrigger: Int = 0,
@@ -228,6 +232,7 @@ fun ModernHomeContent(
     val pendingRowFocusNonce = remember { mutableIntStateOf(0) }
     val restoredFromSavedState = remember { mutableStateOf(false) }
     val optionsItem = remember { mutableStateOf<ContinueWatchingItem?>(null) }
+    val removedCard = remember { mutableStateOf<RemovedCard?>(null) }
     val lastFocusedContinueWatchingIndex = remember { mutableIntStateOf(-1) }
     val lastHeroNavigationAtMs = remember { mutableLongStateOf(0L) }
     val heroFocusSettleDelayMs = remember { mutableLongStateOf(MODERN_HERO_FOCUS_DEBOUNCE_MS) }
@@ -677,12 +682,25 @@ fun ModernHomeContent(
                 }
             }
 
-            val resolvedHeroState = remember(activeCarouselItemState, detailStatusFor) {
+            val latestOnHeroFocus = rememberUpdatedState(onHeroFocus)
+            LaunchedEffect(activeCarouselItemState) {
+                snapshotFlow { activeCarouselItemState.value?.payload }
+                    .collect { payload -> payload?.let { latestOnHeroFocus.value(it) } }
+            }
+
+            val liveHeroSceneState = remember(
+                activeCarouselItemState,
+                fullScreenBackdrop,
+                heroMetaExtras,
+                detailStatusFor
+            ) {
                 derivedStateOf {
                     val activeCarouselItem = activeCarouselItemState.value
-                    val resolvedHero = activeCarouselItem?.let { item ->
-                        item.heroPreviewWithStatus(item.metaPreview?.let { detailStatusFor(it.id) })
-                    }
+                    val payload = activeCarouselItem?.payload
+                    val extras = payload?.let { heroMetaExtras.value[it.heroExtrasKey] }
+                    val resolvedHero = activeCarouselItem
+                        ?.heroPreviewWithStatus(detailStatusFor(activeCarouselItem.payload.heroExtrasKey))
+                        ?.withExtras(extras)
 
                     val activeRowKeyVal = activeRowKey.value
                     val activeRow = activeRowKeyVal?.let { rowByKey[it] }
@@ -697,23 +715,19 @@ fun ModernHomeContent(
                         activeRowFallbackBackdrop
                     )
 
-                    // The row has not resolved an active item yet: hold the previous stable scene.
-                    Triple(heroBackdrop, resolvedHero, activeCarouselItem == null)
-                }
-            }
-
-            val liveHeroSceneState = remember(activeCarouselItemState, resolvedHeroState, fullScreenBackdrop) {
-                derivedStateOf {
-                    val (heroBackdrop, resolvedHero, rowPending) = resolvedHeroState.value
+                    val coverOnly = payload is ModernPayload.CollectionFolder && resolvedHero?.backdrop.isNullOrBlank()
                     ModernHeroSceneState(
                         heroBackdrop = heroBackdrop,
-                        preview = if (rowPending) null else resolvedHero,
-                        enrichmentActive = rowPending,
+                        heroBackdropIsCover = coverOnly,
+                        // The row has not resolved an active item yet: hold the previous stable scene.
+                        preview = resolvedHero,
+                        enrichmentActive = activeCarouselItem == null,
                         fullScreenBackdrop = fullScreenBackdrop,
-                        previewFinal = activeCarouselItemState.value?.payload is ModernPayload.CollectionFolder
+                        previewFinal = payload is ModernPayload.CollectionFolder
                     )
                 }
             }
+
             val stableHeroRef = remember { arrayOfNulls<ModernHeroSceneState>(1) }
             val latestLiveHeroSceneState = rememberUpdatedState(liveHeroSceneState)
 
@@ -747,7 +761,7 @@ fun ModernHomeContent(
             val localDensity = LocalDensity.current
             val rowsViewportHeightFraction = if (useLandscapePosters) 0.49f else 0.52f
             val rowsViewportHeight = remember(screenHeight, rowsViewportHeightFraction) { screenHeight * rowsViewportHeightFraction }
-            val rowTitleLineHeight = MaterialTheme.typography.titleMedium.lineHeight
+            val rowTitleLineHeight = MaterialTheme.typography.headlineMedium.lineHeight
             val rowTitleHeight = remember(rowTitleLineHeight, localDensity) {
                 with(localDensity) {
                     runCatching { rowTitleLineHeight.toDp() }
@@ -923,24 +937,54 @@ fun ModernHomeContent(
             )
     }
 
+    // Undo returns the card to its row; put the focus back on it.
+    LaunchedEffect(carouselRows, removedCard.value) {
+        val removed = removedCard.value ?: return@LaunchedEffect
+        if (SystemClock.uptimeMillis() - removed.atMs > REMOVED_CARD_FOCUS_WINDOW_MS) {
+            removedCard.value = null
+            return@LaunchedEffect
+        }
+        val currentIndex = carouselRows.list.firstOrNull { it.key == removed.rowKey }
+            ?.indexOfContinueWatching(removed.contentId) ?: -1
+        if (currentIndex < 0) {
+            removedCard.value = removed.copy(gone = true)
+        } else if (removed.gone) {
+            repeat(2) { withFrameNanos { } }
+            pendingRowFocusKey.value = removed.rowKey
+            pendingRowFocusIndex.value = currentIndex
+            pendingRowFocusNonce.intValue++
+            removedCard.value = null
+        }
+    }
+
     val selectedOptionsItem = optionsItem.value
     if (selectedOptionsItem != null) {
         ContinueWatchingOptionsDialog(
             item = selectedOptionsItem,
             onDismiss = { optionsItem.value = null },
             onRemove = {
-                val targetIndex = if (uiState.continueWatchingItems.size <= 1) null
-                else (lastFocusedContinueWatchingIndex.intValue).coerceAtMost(uiState.continueWatchingItems.size - 2).coerceAtLeast(0)
-                pendingRowFocusKey.value = if (targetIndex != null) "continue_watching" else null
-                pendingRowFocusIndex.value = targetIndex
-                pendingRowFocusNonce.intValue++
-                onRemoveContinueWatching(
-                    selectedOptionsItem.contentId(),
-                    selectedOptionsItem.season(),
-                    selectedOptionsItem.episode(),
-                    selectedOptionsItem is ContinueWatchingItem.NextUp
-                )
+                val contentId = selectedOptionsItem.contentId()
+                val row = carouselRows.list.firstOrNull { it.indexOfContinueWatching(contentId) >= 0 }
+                val index = row?.indexOfContinueWatching(contentId) ?: -1
+                val neighbor = if (row != null && index < row.items.list.lastIndex) index + 1 else index - 1
                 optionsItem.value = null
+                backScrollScope.launch {
+                    // A card takes the focus with it when it leaves, and the system then hands it to
+                    // the row below. Step to the next card first.
+                    if (row != null && neighbor >= 0) {
+                        pendingRowFocusKey.value = row.key
+                        pendingRowFocusIndex.value = neighbor
+                        pendingRowFocusNonce.intValue++
+                        repeat(3) { withFrameNanos { } }
+                    }
+                    if (row != null) removedCard.value = RemovedCard(contentId, row.key)
+                    onRemoveContinueWatching(
+                        contentId,
+                        selectedOptionsItem.season(),
+                        selectedOptionsItem.episode(),
+                        selectedOptionsItem is ContinueWatchingItem.NextUp
+                    )
+                }
             },
             onDetails = {
                 onNavigateToDetail(selectedOptionsItem.contentId(), selectedOptionsItem.contentType(), "")
@@ -967,6 +1011,21 @@ fun ModernHomeContent(
         )
     }
 }
+
+/** Longer than the Undo notice, short enough that a new episode does not pull focus later. */
+private const val REMOVED_CARD_FOCUS_WINDOW_MS = 10_000L
+
+private data class RemovedCard(
+    val contentId: String,
+    val rowKey: String,
+    val gone: Boolean = false,
+    val atMs: Long = SystemClock.uptimeMillis()
+)
+
+private fun HeroCarouselRow.indexOfContinueWatching(contentId: String): Int = items.list.indexOfFirst {
+    (it.payload as? ModernPayload.ContinueWatching)?.item?.contentId() == contentId
+}
+
 @Composable
 private fun ModernHeroSection(
     heroSceneState: () -> ModernHeroSceneState,

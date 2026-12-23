@@ -205,6 +205,14 @@ class AniListTrackingProgressProvider(
         }
     }
 
+    override fun optimisticRestorePoint(contentId: String): () -> Unit {
+        val key = keyOf(contentId) ?: return {}
+        val before = optimistic.value[key]
+        return {
+            optimistic.update { overrides -> if (before == null) overrides - key else overrides + (key to before) }
+        }
+    }
+
     override fun clearOptimistic() {
         optimistic.value = emptyMap()
     }

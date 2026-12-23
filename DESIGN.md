@@ -131,6 +131,7 @@ Near-black neutrals with one themed accent; semantic colors are reserved for sta
 
 ### Hierarchy
 - **Display** (700, 48/56, -0.5px): hero titles.
+- **Display compact** (700, 36/44): hero titles on Home, which share the screen with rows.
 - **Headline** (600, 28/36): screen titles.
 - **Section title** (600, 24/32): catalog row headers.
 - **Card title** (500, 16/24): cards and nav.

@@ -132,8 +132,6 @@
     
     <string name="continue_watching">Продължи гледането</string>
     <string name="cw_upcoming">Предстоящи</string>
-    <string name="cw_next_up">Следващо</string>
-    <string name="cw_next_up_short">Следващ</string>
     <string name="cw_new_episode">Нов епизод</string>
     <string name="cw_new_episode_short">Ново</string>
     <string name="cw_new_season">Нов сезон</string>
@@ -159,9 +157,6 @@
         </plurals>
     <string name="cw_action_go_to_details">Към подробностите</string>
     <string name="cw_action_start_from_beginning">Започнете отначало</string>
-    <string name="cw_action_remove">Премахване</string>
-    <string name="cw_dialog_subtitle">Изберете какво искате да направите с този елемент.</string>
-    <string name="home_poster_dialog_subtitle">Действия със заглавието</string>
     
     <string name="catalog_from_addon">от %1$s</string>
     <string name="action_see_all">Вижте всички</string>

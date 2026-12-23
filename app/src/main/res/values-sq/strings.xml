@@ -129,8 +129,6 @@
     <string name="error_stream_tried_issues">Shtesat e transmetimit të provuara: %1$s. Transmetimet nuk mundën të ngarkoheshin për id=%2$s (lloji=%3$s). Probleme: %4$s.</string>
     <string name="continue_watching">Vazhdo shikimin</string>
     <string name="cw_upcoming">Së shpejti</string>
-    <string name="cw_next_up">Në vazhdim</string>
-    <string name="cw_next_up_short">Tjetra</string>
     <string name="cw_new_episode">Episod i ri</string>
     <string name="cw_new_episode_short">E re</string>
     <string name="cw_new_season">Sezon i ri</string>
@@ -156,9 +154,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Shko te detajet</string>
     <string name="cw_action_start_from_beginning">Fillo nga fillimi</string>
-    <string name="cw_action_remove">Hiq</string>
-    <string name="cw_dialog_subtitle">Zgjidh çfarë dëshiron të bësh me këtë artikull.</string>
-    <string name="home_poster_dialog_subtitle">Veprimet e titullit</string>
     <string name="catalog_from_addon">nga %1$s</string>
     <string name="action_see_all">Shfaq të gjitha</string>
     <string name="action_load_more">Ngarko më shumë</string>

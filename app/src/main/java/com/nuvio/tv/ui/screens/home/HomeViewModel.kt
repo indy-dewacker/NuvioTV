@@ -205,6 +205,13 @@ class HomeViewModel @Inject constructor(
     /** In-memory cache of enriched InProgress items per contentId+episode key. */
     internal val cwEnrichedInProgressOverlay = ConcurrentHashMap<String, ContinueWatchingItem.InProgress>()
     /** Bumped to force the CW pipeline to re-run (e.g. after cache clear). */
+    /** What prefetched metadata adds to the hero, by item id. */
+    internal val heroMetaExtras =
+        kotlinx.coroutines.flow.MutableStateFlow<Map<String, HeroMetaExtras>>(emptyMap())
+    /** The last removed Continue Watching card while it can be put back, and the call that does so. */
+    internal val removedFromContinueWatching =
+        kotlinx.coroutines.flow.MutableStateFlow<RemovedFromContinueWatching?>(null)
+    internal var continueWatchingRestore: (suspend () -> Unit)? = null
     internal val cwPipelineRefreshTrigger = kotlinx.coroutines.flow.MutableStateFlow(0)
     internal val libraryPremiereRecompute = kotlinx.coroutines.flow.MutableStateFlow(0)
     internal val libraryPremiereEnrichment = ConcurrentHashMap<String, com.nuvio.tv.data.local.CachedPremiereEnrichment>()
@@ -580,6 +587,25 @@ class HomeViewModel @Inject constructor(
         }
         loadContinueWatchingPipeline()
     }
+
+    internal var heroFocusJob: Job? = null
+    private val longPressHintShown = MutableStateFlow(false)
+
+    /** At most once for each start of the app. */
+    internal fun longPressHintDue() =
+        combine(layoutPreferenceDataStore.homeLongPressHintDue, longPressHintShown) { due, shown -> due && !shown }
+
+    internal fun onLongPressHintShown() {
+        if (longPressHintShown.value) return
+        longPressHintShown.value = true
+        viewModelScope.launch { layoutPreferenceDataStore.addHomeLongPressHintShown() }
+    }
+
+    internal fun onCardMenuUsed() {
+        viewModelScope.launch { layoutPreferenceDataStore.setHomeCardMenuUsed() }
+    }
+
+    internal fun onHeroFocus(payload: ModernPayload) = onHeroFocusPipeline(payload)
 
     private fun removeContinueWatching(
         contentId: String,

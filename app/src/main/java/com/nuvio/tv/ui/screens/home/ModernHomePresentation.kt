@@ -38,6 +38,7 @@ internal fun buildModernHomePresentation(
     val strUpcoming = localizedContext.getString(R.string.cw_upcoming)
     val strTypeMovie = localizedContext.getString(R.string.type_movie)
     val strTypeSeries = localizedContext.getString(R.string.type_series)
+    val ongoingYearTemplate = localizedContext.getString(R.string.year_range_ongoing)
 
     val rows = buildList {
         val activeCatalogKeys = LinkedHashSet<String>()
@@ -187,6 +188,7 @@ internal fun buildModernHomePresentation(
                                         strTypeMovie = strTypeMovie,
                                         strTypeSeries = strTypeSeries,
                                         showFullReleaseDate = input.showFullReleaseDate,
+                                        ongoingYearTemplate = ongoingYearTemplate,
                                         previousCachedItem = cachedItem?.carouselItem
                                     ).copy(key = row.stableItemKey(item, occurrence))
                                     rowItemCache[cacheKey] = CachedCarouselItem(

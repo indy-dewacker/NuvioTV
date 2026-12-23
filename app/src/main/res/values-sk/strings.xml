@@ -133,7 +133,6 @@
 
     <string name="continue_watching">Pokračovať v sledovaní</string>
     <string name="cw_upcoming">Čoskoro</string>
-    <string name="cw_next_up">Ďalšia epizóda</string>
     <string name="cw_new_episode">Nová epizóda</string>
     <string name="cw_new_season">Nová séria</string>
     <string name="cw_resume">Pokračovať</string>
@@ -152,11 +151,7 @@
     </plurals>
     <string name="cw_action_go_to_details">Prejsť na detaily</string>
     <string name="cw_action_start_from_beginning">Začať od začiatku</string>
-    <string name="cw_action_remove">Odobrať</string>
-    <string name="cw_dialog_subtitle">Vyberte, čo chcete s touto položkou urobiť.</string>
-    <string name="home_poster_dialog_subtitle">Možnosti titulu</string>
 
-    <string name="cw_next_up_short">Ďalšie</string>
     <string name="cw_new_episode_short">Nové</string>
     <string name="cw_airs_date_short">%1$s</string>
     <string name="cw_airs_today_short">Dnes</string>

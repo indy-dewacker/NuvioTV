@@ -1,9 +1,11 @@
 package com.nuvio.tv.ui.theme
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -11,26 +13,26 @@ import androidx.tv.material3.Typography
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppFont
 
-val DMSansFamily = FontFamily(
-    Font(R.font.dm_sans_variable, FontWeight.Normal),
-    Font(R.font.dm_sans_variable, FontWeight.Medium),
-    Font(R.font.dm_sans_variable, FontWeight.SemiBold),
-    Font(R.font.dm_sans_variable, FontWeight.Bold)
+/**
+ * One variable font file as a family. The weight axis has to be set for each weight: without it every
+ * weight draws the file's regular outlines. Android 7 cannot set axes and keeps the regular ones.
+ */
+@OptIn(ExperimentalTextApi::class)
+private fun variableFontFamily(resId: Int) = FontFamily(
+    listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold).map { weight ->
+        Font(
+            resId = resId,
+            weight = weight,
+            variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight))
+        )
+    }
 )
 
-val InterFamily = FontFamily(
-    Font(R.font.inter_variable, FontWeight.Normal),
-    Font(R.font.inter_variable, FontWeight.Medium),
-    Font(R.font.inter_variable, FontWeight.SemiBold),
-    Font(R.font.inter_variable, FontWeight.Bold)
-)
+val DMSansFamily = variableFontFamily(R.font.dm_sans_variable)
 
-val OpenSansFamily = FontFamily(
-    Font(R.font.opensans_variable, FontWeight.Normal),
-    Font(R.font.opensans_variable, FontWeight.Medium),
-    Font(R.font.opensans_variable, FontWeight.SemiBold),
-    Font(R.font.opensans_variable, FontWeight.Bold)
-)
+val InterFamily = variableFontFamily(R.font.inter_variable)
+
+val OpenSansFamily = variableFontFamily(R.font.opensans_variable)
 
 fun getFontFamily(appFont: AppFont): FontFamily = when (appFont) {
     AppFont.INTER -> InterFamily

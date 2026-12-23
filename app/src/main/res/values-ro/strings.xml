@@ -134,8 +134,6 @@
 
     <string name="continue_watching">Continuă vizionarea</string>
     <string name="cw_upcoming">În curând</string>
-    <string name="cw_next_up">Urmează</string>
-    <string name="cw_next_up_short">Urm.</string>
     <string name="cw_new_episode">Episod nou</string>
     <string name="cw_new_episode_short">Nou</string>
     <string name="cw_new_season">Sezon nou</string>
@@ -163,9 +161,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Mergi la detalii</string>
     <string name="cw_action_start_from_beginning">Începe de la început</string>
-    <string name="cw_action_remove">Elimină</string>
-    <string name="cw_dialog_subtitle">Alege ce vrei să faci cu acest titlu.</string>
-    <string name="home_poster_dialog_subtitle">Acțiuni titlu</string>
 
     <string name="catalog_from_addon">de la %1$s</string>
     <string name="action_see_all">Vezi tot</string>

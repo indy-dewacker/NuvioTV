@@ -2040,7 +2040,7 @@ function isCollectionDisabled(ci) {
 }
 
 function addCollection() {
-  collections.push({ id: generateId(), title: i18n.newCollection, backdropImageUrl: null, pinToTop: false, focusGlowEnabled: true, viewMode: 'TABBED_GRID', showAllTab: true, folders: [] });
+  collections.push({ id: generateId(), title: i18n.newCollection, backdropImageUrl: null, pinToTop: false, focusGlowEnabled: false, viewMode: 'TABBED_GRID', showAllTab: true, folders: [] });
   expandedCollection = collections.length - 1;
   expandedFolder = null;
   renderCollections();
@@ -2326,7 +2326,7 @@ function renderCollections() {
         '<div class="col-setting-row">' +
           '<span class="toggle-label">' + i18n.focusGlow + '</span>' +
           '<label class="toggle-switch" onclick="event.stopPropagation()">' +
-            '<input type="checkbox"' + (col.focusGlowEnabled !== false ? ' checked' : '') + ' onchange="updateCollectionFocusGlow(' + ci + ',this.checked)">' +
+            '<input type="checkbox"' + (col.focusGlowEnabled === true ? ' checked' : '') + ' onchange="updateCollectionFocusGlow(' + ci + ',this.checked)">' +
             '<span class="toggle-track"></span>' +
             '<span class="toggle-thumb"></span>' +
           '</label>' +

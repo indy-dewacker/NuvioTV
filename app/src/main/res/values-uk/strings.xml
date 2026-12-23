@@ -134,8 +134,6 @@
 
     <string name="continue_watching">Продовжити перегляд</string>
     <string name="cw_upcoming">Незабаром</string>
-    <string name="cw_next_up">Далі</string>
-    <string name="cw_next_up_short">Далі</string>
     <string name="cw_new_episode">Новий епізод</string>
     <string name="cw_new_episode_short">Новий</string>
     <string name="cw_new_season">Новий сезон</string>
@@ -165,9 +163,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Перейти до деталей</string>
     <string name="cw_action_start_from_beginning">Почати спочатку</string>
-    <string name="cw_action_remove">Видалити</string>
-    <string name="cw_dialog_subtitle">Оберіть дію для цього елемента.</string>
-    <string name="home_poster_dialog_subtitle">Дії з тайтлом</string>
 
     <string name="catalog_from_addon">від %1$s</string>
     <string name="action_see_all">Показати всі</string>

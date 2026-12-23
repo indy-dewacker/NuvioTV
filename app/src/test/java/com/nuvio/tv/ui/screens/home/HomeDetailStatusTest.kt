@@ -9,8 +9,10 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
+import com.nuvio.tv.ui.util.asStable
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -107,13 +109,73 @@ class HomeDetailStatusTest {
         verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any(), any()) }
     }
 
+    @Test
+    fun `catalog title focused at startup gets status and extras from one fetch`() = runBlocking {
+        val repository = repository(flowOf(NetworkResult.Success(metaWithExtras())))
+        val viewModel = newViewModel(repository, startupGrace = true)
+        val card = catalogCard()
+
+        viewModel.onHeroFocus(card.payload)
+        viewModel.onItemFocus(item())
+        val extras = withTimeout(5_000) { viewModel.heroMetaExtras.first { it[ID]?.malScore != null } }
+            .getValue(card.payload.heroExtrasKey)
+
+        val hero = card.heroPreviewWithStatus(viewModel.detailStatuses.value[ID]).withExtras(extras)
+        assertEquals("Not yet aired", hero.statusText)
+        assertEquals(8.2, hero.malScore!!, 0.0)
+        assertEquals(listOf("Drama"), hero.genres.toList())
+        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any(), any()) }
+    }
+
+    @Test
+    fun `Continue Watching card focused at startup gets the extras from one fetch`() = runBlocking {
+        val repository = repository(flowOf(NetworkResult.Success(metaWithExtras())))
+        val viewModel = newViewModel(repository, startupGrace = true)
+        val card = continueWatchingCard()
+
+        viewModel.onHeroFocus(card.payload)
+        val extras = withTimeout(5_000) {
+            viewModel.heroMetaExtras.first { it[ID]?.malScore != null && it[ID]?.plannedEpisodes != null }
+        }.getValue(card.payload.heroExtrasKey)
+
+        val hero = card.heroPreview.withExtras(extras)
+        assertEquals(8.2, hero.malScore!!, 0.0)
+        assertEquals(listOf("Drama"), hero.genres.toList())
+        assertEquals(24, hero.plannedEpisodes)
+        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any(), any()) }
+    }
+
+    private fun metaWithExtras() = meta("Not yet aired").copy(malScore = 8.2, genres = listOf("Drama"))
+
+    private fun continueWatchingCard() = ModernCarouselItem(
+        key = "cw",
+        title = "Akira",
+        subtitle = null,
+        imageUrl = null,
+        heroPreview = HeroPreview(
+            title = "Akira", logo = null, description = null, contentTypeText = null, yearText = null,
+            genres = emptyList<String>().asStable(), poster = null, backdrop = null, imageUrl = null
+        ),
+        payload = ModernPayload.ContinueWatching(
+            ContinueWatchingItem.InProgress(
+                WatchProgress(
+                    contentId = ID, contentType = "series", name = "Akira", poster = null, backdrop = null, logo = null,
+                    videoId = "$ID:1:1", season = 1, episode = 1, episodeTitle = null, position = 1, duration = 10,
+                    lastWatched = 1
+                )
+            )
+        )
+    )
+
     private suspend fun HomeViewModel.awaitDetails() {
         withTimeout(5_000) { detailStatuses.first { ID in it } }
     }
 
     private fun HomeViewModel.carouselStatus() = item().displayStatus(detailStatuses.value[ID])
 
-    private fun HomeViewModel.modernStatus() = buildCatalogItem(
+    private fun HomeViewModel.modernStatus() = catalogCard().heroPreviewWithStatus(detailStatuses.value[ID]).statusText
+
+    private fun catalogCard() = buildCatalogItem(
         item = item(),
         row = CatalogRow(
             addonId = "addon",
@@ -126,7 +188,7 @@ class HomeDetailStatusTest {
         ),
         useLandscapePosters = false,
         occurrence = 0
-    ).heroPreviewWithStatus(detailStatuses.value[ID]).statusText
+    )
 
     private fun repository(result: Flow<NetworkResult<Meta>>) = mockk<MetaRepository>(relaxed = true) {
         every { getMetaFromAllAddons(any(), any(), any()) } returns result
@@ -180,7 +242,9 @@ class HomeDetailStatusTest {
                 every { getAllEpisodeProgress(any()) } returns flowOf(emptyMap())
                 every { observeWatchedMovieIds() } returns MutableStateFlow(emptySet())
             },
-            aniListBookmark = mockk(relaxed = true),
+            aniListBookmark = mockk(relaxed = true) {
+                every { plannedEpisodes(any()) } returns flowOf(24)
+            },
             metaRepository = metaRepository,
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),

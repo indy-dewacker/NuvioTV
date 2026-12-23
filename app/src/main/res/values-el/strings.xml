@@ -133,8 +133,6 @@
   <!-- ContinueWatchingSection -->
   <string name="continue_watching">Συνέχεια παρακολούθησης</string>
   <string name="cw_upcoming">Επόμενα</string>
-  <string name="cw_next_up">Επόμενο</string>
-  <string name="cw_next_up_short">Επόμενο</string>
   <string name="cw_new_episode">Νέο επεισόδιο</string>
   <string name="cw_new_episode_short">Νέο</string>
   <string name="cw_new_season">Νέα σεζόν</string>
@@ -168,9 +166,6 @@
   </plurals>
   <string name="cw_action_go_to_details">Μετάβαση σε λεπτομέρειες</string>
   <string name="cw_action_start_from_beginning">Έναρξη από την αρχή</string>
-  <string name="cw_action_remove">Αφαίρεση</string>
-  <string name="cw_dialog_subtitle">Επιλέξτε τι θέλετε να κάνετε με αυτό το στοιχείο.</string>
-  <string name="home_poster_dialog_subtitle">Ενέργειες τίτλου</string>
   <!-- CatalogRowSection -->
   <string name="catalog_from_addon">από %1$s</string>
   <string name="action_see_all">Προβολή όλων</string>

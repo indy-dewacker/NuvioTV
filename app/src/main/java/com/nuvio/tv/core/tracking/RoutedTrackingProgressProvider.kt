@@ -95,6 +95,9 @@ class RoutedTrackingProgressProvider(
         if (owns(contentId)) aniList.applyOptimisticRemoval(contentId, season, episode)
     }
 
+    override fun optimisticRestorePoint(contentId: String): () -> Unit =
+        if (owns(contentId)) aniList.optimisticRestorePoint(contentId) else ({})
+
     override fun clearOptimistic() = aniList.clearOptimistic()
 
     override fun retainsLocalProgress(contentId: String): Boolean =

@@ -21,6 +21,8 @@ import com.nuvio.tv.core.util.DetailReleaseStatus
 import com.nuvio.tv.core.util.displayStatus
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.episodeLabel
+import com.nuvio.tv.ui.components.hasPerSeasonId
 import com.nuvio.tv.ui.components.formatContinueWatchingProgressLabel
 import com.nuvio.tv.ui.util.StableList
 import com.nuvio.tv.ui.util.StableMap
@@ -48,6 +50,11 @@ data class HeroPreview(
     val logo: String?,
     val description: String?,
     val contentTypeText: String?,
+    /** Continue Watching only: the episode to play, on a line of its own. */
+    val episodeTitle: String? = null,
+    /** Set when the ID covers one season, so it counts up to [plannedEpisodes]. */
+    val episodeNumber: Int? = null,
+    val plannedEpisodes: Int? = null,
     val isSeries: Boolean = false,
     val yearText: String?,
     val runtimeText: String? = null,
@@ -57,6 +64,8 @@ data class HeroPreview(
     val countryText: String? = null,
     val languageText: String? = null,
     val genres: StableList<String>,
+    /** The MyAnimeList score its addon reports, on a scale of 10. */
+    val malScore: Double? = null,
     val poster: String?,
     val backdrop: String?,
     val imageUrl: String?,
@@ -162,6 +171,8 @@ data class ModernHomePresentationState(
 @Immutable
 internal data class ModernHeroSceneState(
     val heroBackdrop: String?,
+    /** A folder cover carries lettering and rounded corners, so the hero only takes its colors. */
+    val heroBackdropIsCover: Boolean = false,
     val preview: HeroPreview?,
     val enrichmentActive: Boolean,
     val fullScreenBackdrop: Boolean,
@@ -333,6 +344,7 @@ internal fun buildContinueWatchingItem(
     upcomingLabel: String,
     context: android.content.Context
 ): ModernCarouselItem {
+    val ongoingYearTemplate = context.getString(R.string.year_range_ongoing)
     val secondaryHighlightText = when (item) {
         is ContinueWatchingItem.InProgress -> {
             val progress = item.progress
@@ -358,10 +370,11 @@ internal fun buildContinueWatchingItem(
                 computeAirDateBadgeText(context, item.info.released, item.info.airDateLabel)
                     ?: context.getString(R.string.cw_upcoming)
             } else {
-                context.getString(R.string.cw_next_up)
+                // An aired next episode is what this row is for, so only exceptions get a label.
+                null
             }
         }
-    }.uppercase()
+    }?.uppercase()
 
     val heroPreview = when (item) {
         is ContinueWatchingItem.InProgress -> {
@@ -369,24 +382,25 @@ internal fun buildContinueWatchingItem(
             val s = item.progress.season
             val e = item.progress.episode
             val episodeCode = if (s != null && e != null) {
-                context.getString(R.string.season_episode_format, s, e)
+                episodeLabel(context, item.progress.contentId, s, e)
             } else {
                 null
             }
             val episodeTitle = item.progress.episodeTitle?.takeIf { it.isNotBlank() }?.localizeEpisodeTitle(context)
             val episodeLabel = when {
-                isSeries && episodeCode != null && episodeTitle != null -> "$episodeCode · $episodeTitle"
                 isSeries && episodeCode != null -> episodeCode
-                isSeries && episodeTitle != null -> episodeTitle
+                isSeries && episodeTitle != null -> null
                 else -> localizedContentType(context, item.progress.contentType)
             }
             HeroPreview(
                 title = item.progress.name,
                 logo = item.progress.logo,
-                description = item.episodeDescription ?: item.progress.episodeTitle?.localizeEpisodeTitle(context),
+                description = item.episodeDescription,
                 contentTypeText = episodeLabel,
+                episodeTitle = episodeTitle?.takeIf { isSeries },
+                episodeNumber = countedEpisode(item.progress.contentId, item.progress.season, item.progress.episode),
                 isSeries = isSeries,
-                yearText = extractYearOrRange(item.releaseInfo),
+                yearText = extractYearOrRange(item.releaseInfo, ongoingYearTemplate),
                 secondaryHighlightText = secondaryHighlightText,
                 genres = item.genres.asStable(),
                 poster = item.progress.poster,
@@ -399,22 +413,18 @@ internal fun buildContinueWatchingItem(
             )
         }
         is ContinueWatchingItem.NextUp -> {
-            val episodeCode = context.getString(
-                R.string.season_episode_format,
-                item.info.season,
-                item.info.episode
-            )
+            val episodeCode = episodeLabel(context, item.info.contentId, item.info.season, item.info.episode)
             val episodeTitle = item.info.episodeTitle?.takeIf { it.isNotBlank() }?.localizeEpisodeTitle(context)
-            val episodeLabel = if (episodeTitle != null) "$episodeCode · $episodeTitle" else episodeCode
             HeroPreview(
                 title = item.info.name,
                 logo = item.info.logo,
                 description = item.info.episodeDescription
-                    ?: item.info.episodeTitle?.localizeEpisodeTitle(context)
                     ?: item.info.airDateLabel?.let { airsDateTemplate.format(it) },
-                contentTypeText = episodeLabel,
+                contentTypeText = episodeCode,
+                episodeTitle = episodeTitle,
+                episodeNumber = countedEpisode(item.info.contentId, item.info.season, item.info.episode),
                 isSeries = true,
-                yearText = extractYearOrRange(item.info.releaseInfo),
+                yearText = extractYearOrRange(item.info.releaseInfo, ongoingYearTemplate),
                 secondaryHighlightText = secondaryHighlightText,
                 genres = item.info.genres.asStable(),
                 poster = item.info.poster,
@@ -464,17 +474,13 @@ internal fun buildContinueWatchingItem(
                 val ps = item.progress.season
                 val pe = item.progress.episode
                 if (ps != null && pe != null) {
-                    context.getString(R.string.season_episode_format, ps, pe)
+                    episodeLabel(context, item.progress.contentId, ps, pe)
                 } else {
                     item.progress.episodeTitle
                 }
             }
             is ContinueWatchingItem.NextUp -> {
-                val code = context.getString(
-                    R.string.season_episode_format,
-                    item.info.season,
-                    item.info.episode
-                )
+                val code = episodeLabel(context, item.info.contentId, item.info.season, item.info.episode)
                 if (item.info.hasAired) {
                     code
                 } else {
@@ -496,6 +502,7 @@ internal fun buildCatalogItem(
     strTypeMovie: String = "",
     strTypeSeries: String = "",
     showFullReleaseDate: Boolean = true,
+    ongoingYearTemplate: String = DEFAULT_ONGOING_YEAR_TEMPLATE,
     previousCachedItem: ModernCarouselItem? = null
 ): ModernCarouselItem {
     // Carry forward the frozen URLs from the previous cache entry so that
@@ -523,7 +530,7 @@ internal fun buildCatalogItem(
             else -> item.apiType.replaceFirstChar { ch -> ch.uppercase() }
         },
         isSeries = isSeriesType(item.apiType),
-        yearText = extractYearText(item.type, item.releaseInfo, item.released, showFullReleaseDate),
+        yearText = extractYearText(item.type, item.releaseInfo, item.released, showFullReleaseDate, ongoingYearTemplate),
         runtimeText = formatHeroRuntime(item.runtime),
         ageRatingText = item.ageRating,
         statusText = item.status,
@@ -561,22 +568,57 @@ internal fun buildCatalogItem(
     )
 }
 
+internal val NoHeroMetaExtras: androidx.compose.runtime.State<Map<String, HeroMetaExtras>> =
+    androidx.compose.runtime.mutableStateOf(emptyMap())
+
+/** What is only looked up once a card has focus, and then added to its hero. */
+@Immutable
+data class HeroMetaExtras(
+    val malScore: Double? = null,
+    val genres: List<String> = emptyList(),
+    val plannedEpisodes: Int? = null,
+    /** What a folder holds, for a hero that has no description. */
+    val summary: String? = null
+)
+
+/** Where [heroMetaExtras][HomeViewModel.heroMetaExtras] keeps what belongs to this card. */
+internal val ModernPayload.heroExtrasKey: String
+    get() = when (this) {
+        is ModernPayload.Catalog -> itemId
+        is ModernPayload.ContinueWatching -> item.contentId()
+        is ModernPayload.CollectionFolder -> focusKey
+    }
+
+/** Specials (season 0) are not part of the count, and other IDs number episodes across seasons. */
+private fun countedEpisode(contentId: String, season: Int?, episode: Int?): Int? =
+    episode?.takeIf { season != 0 && hasPerSeasonId(contentId) }
+
+/** The episode and the planned total, or null when the total is unknown or does not fit the episode. */
+internal fun HeroPreview.episodeOfTotal(): Pair<Int, Int>? {
+    val episode = episodeNumber ?: return null
+    val total = plannedEpisodes?.takeIf { it >= episode } ?: return null
+    return episode to total
+}
+
+internal fun HeroPreview.withExtras(extras: HeroMetaExtras?): HeroPreview =
+    if (extras == null) this else copy(
+        malScore = extras.malScore ?: malScore,
+        genres = genres.takeIf { it.isNotEmpty() } ?: extras.genres.take(3).asStable(),
+        plannedEpisodes = extras.plannedEpisodes ?: plannedEpisodes,
+        description = description?.takeIf { it.isNotBlank() } ?: extras.summary
+    )
+
 internal fun buildCollectionFolderItem(
     collection: Collection,
     folder: CollectionFolder,
     occurrence: Int = 0
 ): ModernCarouselItem {
-    val title = if (!folder.coverEmoji.isNullOrBlank()) {
-        "${folder.coverEmoji}  ${folder.title}"
-    } else {
-        folder.title
-    }
     // Cover image takes priority over emoji. Emoji is only used as fallback
     // when no cover image is available.
     // GIF URL is only used as an animated overlay on focus (when focusGifEnabled is true).
     // Don't use it as a static poster — it would still animate via Coil's GIF decoder.
     val imageUrl = firstNonBlank(folder.coverImageUrl, collection.backdropImageUrl)
-    val heroBackdrop = firstNonBlank(folder.heroBackdropUrl, folder.coverImageUrl, collection.backdropImageUrl)
+    val heroBackdrop = firstNonBlank(folder.heroBackdropUrl, collection.backdropImageUrl)
 
     return ModernCarouselItem(
         key = "collection_${collection.id}_${folder.id}_$occurrence",
@@ -584,7 +626,8 @@ internal fun buildCollectionFolderItem(
         subtitle = if (folder.hideTitle) null else collection.title,
         imageUrl = imageUrl,
         heroPreview = HeroPreview(
-            title = if (folder.hideTitle) "" else title,
+            // The card may leave its title to the lettering on its cover; the hero has none to rely on.
+            title = folder.title,
             logo = folder.titleLogoUrl,
             description = null,
             contentTypeText = null,
@@ -654,9 +697,17 @@ internal fun extractYear(releaseInfo: String?): String? {
     return YEAR_REGEX.find(releaseInfo)?.value
 }
 
-internal fun extractYearOrRange(releaseInfo: String?): String? {
-    if (releaseInfo.isNullOrBlank()) return null
-    return releaseInfo.trim()
+internal const val DEFAULT_ONGOING_YEAR_TEMPLATE = "%s–"
+private val OPEN_YEAR_RANGE = Regex("""(\d{4})\s*[-–]""")
+
+/** Addons send "2026-" for a title that still airs; [ongoingTemplate] closes that open range. */
+internal fun extractYearOrRange(
+    releaseInfo: String?,
+    ongoingTemplate: String = DEFAULT_ONGOING_YEAR_TEMPLATE
+): String? {
+    val text = releaseInfo?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val startYear = OPEN_YEAR_RANGE.matchEntire(text)?.groupValues?.get(1) ?: return text
+    return ongoingTemplate.format(startYear)
 }
 
 @Volatile
@@ -674,7 +725,13 @@ private val formattedReleaseDateCache = object : LinkedHashMap<String, String>(
     }
 }
 
-internal fun extractYearText(type: ContentType, releaseInfo: String?, released: String?, showFullDate: Boolean = true): String? {
+internal fun extractYearText(
+    type: ContentType,
+    releaseInfo: String?,
+    released: String?,
+    showFullDate: Boolean = true,
+    ongoingTemplate: String = DEFAULT_ONGOING_YEAR_TEMPLATE
+): String? {
     if (showFullDate && type == ContentType.MOVIE) {
         val rawReleased = released?.takeIf { it.isNotBlank() }
         if (rawReleased != null) {
@@ -721,7 +778,7 @@ internal fun extractYearText(type: ContentType, releaseInfo: String?, released: 
             if (full != null) return full
         }
     }
-    return extractYearOrRange(releaseInfo)
+    return extractYearOrRange(releaseInfo, ongoingTemplate)
 }
 
 internal fun ContinueWatchingItem.contentId(): String {

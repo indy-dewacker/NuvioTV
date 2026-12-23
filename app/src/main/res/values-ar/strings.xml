@@ -137,8 +137,6 @@
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">متابعة المشاهدة</string>
     <string name="cw_upcoming">يعرض قريبًا</string>
-    <string name="cw_next_up">التالي</string>
-    <string name="cw_next_up_short">التالي</string>
     <string name="cw_new_episode">حلقة جديدة</string>
     <string name="cw_new_episode_short">جديد</string>
     <string name="cw_new_season">موسم جديد</string>
@@ -181,9 +179,6 @@
     </plurals>
     <string name="cw_action_go_to_details">التفاصيل</string>
     <string name="cw_action_start_from_beginning">البدء من البداية</string>
-    <string name="cw_action_remove">إزالة</string>
-    <string name="cw_dialog_subtitle">اختر الإجراء المطلوب.</string>
-    <string name="home_poster_dialog_subtitle">خيارات العنوان</string>
 
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">من %1$s</string>

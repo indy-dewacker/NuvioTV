@@ -133,8 +133,6 @@
 
     <string name="continue_watching">Tiếp tục xem</string>
     <string name="cw_upcoming">Sắp phát sóng</string>
-    <string name="cw_next_up">Tiếp theo</string>
-    <string name="cw_next_up_short">Kế tiếp</string>
     <string name="cw_new_episode">Tập mới</string>
     <string name="cw_new_episode_short">Mới</string>
     <string name="cw_new_season">Mùa mới</string>
@@ -168,9 +166,6 @@
     </plurals>
     <string name="cw_action_go_to_details">Xem chi tiết</string>
     <string name="cw_action_start_from_beginning">Xem từ đầu</string>
-    <string name="cw_action_remove">Xóa</string>
-    <string name="cw_dialog_subtitle">Chọn thao tác cho mục này.</string>
-    <string name="home_poster_dialog_subtitle">Thao tác trên thanh tiêu đề</string>
 
     <string name="catalog_from_addon">từ %1$s</string>
     <string name="action_see_all">Xem tất cả</string>

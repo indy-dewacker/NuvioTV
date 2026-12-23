@@ -134,8 +134,6 @@
 
     <string name="continue_watching">Continue Watching</string>
     <string name="cw_upcoming">Upcoming</string>
-    <string name="cw_next_up">Next Up</string>
-    <string name="cw_next_up_short">Next</string>
     <string name="cw_new_episode">New Episode</string>
     <string name="cw_new_episode_short">New</string>
     <string name="cw_new_season">New Season</string>
@@ -169,9 +167,15 @@
     </plurals>
     <string name="cw_action_go_to_details">Go to details</string>
     <string name="cw_action_start_from_beginning">Start from beginning</string>
-    <string name="cw_action_remove">Remove</string>
-    <string name="cw_dialog_subtitle">Choose what you want to do with this item.</string>
-    <string name="home_poster_dialog_subtitle">Title actions</string>
+    <string name="cw_action_remove_from_row">Remove from Continue Watching</string>
+    <string name="cw_action_remove_clears_position">Also clears your saved position</string>
+    <string name="cw_removed_notice">Removed %1$s from Continue Watching</string>
+    <string name="cw_removed_notice_position">Undo also brings back your saved position.</string>
+    <string name="action_undo">Undo</string>
+    <string name="home_long_press_hint">Hold OK on a title for more options</string>
+    <string name="home_nothing_to_show">Your catalogs have nothing to show. Check your internet connection and that at least one catalog is enabled for Home.</string>
+    <string name="home_folder_summary_more">%1$s and more</string>
+    <string name="home_action_add_addon">Add addon</string>
 
     <string name="catalog_from_addon">from %1$s</string>
     <string name="action_see_all">See All</string>
@@ -1284,6 +1288,10 @@
     <string name="player_ends_at">Ends at %1$s</string>
     <string name="player_live_watched">LIVE  %1$s</string>
     <!-- Season/episode code shown in player UI (e.g. S01E02). %1$d = season, %2$d = episode. -->
+    <string name="episode_number">Episode %1$d</string>
+    <string name="episode_number_of_total">Episode %1$d of %2$d</string>
+    <string name="episode_number_short">Ep %1$d</string>
+    <string name="year_range_ongoing">%1$s–present</string>
     <string name="season_episode_format">S%1$d E%2$d</string>
     <string name="player_subtitle_delay">Subtitles Delay</string>
     <string name="player_error_title">Playback Error</string>
