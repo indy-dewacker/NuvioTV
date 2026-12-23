@@ -47,6 +47,8 @@ scripts/*
 !scripts/release-metadata.sh
 !scripts/release_beta.py
 !scripts/changed-tests.sh
+!scripts/emulator.sh
+!scripts/gradle-test.sh
 !scripts/tests/
 !scripts/tests/*.py
 /supabase
@@ -62,6 +64,11 @@ AGENTS.md
 /PR.md
 docs/*
 !docs/apk-baseline.md
+!docs/project-notes.md
+!docs/essential-mode.md
+!docs/adr/
+!docs/solutions/
+!docs/design-system/
 !docs/design/
 docs/design/*
 !docs/design/anilist-bookmark/

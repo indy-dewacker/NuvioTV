@@ -14,6 +14,7 @@ Nuvio Anime (a hard fork of NuvioTV): an Android TV media app (Kotlin, Jetpack C
 ./gradlew :app:assembleDebug                 # normal dev build
 ./gradlew :app:testDebugUnitTest             # all unit tests
 ./gradlew :app:testDebugUnitTest --tests '*StreamAutoPlaySelector*'   # one test class / pattern
+scripts/gradle-test.sh '*StreamAutoPlaySelector*'   # same, from Git Bash: finds JDK 17, waits for memory, reports failures and filters that match nothing
 ```
 
 - Local build setup (JDK 17 via `JAVA_HOME`, `sdk.dir`, a release keystore even for debug builds, the in-process Kotlin flag for parallel runs): see `docs/project-notes.md`.
