@@ -47,6 +47,8 @@ scripts/*
 !scripts/release-metadata.sh
 !scripts/release_beta.py
 !scripts/changed-tests.sh
+!scripts/emulator.sh
+!scripts/gradle-test.sh
 !scripts/tests/
 !scripts/tests/*.py
 /supabase

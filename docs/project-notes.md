@@ -6,6 +6,7 @@
 - Build: `./gradlew :app:assembleDebug` (Gradle 8.13 wrapper; CI uses JDK 17).
 - Test: `./gradlew :app:testDebugUnitTest -Pkotlin.compiler.execution.strategy=in-process`
 - Test filter[unit]: `./gradlew :app:testDebugUnitTest -Pkotlin.compiler.execution.strategy=in-process --tests '{filter}'`
+- Local test run with a report: `scripts/gradle-test.sh '<filter>'...` (no filter: full suite) finds JDK 17, waits for 6 GB free memory, saves the log under `build/gradle-test/`, lists failed tests, and fails when a filter matches no test.
 - Unit tests: CI subset is in `.github/workflows/pr-full-debug-build.yml`.
 - Needs the Android SDK: `sdk.dir` in `local.properties` (gitignored, copy from `local.example.properties`) or `ANDROID_HOME`.
 - Needs JDK 17: set `JAVA_HOME` to it.
@@ -80,6 +81,7 @@ Design skills for Claude Code, installed at project scope and committed (`.claud
 
 - Slow suites: none.
 - Run: none — Android TV APK, needs a device or emulator; no UI driver in the repo.
+- Emulator checks: `scripts/emulator.sh` (screenshot, visible text, focused node, D-pad move to a text, guarded select, link, recents; `--help` lists them). It only accepts an `emulator-<port>` serial, never the TV.
 - Live env: none.
 
 ## Flaky
