@@ -506,6 +506,7 @@ private fun PlayerRuntimeController.applySelectedStreamState(
         declaredType = stream.declaredType
     )
     parsingErrorProbeAttempted = false
+    resetRecoveryRetryLimits()
     currentStreamBluray = null
     clipPlaylistProbedUrl = null
     resetDiscTitles()
@@ -581,6 +582,7 @@ internal fun PlayerRuntimeController.handleStreamRedirect(requestedUrl: String, 
         currentVideoHash = target.behaviorHints?.videoHash
         currentVideoSize = target.behaviorHints?.videoSize
         currentStreamBingeGroup = target.behaviorHints?.bingeGroup
+        streamSubtitles = target.subtitles
         currentAddonName = target.addonName
         currentAddonLogo = target.addonLogo
         currentStreamDescription = target.description
@@ -629,7 +631,8 @@ private fun PlayerRuntimeController.persistSelectedStreamForReuse(
             clearKeys = stream.behaviorHints?.clearKeys,
             addonName = stream.addonName,
             addonLogo = stream.addonLogo,
-            streamDescription = stream.description
+            streamDescription = stream.description,
+            subtitles = stream.subtitles
         )
     }
 }
@@ -754,10 +757,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
     persistStreamRouteState(stream)
 
     // Reset stream-state error flags for the new stream.
-    hasRetriedCurrentStreamAfter416 = false
     resetErrorRetryState()
-    hasRetriedCurrentStreamAfterUnexpectedNpe = false
-    hasRetriedCurrentStreamAfterMediaPeriodHolderCrash = false
     subtitleDisabledByPersistedPreference = false
     subtitleAddonRestoredByPersistedPreference = false
     pendingRestoredAddonSubtitle = null
@@ -1226,6 +1226,8 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     pendingAddonSubtitleTrackId = null
     pendingAudioSelectionAfterSubtitleRefresh = null
     attachedAddonSubtitleKeys = emptySet()
+    // An episode switch keeps the mpv player, so nothing else drops the outgoing episode's subtitle.
+    cancelPendingMpvAddonSubtitle()
 
     applySelectedStreamState(
         stream = stream,
@@ -1244,7 +1246,6 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     subtitleDisabledByPersistedPreference = false
     subtitleAddonRestoredByPersistedPreference = false
     pendingRestoredAddonSubtitle = null
-    hasRetriedCurrentStreamAfter416 = false
     resetErrorRetryState()
     currentVideoId = targetVideoId
     currentSeason = targetVideo?.season ?: _uiState.value.episodeStreamsSeason ?: currentSeason
@@ -1274,6 +1275,9 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
             currentStreamDescription = stream.description,
             audioTracks = emptyList(),
             subtitleTracks = emptyList(),
+            // Restoring the saved choice must not match the outgoing episode's add-on subtitles.
+            addonSubtitles = emptyList(),
+            selectedAddonSubtitle = null,
             selectedAudioTrackIndex = -1,
             selectedSubtitleTrackIndex = -1,
             chapters = emptyList(),

@@ -2075,7 +2075,7 @@ fun PlayerRuntimeController.onEvent(
             endDetectionArmed = false
             mpvEofSeenClear = false
             exoEndOverrunHandled = false
-            hasRetriedCurrentStreamAfter416 = false
+            resetRecoveryRetryLimits()
             playbackIssueReportRequestVersion.incrementAndGet()
             resetErrorRetryState()
             lastPlaybackIssueError = null
@@ -2288,8 +2288,9 @@ fun PlayerRuntimeController.onEvent(
             }
             pendingAudioPcmFallbackRebuild = true
             audioDisabledForcedStreamUrls.add(currentStreamUrl)
-            retryCurrentStreamWithAudioDisabled(
-                _exoPlayer?.currentPosition ?: _playbackTimeline.value.currentPosition
+            scheduleDeferredPlayerReinitialize(
+                fromPositionMs = _exoPlayer?.currentPosition ?: _playbackTimeline.value.currentPosition,
+                startPaused = false
             )
         }
         PlayerEvent.OnShowStreamInfo -> {

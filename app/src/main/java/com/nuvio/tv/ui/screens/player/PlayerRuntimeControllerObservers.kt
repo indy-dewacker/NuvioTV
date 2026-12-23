@@ -56,6 +56,13 @@ internal suspend fun PlayerRuntimeController.fetchAddonSubtitlesNow(
         if (result != null) {
             currentVideoHash = result.hash
             if (currentVideoSize == null) currentVideoSize = result.fileSize
+            // A player restored after process death lost its in-memory copy; the saved link still has it.
+            // Read before the state below, because the stream can change while this suspends.
+            val savedLink = if (streamSubtitles.isEmpty()) {
+                streamCacheKey?.let { streamLinkCacheDataStore.getValid(it, maxAgeMs = Long.MAX_VALUE) }
+            } else {
+                null
+            }
             val key = streamCacheKey
             if (key != null) {
                 val state = _uiState.value
@@ -74,7 +81,12 @@ internal suspend fun PlayerRuntimeController.fetchAddonSubtitlesNow(
                         clearKeys = currentClearKeys,
                         addonName = currentAddonName,
                         addonLogo = currentAddonLogo,
-                        streamDescription = currentStreamDescription
+                        streamDescription = currentStreamDescription,
+                        subtitles = streamSubtitles.ifEmpty {
+                            savedLink?.takeIf { link ->
+                                PlayerMediaSourceFactory.normalizePlaybackRequest(link.url, null).url == currentStreamUrl
+                            }?.subtitles.orEmpty()
+                        }
                     )
                 }
             }
@@ -952,9 +964,14 @@ internal fun PlayerRuntimeController.handleVc1PlaybackFailure(errorMessage: Stri
     }
 }
 
+/**
+ * Releases the player and rebuilds it on the same stream. An automatic recovery keeps the user's
+ * pause, read here because the rebuild clears it; an action that must play passes [startPaused] false.
+ */
 internal fun PlayerRuntimeController.scheduleDeferredPlayerReinitialize(
     fromPositionMs: Long,
-    clearResumeProgress: Boolean = false
+    clearResumeProgress: Boolean = false,
+    startPaused: Boolean = userPausedManually
 ) {
     cancelFirstFrameWatchdog()
     cancelStallWatchdog()
@@ -972,7 +989,7 @@ internal fun PlayerRuntimeController.scheduleDeferredPlayerReinitialize(
         yield()
         runCatching {
             releasePlayer(flushPlaybackState = true)
-            reinitializeCurrentStream()
+            reinitializeCurrentStream(startPaused = startPaused)
         }.onFailure { e ->
             _uiState.update {
                 it.copy(

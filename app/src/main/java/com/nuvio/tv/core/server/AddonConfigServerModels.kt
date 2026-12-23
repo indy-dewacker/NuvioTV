@@ -36,7 +36,10 @@ data class CatalogInfo(
     val catalogName: String,
     val addonName: String,
     val type: String,
-    val isDisabled: Boolean
+    val isDisabled: Boolean,
+    /** Null for a collection entry. [key] cannot be split back into ids: they may contain "_". */
+    val addonId: String? = null,
+    val catalogId: String? = null
 )
 
 data class CollectionInfo(
@@ -116,7 +119,8 @@ data class PendingAddonChange(
     val id: String = UUID.randomUUID().toString(),
     val proposedUrls: List<String>,
     val proposedCatalogOrderKeys: List<String> = emptyList(),
-    val proposedDisabledCatalogKeys: List<String> = emptyList(),
+    /** Null when the phone sent no list (no change); empty means no catalog is hidden. */
+    val proposedDisabledCatalogKeys: List<String>? = null,
     val proposedCollectionsJson: String? = null,
     val proposedDisabledCollectionKeys: List<String> = emptyList(),
     val proposedFollowAddonsOrder: Boolean? = null,

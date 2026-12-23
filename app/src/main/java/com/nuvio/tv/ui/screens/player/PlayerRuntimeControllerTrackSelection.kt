@@ -8,6 +8,7 @@ import androidx.media3.common.TrackSelectionOverride
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncSyncedSubtitle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -169,6 +170,7 @@ internal fun PlayerRuntimeController.selectSubtitleTrack(trackIndex: Int) {
             "track=${_uiState.value.subtitleTracks.getOrNull(trackIndex)?.let { "${it.language}/${it.name}/${it.trackId}/forced=${it.isForced}" } ?: "none"}"
     )
     if (isUsingMpvEngine()) {
+        cancelPendingMpvAddonSubtitle()
         Log.d(PlayerRuntimeController.TAG, "Selecting INTERNAL subtitle trackIndex=$trackIndex (mpv)")
         val shouldKeepPlaying = !userPausedManually && !_uiState.value.playbackEnded
         val track = _uiState.value.subtitleTracks.getOrNull(trackIndex)
@@ -264,6 +266,7 @@ internal fun PlayerRuntimeController.disableSubtitles() {
         message = "usingMpv=${isUsingMpvEngine()} selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex}"
     )
     if (isUsingMpvEngine()) {
+        cancelPendingMpvAddonSubtitle()
         if (mpvView?.disableSubtitles() == true) {
             pendingAddonSubtitleLanguage = null
             pendingAddonSubtitleTrackId = null
@@ -434,12 +437,29 @@ internal fun PlayerRuntimeController.toSubtitleConfiguration(subtitle: Subtitle)
         .build()
 }
 
+/** Drops the mpv add-on subtitle still downloading, because a newer choice or a new stream replaced it. */
+internal fun PlayerRuntimeController.cancelPendingMpvAddonSubtitle() {
+    mpvAddonSubtitleSelectionJob?.cancel()
+    mpvAddonSubtitleSelectionJob = null
+    mpvAddonSubtitleSelectionKey = null
+}
+
 internal fun PlayerRuntimeController.selectAddonSubtitle(subtitle: Subtitle, forceReload: Boolean = false) {
     logSwitchTrace(
         stage = "select-addon-subtitle",
         message = "usingMpv=${isUsingMpvEngine()} addonId=${subtitle.id} addonLang=${subtitle.lang} addonName=${subtitle.addonName}"
     )
     if (isUsingMpvEngine()) {
+        val requestedKey = addonSubtitleKey(subtitle)
+        // Restoring a selection after an engine switch repeats this request on each track refresh.
+        if (
+            !forceReload &&
+            mpvAddonSubtitleSelectionJob?.isActive == true &&
+            mpvAddonSubtitleSelectionKey == requestedKey
+        ) {
+            return
+        }
+        cancelPendingMpvAddonSubtitle()
         val currentlySelected = _uiState.value.selectedAddonSubtitle
         if (
             !forceReload &&
@@ -454,6 +474,7 @@ internal fun PlayerRuntimeController.selectAddonSubtitle(subtitle: Subtitle, for
         val normalizedLang = PlayerSubtitleUtils.normalizeLanguageCode(subtitle.lang)
         val trackTitle = buildAddonSubtitleTrackId(subtitle)
         AutoSyncSyncedSubtitle.clear() // AutoSync hook
+        mpvAddonSubtitleSelectionKey = requestedKey
         mpvAddonSubtitleSelectionJob = scope.launch {
             val localPath = try {
                 val decodedBody = downloadSubtitleBody(subtitle.url, subtitle.lang, subtitle.headers)
@@ -468,6 +489,7 @@ internal fun PlayerRuntimeController.selectAddonSubtitle(subtitle: Subtitle, for
                 Log.w(PlayerRuntimeController.TAG, "Subtitle archive unusable for MPV: ${e.message}")
                 return@launch
             } catch (e: Exception) {
+                ensureActive() // A dropped download must not fall back to the URL.
                 Log.w(PlayerRuntimeController.TAG, "Failed to cache normalized subtitle for MPV, falling back to URL", e)
                 subtitle.url
             }

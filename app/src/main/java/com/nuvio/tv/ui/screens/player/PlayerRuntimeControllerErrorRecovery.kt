@@ -268,6 +268,8 @@ internal fun PlayerRuntimeController.attemptAutoRetry(
         return false
     }
     if (!isRetryablePlaybackError(error)) return false
+    // A 416 has its own single retry, from the start of the stream.
+    if (hasRetriedCurrentStreamAfter416 && error.findInvalidResponseCodeException()?.responseCode == 416) return false
     if (errorRetryCount >= MAX_AUTO_RETRIES) return false
 
     val paused = userPausedManually
@@ -335,6 +337,17 @@ internal fun PlayerRuntimeController.resetErrorRetryState() {
     pendingAudioPcmFallbackRebuild = false
     errorRetryJob?.cancel()
     errorRetryJob = null
+}
+
+/**
+ * Clears the limits of the retries that rebuild the player for the same stream. Call this only for
+ * a new stream or a restart the user asked for, never from a rebuild: the retry would never end.
+ */
+internal fun PlayerRuntimeController.resetRecoveryRetryLimits() {
+    timeoutRecoveryAttempts = 0
+    hasRetriedCurrentStreamAfterUnexpectedNpe = false
+    hasRetriedCurrentStreamAfterMediaPeriodHolderCrash = false
+    hasRetriedCurrentStreamAfter416 = false
 }
 
 internal fun PlayerRuntimeController.scheduleStableProgressReset() {

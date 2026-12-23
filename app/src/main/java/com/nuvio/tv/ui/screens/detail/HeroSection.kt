@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.core.util.displayStatus
 import com.nuvio.tv.core.util.formatRuntimeMinutes
 import com.nuvio.tv.ui.theme.NuvioMotion
 
@@ -78,6 +79,7 @@ import com.nuvio.tv.domain.model.isSeriesWithWatchableEpisodes
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.core.tracking.CardListStatus
+import com.nuvio.tv.ui.components.rememberHeroStatusBadgeText
 import com.nuvio.tv.ui.components.rememberListStatus
 import com.nuvio.tv.ui.theme.NuvioColors
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -758,29 +760,8 @@ private fun MetaInfoRow(
         meta.ageRating?.substringBefore(" - ")?.trim()?.takeIf { it.isNotBlank() }
     }
     val isSeries = meta.type == ContentType.SERIES || meta.type == ContentType.TV
-    val strStatusEnded = stringResource(if (isSeries) R.string.series_status_ended else R.string.movie_status_ended)
-    val strStatusContinuing = stringResource(if (isSeries) R.string.series_status_continuing else R.string.movie_status_continuing)
-    val strStatusCurrent = stringResource(if (isSeries) R.string.series_status_current else R.string.movie_status_current)
-    val strStatusCancelled = stringResource(if (isSeries) R.string.series_status_cancelled else R.string.movie_status_cancelled)
-    val strStatusReleased = stringResource(if (isSeries) R.string.series_status_released else R.string.movie_status_released)
-    val strStatusPlanned = stringResource(if (isSeries) R.string.series_status_planned else R.string.movie_status_planned)
-    val strStatusRumored = stringResource(if (isSeries) R.string.series_status_rumored else R.string.movie_status_rumored)
-    val strStatusInProduction = stringResource(if (isSeries) R.string.series_status_in_production else R.string.movie_status_in_production)
-    val strStatusPostProduction = stringResource(if (isSeries) R.string.series_status_post_production else R.string.movie_status_post_production)
-    val statusBadge = remember(meta.status, isSeries) {
-        when (meta.status?.trim()?.lowercase()) {
-            "ended" -> strStatusEnded
-            "continuing", "returning series" -> strStatusContinuing
-            "current" -> strStatusCurrent
-            "cancelled", "canceled" -> strStatusCancelled
-            "released" -> strStatusReleased
-            "planned" -> strStatusPlanned
-            "rumored" -> strStatusRumored
-            "in production" -> strStatusInProduction
-            "post production" -> strStatusPostProduction
-            else -> meta.status?.trim()?.takeIf { it.isNotBlank() }
-        }
-    }
+    val status = remember(meta.status, meta.released, meta.releaseInfo) { meta.displayStatus() }
+    val statusBadge = rememberHeroStatusBadgeText(status, isSeries)
     Log.d("HeroBadge", "name=${meta.name} ageRating=${meta.ageRating} status=${meta.status} ageRatingBadge=$ageRatingBadge statusBadge=$statusBadge")
     val secondaryItems = remember(runtimeText, meta.country, meta.language) {
         buildList<String> {

@@ -222,8 +222,9 @@ internal fun PlayerRuntimeController.initializePlayer(
             resetLoadingOverlayForNewStream()
             _uiState.update { it.copy(canPlayWithoutAudio = false) }
             if (startPaused) {
+                // The first-ready step stays armed: it never plays a paused start, and tunneled
+                // playback needs it to count as started.
                 userPausedManually = true
-                shouldEnforceAutoplayOnFirstReady = false
             }
             val applyPcmFallbackOnStartup = pendingAudioPcmFallbackRebuild
             val applyDv7FallbackOnStartup = forceDv7ToHevc
@@ -2215,10 +2216,6 @@ internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {
     hasMarkedCurrentEpisodeCompleted = false
     shouldEnforceAutoplayOnFirstReady = true
     userPausedManually = false
-    timeoutRecoveryAttempts = 0
-    hasRetriedCurrentStreamAfterUnexpectedNpe = false
-    hasRetriedCurrentStreamAfterMediaPeriodHolderCrash = false
-    hasRetriedCurrentStreamAfter416 = false
     hasAttemptedDv7ToDv81ForCurrentPlayback = false
     isExperimentalDv7ToDv81ActiveForCurrentPlayback = false
     isVc1TrackSelectionBypassActiveForCurrentPlayback = false

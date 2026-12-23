@@ -250,7 +250,7 @@ private data class MainUiPrefs(
 )
 
 @AndroidEntryPoint
-open class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var themeDataStore: ThemeDataStore
@@ -337,18 +337,8 @@ open class MainActivity : ComponentActivity() {
             hasSavedInstanceState = savedInstanceState != null,
             intentFlags = intent?.flags ?: 0
         )
-        val launchContentId = intent?.getStringExtra("contentId")?.takeIf { isFreshLaunch }
-        val launchContentType = intent?.getStringExtra("contentType")
-        val launchMode = intent?.getStringExtra("launchMode")
-        val launchVideoId = intent?.getStringExtra("videoId")
-        val launchName = intent?.getStringExtra("name")
-        val launchPoster = intent?.getStringExtra("poster")
-        val launchBackdrop = intent?.getStringExtra("backdrop")
-        val launchLogo = intent?.getStringExtra("logo")
-        val launchSeason = intent?.getIntExtra("season", -1)?.takeIf { it >= 0 }
-        val launchEpisode = intent?.getIntExtra("episode", -1)?.takeIf { it >= 0 }
-        val launchEpisodeTitle = intent?.getStringExtra("episodeTitle")
-        captureDeepLinkIntent(intent)
+        val coldStartTileLaunch = ColdStartTileLaunch(intent?.takeIf { isFreshLaunch })
+        captureCreationDeepLink(pendingDeepLinkUrl, intent, isFreshLaunch)
 
         setContent {
             var hasSelectedProfileThisSession by rememberSaveable { mutableStateOf(false) }
@@ -725,72 +715,14 @@ open class MainActivity : ComponentActivity() {
                     }
 
                     // Navigate to content when launched from the Continue Watching channel row.
+                    // This effect runs again each time the main content is rebuilt (profile switch).
                     LaunchedEffect(navController) {
-                        if (launchContentId != null && launchContentType != null && layoutChosen) {
-                            if (launchMode == "stream" && launchVideoId != null && launchName != null) {
-                                navController.navigate(
-                                    Screen.Stream.createRoute(
-                                        videoId = launchVideoId,
-                                        contentType = launchContentType,
-                                        title = launchName,
-                                        poster = launchPoster,
-                                        backdrop = launchBackdrop,
-                                        logo = launchLogo,
-                                        season = launchSeason,
-                                        episode = launchEpisode,
-                                        episodeName = launchEpisodeTitle,
-                                        contentId = launchContentId,
-                                        contentName = launchName,
-                                        returnToDetailOnBack = launchContentType.equals("series", ignoreCase = true),
-                                        returnToHomeOnBack = true
-                                    )
-                                )
-                            } else {
-                                navController.navigate(
-                                    Screen.Detail.createRoute(
-                                        itemId = launchContentId,
-                                        itemType = launchContentType
-                                    )
-                                )
-                            }
-                        }
+                        coldStartTileLaunch.consume(layoutChosen)?.let { navController.navigate(it) }
                     }
 
                     val pendingLaunch by pendingLaunchIntent.collectAsState()
                     LaunchedEffect(navController, layoutChosen, pendingLaunch) {
-                        val intent = pendingLaunch ?: return@LaunchedEffect
-                        if (!layoutChosen) return@LaunchedEffect
-                        pendingLaunchIntent.value = null
-                        val contentId = intent.getStringExtra("contentId") ?: return@LaunchedEffect
-                        val contentType = intent.getStringExtra("contentType") ?: return@LaunchedEffect
-                        val videoId = intent.getStringExtra("videoId")
-                        val name = intent.getStringExtra("name")
-                        if (videoId != null && name != null) {
-                            navController.navigate(
-                                Screen.Stream.createRoute(
-                                    videoId = videoId,
-                                    contentType = contentType,
-                                    title = name,
-                                    poster = intent.getStringExtra("poster"),
-                                    backdrop = intent.getStringExtra("backdrop"),
-                                    logo = intent.getStringExtra("logo"),
-                                    season = intent.getIntExtra("season", -1).takeIf { it >= 0 },
-                                    episode = intent.getIntExtra("episode", -1).takeIf { it >= 0 },
-                                    episodeName = intent.getStringExtra("episodeTitle"),
-                                    contentId = contentId,
-                                    contentName = name,
-                                    returnToDetailOnBack = contentType.equals("series", ignoreCase = true),
-                                    returnToHomeOnBack = true
-                                )
-                            )
-                        } else {
-                            navController.navigate(
-                                Screen.Detail.createRoute(
-                                    itemId = contentId,
-                                    itemType = contentType
-                                )
-                            )
-                        }
+                        consumeNewTileLaunch(pendingLaunchIntent, layoutChosen)?.let { navController.navigate(it) }
                     }
 
                     LaunchedEffect(navController, layoutChosen, pendingDeepLink) {
@@ -799,13 +731,20 @@ open class MainActivity : ComponentActivity() {
                         when (val deepLink = DeepLinkParser.parse(url)) {
                             is AppDeepLink.Meta -> {
                                 pendingDeepLinkUrl.value = null
+                                val current = navController.currentBackStackEntry
+                                val alreadyOpen = isDetailOpenFor(
+                                    link = deepLink,
+                                    currentRoute = current?.destination?.route,
+                                    currentItemId = current?.arguments?.getString("itemId"),
+                                    currentItemType = current?.arguments?.getString("itemType")
+                                )
                                 navController.navigate(
                                     Screen.Detail.createRoute(
                                         itemId = deepLink.id,
                                         itemType = deepLink.type
                                     )
                                 ) {
-                                    launchSingleTop = true
+                                    launchSingleTop = alreadyOpen
                                 }
                             }
                             is AppDeepLink.AddonInstall -> {
@@ -1074,13 +1013,8 @@ open class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        captureDeepLinkIntent(intent)
+        captureNewDeepLink(pendingDeepLinkUrl, intent)
         captureLaunchIntent(intent)
-    }
-
-    private fun captureDeepLinkIntent(intent: Intent?) {
-        val url = intent?.dataString?.trim()?.takeIf(String::isNotBlank) ?: return
-        pendingDeepLinkUrl.value = url
     }
 
     private fun captureLaunchIntent(intent: Intent?) {

@@ -77,6 +77,7 @@ import coil3.request.ImageRequest
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
+import com.nuvio.tv.core.util.DetailReleaseStatus
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.ContinueWatchingOptionsDialog
@@ -130,6 +131,7 @@ fun ModernHomeContent(
     onCatalogItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     onItemFocus: (MetaPreview) -> Unit = {},
+    detailStatusFor: (String) -> DetailReleaseStatus?,
     onPreloadAdjacentItem: (MetaPreview) -> Unit = {},
     heroMetaExtras: State<Map<String, HeroMetaExtras>> = NoHeroMetaExtras,
     onHeroFocus: (ModernPayload) -> Unit = {},
@@ -173,7 +175,8 @@ fun ModernHomeContent(
                     onItemClick = { item ->
                         onNavigateToDetail(item.id, item.apiType, "")
                     },
-                    onItemFocus = { item -> onItemFocus(item) }
+                    onItemFocus = { item -> onItemFocus(item) },
+                    detailStatusFor = detailStatusFor
                 )
             }
         }
@@ -685,12 +688,19 @@ fun ModernHomeContent(
                     .collect { payload -> payload?.let { latestOnHeroFocus.value(it) } }
             }
 
-            val liveHeroSceneState = remember(activeCarouselItemState, fullScreenBackdrop, heroMetaExtras) {
+            val liveHeroSceneState = remember(
+                activeCarouselItemState,
+                fullScreenBackdrop,
+                heroMetaExtras,
+                detailStatusFor
+            ) {
                 derivedStateOf {
                     val activeCarouselItem = activeCarouselItemState.value
                     val payload = activeCarouselItem?.payload
                     val extras = payload?.let { heroMetaExtras.value[it.heroExtrasKey] }
-                    val resolvedHero = activeCarouselItem?.heroPreview?.withExtras(extras)
+                    val resolvedHero = activeCarouselItem
+                        ?.heroPreviewWithStatus(detailStatusFor(activeCarouselItem.payload.heroExtrasKey))
+                        ?.withExtras(extras)
 
                     val activeRowKeyVal = activeRowKey.value
                     val activeRow = activeRowKeyVal?.let { rowByKey[it] }

@@ -127,6 +127,7 @@ internal fun PlayerRuntimeController.selectDiscTitle(name: String) {
     cancelFirstFrameWatchdog()
     cancelStallWatchdog()
     pendingResumeProgress = null
+    resetRecoveryRetryLimits()
     scope.launch {
         // The title switches only once the player is released: the release must not save the
         // extra's position as the feature's, or the reverse.

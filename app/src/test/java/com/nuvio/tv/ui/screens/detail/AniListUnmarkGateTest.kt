@@ -108,6 +108,8 @@ class AniListUnmarkGateTest {
         val later = AniListUnmarkRequest.Episode(episode3, 1, 3)
         val wholeSeason = AniListUnmarkRequest.Season(1, removesEntry = true)
         val partSeason = AniListUnmarkRequest.Season(2, removesEntry = false)
+        val wholeTitle = AniListUnmarkRequest.Title("Show", removesEntry = true)
+        val laterTitle = AniListUnmarkRequest.Title("Show", removesEntry = false)
         val rewatching = CardListStatus.REWATCHING
         val watching = CardListStatus.WATCHING
 
@@ -118,5 +120,8 @@ class AniListUnmarkGateTest {
         assertEquals(R.string.anilist_unmark_rewatch_message, unmarkMessageRes(wholeSeason, rewatching))
         assertEquals(R.string.anilist_unmark_episode_message, unmarkMessageRes(later, rewatching))
         assertEquals(R.string.anilist_unmark_season_message, unmarkMessageRes(partSeason, rewatching))
+        assertEquals(R.string.anilist_unmark_removes_message, unmarkMessageRes(wholeTitle, CardListStatus.COMPLETED))
+        assertEquals(R.string.anilist_unmark_rewatch_message, unmarkMessageRes(wholeTitle, rewatching))
+        assertEquals(R.string.anilist_unmark_title_message, unmarkMessageRes(laterTitle, watching))
     }
 }

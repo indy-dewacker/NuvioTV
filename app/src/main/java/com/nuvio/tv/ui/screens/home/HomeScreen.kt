@@ -45,6 +45,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.HomeLayout
+import com.nuvio.tv.core.util.DetailReleaseStatus
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.data.anilist.BookmarkState
@@ -529,6 +530,13 @@ internal fun HomePosterDialogs(
     }
 }
 
+/** Read when a hero shows a title, so a prefetch result recomposes only the hero. */
+@Composable
+private fun rememberDetailStatusFor(viewModel: HomeViewModel): (String) -> DetailReleaseStatus? {
+    val statuses = viewModel.detailStatuses.collectAsStateWithLifecycle()
+    return remember(statuses) { { id: String -> statuses.value[id] } }
+}
+
 @Composable
 private fun ClassicHomeRoute(
     viewModel: HomeViewModel,
@@ -547,6 +555,7 @@ private fun ClassicHomeRoute(
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
     ClassicHomeContent(
+        detailStatusFor = rememberDetailStatusFor(viewModel),
         uiState = uiState,
         posterCardStyle = posterCardStyle,
         focusState = focusState,
@@ -601,6 +610,7 @@ private fun GridHomeRoute(
     val gridFocusState by viewModel.gridFocusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
     GridHomeContent(
+        detailStatusFor = rememberDetailStatusFor(viewModel),
         onFocusedRowKeyChanged = remember(viewModel) {
             { key: String? -> viewModel.setLiveFocusedRowKey(key) }
         },
@@ -677,6 +687,7 @@ private fun ModernHomeRoute(
         }
     }
     ModernHomeContent(
+        detailStatusFor = rememberDetailStatusFor(viewModel),
         uiState = uiState,
         modernPresentation = modernPresentation,
         focusState = focusState,

@@ -120,6 +120,9 @@ internal class ParallelRangeDataSource(
         private const val ESCALATE_AFTER_MS = 2_000L
         private const val ESCALATE_POLL_EXTENSION_MS = 3_000L
 
+        /** Statuses that say the link itself is dead, unlike a rate limit or a server fault. */
+        private val REJECTED_LINK_STATUSES = setOf(400, 401, 403, 404, 410)
+
         private const val RATE_LIMIT_MAX_BACKOFF_RETRIES = 3
         private const val RATE_LIMIT_BACKOFF_BASE_MS = 500L
 
@@ -162,6 +165,9 @@ internal class ParallelRangeDataSource(
         ) {
             @Volatile var resolvedUri: Uri? = null
             @Volatile var totalLength: Long = -1L
+
+            /** Set once the server rejects [resolvedUri]; shared with the bootstrap entry holding the same link. */
+            @Volatile var linkRejected = AtomicBoolean(false)
             val futures = ConcurrentHashMap<Long, CompletableFuture<DownloadedChunk>>()
             val lastTouch = ConcurrentHashMap<Long, Long>()
             val abandoned = AtomicBoolean(false)
@@ -328,7 +334,7 @@ internal class ParallelRangeDataSource(
                 val existing = currentChunkSession
                 if (existing != null) {
                     val fresh = SystemClock.uptimeMillis() - existing.lastUsedAtMs <= RETAINED_SESSION_TTL_MS
-                    if (fresh && !existing.abandoned.get() &&
+                    if (fresh && !existing.abandoned.get() && !existing.linkRejected.get() &&
                         existing.requestUri == requestUri && existing.chunkSize == chunkSz &&
                         existing.requestHeaders == requestHeaders
                     ) {
@@ -343,7 +349,7 @@ internal class ParallelRangeDataSource(
                 if (pending != null) {
                     val pendingFresh = SystemClock.uptimeMillis() - pending.lastUsedAtMs <= RETAINED_SESSION_TTL_MS
 
-                    val pendingMatches = pendingFresh && !pending.abandoned.get() &&
+                    val pendingMatches = pendingFresh && !pending.abandoned.get() && !pending.linkRejected.get() &&
                         pending.requestUri == requestUri && pending.chunkSize == chunkSz
                     pendingChunkSession = null
                     if (pendingMatches) {
@@ -414,7 +420,7 @@ internal class ParallelRangeDataSource(
         ): ChunkSession? {
             synchronized(sessionLock) {
                 val live = currentChunkSession
-                if (live != null && !live.abandoned.get() && live.requestUri == requestUri &&
+                if (live != null && !live.abandoned.get() && !live.linkRejected.get() && live.requestUri == requestUri &&
                     live.chunkSize == chunkSz && live.requestHeaders == requestHeaders
                 ) {
                     return null
@@ -529,11 +535,11 @@ internal class ParallelRangeDataSource(
         val requestUri: Uri,
         val startPosition: Long,
         val resolvedUri: Uri?,
-        val openLength: Long,
         val totalFileLength: Long,
         val bootstrapData: ByteArray,
         val bootstrapSize: Int,
-        val createdAtUptimeMs: Long
+        val createdAtUptimeMs: Long,
+        val linkRejected: AtomicBoolean = AtomicBoolean(false)
     )
 
     private var resolvedUri: Uri? = null
@@ -608,13 +614,14 @@ internal class ParallelRangeDataSource(
                        originalDataSpec != null &&
                        originalDataSpec?.uri == dataSpec.uri &&
                        position == dataSpec.position &&
-                       totalFileLength != C.LENGTH_UNSET.toLong()
+                       totalFileLength != C.LENGTH_UNSET.toLong() &&
+                       session?.linkRejected?.get() != true
 
         closed.set(false)
 
         if (isReopen) {
             position = dataSpec.position
-            bytesRemaining = (totalFileLength - position).coerceAtLeast(0L)
+            bytesRemaining = lengthForOpen(dataSpec, totalFileLength)
             bootstrapPrefetchDeferred = true
             Log.d(TAG, "Reusing active ParallelRangeDataSource for reopen at $position, file=${totalFileLength / 1024 / 1024}MB")
             return bytesRemaining
@@ -645,12 +652,7 @@ internal class ParallelRangeDataSource(
             resolvedUri = attachedSession.resolvedUri
             onResolvedUri(resolvedUri)
             totalFileLength = warmLength
-            val remaining = (totalFileLength - position).coerceAtLeast(0L)
-            bytesRemaining = if (dataSpec.length != C.LENGTH_UNSET.toLong()) {
-                minOf(dataSpec.length, remaining)
-            } else {
-                remaining
-            }
+            bytesRemaining = lengthForOpen(dataSpec, totalFileLength)
             bootstrapPrefetchDeferred = true
 
             val cachedTail = PrefetchWindowStore.peekTail(dataSpec.uri, position)
@@ -674,23 +676,26 @@ internal class ParallelRangeDataSource(
             return bytesRemaining
         }
 
-        (consumeBootstrapCache(dataSpec) ?: PrefetchWindowStore.consumeHead(dataSpec))?.let { cached ->
+        val bootstrapEntry = consumeBootstrapCache(dataSpec)?.takeUnless { it.linkRejected.get() }
+            ?: PrefetchWindowStore.consumeHead(dataSpec)
+        bootstrapEntry?.let { cached ->
             resolvedUri = cached.resolvedUri
             onResolvedUri(resolvedUri)
             totalFileLength = cached.totalFileLength
-            bytesRemaining = cached.openLength
+            bytesRemaining = lengthForOpen(dataSpec, totalFileLength)
             bootstrapChunk = DownloadedChunk(PooledBuffer(null, ByteBuffer.wrap(cached.bootstrapData)), cached.bootstrapSize)
             bootstrapStartPosition = cached.startPosition
             bootstrapPrefetchDeferred = true
 
             attachedSession.resolvedUri = resolvedUri
             attachedSession.totalLength = totalFileLength
+            attachedSession.linkRejected = cached.linkRejected
             Log.d(
                 TAG,
                 "Reusing bootstrap window for immediate reopen at ${cached.startPosition}, " +
                     "file=${totalFileLength / 1024 / 1024}MB, resolved=${resolvedUri?.host}"
             )
-            return cached.openLength
+            return bytesRemaining
         }
 
         val probeSource: OkHttpDataSource = upstreamFactory.createDataSource()
@@ -700,7 +705,8 @@ internal class ParallelRangeDataSource(
         var diagProbeOpenMs = -1L
         var diagBootstrapMs = -1L
 
-        var openLength: Long
+        val openLength: Long
+        val probeTotal: Long
         val boundedProbeLength = if (dataSpec.length != C.LENGTH_UNSET.toLong()) {
             minOf(dataSpec.length, BOOTSTRAP_READ_BYTES)
         } else {
@@ -711,17 +717,12 @@ internal class ParallelRangeDataSource(
             diagProbeOpenMs = SystemClock.uptimeMillis() - diagOpenStartMs
             resolvedUri = probeSource.uri
             onResolvedUri(resolvedUri)
-            val probeTotal = parseContentRangeTotal(probeSource.responseHeaders)
+            probeTotal = parseContentRangeTotal(probeSource.responseHeaders)
             if (probeTotal != C.LENGTH_UNSET.toLong()) {
-                val remaining = (probeTotal - dataSpec.position).coerceAtLeast(0L)
-                openLength = if (dataSpec.length != C.LENGTH_UNSET.toLong()) {
-                    minOf(dataSpec.length, remaining)
-                } else {
-                    remaining
-                }
+                openLength = lengthForOpen(dataSpec, probeTotal)
             } else {
 
-                Log.w(TAG, "Bounded probe got no Content-Range; reopening unbounded")
+                Log.w(TAG, "Bounded probe got no Content-Range total; reopening with the requested length")
                 try { probeSource.close() } catch (_: Exception) {}
                 openLength = probeSource.open(dataSpec)
                 diagProbeOpenMs = SystemClock.uptimeMillis() - diagOpenStartMs
@@ -737,9 +738,17 @@ internal class ParallelRangeDataSource(
         val acceptsRanges = acceptRangesHeader?.any { it.contains("bytes") } == true ||
                 contentRangeHeader?.isNotEmpty() == true
 
-        if (openLength == C.LENGTH_UNSET.toLong() || !acceptsRanges) {
+        // The end of a limited request says nothing about the end of the file. Serve it over one
+        // connection and leave the session's length for the next open to find out.
+        val fileLengthUnknown = probeTotal == C.LENGTH_UNSET.toLong() && dataSpec.length != C.LENGTH_UNSET.toLong()
 
-            Log.w(TAG, "Falling back to single connection (length=${openLength}, acceptsRanges=$acceptsRanges)")
+        if (openLength == C.LENGTH_UNSET.toLong() || !acceptsRanges || fileLengthUnknown) {
+
+            Log.w(
+                TAG,
+                "Falling back to single connection (length=${openLength}, acceptsRanges=$acceptsRanges, " +
+                    "fileLengthUnknown=$fileLengthUnknown)"
+            )
             fallbackSource = probeSource
 
             totalFileLength = if (openLength != C.LENGTH_UNSET.toLong()) {
@@ -751,7 +760,7 @@ internal class ParallelRangeDataSource(
             return openLength
         }
 
-        totalFileLength = position + openLength
+        totalFileLength = if (probeTotal != C.LENGTH_UNSET.toLong()) probeTotal else position + openLength
         bytesRemaining = openLength
 
         attachedSession.resolvedUri = resolvedUri
@@ -776,11 +785,11 @@ internal class ParallelRangeDataSource(
                         requestUri = dataSpec.uri,
                         startPosition = dataSpec.position,
                         resolvedUri = resolvedUri,
-                        openLength = openLength,
                         totalFileLength = totalFileLength,
                         bootstrapData = chunk.buffer.byteBuffer.array(),
                         bootstrapSize = chunk.size,
-                        createdAtUptimeMs = SystemClock.uptimeMillis()
+                        createdAtUptimeMs = SystemClock.uptimeMillis(),
+                        linkRejected = attachedSession.linkRejected
                     )
                 )
             }
@@ -805,6 +814,12 @@ internal class ParallelRangeDataSource(
         }
 
         return openLength
+    }
+
+    /** What an open returns: the requested length, or what is left of the file when that is less. */
+    private fun lengthForOpen(dataSpec: DataSpec, fileLength: Long): Long {
+        val remaining = (fileLength - dataSpec.position).coerceAtLeast(0L)
+        return if (dataSpec.length != C.LENGTH_UNSET.toLong()) minOf(dataSpec.length, remaining) else remaining
     }
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
@@ -881,7 +896,11 @@ internal class ParallelRangeDataSource(
 
             if (!future.isDone) {
                 val served = awaitServeFromInFlight(activeSession, chunkIndex, future, buffer, offset, toRead)
-                if (served > 0) return served
+                if (served > 0) {
+                    // Bytes of an unfinished chunk count as reading it: prefetch ahead as below.
+                    scheduleChunks()
+                    return served
+                }
             }
             try {
 
@@ -1127,9 +1146,10 @@ internal class ParallelRangeDataSource(
         val maxAhead = session?.currentAllowedDepth(effectivePrefetchDepth)?.coerceAtMost(earnedAhead)
             ?: earnedAhead
 
+        val openEnd = position + bytesRemaining
         for (i in 0 until maxAhead) {
             val ci = currentChunkIdx + i
-            if (totalFileLength != C.LENGTH_UNSET.toLong() && ci * chunkSize >= totalFileLength) break
+            if (ci * chunkSize >= openEnd) break
             ensureChunkScheduled(ci)
         }
     }
@@ -1225,7 +1245,16 @@ internal class ParallelRangeDataSource(
 
             if (future.isCancelled || activeSession.abandoned.get()) throw IOException("Cancelled")
             Log.d(TAG, "Starting chunk download: idx=$chunkIndex, range=$start-$end")
-            ds.open(spec)
+            try {
+                ds.open(spec)
+            } catch (e: HttpDataSource.InvalidResponseCodeException) {
+                if (e.responseCode in REJECTED_LINK_STATUSES) {
+                    // Only the next open asks the add-on URL again: a fresh link may be another file.
+                    activeSession.linkRejected.set(true)
+                    PrefetchWindowStore.drop(activeSession.requestUri)
+                }
+                throw e
+            }
 
             val expectedBytes = if (sessionLength > 0L) end - start else -1L
             val chunk = readIntoChunk(activeSession, chunkIndex, ds, future, expectedBytes, allowStallRestart)
@@ -1808,6 +1837,11 @@ internal object PrefetchWindowStore {
             tailEntries[entry.requestUri] = entry
         }
         Log.i(TAG, "PREFETCH_WINDOW put tail start=${entry.startPosition} bytes=${entry.bootstrapSize}")
+    }
+
+    fun drop(uri: Uri) {
+        synchronized(headEntries) { headEntries.remove(uri) }
+        synchronized(tailEntries) { tailEntries.remove(uri) }
     }
 
     fun consumeHead(dataSpec: DataSpec): ParallelRangeDataSource.BootstrapCacheEntry? {

@@ -12,6 +12,7 @@ import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.data.anilist.isAniListOwned
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.ContentType
@@ -29,7 +30,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -41,7 +41,7 @@ import org.junit.Before
 import org.junit.Test
 
 /**
- * Drives the detail ViewModel's episode and season unmark for an AniList-owned item: the removal
+ * Drives the detail ViewModel's episode, season and hero unmark for an AniList-owned item: the removal
  * waits for Confirm, Cancel writes nothing, and a double press writes at most one removal.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -139,6 +139,134 @@ class MetaDetailsViewModelAniListUnmarkTest {
     }
 
     @Test
+    fun `unmarking a fully watched AniList series from the hero waits, and Confirm removes it once`() {
+        val (viewModel, repository) = viewModel(episodes = listOf(1, 2))
+
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+
+        assertEquals(AniListUnmarkRequest.Title("Show", removesEntry = true), viewModel.aniListUnmarkConfirmation.value)
+        repository.verifyNothingWritten()
+
+        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed)
+        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed)
+
+        assertNull(viewModel.aniListUnmarkConfirmation.value)
+        coVerify(exactly = 1) {
+            repository.removeFromHistoryBatch(
+                PARENT,
+                null,
+                listOf(Triple(1, 1, "kitsu:7442:1"), Triple(1, 2, "kitsu:7442:2"))
+            )
+        }
+        coVerify(exactly = 1) { repository.removeFromHistoryBatch(any(), any(), any()) }
+    }
+
+    @Test
+    fun `cancelling a series unmark writes nothing and the series stays watched`() {
+        val (viewModel, repository) = viewModel()
+
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkCancelled)
+
+        assertNull(viewModel.aniListUnmarkConfirmation.value)
+        repository.verifyNothingWritten()
+        assertTrue(viewModel.isSeasonFullyWatched(1))
+        // Still watched, so the next press asks to unmark again instead of marking.
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        assertEquals(AniListUnmarkRequest.Title("Show", removesEntry = false), viewModel.aniListUnmarkConfirmation.value)
+        repository.verifyNothingWritten()
+    }
+
+    @Test
+    fun `a series that is no longer watched when confirmed is left alone`() {
+        val progress = MutableStateFlow(emptyMap<Pair<Int, Int>, WatchProgress>())
+        val (viewModel, repository) = viewModel(progress = progress)
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+
+        progress.value = emptyMap()
+        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed)
+
+        repository.verifyNothingWritten()
+    }
+
+    @Test
+    fun `an episode id that names the AniList entry holds the series unmark too`() {
+        val (viewModel, repository) = viewModel(parent = "tt0903747", videoId = { "mal:16498:$it" })
+
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+
+        assertEquals(AniListUnmarkRequest.Title("Show", removesEntry = false), viewModel.aniListUnmarkConfirmation.value)
+        repository.verifyNothingWritten()
+    }
+
+    @Test
+    fun `a series AniList does not own unmarks at once`() {
+        val (viewModel, repository) = viewModel(parent = "tt0903747")
+
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+
+        assertNull(viewModel.aniListUnmarkConfirmation.value)
+        coVerify(exactly = 1) {
+            repository.removeFromHistoryBatch(
+                "tt0903747",
+                null,
+                listOf(Triple(1, 3, "kitsu:7442:3"), Triple(1, 4, "kitsu:7442:4"))
+            )
+        }
+    }
+
+    @Test
+    fun `unmarking a watched AniList movie waits, and Confirm removes it once`() {
+        val (viewModel, repository) = movieViewModel()
+
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+
+        assertEquals(AniListUnmarkRequest.Title("Film", removesEntry = true), viewModel.aniListUnmarkConfirmation.value)
+        repository.verifyNothingWritten()
+
+        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed)
+        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkConfirmed)
+
+        assertNull(viewModel.aniListUnmarkConfirmation.value)
+        coVerify(exactly = 1) { repository.removeFromHistory(PARENT, null, null, null) }
+        coVerify(exactly = 1) { repository.removeFromHistory(any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `cancelling a movie unmark writes nothing and the movie stays watched`() {
+        val (viewModel, repository) = movieViewModel()
+
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        viewModel.onEvent(MetaDetailsEvent.OnAniListUnmarkCancelled)
+
+        assertNull(viewModel.aniListUnmarkConfirmation.value)
+        viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        assertEquals(AniListUnmarkRequest.Title("Film", removesEntry = true), viewModel.aniListUnmarkConfirmation.value)
+        repository.verifyNothingWritten()
+    }
+
+    @Test
+    fun `a movie AniList does not own unmarks at once, and an unwatched AniList movie marks at once`() {
+        val (imdbViewModel, imdbRepository) = movieViewModel(parent = "tt0245429")
+        imdbViewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        assertNull(imdbViewModel.aniListUnmarkConfirmation.value)
+        coVerify(exactly = 1) { imdbRepository.removeFromHistory("tt0245429", null, null, null) }
+
+        val (unwatchedViewModel, unwatchedRepository) = movieViewModel(watched = false)
+        unwatchedViewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched)
+        assertNull(unwatchedViewModel.aniListUnmarkConfirmation.value)
+        coVerify(exactly = 1) { unwatchedRepository.markAsCompleted(match { it.contentId == PARENT }, any<Boolean>()) }
+    }
+
+    private fun WatchProgressRepository.verifyNothingWritten() {
+        coVerify(exactly = 0) { removeFromHistory(any(), any(), any(), any()) }
+        coVerify(exactly = 0) { removeFromHistoryBatch(any(), any(), any()) }
+        coVerify(exactly = 0) { markAsCompleted(any(), any<Boolean>()) }
+        coVerify(exactly = 0) { markAsCompletedBatch(any()) }
+    }
+
+    @Test
     fun `the bookmark follows what AniList reports for the title`() {
         val bookmark = FakeBookmark(BookmarkState(CardListStatus.PLANNING, removalLosesData = false))
         val (viewModel, _) = viewModel(bookmark)
@@ -189,35 +317,69 @@ class MetaDetailsViewModelAniListUnmarkTest {
     }
 
     private fun viewModel(
-        bookmark: AniListBookmark = FakeBookmark(null)
+        bookmark: AniListBookmark = FakeBookmark(null),
+        parent: String = PARENT,
+        episodes: List<Int> = listOf(3, 4),
+        videoId: (Int) -> String = { "kitsu:7442:$it" },
+        progress: MutableStateFlow<Map<Pair<Int, Int>, WatchProgress>> = MutableStateFlow(emptyMap())
     ): Pair<MetaDetailsViewModel, WatchProgressRepository> {
+        val repository = mockk<WatchProgressRepository>(relaxed = true)
+        every { repository.getAllEpisodeProgress(any()) } returns progress
+        every { repository.isWatchedByVideoId(any(), any()) } returns null
+        val viewModel = buildViewModel(repository, bookmark, parent, "series")
+        viewModel.showMetaForTest(
+            meta(parent).copy(videos = episodes.map { video(it).copy(id = videoId(it)) })
+        )
+        // After the meta, as on a real load: the series badge is worked out when progress arrives.
+        progress.value = episodes.associate { (1 to it) to completed(it) }
+        assertTrue("the fixture must start with season 1 watched", viewModel.isSeasonFullyWatched(1))
+        return viewModel to repository
+    }
+
+    private fun movieViewModel(
+        parent: String = PARENT,
+        watched: Boolean = true
+    ): Pair<MetaDetailsViewModel, WatchProgressRepository> {
+        val repository = mockk<WatchProgressRepository>(relaxed = true)
+        every { repository.isWatched(any(), any(), any(), any()) } returns MutableStateFlow(watched)
+        every { repository.getProgress(any()) } returns MutableStateFlow(null)
+        val viewModel = buildViewModel(repository, FakeBookmark(null), parent, "movie")
+        viewModel.showMetaForTest(
+            meta(parent).copy(type = ContentType.MOVIE, name = "Film", videos = emptyList())
+        )
+        return viewModel to repository
+    }
+
+    private fun buildViewModel(
+        repository: WatchProgressRepository,
+        bookmark: AniListBookmark,
+        parent: String,
+        itemType: String
+    ): MetaDetailsViewModel {
         val profileManager = mockk<ProfileManager>(relaxed = true)
         every { profileManager.activeProfileId } returns MutableStateFlow(1)
         val store = TestPreferencesStore()
         val factory = mockk<ProfileDataStoreFactory>()
         every { factory.get(any(), any()) } returns store
-        val repository = mockk<WatchProgressRepository>(relaxed = true)
-        every { repository.getAllEpisodeProgress(any()) } returns flowOf(
-            mapOf((1 to 3) to completed(3), (1 to 4) to completed(4))
-        )
-        every { repository.isWatchedByVideoId(any(), any()) } returns null
         // A relaxed mock's generic StateFlow.value is an erased Object, so every StateFlow the
         // ViewModel reads by value gets a real one; otherwise init throws on Dispatchers.Main and the
         // next coroutine test in the JVM fails with UncaughtExceptionsBeforeTest.
         // A real holder: its updateWithValidation default argument reads a field a mock leaves null.
         val watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager)
-        // loadMeta reads these with first(), which throws on a relaxed mock's empty flow.
+        // loadMeta and computeNextToWatch read these with first(), which throws on a relaxed mock's empty flow.
         val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true)
         every { layoutPreferenceDataStore.preferExternalMetaAddonDetail } returns MutableStateFlow(false)
+        val watchProgressSettings = mockk<WatchProgressSettingsDataStore>(relaxed = true)
+        every { watchProgressSettings.nextUpFromFurthestEpisode } returns MutableStateFlow(true)
         val metaRepository = mockk<MetaRepository>(relaxed = true)
         every { metaRepository.getMetaFromAllAddons(any(), any(), any()) } returns emptyFlow()
 
-        val viewModel = MetaDetailsViewModel(
+        return MetaDetailsViewModel(
             context = mockk(relaxed = true),
             metaRepository = metaRepository,
             watchProgressRepository = repository,
             watchedItemsPreferences = WatchedItemsPreferences(factory, profileManager),
-            watchProgressSettingsDataStore = mockk(relaxed = true),
+            watchProgressSettingsDataStore = watchProgressSettings,
             layoutPreferenceDataStore = layoutPreferenceDataStore,
             episodeShuffleStore = mockk(relaxed = true),
             episodeShuffle = mockk(relaxed = true),
@@ -227,11 +389,8 @@ class MetaDetailsViewModelAniListUnmarkTest {
             watchedSeriesStateHolder = watchedSeriesStateHolder,
             aniListOwnership = RuleOwnership(),
             aniListBookmark = bookmark,
-            savedStateHandle = SavedStateHandle(mapOf("itemId" to PARENT, "itemType" to "series"))
+            savedStateHandle = SavedStateHandle(mapOf("itemId" to parent, "itemType" to itemType))
         )
-        viewModel.showMetaForTest(meta())
-        assertTrue("the fixture must start with season 1 watched", viewModel.isSeasonFullyWatched(1))
-        return viewModel to repository
     }
 
     private class RuleOwnership : AniListOwnership {
@@ -241,8 +400,8 @@ class MetaDetailsViewModelAniListUnmarkTest {
         override fun isAniListContentId(contentId: String?) = error("unused")
     }
 
-    private fun meta() = Meta(
-        id = PARENT,
+    private fun meta(id: String) = Meta(
+        id = id,
         type = ContentType.SERIES,
         name = "Show",
         poster = null,

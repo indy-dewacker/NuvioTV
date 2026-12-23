@@ -174,7 +174,9 @@ class MetaRepositoryImpl @Inject constructor(
         // internal "tv" against a series-only addon is the usual case. Resolve it
         // like the multi-addon path does, so the request and the cached entry line
         // up with the other paths.
-        val addon = findAddonByBaseUrl(addonBaseUrl)
+        val addons = installedAddonsOrEmpty()
+        val addonKey = normalizedAddonKey(addonBaseUrl)
+        val addon = addons.firstOrNull { normalizedAddonKey(it.baseUrl) == addonKey }
         val advertisedType = addon?.supportedCandidateType(requestedType, inferredType)
         if (advertisedType == null) {
             // Both fall back to the requested type, for different reasons. Log which,
@@ -211,7 +213,7 @@ class MetaRepositoryImpl @Inject constructor(
                         val cached = CachedMeta(meta, System.currentTimeMillis() + ttlMs)
                         metaCache[cacheKey] = cached
                         if (shareAcrossAddons) {
-                            addonMetaCache[metaLookupCacheKey(requestedType, id)] = cached
+                            addonMetaCache[metaLookupCacheKey(addons, requestedType, id)] = cached
                         }
                         meta
                     } else {
@@ -241,16 +243,19 @@ class MetaRepositoryImpl @Inject constructor(
         id: String,
         sourceAddonBaseUrl: String?
     ): Flow<NetworkResult<Meta>> = flow {
-        val cacheKey = metaLookupCacheKey(type, id)
-        addonMetaCache[cacheKey]?.let { cached ->
+        // Checked against the list as it is now, so a cache hit never waits for the addon list.
+        val probeKey = metaLookupCacheKey(currentEnabledAddons(), type, id)
+        addonMetaCache[probeKey]?.let { cached ->
             if (!cached.isExpired()) {
                 emit(NetworkResult.Success(cached.meta))
                 return@flow
             }
-            addonMetaCache.remove(cacheKey)
+            addonMetaCache.remove(probeKey)
         }
 
         val addons = installedAddonsOrEmpty()
+        // The result belongs to the list this request uses, which may be newer than the probed one.
+        val cacheKey = metaLookupCacheKey(addons, type, id)
 
         val requestedType = type.trim()
         val inferredType = inferCanonicalType(requestedType, id)
@@ -485,18 +490,19 @@ class MetaRepositoryImpl @Inject constructor(
         type: String,
         id: String
     ): Flow<NetworkResult<Meta>> = flow {
-        val cacheKey = metaLookupCacheKey(type, id)
-        primaryAddonMetaCache[cacheKey]?.let { cached ->
+        val probeKey = metaLookupCacheKey(currentEnabledAddons(), type, id)
+        primaryAddonMetaCache[probeKey]?.let { cached ->
             if (!cached.isExpired()) {
                 emit(NetworkResult.Success(cached.meta))
                 return@flow
             }
-            primaryAddonMetaCache.remove(cacheKey)
+            primaryAddonMetaCache.remove(probeKey)
         }
 
         emit(NetworkResult.Loading)
 
         val addons = installedAddonsOrEmpty()
+        val cacheKey = metaLookupCacheKey(addons, type, id)
         val requestedType = type.trim()
         val inferredType = inferCanonicalType(requestedType, id)
         val candidate = selectPrimaryMetaCandidate(
@@ -675,28 +681,34 @@ class MetaRepositoryImpl @Inject constructor(
         splitAddonBaseUrl(baseUrl).let { (basePath, baseQuery) -> "$basePath$baseQuery" }
 
     /**
-     * Key for the caches that are not per addon. Canonicalized so one title asked
-     * for as "tv" and as "series" shares an entry instead of taking two.
+     * Key for the caches that are not per addon. Which addon answers depends on the
+     * ordered list of enabled addons, so the key holds that list: after a profile
+     * switch or an addon change, neither a cached entry nor a request still running
+     * for the old list is found. The type is canonicalized so one title asked for as
+     * "tv" and as "series" shares an entry instead of taking two.
      */
-    private fun metaLookupCacheKey(type: String, id: String): String =
-        "${inferCanonicalType(type.trim(), id).lowercase()}:$id"
+    private fun metaLookupCacheKey(enabledAddons: List<Addon>, type: String, id: String): String {
+        val addonList = enabledAddons.joinToString("\n") { normalizedAddonKey(it.baseUrl) }
+        return "$addonList|${inferCanonicalType(type.trim(), id).lowercase()}:$id"
+    }
+
+    /** Installed, enabled addons as known right now, without the wait below. */
+    private fun currentEnabledAddons(): List<Addon> =
+        addonRepository.currentInstalledAddons().enabledAddons()
 
     /**
-     * Installed, enabled addons. Waits up to [INSTALLED_ADDONS_WAIT_MS] for a real
-     * list instead of taking the StateFlow's empty seed. Returns empty if nothing
-     * arrives in time, leaving callers to use the type as given or raise their
-     * own no-addon error.
+     * Installed, enabled addons. Waits up to [INSTALLED_ADDONS_WAIT_MS] for a list
+     * with a loaded manifest instead of taking the StateFlow's empty seed or the
+     * placeholders published while a profile switch loads. Returns the list as it is
+     * if none arrives in time, leaving callers to use the type as given or raise
+     * their own no-addon error.
      */
     private suspend fun installedAddonsOrEmpty(): List<Addon> =
         withTimeoutOrNull(INSTALLED_ADDONS_WAIT_MS) {
-            addonRepository.getInstalledAddons().filter { it.isNotEmpty() }.firstOrNull()
-        }.orEmpty().enabledAddons()
-
-    /** The installed, enabled addon at [baseUrl], if it is still installed. */
-    private suspend fun findAddonByBaseUrl(baseUrl: String): Addon? {
-        val target = normalizedAddonKey(baseUrl)
-        return installedAddonsOrEmpty().firstOrNull { normalizedAddonKey(it.baseUrl) == target }
-    }
+            addonRepository.getInstalledAddons()
+                .filter { addons -> addons.any { it.resources.isNotEmpty() } }
+                .firstOrNull()
+        }?.enabledAddons() ?: currentEnabledAddons()
 
     private fun buildMetaUrl(baseUrl: String, type: String, id: String): String {
         val (basePath, baseQuery) = splitAddonBaseUrl(baseUrl)
@@ -862,7 +874,7 @@ class MetaRepositoryImpl @Inject constructor(
     }
 
     override fun getCachedMeta(type: String, id: String): Meta? {
-        val cacheKey = metaLookupCacheKey(type, id)
+        val cacheKey = metaLookupCacheKey(currentEnabledAddons(), type, id)
         return addonMetaCache[cacheKey]?.takeIf { !it.isExpired() }?.meta
     }
 }

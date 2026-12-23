@@ -42,6 +42,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.server.AddonWebConfigMode
+import com.nuvio.tv.ui.components.TrackingAddonConsentDialog
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.TextStyle
@@ -243,9 +244,16 @@ fun EssentialAddonSetupScreen(
             uiState.pendingChange?.let { pending ->
                 ConfirmAddonChangesDialog(
                     pendingChange = pending,
-                    onConfirm = viewModel::confirmPendingChange,
+                    onConfirm = { viewModel.confirmPendingChange() },
                     onReject = viewModel::rejectPendingChange
                 )
+                if (pending.awaitingTrackingConsent) {
+                    TrackingAddonConsentDialog(
+                        addonName = pending.trackingAddonNames.orEmpty().joinToString(", "),
+                        onInstall = { viewModel.confirmPendingChange(trackingConsentGiven = true) },
+                        onDismiss = viewModel::dismissPendingTrackingConsent
+                    )
+                }
             }
         }
 

@@ -1,8 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.TestPreferencesStore
 import com.nuvio.tv.core.addon.AddonRefreshSignal
-import android.content.Context
-import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
@@ -14,8 +13,6 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
-import java.io.File
-import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,8 +36,6 @@ import org.junit.Test
 class AniListCompletedBadgeWithoutMetaTest {
 
     private val created = mutableListOf<HomeViewModel>()
-    private lateinit var tempDir: File
-    private lateinit var factory: ProfileDataStoreFactory
     private lateinit var holder: WatchedSeriesStateHolder
     private val completedOnAniList = mutableSetOf(COMPLETED)
     private val metaRepository = mockk<MetaRepository> {
@@ -51,13 +46,11 @@ class AniListCompletedBadgeWithoutMetaTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(Dispatchers.Unconfined)
-        tempDir = Files.createTempDirectory("anilist_completed_badge_meta_test").toFile()
-        val context = mockk<Context>(relaxed = true) {
-            every { applicationContext } returns this
-            every { filesDir } returns tempDir
-        }
+        // In memory: the holder writes on its own IO scope, which a test cannot join. On disk, a late
+        // write hit the deleted temp directory and failed the next coroutine test in the JVM.
+        val store = TestPreferencesStore()
+        val factory = mockk<ProfileDataStoreFactory> { every { get(any(), any()) } returns store }
         val profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
-        factory = ProfileDataStoreFactory(context)
         holder = WatchedSeriesStateHolder(factory, profileManager)
     }
 
@@ -66,10 +59,6 @@ class AniListCompletedBadgeWithoutMetaTest {
         created.forEach { it.viewModelScope.cancel() }
         created.clear()
         Dispatchers.resetMain()
-        // The holder persists in the background: an edit queued on its store runs after its writes,
-        // so the directory is not deleted under one.
-        runBlocking { factory.get(1, "watched_series_cache").edit { } }
-        tempDir.deleteRecursively()
     }
 
     @Test

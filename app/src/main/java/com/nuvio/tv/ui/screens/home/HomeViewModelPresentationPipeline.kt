@@ -7,6 +7,7 @@ import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.util.isUnreleased
+import com.nuvio.tv.core.util.toDetailReleaseStatus
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.findCollectionCatalog
@@ -318,6 +319,7 @@ private fun HomeViewModel.prefetchDetailMeta(type: String, id: String) {
             id = id
         ).first { it !is NetworkResult.Loading }
         val meta = (result as? NetworkResult.Success)?.data ?: return@launch
+        _detailStatuses.update { it + (id to meta.toDetailReleaseStatus()) }
         if (meta.malScore != null || meta.genres.isNotEmpty()) {
             updateHeroExtras(id) { it.copy(malScore = meta.malScore, genres = meta.genres) }
         }
@@ -396,16 +398,16 @@ internal fun folderSummary(titles: List<String>, more: (String) -> String): Stri
 
 /**
  * Warms the addon meta (and watch progress) of the focused item so the detail screen opens fast.
- * Debounced so a fast scroll only prefetches where focus settles.
+ * Debounced so a fast scroll only prefetches where focus settles. Focus during the startup grace
+ * period waits for it to end: a title that keeps focus reports it only once.
  */
 internal fun HomeViewModel.onItemFocusPipeline(item: MetaPreview) {
-    if (startupGracePeriodActive) return
     if (pendingFocusPrefetchItemId == item.id) return
     pendingFocusPrefetchItemId = item.id
     focusPrefetchJob?.cancel()
     focusPrefetchJob = viewModelScope.launch(Dispatchers.IO) {
         try {
-            delay(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS)
+            delay(maxOf(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS, remainingStartupGraceMs()))
             prefetchDetailMeta(item.apiType, item.id)
             watchProgressRepository.getAllEpisodeProgress(item.id.substringBefore(":")).first()
         } finally {

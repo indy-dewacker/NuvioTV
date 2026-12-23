@@ -72,6 +72,8 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.colorSpace
 import coil3.request.crossfade
+import com.nuvio.tv.core.util.DetailReleaseStatus
+import com.nuvio.tv.core.util.displayStatus
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.formatHeroRuntime
@@ -104,6 +106,7 @@ fun HeroCarousel(
     onItemClick: (MetaPreview) -> Unit,
     onItemFocus: (MetaPreview) -> Unit = {},
     onActiveItemChanged: (MetaPreview) -> Unit = {},
+    detailStatusFor: (String) -> DetailReleaseStatus?,
     focusRequester: FocusRequester? = null,
     showBackdrop: Boolean = true,
     fullWidth: Dp = Dp.Unspecified,
@@ -205,6 +208,7 @@ fun HeroCarousel(
             val item = items.getOrNull(index) ?: return@Crossfade
             HeroCarouselSlide(
                 item = item,
+                detailStatusFor = detailStatusFor,
                 showBackdrop = showBackdrop,
                 descriptionAutoScrollEnabled = descriptionAutoScrollEnabled,
                 onDescriptionScrollHoldChanged = { hold ->
@@ -260,6 +264,7 @@ fun HeroCarousel(
 @Composable
 private fun HeroCarouselSlide(
     item: MetaPreview,
+    detailStatusFor: (String) -> DetailReleaseStatus?,
     showBackdrop: Boolean,
     descriptionAutoScrollEnabled: Boolean = false,
     onDescriptionScrollHoldChanged: (Boolean) -> Unit = {}
@@ -304,8 +309,10 @@ private fun HeroCarouselSlide(
         listOfNotNull(runtimeText, releaseYear)
     }
     val ageRatingBadge = remember(item.ageRating) { heroAgeRatingBadgeText(item.ageRating) }
+    val detailStatus = detailStatusFor(item.id)
+    val status = remember(item, detailStatus) { item.displayStatus(detailStatus) }
     val statusBadge = rememberHeroStatusBadgeText(
-        status = item.status,
+        status = status,
         isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
     )
     val hasMetaBadge = ageRatingBadge != null || statusBadge != null

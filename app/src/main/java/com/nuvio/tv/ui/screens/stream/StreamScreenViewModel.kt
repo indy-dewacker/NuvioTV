@@ -304,14 +304,21 @@ class StreamScreenViewModel @Inject constructor(
             }
             StreamScreenEvent.OnRetry -> loadStreams()
             StreamScreenEvent.OnBackPress -> { /* Handle in screen */ }
+            StreamScreenEvent.OnPlayerChoiceDismissed -> resumeUnfinishedStreamLoad()
             StreamScreenEvent.OnResume -> {
                 hostInForeground.value = true
-                // Reattach to the repository-owned session if playback stopped
-                // this screen's collector before every source finished.
-                if (!streamLoadCompleted && streamLoadJob == null) {
-                    loadStreams()
-                }
+                resumeUnfinishedStreamLoad()
             }
+        }
+    }
+
+    /**
+     * Reattaches to the repository-owned session if picking a source stopped this screen's
+     * collector before every source finished.
+     */
+    private fun resumeUnfinishedStreamLoad() {
+        if (!streamLoadCompleted && streamLoadJob == null) {
+            loadStreams()
         }
     }
 
@@ -408,6 +415,8 @@ class StreamScreenViewModel @Inject constructor(
                     autoPlayHandledForSession = true
                     resolvedAutoPlayTarget = true
                     val showOverlay = playerSettings.playerPreference == PlayerPreference.EXTERNAL
+                    // The in-memory copy is gone after a restart or once another stream was picked.
+                    StreamSidecarSubtitles.set(cached.url, cached.subtitles)
                     updateUiStateIfChanged {
                         it.copy(
                             autoPlayPlaybackInfo = StreamPlaybackInfo(
@@ -632,6 +641,7 @@ class StreamScreenViewModel @Inject constructor(
                             )
                         }
                     }
+                    streamLoadCompleted = true
                     return@launch
                 }
             }
@@ -767,6 +777,10 @@ class StreamScreenViewModel @Inject constructor(
                     }
                     externalPlaybackTracker.releaseAutoNextOverlay(forceRelease = true)
                 }
+                // Every source answered. Don't wait for the timeouts below: a source picked
+                // before they elapse would make this load look unfinished.
+                ensureActive()
+                streamLoadCompleted = true
             }
 
             // Timeout semantics:
@@ -1332,7 +1346,8 @@ class StreamScreenViewModel @Inject constructor(
                     clearKeys = playbackInfo.clearKeys,
                     addonName = playbackInfo.addonName,
                     addonLogo = playbackInfo.addonLogo,
-                    streamDescription = playbackInfo.streamDescription
+                    streamDescription = playbackInfo.streamDescription,
+                    subtitles = stream.subtitles
                 )
             }
         }

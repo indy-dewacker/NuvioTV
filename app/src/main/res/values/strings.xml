@@ -250,6 +250,9 @@
     <string name="series_status_rumored">Rumored</string>
     <string name="series_status_in_production">In Production</string>
     <string name="series_status_post_production">Post Production</string>
+    <string name="series_status_currently_airing">Currently Airing</string>
+    <string name="series_status_finished_airing">Finished Airing</string>
+    <string name="series_status_not_yet_aired">Not Yet Aired</string>
     <!-- Status labels for movies (allows gendered translations in languages that need it) -->
     <string name="movie_status_ended">Ended</string>
     <string name="movie_status_continuing">Ongoing</string>
@@ -260,6 +263,9 @@
     <string name="movie_status_rumored">Rumored</string>
     <string name="movie_status_in_production">In Production</string>
     <string name="movie_status_post_production">Post Production</string>
+    <string name="movie_status_currently_airing">Currently Airing</string>
+    <string name="movie_status_finished_airing">Finished Airing</string>
+    <string name="movie_status_not_yet_aired">Not Yet Aired</string>
     <string name="action_save">Save</string>
     <string name="action_saving">Saving…</string>
 
@@ -2216,6 +2222,7 @@
     <string name="anilist_unmark_episode_message">%1$s will be marked unwatched. AniList keeps a single progress count, so every later episode will also be marked unwatched on AniList.</string>
     <string name="anilist_unmark_season_title">Mark season unwatched on AniList?</string>
     <string name="anilist_unmark_season_message">Season %1$d will be marked unwatched. Its progress on AniList will be lowered.</string>
+    <string name="anilist_unmark_title_message">%1$s will be marked unwatched. Its progress on AniList will be lowered.</string>
     <string name="anilist_unmark_removes_message">%1$s will be marked unwatched. Nothing would be left watched, so the entry is removed from your AniList list.</string>
     <string name="anilist_unmark_rewatch_message">%1$s will be marked unwatched. You are rewatching this title, so it stays on your AniList list and its progress is lowered.</string>
     <string name="anilist_unmark_confirm">Mark unwatched</string>

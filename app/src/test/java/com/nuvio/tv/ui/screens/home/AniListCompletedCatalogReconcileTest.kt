@@ -1,7 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.TestPreferencesStore
 import com.nuvio.tv.core.addon.AddonRefreshSignal
-import android.content.Context
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
@@ -15,8 +15,6 @@ import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
-import java.io.File
-import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -37,19 +35,17 @@ import org.junit.Test
 class AniListCompletedCatalogReconcileTest {
 
     private val created = mutableListOf<HomeViewModel>()
-    private lateinit var tempDir: File
     private lateinit var holder: WatchedSeriesStateHolder
 
     @Before
     fun setUp() {
         Dispatchers.setMain(Dispatchers.Unconfined)
-        tempDir = Files.createTempDirectory("anilist_catalog_reconcile_test").toFile()
-        val context = mockk<Context>(relaxed = true) {
-            every { applicationContext } returns this
-            every { filesDir } returns tempDir
-        }
+        // In memory: the holder writes on its own IO scope, which a test cannot join. On disk, a late
+        // write hit the deleted temp directory and failed the next coroutine test in the JVM.
+        val store = TestPreferencesStore()
+        val factory = mockk<ProfileDataStoreFactory> { every { get(any(), any()) } returns store }
         val profileManager = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(1) }
-        holder = WatchedSeriesStateHolder(ProfileDataStoreFactory(context), profileManager)
+        holder = WatchedSeriesStateHolder(factory, profileManager)
         // Both series hold a badge, the completed one earned from AniList's COMPLETED entry.
         holder.update(setOf(COMPLETED, PARTLY_WATCHED))
     }
@@ -59,7 +55,6 @@ class AniListCompletedCatalogReconcileTest {
         created.forEach { it.viewModelScope.cancel() }
         created.clear()
         Dispatchers.resetMain()
-        tempDir.deleteRecursively()
     }
 
     @Test

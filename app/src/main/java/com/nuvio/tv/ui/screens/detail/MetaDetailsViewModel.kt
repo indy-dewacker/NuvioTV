@@ -109,9 +109,12 @@ class MetaDetailsViewModel @Inject constructor(
     private val _effectiveContentId = MutableStateFlow(itemId)
     private val _optimisticMarks = mutableSetOf<Pair<Int, Int>>()
     private val _optimisticUnmarks = mutableSetOf<Pair<Int, Int>>()
+
+    /** Bumped when a failed write restores the optimistic sets, which are not observable themselves. */
+    private val _optimisticRollbacks = MutableStateFlow(0)
     private val aniListUnmarkGate = AniListUnmarkGate(aniListOwnership::ownsWrite)
 
-    /** An unmark of an AniList-owned episode or season waiting for the user's confirmation. */
+    /** An unmark of an AniList-owned episode, season or whole title waiting for the user's confirmation. */
     val aniListUnmarkConfirmation: StateFlow<AniListUnmarkRequest?> = aniListUnmarkGate.pending
 
     /** Null when AniList cannot track the title: the hero has no bookmark. */
@@ -288,7 +291,8 @@ class MetaDetailsViewModel @Inject constructor(
                     watchedItemsPreferences.getWatchedEpisodesForContent(cid),
                     watchProgressRepository.getAllEpisodeProgress(cid),
                     _uiState.map { it.meta?.videos }.distinctUntilChanged(),
-                ) { localWatched, progressMap, videos ->
+                    _optimisticRollbacks,
+                ) { localWatched, progressMap, videos, _ ->
                     val fromProgress = progressMap.filterValues { it.isCompleted() }.keys
                     val merged = (localWatched + fromProgress).toMutableSet()
                     // Remove optimistic unmarks — episodes the user just batch-unmarked
@@ -1077,14 +1081,23 @@ class MetaDetailsViewModel @Inject constructor(
         )
     }
 
-    private fun toggleMovieWatched() {
+    private fun toggleMovieWatched(confirmedUnmark: Boolean = false) {
         val meta = _uiState.value.meta ?: return
         if (_uiState.value.isMovieWatchedPending) return
+        if (confirmedUnmark && !_uiState.value.isMovieWatched) return
         if (meta.isSeriesWithWatchableEpisodes()) {
-            toggleSeriesWatched(meta)
+            toggleSeriesWatched(meta, confirmedUnmark)
             return
         }
         if (!meta.isWatchedAsOneItem()) return
+        if (!confirmedUnmark && _uiState.value.isMovieWatched) {
+            val media = buildTrackingMediaReference(
+                contentType = "movie",
+                parentMetaId = _effectiveContentId.value,
+                videoId = resolveFallbackVideoId()
+            )
+            if (aniListUnmarkGate.holds(media, AniListUnmarkRequest.Title(meta.name, removesEntry = true))) return
+        }
 
         viewModelScope.launch {
             _uiState.update { it.copy(isMovieWatchedPending = true) }
@@ -1106,26 +1119,34 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
-    private fun toggleSeriesWatched(meta: Meta) {
+    private fun toggleSeriesWatched(meta: Meta, confirmedUnmark: Boolean) {
         val markWatched = !_uiState.value.isMovieWatched
+        val targets = meta.watchableEpisodes().filter { video ->
+            isEpisodeWatched(video.season!!, video.episode!!) != markWatched
+        }
+        if (!markWatched && !confirmedUnmark) {
+            val request = AniListUnmarkRequest.Title(
+                name = meta.name,
+                removesEntry = targets.any { it.episode!! <= 1 }
+            )
+            // An episode id can name the AniList entry when the series id does not.
+            val held = targets.any { video ->
+                val media = buildTrackingMediaReference(
+                    contentType = "series",
+                    parentMetaId = _effectiveContentId.value,
+                    videoId = video.id,
+                    seasonNumber = video.season,
+                    episodeNumber = video.episode
+                )
+                aniListUnmarkGate.holds(media, request)
+            }
+            if (held) return
+        }
         viewModelScope.launch {
             _uiState.update { it.copy(isMovieWatchedPending = true) }
-            val targets = meta.watchableEpisodes().filter { video ->
-                val key = video.season!! to video.episode!!
-                val watched = _uiState.value.episodeProgressMap[key]?.isCompleted() == true ||
-                    key in _uiState.value.watchedEpisodes
-                watched != markWatched
-            }
             val keys = targets.map { it.season!! to it.episode!! }.toSet()
-            if (markWatched) {
-                _optimisticUnmarks -= keys
-                _optimisticMarks += keys
-            } else {
-                _optimisticMarks -= keys
-                _optimisticUnmarks += keys
-            }
-            runCatching {
-                if (targets.isEmpty()) return@runCatching
+            writeWatched(keys, markWatched) {
+                if (targets.isEmpty()) return@writeWatched
                 if (markWatched) {
                     watchProgressRepository.markAsCompletedBatch(
                         targets.map { buildCompletedEpisodeProgress(meta, it) }
@@ -1162,6 +1183,7 @@ class MetaDetailsViewModel @Inject constructor(
         when (val request = aniListUnmarkGate.confirm() ?: return) {
             is AniListUnmarkRequest.Episode -> toggleEpisodeWatched(request.video, confirmedUnmark = true)
             is AniListUnmarkRequest.Season -> markSeasonUnwatched(request.season, confirmed = true)
+            is AniListUnmarkRequest.Title -> toggleMovieWatched(confirmedUnmark = true)
         }
     }
 
@@ -1170,6 +1192,35 @@ class MetaDetailsViewModel @Inject constructor(
     internal fun showMetaForTest(meta: Meta) {
         _uiState.update { it.copy(meta = meta) }
     }
+
+    /**
+     * Runs [write] with [keys] shown as marked or unmarked at once. When it fails, the keys get back
+     * the optimistic state they had before and the screen's watched state is worked out again from
+     * what is stored.
+     */
+    private suspend fun writeWatched(
+        keys: Set<Pair<Int, Int>>,
+        markWatched: Boolean,
+        write: suspend () -> Unit
+    ): Result<Unit> {
+        val marksBefore = _optimisticMarks intersect keys
+        val unmarksBefore = _optimisticUnmarks intersect keys
+        _optimisticMarks -= keys
+        _optimisticUnmarks -= keys
+        if (markWatched) _optimisticMarks += keys else _optimisticUnmarks += keys
+        return runCatching { write() }.onFailure {
+            _optimisticMarks -= keys
+            _optimisticUnmarks -= keys
+            _optimisticMarks += marksBefore
+            _optimisticUnmarks += unmarksBefore
+            _optimisticRollbacks.update { it + 1 }
+        }
+    }
+
+    private fun showWatchedUpdateFailed(error: Throwable) = showMessage(
+        message = error.message ?: localizedContext.getString(R.string.detail_error_update_watched_failed),
+        isError = true
+    )
 
     private fun isEpisodeWatched(season: Int, episode: Int): Boolean =
         _uiState.value.episodeProgressMap[season to episode]?.isCompleted() == true
@@ -1199,15 +1250,11 @@ class MetaDetailsViewModel @Inject constructor(
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKey)
             }
 
-            runCatching {
+            writeWatched(setOf(season to episode), markWatched = !isWatched) {
                 if (isWatched) {
-                    _optimisticMarks -= season to episode
-                    _optimisticUnmarks += season to episode
                     watchProgressRepository.removeFromHistory(_effectiveContentId.value, videoId = video.id, season = season, episode = episode)
                     showMessage(localizedContext.getString(R.string.detail_episode_marked_unwatched))
                 } else {
-                    _optimisticUnmarks -= season to episode
-                    _optimisticMarks += season to episode
                     watchProgressRepository.markAsCompleted(buildCompletedEpisodeProgress(meta, video))
                     showMessage(localizedContext.getString(R.string.detail_episode_marked_watched))
                 }
@@ -1265,26 +1312,25 @@ class MetaDetailsViewModel @Inject constructor(
             }
 
             val optimisticKeys = unwatched.map { it.season!! to it.episode!! }.toSet()
-            _optimisticUnmarks -= optimisticKeys
-            _optimisticMarks += optimisticKeys
-
             val pendingKeys = unwatched.map { episodePendingKey(it) }.toSet()
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKeys)
             }
 
-            runCatching {
+            writeWatched(optimisticKeys, markWatched = true) {
                 val progressList = unwatched.map { buildCompletedEpisodeProgress(meta, it) }
                 watchProgressRepository.markAsCompletedBatch(progressList)
+            }.onSuccess {
+                showMessage(localizedContext.getString(R.string.detail_marked_episodes_watched, unwatched.size))
             }.onFailure { error ->
-                Log.w(TAG, "Failed to batch mark season $season as watched: ${error.message}")
+                Log.w(TAG, "Failed to batch mark season $season as watched", error)
+                showWatchedUpdateFailed(error)
             }
 
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKeys)
             }
             reevaluateSeriesWatchedBadge()
-            showMessage(localizedContext.getString(R.string.detail_marked_episodes_watched, unwatched.size))
         }
     }
 
@@ -1314,30 +1360,29 @@ class MetaDetailsViewModel @Inject constructor(
             }
 
             val optimisticKeys = watched.map { it.season!! to it.episode!! }.toSet()
-            _optimisticMarks -= optimisticKeys
-            _optimisticUnmarks += optimisticKeys
-
             val pendingKeys = watched.map { episodePendingKey(it) }.toSet()
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKeys)
             }
 
-            runCatching {
+            writeWatched(optimisticKeys, markWatched = false) {
                 val episodeTriples = watched.map { Triple(it.season!!, it.episode!!, it.id) }
                 watchProgressRepository.removeFromHistoryBatch(
                     contentId = _effectiveContentId.value,
                     videoId = resolveFallbackVideoId(),
                     episodes = episodeTriples
                 )
+            }.onSuccess {
+                showMessage(localizedContext.getString(R.string.detail_marked_episodes_unwatched, watched.size))
             }.onFailure { error ->
-                Log.w(TAG, "Failed to batch unmark season $season: ${error.message}")
+                Log.w(TAG, "Failed to batch unmark season $season", error)
+                showWatchedUpdateFailed(error)
             }
 
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKeys)
             }
             reevaluateSeriesWatchedBadge()
-            showMessage(localizedContext.getString(R.string.detail_marked_episodes_unwatched, watched.size))
         }
     }
 
@@ -1378,26 +1423,25 @@ class MetaDetailsViewModel @Inject constructor(
             }
 
             val optimisticKeys = unwatched.map { it.season!! to it.episode!! }.toSet()
-            _optimisticUnmarks -= optimisticKeys
-            _optimisticMarks += optimisticKeys
-
             val pendingKeys = unwatched.map { episodePendingKey(it) }.toSet()
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKeys)
             }
 
-            runCatching {
+            writeWatched(optimisticKeys, markWatched = true) {
                 val progressList = unwatched.map { buildCompletedEpisodeProgress(meta, it) }
                 watchProgressRepository.markAsCompletedBatch(progressList)
+            }.onSuccess {
+                showMessage(localizedContext.getString(R.string.detail_marked_previous_watched, unwatched.size))
             }.onFailure { error ->
-                Log.w(TAG, "Failed to batch mark previous episodes as watched: ${error.message}")
+                Log.w(TAG, "Failed to batch mark previous episodes as watched", error)
+                showWatchedUpdateFailed(error)
             }
 
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKeys)
             }
             reevaluateSeriesWatchedBadge()
-            showMessage(localizedContext.getString(R.string.detail_marked_previous_watched, unwatched.size))
         }
     }
 
@@ -1423,26 +1467,25 @@ class MetaDetailsViewModel @Inject constructor(
             }
 
             val optimisticKeys = unwatched.map { it.season!! to it.episode!! }.toSet()
-            _optimisticUnmarks -= optimisticKeys
-            _optimisticMarks += optimisticKeys
-
             val pendingKeys = unwatched.map { episodePendingKey(it) }.toSet()
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKeys)
             }
 
-            runCatching {
+            writeWatched(optimisticKeys, markWatched = true) {
                 val progressList = unwatched.map { buildCompletedEpisodeProgress(meta, it) }
                 watchProgressRepository.markAsCompletedBatch(progressList)
+            }.onSuccess {
+                showMessage(localizedContext.getString(R.string.detail_marked_episodes_watched, unwatched.size))
             }.onFailure { error ->
-                Log.w(TAG, "Failed to batch mark previous seasons as watched: ${error.message}")
+                Log.w(TAG, "Failed to batch mark previous seasons as watched", error)
+                showWatchedUpdateFailed(error)
             }
 
             _uiState.update {
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKeys)
             }
             reevaluateSeriesWatchedBadge()
-            showMessage(localizedContext.getString(R.string.detail_marked_episodes_watched, unwatched.size))
         }
     }
 

@@ -98,7 +98,7 @@ class AddonConfigServer(
             val parsed = gson.fromJson<Map<String, Any>>(body, object : TypeToken<Map<String, Any>>() {}.type)
             val urls = parseStringList(parsed["urls"])
             val catalogOrderKeys = parseStringList(parsed["catalogOrderKeys"])
-            val disabledCatalogKeys = parseStringList(parsed["disabledCatalogKeys"])
+            val disabledCatalogKeys = (parsed["disabledCatalogKeys"] as? List<*>)?.let { parseStringList(it) }
             val collectionsRaw = parsed["collections"]
             val collectionsJson = if (collectionsRaw != null) gson.toJson(collectionsRaw) else null
             val disabledCollectionKeys = parseStringList(parsed["disabledCollectionKeys"])

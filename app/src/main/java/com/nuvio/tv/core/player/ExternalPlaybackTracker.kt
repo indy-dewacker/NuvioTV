@@ -263,6 +263,26 @@ class ExternalPlaybackTracker @Inject constructor(
     /** Where the credits start for the pending external playback, when the launcher resolved them. */
     private var pendingContentEndSeconds: Double? = null
 
+    /** What a result needs from the launch it came from, read before anything can replace it. */
+    private class LaunchSession(
+        val id: Long,
+        val startPositionMs: Long,
+        val contentEndSeconds: Double?
+    )
+
+    // One id per launch: relaunching the same episode is a new session with equal metadata, and
+    // tracking can already have stopped while the session's result is still being processed.
+    private var launchSessionId = 0L
+
+    private fun currentLaunchSession() = LaunchSession(
+        id = launchSessionId,
+        // The in-memory position is zero once tracking has stopped. The persisted copy still says
+        // where this playback began, including after a process recreation.
+        startPositionMs = pendingStartPositionMs.takeIf { it > 0L }
+            ?: persistedPrefs.getLong("startPositionMs", 0L),
+        contentEndSeconds = pendingContentEndSeconds
+    )
+
     private val autoPlayNextNavigationEvents = ExternalAutoNextNavigationEvents(
         maxAgeMs = AUTO_NEXT_OVERLAY_TIMEOUT_MS
     )
@@ -309,9 +329,10 @@ class ExternalPlaybackTracker @Inject constructor(
         nextEpisodeSnapshot: ExternalNextEpisodeSnapshot? = null,
         autoNextEnabled: Boolean? = null
     ) {
-        // A manual stream choice supersedes any completion handoff still resolving for the
-        // previous player session. Auto-launched continuations keep their handoff alive.
-        if (!autoLaunch) {
+        launchSessionId++
+        // A new launch supersedes any completion handoff still resolving for the previous player
+        // session. Auto-launched continuations keep the handoff that navigated to them alive.
+        if (!autoLaunch || !autoNextNavigationPending) {
             autoNextJob?.cancel()
             autoNextJob = null
             autoNextNavigationPending = false
@@ -636,6 +657,7 @@ class ExternalPlaybackTracker @Inject constructor(
         // Backfill the duration (saved progress, else episode/movie runtime) off-thread, then
         // process. Players that DO report a duration keep the synchronous path below unchanged.
         if ((result.durationMs == null || result.durationMs <= 0L) && result.positionMs > 0L) {
+            val session = currentLaunchSession()
             scope.launch {
                 val fallback = resolveFallbackDurationMs(metadata)
                 val enriched = if (fallback > 0L) {
@@ -644,16 +666,25 @@ class ExternalPlaybackTracker @Inject constructor(
                 } else {
                     result
                 }
-                processResult(metadata, enriched)
+                processResult(metadata, enriched, session)
             }
             return
         }
 
-        processResult(metadata, result)
+        processResult(metadata, result, currentLaunchSession())
     }
 
-    /** Completion check + save + auto-next + cleanup for a result with a resolved duration. */
-    private fun processResult(metadata: ExternalPlaybackMetadata, result: ExternalPlayerResult) {
+    /**
+     * Completion check + save + auto-next + cleanup for a result with a resolved duration.
+     * When another launch started after [session], only the progress is saved: the pending metadata,
+     * its persisted copy, the loader and the navigation belong to that newer launch.
+     */
+    private fun processResult(
+        metadata: ExternalPlaybackMetadata,
+        result: ExternalPlayerResult,
+        session: LaunchSession
+    ) {
+        val superseded = session.id != launchSessionId
         // Debrid cache-sync placeholders (e.g. Comet) play a few-second clip to its end and report
         // a normal completion. Ignore an implausibly short playback so it isn't marked watched and
         // doesn't chain auto-next through the season. A missing/zero duration is left to the normal
@@ -661,6 +692,7 @@ class ExternalPlaybackTracker @Inject constructor(
         val duration = result.durationMs
         if (duration != null && duration in 1 until MIN_REAL_PLAYBACK_DURATION_MS) {
             Log.d(TAG, "Ignoring ${duration}ms playback (likely a cache-sync placeholder)")
+            if (superseded) return
             _autoNextOverlay.value = null
             clearPersistedMetadata()
             stopTracking()
@@ -673,15 +705,23 @@ class ExternalPlaybackTracker @Inject constructor(
             // Player sends only end_by=playback_completion). An explicit 100% forces
             // WatchProgress.isCompleted(), which makes the repository flag the item watched
             // (and sync it) regardless of the reported position/duration.
-            saveProgress(metadata, result.positionMs, result.durationMs, explicitPercent = 100f)
+            saveProgress(
+                metadata,
+                result.positionMs,
+                result.durationMs,
+                session,
+                explicitPercent = 100f,
+                reportedCompletion = !result.endedByUser
+            )
             // Try to auto-advance to the next episode.
-            maybeTriggerAutoNextEpisode(metadata)
+            if (!superseded) maybeTriggerAutoNextEpisode(metadata)
         } else {
-            saveProgress(metadata, result.positionMs, result.durationMs)
+            saveProgress(metadata, result.positionMs, result.durationMs, session)
             // Not a completion — drop the optimistic auto-next loader so we fall back to the
             // stream screen instead of leaving the loader stuck.
-            _autoNextOverlay.value = null
+            if (!superseded) _autoNextOverlay.value = null
         }
+        if (superseded) return
 
         // Result consumed — safe to drop the persisted copy now.
         clearPersistedMetadata()
@@ -1285,7 +1325,7 @@ class ExternalPlaybackTracker @Inject constructor(
             }
             if (result != null) {
                 Log.d(TAG, "Zidoo monitor: pos=${result.positionMs}ms, dur=${result.durationMs}ms")
-                saveProgress(metadata, result.positionMs, result.durationMs)
+                saveProgress(metadata, result.positionMs, result.durationMs, currentLaunchSession())
             }
             clearPersistedMetadata()
             _autoNextOverlay.value = null
@@ -1319,14 +1359,12 @@ class ExternalPlaybackTracker @Inject constructor(
         metadata: ExternalPlaybackMetadata,
         positionMs: Long,
         durationMs: Long?,
-        explicitPercent: Float? = null
+        session: LaunchSession,
+        explicitPercent: Float? = null,
+        reportedCompletion: Boolean = false
     ) {
         val effectiveDuration = durationMs ?: 0L
-        // A result whose duration was backfilled runs after the screen's ON_RESUME has already
-        // stopped tracking, so the in-memory position can be zero by now. The persisted copy still
-        // says where this playback began, including after a process recreation.
-        val startPositionMs = pendingStartPositionMs.takeIf { it > 0L }
-            ?: persistedPrefs.getLong("startPositionMs", 0L)
+        val startPositionMs = session.startPositionMs
         val startedAboveCompletionBar = effectiveDuration > 0L &&
             startPositionMs > 0L &&
             startPositionMs.toDouble() / effectiveDuration.toDouble() * 100.0 >=
@@ -1336,7 +1374,7 @@ class ExternalPlaybackTracker @Inject constructor(
         } else {
             null
         }
-        val contentEndPercent = pendingContentEndSeconds?.let { seconds ->
+        val contentEndPercent = session.contentEndSeconds?.let { seconds ->
             if (effectiveDuration <= 0L) {
                 null
             } else {
@@ -1386,13 +1424,16 @@ class ExternalPlaybackTracker @Inject constructor(
                 Log.w(TAG, "Watch progress could not be saved", error)
             }
 
-            val progressPercent = if (effectiveDuration > 0L) {
-                (positionMs.toFloat() / effectiveDuration.toFloat() * 100f).coerceIn(0f, 100f)
-            } else {
-                0f
+            // A completion the player reported counts as finished whatever position came with it:
+            // some players return none, or one that was reset at the end of the file. One inferred
+            // from the position of a user exit keeps its real percentage.
+            val progressPercent = when {
+                reportedCompletion -> 100f
+                effectiveDuration > 0L ->
+                    (positionMs.toFloat() / effectiveDuration.toFloat() * 100f).coerceIn(0f, 100f)
+                else -> 0f
             }
-            val reportedCompletion = explicitPercent != null && explicitPercent >= 100f
-            if (progressPercent > 0f || reportedCompletion) {
+            if (progressPercent > 0f) {
                 addonEventDispatcher.player(
                     target = AddonPlayerEventTarget(
                         type = metadata.contentType,
@@ -1402,8 +1443,6 @@ class ExternalPlaybackTracker @Inject constructor(
                     currentTimeMs = if (positionMs <= 0L && reportedCompletion) effectiveDuration else positionMs,
                     durationMs = effectiveDuration
                 )
-            }
-            if (progressPercent > 0f) {
                 val scrobbleItem = buildScrobbleItem(metadata)
                 if (scrobbleItem != null) {
                     // The external player reports its start when it is already over, so the item's
