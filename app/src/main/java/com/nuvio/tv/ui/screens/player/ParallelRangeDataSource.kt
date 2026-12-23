@@ -896,7 +896,11 @@ internal class ParallelRangeDataSource(
 
             if (!future.isDone) {
                 val served = awaitServeFromInFlight(activeSession, chunkIndex, future, buffer, offset, toRead)
-                if (served > 0) return served
+                if (served > 0) {
+                    // Bytes of an unfinished chunk count as reading it: prefetch ahead as below.
+                    scheduleChunks()
+                    return served
+                }
             }
             try {
 

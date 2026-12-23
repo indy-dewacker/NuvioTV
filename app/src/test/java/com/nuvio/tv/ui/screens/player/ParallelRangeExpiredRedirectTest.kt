@@ -40,7 +40,7 @@ class ParallelRangeExpiredRedirectTest {
 
     @Volatile private var redirectTo = "/signed-a"
     @Volatile private var playStatus = 302
-    @Volatile private var failA: ((start: Int) -> MockResponse?) = { null }
+    @Volatile private var failA: ((RecordedRequest) -> MockResponse?) = { null }
 
     private fun uriOf(url: String): Uri = mockk(relaxed = true) {
         every { this@mockk.toString() } returns url
@@ -57,7 +57,7 @@ class ParallelRangeExpiredRedirectTest {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse = when (request.path) {
                 "/play" -> MockResponse().setResponseCode(playStatus).setHeader("Location", redirectTo)
-                "/signed-a" -> failA(request.start()) ?: serve(fileA, request)
+                "/signed-a" -> failA(request) ?: serve(fileA, request)
                 else -> serve(fileB, request)
             }
         }
@@ -130,6 +130,12 @@ class ParallelRangeExpiredRedirectTest {
     /** Paths requested until the server has been quiet for a while. */
     private fun drainRequests(): List<String> =
         generateSequence { server.takeRequest(300, TimeUnit.MILLISECONDS) }.map { it.path.orEmpty() }.toList()
+
+    /** Waits for the request that starts at [start]; the timeout only ends a failing run. */
+    private fun assertRequested(start: Int) = assertTrue(
+        "the chunk at $start was requested",
+        generateSequence { server.takeRequest(10, TimeUnit.SECONDS) }.any { it.start() == start },
+    )
 
     /** Reads past the bootstrap window, runs [fail], reads on into the failure, and returns the bytes read. */
     private fun DataSource.readUntilFailure(
@@ -282,13 +288,12 @@ class ParallelRangeExpiredRedirectTest {
         val first = factory.createDataSource()
         first.open(spec(0))
         redirectTo = "/signed-b"
-        failA = { start -> if (start >= 1_572_864) MockResponse().setResponseCode(403) else null }
+        failA = { if (it.start() >= 1_572_864) MockResponse().setResponseCode(403) else null }
 
         // Past 1 MiB the source prefetches further ahead, up to the rejected chunk.
         val out = ByteArrayOutputStream()
         first.readInto(out, limit = 1_100_000)
-        val starts = generateSequence { server.takeRequest(300, TimeUnit.MILLISECONDS) }.map { it.start() }.toList()
-        assertTrue("the chunk ahead was requested", 1_572_864 in starts)
+        assertRequested(1_572_864)
 
         assertThrows(IOException::class.java) { first.readInto(out) }
         first.close()
@@ -297,6 +302,23 @@ class ParallelRangeExpiredRedirectTest {
         val second = factory.createDataSource()
         assertEquals(548_576L, second.open(spec(500_000)))
         second.close()
+    }
+
+    @Test
+    fun `chunks ahead are requested while the chunk being read is still arriving`() {
+        val source = factory().createDataSource()
+        source.open(spec(0))
+        failA = {
+            if (it.start() == 1_048_576) serve(fileA, it).throttleBody(65_536, 250, TimeUnit.MILLISECONDS) else null
+        }
+
+        val out = ByteArrayOutputStream()
+        source.readInto(out, limit = 1_100_000)
+        assertRequested(1_572_864)
+
+        source.readInto(out)
+        source.close()
+        assertArrayEquals(fileA, out.toByteArray())
     }
 
     @Test
