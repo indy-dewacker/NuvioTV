@@ -156,6 +156,7 @@ class ContinueWatchingNoPosterEnrichmentTest {
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
             aniListBookmark = mockk(relaxed = true),
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
             metaRepository = mockk(relaxed = true),
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,

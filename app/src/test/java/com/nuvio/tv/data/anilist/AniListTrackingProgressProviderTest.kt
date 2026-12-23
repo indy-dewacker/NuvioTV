@@ -381,6 +381,31 @@ class AniListTrackingProgressProviderTest {
     }
 
     /** The episode the home screen's Next Up offers for this seed, read from addon meta shaped like AIOMetadata's. */
+    @Test
+    fun `a queued unmark that deletes the entry takes it off at once`() {
+        for (episode in listOf(1, null)) {
+            val projection = projectionAfterUnmark(AniListStatus.CURRENT, episode)
+
+            assertNull("episode $episode", projection.listStatus("mal:5114"))
+            assertEquals("episode $episode", emptyList<WatchProgress>(), projection.nextUpSeeds)
+        }
+    }
+
+    @Test
+    fun `a queued unmark of the whole rewatch keeps the entry`() {
+        for (episode in listOf(1, null)) {
+            val projection = projectionAfterUnmark(AniListStatus.REPEATING, episode)
+
+            assertEquals(CardListStatus.REWATCHING, projection.listStatus("mal:5114"))
+            assertFalse(projection.isWatched("mal:5114", 1))
+        }
+    }
+
+    private fun projectionAfterUnmark(status: AniListStatus, episode: Int?) = AniListProgressProjection(
+        entries = listOf(entry(idMal = 5114, status = status, progress = 5, episodes = 12)),
+        writes = listOf(AniListQueuedWrite("mal:5114", 42, AniListWriteEvent.Unmarked(episode), "a"))
+    )
+
     private fun WatchProgress.nextEpisode(): Int? =
         resolveNextUpVideoFromMeta(this, addonMeta(contentId), showUnairedNextUp = false)?.episode
 

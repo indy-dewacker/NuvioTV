@@ -53,6 +53,7 @@ class HomeViewModel @Inject constructor(
     internal val catalogRepository: CatalogRepository,
     internal val watchProgressRepository: WatchProgressRepository,
     internal val aniListBookmark: com.nuvio.tv.data.anilist.AniListBookmark,
+    aniListOwnership: com.nuvio.tv.data.anilist.AniListOwnership,
     internal val metaRepository: MetaRepository,
     internal val episodeShuffleStore: com.nuvio.tv.data.local.EpisodeShuffleStore,
     internal val episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffle,
@@ -93,6 +94,10 @@ class HomeViewModel @Inject constructor(
     }
 
     internal val _uiState = MutableStateFlow(HomeUiState())
+    internal val aniListUnmarkGate =
+        com.nuvio.tv.ui.screens.detail.AniListUnmarkGate(aniListOwnership::ownsWrite)
+    /** The series whose unmark [aniListUnmarkGate] holds. */
+    internal var heldSeriesUnmark: MetaPreview? = null
     internal val shuffleHomeRefresh = MutableStateFlow(HomeShuffleRefresh())
     val uiState: StateFlow<HomeUiState> by lazy { createShuffleHomeState() }
 

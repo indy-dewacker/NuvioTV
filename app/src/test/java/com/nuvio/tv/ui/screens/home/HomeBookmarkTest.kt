@@ -193,6 +193,7 @@ class HomeBookmarkTest {
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = mockk(relaxed = true),
             aniListBookmark = bookmark,
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
             metaRepository = mockk(relaxed = true),
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = mockk(relaxed = true),

@@ -258,6 +258,7 @@ class HomeLibraryPremieresStartupTest {
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
             aniListBookmark = mockk(relaxed = true),
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
             metaRepository = metaRepository,
             collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,
