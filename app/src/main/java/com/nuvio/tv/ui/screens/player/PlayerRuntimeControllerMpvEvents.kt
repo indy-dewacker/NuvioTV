@@ -466,6 +466,7 @@ internal fun PlayerRuntimeController.scheduleMpvStableProgressReset() {
             !mpvErrorRecoveryArmed &&
             _uiState.value.error == null
         ) {
+            linkRefreshAttempted = false
             resetErrorRetryState()
         }
     }
