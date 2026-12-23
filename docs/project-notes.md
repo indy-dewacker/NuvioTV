@@ -10,7 +10,7 @@
 - Unit tests: CI subset is in `.github/workflows/pr-full-debug-build.yml`.
 - Needs the Android SDK: `sdk.dir` in `local.properties` (gitignored, copy from `local.example.properties`) or `ANDROID_HOME`.
 - Needs JDK 17: set `JAVA_HOME` to it.
-- Windows host: JDK 17 is at `C:/Program Files/Java/jdk-17`; a fresh worktree needs `local.properties` copied from the main checkout.
+- Windows host: JDK 17 is at `C:/Program Files/Java/jdk-17`; Claude Code copies `local.properties` from the main checkout into every worktree it creates (`.worktreeinclude`); after a manual `git worktree add`, copy it yourself.
 - Needs the fork's release keystore even for debug builds (they use the release signing config): set the four `NUVIO_RELEASE_*` keys in `local.properties`. See Signing key below and `docs/solutions/debug-build-keystore-not-found.md`.
 - Parallel Gradle runs (one per worktree): add `-Pkotlin.compiler.execution.strategy=in-process`, or the Kotlin daemon runs out.
 - Build cache: Gradle user home (~/.gradle) is shared across worktrees; each worktree has its own `build/` and needs its own `local.properties`.
