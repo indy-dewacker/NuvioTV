@@ -1,31 +1,478 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T00:00:00Z",
+  "generatedAt": "2026-12-22T17:51:03.763Z",
   "title": "Design System: Nuvio Anime",
   "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "House Black",
+        "canonical": "#0d0d0d",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "background-elevated": {
+        "role": "neutral",
+        "displayName": "Raised Panel",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "background-card": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "#242424",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Theater White",
+        "canonical": "#f5f5f5",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "accent-variant": {
+        "role": "primary",
+        "displayName": "Accent Variant",
+        "canonical": "#e0e0e0",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On Accent",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "focus-ring": {
+        "role": "primary",
+        "displayName": "Spotlight",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "focus-bg": {
+        "role": "neutral",
+        "displayName": "Focus Background",
+        "canonical": "#303030",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Screen Text",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Metadata Grey",
+        "canonical": "#b3b3b3",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "text-tertiary": {
+        "role": "neutral",
+        "displayName": "Quiet Grey",
+        "canonical": "#808080",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "text-disabled": {
+        "role": "neutral",
+        "displayName": "Disabled",
+        "canonical": "#4d4d4d",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "rating": {
+        "role": "status",
+        "displayName": "Rating",
+        "canonical": "#ffd700",
+        "tonalRamp": [
+          "#100b00",
+          "#2f2600",
+          "#4f4103",
+          "#75620c",
+          "#9a8211",
+          "#c5a60c",
+          "#e0ca74",
+          "#f9efc6"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#4caf50",
+        "tonalRamp": [
+          "#001000",
+          "#013006",
+          "#04510f",
+          "#0f781d",
+          "#369b3c",
+          "#69bf6a",
+          "#a4dca3",
+          "#dcf8da"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error",
+        "canonical": "#cf6679",
+        "tonalRamp": [
+          "#200005",
+          "#4b051b",
+          "#781531",
+          "#a03c51",
+          "#c55d70",
+          "#e88696",
+          "#fab5be",
+          "#ffe8ea"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "#ffb74d",
+        "tonalRamp": [
+          "#150800",
+          "#372100",
+          "#5b3b04",
+          "#875800",
+          "#af7612",
+          "#d99a3c",
+          "#edc28a",
+          "#ffebd2"
+        ]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Info",
+        "canonical": "#29b6f6",
+        "tonalRamp": [
+          "#000d18",
+          "#012a3d",
+          "#044866",
+          "#0e6b94",
+          "#148ec2",
+          "#41b4ed",
+          "#91d4fb",
+          "#def2ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "hero titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "screen titles."
+      },
+      "section-title": {
+        "displayName": "Section title",
+        "purpose": "catalog row headers."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "cards and nav."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "descriptions."
+      },
+      "metadata": {
+        "displayName": "Metadata",
+        "purpose": "year, runtime, genres."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "badges only."
+      }
+    },
     "shadows": [
-      {"name": "elevation-card", "value": "0 2px 4px #00000066", "purpose": "Resting card, 2dp."},
-      {"name": "elevation-menu", "value": "0 8px 16px #00000080", "purpose": "Focused card and menus, 8dp."},
-      {"name": "elevation-dialog", "value": "0 12px 24px #00000099", "purpose": "Dialogs, 12dp."},
-      {"name": "elevation-overlay", "value": "0 16px 32px #000000b3", "purpose": "Overlays, 16dp."}
+      {
+        "name": "elevation-card",
+        "value": "0 2px 4px #00000066",
+        "purpose": "Card, 2dp."
+      },
+      {
+        "name": "elevation-menu",
+        "value": "0 8px 16px #00000080",
+        "purpose": "Focused card and menus, 8dp."
+      },
+      {
+        "name": "elevation-dialog",
+        "value": "0 12px 24px #00000099",
+        "purpose": "Dialogs, 12dp."
+      },
+      {
+        "name": "elevation-overlay",
+        "value": "0 16px 32px #000000b3",
+        "purpose": "Overlays, 16dp."
+      }
     ],
     "motion": [
-      {"name": "duration-fast", "value": "180ms", "purpose": "Focus transitions."},
-      {"name": "ease-emphasized", "value": "cubic-bezier(.2,0,0,1)", "purpose": "Emphasized motion."},
-      {"name": "ease-standard", "value": "FastOutSlowIn", "purpose": "Default easing."}
+      {
+        "name": "duration-quick",
+        "value": "125ms",
+        "purpose": "Quick feedback."
+      },
+      {
+        "name": "duration-fast",
+        "value": "180ms",
+        "purpose": "Focus transitions."
+      },
+      {
+        "name": "duration-medium",
+        "value": "350ms",
+        "purpose": "Medium transitions."
+      },
+      {
+        "name": "duration-slow",
+        "value": "450ms",
+        "purpose": "Slow transitions."
+      },
+      {
+        "name": "duration-overlay",
+        "value": "400ms",
+        "purpose": "Overlays."
+      },
+      {
+        "name": "duration-hero",
+        "value": "450ms",
+        "purpose": "Hero changes."
+      },
+      {
+        "name": "duration-shimmer",
+        "value": "1200ms",
+        "purpose": "Loading shimmer."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(.4,0,.2,1)",
+        "purpose": "FastOutSlowIn, default easing."
+      },
+      {
+        "name": "ease-emphasized",
+        "value": "cubic-bezier(.2,0,0,1)",
+        "purpose": "Emphasized motion."
+      },
+      {
+        "name": "ease-decelerate",
+        "value": "cubic-bezier(0,0,.2,1)",
+        "purpose": "LinearOutSlowIn."
+      },
+      {
+        "name": "ease-accelerate",
+        "value": "cubic-bezier(.4,0,1,1)",
+        "purpose": "Exits."
+      }
     ]
   },
-  "components": [],
+  "components": [
+    {
+      "name": "Poster Card",
+      "kind": "card",
+      "refersTo": "card-poster",
+      "description": "Catalog rail item, 126 x 189, title below. Focus adds the ring, lift and focus fill.",
+      "html": "<button class=\"ds-poster\"><span class=\"ds-poster-art\"></span><span class=\"ds-poster-title\">Title</span></button>",
+      "css": ".ds-poster{font-family:Inter,system-ui,sans-serif;width:126px;padding:0;border:0;background:transparent;color:#ffffff;text-align:left;outline:none;cursor:pointer;}.ds-poster-art{display:block;height:189px;border-radius:12px;background:#242424;box-shadow:0 2px 4px #00000066;transition:transform 180ms cubic-bezier(.4,0,.2,1),background-color 180ms cubic-bezier(.4,0,.2,1);}.ds-poster-title{display:block;margin-top:9px;font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;}.ds-poster:hover .ds-poster-art,.ds-poster:focus-visible .ds-poster-art{outline:2px solid #ffffff;background:#303030;box-shadow:0 8px 16px #00000080;transform:scale(1.02);}.ds-poster:active .ds-poster-art{transform:scale(.98);}@media (prefers-reduced-motion:reduce){.ds-poster .ds-poster-art,.ds-poster:hover .ds-poster-art,.ds-poster:focus-visible .ds-poster-art,.ds-poster:active .ds-poster-art{transform:none;transition:none;}}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Accent-filled main action.",
+      "html": "<button class=\"ds-btn-primary\">Play</button>",
+      "css": ".ds-btn-primary{font-family:Inter,system-ui,sans-serif;height:52px;padding:0 24px;border:0;border-radius:12px;background:#f5f5f5;color:#111111;font-size:14px;line-height:20px;font-weight:600;letter-spacing:.1px;outline:none;outline-offset:2px;cursor:pointer;transition:transform 180ms cubic-bezier(.4,0,.2,1),background-color 180ms cubic-bezier(.4,0,.2,1);}.ds-btn-primary:hover,.ds-btn-primary:focus-visible{outline:2px solid #ffffff;transform:scale(1.02);}.ds-btn-primary:active{transform:scale(.98);}@media (prefers-reduced-motion:reduce){.ds-btn-primary,.ds-btn-primary:hover,.ds-btn-primary:focus-visible,.ds-btn-primary:active{transform:none;transition:none;}}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "description": "Neutral action on card stock, as in ErrorState.",
+      "html": "<button class=\"ds-btn-secondary\">Retry</button>",
+      "css": ".ds-btn-secondary{font-family:Inter,system-ui,sans-serif;height:52px;padding:0 24px;border:0;border-radius:12px;background:#242424;color:#ffffff;font-size:14px;line-height:20px;font-weight:600;letter-spacing:.1px;outline:none;cursor:pointer;transition:transform 180ms cubic-bezier(.4,0,.2,1),background-color 180ms cubic-bezier(.4,0,.2,1);}.ds-btn-secondary:hover,.ds-btn-secondary:focus-visible{outline:2px solid #ffffff;background:#303030;transform:scale(1.02);}.ds-btn-secondary:active{transform:scale(.98);}@media (prefers-reduced-motion:reduce){.ds-btn-secondary,.ds-btn-secondary:hover,.ds-btn-secondary:focus-visible,.ds-btn-secondary:active{transform:none;transition:none;}}"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "description": "Single-line field. Focus swaps the hairline for the ring; no scale.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Search\" aria-label=\"Search\">",
+      "css": ".ds-input{font-family:Inter,system-ui,sans-serif;box-sizing:border-box;width:280px;padding:14px 16px;border:0;border-radius:12px;background:#242424;color:#ffffff;font-size:14px;line-height:20px;letter-spacing:.25px;outline:1px solid #333333;}.ds-input::placeholder{color:#808080;opacity:1;}.ds-input:hover,.ds-input:focus-visible{outline:2px solid #ffffff;}@media (prefers-reduced-motion:reduce){.ds-input,.ds-input:hover,.ds-input:focus-visible,.ds-input:active{transform:none;transition:none;}}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Source and filter chip. Focused and selected chips fill with the accent.",
+      "html": "<button class=\"ds-chip\">All</button> <button class=\"ds-chip ds-chip-selected\" aria-pressed=\"true\">Selected</button>",
+      "css": ".ds-chip{font-family:Inter,system-ui,sans-serif;height:32px;padding:0 16px;border:0;border-radius:999px;background:#242424;color:#b3b3b3;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;outline:1px solid #333333;cursor:pointer;transition:transform 180ms cubic-bezier(.4,0,.2,1),background-color 180ms cubic-bezier(.4,0,.2,1);}.ds-chip-selected{background:#f5f5f5;color:#111111;}.ds-chip:hover,.ds-chip:focus-visible{outline:2px solid #ffffff;background:#f5f5f5;color:#111111;transform:scale(1.02);}.ds-chip:active{transform:scale(.98);}@media (prefers-reduced-motion:reduce){.ds-chip,.ds-chip:hover,.ds-chip:focus-visible,.ds-chip:active{transform:none;transition:none;}}"
+    },
+    {
+      "name": "Sidebar Item",
+      "kind": "nav",
+      "description": "Sidebar destination. Selected uses an accent tint; focus uses a white tint.",
+      "html": "<button class=\"ds-nav ds-nav-selected\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/></svg><span>Home</span></button> <button class=\"ds-nav\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5zM9.500 14a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z\"/></svg><span>Search</span></button>",
+      "css": ".ds-nav{font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:14px;width:148px;height:52px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#b3b3b3;font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;outline:none;cursor:pointer;transition:background-color 180ms cubic-bezier(.4,0,.2,1);}.ds-nav-selected{background:rgba(245,245,245,.15);color:#f5f5f5;}.ds-nav:hover,.ds-nav:focus-visible{background:rgba(255,255,255,.12);color:#ffffff;}.ds-nav-selected:hover,.ds-nav-selected:focus-visible{background:rgba(245,245,245,.28);color:#f5f5f5;}.ds-nav:active{background:rgba(255,255,255,.2);}@media (prefers-reduced-motion:reduce){.ds-nav{transition:none;}}"
+    },
+    {
+      "name": "Dialog",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "Modal panel with title, subtitle and actions.",
+      "html": "<div class=\"ds-dialog\" role=\"group\" aria-label=\"Dialog\"><div class=\"ds-dialog-title\">Title</div><div class=\"ds-dialog-sub\">Subtitle</div><button class=\"ds-dialog-action\">Action</button></div>",
+      "css": ".ds-dialog{font-family:Inter,system-ui,sans-serif;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;width:min(520px,100%);padding:24px;border:1px solid #333333;border-radius:16px;background:#1a1a1a;color:#ffffff;box-shadow:0 12px 24px #00000099;}.ds-dialog-title{font-size:20px;line-height:28px;font-weight:500;}.ds-dialog-sub{color:#b3b3b3;font-size:14px;line-height:20px;letter-spacing:.25px;}.ds-dialog-action{font-family:Inter,system-ui,sans-serif;height:52px;padding:0 24px;border:0;border-radius:12px;background:#242424;color:#ffffff;font-size:14px;font-weight:600;text-align:left;outline:none;cursor:pointer;transition:transform 180ms cubic-bezier(.4,0,.2,1),background-color 180ms cubic-bezier(.4,0,.2,1);}.ds-dialog-action:hover,.ds-dialog-action:focus-visible{outline:2px solid #ffffff;background:#303030;transform:scale(1.02);}.ds-dialog-action:active{transform:scale(.98);}@media (prefers-reduced-motion:reduce){.ds-dialog-action,.ds-dialog-action:hover,.ds-dialog-action:focus-visible,.ds-dialog-action:active{transform:none;transition:none;}}"
+    },
+    {
+      "name": "List Status Marker",
+      "kind": "custom",
+      "description": "21px AniList status disc on card art. Planning uses the accent; Watching uses info.",
+      "html": "<span class=\"ds-status\" role=\"img\" aria-label=\"Planning\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z\"/></svg></span> <span class=\"ds-status ds-status-watching\" role=\"img\" aria-label=\"Watching\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg></span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#f5f5f5;color:#111111;}.ds-status-watching{background:#29b6f6;}"
+    }
+  ],
   "narrative": {
     "northStar": "The Dark Theater",
-    "overview": "The room is dim and the artwork is lit. Chrome recedes into near-black surfaces so posters and backdrops carry every screen, and the only bright thing the interface adds is the focus ring, the spotlight that shows where the remote is.",
-    "keyCharacteristics": ["Dark only; AMOLED mode swaps backgrounds to pure black.", "Focus is the interaction: scale, ring and tinted fill.", "Flat and tonal; depth comes from surface steps, scrims and glass, not decoration.", "Seven accent themes with shared neutrals."],
-    "rules": [
-      {"name": "The Spotlight Rule", "body": "The focus ring and focus fill are the brightest, most saturated element on screen; nothing else competes with them.", "section": "colors"},
-      {"name": "The Status Only Rule", "body": "Gold rating, green watched, rose-red error, amber warning, light-blue info are for status and never decoration.", "section": "colors"},
-      {"name": "The Flat Until Focused Rule", "body": "Resting surfaces stay flat; focus is what lifts an item (scale 1.02, 8dp).", "section": "elevation"}
+    "overview": "The room is dim and the artwork is lit. Chrome recedes into near-black surfaces so posters and backdrops carry every screen, and the only bright thing the interface adds is the focus ring, the spotlight that shows where the remote is. Seven accent themes tint that spotlight and the card surfaces without ever leaving the dark.\n\nConfirmed rejection: phone-style UI on TV. No hover, no small touch targets, no bottom tab bars; everything is reachable and legible by D-pad from about 3 m.",
+    "keyCharacteristics": [
+      "Dark only; AMOLED mode swaps backgrounds to pure black.",
+      "Focus is the interaction: scale, ring and tinted fill.",
+      "Flat and tonal; depth comes from surface steps, scrims and glass, not decoration.",
+      "Seven accent themes (white default, crimson, ocean, violet, emerald, amber, rose) with shared neutrals."
     ],
-    "dos": ["Do give every interactive element a visible focus state.", "Do keep text at 12 or larger (badges excepted) and secondary text at neutral-400 or brighter."],
-    "donts": ["Don't design for touch or hover: no small targets, no bottom tab bars.", "Don't add a light theme or decorative gradients and glow.", "Don't use status colors for decoration."]
+    "rules": [
+      {
+        "name": "The Spotlight Rule",
+        "body": "The focus ring and focus fill are the brightest, most saturated element on screen; nothing else competes with them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Only Rule",
+        "body": "Gold rating, green watched, rose-red error, amber warning, light-blue info are for status and never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Until Focused Rule",
+        "body": "Resting surfaces stay flat; focus is what lifts an item (scale 1.02, 8dp).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every interactive element a visible focus state.",
+      "Do keep text at 12 or larger (badges excepted) and secondary text at `neutral-400` or brighter.",
+      "Do use `on-accent` for text on accent fills (dark on the White theme).",
+      "Do use radius 12 for posters, buttons and fields; 16 for dialogs."
+    ],
+    "donts": [
+      "Don't design for touch or hover: no small targets, no bottom tab bars.",
+      "Don't add a light theme or decorative gradients and glow.",
+      "Don't use status colors for decoration."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "6109fce4d2608d1018444c4fb239fe591afa3aac8976abb5b3fede00b7b0be26"
   }
 }
