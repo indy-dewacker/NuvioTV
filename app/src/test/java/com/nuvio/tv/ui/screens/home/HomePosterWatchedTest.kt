@@ -14,6 +14,7 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.repository.WatchProgressRepository
+import com.nuvio.tv.ui.screens.detail.AniListUnmarkRequest
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -126,6 +127,37 @@ class HomePosterWatchedTest {
     }
 
     @Test
+    fun `Home does not unmark a series whose episodes are AniList's without asking`() {
+        val repository = watchProgressRepository(watchedIds = emptySet())
+        val viewModel = newViewModel(repository, seriesMeta("tt0903747", episodeIdPrefix = "mal:5114"), aniListConnected = true)
+        val series = youtubeVideo().copy(id = "tt0903747", type = ContentType.SERIES, rawType = "series")
+        viewModel.togglePosterSeriesWatched(series)
+        awaitNothingPending(viewModel)
+
+        viewModel.togglePosterSeriesWatched(series)
+        awaitNothingPending(viewModel)
+
+        coVerify(exactly = 0) { repository.removeFromHistoryBatch(any(), any(), any()) }
+        val statusKey = homeItemStatusKey(series.id, "series")
+        assertEquals(true, viewModel._uiState.value.movieWatchedStatus[statusKey])
+        val asked = AniListUnmarkRequest.Title(name = series.name, removesEntry = true)
+        assertEquals(asked, viewModel.aniListUnmarkConfirmation.value)
+
+        viewModel.cancelAniListUnmark()
+        viewModel.confirmAniListUnmark()
+        coVerify(exactly = 0) { repository.removeFromHistoryBatch(any(), any(), any()) }
+
+        viewModel.togglePosterSeriesWatched(series)
+        awaitNothingPending(viewModel)
+        viewModel.confirmAniListUnmark()
+        viewModel.confirmAniListUnmark()
+        awaitNothingPending(viewModel)
+
+        coVerify(timeout = 2_000, exactly = 1) { repository.removeFromHistoryBatch(series.id, any(), any()) }
+        assertEquals(false, viewModel._uiState.value.movieWatchedStatus[statusKey])
+    }
+
+    @Test
     fun `Home marks a movie watched and unmarks a watched one`() {
         for (id in listOf("mal:199", "tt0245429")) {
             val movie = youtubeVideo().copy(id = id, type = ContentType.MOVIE, rawType = "movie")
@@ -192,20 +224,24 @@ class HomePosterWatchedTest {
         withTimeout(2_000) { viewModel._uiState.first { it.movieWatchedPending.isEmpty() } }
     }
 
-    private fun seriesMeta(id: String) = Meta(
+    private fun seriesMeta(id: String, episodeIdPrefix: String = id) = Meta(
         id = id, type = ContentType.SERIES, name = "Show", poster = null, posterShape = PosterShape.POSTER,
         background = null, logo = null, description = null, releaseInfo = null, genres = emptyList(),
         runtime = null, director = emptyList(), cast = emptyList(),
         videos = listOf(1, 2).map { episode ->
             Video(
-                id = "$id:$episode", title = "Episode $episode", released = null, thumbnail = null,
+                id = "$episodeIdPrefix:$episode", title = "Episode $episode", released = null, thumbnail = null,
                 season = 1, episode = episode, overview = null
             )
         },
         country = null, awards = null, language = null, links = emptyList()
     )
 
-    private fun newViewModel(watchProgressRepository: WatchProgressRepository, meta: Meta? = null): HomeViewModel {
+    private fun newViewModel(
+        watchProgressRepository: WatchProgressRepository,
+        meta: Meta? = null,
+        aniListConnected: Boolean = false
+    ): HomeViewModel {
         val profileManager = mockk<com.nuvio.tv.core.profile.ProfileManager>(relaxed = true) {
             every { activeProfileReady } returns MutableStateFlow(false)
             every { activeProfileId } returns MutableStateFlow(1)
@@ -225,6 +261,7 @@ class HomePosterWatchedTest {
             catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
             aniListBookmark = mockk(relaxed = true),
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(aniListConnected),
             metaRepository = mockk(relaxed = true) {
                 if (meta != null) {
                     every { getMetaFromPrimaryAddon(any(), meta.id) } returns flowOf(NetworkResult.Success(meta))

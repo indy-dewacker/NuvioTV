@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.screens.detail.AniListUnmarkConfirmationDialog
 import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.focusScale
@@ -451,6 +452,15 @@ fun HomeScreen(
             removed = removed,
             onUndo = viewModel::undoContinueWatchingRemoval,
             onDismiss = viewModel::dismissContinueWatchingUndo
+        )
+    }
+
+    val aniListUnmark by viewModel.aniListUnmarkConfirmation.collectAsStateWithLifecycle()
+    aniListUnmark?.let { request ->
+        AniListUnmarkConfirmationDialog(
+            request = request,
+            onConfirm = viewModel::confirmAniListUnmark,
+            onDismiss = viewModel::cancelAniListUnmark
         )
     }
 

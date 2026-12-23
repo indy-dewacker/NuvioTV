@@ -3,11 +3,15 @@ package com.nuvio.tv.ui.screens.home
 import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.tracking.CardListStatus
+import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.isSeriesLikeType
+import com.nuvio.tv.ui.screens.detail.AniListUnmarkRequest
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -68,7 +72,27 @@ private fun buildCompletedMovieProgress(item: MetaPreview): WatchProgress {
     )
 }
 
+/** A series unmark from the card menu that waits for the user, because AniList stores a counter. */
+val HomeViewModel.aniListUnmarkConfirmation: StateFlow<AniListUnmarkRequest?>
+    get() = aniListUnmarkGate.pending
+
+/** Runs the confirmed unmark. It only ever unmarks: a series no longer watched by then is left alone. */
+fun HomeViewModel.confirmAniListUnmark() {
+    aniListUnmarkGate.confirm() ?: return
+    val item = heldSeriesUnmark ?: return
+    if (_uiState.value.movieWatchedStatus[homeItemStatusKey(item.id, item.apiType)] != true) return
+    togglePosterSeriesWatched(item, confirmedUnmark = true)
+}
+
+fun HomeViewModel.cancelAniListUnmark() {
+    aniListUnmarkGate.cancel()
+}
+
 fun HomeViewModel.togglePosterSeriesWatched(item: MetaPreview) {
+    togglePosterSeriesWatched(item, confirmedUnmark = false)
+}
+
+private fun HomeViewModel.togglePosterSeriesWatched(item: MetaPreview, confirmedUnmark: Boolean) {
     val isSeries = item.apiType.equals("series", ignoreCase = true) ||
         item.apiType.equals("tv", ignoreCase = true)
     if (!isSeries) return
@@ -77,18 +101,18 @@ fun HomeViewModel.togglePosterSeriesWatched(item: MetaPreview) {
 
     val currentlyWatched = _uiState.value.movieWatchedStatus[statusKey] == true
 
-    // Optimistically update the UI immediately
+    // A mark shows at once. An unmark shows once it is clear that nothing has to be asked first.
     _uiState.update { state ->
         state.copy(
             movieWatchedPending = state.movieWatchedPending + statusKey,
-            movieWatchedStatus = state.movieWatchedStatus + (statusKey to !currentlyWatched)
+            movieWatchedStatus = state.movieWatchedStatus + (statusKey to true)
         )
     }
 
     viewModelScope.launch {
         runCatching {
             if (currentlyWatched) {
-                unmarkSeriesWatched(item)
+                unmarkSeriesWatched(item, confirmedUnmark)
             } else {
                 markSeriesWatched(item)
             }
@@ -138,8 +162,11 @@ private suspend fun HomeViewModel.markSeriesWatched(item: MetaPreview) {
     )
 }
 
-private suspend fun HomeViewModel.unmarkSeriesWatched(item: MetaPreview) {
+private suspend fun HomeViewModel.unmarkSeriesWatched(item: MetaPreview, confirmed: Boolean) {
     val episodes = fetchSeriesEpisodes(item)
+    if (!confirmed && holdsSeriesUnmark(item, episodes)) return
+    val statusKey = homeItemStatusKey(item.id, item.apiType)
+    _uiState.update { it.copy(movieWatchedStatus = it.movieWatchedStatus + (statusKey to false)) }
     if (episodes.isEmpty()) {
         watchProgressRepository.removeFromHistory(item.id, videoId = item.imdbId)
         return
@@ -156,9 +183,32 @@ private suspend fun HomeViewModel.unmarkSeriesWatched(item: MetaPreview) {
     )
 }
 
-private suspend fun HomeViewModel.fetchSeriesEpisodes(item: MetaPreview): List<com.nuvio.tv.domain.model.Video> {
+/** An episode id can name the AniList entry when the series id does not. */
+private fun HomeViewModel.holdsSeriesUnmark(item: MetaPreview, episodes: List<Video>): Boolean {
+    val request = AniListUnmarkRequest.Title(
+        name = item.name,
+        removesEntry = episodes.any { it.episode!! <= 1 }
+    )
+    val held = episodes.any { video ->
+        aniListUnmarkGate.holds(
+            buildTrackingMediaReference(
+                contentType = "series",
+                parentMetaId = item.id,
+                videoId = video.id,
+                seasonNumber = video.season,
+                episodeNumber = video.episode
+            ),
+            request
+        )
+    }
+    // A request already waiting keeps its own series.
+    if (aniListUnmarkGate.pending.value === request) heldSeriesUnmark = item
+    return held
+}
+
+private suspend fun HomeViewModel.fetchSeriesEpisodes(item: MetaPreview): List<Video> {
     val type = if (item.apiType.equals("tv", ignoreCase = true)) "series" else item.apiType
-    var episodes: List<com.nuvio.tv.domain.model.Video> = emptyList()
+    var episodes: List<Video> = emptyList()
     metaRepository.getMetaFromPrimaryAddon(type, item.id)
         .collect { networkResult ->
             if (networkResult is com.nuvio.tv.core.network.NetworkResult.Success) {

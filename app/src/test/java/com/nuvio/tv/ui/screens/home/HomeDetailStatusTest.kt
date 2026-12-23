@@ -242,6 +242,7 @@ class HomeDetailStatusTest {
                 every { getAllEpisodeProgress(any()) } returns flowOf(emptyMap())
                 every { observeWatchedMovieIds() } returns MutableStateFlow(emptySet())
             },
+            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
             aniListBookmark = mockk(relaxed = true) {
                 every { plannedEpisodes(any()) } returns flowOf(24)
             },
