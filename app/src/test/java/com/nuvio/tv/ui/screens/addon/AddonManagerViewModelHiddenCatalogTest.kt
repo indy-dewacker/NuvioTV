@@ -112,6 +112,26 @@ class AddonManagerViewModelHiddenCatalogTest {
         assertEquals(listOf(HIDDEN_CATALOG, COLLECTION), disabledKeys.value)
     }
 
+    @Test
+    fun `the phone page's list keeps the hidden catalogs of a switched-off addon`() = runTest {
+        val vm = createViewModel(hidden = listOf(HIDDEN_CATALOG), addonEnabled = false)
+
+        postFromPhone(vm, """{"urls":["$ADDON_URL"],"disabledCatalogKeys":[],"disabledCollectionKeys":[]}""")
+        confirm(vm)
+
+        assertEquals(listOf(HIDDEN_CATALOG), disabledKeys.value)
+    }
+
+    @Test
+    fun `the addons-only mode keeps the hidden catalogs of a switched-off addon`() = runTest {
+        val vm = createViewModel(hidden = listOf(HIDDEN_CATALOG), addonEnabled = false)
+
+        postFromPhone(vm, """{"urls":["$ADDON_URL"]}""", AddonWebConfigMode.ADDONS_ONLY)
+        confirm(vm)
+
+        assertEquals(listOf(HIDDEN_CATALOG), disabledKeys.value)
+    }
+
     private fun TestScope.createViewModel(
         hidden: List<String>,
         addonEnabled: Boolean = true
@@ -159,8 +179,12 @@ class AddonManagerViewModelHiddenCatalogTest {
         return vm
     }
 
-    private fun postFromPhone(vm: AddonManagerViewModel, body: String) {
-        vm.startQrMode(AddonWebConfigMode.FULL)
+    private fun postFromPhone(
+        vm: AddonManagerViewModel,
+        body: String,
+        mode: AddonWebConfigMode = AddonWebConfigMode.FULL
+    ) {
+        vm.startQrMode(mode)
         val connection = URL("${vm.uiState.value.serverUrl}/api/addons").openConnection() as HttpURLConnection
         connection.requestMethod = "POST"
         connection.connectTimeout = 5_000

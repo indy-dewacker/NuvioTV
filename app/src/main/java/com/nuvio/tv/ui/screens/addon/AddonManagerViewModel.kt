@@ -687,10 +687,20 @@ class AddonManagerViewModel @Inject constructor(
             .filter { it in allValidOrderKeys }
             .distinct()
             .toList()
-        // No list from the phone: keep every stored key, those of switched-off addons included.
+        // The page lists no catalogs of switched-off addons, so their hidden keys are not its to drop.
+        // A key an enabled addon shares follows the page.
+        val switchedOffAddons = _uiState.value.installedAddons.filter { addon ->
+            !addon.enabled && normalizeUrlForComparison(addon.baseUrl) in validUrlSet
+        }
+        val switchedOffKeys = buildDefaultCatalogEntries(switchedOffAddons.map { it.copy(enabled = true) })
+            .flatMap { listOfNotNull(it.disableKey, it.legacyDisableKey) }
+            .toSet()
+        val keptHiddenKeys = disabledHomeCatalogKeys.filter { it in switchedOffKeys && it !in availableDisableKeys }
+        // No list from the phone: keep every stored key.
         val validDisabledCatalogs = pending.proposedDisabledCatalogKeys
             ?.filter { it in availableDisableKeys }
             ?.distinct()
+            ?.plus(keptHiddenKeys)
             ?: disabledHomeCatalogKeys.filter { !it.startsWith("collection_") }
 
         layoutPreferenceDataStore.setHomeCatalogOrderKeys(validCatalogOrder)
