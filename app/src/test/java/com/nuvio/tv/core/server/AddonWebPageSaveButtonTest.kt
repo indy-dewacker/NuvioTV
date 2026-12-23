@@ -35,9 +35,9 @@ class AddonWebPageSaveButtonTest {
     fun `deleting the only collection makes save clickable and keeps the empty state`() {
         val result = runPage(
             """
-            addCollection();
+            page.addCollection();
             report.afterAdd = snapshot();
-            removeCollection(0);
+            page.removeCollection(0);
             report.afterDelete = snapshot();
             """
         )
@@ -58,9 +58,9 @@ class AddonWebPageSaveButtonTest {
     fun `a new addon order is sent after adding and deleting a collection`() {
         val result = runPage(
             """
-            moveAddon(0, 1);
-            addCollection();
-            removeCollection(0);
+            page.moveAddon(0, 1);
+            page.addCollection();
+            page.removeCollection(0);
             await clickSave();
             """
         )
@@ -79,9 +79,9 @@ class AddonWebPageSaveButtonTest {
     fun `save stays blocked while another collection has no folders`() {
         val result = runPage(
             """
-            addCollection();
-            addCollection();
-            removeCollection(0);
+            page.addCollection();
+            page.addCollection();
+            page.removeCollection(0);
             report.afterDelete = snapshot();
             await clickSave();
             """
@@ -96,21 +96,21 @@ class AddonWebPageSaveButtonTest {
     }
 
     private fun runPage(steps: String): JSONObject {
-        val pageScript = pageHtml().substringAfter("<script>").substringBefore("</script>")
-        val scriptFile = temp.newFile("page.js")
+        val htmlFile = temp.newFile("page.html").apply { writeText(pageHtml()) }
+        val scriptFile = temp.newFile("page.mjs")
         val outputFile = temp.newFile("output.txt")
         scriptFile.writeText(
-            BROWSER_STUB + pageScript + """
-            (async function() {
-              await new Promise(function(resolve) { setTimeout(resolve, 20); });
-              if (addons.length !== 2) throw new Error('page state did not load');
-              $steps
-              require('fs').writeSync(1, JSON.stringify(report));
-              process.exit(0);
-            })().catch(function(e) { console.error(e); process.exit(1); });
+            """
+            import { readFileSync } from 'node:fs';
+            import { runPageScript } from '${javaClass.getResource("/addon-web-page-dom.mjs")!!.toURI()}';
+            $PAGE_HELPERS
+            await new Promise(function(resolve) { setTimeout(resolve, 20); });
+            if (page.addons.length !== 2) throw new Error('page state did not load');
+            $steps
+            console.log(JSON.stringify(report));
             """
         )
-        val process = ProcessBuilder("node", scriptFile.absolutePath)
+        val process = ProcessBuilder("node", scriptFile.path, htmlFile.path)
             .redirectErrorStream(true)
             .redirectOutput(outputFile)
             .start()
@@ -133,26 +133,9 @@ class AddonWebPageSaveButtonTest {
     private fun JSONArray.strings(): List<String> = List(length()) { getString(it) }
 
     private companion object {
-        val BROWSER_STUB = """
+        val PAGE_HELPERS = """
             var report = { posts: [] };
-            var elements = {};
-            function makeElement() {
-              var el = {
-                style: {}, children: [], className: '',
-                classList: { add: function() {}, remove: function() {}, toggle: function() {} },
-                appendChild: function(child) { el.children.push(child); },
-                addEventListener: function() {}
-              };
-              Object.defineProperty(el, 'innerHTML', { set: function() { el.children = []; } });
-              return el;
-            }
-            var document = {
-              getElementById: function(id) { return elements[id] || (elements[id] = makeElement()); },
-              createElement: makeElement,
-              querySelectorAll: function() { return []; }
-            };
-            var window = globalThis;
-            globalThis.fetch = async function(url, options) {
+            var { page, elements } = runPageScript(readFileSync(process.argv[2], 'utf8'), async function(url, options) {
               if (options && options.method === 'POST') {
                 report.posts.push(JSON.parse(options.body));
                 return { ok: true, json: async function() { return { status: 'pending_confirmation', id: '1' }; } };
@@ -163,21 +146,21 @@ class AddonWebPageSaveButtonTest {
                   catalogs: [], collections: [], disabledCollectionKeys: []
                 };
               } };
-            };
+            });
             function snapshot() {
-              var save = document.getElementById('saveBtn');
+              var save = elements.get('saveBtn');
               return {
                 opacity: save.style.opacity,
                 pointerEvents: save.style.pointerEvents,
-                emptyState: document.getElementById('collectionsEmptyState').style.display,
-                cards: document.getElementById('collectionsList').children.length
+                emptyState: elements.get('collectionsEmptyState').style.display,
+                cards: elements.get('collectionsList').children.length
               };
             }
             async function clickSave() {
-              var save = document.getElementById('saveBtn');
+              var save = elements.get('saveBtn');
               if (save.disabled || save.style.pointerEvents === 'none') return;
-              await saveChanges();
+              await page.saveChanges();
             }
-        """.trimIndent() + "\n"
+        """.trimIndent()
     }
 }

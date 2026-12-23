@@ -40,7 +40,6 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -262,7 +261,7 @@ class StreamScreenViewModelPlayerChoiceTest {
         )
         runCurrent()
         respond(groupA, finished = false)
-        pick(viewModel, assertNotNullStream(viewModel.uiState.value.autoPlayStream))
+        pick(viewModel, requireNotNull(viewModel.uiState.value.autoPlayStream))
         // The pick was saved as the last link, which must not start playback either.
         coEvery { streamLinkCache.getValid(any(), any()) } returns
             CachedStreamLink("https://cdn.example/A.mkv", "A 1080p", emptyMap(), cachedAtMs = 0L)
@@ -277,11 +276,6 @@ class StreamScreenViewModelPlayerChoiceTest {
         assertNull(state.autoPlayStream)
         assertNull(state.autoPlayPlaybackInfo)
         assertFalse(state.showDirectAutoPlayOverlay)
-    }
-
-    private fun assertNotNullStream(stream: Stream?): Stream {
-        assertNotNull(stream)
-        return stream!!
     }
 
     @Test fun `choosing a player launches the picked stream without restarting the load`() = runTest {

@@ -375,7 +375,6 @@ private class NativeOptimizedVideoTrackOutput(
     private var melSamplesSeen = 0
     private var profile: Int? = null
     private var codecs: String? = null
-    private var nalLengthFieldLength = 4
 
     fun onSeek() {
         pendingLen = 0
@@ -421,7 +420,7 @@ private class NativeOptimizedVideoTrackOutput(
 
     private fun inspectObservedSample(sampleBuf: ByteArray, sampleEnd: Int) {
         if (!shouldInspectRpu || rpuInspectionFinalized || sampleEnd <= 0) return
-        val metadata = inspectSampleRpu(sampleBuf, sampleEnd, NAL_FORMAT_ANNEX_B, nalLengthFieldLength)
+        val metadata = inspectSampleRpu(sampleBuf, sampleEnd, NAL_FORMAT_ANNEX_B, 4)
         rpuInspectSamplesChecked++
         if (metadata != null) {
             val previous = detectedRpuMetadata
@@ -465,7 +464,6 @@ private class NativeOptimizedVideoTrackOutput(
     override fun format(format: Format) {
         profile = parseDvProfile(format.codecs)
         converting = config.active && config.shouldConvert(profile)
-        nalLengthFieldLength = parseNalLengthFieldLength(format)
 
         val strippedCodecs = if (stripDvRpu) stripDvCodecString(format.codecs) else null
         val codecsToUse = strippedCodecs ?: if (converting) rewriteDvCodecString(format.codecs) else format.codecs
@@ -640,7 +638,7 @@ private class NativeOptimizedVideoTrackOutput(
             sample = pendingBuf,
             sampleLen = sampleEnd,
             nalFormat = NAL_FORMAT_ANNEX_B,
-            nalLengthFieldLength = nalLengthFieldLength,
+            nalLengthFieldLength = 4,
             convertDovi = rewriteSamples,
             doviMode = mode,
             doviProfile = profile ?: -1,
@@ -666,7 +664,7 @@ private class NativeOptimizedVideoTrackOutput(
     private companion object {
         // Stock Media3 Mp4Extractor / FragmentedMp4Extractor replace the NAL length fields with
         // Annex-B start codes (00 00 00 01) before TrackOutput.sampleData, and TS is Annex-B
-        // already, so every sample seen here is Annex-B.
+        // already, so every sample seen here is Annex-B. The rewriter ignores the length field size.
         const val NAL_FORMAT_ANNEX_B = 0
         const val RPU_INSPECT_SAMPLE_LIMIT = 5
         const val MEL_CONFIRM_SAMPLE_LIMIT = 3
@@ -689,13 +687,6 @@ private class NativeOptimizedVideoTrackOutput(
             return Regex("(?i)(dvhe|dvh1)\\.[0-9]+\\.[0-9]+")
                 .replace(codecs.trim()) { "hvc1.2.4.L153.B0" }
                 .takeIf { it != codecs }
-        }
-
-        fun parseNalLengthFieldLength(format: Format): Int {
-            val csd = format.initializationData.firstOrNull() ?: return 4
-            if (csd.size <= 21) return 4
-            if (csd[0].toInt() != 1) return 4
-            return (csd[21].toInt() and 0x03) + 1
         }
     }
 }

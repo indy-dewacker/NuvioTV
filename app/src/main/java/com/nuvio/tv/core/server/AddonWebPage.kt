@@ -1451,10 +1451,7 @@ async function loadState() {
     originalCatalogs = JSON.parse(JSON.stringify(catalogs));
     originalCollections = JSON.parse(JSON.stringify(collections));
     originalDisabledCollectionKeys = disabledCollectionKeys.slice();
-    availableCatalogs = catalogs.map(function(c) {
-      return { key: c.key, addonName: c.addonName, catalogName: c.catalogName, type: c.type,
-        addonId: c.addonId, catalogId: c.catalogId };
-    });
+    availableCatalogs = catalogs.slice();
     buildUnifiedCatalogList();
     setConnectionLost(false);
     renderAddons();

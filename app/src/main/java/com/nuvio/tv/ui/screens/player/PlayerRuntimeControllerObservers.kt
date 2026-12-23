@@ -763,11 +763,8 @@ internal fun PlayerRuntimeController.retryCurrentStreamWithSafeAudioFallback(fro
     scheduleDeferredPlayerReinitialize(fromPositionMs = fromPositionMs)
 }
 
-internal fun PlayerRuntimeController.retryCurrentStreamWithAudioDisabled(
-    fromPositionMs: Long,
-    startPaused: Boolean = userPausedManually
-) {
-    scheduleDeferredPlayerReinitialize(fromPositionMs = fromPositionMs, startPaused = startPaused)
+internal fun PlayerRuntimeController.retryCurrentStreamWithAudioDisabled(fromPositionMs: Long) {
+    scheduleDeferredPlayerReinitialize(fromPositionMs = fromPositionMs)
 }
 
 internal fun PlayerRuntimeController.retryCurrentStreamWithDolbyVisionFallback(fromPositionMs: Long) {

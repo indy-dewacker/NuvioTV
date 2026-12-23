@@ -1217,6 +1217,11 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
+    private fun showWatchedUpdateFailed(error: Throwable) = showMessage(
+        message = error.message ?: localizedContext.getString(R.string.detail_error_update_watched_failed),
+        isError = true
+    )
+
     private fun isEpisodeWatched(season: Int, episode: Int): Boolean =
         _uiState.value.episodeProgressMap[season to episode]?.isCompleted() == true
             || _uiState.value.watchedEpisodes.contains(season to episode)
@@ -1319,10 +1324,7 @@ class MetaDetailsViewModel @Inject constructor(
                 showMessage(localizedContext.getString(R.string.detail_marked_episodes_watched, unwatched.size))
             }.onFailure { error ->
                 Log.w(TAG, "Failed to batch mark season $season as watched", error)
-                showMessage(
-                    message = error.message ?: localizedContext.getString(R.string.detail_error_update_watched_failed),
-                    isError = true
-                )
+                showWatchedUpdateFailed(error)
             }
 
             _uiState.update {
@@ -1374,10 +1376,7 @@ class MetaDetailsViewModel @Inject constructor(
                 showMessage(localizedContext.getString(R.string.detail_marked_episodes_unwatched, watched.size))
             }.onFailure { error ->
                 Log.w(TAG, "Failed to batch unmark season $season", error)
-                showMessage(
-                    message = error.message ?: localizedContext.getString(R.string.detail_error_update_watched_failed),
-                    isError = true
-                )
+                showWatchedUpdateFailed(error)
             }
 
             _uiState.update {
@@ -1436,10 +1435,7 @@ class MetaDetailsViewModel @Inject constructor(
                 showMessage(localizedContext.getString(R.string.detail_marked_previous_watched, unwatched.size))
             }.onFailure { error ->
                 Log.w(TAG, "Failed to batch mark previous episodes as watched", error)
-                showMessage(
-                    message = error.message ?: localizedContext.getString(R.string.detail_error_update_watched_failed),
-                    isError = true
-                )
+                showWatchedUpdateFailed(error)
             }
 
             _uiState.update {
@@ -1483,10 +1479,7 @@ class MetaDetailsViewModel @Inject constructor(
                 showMessage(localizedContext.getString(R.string.detail_marked_episodes_watched, unwatched.size))
             }.onFailure { error ->
                 Log.w(TAG, "Failed to batch mark previous seasons as watched", error)
-                showMessage(
-                    message = error.message ?: localizedContext.getString(R.string.detail_error_update_watched_failed),
-                    isError = true
-                )
+                showWatchedUpdateFailed(error)
             }
 
             _uiState.update {
