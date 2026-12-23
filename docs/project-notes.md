@@ -83,8 +83,6 @@ Design skills for Claude Code, installed at project scope and committed (`.claud
 - Live env: none.
 
 ## Flaky
-2026-12-12 ServerMatcherTest > slowDetailsOnlyHoldTheMatchForAFewSeconds (timing-based; failed once in a full parallel suite run, passed alone; issue #15)
 2026-12-14 LocalhostZeroCopyDataSourceTest failed once in a full run, passed alone and in the rerun. (LibrarySortingTest, flaky alongside it, was fixed in #74: AniListCompletedSeriesBadgeTest leaked a DataStore write.)
 2026-12-14 LocalhostZeroCopyDataSourceTest > testHttpError404 (failed in the full suite, passed when re-run alone)
-2026-12-15 AsrMatchingTest
 2026-12-15 DefaultDataSourceRoutingTest > testRoutingToLocalhostZeroCopyWhenEnabled
