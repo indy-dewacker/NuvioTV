@@ -30,6 +30,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -288,6 +289,19 @@ class MetaDetailsViewModelAniListUnmarkTest {
     }
 
     @Test
+    fun `the watched button stays hidden until it is known whether the title has a bookmark`() {
+        val bookmark = FakeBookmark(initial = null, offered = null)
+        val (viewModel, _) = viewModel(bookmark)
+        val series = viewModel.uiState.value.meta!!
+
+        assertFalse(showsWatchedButton(series, viewModel.bookmarkOffered.value))
+
+        bookmark.isOffered.value = false
+
+        assertTrue(showsWatchedButton(series, viewModel.bookmarkOffered.value))
+    }
+
+    @Test
     fun `picking a status calls setStatus once with it`() {
         val bookmark = FakeBookmark(BookmarkState(null, removalLosesData = false))
         val (viewModel, _) = viewModel(bookmark)
@@ -309,14 +323,15 @@ class MetaDetailsViewModelAniListUnmarkTest {
         assertEquals(emptyList<Triple<String, CardListStatus, Boolean>>(), bookmark.picks)
     }
 
-    private class FakeBookmark(initial: BookmarkState?, offered: Boolean = initial != null) : AniListBookmark {
+    /** [offered] null: not known yet. */
+    private class FakeBookmark(initial: BookmarkState?, offered: Boolean? = initial != null) : AniListBookmark {
         val isOffered = MutableStateFlow(offered)
         val current = MutableStateFlow(initial)
         val asked = mutableListOf<String>()
         val picks = mutableListOf<Triple<String, CardListStatus, Boolean>>()
         val removals = mutableListOf<String>()
 
-        override fun offered(contentId: String) = isOffered
+        override fun offered(contentId: String) = isOffered.filterNotNull()
         override fun state(contentId: String) = current.also { asked += contentId }
         override fun setStatus(contentId: String, status: CardListStatus, isMovie: Boolean) {
             picks += Triple(contentId, status, isMovie)

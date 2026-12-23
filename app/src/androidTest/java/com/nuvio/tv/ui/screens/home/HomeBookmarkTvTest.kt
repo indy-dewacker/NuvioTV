@@ -23,6 +23,9 @@ import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.data.anilist.BookmarkState
 import com.nuvio.tv.ui.components.BookmarkStatusPicker
 import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -40,6 +43,7 @@ class HomeBookmarkTvTest {
     private var dismisses = 0
     private var bookmarkClicks = 0
     private var detailClicks = 0
+    private var watchedToggles = 0
 
     private fun showPicker(status: CardListStatus?, removalLosesData: Boolean = false) {
         composeRule.setContent {
@@ -55,19 +59,23 @@ class HomeBookmarkTvTest {
         }
     }
 
-    private fun showMenu(state: BookmarkState?, offered: Boolean = state != null) {
+    private fun showMenu(
+        state: BookmarkState?,
+        offered: Flow<Boolean> = flowOf(state != null),
+        isWatched: Boolean = false
+    ) {
         composeRule.setContent {
             NuvioTheme {
                 HomePosterMenuDialog(
                     title = "One Piece",
                     bookmarkState = state,
-                    bookmarkOffered = offered,
-                    isWatched = false,
+                    bookmarkOffered = rememberBookmarkOffered { offered },
+                    isWatched = isWatched,
                     isWatchedPending = false,
                     onDismiss = { dismisses++ },
                     onDetails = { detailClicks++ },
                     onBookmark = { bookmarkClicks++ },
-                    onToggleWatched = {}
+                    onToggleWatched = { watchedToggles++ }
                 )
             }
         }
@@ -306,10 +314,43 @@ class HomeBookmarkTvTest {
 
     @Test
     fun menuHasNoWatchedButtonWhileTheBookmarkLoads() {
-        showMenu(state = null, offered = true)
+        showMenu(state = null, offered = flowOf(true))
 
         node("Go to details").assertIsDisplayed()
         node("Mark as watched").assertDoesNotExist()
+    }
+
+    @Test
+    fun menuHasNoWatchedButtonUntilItIsKnownWhetherTheTitleHasABookmark() {
+        val offered = MutableSharedFlow<Boolean>(replay = 1)
+        showMenu(state = null, offered = offered)
+
+        node("Go to details").assertIsDisplayed()
+        node("Mark as watched").assertDoesNotExist()
+
+        offered.tryEmit(false)
+        composeRule.waitUntil(FOCUS_TIMEOUT_MS) {
+            composeRule.onAllNodes(hasText("Mark as watched")).fetchSemanticsNodes().size == 1
+        }
+    }
+
+    @Test
+    fun menuWithoutBookmarkMarksAsWatched() {
+        showMenu(null)
+
+        select("Mark as watched")
+
+        composeRule.runOnIdle { assertEquals(1, watchedToggles) }
+    }
+
+    @Test
+    fun menuWithoutBookmarkMarksAWatchedTitleAsUnwatched() {
+        showMenu(null, isWatched = true)
+
+        node("Mark as watched").assertDoesNotExist()
+        select("Mark as unwatched")
+
+        composeRule.runOnIdle { assertEquals(1, watchedToggles) }
     }
 
     @Test

@@ -63,6 +63,7 @@ import com.nuvio.tv.ui.components.PosterCardStyle
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlin.math.roundToInt
 
 private data class HomePosterMenuTarget(
@@ -460,9 +461,7 @@ fun HomeScreen(
         key(item.id) {
             val bookmark by remember { viewModel.bookmarkState(item.id) }
                 .collectAsStateWithLifecycle(initialValue = null)
-            // Offered until known: the watched button must not show for a moment on a title with a bookmark.
-            val bookmarkOffered by remember { viewModel.bookmarkOffered(item.id) }
-                .collectAsStateWithLifecycle(initialValue = true)
+            val bookmarkOffered = rememberBookmarkOffered { viewModel.bookmarkOffered(item.id) }
             val statusKey = homeItemStatusKey(item.id, item.apiType)
             HomePosterDialogs(
                 title = item.name,
@@ -494,6 +493,13 @@ fun HomeScreen(
             )
         }
     }
+}
+
+/** True until [offered] says otherwise: the watched button must not show for a moment on a title with a bookmark. */
+@Composable
+internal fun rememberBookmarkOffered(offered: () -> Flow<Boolean>): Boolean {
+    val isOffered by remember { offered() }.collectAsStateWithLifecycle(initialValue = true)
+    return isOffered
 }
 
 /** The long-press menu of a Home poster and the status picker its bookmark button hands over to. */

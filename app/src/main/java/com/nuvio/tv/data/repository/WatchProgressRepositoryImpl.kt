@@ -299,14 +299,18 @@ class WatchProgressRepositoryImpl @Inject constructor(
 
     private fun isAniListContent(contentId: String?): Boolean = aniListOwnership.isAniListContentId(contentId)
 
-    /** The local [items] with their AniList-owned entries replaced by AniList's while it owns anime reads. */
+    /**
+     * The local [items] with their AniList-owned entries replaced by AniList's while it owns anime reads;
+     * [whileLocal] otherwise.
+     */
     private fun <T> withLocalAniList(
         items: Flow<List<T>>,
         fromAniList: (TrackingProgressProvider) -> Flow<List<T>>,
-        contentId: (T) -> String
+        contentId: (T) -> String,
+        whileLocal: Flow<List<T>> = items
     ): Flow<List<T>> = aniListState.flatMapLatest { aniList ->
         if (aniList == null) {
-            items
+            whileLocal
         } else {
             combine(items, fromAniList(aniList)) { local, owned ->
                 local.filterNot { item -> isAniListContent(contentId(item)) } + owned
@@ -473,9 +477,34 @@ class WatchProgressRepositoryImpl @Inject constructor(
                     )
                 }
         }.flowOn(Dispatchers.Default)
-            .let { local -> withLocalAniList(local, { it.nextUpSeeds }, WatchProgress::contentId) }
+            .let { local ->
+                withLocalAniList(local, { it.nextUpSeeds }, WatchProgress::contentId, whileLocal = withoutAniListCompleted(local))
+            }
             .distinctUntilChanged()
     }
+
+    /**
+     * The local [seeds] without the series the bookmark shows as Completed. An expired AniList login still
+     * takes that pick while the watched episodes are local again, and they would offer the next one.
+     * Disconnected, AniList knows no entries and every seed stays.
+     */
+    private fun withoutAniListCompleted(seeds: Flow<List<WatchProgress>>): Flow<List<WatchProgress>> {
+        val aniList = trackingProgressProviders.provider(TrackingProviderId.ANILIST) ?: return seeds
+        return seeds.flatMapLatest { all ->
+            completedOnAniList(aniList, all.map { it.contentId }.filterTo(linkedSetOf(), ::isAniListContent))
+                .map { completed -> all.filterNot { it.contentId in completed } }
+        }
+    }
+
+    /** Which of [ids] are COMPLETED: AniList answers a title-level isWatched only for those. */
+    private fun completedOnAniList(aniList: TrackingProgressProvider, ids: Set<String>): Flow<Set<String>> =
+        if (ids.isEmpty()) {
+            flowOf(emptySet())
+        } else {
+            combine(ids.map { id ->
+                aniList.isWatched(id, null, null, null).map { watched -> id to watched }
+            }) { pairs -> pairs.filter { it.second }.mapTo(linkedSetOf()) { it.first } }
+        }
 
     private fun isMalformedNextUpSeedContentId(contentId: String?): Boolean {
         val trimmed = contentId?.trim().orEmpty()
@@ -591,15 +620,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
                             .mapTo(linkedSetOf()) { it.contentId }
                     }
                     .distinctUntilChanged()
-                    .flatMapLatest { ids ->
-                        if (ids.isEmpty()) {
-                            flowOf(emptySet())
-                        } else {
-                            combine(ids.map { id ->
-                                aniList.isWatched(id, null, null, null).map { watched -> id to watched }
-                            }) { pairs -> pairs.filter { it.second }.mapTo(linkedSetOf()) { it.first } }
-                        }
-                    }
+                    .flatMapLatest { ids -> completedOnAniList(aniList, ids) }
             }
         }.distinctUntilChanged()
 

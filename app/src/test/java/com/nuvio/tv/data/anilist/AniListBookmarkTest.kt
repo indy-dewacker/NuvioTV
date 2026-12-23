@@ -125,6 +125,23 @@ class AniListBookmarkTest {
         assertEquals(setOf("mal:52991", "mal:5299"), fixture.stoppedTitles())
     }
 
+    /** What takes the title out of the local Next Up seeds then (WatchProgressRepositoryLocalAniListReadsTest). */
+    @Test
+    fun `only a Completed pick counts the title as watched while the login has expired`() = runTest(UnconfinedTestDispatcher()) {
+        val fixture = Fixture(this)
+        fixture.auth.markNeedsReconnection(1)
+        suspend fun watched() = fixture.provider.isWatched("mal:52991", null, null, null).first()
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.WATCHING, isMovie = false)
+        assertEquals(false, watched())
+
+        fixture.bookmark.setStatus("mal:52991", CardListStatus.COMPLETED, isMovie = false)
+        assertEquals(true, watched())
+
+        fixture.auth.disconnect(1)
+        assertEquals(false, watched())
+    }
+
     @Test
     fun `other statuses and a removal keep the positions`() = runTest(UnconfinedTestDispatcher()) {
         val fixture = Fixture(this)
