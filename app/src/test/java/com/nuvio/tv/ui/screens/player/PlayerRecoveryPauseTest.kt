@@ -118,6 +118,33 @@ class PlayerRecoveryPauseTest {
     }
 
     @Test
+    fun `a second recovery before the rebuilt player is ready keeps the position`() = runTest {
+        val controller = controller()
+
+        controller.retryCurrentStreamAfterTimeout(fromPositionMs = 600_000L)
+        runCurrent()
+        // The rebuilt player has not sought yet, so it reports 0.
+        controller.retryCurrentStreamAfterUnexpectedNpe(fromPositionMs = 0L)
+        runCurrent()
+
+        assertEquals(listOf<Long?>(600_000L, 600_000L), rebuilds.map { it.positionMs })
+    }
+
+    @Test
+    fun `a recovery at position 0 after the seek was applied rebuilds at the start`() = runTest {
+        val controller = controller()
+        controller.retryCurrentStreamAfterTimeout(fromPositionMs = 600_000L)
+        runCurrent()
+        // The player became ready and sought; the viewer then went back to the start.
+        uiState.value = uiState.value.copy(pendingSeekPosition = null)
+
+        controller.retryCurrentStreamAfterUnexpectedNpe(fromPositionMs = 0L)
+        runCurrent()
+
+        assertEquals(null, rebuilds.last().positionMs)
+    }
+
+    @Test
     fun `two recoveries in a row stay paused`() = runTest {
         val controller = controller()
         userPaused = true

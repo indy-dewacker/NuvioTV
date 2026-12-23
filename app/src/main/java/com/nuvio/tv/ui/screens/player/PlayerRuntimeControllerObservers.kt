@@ -738,6 +738,7 @@ internal fun PlayerRuntimeController.retryCurrentStreamFromStartAfter416() {
     if (hasRetriedCurrentStreamAfter416) return
     hasRetriedCurrentStreamAfter416 = true
     pendingResumeProgress = null
+    _uiState.update { it.copy(pendingSeekPosition = null) }
     scheduleDeferredPlayerReinitialize(fromPositionMs = 0L, clearResumeProgress = true)
 }
 
@@ -967,6 +968,7 @@ internal fun PlayerRuntimeController.handleVc1PlaybackFailure(errorMessage: Stri
 /**
  * Releases the player and rebuilds it on the same stream. An automatic recovery keeps the user's
  * pause, read here because the rebuild clears it; an action that must play passes [startPaused] false.
+ * A [fromPositionMs] of 0 keeps a seek still pending: a player that is not ready yet reports 0.
  */
 internal fun PlayerRuntimeController.scheduleDeferredPlayerReinitialize(
     fromPositionMs: Long,
@@ -980,7 +982,7 @@ internal fun PlayerRuntimeController.scheduleDeferredPlayerReinitialize(
     }
     _uiState.update {
         it.copy(
-            pendingSeekPosition = if (fromPositionMs > 0L) fromPositionMs else null,
+            pendingSeekPosition = if (fromPositionMs > 0L) fromPositionMs else it.pendingSeekPosition,
             error = null,
             showLoadingOverlay = it.loadingOverlayEnabled
         )
