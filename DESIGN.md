@@ -26,6 +26,12 @@ typography:
     fontWeight: 700
     lineHeight: "56px"
     letterSpacing: "-0.5px"
+  display-compact:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 700
+    lineHeight: "44px"
+    letterSpacing: "0px"
   headline:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "28px"
@@ -131,7 +137,7 @@ Near-black neutrals with one themed accent; semantic colors are reserved for sta
 
 ### Hierarchy
 - **Display** (700, 48/56, -0.5px): hero titles.
-- **Display compact** (700, 36/44): hero titles on Home, which share the screen with rows.
+- **Display compact** (700, 36/44): hero titles on Home and the details screen, which share the screen with other content.
 - **Headline** (600, 28/36): screen titles.
 - **Section title** (600, 24/32): catalog row headers.
 - **Card title** (500, 16/24): cards and nav.
@@ -145,7 +151,7 @@ Viewing distance is ~3 m: nothing under 12 except badges. Exception: the Display
 Horizontal screen margin 48; overscan-safe 56 x 36. Rail row gap 24, item gap 12, header gap 14. Dialog padding 32/24. Scroll keeps the focused row at 42% of the viewport. D-pad long-press: 360 ms delay, 72 ms repeat.
 
 ## Elevation & Depth
-Mostly flat. **Shadow vocabulary:** card 2dp, focused card and menus 8dp, dialogs 12dp, overlays 16dp. Hero and image text sit on scrims (.62, .58, .72) and glass panels (blur 12/26/40dp).
+Mostly flat. **Shadow vocabulary:** card 2dp, focused card and menus 8dp, dialogs 12dp, overlays 16dp. Hero and image text sit on scrims (.62, .58, .72) and glass panels (blur 12/26/40dp). On Continue Watching cards the shade follows the label block: it fades in over 28dp above the text, then runs from .66 to .95 of `background`.
 
 ### Named Rules
 **The Flat Until Focused Rule.** Resting surfaces stay flat; focus is what lifts an item (scale 1.02, 8dp).
@@ -158,6 +164,8 @@ Compose, in `ui/components/`: ContentCard, GridContentCard, HeroCarousel, Catalo
 
 - **Focus state (all controls):** scale 1.02, 2px `focus-ring` outline, `focus-bg` fill; pressed 0.98; selected 1.01. Reduced motion sets scale 1.
 - **Cards:** 12 radius, 2dp resting.
+- **Continue Watching labels:** the title wraps to two lines at 1.2 line height, then ends in an ellipsis; it does not scroll on focus.
+- **List status marker:** 20 disc in `background` at .72 with a 12 tinted icon: watching `info`, rewatching `success`, paused `warning`, dropped `error`, planning and completed `text-primary`. Hidden when the row already names that status.
 - **Dialogs:** 16 radius, 32/24 padding, 12dp.
 
 ## Motion
@@ -248,7 +256,7 @@ Text (family sans):
 | style | size/line | weight | tracking | usage |
 |---|---|---|---|---|
 | display | 48px/56px | 700 | -0.5px | Display (displayLarge). Hero titles. |
-| display-compact | 36px/44px | 700 | 0px | displayMedium. |
+| display-compact | 36px/44px | 700 | 0px | displayMedium. Hero titles on Home and the details screen. |
 | headline | 28px/36px | 600 | 0px | headlineLarge. |
 | section-title | 24px/32px | 600 | 0px | headlineMedium. Catalog row headers. |
 | title-lg | 20px/28px | 500 | 0px | titleLarge. Player controls use 600. |
