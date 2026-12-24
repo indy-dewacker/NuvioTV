@@ -40,10 +40,7 @@ fun LayoutSettingsScreen(
 ) {
     BackHandler { onBackPress() }
 
-    SettingsStandaloneScaffold(
-        title = stringResource(R.string.layout_title),
-        subtitle = stringResource(R.string.layout_subtitle)
-    ) {
+    SettingsStandaloneScaffold {
         LayoutSettingsContent(viewModel = viewModel)
     }
 }

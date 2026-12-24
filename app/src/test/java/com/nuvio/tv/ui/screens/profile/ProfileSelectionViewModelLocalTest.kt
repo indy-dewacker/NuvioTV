@@ -5,7 +5,6 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.profile.ProfileSettingsCopier
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.domain.model.UserProfile
-import com.nuvio.tv.ui.screens.settings.ProfileSettingsViewModel
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -60,28 +59,6 @@ class ProfileSelectionViewModelLocalTest {
         viewModel.createProfile(name = "Mika", avatarColorHex = "#E91E63") { created = it }
         advanceUntilIdle()
         assertEquals(UserProfile(2, "Mika", "#E91E63"), (created as CreateProfileResult.Created).profile)
-        assertEquals(listOf("Main", "Mika"), storedProfiles.value.map { it.name })
-
-        viewModel.updateProfile(UserProfile(2, "Mika Chan", "#E91E63"))
-        advanceUntilIdle()
-        assertEquals(listOf("Main", "Mika Chan"), storedProfiles.value.map { it.name })
-
-        viewModel.deleteProfile(2)
-        advanceUntilIdle()
-        assertEquals(listOf("Main"), storedProfiles.value.map { it.name })
-    }
-
-    @Test
-    fun `profile settings creates renames and deletes profiles only in the local list`() = runTest(mainDispatcherRule.dispatcher) {
-        val viewModel = ProfileSettingsViewModel(profileManager)
-
-        viewModel.createProfile(
-            name = "Mika",
-            avatarColorHex = "#E91E63",
-            usesPrimaryAddons = false,
-            usesPrimaryPlugins = false
-        )
-        advanceUntilIdle()
         assertEquals(listOf("Main", "Mika"), storedProfiles.value.map { it.name })
 
         viewModel.updateProfile(UserProfile(2, "Mika Chan", "#E91E63"))

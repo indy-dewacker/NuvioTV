@@ -179,12 +179,8 @@ fun SettingsScreen(
 
     val isEssentialMode = loadedExperienceMode == ExperienceMode.ESSENTIAL
 
-    val visibleCategories = remember(isPrimaryProfileActive, isEssentialMode) {
-        visibleSettingsCategories(
-            isPrimaryProfile = isPrimaryProfileActive,
-            isEssentialMode = isEssentialMode,
-            isDebugBuild = BuildConfig.IS_DEBUG_BUILD
-        )
+    val visibleCategories = remember(isPrimaryProfileActive) {
+        visibleSettingsCategories(isPrimaryProfile = isPrimaryProfileActive)
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
 

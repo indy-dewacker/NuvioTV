@@ -17,13 +17,13 @@ class SettingsCatalogTest {
                 SettingsCategory.TRACKING,
                 SettingsCategory.ADVANCED
             ),
-            visibleSettingsCategories(isPrimaryProfile = true, isEssentialMode = false, isDebugBuild = true)
+            visibleSettingsCategories(isPrimaryProfile = true)
         )
     }
 
     @Test
     fun `secondary profile does not see profiles`() {
-        val categories = visibleSettingsCategories(false, isEssentialMode = false, isDebugBuild = false)
+        val categories = visibleSettingsCategories(false)
         assertFalse(SettingsCategory.PROFILES in categories)
         assertEquals(SettingsCategory.APPEARANCE, categories.first())
     }
@@ -72,15 +72,11 @@ class SettingsCatalogTest {
 
     @Test
     fun `dividers are placed only where the group changes`() {
-        val categories = visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false)
+        val categories = visibleSettingsCategories(true)
         assertFalse(categories.startsNewGroup(0))
         assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.TRACKING)))
     }
 
     private fun allCombinations(): List<List<SettingsCategory>> =
-        listOf(true, false).flatMap { primary ->
-            listOf(true, false).flatMap { essential ->
-                listOf(true, false).map { debug -> visibleSettingsCategories(primary, essential, debug) }
-            }
-        }
+        listOf(true, false).map { primary -> visibleSettingsCategories(primary) }
 }

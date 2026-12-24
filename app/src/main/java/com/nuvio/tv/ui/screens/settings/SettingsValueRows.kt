@@ -70,10 +70,8 @@ internal fun SliderSettingsItem(
     step: Int,
     onValueChange: (Int) -> Unit,
     subtitle: String? = null,
-    onFocused: () -> Unit = {},
     enabled: Boolean = true,
-    modifier: Modifier = Modifier,
-    showStepper: Boolean = true
+    modifier: Modifier = Modifier
 ) {
     val span = (maxValue - minValue).toFloat()
     val progress = if (span > 0f) (value - minValue).toFloat() / span else 0f
@@ -98,9 +96,7 @@ internal fun SliderSettingsItem(
             val newValue = (value + step).coerceAtMost(maxValue)
             if (newValue != value) onValueChange(newValue)
         },
-        onFocused = onFocused,
-        modifier = modifier,
-        showStepper = showStepper
+        modifier = modifier
     )
 }
 
@@ -112,7 +108,6 @@ internal fun SliderSettingsItem(
     valueText: String,
     onValueChange: (Int) -> Unit,
     subtitle: String? = null,
-    onFocused: () -> Unit = {},
     enabled: Boolean = true,
     modifier: Modifier = Modifier
 ) {
@@ -142,7 +137,6 @@ internal fun SliderSettingsItem(
             val newValue = values[(index + 1).coerceAtMost(lastIndex)]
             if (newValue != selected) onValueChange(newValue)
         },
-        onFocused = onFocused,
         modifier = modifier
     )
 }
@@ -159,11 +153,8 @@ private fun SliderSettingsItemLayout(
     onSliderProgressChange: (Float) -> Unit,
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
-    onFocused: () -> Unit,
-    modifier: Modifier,
-    showStepper: Boolean = true
+    modifier: Modifier
 ) {
-    var isFocused by remember { mutableStateOf(false) }
     val contentAlpha = if (enabled) 1f else 0.4f
     val isRtl = isRtlLayout()
     val shape = settingsTallRowShape()
@@ -172,13 +163,6 @@ private fun SliderSettingsItemLayout(
         onClick = { },
         modifier = modifier
             .fillMaxWidth()
-            .onFocusChanged { state ->
-                val nowFocused = state.isFocused
-                if (isFocused != nowFocused) {
-                    isFocused = nowFocused
-                    if (nowFocused) onFocused()
-                }
-            }
             .onKeyEvent { event ->
                 if (!enabled) return@onKeyEvent false
                 if (event.nativeKeyEvent.action != KeyEvent.ACTION_DOWN) return@onKeyEvent false
@@ -251,20 +235,12 @@ private fun SliderSettingsItemLayout(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                /*
-                 * Plus and minus are optional: a row whose value is moved with the arrow keys on a
-                 * remote can hide them, while rows that rely on them keep looking the same, because
-                 * `showStepper` defaults to true.
-                 */
-                if (showStepper) {
-                    SliderStepButton(
-                        icon = Icons.Default.Remove,
-                        contentDescription = stringResource(R.string.cd_decrease),
-                        enabled = enabled,
-                        onClick = onDecrease,
-                        onFocused = onFocused
-                    )
-                }
+                SliderStepButton(
+                    icon = Icons.Default.Remove,
+                    contentDescription = stringResource(R.string.cd_decrease),
+                    enabled = enabled,
+                    onClick = onDecrease
+                )
 
                 Box(
                     modifier = Modifier
@@ -282,15 +258,12 @@ private fun SliderSettingsItemLayout(
                     )
                 }
 
-                if (showStepper) {
-                    SliderStepButton(
-                        icon = Icons.Default.Add,
-                        contentDescription = stringResource(R.string.cd_increase),
-                        enabled = enabled,
-                        onClick = onIncrease,
-                        onFocused = onFocused
-                    )
-                }
+                SliderStepButton(
+                    icon = Icons.Default.Add,
+                    contentDescription = stringResource(R.string.cd_increase),
+                    enabled = enabled,
+                    onClick = onIncrease
+                )
             }
         }
     }
@@ -301,8 +274,7 @@ private fun SliderStepButton(
     icon: ImageVector,
     contentDescription: String,
     enabled: Boolean,
-    onClick: () -> Unit,
-    onFocused: () -> Unit
+    onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val contentAlpha = if (enabled) 1f else 0.4f
@@ -314,7 +286,6 @@ private fun SliderStepButton(
             val nowFocused = state.isFocused
             if (isFocused != nowFocused) {
                 isFocused = nowFocused
-                if (nowFocused) onFocused()
             }
         },
         colors = CardDefaults.colors(
@@ -353,25 +324,15 @@ private fun SliderStepButton(
 internal fun ColorSettingsItem(
     title: String,
     currentColor: Color,
-    showTransparent: Boolean = false,
     onClick: () -> Unit,
-    onFocused: () -> Unit = {},
     enabled: Boolean = true
 ) {
-    var isFocused by remember { mutableStateOf(false) }
     val contentAlpha = if (enabled) 1f else 0.4f
 
     Card(
         onClick = { if (enabled) onClick() },
         modifier = Modifier
-            .fillMaxWidth()
-            .onFocusChanged { state ->
-                val nowFocused = state.isFocused
-                if (isFocused != nowFocused) {
-                    isFocused = nowFocused
-                    if (nowFocused) onFocused()
-                }
-            },
+            .fillMaxWidth(),
         colors = settingsRowColors(),
         border = settingsRowBorder(contentAlpha = if (enabled) 1f else 0.3f),
         shape = CardDefaults.shape(shape = settingsRowShape()),
@@ -395,7 +356,7 @@ internal fun ColorSettingsItem(
 
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
 
-            if (showTransparent || currentColor.alpha == 0f) {
+            if (currentColor.alpha == 0f) {
                 Box(
                     modifier = Modifier
                         .size(28.dp)

@@ -87,10 +87,7 @@ fun ThemeSettingsScreen(
 ) {
     BackHandler { onBackPress() }
 
-    SettingsStandaloneScaffold(
-        title = stringResource(R.string.appearance_title),
-        subtitle = stringResource(R.string.appearance_subtitle)
-    ) {
+    SettingsStandaloneScaffold {
         ThemeSettingsContent(viewModel = viewModel)
     }
 }

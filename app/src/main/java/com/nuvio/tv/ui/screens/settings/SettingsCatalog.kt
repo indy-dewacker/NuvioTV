@@ -30,9 +30,7 @@ internal enum class SettingsPage {
 }
 
 internal fun visibleSettingsCategories(
-    isPrimaryProfile: Boolean,
-    @Suppress("UNUSED_PARAMETER") isEssentialMode: Boolean,
-    @Suppress("UNUSED_PARAMETER") isDebugBuild: Boolean
+    isPrimaryProfile: Boolean
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
     category != SettingsCategory.PROFILES || isPrimaryProfile
 }
