@@ -709,16 +709,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
         streamResolveJob = scope.launch {
             val resolved = resolveYouTubeStream(stream)
             streamResolveJob = null
-            if (resolved != null) {
-                switchToSourceStream(resolved)
-            } else {
-                _uiState.update {
-                    it.copy(
-                        isLoadingSourceStreams = false,
-                        sourceStreamsError = context.getString(com.nuvio.tv.R.string.youtube_resolution_failed)
-                    )
-                }
-            }
+            switchToSourceStream(resolved)
         }
         return
     }
@@ -1131,16 +1122,7 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
         streamResolveJob = scope.launch {
             val resolved = resolveYouTubeStream(stream)
             streamResolveJob = null
-            if (resolved != null) {
-                switchToEpisodeStream(resolved, forcedTargetVideo, isAutoPlay, autoSelection = autoSelection)
-            } else {
-                _uiState.update {
-                    it.finishEpisodeAutoPlaySearch(showStreamPicker = true).copy(
-                        isLoadingEpisodeStreams = false,
-                        episodeStreamsError = context.getString(com.nuvio.tv.R.string.youtube_resolution_failed)
-                    )
-                }
-            }
+            switchToEpisodeStream(resolved, forcedTargetVideo, isAutoPlay, autoSelection = autoSelection)
         }
         return
     }
@@ -1311,7 +1293,7 @@ internal fun PlayerRuntimeController.showEpisodeStreamPicker(video: Video, force
     loadStreamsForEpisode(video = video, forceRefresh = forceRefresh)
 }
 
-internal suspend fun PlayerRuntimeController.resolveYouTubeStream(stream: Stream): Stream? {
+internal fun PlayerRuntimeController.resolveYouTubeStream(stream: Stream): Stream {
     recordLoadingDiagnosticEvent(
         phase = "resolving_youtube",
         message = context.getString(com.nuvio.tv.R.string.youtube_resolving_stream),
@@ -1319,7 +1301,7 @@ internal suspend fun PlayerRuntimeController.resolveYouTubeStream(stream: Stream
     )
     val resolved = youTubeStreamResolver.resolve(stream)
     recordLoadingDiagnosticEvent(
-        phase = if (resolved != null) "resolving_youtube_done" else "resolving_youtube_failed",
+        phase = "resolving_youtube_done",
         message = context.getString(com.nuvio.tv.R.string.youtube_resolving_stream),
         detail = stream.addonName
     )
@@ -1595,17 +1577,9 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                     }
                 }
                 innerJob.cancel()
-            } else if (timeoutSeconds == 0) {
-                timeoutElapsed = true
-                withTimeoutOrNull(NEXT_EPISODE_HARD_TIMEOUT_MS) { searchSettled.await() }
-                if (!autoSelectTriggered) {
-                    lastSuccessData?.let { tryFilenameOnly(it)?.let { s -> recordSelection(s) } }
-                }
-                if (!autoSelectTriggered) {
-                    lastSuccessData?.let { data -> trySelectStream(data)?.let { recordSelection(it) } }
-                }
-                innerJob.cancel()
             } else {
+                // 0 = no user delay; anything else here is "unlimited".
+                if (timeoutSeconds == 0) timeoutElapsed = true
                 withTimeoutOrNull(NEXT_EPISODE_HARD_TIMEOUT_MS) { searchSettled.await() }
                 if (!autoSelectTriggered) {
                     lastSuccessData?.let { tryFilenameOnly(it)?.let { s -> recordSelection(s) } }

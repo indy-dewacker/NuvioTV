@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.domain.model.placeholderItems
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.util.isUnreleased
@@ -30,7 +31,6 @@ import com.nuvio.tv.ui.screens.home.HomeRow
 import com.nuvio.tv.ui.screens.home.HomeUiState
 import com.nuvio.tv.ui.screens.home.ModernCarouselRowBuildCache
 import com.nuvio.tv.ui.screens.home.ModernHomePresentationInput
-import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.ui.screens.home.buildModernHomePresentation
 import com.nuvio.tv.ui.screens.home.homeItemStatusKey
 import com.nuvio.tv.domain.repository.CatalogRepository
@@ -220,21 +220,7 @@ class FolderDetailViewModel @Inject constructor(
                     val placeholderCatalogId = source.catalogId
                     val placeholderBaseUrl = addons.find { it.id == source.addonId }?.baseUrl ?: ""
                     val apiType = rawType.ifBlank { "movie" }
-                    val fakeItems = (0 until 8).map { i ->
-                        MetaPreview(
-                            id = "__placeholder_${placeholderCatalogId}_$i",
-                            type = com.nuvio.tv.domain.model.ContentType.fromString(apiType),
-                            rawType = apiType,
-                            name = " ",
-                            poster = PLACEHOLDER_IMAGE_URL,
-                            posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER,
-                            background = null,
-                            logo = null,
-                            description = null,
-                            releaseInfo = " ",
-                            genres = emptyList()
-                        )
-                    }
+                    val fakeItems = placeholderItems(placeholderCatalogId, apiType)
                     CatalogRow(
                         addonId = placeholderAddonId,
                         addonName = "",
@@ -377,21 +363,7 @@ class FolderDetailViewModel @Inject constructor(
                         else -> Triple("placeholder", tab.label, "")
                     }
                     val apiType = tab.rawType.ifBlank { "movie" }
-                    val fakeItems = (0 until 8).map { i ->
-                        MetaPreview(
-                            id = "__placeholder_${phCatalogId}_$i",
-                            type = com.nuvio.tv.domain.model.ContentType.fromString(apiType),
-                            rawType = apiType,
-                            name = " ",
-                            poster = PLACEHOLDER_IMAGE_URL,
-                            posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER,
-                            background = null,
-                            logo = null,
-                            description = null,
-                            releaseInfo = " ",
-                            genres = emptyList()
-                        )
-                    }
+                    val fakeItems = placeholderItems(phCatalogId, apiType)
                     CatalogRow(
                         addonId = phAddonId,
                         addonName = "",
@@ -447,6 +419,34 @@ class FolderDetailViewModel @Inject constructor(
 
         val anyLoading = sourceTabs.any { it.isLoading }
 
+        val homeState = { s: FolderDetailUiState ->
+            HomeUiState(
+                catalogRows = allRows,
+                homeRows = homeRows,
+                gridItems = gridItems,
+                heroItems = emptyList(),
+                heroSectionEnabled = false,
+                isLoading = anyLoading,
+                homeLayout = s.homeLayout,
+                posterLabelsEnabled = if (s.homeLayout == HomeLayout.MODERN) s.modernPosterLabelsEnabled else s.posterLabelsEnabled,
+                modernLandscapePostersEnabled = s.modernLandscapePostersEnabled,
+                modernHeroFullScreenBackdropEnabled = s.modernHeroFullScreenBackdropEnabled,
+                alwaysShowLandscapeClearlogo = s.alwaysShowLandscapeClearlogo,
+                heroDescriptionAutoScrollEnabled = s.heroDescriptionAutoScrollEnabled,
+                catalogAddonNameEnabled = s.catalogAddonNameEnabled,
+                catalogTypeSuffixEnabled = s.catalogTypeSuffixEnabled,
+                focusedPosterBackdropExpandEnabled = s.focusedPosterBackdropExpandEnabled,
+                focusedPosterBackdropExpandDelaySeconds = s.focusedPosterBackdropExpandDelaySeconds,
+                posterCardWidthDp = s.posterCardWidthDp,
+                posterCardHeightDp = s.posterCardHeightDp,
+                posterCardCornerRadiusDp = s.posterCardCornerRadiusDp,
+                hideUnreleasedContent = s.hideUnreleasedContent,
+                showFullReleaseDate = s.showFullReleaseDate,
+                movieWatchedStatus = s.movieWatchedStatus,
+                classicFocusGradientEnabled = s.classicFocusGradientEnabled,
+            )
+        }
+
         // Build modern presentation off the main thread to avoid jank.
         val needsModernPresentation = _uiState.value.homeLayout == HomeLayout.MODERN
         if (needsModernPresentation) {
@@ -466,63 +466,11 @@ class FolderDetailViewModel @Inject constructor(
                     context = appContext
                 )
                 _uiState.update { s ->
-                    val homeState = HomeUiState(
-                        catalogRows = allRows,
-                        homeRows = homeRows,
-                        gridItems = gridItems,
-                        heroItems = emptyList(),
-                        heroSectionEnabled = false,
-                        isLoading = anyLoading,
-                        homeLayout = s.homeLayout,
-                        posterLabelsEnabled = if (s.homeLayout == HomeLayout.MODERN) s.modernPosterLabelsEnabled else s.posterLabelsEnabled,
-                        modernLandscapePostersEnabled = s.modernLandscapePostersEnabled,
-                        modernHeroFullScreenBackdropEnabled = s.modernHeroFullScreenBackdropEnabled,
-                        alwaysShowLandscapeClearlogo = s.alwaysShowLandscapeClearlogo,
-                        heroDescriptionAutoScrollEnabled = s.heroDescriptionAutoScrollEnabled,
-                        catalogAddonNameEnabled = s.catalogAddonNameEnabled,
-                        catalogTypeSuffixEnabled = s.catalogTypeSuffixEnabled,
-                        focusedPosterBackdropExpandEnabled = s.focusedPosterBackdropExpandEnabled,
-                        focusedPosterBackdropExpandDelaySeconds = s.focusedPosterBackdropExpandDelaySeconds,
-                        posterCardWidthDp = s.posterCardWidthDp,
-                        posterCardHeightDp = s.posterCardHeightDp,
-                        posterCardCornerRadiusDp = s.posterCardCornerRadiusDp,
-                        hideUnreleasedContent = s.hideUnreleasedContent,
-                        showFullReleaseDate = s.showFullReleaseDate,
-                        movieWatchedStatus = s.movieWatchedStatus,
-                        classicFocusGradientEnabled = s.classicFocusGradientEnabled,
-                    )
-                    s.copy(followLayoutHomeState = homeState.copy(modernHomePresentation = modernPresentation))
+                    s.copy(followLayoutHomeState = homeState(s).copy(modernHomePresentation = modernPresentation))
                 }
             }
         } else {
-            _uiState.update { s ->
-                val homeState = HomeUiState(
-                    catalogRows = allRows,
-                    homeRows = homeRows,
-                    gridItems = gridItems,
-                    heroItems = emptyList(),
-                    heroSectionEnabled = false,
-                    isLoading = anyLoading,
-                    homeLayout = s.homeLayout,
-                    posterLabelsEnabled = s.posterLabelsEnabled,
-                    modernLandscapePostersEnabled = s.modernLandscapePostersEnabled,
-                    modernHeroFullScreenBackdropEnabled = s.modernHeroFullScreenBackdropEnabled,
-                    alwaysShowLandscapeClearlogo = s.alwaysShowLandscapeClearlogo,
-                    heroDescriptionAutoScrollEnabled = s.heroDescriptionAutoScrollEnabled,
-                    catalogAddonNameEnabled = s.catalogAddonNameEnabled,
-                    catalogTypeSuffixEnabled = s.catalogTypeSuffixEnabled,
-                    focusedPosterBackdropExpandEnabled = s.focusedPosterBackdropExpandEnabled,
-                    focusedPosterBackdropExpandDelaySeconds = s.focusedPosterBackdropExpandDelaySeconds,
-                    posterCardWidthDp = s.posterCardWidthDp,
-                    posterCardHeightDp = s.posterCardHeightDp,
-                    posterCardCornerRadiusDp = s.posterCardCornerRadiusDp,
-                    hideUnreleasedContent = s.hideUnreleasedContent,
-                    showFullReleaseDate = s.showFullReleaseDate,
-                    movieWatchedStatus = s.movieWatchedStatus,
-                    classicFocusGradientEnabled = s.classicFocusGradientEnabled,
-                )
-                s.copy(followLayoutHomeState = homeState)
-            }
+            _uiState.update { s -> s.copy(followLayoutHomeState = homeState(s)) }
         }
     }
 
@@ -751,22 +699,16 @@ class FolderDetailViewModel @Inject constructor(
         catalogRowScrollAnchors: Map<String, String>,
         focusedRowIndex: Int = 0,
         focusedItemIndex: Int = 0
-    ) {
-        val nextState = com.nuvio.tv.ui.screens.home.HomeScreenFocusState(
-            verticalScrollIndex = verticalScrollIndex,
-            verticalScrollOffset = verticalScrollOffset,
-            focusedRowKey = focusedRowKey,
-            focusedItemKeyByRow = focusedItemKeyByRow,
-            catalogRowScrollStates = catalogRowScrollStates,
-            catalogRowScrollAnchors = catalogRowScrollAnchors,
-            focusedRowIndex = focusedRowIndex,
-            focusedItemIndex = focusedItemIndex,
-            hasSavedFocus = true
-        )
-        if (_rowsFocusState.value != nextState) {
-            _rowsFocusState.value = nextState
-        }
-    }
+    ) = _rowsFocusState.saveFocus(
+        verticalScrollIndex,
+        verticalScrollOffset,
+        focusedRowKey,
+        focusedItemKeyByRow,
+        catalogRowScrollStates,
+        catalogRowScrollAnchors,
+        focusedRowIndex,
+        focusedItemIndex
+    )
 
     fun saveFollowLayoutFocusState(
         verticalScrollIndex: Int,
@@ -777,8 +719,28 @@ class FolderDetailViewModel @Inject constructor(
         catalogRowScrollAnchors: Map<String, String>,
         focusedRowIndex: Int = 0,
         focusedItemIndex: Int = 0
+    ) = _followLayoutFocusState.saveFocus(
+        verticalScrollIndex,
+        verticalScrollOffset,
+        focusedRowKey,
+        focusedItemKeyByRow,
+        catalogRowScrollStates,
+        catalogRowScrollAnchors,
+        focusedRowIndex,
+        focusedItemIndex
+    )
+
+    private fun MutableStateFlow<com.nuvio.tv.ui.screens.home.HomeScreenFocusState>.saveFocus(
+        verticalScrollIndex: Int,
+        verticalScrollOffset: Int,
+        focusedRowKey: String?,
+        focusedItemKeyByRow: Map<String, String>,
+        catalogRowScrollStates: Map<String, Int>,
+        catalogRowScrollAnchors: Map<String, String>,
+        focusedRowIndex: Int,
+        focusedItemIndex: Int
     ) {
-        val nextState = com.nuvio.tv.ui.screens.home.HomeScreenFocusState(
+        value = com.nuvio.tv.ui.screens.home.HomeScreenFocusState(
             verticalScrollIndex = verticalScrollIndex,
             verticalScrollOffset = verticalScrollOffset,
             focusedRowKey = focusedRowKey,
@@ -789,9 +751,6 @@ class FolderDetailViewModel @Inject constructor(
             focusedItemIndex = focusedItemIndex,
             hasSavedFocus = true
         )
-        if (_followLayoutFocusState.value != nextState) {
-            _followLayoutFocusState.value = nextState
-        }
     }
 
     private fun buildAddonTabLabels(source: AddonCatalogCollectionSource, catalogName: String?): Pair<String, String> {

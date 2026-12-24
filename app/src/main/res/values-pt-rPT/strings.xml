@@ -1141,7 +1141,6 @@
     <string name="stream_no_streams_hint">Tenta instalar mais extensões para encontrar fontes</string>
     <string name="stream_finding_source">A procurar fonte de vídeo</string>
     <string name="youtube_resolving_stream">A carregar vídeo do YouTube</string>
-    <string name="youtube_resolution_failed">Não foi possível carregar este vídeo do YouTube.</string>
     <string name="stream_type_external">Externo</string>
     <string name="stream_player_picker_title">Que leitor deve ser utilizado?</string>
     <string name="stream_player_internal">Interno</string>

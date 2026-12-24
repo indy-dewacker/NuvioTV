@@ -7,6 +7,8 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.InputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 /**
  * Calculates the OpenSubtitles file hash for a video stream.
@@ -107,16 +109,10 @@ object OpenSubtitlesHasher {
                     read += n
                 }
                 if (read < LONG_SIZE) break
-                sum += buf.toLongLE()
+                sum += ByteBuffer.wrap(buf).order(ByteOrder.LITTLE_ENDIAN).long
                 remaining -= LONG_SIZE
             }
             return sum
         }
-    }
-
-    private fun ByteArray.toLongLE(): Long {
-        var v = 0L
-        for (i in 0 until LONG_SIZE) v = v or ((this[i].toLong() and 0xFF) shl (i * 8))
-        return v
     }
 }

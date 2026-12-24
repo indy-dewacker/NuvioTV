@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.core.addon.AddonRefreshSignal
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.util.displayStatus
 import com.nuvio.tv.domain.model.CatalogRow
@@ -231,41 +230,17 @@ class HomeDetailStatusTest {
     )
 
     private fun newViewModel(metaRepository: MetaRepository, startupGrace: Boolean = false): HomeViewModel {
-        val viewModel = HomeViewModel(
-            episodeShuffleStore = mockk(relaxed = true),
-            episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
-            appContext = mockk(relaxed = true),
-            addonRepository = mockk(relaxed = true),
-            addonRefreshSignal = AddonRefreshSignal(),
-            catalogRepository = mockk(relaxed = true),
+        val viewModel = testHomeViewModel(
             watchProgressRepository = mockk<WatchProgressRepository>(relaxed = true) {
                 every { getAllEpisodeProgress(any()) } returns flowOf(emptyMap())
                 every { observeWatchedMovieIds() } returns MutableStateFlow(emptySet())
             },
-            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
             aniListBookmark = mockk(relaxed = true) {
                 every { plannedEpisodes(any()) } returns flowOf(24)
             },
             metaRepository = metaRepository,
-            collectionsDataStore = mockk(relaxed = true),
-            layoutPreferenceDataStore = mockk(relaxed = true),
-            playerSettingsDataStore = mockk(relaxed = true),
-            watchProgressSettingsDataStore = mockk(relaxed = true),
-            watchedSeriesStateHolder = mockk(relaxed = true),
-            cwEnrichmentCache = mockk(relaxed = true) {
-                every { cacheCleared } returns MutableStateFlow(0)
-            },
-            profileManager = mockk(relaxed = true) {
-                every { activeProfileReady } returns MutableStateFlow(false)
-                every { activeProfileId } returns MutableStateFlow(1)
-            },
-            tvRecommendationManager = mockk(relaxed = true),
-            calendarRepository = mockk(relaxed = true) {
-                every { premieres } returns flowOf(emptyList())
-                every { premiereAccounts } returns flowOf()
-            }
+            startupGrace = startupGrace
         )
-        if (!startupGrace) viewModel.startupGracePeriodActive = false
         created += viewModel
         return viewModel
     }

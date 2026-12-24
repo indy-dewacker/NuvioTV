@@ -93,21 +93,33 @@ fun Meta.isSeriesWithWatchableEpisodes(): Boolean =
     isSeriesLikeType(apiType) &&
         watchableEpisodes().isNotEmpty()
 
-fun List<Video>.watchableEpisodes(): List<Video> {
+fun List<Video>.watchableEpisodes(): List<Video> = watchableEpisodes(
+    season = { it.season },
+    episode = { it.episode },
+    released = { it.released },
+    available = { it.available }
+)
+
+/** The same rule for any episode type, so slimmed cache models do not copy it. */
+fun <T> List<T>.watchableEpisodes(
+    season: (T) -> Int?,
+    episode: (T) -> Int?,
+    released: (T) -> String?,
+    available: (T) -> Boolean?
+): List<T> {
     val candidates = filter {
-        it.season != null && it.episode != null && (it.season ?: 0) > 0
+        season(it) != null && episode(it) != null && (season(it) ?: 0) > 0
     }
-    fun isFutureRelease(raw: String?): Boolean = isEpisodeReleaseAired(raw) == false
-    val unavailableSeasons = candidates.groupBy { it.season }
+    val unavailableSeasons = candidates.groupBy { season(it) }
         .filter { (_, eps) ->
-            val first = eps.minByOrNull { it.episode ?: Int.MAX_VALUE }
+            val first = eps.minByOrNull { episode(it) ?: Int.MAX_VALUE }
                 ?: return@filter false
-            if (first.available == false) return@filter true
-            isFutureRelease(first.released)
+            if (available(first) == false) return@filter true
+            isEpisodeReleaseAired(released(first)) == false
         }.keys
     return candidates
-        .filter { it.season !in unavailableSeasons }
-        .filter { it.available != false && !isFutureRelease(it.released) }
+        .filter { season(it) !in unavailableSeasons }
+        .filter { available(it) != false && isEpisodeReleaseAired(released(it)) != false }
 }
 
 /**

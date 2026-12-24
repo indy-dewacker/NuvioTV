@@ -1,7 +1,6 @@
 package com.nuvio.tv.core.streams
 
 import com.nuvio.tv.domain.model.Stream
-import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -11,19 +10,19 @@ import org.junit.Test
 class YouTubeStreamResolverTest {
 
     @Test
-    fun `a ytId stream opens the watch page externally`() = runTest {
+    fun `a ytId stream opens the watch page externally`() {
         val resolver = YouTubeStreamResolver()
 
         val resolved = resolver.resolve(youTubeStream())
 
-        assertEquals("https://www.youtube.com/watch?v=dQw4w9WgXcQ", resolved?.externalUrl)
-        assertNull(resolved?.url)
-        assertTrue(resolved!!.isExternal())
+        assertEquals("https://www.youtube.com/watch?v=dQw4w9WgXcQ", resolved.externalUrl)
+        assertNull(resolved.url)
+        assertTrue(resolved.isExternal())
         assertNull(resolved.youTubeIdToResolve())
     }
 
     @Test
-    fun `streams that don't need resolving are returned unchanged`() = runTest {
+    fun `streams that don't need resolving are returned unchanged`() {
         val resolver = YouTubeStreamResolver()
         val direct = youTubeStream().copy(url = "https://example.com/video.mp4")
         val plain = youTubeStream().copy(ytId = null, url = "https://example.com/other.mp4")

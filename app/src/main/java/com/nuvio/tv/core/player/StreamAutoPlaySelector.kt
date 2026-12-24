@@ -87,17 +87,13 @@ object StreamAutoPlaySelector {
         if (preferBingeGroupInSelection && targetBingeGroup.isNotEmpty()) {
             val bingeGroupMatch = selectBingeGroupMatch(streams, targetBingeGroup)
             if (bingeGroupMatch != null) return bingeGroupMatch
-            // When bingeGroupOnly is set (MANUAL mode with only binge-group
-            // preference enabled), don't fall back to a non-matching stream —
-            // return null so the caller shows the stream picker instead.
-            if (bingeGroupOnly) return null
         }
 
+        // When bingeGroupOnly is set (MANUAL mode with only binge-group preference enabled),
+        // don't fall back to a non-matching stream: return null so the caller shows the picker.
         if (bingeGroupOnly) return null
 
         if (candidateStreams.isEmpty()) return null
-
-        if (mode == StreamAutoPlayMode.MANUAL) return null
 
         return when (mode) {
             StreamAutoPlayMode.MANUAL -> null
@@ -147,8 +143,7 @@ object StreamAutoPlaySelector {
                     true
                 }
 
-                if (matchingStreams.isEmpty()) return null
-                matchingStreams.firstOrNull { isPlayable(it) }
+                matchingStreams.firstOrNull()
             }
 
         }

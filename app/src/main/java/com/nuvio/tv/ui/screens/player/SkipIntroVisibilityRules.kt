@@ -16,11 +16,6 @@ internal fun findActiveSkipInterval(
     }
 }
 
-internal fun nextActiveSkipInterval(
-    intervals: List<SkipInterval>,
-    positionMs: Long,
-): SkipInterval? = findActiveSkipInterval(intervals, positionMs)
-
 internal fun SkipInterval.followingPostCreditsScene(
     intervals: List<SkipInterval>,
     durationMs: Long,

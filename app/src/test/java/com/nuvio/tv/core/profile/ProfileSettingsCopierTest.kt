@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.nuvio.tv.TestPreferencesStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.domain.model.UserProfile
@@ -147,5 +148,56 @@ class ProfileSettingsCopierTest {
 
         assertTrue(result.isSuccess)
         assertNull(store(2, "animeskip_settings").value[animeSkipIdKey])
+    }
+
+    @Test
+    fun `copy keeps the discover location rules and the target's catalog keys`() = runTest {
+        val discover = stringPreferencesKey("discover_location")
+        val lastNonOff = stringPreferencesKey("last_non_off_discover_location")
+        val legacy = booleanPreferencesKey("search_discover_enabled")
+        val order = stringPreferencesKey("home_catalog_order_keys")
+        val oldDisabled = stringSetPreferencesKey("disabled_home_catalog_keys")
+
+        // A source with only the legacy switch keeps the location the target already uses.
+        seed(1, "layout_settings", preferencesOf(legacy to true, order to "source-order"))
+        seed(2, "layout_settings", preferencesOf(discover to "IN_SIDEBAR", order to "target-order", oldDisabled to setOf("a")))
+        assertTrue(copier.copy(1, 2).isSuccess)
+        assertEquals(
+            preferencesOf(
+                discover to "IN_SIDEBAR",
+                lastNonOff to "IN_SIDEBAR",
+                order to "target-order",
+                // An old set-typed catalog key is rewritten as the JSON string it is read as.
+                stringPreferencesKey("disabled_home_catalog_keys") to "[\"a\"]"
+            ),
+            store(2, "layout_settings").value
+        )
+
+        // The legacy switch is never carried over, on or off.
+        seed(1, "layout_settings", preferencesOf(legacy to false))
+        seed(2, "layout_settings", preferencesOf(discover to "IN_SIDEBAR"))
+        assertTrue(copier.copy(1, 2).isSuccess)
+        assertEquals(
+            preferencesOf(discover to "IN_SIDEBAR", lastNonOff to "IN_SIDEBAR"),
+            store(2, "layout_settings").value
+        )
+
+        // A source with a location passes it on; OFF leaves the last used one alone.
+        seed(1, "layout_settings", preferencesOf(discover to "OFF"))
+        seed(2, "layout_settings", preferencesOf(discover to "IN_SIDEBAR", lastNonOff to "IN_SIDEBAR"))
+        assertTrue(copier.copy(1, 2).isSuccess)
+        assertEquals(
+            preferencesOf(discover to "OFF", lastNonOff to "IN_SIDEBAR"),
+            store(2, "layout_settings").value
+        )
+
+        // A source without any discover setting leaves the target's location.
+        seed(1, "layout_settings", preferencesOf(heroKey to true))
+        seed(2, "layout_settings", preferencesOf(discover to "IN_SEARCH"))
+        assertTrue(copier.copy(1, 2).isSuccess)
+        assertEquals(
+            preferencesOf(heroKey to true, discover to "IN_SEARCH", lastNonOff to "IN_SEARCH"),
+            store(2, "layout_settings").value
+        )
     }
 }

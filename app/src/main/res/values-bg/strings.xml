@@ -1052,7 +1052,6 @@
     <string name="stream_no_streams_hint">Опитайте да инсталирате още добавки, за да намерите потоци</string>
     <string name="stream_finding_source">Търсене на източник на източник</string>
     <string name="youtube_resolving_stream">Зареждане на YouTube видео</string>
-    <string name="youtube_resolution_failed">Не можа да се зареди това видео в YouTube.</string>
     <string name="stream_type_external">Външен</string>
     <string name="stream_player_picker_title">Какъв плейър трябва да се използва?</string>
     <string name="stream_player_internal">Вътрешен</string>

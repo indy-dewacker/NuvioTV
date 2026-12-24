@@ -120,6 +120,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.isSelectKey
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.SmoothDownscaleTransformation
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
@@ -1412,12 +1413,6 @@ private fun formatEpisodeCardDate(isoDate: String): String {
     val formatter = java.time.format.DateTimeFormatter.ofPattern(bestPattern, locale)
     val localDate = parseEpisodeReleaseLocalDate(isoDate) ?: return ""
     return formatter.format(localDate)
-}
-
-private fun isSelectKey(keyCode: Int): Boolean {
-    return keyCode == AndroidKeyEvent.KEYCODE_DPAD_CENTER ||
-        keyCode == AndroidKeyEvent.KEYCODE_ENTER ||
-        keyCode == AndroidKeyEvent.KEYCODE_NUMPAD_ENTER
 }
 
 private fun episodePendingKey(video: Video): String {

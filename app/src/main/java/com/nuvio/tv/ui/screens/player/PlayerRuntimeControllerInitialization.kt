@@ -97,10 +97,7 @@ private const val PLAYER_REBUILD_SETTLE_DELAY_MS = 120L
 private const val ADAPTIVE_QUALITY_INCREASE_MIN_DURATION_MS = 2_000
 private const val ADAPTIVE_INITIAL_BITRATE_ESTIMATE_BPS = 25_000_000L
 
-private suspend fun PlayerRuntimeController.resolveCurrentStreamMimeType(
-    url: String,
-    headers: Map<String, String>
-) {
+private suspend fun PlayerRuntimeController.resolveCurrentStreamMimeType(url: String) {
     currentStreamMimeType?.let { resolvedMimeType ->
         Log.d(
             PlayerRuntimeController.TAG,
@@ -108,9 +105,8 @@ private suspend fun PlayerRuntimeController.resolveCurrentStreamMimeType(
         )
         return
     }
-    currentStreamMimeType = PlayerMediaSourceFactory.probeMimeType(
+    currentStreamMimeType = PlayerMediaSourceFactory.inferMimeType(
         url = url,
-        headers = headers,
         filename = currentFilename,
         responseHeaders = currentStreamResponseHeaders
     )
@@ -305,10 +301,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 message = context.getString(R.string.player_loading_detecting_format)
             )
 
-            resolveCurrentStreamMimeType(
-                url = url,
-                headers = headers
-            )
+            resolveCurrentStreamMimeType(url = url)
             resolveClipPlaylist(url = url, headers = headers, engine = effectiveInternalPlayerEngine)
 
             val afrJob = async {

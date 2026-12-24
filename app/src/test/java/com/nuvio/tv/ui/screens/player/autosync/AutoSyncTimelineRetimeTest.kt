@@ -3,35 +3,11 @@ package com.nuvio.tv.ui.screens.player.autosync
 import com.nuvio.tv.ui.screens.player.SubtitleSyncCue
 import kotlin.math.abs
 import kotlin.math.roundToLong
-import org.junit.Assert.assertEquals as junitAssertEquals
-import org.junit.Assert.assertNotNull as junitAssertNotNull
-import org.junit.Assert.assertTrue as junitAssertTrue
-import org.junit.Assert.fail
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 import org.junit.Test
-
-private fun <T : Any> assertNotNull(actual: T?): T {
-    junitAssertNotNull(actual)
-    return actual!!
-}
-
-private fun <T> assertEquals(expected: T, actual: T) {
-    junitAssertEquals(expected, actual)
-}
-
-private fun assertTrue(actual: Boolean, message: String? = null) {
-    junitAssertTrue(message, actual)
-}
-
-private inline fun <reified T : Throwable> assertFailsWith(block: () -> Unit): T {
-    try {
-        block()
-    } catch (error: Throwable) {
-        if (error is T) return error
-        throw error
-    }
-    fail("Expected ${T::class.java.simpleName}")
-    throw AssertionError("unreachable")
-}
 
 class AutoSyncTimelineRetimeTest {
     @Test

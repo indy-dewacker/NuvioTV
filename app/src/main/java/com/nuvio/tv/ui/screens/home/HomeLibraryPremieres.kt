@@ -51,7 +51,7 @@ internal fun libraryPremiereCards(
         showUnairedNextUp && releasedAt - nowMs <= PREMIERE_LEAD_MS
     }
     if (!inWindow) return@mapNotNull null
-    if (nextUpDismissKey(entry.contentId, 1, 0) in dismissedNextUpKeys) return@mapNotNull null
+    if (nextUpDismissKey(entry.contentId) in dismissedNextUpKeys) return@mapNotNull null
     ContinueWatchingItem.NextUp(
         NextUpInfo(
             contentId = entry.contentId,

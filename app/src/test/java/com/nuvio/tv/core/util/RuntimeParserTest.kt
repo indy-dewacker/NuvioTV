@@ -22,4 +22,11 @@ class RuntimeParserTest {
         assertNull(parseRuntimeMinutes(null))
         assertNull(parseRuntimeMinutes(" "))
     }
+
+    @Test
+    fun `parses colon separated runtimes`() {
+        assertEquals(105, parseRuntimeMinutes("1:45"))
+        assertEquals(125, parseRuntimeMinutes("02:05"))
+        assertEquals(90, parseRuntimeMinutes("1:30:00"))
+    }
 }

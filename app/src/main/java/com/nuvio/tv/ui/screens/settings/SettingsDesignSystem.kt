@@ -620,6 +620,49 @@ internal fun SettingsGroupCard(
 }
 
 @Composable
+private fun SettingsRowText(
+    title: String,
+    subtitle: String?,
+    titleTrailingIcon: ImageVector?,
+    titleTrailingIconTint: Color,
+    contentAlpha: Float,
+    subtitleMaxLines: Int,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            if (titleTrailingIcon != null) {
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
+                Icon(
+                    imageVector = titleTrailingIcon,
+                    contentDescription = null,
+                    tint = titleTrailingIconTint.copy(alpha = contentAlpha),
+                    modifier = Modifier.size(NuvioTheme.spacing.lg)
+                )
+            }
+        }
+        if (!subtitle.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
+                maxLines = subtitleMaxLines,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
 internal fun SettingsToggleRow(
     title: String,
     subtitle: String?,
@@ -665,37 +708,15 @@ internal fun SettingsToggleRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    if (titleTrailingIcon != null) {
-                        Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                        Icon(
-                            imageVector = titleTrailingIcon,
-                            contentDescription = null,
-                            tint = titleTrailingIconTint.copy(alpha = contentAlpha),
-                            modifier = Modifier.size(NuvioTheme.spacing.lg)
-                        )
-                    }
-                }
-                if (!subtitle.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
-                        maxLines = if (expandSubtitleOnFocus && isFocused) 8 else 3,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
+            SettingsRowText(
+                title = title,
+                subtitle = subtitle,
+                titleTrailingIcon = titleTrailingIcon,
+                titleTrailingIconTint = titleTrailingIconTint,
+                contentAlpha = contentAlpha,
+                subtitleMaxLines = if (expandSubtitleOnFocus && isFocused) 8 else 3,
+                modifier = Modifier.weight(1f)
+            )
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
             SettingsTogglePill(
                 checked = checked,
@@ -754,37 +775,15 @@ internal fun SettingsActionRow(
                 SettingsRowLeadingIcon(icon = leadingIcon, enabled = enabled, focused = isFocused)
                 Spacer(modifier = Modifier.width(NuvioTheme.spacing.lg))
             }
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    if (titleTrailingIcon != null) {
-                        Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                        Icon(
-                            imageVector = titleTrailingIcon,
-                            contentDescription = null,
-                            tint = titleTrailingIconTint.copy(alpha = contentAlpha),
-                            modifier = Modifier.size(NuvioTheme.spacing.lg)
-                        )
-                    }
-                }
-                if (!subtitle.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
+            SettingsRowText(
+                title = title,
+                subtitle = subtitle,
+                titleTrailingIcon = titleTrailingIcon,
+                titleTrailingIconTint = titleTrailingIconTint,
+                contentAlpha = contentAlpha,
+                subtitleMaxLines = 3,
+                modifier = Modifier.weight(1f)
+            )
 
             if (!value.isNullOrBlank()) {
                 Spacer(modifier = Modifier.width(10.dp))
@@ -851,63 +850,17 @@ internal fun <T> SettingsSingleChoiceDialog(
                     key = { index, option -> "$index-${option.value}" }
                 ) { index, option ->
                     val isSelected = option.value == selectedValue
-                    Card(
+                    SettingsDialogOptionCard(
+                        option = option,
+                        isSelected = isSelected,
                         onClick = { onOptionSelected(option.value) },
                         modifier = Modifier
-                            .fillMaxWidth()
                             .then(if (index == focusedIndex) Modifier.focusRequester(focusRequester) else Modifier)
                             .semantics {
                                 role = Role.RadioButton
                                 this.selected = isSelected
-                            },
-                        colors = CardDefaults.colors(
-                            containerColor = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground
-                        ),
-                        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-                        scale = CardDefaults.scale(focusedScale = 1f)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(NuvioTheme.spacing.lg),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = option.title,
-                                    color = if (isSelected) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    fontFamily = option.titleFontFamily
-                                )
-                                if (!option.description.isNullOrBlank()) {
-                                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                                    Text(
-                                        text = option.description,
-                                        color = NuvioTheme.colors.TextSecondary,
-                                        style = MaterialTheme.typography.bodySmall
-                                    )
-                                }
                             }
-                            if (!option.trailing.isNullOrBlank()) {
-                                Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-                                Text(
-                                    text = option.trailing,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = NuvioTheme.colors.TextSecondary
-                                )
-                            }
-                            if (isSelected) {
-                                Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    tint = NuvioTheme.colors.Primary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
-                    }
+                    )
                 }
             }
         }
@@ -964,7 +917,9 @@ internal fun <T> SettingsMultiChoiceDialog(
                         key = { index, option -> "$index-${option.value}" }
                     ) { index, option ->
                         val isSelected = selected.contains(option.value)
-                        Card(
+                        SettingsDialogOptionCard(
+                            option = option,
+                            isSelected = isSelected,
                             onClick = {
                                 if (isSelected) {
                                     selected.remove(option.value)
@@ -973,52 +928,12 @@ internal fun <T> SettingsMultiChoiceDialog(
                                 }
                             },
                             modifier = Modifier
-                                .fillMaxWidth()
                                 .then(if (index == firstSelectedIndex) Modifier.focusRequester(focusRequester) else Modifier)
                                 .semantics {
                                     role = Role.Checkbox
                                     toggleableState = if (isSelected) ToggleableState.On else ToggleableState.Off
-                                },
-                            colors = CardDefaults.colors(
-                                containerColor = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground
-                            ),
-                            shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-                            scale = CardDefaults.scale(focusedScale = 1f)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(NuvioTheme.spacing.lg),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = option.title,
-                                        color = if (isSelected) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        fontFamily = option.titleFontFamily
-                                    )
-                                    if (!option.description.isNullOrBlank()) {
-                                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                                        Text(
-                                            text = option.description,
-                                            color = NuvioTheme.colors.TextSecondary,
-                                            style = MaterialTheme.typography.bodySmall
-                                        )
-                                    }
                                 }
-                                if (isSelected) {
-                                    Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-                                    Icon(
-                                        imageVector = Icons.Default.Check,
-                                        contentDescription = null,
-                                        tint = NuvioTheme.colors.Primary,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                            }
-                        }
+                        )
                     }
                 }
             }
@@ -1033,6 +948,69 @@ internal fun <T> SettingsMultiChoiceDialog(
                         onValuesSelected(options.map { it.value }.filter { it in selected })
                     },
                     primary = true
+                )
+            }
+        }
+    }
+}
+
+/** One option of a choice dialog. [modifier] carries the focus and selection semantics. */
+@Composable
+private fun <T> SettingsDialogOptionCard(
+    option: SettingsPickerOption<T>,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(modifier),
+        colors = CardDefaults.colors(
+            containerColor = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
+            focusedContainerColor = NuvioTheme.colors.FocusBackground
+        ),
+        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
+        scale = CardDefaults.scale(focusedScale = 1f)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(NuvioTheme.spacing.lg),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = option.title,
+                    color = if (isSelected) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontFamily = option.titleFontFamily
+                )
+                if (!option.description.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
+                    Text(
+                        text = option.description,
+                        color = NuvioTheme.colors.TextSecondary,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
+            if (!option.trailing.isNullOrBlank()) {
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+                Text(
+                    text = option.trailing,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = NuvioTheme.colors.TextSecondary
+                )
+            }
+            if (isSelected) {
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    tint = NuvioTheme.colors.Primary,
+                    modifier = Modifier.size(20.dp)
                 )
             }
         }

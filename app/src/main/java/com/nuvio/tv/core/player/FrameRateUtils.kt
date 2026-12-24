@@ -803,16 +803,6 @@ object FrameRateUtils {
         return detectFrameRateFromExtractor(context, sourceUrl, headers)
     }
 
-    fun detectFrameRateFromNextLib(
-        context: Context,
-        sourceUrl: String,
-        headers: Map<String, String> = emptyMap(),
-        mimeType: String? = null,
-        filename: String? = null
-    ): FrameRateDetection? {
-        return detectFrameRateWithNextLib(context, sourceUrl, headers, mimeType, filename)
-    }
-
     fun detectFrameRateFromExtractor(
         context: Context,
         sourceUrl: String,
@@ -1579,10 +1569,10 @@ object FrameRateUtils {
         return null
     }
 
-    private fun detectFrameRateWithNextLib(
+    fun detectFrameRateFromNextLib(
         context: Context,
         sourceUrl: String,
-        headers: Map<String, String>,
+        headers: Map<String, String> = emptyMap(),
         mimeType: String? = null,
         filename: String? = null
     ): FrameRateDetection? {

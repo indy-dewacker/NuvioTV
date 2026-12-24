@@ -42,9 +42,8 @@ internal class DolbyVisionMatroskaTransformer(
 
     private var lastTransformedLength = 0
     private var rpuInspectionFinalized = false
-    private var detectedRpuMetadata: DolbyVisionRpuMetadata? = null
+    private val rpuAccumulator = DolbyVisionRpuAccumulator()
     private var rpuInspectAttempts = 0
-    private var melSamplesSeen = 0
     private var blSignalCompatibilityRecorded = false
     private var rpuInspectSamplesChecked = 0
 
@@ -297,27 +296,7 @@ internal class DolbyVisionMatroskaTransformer(
         rpuInspectAttempts++
         val metadata = inspectRpu(data, offset, len) ?: return false
 
-        val previous = detectedRpuMetadata
-        val upgraded = previous == null ||
-            (previous.enhancementLayer != DolbyVisionEnhancementLayer.FEL &&
-                metadata.enhancementLayer == DolbyVisionEnhancementLayer.FEL) ||
-            (previous.cmVersion == null && metadata.cmVersion != null)
-        if (upgraded) {
-            detectedRpuMetadata = metadata
-            onRpuMetadataDetected(metadata)
-        }
-
-        val isMelCandidate = metadata.profile == 7 &&
-            metadata.enhancementLayer == DolbyVisionEnhancementLayer.MEL
-        if (isMelCandidate) {
-            melSamplesSeen++
-            if (melSamplesSeen >= MEL_CONFIRM_SAMPLE_LIMIT) {
-                rpuInspectionFinalized = true
-                return true
-            }
-            return false
-        }
-
+        if (!rpuAccumulator.add(metadata, onRpuMetadataDetected)) return false
         rpuInspectionFinalized = true
         return true
     }
@@ -567,8 +546,5 @@ internal class DolbyVisionMatroskaTransformer(
         const val NAL_TYPE_UNSPEC63 = 63
         const val DV5_DETECTION_SAMPLE_LIMIT = 15
         const val RPU_INSPECT_SAMPLE_LIMIT = 5
-        // Sample up to 3 leading frames when Profile 7 initially looks like MEL so
-        // FEL titles with a minimal/black leading frame still upgrade to FEL.
-        const val MEL_CONFIRM_SAMPLE_LIMIT = 3
     }
 }

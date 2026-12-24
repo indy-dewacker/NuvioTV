@@ -25,10 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,7 +46,6 @@ import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
@@ -57,9 +53,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.data.local.ValidationResult
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.ui.components.LoadingIndicator
-import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.TvReorderList
-import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.R
@@ -363,51 +357,30 @@ fun CollectionManagementScreen(
         }
 
     collectionToDelete?.let { collection ->
-        NuvioDialog(
+        DeleteConfirmDialog(
+            title = stringResource(R.string.collections_delete_confirm_title),
+            subtitle = stringResource(R.string.collections_delete_confirm_subtitle, collection.title),
+            confirmLabel = stringResource(R.string.collections_delete_confirm),
+            cancelFocusRequester = deleteDialogFocusRequester,
             onDismiss = {
                 collectionToDelete = null
                 pendingFocusTarget = "delete:${collection.id}"
             },
-            title = stringResource(R.string.collections_delete_confirm_title),
-            subtitle = stringResource(R.string.collections_delete_confirm_subtitle, collection.title),
-            suppressFirstKeyUp = false
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
-            ) {
-                Button(
-                    onClick = {
-                        collectionToDelete = null
-                        pendingFocusTarget = "delete:${collection.id}"
-                    },
-                    modifier = Modifier
-                        .focusRequester(deleteDialogFocusRequester)
-                        .semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.collections_cancel))
-                }
-                Button(
-                    onClick = {
-                        val currentIndex = uiState.collections.indexOfFirst { it.id == collection.id }
-                        val nextTargetId = uiState.collections
-                            .filterNot { it.id == collection.id }
-                            .let { remaining ->
-                                if (remaining.isEmpty()) null
-                                else remaining[currentIndex.coerceIn(0, remaining.lastIndex)].id
-                            }
-                        viewModel.deleteCollection(collection.id)
-                        collectionToDelete = null
-                        val nextTarget = nextTargetId?.let { "edit:$it" } ?: "new"
-                        lastFocusedTarget = nextTarget
-                        pendingFocusTarget = nextTarget
-                    },
-                    modifier = Modifier.semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.collections_delete_confirm))
-                }
+            onDelete = {
+                val currentIndex = uiState.collections.indexOfFirst { it.id == collection.id }
+                val nextTargetId = uiState.collections
+                    .filterNot { it.id == collection.id }
+                    .let { remaining ->
+                        if (remaining.isEmpty()) null
+                        else remaining[currentIndex.coerceIn(0, remaining.lastIndex)].id
+                    }
+                viewModel.deleteCollection(collection.id)
+                collectionToDelete = null
+                val nextTarget = nextTargetId?.let { "edit:$it" } ?: "new"
+                lastFocusedTarget = nextTarget
+                pendingFocusTarget = nextTarget
             }
-        }
+        )
     }
     }
 }
@@ -693,78 +666,17 @@ private fun CollectionListItem(
                 )
             }
 
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-                modifier = Modifier.trapHorizontalFocus()
-            ) {
-                Button(
-                    onClick = if (isMoving) onConfirmMove else onStartMove,
-                    enabled = isMoving || (canMove && actionsEnabled),
-                    colors = ButtonDefaults.colors(
-                        containerColor = if (isMoving) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-                        contentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = if (isMoving) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.Primary
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Reorder,
-                        contentDescription = stringResource(R.string.cd_reorder)
-                    )
-                }
-
-                Button(
-                    onClick = onEdit,
-                    enabled = actionsEnabled && !isMoving,
-                    modifier = if (editFocusRequester != null) Modifier.focusRequester(editFocusRequester) else Modifier,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Primary
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                ) {
-                    Icon(Icons.Default.Edit, stringResource(R.string.cd_edit))
-                }
-
-                Button(
-                    onClick = onDelete,
-                    enabled = actionsEnabled && !isMoving,
-                    modifier = if (deleteFocusRequester != null) Modifier.focusRequester(deleteFocusRequester) else Modifier,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Error
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                ) {
-                    Icon(Icons.Default.Delete, stringResource(R.string.cd_delete))
-                }
-            }
+            ReorderEditDeleteButtons(
+                isMoving = isMoving,
+                canMove = canMove,
+                actionsEnabled = actionsEnabled,
+                editFocusRequester = editFocusRequester,
+                deleteFocusRequester = deleteFocusRequester,
+                onEdit = onEdit,
+                onDelete = onDelete,
+                onStartMove = onStartMove,
+                onConfirmMove = onConfirmMove
+            )
         }
     }
 }

@@ -2,6 +2,8 @@ package com.nuvio.tv.ui.screens.home
 
 import android.os.SystemClock
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.util.parseEpisodeReleaseLocalDate
+import com.nuvio.tv.data.repository.isMalformedNextUpSeedContentId
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.PlayerSessionTracker
 import com.nuvio.tv.core.util.isEpisodeReleaseAired
@@ -11,10 +13,10 @@ import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.domain.model.watchableEpisodes
 import com.nuvio.tv.domain.model.normalizeLanguageCode
 import com.nuvio.tv.domain.model.countryToLanguageCode
 import com.nuvio.tv.ui.util.formatEpisodeAirDateLabel
-import com.nuvio.tv.ui.util.parseEpisodeReleaseDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -44,7 +46,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Collections
-import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -87,19 +88,12 @@ internal data class CwMetaSummary(
     val country: String?,
     val videos: List<CwVideoSummary>
 ) {
-    fun watchableEpisodes(): List<CwVideoSummary> {
-        val candidates = videos.filter { it.season != null && it.episode != null && (it.season ?: 0) > 0 }
-        fun isFutureRelease(raw: String?): Boolean = isEpisodeReleaseAired(raw) == false
-        val unavailableSeasons = candidates.groupBy { it.season }
-            .filter { (_, eps) ->
-                val first = eps.minByOrNull { it.episode ?: Int.MAX_VALUE } ?: return@filter false
-                if (first.available == false) return@filter true
-                isFutureRelease(first.released)
-            }.keys
-        return candidates
-            .filter { it.season !in unavailableSeasons }
-            .filter { it.available != false && !isFutureRelease(it.released) }
-    }
+    fun watchableEpisodes(): List<CwVideoSummary> = videos.watchableEpisodes(
+        season = { it.season },
+        episode = { it.episode },
+        released = { it.released },
+        available = { it.available }
+    )
 
     /**
      * Returns the start-of-day (00:00 UTC) epochMs of the earliest upcoming season's
@@ -117,7 +111,7 @@ internal data class CwMetaSummary(
             .mapNotNull { (_, eps) ->
                 val first = eps.minByOrNull { it.episode ?: Int.MAX_VALUE } ?: return@mapNotNull null
                 if (first.available == false) return@mapNotNull null
-                val date = parseEpisodeReleaseDate(first.released)
+                val date = parseEpisodeReleaseLocalDate(first.released)
                 if (date == null) return@mapNotNull null
                 if (date.isAfter(today)) {
                     val premiereMs = date.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -408,7 +402,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                 // Skip if this show is already in-progress (suppression)
                 if (inProgressOnly.any { it.progress.contentId == cached.contentId }) return@mapNotNull null
                 // Skip dismissed items
-                if (nextUpDismissKey(cached.contentId, cached.seedSeason, cached.seedEpisode) in dismissedNextUp) return@mapNotNull null
+                if (nextUpDismissKey(cached.contentId) in dismissedNextUp) return@mapNotNull null
                 // Recalculate release alert flags from persisted timestamps so that
                 // badges appear correctly even when the cache was written before the
                 // new season aired (fixes stale isNewSeasonRelease/isReleaseAlert/hasAired).
@@ -831,7 +825,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                         it.info.contentId !in rejectedByFreshPipeline &&
                         // Respect "show unaired" setting for all items including cached.
                         (it.info.hasAired || showUnairedNextUp) &&
-                        nextUpDismissKey(it.info.contentId, it.info.seedSeason, it.info.seedEpisode) !in dismissedNextUp
+                        nextUpDismissKey(it.info.contentId) !in dismissedNextUp
                     pass
                 }
             val allNextUpItems = nextUpItems + olderToInclude
@@ -843,7 +837,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                             it.info.contentId in resolvedOlderNextUpContentIds
                     ) &&
                     it.info.contentId !in rejectedByFreshPipeline &&
-                    nextUpDismissKey(it.info.contentId, it.info.seedSeason, it.info.seedEpisode) !in dismissedNextUp
+                    nextUpDismissKey(it.info.contentId) !in dismissedNextUp
             }
             val finalNextUpItems = allNextUpItems + retainedFromCache
             val normalItems = applyContinueWatchingEnrichmentOverlay(
@@ -984,15 +978,6 @@ private fun nextUpSeedSourceRank(progress: WatchProgress): Int {
     }
 }
 
-private fun isMalformedNextUpSeedContentId(contentId: String?): Boolean {
-    val trimmed = contentId?.trim().orEmpty()
-    if (trimmed.isEmpty()) return true
-    return when (trimmed.lowercase(Locale.US)) {
-        "tmdb", "imdb", "tmdb:", "imdb:" -> true
-        else -> false
-    }
-}
-
 private fun choosePreferredNextUpSeed(items: List<WatchProgress>, nextUpFromFurthestEpisode: Boolean = true): WatchProgress? {
     if (items.isEmpty()) return null
     val bestRank = items.minOf(::nextUpSeedSourceRank)
@@ -1104,7 +1089,7 @@ private suspend fun HomeViewModel.buildLightweightNextUpItems(
             }
             .filter { it.contentId !in ipIds }
             .filter { progress ->
-                nextUpDismissKey(progress.contentId, progress.season, progress.episode) !in dismissedNextUp
+                nextUpDismissKey(progress.contentId) !in dismissedNextUp
             }
             .sortedByDescending { it.lastWatched }
             // Skip seeds validated as "no next-up" ONLY if the seed hasn't changed.
@@ -1377,7 +1362,7 @@ private suspend fun HomeViewModel.enrichVisibleContinueWatchingItems(
 }
 
 private val upcomingReleaseComparator = compareBy<ContinueWatchingItem, LocalDate?>(nullsLast()) { item ->
-    parseEpisodeReleaseDate((item as? ContinueWatchingItem.NextUp)?.info?.released)
+    parseEpisodeReleaseLocalDate((item as? ContinueWatchingItem.NextUp)?.info?.released)
 }.thenBy(nullsLast()) { item ->
     parseTimedEpisodeReleaseInstant((item as? ContinueWatchingItem.NextUp)?.info?.released)
 }
@@ -1632,7 +1617,7 @@ private suspend fun HomeViewModel.enrichNextUpItem(
     val video = selectVideo?.invoke(meta) ?: resolveNextUpVideoFromMeta(progressSeed, meta)
 
     val released = (video?.released ?: item.info.released)?.trim()?.takeIf { it.isNotEmpty() }
-    val releaseDate = parseEpisodeReleaseDate(released)
+    val releaseDate = parseEpisodeReleaseLocalDate(released)
     val todayLocal = LocalDate.now(ZoneId.systemDefault())
     val hasAired = hasEpisodeAired(released, fallback = item.info.hasAired)
     val releaseState = resolveNextUpReleaseState(
@@ -1689,7 +1674,7 @@ private suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
                         null
                     } else {
                         cached.airDateLabel
-                            ?: cached.released?.let(::parseEpisodeReleaseDate)?.let(::formatEpisodeAirDateLabel)
+                            ?: cached.released?.let(::parseEpisodeReleaseLocalDate)?.let(::formatEpisodeAirDateLabel)
                     }
                 )
                 cwNextUpResolutionCache[cacheKey] = refreshed
@@ -1750,7 +1735,7 @@ private suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
         episodeTitle = nextVideo.title?.takeIf { it.isNotBlank() },
         released = rawReleased,
         hasAired = computedHasAired,
-        airDateLabel = rawReleased?.let(::parseEpisodeReleaseDate)?.let { releaseDate ->
+        airDateLabel = rawReleased?.let(::parseEpisodeReleaseLocalDate)?.let { releaseDate ->
             if (computedHasAired) null
             else formatEpisodeAirDateLabel(releaseDate)
         },
@@ -1828,7 +1813,7 @@ internal fun resolveNextUpVideoFromMeta(
     val nextFrom = if (watchedIndex >= 0) watchedIndex + 1 else firstOfSeedSeason
     val nextVideo = episodes.drop(nextFrom).firstOrNull { video ->
         if (video.season in progress.excludedNextUpSeasons) return@firstOrNull false
-        val releaseDate = parseEpisodeReleaseDate(video.released)
+        val releaseDate = parseEpisodeReleaseLocalDate(video.released)
         val isSeasonRollover = video.season != watchedEpisodeSeason
         if (isSeasonRollover) {
             if (releaseDate == null) {
@@ -2511,32 +2496,18 @@ private fun String?.normalizeImageUrl(): String? = this
     ?.trim()
     ?.takeIf { it.isNotEmpty() }
 
-internal fun nextUpDismissKey(
-    contentId: String,
-    season: Int?,
-    episode: Int?
-): String {
-    return contentId.trim()
-}
+internal fun nextUpDismissKey(contentId: String): String = contentId.trim()
 
 private fun HomeViewModel.removeNextUpCardLocally(dismissKey: String) {
     _uiState.update { state ->
         state.copy(
             continueWatchingItems = state.continueWatchingItems.filterNot { item ->
                 item is ContinueWatchingItem.NextUp &&
-                    nextUpDismissKey(
-                        item.info.contentId,
-                        item.info.seedSeason,
-                        item.info.seedEpisode
-                    ) == dismissKey
+                    nextUpDismissKey(item.info.contentId) == dismissKey
             },
             upcomingItems = state.upcomingItems.filterNot { item ->
                 item is ContinueWatchingItem.NextUp &&
-                    nextUpDismissKey(
-                        item.info.contentId,
-                        item.info.seedSeason,
-                        item.info.seedEpisode
-                    ) == dismissKey
+                    nextUpDismissKey(item.info.contentId) == dismissKey
             }
         )
     }
@@ -2544,8 +2515,6 @@ private fun HomeViewModel.removeNextUpCardLocally(dismissKey: String) {
 
 internal fun HomeViewModel.removeContinueWatchingPipeline(
     contentId: String,
-    season: Int? = null,
-    episode: Int? = null,
     isNextUp: Boolean = false
 ) {
     val before = _uiState.value
@@ -2560,7 +2529,7 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
         .orEmpty()
     if (isNextUp) {
         val profileId = profileManager.activeProfileId.value
-        val dismissKey = nextUpDismissKey(contentId, season, episode)
+        val dismissKey = nextUpDismissKey(contentId)
         removeNextUpCardLocally(dismissKey)
         viewModelScope.launch {
             watchProgressSettingsDataStore.addDismissedNextUpKey(dismissKey)

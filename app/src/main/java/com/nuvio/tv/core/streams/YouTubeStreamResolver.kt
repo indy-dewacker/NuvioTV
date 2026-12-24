@@ -15,7 +15,7 @@ class YouTubeStreamResolver @Inject constructor() {
      * Returns [stream] unchanged when it doesn't need resolving, or a copy that opens the
      * watch page when it does.
      */
-    suspend fun resolve(stream: Stream): Stream? {
+    fun resolve(stream: Stream): Stream {
         val videoId = stream.youTubeIdToResolve() ?: return stream
         return stream.copy(externalUrl = watchUrl(videoId))
     }

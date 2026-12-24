@@ -5,7 +5,6 @@ import androidx.media3.common.C
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import io.mockk.every
-import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
 import okhttp3.OkHttpClient
@@ -25,13 +24,6 @@ class ParallelRangeByteBufferReadTest {
 
     private val file = ByteArray(600 * 1024) { (it * 31 + 7).toByte() }
     private val server = MockWebServer()
-
-    private fun uriOf(url: String): Uri = mockk(relaxed = true) {
-        every { this@mockk.toString() } returns url
-        every { host } returns "127.0.0.1"
-        every { path } returns "/file"
-        every { getQueryParameter(any()) } returns null
-    }
 
     @Before
     fun setUp() {

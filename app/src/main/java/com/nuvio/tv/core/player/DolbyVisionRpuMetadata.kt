@@ -64,6 +64,38 @@ data class DolbyVisionRpuMetadata(
     }
 }
 
+/** The most telling RPU metadata of the samples inspected so far. */
+internal class DolbyVisionRpuAccumulator {
+    private var best: DolbyVisionRpuMetadata? = null
+    private var melSamplesSeen = 0
+
+    /**
+     * Takes one sample's metadata, calling [onUpgrade] when it says more than what was seen before.
+     * Returns true once inspection can stop: a MEL answer must repeat before it is believed.
+     */
+    fun add(metadata: DolbyVisionRpuMetadata, onUpgrade: (DolbyVisionRpuMetadata) -> Unit): Boolean {
+        val previous = best
+        val upgraded = previous == null ||
+            (previous.enhancementLayer != DolbyVisionEnhancementLayer.FEL &&
+                metadata.enhancementLayer == DolbyVisionEnhancementLayer.FEL) ||
+            (previous.cmVersion == null && metadata.cmVersion != null)
+        if (upgraded) {
+            best = metadata
+            onUpgrade(metadata)
+        }
+
+        val isMelCandidate = metadata.profile == 7 &&
+            metadata.enhancementLayer == DolbyVisionEnhancementLayer.MEL
+        return !isMelCandidate || ++melSamplesSeen >= MEL_CONFIRM_SAMPLE_LIMIT
+    }
+
+    private companion object {
+        // Sample up to 3 leading frames when Profile 7 initially looks like MEL so
+        // FEL titles with a minimal/black leading frame still upgrade to FEL.
+        const val MEL_CONFIRM_SAMPLE_LIMIT = 3
+    }
+}
+
 internal object DolbyVisionMetadataFormatter {
     private val DV_CODEC_PROFILE_REGEX = Regex("^(?:dvhe|dvh1|dvav|dva1|dav1)\\.(\\d+)\\.")
 

@@ -1,23 +1,14 @@
 package com.nuvio.tv.core.server
 
 import android.content.Context
-import android.content.res.Configuration
 import com.google.gson.Gson
 import com.nuvio.tv.R
-import java.util.Locale
+import com.nuvio.tv.core.util.withAppLocale
 
 internal object AniListConnectWebPage {
 
     fun html(rawContext: Context?, authorizeUrl: String): String {
-        val context = rawContext?.let { base ->
-            val tag = base.getSharedPreferences("app_locale", Context.MODE_PRIVATE)
-                .getString("locale_tag", null)
-            if (!tag.isNullOrEmpty()) {
-                val config = Configuration(base.resources.configuration)
-                config.setLocale(Locale.forLanguageTag(tag))
-                base.createConfigurationContext(config)
-            } else base
-        }
+        val context = rawContext?.withAppLocale()
 
         val appName = context?.getString(R.string.app_name) ?: "NuvioTV"
         val title = context?.getString(R.string.anilist_connect_title) ?: "Connect AniList"

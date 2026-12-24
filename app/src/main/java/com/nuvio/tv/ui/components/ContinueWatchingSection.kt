@@ -76,6 +76,8 @@ import coil3.request.ImageRequest
 import coil3.request.transformations
 import coil3.request.crossfade
 import kotlin.math.roundToInt
+import com.nuvio.tv.ui.util.firstNonBlank
+import com.nuvio.tv.ui.util.isSelectKey
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
@@ -1215,14 +1217,4 @@ fun ContinueWatchingOptionsDialog(
             }
         }
     }
-}
-
-private fun isSelectKey(keyCode: Int): Boolean {
-    return keyCode == AndroidKeyEvent.KEYCODE_DPAD_CENTER ||
-        keyCode == AndroidKeyEvent.KEYCODE_ENTER ||
-        keyCode == AndroidKeyEvent.KEYCODE_NUMPAD_ENTER
-}
-
-private fun firstNonBlank(vararg candidates: String?): String? {
-    return candidates.firstOrNull { !it.isNullOrBlank() }?.trim()
 }

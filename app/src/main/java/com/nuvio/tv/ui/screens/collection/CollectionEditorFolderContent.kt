@@ -23,7 +23,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,26 +38,18 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
-import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
@@ -326,95 +317,36 @@ fun FolderEditorContent(
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     modifier = Modifier.focusEntryTarget(selectedCoverFocusRequester)
                 ) {
-                    Button(
+                    OptionButton(
+                        selected = coverMode == "none",
                         onClick = { viewModel.clearFolderCover() },
                         modifier = Modifier
-                            .focusRequester(noneCoverFocusRequester)
-                            .semantics {
-                                role = Role.RadioButton
-                                selected = coverMode == "none"
-                            },
-                        colors = ButtonDefaults.colors(
-                            containerColor = if (coverMode == "none") NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
-                            contentColor = if (coverMode == "none") NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
-                        ),
-                        border = ButtonDefaults.border(
-                            border = if (coverMode == "none") Border(
-                                border = BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ) else Border.None,
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            )
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                    ) { Text(stringResource(R.string.collections_editor_cover_none)) }
+                            .focusRequester(noneCoverFocusRequester),
+                        label = stringResource(R.string.collections_editor_cover_none)
+                    )
 
-                    Button(
+                    OptionButton(
+                        selected = coverMode == "emoji",
                         onClick = {
                             pendingFocusTarget = FolderFocusTarget.EmojiCover
                             viewModel.showEmojiPicker()
                         },
                         modifier = Modifier
-                            .focusRequester(emojiCoverFocusRequester)
-                            .semantics {
-                                role = Role.RadioButton
-                                selected = coverMode == "emoji"
-                            },
-                        colors = ButtonDefaults.colors(
-                            containerColor = if (coverMode == "emoji") NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
-                            contentColor = if (coverMode == "emoji") NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
-                        ),
-                        border = ButtonDefaults.border(
-                            border = if (coverMode == "emoji") Border(
-                                border = BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ) else Border.None,
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            )
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                    ) {
-                        if (hasEmoji) {
-                            Text("${folder.coverEmoji}  ${stringResource(R.string.collections_editor_cover_emoji)}")
+                            .focusRequester(emojiCoverFocusRequester),
+                        label = if (hasEmoji) {
+                            "${folder.coverEmoji}  ${stringResource(R.string.collections_editor_cover_emoji)}"
                         } else {
-                            Text(stringResource(R.string.collections_editor_cover_emoji))
+                            stringResource(R.string.collections_editor_cover_emoji)
                         }
-                    }
+                    )
 
-                    Button(
+                    OptionButton(
+                        selected = coverMode == "image",
                         onClick = { viewModel.switchToImageMode() },
                         modifier = Modifier
-                            .focusRequester(imageCoverFocusRequester)
-                            .semantics {
-                                role = Role.RadioButton
-                                selected = coverMode == "image"
-                            },
-                        colors = ButtonDefaults.colors(
-                            containerColor = if (coverMode == "image") NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
-                            contentColor = if (coverMode == "image") NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
-                        ),
-                        border = ButtonDefaults.border(
-                            border = if (coverMode == "image") Border(
-                                border = BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ) else Border.None,
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            )
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                    ) { Text(stringResource(R.string.collections_editor_cover_image_url)) }
+                            .focusRequester(imageCoverFocusRequester),
+                        label = stringResource(R.string.collections_editor_cover_image_url)
+                    )
                 }
 
                 if (coverMode == "image") {
@@ -432,22 +364,7 @@ fun FolderEditorContent(
                             placeholder = stringResource(R.string.collections_editor_url_short_placeholder)
                         )
                         if (!folder.coverImageUrl.isNullOrBlank()) {
-                            Surface(
-                                modifier = Modifier
-                                    .width(NuvioTheme.spacing.huge)
-                                    .height(NuvioTheme.spacing.huge),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md),
-                                colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard)
-                            ) {
-                                AsyncImage(
-                                    model = folder.coverImageUrl,
-                                    contentDescription = stringResource(R.string.cd_preview),
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .clip(RoundedCornerShape(NuvioTheme.radii.md)),
-                                    contentScale = ContentScale.FillBounds
-                                )
-                            }
+                            UrlPreview(url = folder.coverImageUrl, width = NuvioTheme.spacing.huge, contentScale = ContentScale.FillBounds)
                         }
                     }
                 }
@@ -465,48 +382,14 @@ fun FolderEditorContent(
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-                Card(
+                SwitchCard(
+                    title = stringResource(R.string.collections_editor_play_gif),
+                    description = null,
+                    checked = folder.focusGifEnabled,
                     onClick = { viewModel.updateFolderFocusGifEnabled(!folder.focusGifEnabled) },
                     modifier = Modifier
-                        .fillMaxWidth()
                         .blockHorizontalFocus()
-                        .semantics {
-                            role = Role.Switch
-                            toggleableState = if (folder.focusGifEnabled) ToggleableState.On else ToggleableState.Off
-                        },
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    scale = CardDefaults.scale(focusedScale = 1f),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(stringResource(R.string.collections_editor_play_gif), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary)
-                        Switch(
-                            checked = folder.focusGifEnabled,
-                            onCheckedChange = null,
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = NuvioTheme.colors.Secondary,
-                                checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f),
-                                uncheckedThumbColor = NuvioTheme.colors.TextSecondary,
-                                uncheckedTrackColor = NuvioTheme.colors.BackgroundCard
-                            )
-                        )
-                    }
-                }
+                )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                 Text(stringResource(R.string.collections_editor_hero_backdrop), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
@@ -524,22 +407,7 @@ fun FolderEditorContent(
                         placeholder = stringResource(R.string.collections_editor_placeholder_hero_backdrop)
                     )
                     if (!folder.heroBackdropUrl.isNullOrBlank()) {
-                        Surface(
-                            modifier = Modifier
-                                .width(NuvioTheme.spacing.huge)
-                                .height(NuvioTheme.spacing.huge),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md),
-                            colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard)
-                        ) {
-                            AsyncImage(
-                                model = folder.heroBackdropUrl,
-                                contentDescription = stringResource(R.string.cd_preview),
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .clip(RoundedCornerShape(NuvioTheme.radii.md)),
-                                contentScale = ContentScale.FillBounds
-                            )
-                        }
+                        UrlPreview(url = folder.heroBackdropUrl, width = NuvioTheme.spacing.huge, contentScale = ContentScale.FillBounds)
                     }
                 }
 
@@ -571,22 +439,7 @@ fun FolderEditorContent(
                         placeholder = stringResource(R.string.collections_editor_placeholder_title_logo)
                     )
                     if (!folder.titleLogoUrl.isNullOrBlank()) {
-                        Surface(
-                            modifier = Modifier
-                                .width(100.dp)
-                                .height(NuvioTheme.spacing.huge),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md),
-                            colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard)
-                        ) {
-                            AsyncImage(
-                                model = folder.titleLogoUrl,
-                                contentDescription = stringResource(R.string.cd_preview),
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .clip(RoundedCornerShape(NuvioTheme.radii.md)),
-                                contentScale = ContentScale.Fit
-                            )
-                        }
+                        UrlPreview(url = folder.titleLogoUrl, width = 100.dp, contentScale = ContentScale.Fit)
                     }
                 }
 
@@ -607,42 +460,23 @@ fun FolderEditorContent(
                             PosterShape.SQUARE -> stringResource(R.string.collections_editor_shape_square)
                         }
                         val isSelected = folder.tileShape == shape
-                        Button(
+                        OptionButton(
+                            selected = isSelected,
                             onClick = { viewModel.updateFolderTileShape(shape) },
                             modifier = Modifier
-                                .focusRequester(shapeFocusRequesters[shape]!!)
-                                .semantics {
-                                    role = Role.RadioButton
-                                    selected = isSelected
-                                },
-                            colors = ButtonDefaults.colors(
-                                containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
-                                contentColor = if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
-                            ),
-                            border = ButtonDefaults.border(
-                                border = if (isSelected) Border(
-                                    border = BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary),
-                                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                ) else Border.None,
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                )
-                            ),
-                            shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                        ) {
-                            Text(label)
-                        }
+                                .focusRequester(shapeFocusRequesters[shape]!!),
+                            label = label
+                        )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
-                Card(
+                SwitchCard(
+                    title = stringResource(R.string.collections_editor_hide_title),
+                    description = stringResource(R.string.collections_editor_hide_title_desc),
+                    checked = folder.hideTitle,
                     onClick = { viewModel.updateFolderHideTitle(!folder.hideTitle) },
                     modifier = Modifier
-                        .fillMaxWidth()
                         .focusProperties {
                             left = FocusRequester.Cancel
                             right = FocusRequester.Cancel
@@ -650,56 +484,7 @@ fun FolderEditorContent(
                                 down = singleSourceFocusRequester
                             }
                         }
-                        .semantics {
-                            role = Role.Switch
-                            toggleableState = if (folder.hideTitle) ToggleableState.On else ToggleableState.Off
-                        },
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    scale = CardDefaults.scale(focusedScale = 1.02f)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(20.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.collections_editor_hide_title),
-                                style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content),
-                                color = NuvioTheme.colors.TextPrimary,
-                            )
-                            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                            Text(
-                                text = stringResource(R.string.collections_editor_hide_title_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = NuvioTheme.colors.TextSecondary
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-                        Switch(
-                            checked = folder.hideTitle,
-                            onCheckedChange = null,
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = NuvioTheme.colors.Secondary,
-                                checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f),
-                                uncheckedThumbColor = NuvioTheme.colors.TextSecondary,
-                                uncheckedTrackColor = NuvioTheme.colors.BackgroundCard
-                            )
-                        )
-                    }
-                }
+                )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
                 Row(
@@ -883,29 +668,12 @@ fun FolderEditorContent(
                             Text(stringResource(R.string.collections_editor_choose_genre))
                         }
                     }
-                    Button(
-                        onClick = if (isMoving) onConfirmMove else onStartMove,
+                    ReorderButton(
+                        isMoving = isMoving,
                         enabled = isMoving || (sourceItems.size > 1 && !reorderActive),
-                        colors = ButtonDefaults.colors(
-                            containerColor = if (isMoving) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-                            contentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
-                            focusedContainerColor = if (isMoving) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.Primary
-                        ),
-                        border = ButtonDefaults.border(
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ),
-                            focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Reorder,
-                            contentDescription = stringResource(R.string.cd_reorder)
-                        )
-                    }
+                        onStartMove = onStartMove,
+                        onConfirmMove = onConfirmMove
+                    )
                     Button(
                         onClick = {
                             pendingFocusTarget = FolderFocusTarget.SourceRemove(index)
@@ -982,3 +750,24 @@ private data class FolderSourceItem(
     val index: Int,
     val source: CollectionSource
 )
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun UrlPreview(url: String?, width: Dp, contentScale: ContentScale) {
+    Surface(
+        modifier = Modifier
+            .width(width)
+            .height(NuvioTheme.spacing.huge),
+        shape = RoundedCornerShape(NuvioTheme.radii.md),
+        colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard)
+    ) {
+        AsyncImage(
+            model = url,
+            contentDescription = stringResource(R.string.cd_preview),
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(NuvioTheme.radii.md)),
+            contentScale = contentScale
+        )
+    }
+}

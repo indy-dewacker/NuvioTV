@@ -163,11 +163,7 @@ class SubtitleRepositoryImpl @Inject constructor(
         filename: String?
     ): List<Subtitle> {
         val normalizedType = canonicalSubtitleType(type)
-        val actualId: String = if (normalizedType == "series" && !videoId.isNullOrEmpty()) {
-            videoId
-        } else {
-            videoId?.takeIf { it.isNotBlank() } ?: id
-        }
+        val actualId: String = videoId?.takeIf { it.isNotBlank() } ?: id
         
         val encodedType = encodePathSegment(normalizedType)
         val encodedActualId = encodePathSegment(actualId)
@@ -242,6 +238,4 @@ class SubtitleRepositoryImpl @Inject constructor(
     private fun encodePathSegment(value: String): String {
         return java.net.URLEncoder.encode(value, "UTF-8").replace("+", "%20")
     }
-
-    private fun String?.isNullOfBlank(): Boolean = this == null || this.isBlank()
 }

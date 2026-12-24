@@ -1153,7 +1153,6 @@
     <string name="stream_no_streams_hint">Încearcă să instalezi mai multe addon-uri pentru a găsi stream-uri</string>
     <string name="stream_finding_source">Se caută sursa stream-ului</string>
     <string name="youtube_resolving_stream">Se încarcă videoclipul YouTube</string>
-    <string name="youtube_resolution_failed">Nu s-a putut încărca acest videoclip YouTube.</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Ce player vrei să folosești?</string>
     <string name="stream_player_internal">Intern</string>

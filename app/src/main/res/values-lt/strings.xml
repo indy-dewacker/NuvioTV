@@ -1261,7 +1261,6 @@
     <string name="catalog_order_follow_addons">Pagal priedų tvarką</string>
     <string name="catalog_order_follow_addons_desc">Katalogai išdėstomi pagal priedų manifestų tvarką. Kolekcijas vis tiek galima perkelti tarp priedų.</string>
     <string name="youtube_resolving_stream">Įkeliamas YouTube vaizdo įrašas</string>
-    <string name="youtube_resolution_failed">Nepavyko įkelti šio YouTube vaizdo įrašo.</string>
 
     <string name="stream_filter_all">Visi</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>

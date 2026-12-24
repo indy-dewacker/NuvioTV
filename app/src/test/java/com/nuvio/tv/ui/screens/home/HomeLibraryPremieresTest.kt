@@ -41,7 +41,7 @@ class HomeLibraryPremieresTest {
         val hidden = libraryPremiereCards(
             series = listOf(series("tt-soon", "2026-12-06"), series("tt-aired", "2026-11-28")),
             nowMs = now,
-            dismissedNextUpKeys = setOf(nextUpDismissKey("tt-aired", 1, 0)),
+            dismissedNextUpKeys = setOf(nextUpDismissKey("tt-aired")),
             showUnairedNextUp = false,
             formatAirDate = { "label" }
         )

@@ -1770,7 +1770,6 @@
     <string name="addon_delete_no">Tidak</string>
     <string name="addon_delete_yes">Ya</string>
     <string name="youtube_resolving_stream">Memuat video YouTube</string>
-    <string name="youtube_resolution_failed">Tidak dapat memuat video YouTube ini.</string>
     <string name="external_player_loading_skip_segments">Memuat segmen intro/outro…</string>
     <string name="player_engine_switch_title">Ganti ke %1$s?</string>
     <string name="player_engine_switch_message">Video akan dimuat ulang dari posisi Anda saat ini.</string>

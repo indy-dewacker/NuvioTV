@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.home
 
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
-import com.nuvio.tv.core.addon.AddonRefreshSignal
 import com.nuvio.tv.core.tracking.CardListStatus
 import com.nuvio.tv.data.anilist.AniListBookmark
 import com.nuvio.tv.data.anilist.BookmarkState
@@ -17,7 +16,6 @@ import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
@@ -184,34 +182,13 @@ class HomeBookmarkTest {
     )
 
     private fun newViewModel(bookmark: AniListBookmark): HomeViewModel {
-        val viewModel = HomeViewModel(
-            episodeShuffleStore = mockk(relaxed = true),
-            episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
-            appContext = mockk(relaxed = true),
-            addonRepository = mockk(relaxed = true),
-            addonRefreshSignal = AddonRefreshSignal(),
-            catalogRepository = mockk(relaxed = true),
-            watchProgressRepository = mockk(relaxed = true),
+        val viewModel = testHomeViewModel(
             aniListBookmark = bookmark,
-            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
-            metaRepository = mockk(relaxed = true),
-            collectionsDataStore = mockk(relaxed = true),
-            layoutPreferenceDataStore = mockk(relaxed = true),
-            playerSettingsDataStore = mockk(relaxed = true),
-            watchProgressSettingsDataStore = mockk(relaxed = true),
-            watchedSeriesStateHolder = mockk(relaxed = true),
-            cwEnrichmentCache = mockk(relaxed = true) { every { cacheCleared } returns MutableStateFlow(0) },
-            profileManager = mockk(relaxed = true) {
-                every { activeProfileReady } returns MutableStateFlow(false)
-                every { activeProfileId } returns MutableStateFlow(1)
-            },
-            tvRecommendationManager = mockk(relaxed = true),
             calendarRepository = mockk(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
                 every { premiereAccounts } returns kotlinx.coroutines.flow.flowOf()
             }
         )
-        viewModel.startupGracePeriodActive = false
         created += viewModel
         return viewModel
     }

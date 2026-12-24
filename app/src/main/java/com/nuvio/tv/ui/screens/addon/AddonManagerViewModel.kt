@@ -863,7 +863,7 @@ class AddonManagerViewModel @Inject constructor(
             addon.catalogs
                 .filterNot { it.isSearchOnlyCatalog() }
                 .forEach { catalog ->
-                    val key = catalogKey(
+                    val key = catalogRowLegacyKey(
                         addonId = addon.id,
                         type = catalog.apiType,
                         catalogId = catalog.id
@@ -896,9 +896,6 @@ class AddonManagerViewModel @Inject constructor(
         return entries
     }
 
-    private fun catalogKey(addonId: String, type: String, catalogId: String): String {
-        return catalogRowLegacyKey(addonId, type, catalogId)
-    }
 
     private data class QrCatalogEntry(
         val key: String,

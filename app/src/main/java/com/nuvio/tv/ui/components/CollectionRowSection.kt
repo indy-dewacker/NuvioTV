@@ -245,7 +245,7 @@ private fun FolderCard(
 
     val shape = RoundedCornerShape(posterCardStyle.cornerRadius)
     val cardDepthStyle = LocalCardDepthStyle.current
-    val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
+    val activeImageUrl = collectionFolderCardImageUrl(folder)
     val coverRequest = rememberCollectionFolderCover(activeImageUrl)
     val loadedCover = remember(activeImageUrl) { mutableStateOf<Image?>(null) }
     val cardGlow = rememberArtworkBackedCardGlow(

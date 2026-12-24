@@ -409,7 +409,7 @@ class MetaDetailsViewModel @Inject constructor(
                 )
             }
 
-            val metaLookupId = resolveMetaLookupId(itemId)
+            val metaLookupId = itemId.trim()
             // Update effective content ID as early as possible so watch-progress
             // observers use the canonical (usually IMDB) ID, not the navigation ID.
             if (metaLookupId != itemId) {
@@ -479,8 +479,6 @@ class MetaDetailsViewModel @Inject constructor(
             }
         }
     }
-
-    private fun resolveMetaLookupId(itemId: String): String = itemId.trim()
 
     private fun buildMetaLoadErrorMessage(originalMessage: String?, lookupId: String): String {
         val base = originalMessage ?: "Failed to load metadata"

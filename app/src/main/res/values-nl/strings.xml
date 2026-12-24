@@ -1144,7 +1144,6 @@
     <string name="stream_no_streams_hint">Probeer meer add-ons te installeren om streams te vinden</string>
     <string name="stream_finding_source">Streambron zoeken</string>
     <string name="youtube_resolving_stream">YouTube-video laden</string>
-    <string name="youtube_resolution_failed">Kon deze YouTube-video niet laden.</string>
     <string name="stream_type_external">Extern</string>
     <string name="stream_player_picker_title">Welke speler moet worden gebruikt?</string>
     <string name="stream_player_internal">Intern</string>

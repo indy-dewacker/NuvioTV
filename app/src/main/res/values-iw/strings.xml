@@ -1181,7 +1181,6 @@
     <string name="stream_no_streams_hint">ניתן להתקין תוספים נוספים למציאת מקורות</string>
     <string name="stream_finding_source">מחפש מקור</string>
     <string name="youtube_resolving_stream">טוען סרטון YouTube…</string>
-    <string name="youtube_resolution_failed">לא ניתן היה לטעון את סרטון ה-YouTube הזה.</string>
     <string name="stream_type_external">חיצוני</string>
     <string name="stream_player_picker_title">באיזה נגן להשתמש?</string>
     <string name="stream_player_internal">פנימי</string>

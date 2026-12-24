@@ -27,6 +27,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -406,42 +407,18 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    private fun <T> Flow<T>.intoState(set: HomeUiState.(T) -> HomeUiState) {
+        viewModelScope.launch {
+            distinctUntilChanged().collect { value -> _uiState.update { it.set(value) } }
+        }
+    }
+
     private fun observeBlurUnwatchedEpisodes() {
-        viewModelScope.launch {
-            layoutPreferenceDataStore.blurContinueWatchingNextUp
-                .distinctUntilChanged()
-                .collect { enabled ->
-                    _uiState.update { it.copy(blurUnwatchedEpisodes = enabled) }
-                }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.useEpisodeThumbnailsInCw
-                .distinctUntilChanged()
-                .collect { enabled ->
-                    _uiState.update { it.copy(useEpisodeThumbnailsInCw = enabled) }
-                }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.continueWatchingEnabled
-                .distinctUntilChanged()
-                .collect { enabled ->
-                    _uiState.update { it.copy(continueWatchingEnabled = enabled) }
-                }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.continueWatchingCardStyle
-                .distinctUntilChanged()
-                .collect { style ->
-                    _uiState.update { it.copy(continueWatchingCardStyle = style) }
-                }
-        }
-        viewModelScope.launch {
-            layoutPreferenceDataStore.continueWatchingClickAction
-                .distinctUntilChanged()
-                .collect { action ->
-                    _uiState.update { it.copy(continueWatchingClickAction = action) }
-                }
-        }
+        layoutPreferenceDataStore.blurContinueWatchingNextUp.intoState { copy(blurUnwatchedEpisodes = it) }
+        layoutPreferenceDataStore.useEpisodeThumbnailsInCw.intoState { copy(useEpisodeThumbnailsInCw = it) }
+        layoutPreferenceDataStore.continueWatchingEnabled.intoState { copy(continueWatchingEnabled = it) }
+        layoutPreferenceDataStore.continueWatchingCardStyle.intoState { copy(continueWatchingCardStyle = it) }
+        layoutPreferenceDataStore.continueWatchingClickAction.intoState { copy(continueWatchingClickAction = it) }
         // When "next up from furthest episode" changes, clear CW caches and retrigger pipeline
         viewModelScope.launch {
             var initial = true
@@ -487,8 +464,6 @@ class HomeViewModel @Inject constructor(
             is HomeEvent.OnMarkContinueWatchingWatched -> markContinueWatchingWatched(event.item)
             is HomeEvent.OnRemoveContinueWatching -> removeContinueWatching(
                 contentId = event.contentId,
-                season = event.season,
-                episode = event.episode,
                 isNextUp = event.isNextUp
             )
             HomeEvent.OnRetry -> viewModelScope.launch { loadAllCatalogs(addonsCache, forceReload = true) }
@@ -530,7 +505,7 @@ class HomeViewModel @Inject constructor(
                     )
                 }
             val nextUpItems = cachedNextUp
-                .filter { nextUpDismissKey(it.contentId, it.seedSeason, it.seedEpisode) !in dismissedNextUp }
+                .filter { nextUpDismissKey(it.contentId) !in dismissedNextUp }
                 .map { cached ->
                 ContinueWatchingItem.NextUp(
                     info = NextUpInfo(
@@ -599,13 +574,9 @@ class HomeViewModel @Inject constructor(
 
     private fun removeContinueWatching(
         contentId: String,
-        season: Int? = null,
-        episode: Int? = null,
         isNextUp: Boolean = false
     ) = removeContinueWatchingPipeline(
         contentId = contentId,
-        season = season,
-        episode = episode,
         isNextUp = isNextUp
     )
 

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.domain.model.placeholderItems
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
@@ -215,13 +216,7 @@ fun SearchScreen(
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
         }
     }
-    val hasRecordAudioPermission by remember(context) {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-                PackageManager.PERMISSION_GRANTED
-        )
-    }
-    var recordAudioPermissionGranted by remember {
+    var recordAudioPermissionGranted by remember(context) {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
                 PackageManager.PERMISSION_GRANTED
@@ -243,9 +238,6 @@ fun SearchScreen(
         } else {
             Toast.makeText(context, strVoiceMicPermission, Toast.LENGTH_SHORT).show()
         }
-    }
-    LaunchedEffect(hasRecordAudioPermission) {
-        recordAudioPermissionGranted = hasRecordAudioPermission
     }
     DisposableEffect(speechRecognizer) {
         val listener = object : RecognitionListener {
@@ -474,13 +466,9 @@ fun SearchScreen(
             return@LaunchedEffect
         }
 
-        if (isDiscoverMode) {
-            focusResults = true
-        } else {
-            // Use explicit first-item focus for deterministic landing on row 1 / column 1.
-            delay(80)
-            focusResults = true
-        }
+        // Use explicit first-item focus for deterministic landing on row 1 / column 1.
+        delay(80)
+        focusResults = true
         pendingFocusMoveToResultsQuery = null
         pendingFocusMoveSawSearching = false
         pendingFocusMoveHadExistingSearchRows = false
@@ -551,6 +539,23 @@ fun SearchScreen(
     }
 
     val imeTeardownKeyBypass = remember { ImeTeardownKeyBypass() }
+
+    val recentSearchesSection: @Composable () -> Unit = {
+        RecentSearchesSection(
+            recentSearches = uiState.recentSearches,
+            onSearchSelected = submitRecentSearch,
+            onClearHistory = {
+                viewModel.onEvent(SearchEvent.ClearRecentSearches)
+            },
+            onRemoveSearch = { query ->
+                viewModel.onEvent(SearchEvent.RemoveRecentSearch(query))
+            },
+            onSectionFocusChanged = { focused -> isRecentSearchSectionFocused = focused },
+            clearHistoryFocusRequester = recentClearHistoryFocusRequester,
+            emptyHistoryFocusRequester = searchFocusRequester,
+            modifier = Modifier.padding(horizontal = 52.dp)
+        )
+    }
 
     Box(
         modifier = Modifier
@@ -671,20 +676,7 @@ fun SearchScreen(
             if (isDiscoverMode) {
                 if (showRecentSearches) {
                     item(key = "recent_searches") {
-                        RecentSearchesSection(
-                            recentSearches = uiState.recentSearches,
-                            onSearchSelected = submitRecentSearch,
-                            onClearHistory = {
-                                viewModel.onEvent(SearchEvent.ClearRecentSearches)
-                            },
-                            onRemoveSearch = { query ->
-                                viewModel.onEvent(SearchEvent.RemoveRecentSearch(query))
-                            },
-                            onSectionFocusChanged = { focused -> isRecentSearchSectionFocused = focused },
-                            clearHistoryFocusRequester = recentClearHistoryFocusRequester,
-                            emptyHistoryFocusRequester = searchFocusRequester,
-                            modifier = Modifier.padding(horizontal = 52.dp)
-                        )
+                        recentSearchesSection()
                     }
                 } else {
                     item(key = "search_start") {
@@ -704,22 +696,7 @@ fun SearchScreen(
                     trimmedSubmittedQuery.length < MIN_SEARCH_QUERY_LENGTH && !hasPendingUnsubmittedQuery -> {
                         item {
                             if (showRecentSearches) {
-                                RecentSearchesSection(
-                                    recentSearches = uiState.recentSearches,
-                                    onSearchSelected = submitRecentSearch,
-                                    onClearHistory = {
-                                        viewModel.onEvent(SearchEvent.ClearRecentSearches)
-                                    },
-                                    onRemoveSearch = { query ->
-                                        viewModel.onEvent(SearchEvent.RemoveRecentSearch(query))
-                                    },
-                                    onSectionFocusChanged = { focused ->
-                                        isRecentSearchSectionFocused = focused
-                                    },
-                                    clearHistoryFocusRequester = recentClearHistoryFocusRequester,
-                                    emptyHistoryFocusRequester = searchFocusRequester,
-                                    modifier = Modifier.padding(horizontal = 52.dp)
-                                )
+                                recentSearchesSection()
                             } else {
                                 EmptyScreenState(
                                     title = stringResource(R.string.search_start_title),
@@ -749,20 +726,7 @@ fun SearchScreen(
                                     catalogId = "skeleton_$index",
                                     catalogName = "",
                                     type = com.nuvio.tv.domain.model.ContentType.MOVIE,
-                                    items = (0 until 8).map { i ->
-                                        com.nuvio.tv.domain.model.MetaPreview(
-                                            id = "__placeholder_skeleton_${index}_$i",
-                                            type = com.nuvio.tv.domain.model.ContentType.MOVIE,
-                                            name = " ",
-                                            poster = com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL,
-                                            posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER,
-                                            background = null,
-                                            logo = null,
-                                            description = null,
-                                            releaseInfo = " ",
-                                            genres = emptyList()
-                                        )
-                                    },
+                                    items = placeholderItems("skeleton_$index", "movie", com.nuvio.tv.domain.model.ContentType.MOVIE),
                                     isLoading = true
                                 )
                             }
@@ -904,20 +868,7 @@ fun SearchScreen(
                                         catalogId = "skeleton_more",
                                         catalogName = "",
                                         type = com.nuvio.tv.domain.model.ContentType.MOVIE,
-                                        items = (0 until 8).map { i ->
-                                            com.nuvio.tv.domain.model.MetaPreview(
-                                                id = "__placeholder_skeleton_more_$i",
-                                                type = com.nuvio.tv.domain.model.ContentType.MOVIE,
-                                                name = " ",
-                                                poster = com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL,
-                                                posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER,
-                                                background = null,
-                                                logo = null,
-                                                description = null,
-                                                releaseInfo = " ",
-                                                genres = emptyList()
-                                            )
-                                        },
+                                        items = placeholderItems("skeleton_more", "movie", com.nuvio.tv.domain.model.ContentType.MOVIE),
                                         isLoading = true
                                     )
                                 }

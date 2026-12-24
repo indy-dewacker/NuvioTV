@@ -2069,7 +2069,6 @@
     <string name="profile_copy_settings_title">Kopiuj ustawienia do %1$s</string>
 
     <string name="youtube_resolving_stream">Ładowanie wideo z YouTube</string>
-    <string name="youtube_resolution_failed">Nie udało się załadować tego wideo z YouTube.</string>
 
     <string name="random_episode_title">Losowanie</string>
     <string name="layout_random_episode_sub">Losuj odcinki z dowolnego serialu. Wyłączenie wstrzymuje losowanie.</string>

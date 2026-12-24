@@ -1,20 +1,14 @@
 package com.nuvio.tv.ui.screens.search
 
-import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.SearchHistoryDataStore
-import com.nuvio.tv.data.local.WatchedSeriesStateHolder
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogExtra
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
-import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.every
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -22,7 +16,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -60,7 +53,7 @@ class SearchViewModelConcurrencyTest {
         val addon = searchableAddon()
         val addonRepository = GatedAddonRepository(addon, firstAddonLookup)
         val catalogRepository = ImmediateCatalogRepository(addon)
-        val viewModel = newViewModel(addonRepository, catalogRepository)
+        val viewModel = testSearchViewModel(addonRepository, catalogRepository)
 
         // This is the Fire TV keyboard/voice sequence: the field receives the text and the
         // submitted query immediately follows it.
@@ -94,7 +87,7 @@ class SearchViewModelConcurrencyTest {
         val addon = searchableAddon()
         val history = mockk<SearchHistoryDataStore>(relaxed = true)
         every { history.recentSearches } returns flowOf(emptyList())
-        val viewModel = newViewModel(
+        val viewModel = testSearchViewModel(
             addonRepository = GatedAddonRepository(addon, CompletableDeferred(Unit)),
             catalogRepository = ImmediateCatalogRepository(addon),
             history = history
@@ -106,42 +99,6 @@ class SearchViewModelConcurrencyTest {
         advanceUntilIdle()
 
         coVerify(exactly = 1) { history.saveRecentSearch("Deep Cover", 8) }
-    }
-
-    private fun newViewModel(
-        addonRepository: AddonRepository,
-        catalogRepository: CatalogRepository,
-        history: SearchHistoryDataStore = mockk(relaxed = true)
-    ): SearchViewModel {
-        val layoutPreferences = mockk<LayoutPreferenceDataStore>()
-        every { layoutPreferences.discoverLocation } returns flowOf(com.nuvio.tv.domain.model.DiscoverLocation.OFF)
-        every { layoutPreferences.posterCardWidthDp } returns flowOf(126)
-        every { layoutPreferences.posterLabelsEnabled } returns flowOf(true)
-        every { layoutPreferences.catalogAddonNameEnabled } returns flowOf(true)
-        every { layoutPreferences.posterCardHeightDp } returns flowOf(189)
-        every { layoutPreferences.posterCardCornerRadiusDp } returns flowOf(12)
-        every { layoutPreferences.catalogTypeSuffixEnabled } returns flowOf(true)
-        every { layoutPreferences.hideUnreleasedContent } returns flowOf(false)
-
-        every { history.recentSearches } returns flowOf(emptyList())
-
-        val watchProgress = mockk<WatchProgressRepository>()
-        every { watchProgress.observeWatchedMovieIds() } returns flowOf(emptySet())
-
-        val watchedSeries = mockk<WatchedSeriesStateHolder>()
-        every { watchedSeries.fullyWatchedSeriesIds } returns MutableStateFlow(emptySet())
-
-        return SearchViewModel(
-            addonRepository = addonRepository,
-            catalogRepository = catalogRepository,
-            metaRepository = mockk(relaxed = true),
-            discoverSelectionDataStore = mockk(relaxed = true),
-            layoutPreferenceDataStore = layoutPreferences,
-            searchHistoryDataStore = history,
-            watchProgressRepository = watchProgress,
-            watchedSeriesStateHolder = watchedSeries,
-            context = mockk<Context>(relaxed = true)
-        )
     }
 
     private class GatedAddonRepository(
@@ -197,18 +154,7 @@ class SearchViewModelConcurrencyTest {
             catalogName = addon.catalogs.single().name,
             type = ContentType.MOVIE,
             items = listOf(
-                MetaPreview(
-                    id = query,
-                    type = ContentType.MOVIE,
-                    name = query,
-                    poster = null,
-                    posterShape = PosterShape.POSTER,
-                    background = null,
-                    logo = null,
-                    description = null,
-                    releaseInfo = null,
-                    genres = emptyList()
-                )
+                moviePreview(query, query)
             )
         )
     }
@@ -220,16 +166,6 @@ class SearchViewModelConcurrencyTest {
             name = "Top",
             extra = listOf(CatalogExtra(name = "search"))
         )
-        return Addon(
-            id = "addon",
-            name = "Addon",
-            version = "1",
-            description = null,
-            logo = null,
-            baseUrl = "https://example.test",
-            catalogs = listOf(catalog),
-            types = listOf(ContentType.MOVIE),
-            resources = emptyList()
-        )
+        return movieAddon(listOf(catalog))
     }
 }

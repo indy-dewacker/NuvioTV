@@ -1,13 +1,8 @@
 package com.nuvio.tv.ui.screens.player
 
 import androidx.media3.common.C
-import androidx.media3.common.DataReader
-import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.ParsableByteArray
-import androidx.media3.extractor.ExtractorOutput
-import androidx.media3.extractor.SeekMap
-import androidx.media3.extractor.TrackOutput
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import androidx.media3.extractor.ts.TsPayloadReader
 import org.junit.Assert.assertEquals
@@ -17,29 +12,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BdavDtsHdReaderTest {
-
-    private class Sample(val timeUs: Long, val size: Int, val flags: Int)
-
-    private class CapturingOutput : ExtractorOutput, TrackOutput {
-        val formats = mutableListOf<Format>()
-        val samples = mutableListOf<Sample>()
-        var pendingBytes = 0
-        override fun track(id: Int, type: Int): TrackOutput = this
-        override fun endTracks() = Unit
-        override fun seekMap(seekMap: SeekMap) = Unit
-        override fun format(format: Format) { formats += format }
-        override fun sampleData(input: DataReader, length: Int, allowEndOfInput: Boolean, sampleDataPart: Int): Int =
-            throw UnsupportedOperationException()
-        override fun sampleData(data: ParsableByteArray, length: Int, sampleDataPart: Int) {
-            data.skipBytes(length)
-            pendingBytes += length
-        }
-        override fun sampleMetadata(timeUs: Long, flags: Int, size: Int, offset: Int, cryptoData: TrackOutput.CryptoData?) {
-            assertEquals("sample data written whole", size, pendingBytes)
-            pendingBytes = 0
-            samples += Sample(timeUs, size, flags)
-        }
-    }
 
     /** Writes big-endian bit fields. */
     private class Bits {

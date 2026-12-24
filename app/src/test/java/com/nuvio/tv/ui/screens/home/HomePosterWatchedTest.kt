@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
 import com.nuvio.tv.TestPreferencesStore
-import com.nuvio.tv.core.addon.AddonRefreshSignal
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
@@ -246,42 +245,20 @@ class HomePosterWatchedTest {
             every { activeProfileReady } returns MutableStateFlow(false)
             every { activeProfileId } returns MutableStateFlow(1)
         }
-        val cwEnrichmentCache =
-            mockk<com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache>(relaxed = true) {
-                every { cacheCleared } returns MutableStateFlow(0)
-            }
         val store = TestPreferencesStore()
         val factory = mockk<ProfileDataStoreFactory> { every { get(any(), any()) } returns store }
-        val viewModel = HomeViewModel(
-            episodeShuffleStore = mockk(relaxed = true),
-            episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
-            appContext = mockk(relaxed = true),
-            addonRepository = mockk(relaxed = true),
-            addonRefreshSignal = AddonRefreshSignal(),
-            catalogRepository = mockk(relaxed = true),
+        val viewModel = testHomeViewModel(
             watchProgressRepository = watchProgressRepository,
-            aniListBookmark = mockk(relaxed = true),
             aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(aniListConnected),
             metaRepository = mockk(relaxed = true) {
                 if (meta != null) {
                     every { getMetaFromPrimaryAddon(any(), meta.id) } returns flowOf(NetworkResult.Success(meta))
                 }
             },
-            collectionsDataStore = mockk(relaxed = true),
-            layoutPreferenceDataStore = mockk(relaxed = true),
-            playerSettingsDataStore = mockk(relaxed = true),
-            watchProgressSettingsDataStore = mockk(relaxed = true),
             // Real: its updateWithValidation default argument reads a field a mock leaves null.
             watchedSeriesStateHolder = WatchedSeriesStateHolder(factory, profileManager),
-            cwEnrichmentCache = cwEnrichmentCache,
-            profileManager = profileManager,
-            tvRecommendationManager = mockk(relaxed = true),
-            calendarRepository = mockk(relaxed = true) {
-                every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())
-                every { premiereAccounts } returns kotlinx.coroutines.flow.flowOf()
-            }
+            profileManager = profileManager
         )
-        viewModel.startupGracePeriodActive = false
         created += viewModel
         return viewModel
     }

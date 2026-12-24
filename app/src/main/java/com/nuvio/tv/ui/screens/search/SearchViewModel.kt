@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.domain.model.placeholderItems
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import android.content.Context
 import androidx.lifecycle.ViewModel
@@ -24,10 +25,7 @@ import com.nuvio.tv.core.util.isUnreleased
 import com.nuvio.tv.domain.repository.AddonRepository
 import java.time.LocalDate
 import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.enabledAddons
-import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.domain.repository.CatalogRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -643,21 +641,7 @@ class SearchViewModel @Inject constructor(
                     type = catalog.apiType,
                     catalogId = catalog.id
                 )
-                val fakeItems = (0 until 8).map { i ->
-                    MetaPreview(
-                        id = "__placeholder_${key}_$i",
-                        type = ContentType.fromString(catalog.apiType),
-                        rawType = catalog.apiType,
-                        name = " ",
-                        poster = PLACEHOLDER_IMAGE_URL,
-                        posterShape = PosterShape.POSTER,
-                        background = null,
-                        logo = null,
-                        description = null,
-                        releaseInfo = " ",
-                        genres = emptyList()
-                    )
-                }
+                val fakeItems = placeholderItems(key, catalog.apiType)
                 CatalogRow(
                     addonId = addon.id,
                     addonName = addon.displayName,

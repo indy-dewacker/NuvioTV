@@ -11,10 +11,6 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-internal fun parseEpisodeReleaseDate(raw: String?): LocalDate? {
-    return parseEpisodeReleaseLocalDate(raw)
-}
-
 internal fun formatEpisodeAirDateLabel(releaseDate: LocalDate): String {
     val todayLocal = LocalDate.now(ZoneId.systemDefault())
     val locale = Locale.getDefault()
@@ -33,7 +29,7 @@ internal fun computeAirDateBadgeText(
     }
     if (isEpisodeReleaseAired(releasedIso) == true) return null
 
-    val releaseDate = parseEpisodeReleaseDate(releasedIso) ?: return null
+    val releaseDate = parseEpisodeReleaseLocalDate(releasedIso) ?: return null
     val today = LocalDate.now(ZoneId.systemDefault())
     val daysUntil = ChronoUnit.DAYS.between(today, releaseDate)
 
@@ -60,7 +56,7 @@ internal fun computePremiereBadgeText(
     }
     if (isEpisodeReleaseAired(releasedIso) == true) return context.getString(R.string.cw_premiere)
 
-    val releaseDate = parseEpisodeReleaseDate(releasedIso) ?: return null
+    val releaseDate = parseEpisodeReleaseLocalDate(releasedIso) ?: return null
     val today = LocalDate.now(ZoneId.systemDefault())
     val daysUntil = ChronoUnit.DAYS.between(today, releaseDate)
 
@@ -91,7 +87,7 @@ internal fun computeAirDateBadgeTextShort(
     }
     if (isEpisodeReleaseAired(releasedIso) == true) return null
 
-    val releaseDate = parseEpisodeReleaseDate(releasedIso) ?: return null
+    val releaseDate = parseEpisodeReleaseLocalDate(releasedIso) ?: return null
     val today = LocalDate.now(ZoneId.systemDefault())
     val daysUntil = ChronoUnit.DAYS.between(today, releaseDate)
 
