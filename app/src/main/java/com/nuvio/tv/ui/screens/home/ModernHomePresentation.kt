@@ -11,7 +11,6 @@ import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.domain.model.stableItemKey
 import com.nuvio.tv.ui.util.StableList
 import com.nuvio.tv.ui.util.asStable
-import kotlinx.coroutines.withContext
 
 @Immutable
 internal data class ModernHomePresentationInput(
@@ -355,10 +354,7 @@ internal fun buildCarouselRowLookups(carouselRows: List<HeroCarouselRow>): Carou
     val rowIndexByKey = LinkedHashMap<String, Int>(carouselRows.size)
     val rowByKey = LinkedHashMap<String, HeroCarouselRow>(carouselRows.size)
     val rowKeyByGlobalRowIndex = LinkedHashMap<Int, String>(carouselRows.size)
-    val firstHeroPreviewByRow = LinkedHashMap<String, HeroPreview>(carouselRows.size)
-    val fallbackBackdropByRow = LinkedHashMap<String, String>(carouselRows.size)
     val activeRowKeys = LinkedHashSet<String>(carouselRows.size)
-    val activeItemKeysByRow = LinkedHashMap<String, Set<String>>(carouselRows.size)
     val itemIdentitiesByRow = LinkedHashMap<String, StableList<String>>(carouselRows.size)
     val activeCatalogItemIds = LinkedHashSet<String>()
 
@@ -368,16 +364,10 @@ internal fun buildCarouselRowLookups(carouselRows: List<HeroCarouselRow>): Carou
         if (row.globalRowIndex >= 0) {
             rowKeyByGlobalRowIndex[row.globalRowIndex] = row.key
         }
-        row.items.list.firstOrNull()?.heroPreview?.let { firstHeroPreviewByRow[row.key] = it }
-        row.items.list.firstNotNullOfOrNull { item ->
-            item.heroPreview.backdrop?.takeIf { it.isNotBlank() }
-        }?.let { fallbackBackdropByRow[row.key] = it }
         activeRowKeys += row.key
 
-        val itemKeys = LinkedHashSet<String>(row.items.list.size)
         val itemIdentities = ArrayList<String>(row.items.list.size)
         row.items.list.forEach { item ->
-            itemKeys.add(item.key)
             when (val payload = item.payload) {
                 is ModernPayload.Catalog -> {
                     itemIdentities += "${payload.itemType}:${payload.itemId}"
@@ -393,7 +383,6 @@ internal fun buildCarouselRowLookups(carouselRows: List<HeroCarouselRow>): Carou
                 }
             }
         }
-        activeItemKeysByRow[row.key] = itemKeys
         itemIdentitiesByRow[row.key] = itemIdentities.asStable()
     }
 
@@ -401,10 +390,7 @@ internal fun buildCarouselRowLookups(carouselRows: List<HeroCarouselRow>): Carou
         rowIndexByKey = rowIndexByKey.asStable(),
         rowByKey = rowByKey.asStable(),
         rowKeyByGlobalRowIndex = rowKeyByGlobalRowIndex.asStable(),
-        firstHeroPreviewByRow = firstHeroPreviewByRow.asStable(),
-        fallbackBackdropByRow = fallbackBackdropByRow.asStable(),
         activeRowKeys = activeRowKeys.asStable(),
-        activeItemKeysByRow = activeItemKeysByRow.asStable(),
         itemIdentitiesByRow = itemIdentitiesByRow.asStable(),
         activeCatalogItemIds = activeCatalogItemIds.asStable()
     )
