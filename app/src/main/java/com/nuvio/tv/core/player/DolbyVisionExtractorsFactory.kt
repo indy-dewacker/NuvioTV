@@ -362,6 +362,8 @@ private class NativeOptimizedVideoTrackOutput(
     private var rewriteSamples = false
     private var shouldZeroL5 = false
     private var shouldProcess = false
+    /** TS readers send sample bytes before the format, so they are held until it decides their fate. */
+    private var formatSeen = false
     private var shouldInspectRpu = false
     private var rpuInspectionFinalized = false
     private var detectedRpuMetadata: DolbyVisionRpuMetadata? = null
@@ -509,6 +511,8 @@ private class NativeOptimizedVideoTrackOutput(
         observeOverflow = false
         codecs = outFormat.codecs
         alteredFormat = format.takeIf { shouldProcess || outFormat != format }
+        formatSeen = true
+        if (!shouldProcess) flushPending(pendingLen)
         delegate.format(outFormat)
     }
 
@@ -519,7 +523,7 @@ private class NativeOptimizedVideoTrackOutput(
         allowEndOfInput: Boolean,
         sampleDataPart: Int
     ): Int {
-        if (!shouldProcess) {
+        if (formatSeen && !shouldProcess) {
             if (!shouldInspectRpu || sampleDataPart != TrackOutput.SAMPLE_DATA_PART_MAIN) {
                 return delegate.sampleData(input, length, allowEndOfInput, sampleDataPart)
             }
@@ -560,7 +564,7 @@ private class NativeOptimizedVideoTrackOutput(
         length: Int,
         sampleDataPart: Int
     ) {
-        if (!shouldProcess) {
+        if (formatSeen && !shouldProcess) {
             if (shouldInspectRpu && sampleDataPart == TrackOutput.SAMPLE_DATA_PART_MAIN && length > 0) {
                 val startPos = data.position
                 val available = (data.limit() - startPos).coerceAtLeast(0)
@@ -591,6 +595,12 @@ private class NativeOptimizedVideoTrackOutput(
         val source = alteredFormat
         if (source != null && flags and C.BUFFER_FLAG_ENCRYPTED != 0) {
             passThroughEncryptedTrack(source)
+        }
+        // A sample that ends before any format goes out as it is; the next one's bytes stay held.
+        if (!formatSeen) {
+            flushPending(pendingLen - offset.coerceIn(0, pendingLen))
+            delegate.sampleMetadata(timeUs, flags, size, 0, cryptoData)
+            return
         }
         if (!shouldProcess) {
             delegate.sampleMetadata(timeUs, flags, size, offset, cryptoData)
@@ -662,17 +672,22 @@ private class NativeOptimizedVideoTrackOutput(
         pendingLen = carrySize
     }
 
+    /** Sends the first [length] held bytes downstream unchanged and keeps the rest. */
+    private fun flushPending(length: Int) {
+        if (length <= 0) return
+        scratch.reset(pendingBuf, length)
+        delegate.sampleData(scratch, length)
+        System.arraycopy(pendingBuf, length, pendingBuf, 0, pendingLen - length)
+        pendingLen -= length
+    }
+
     /**
      * Encrypted NAL data cannot be rewritten, and ClearKey keys are attached after extraction, so
      * only a sample's flags show it. Hands the track back as the file has it. The encryption bytes
      * of the current sample are already downstream; its held sample bytes follow them here.
      */
     private fun passThroughEncryptedTrack(source: Format) {
-        if (pendingLen > 0) {
-            scratch.reset(pendingBuf, pendingLen)
-            delegate.sampleData(scratch, pendingLen)
-            pendingLen = 0
-        }
+        flushPending(pendingLen)
         shouldProcess = false
         shouldInspectRpu = false
         alteredFormat = null
