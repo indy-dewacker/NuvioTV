@@ -61,7 +61,6 @@ data class HeroPreview(
     val secondaryHighlightText: String? = null,
     val ageRatingText: String? = null,
     val statusText: String? = null,
-    val countryText: String? = null,
     val languageText: String? = null,
     val genres: StableList<String>,
     /** The MyAnimeList score its addon reports, on a scale of 10. */
@@ -144,10 +143,7 @@ data class CarouselRowLookups(
     val rowIndexByKey: StableMap<String, Int>,
     val rowByKey: StableMap<String, HeroCarouselRow>,
     val rowKeyByGlobalRowIndex: StableMap<Int, String>,
-    val firstHeroPreviewByRow: StableMap<String, HeroPreview>,
-    val fallbackBackdropByRow: StableMap<String, String>,
     val activeRowKeys: StableSet<String>,
-    val activeItemKeysByRow: StableMap<String, Set<String>>,
     val itemIdentitiesByRow: StableMap<String, StableList<String>>,
     val activeCatalogItemIds: StableSet<String>
 )
@@ -159,10 +155,7 @@ data class ModernHomePresentationState(
         rowIndexByKey = StableMap(),
         rowByKey = StableMap(),
         rowKeyByGlobalRowIndex = StableMap(),
-        firstHeroPreviewByRow = StableMap(),
-        fallbackBackdropByRow = StableMap(),
         activeRowKeys = StableSet(),
-        activeItemKeysByRow = StableMap(),
         itemIdentitiesByRow = StableMap(),
         activeCatalogItemIds = StableSet()
     )
@@ -534,7 +527,6 @@ internal fun buildCatalogItem(
         runtimeText = formatHeroRuntime(item.runtime),
         ageRatingText = item.ageRating,
         statusText = item.status,
-        countryText = item.country,
         languageText = item.language?.uppercase(),
         genres = item.genres.take(3).asStable(),
         poster = item.poster,

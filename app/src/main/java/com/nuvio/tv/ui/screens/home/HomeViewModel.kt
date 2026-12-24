@@ -39,7 +39,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -71,10 +70,6 @@ class HomeViewModel @Inject constructor(
         internal const val TAG = "HomeViewModel"
         internal const val STARTUP_GRACE_PERIOD_MS = 1_500L
         internal const val CONTINUE_WATCHING_ENRICHMENT_GRACE_PERIOD_MS = 1_000L
-        private const val CONTINUE_WATCHING_WINDOW_MS = 30L * 24 * 60 * 60 * 1000
-        private const val MAX_RECENT_PROGRESS_ITEMS = 300
-        private const val MAX_NEXT_UP_LOOKUPS = 24
-        private const val MAX_NEXT_UP_CONCURRENCY = 4
         private const val MAX_CATALOG_LOAD_CONCURRENCY = 3
 
         /** How long a home catalog is left alone before a return to Home re-requests it. */
@@ -147,11 +142,9 @@ class HomeViewModel @Inject constructor(
     }
 
     internal val _loadingCatalogs = MutableStateFlow<Set<String>>(emptySet())
-    val loadingCatalogs: StateFlow<Set<String>> = _loadingCatalogs.asStateFlow()
 
     internal val catalogStateLock = Any()
     internal val catalogsMap = linkedMapOf<String, CatalogRow>()
-    internal val catalogItemKeyIndex = mutableMapOf<String, MutableSet<String>>()
     internal val catalogOrder = mutableListOf<String>()
     internal var addonsCache: List<Addon> = emptyList()
     internal var collectionsCache: List<Collection> = emptyList()
@@ -490,7 +483,6 @@ class HomeViewModel @Inject constructor(
 
     fun onEvent(event: HomeEvent) {
         when (event) {
-            is HomeEvent.OnItemClick -> navigateToDetail(event.itemId, event.itemType)
             is HomeEvent.OnLoadMoreCatalog -> loadMoreCatalogItems(event.catalogId, event.addonId, event.type)
             is HomeEvent.OnMarkContinueWatchingWatched -> markContinueWatchingWatched(event.item)
             is HomeEvent.OnRemoveContinueWatching -> removeContinueWatching(
@@ -684,9 +676,6 @@ class HomeViewModel @Inject constructor(
     private suspend fun loadAllCatalogs(addons: List<Addon>, forceReload: Boolean = false) =
         loadAllCatalogsPipeline(addons, forceReload)
 
-    private fun loadCatalog(addon: Addon, catalog: CatalogDescriptor, generation: Long) =
-        loadCatalogPipeline(addon, catalog, generation)
-
     private fun loadMoreCatalogItems(catalogId: String, addonId: String, type: String) =
         loadMoreCatalogItemsPipeline(catalogId, addonId, type)
 
@@ -759,16 +748,6 @@ class HomeViewModel @Inject constructor(
 
     internal var posterStatusReconcileJob: Job? = null
 
-    private fun schedulePosterStatusReconcile(rows: List<CatalogRow>) =
-        schedulePosterStatusReconcilePipeline(rows)
-
-    private fun reconcilePosterStatusObservers(rows: List<CatalogRow>) =
-        reconcilePosterStatusObserversPipeline(rows)
-
-    private fun navigateToDetail(itemId: String, itemType: String) {
-        _uiState.update { it.copy(selectedItemId = itemId) }
-    }
-
     /**
      * Saves the current focus and scroll state for restoration when returning to this screen.
      */
@@ -804,27 +783,6 @@ class HomeViewModel @Inject constructor(
         )
         if (_focusState.value == nextState) return
         _focusState.value = nextState
-    }
-
-    /**
-     * Updates the stable focus target for a specific row.
-     */
-    fun updateFocusedItemKey(rowKey: String, itemKey: String) {
-        _focusState.update { state ->
-            val nextMap = state.focusedItemKeyByRow.toMutableMap()
-            if (nextMap[rowKey] == itemKey) return@update state
-            nextMap[rowKey] = itemKey
-            state.copy(focusedItemKeyByRow = nextMap)
-        }
-    }
-
-    /**
-     * Updates the currently focused row key.
-     */
-    fun updateFocusedRowKey(rowKey: String?) {
-        _focusState.update { state ->
-            if (state.focusedRowKey == rowKey) state else state.copy(focusedRowKey = rowKey)
-        }
     }
 
     /**

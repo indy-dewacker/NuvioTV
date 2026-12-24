@@ -1,9 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
-import android.util.Log
-import kotlinx.coroutines.CancellationException
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.util.isUnreleased
