@@ -96,7 +96,6 @@ class StreamScreenViewModel @Inject constructor(
     private var streamBadgePresentationJob: Job? = null
     private var streamFilterExpandJob: Job? = null
     private var streamFilterFullList: List<Stream> = emptyList()
-    private var streamBadgePresentationRequestId = 0L
     private var badgedAddonNames: Set<String> = emptySet()
     private var playbackMetaVideos: List<Video>? = null
 
@@ -268,7 +267,6 @@ class StreamScreenViewModel @Inject constructor(
     fun onEvent(event: StreamScreenEvent) {
         when (event) {
             is StreamScreenEvent.OnAddonFilterSelected -> filterByAddon(event.addonName)
-            is StreamScreenEvent.OnStreamSelected -> cancelStreamsLoad()
             StreamScreenEvent.OnAutoPlayConsumed -> {
                 if (autoPlayHandledForSession &&
                     _uiState.value.autoPlayStream == null &&
@@ -303,7 +301,6 @@ class StreamScreenViewModel @Inject constructor(
                 loadStreams(forceRefresh = true)
             }
             StreamScreenEvent.OnRetry -> loadStreams()
-            StreamScreenEvent.OnBackPress -> { /* Handle in screen */ }
             StreamScreenEvent.OnPlayerChoiceDismissed -> resumeUnfinishedStreamLoad()
             StreamScreenEvent.OnResume -> {
                 hostInForeground.value = true
@@ -327,7 +324,6 @@ class StreamScreenViewModel @Inject constructor(
         streamLoadScope = null
         streamLoadJob = null
         streamBadgePresentationJob?.cancel()
-        streamBadgePresentationRequestId += 1
         updateUiStateIfChanged { it.copy(isLoading = false) }
     }
 
@@ -343,7 +339,6 @@ class StreamScreenViewModel @Inject constructor(
         streamLoadScope = null
         streamLoadJob = null
         streamBadgePresentationJob?.cancel()
-        streamBadgePresentationRequestId += 1
         if (forceRefresh || _uiState.value.addonStreams.isEmpty()) {
             badgedAddonNames = emptySet()
         }
@@ -1207,14 +1202,6 @@ class StreamScreenViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Returns true if an external player is currently active (launched but not yet returned).
-     * Used to keep the overlay visible while external player is on screen.
-     */
-    fun isExternalPlayerActive(): Boolean = externalPlaybackTracker.isTracking
-
-    fun isExternalPlayerAutoLaunch(): Boolean = externalPlaybackTracker.isAutoLaunch
-
     /** True when this screen was reached by an auto-next that the user has since aborted, so its
      *  pending auto-launch should be skipped (fall back to the source list). */
     fun isAutoNextContinuationAborted(): Boolean = externalPlaybackTracker.isAutoNextContinuationAborted()
@@ -1377,28 +1364,6 @@ class StreamScreenViewModel @Inject constructor(
         streamLoadScope = null
         streamLoadJob = null
         sourceChipErrorDismissJob?.cancel()
-    }
-
-    /**
-     * Get the resume position (in ms) for the given playback info.
-     * Returns 0 if no progress is saved.
-     */
-    suspend fun getResumePositionMs(playbackInfo: StreamPlaybackInfo): Long {
-        val contentId = playbackInfo.contentId ?: return 0L
-        val progress = if (playbackInfo.season != null && playbackInfo.episode != null) {
-            watchProgressRepository.getEpisodeProgress(
-                contentId,
-                playbackInfo.season,
-                playbackInfo.episode,
-                playbackInfo.profileId
-            )
-        } else {
-            watchProgressRepository.getProgress(contentId, playbackInfo.profileId)
-        }
-        val wp = progress.first() ?: return 0L
-        // Don't resume if completed
-        if (wp.isCompleted()) return 0L
-        return wp.position
     }
 
     /**
@@ -1715,13 +1680,12 @@ data class StreamPlaybackInfo(
     val audioDelayLanguage: String? = null,
     /** ClearKey DRM pairs: only the internal player can be handed them. */
     val clearKeys: String? = null,
-    val isServerStream: Boolean = false,
     /** The link was taken from the reuse-last-link cache, not picked fresh from add-ons. */
     val fromLinkCache: Boolean = false,
     val streamType: String? = null
 ) {
-    /** A media server link or ClearKey keys cannot be handed to an external player. */
-    val forcesInternalPlayer: Boolean get() = isServerStream || clearKeys != null
+    /** ClearKey keys cannot be handed to an external player. */
+    val forcesInternalPlayer: Boolean get() = clearKeys != null
 }
 
 private fun playbackUrlFor(playbackInfo: StreamPlaybackInfo): String? =

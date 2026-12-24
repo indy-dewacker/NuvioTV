@@ -304,7 +304,7 @@ class EpisodeShuffleTvTest {
         var stops = 0
         var opens = 0
         setContent {
-            HeroContentSection(meta, null, null, onPlayClick = {}, isMovieWatched = false,
+            HeroContentSection(meta, null, onPlayClick = {}, isMovieWatched = false,
                 isMovieWatchedPending = false, onToggleMovieWatched = {}, showRandomEpisodeButton = true,
                 episodeShuffle = settings, onRandomEpisodeClick = {
                     if (settings.enabled) { settings = settings.copy(enabled = false); stops++ } else opens++

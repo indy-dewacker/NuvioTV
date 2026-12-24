@@ -6,7 +6,6 @@ import com.nuvio.tv.ui.util.isRtlLayout
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.BorderStroke
-import com.nuvio.tv.ui.theme.NuvioPrimitives
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.background
@@ -827,9 +826,6 @@ private fun EpisodeCard(
     val isUnavailable = remember(episode.available) { episode.available == false }
     val cardBgColor = NuvioTheme.colors.BackgroundCard
     val isFocusedState = remember { mutableStateOf(false) }
-    val cardCornerRadius = remember(cardMetrics.cornerRadius, density) {
-        with(density) { cardMetrics.cornerRadius.toPx() }
-    }
     var isFocused by isFocusedState
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
@@ -840,18 +836,6 @@ private fun EpisodeCard(
     }
     val thumbnailHeightPx = remember(cardMetrics.cardHeight, density) {
         with(density) { cardMetrics.cardHeight.roundToPx() }
-    }
-    val overlayBrush = remember {
-        Brush.verticalGradient(
-            colorStops = arrayOf(
-                0.0f to Color.Transparent,
-                0.15f to Color.Black.copy(alpha = 0.08f),
-                0.35f to Color.Black.copy(alpha = 0.28f),
-                0.60f to Color.Black.copy(alpha = 0.72f),
-                0.85f to Color.Black.copy(alpha = 0.90f),
-                1.0f to Color.Black.copy(alpha = 0.96f)
-            )
-        )
     }
     val typography = MaterialTheme.typography
     val episodeBadgeStyle = remember(typography, cardMetrics) {
@@ -886,12 +870,6 @@ private fun EpisodeCard(
     val textSecondary = NuvioTheme.colors.TextSecondary
     val metaLabelStyle = remember(typography, textSecondary) {
         typography.labelSmall.copy(color = textSecondary)
-    }
-    val ratingStyle = remember(typography) {
-        typography.labelSmall.copy(
-            color = NuvioPrimitives.imdb,
-            fontWeight = FontWeight.SemiBold
-        )
     }
     val badgeBgColor = remember { Color.Black.copy(alpha = 0.42f) }
     val badgeShape = remember(cardMetrics.episodeBadgeCornerRadius) { RoundedCornerShape(cardMetrics.episodeBadgeCornerRadius) }
@@ -1317,8 +1295,6 @@ private data class EpisodeCardMetrics(
     val descriptionLineHeight: androidx.compose.ui.unit.TextUnit,
     val descriptionMaxLines: Int,
     val metadataIconSize: Dp,
-    val imdbLogoWidth: Dp,
-    val imdbLogoHeight: Dp,
     val progressBarHeight: Dp,
     val statusBadgeSize: Dp,
     val statusIconSize: Dp,
@@ -1348,8 +1324,6 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 descriptionLineHeight = 22.sp,
                 descriptionMaxLines = 2,
                 metadataIconSize = NuvioTheme.spacing.lg,
-                imdbLogoWidth = 28.dp,
-                imdbLogoHeight = 14.dp,
                 progressBarHeight = NuvioTheme.spacing.xs,
                 statusBadgeSize = NuvioTheme.spacing.xxl,
                 statusIconSize = 23.dp,
@@ -1373,8 +1347,6 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 descriptionLineHeight = 20.sp,
                 descriptionMaxLines = 2,
                 metadataIconSize = 15.dp,
-                imdbLogoWidth = 26.dp,
-                imdbLogoHeight = 13.dp,
                 progressBarHeight = NuvioTheme.spacing.xs,
                 statusBadgeSize = 28.dp,
                 statusIconSize = 20.dp,
@@ -1398,8 +1370,6 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 descriptionLineHeight = 18.sp,
                 descriptionMaxLines = 2,
                 metadataIconSize = 14.dp,
-                imdbLogoWidth = NuvioTheme.spacing.xl,
-                imdbLogoHeight = NuvioTheme.spacing.md,
                 progressBarHeight = NuvioTheme.spacing.xs,
                 statusBadgeSize = NuvioTheme.spacing.xl,
                 statusIconSize = 17.dp,
@@ -1423,8 +1393,6 @@ private fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epis
                 descriptionLineHeight = 16.sp,
                 descriptionMaxLines = 2,
                 metadataIconSize = 13.dp,
-                imdbLogoWidth = 22.dp,
-                imdbLogoHeight = 11.dp,
                 progressBarHeight = NuvioTheme.spacing.xs,
                 statusBadgeSize = 22.dp,
                 statusIconSize = 16.dp,

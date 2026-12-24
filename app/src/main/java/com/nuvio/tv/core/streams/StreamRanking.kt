@@ -132,8 +132,6 @@ data class StreamRankingFacts(
     }
     companion object {
         fun parse(title: String): StreamRankingFacts = StreamReleaseParser.parse(title)
-        /** The languages [text] names, as codes such as en, ja or multi. */
-        fun languagesOf(text: String): Set<String> = StreamReleaseParser.languages(text)
     }
 }
 

@@ -32,12 +32,9 @@ data class MetaDetailsUiState(
 
 sealed class MetaDetailsEvent {
     data class OnSeasonSelected(val season: Int) : MetaDetailsEvent()
-    data class OnEpisodeClick(val video: Video) : MetaDetailsEvent()
-    data object OnPlayClick : MetaDetailsEvent()
     data class OnBookmarkStatusPicked(val status: com.nuvio.tv.core.tracking.CardListStatus) : MetaDetailsEvent()
     data object OnBookmarkRemoved : MetaDetailsEvent()
     data object OnRetry : MetaDetailsEvent()
-    data object OnBackPress : MetaDetailsEvent()
     data object OnToggleMovieWatched : MetaDetailsEvent()
     data class OnToggleEpisodeWatched(val video: Video) : MetaDetailsEvent()
     data class OnMarkSeasonWatched(val season: Int) : MetaDetailsEvent()

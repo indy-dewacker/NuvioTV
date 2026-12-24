@@ -210,7 +210,7 @@ class HeroBookmarkTvTest {
     @Composable
     private fun Hero(play: FocusRequester) {
         HeroContentSection(
-            meta, null, NextToWatch(null, false, null, null, null, "Play"), onPlayClick = {},
+            meta, NextToWatch(null, false, null, null, null, "Play"), onPlayClick = {},
             playButtonFocusRequester = play, episodeCount = 12,
             bookmark = bookmark,
             bookmarkOffered = bookmarkOffered,
