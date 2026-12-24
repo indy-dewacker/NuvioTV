@@ -129,6 +129,40 @@ class DolbyVisionMp4RewriteTest {
     }
 
     @Test
+    fun `h264 ts samples are never parsed as hevc nal units`() {
+        val avcFormat = Format.Builder()
+            .setSampleMimeType(MimeTypes.VIDEO_H264)
+            .setCodecs("avc1.640028")
+            .build()
+        val avcSample = byteArrayOf(0, 0, 0, 1, 0x65, 0x88.toByte(), 0x44)
+
+        val out = feed(
+            mockk<TsExtractor>(relaxed = true), avcFormat, avcSample,
+            stripDovi = true, stripHdr10Plus = true
+        )
+
+        assertEquals(emptyList<RewriteCall>(), calls)
+        assertArrayEquals(avcSample, out)
+    }
+
+    @Test
+    fun `encrypted fmp4 samples pass through unchanged with their encryption data`() {
+        // Signal byte and IV, as FragmentedMp4Extractor writes them ahead of the sample.
+        val encryptionData = byteArrayOf(8, 1, 2, 3, 4, 5, 6, 7, 8)
+        val formats = mutableListOf<Format>()
+
+        val out = feed(
+            mockk<FragmentedMp4Extractor>(relaxed = true), dv7Format, dv7AnnexBSample,
+            convert = true, stripHdr10Plus = true,
+            encryptionData = encryptionData, formats = formats
+        )
+
+        assertEquals(emptyList<RewriteCall>(), calls)
+        assertArrayEquals(encryptionData + dv7AnnexBSample, out)
+        assertEquals(dv7Format, formats.last())
+    }
+
+    @Test
     fun `ts samples still reach the rewriter as annex b`() {
         val out = feed(mockk<TsExtractor>(relaxed = true), hevcFormat, dv7AnnexBSample, stripHdr10Plus = true)
 
@@ -161,7 +195,9 @@ class DolbyVisionMp4RewriteTest {
         convert: Boolean = false,
         stripDovi: Boolean = false,
         stripHdr10Plus: Boolean = false,
-        zeroLevel5: Boolean = false
+        zeroLevel5: Boolean = false,
+        encryptionData: ByteArray? = null,
+        formats: MutableList<Format> = mutableListOf()
     ): ByteArray {
         var written = ByteArray(0)
         var committed: ByteArray? = null
@@ -176,6 +212,7 @@ class DolbyVisionMp4RewriteTest {
         every { track.sampleMetadata(any(), any(), any(), any(), any()) } answers {
             committed = written.takeLast(thirdArg<Int>()).toByteArray()
         }
+        every { track.format(capture(formats)) } returns Unit
         val playerOutput = mockk<ExtractorOutput>(relaxed = true)
         every { playerOutput.track(any(), C.TRACK_TYPE_VIDEO) } returns track
         val wrappedOutput = slot<ExtractorOutput>()
@@ -191,8 +228,19 @@ class DolbyVisionMp4RewriteTest {
 
         val video = wrappedOutput.captured.track(1, C.TRACK_TYPE_VIDEO)
         video.format(format)
+        var flags = C.BUFFER_FLAG_KEY_FRAME
+        var size = sample.size
+        var cryptoData: TrackOutput.CryptoData? = null
+        if (encryptionData != null) {
+            video.sampleData(
+                ParsableByteArray(encryptionData), encryptionData.size, TrackOutput.SAMPLE_DATA_PART_ENCRYPTION
+            )
+            flags = flags or C.BUFFER_FLAG_ENCRYPTED
+            size += encryptionData.size
+            cryptoData = TrackOutput.CryptoData(C.CRYPTO_MODE_AES_CTR, ByteArray(16), 0, 0)
+        }
         video.sampleData(ParsableByteArray(sample), sample.size, TrackOutput.SAMPLE_DATA_PART_MAIN)
-        video.sampleMetadata(1000L, C.BUFFER_FLAG_KEY_FRAME, sample.size, 0, null)
+        video.sampleMetadata(1000L, flags, size, 0, cryptoData)
         return checkNotNull(committed)
     }
 }

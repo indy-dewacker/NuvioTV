@@ -104,7 +104,6 @@ internal class DolbyVisionExtractorsFactory(
         return DolbyVisionExtractor(
             delegate = extractor,
             config = config,
-            isMp4 = isMp4,
             stripDvRpu = stripDvRpu,
             stripHdr10PlusSei = stripHdr10PlusSei,
             zeroDoviLevel5 = zeroDoviLevel5,
@@ -248,7 +247,6 @@ internal data class DolbyVisionConversionConfig(
 private class DolbyVisionExtractor(
     private val delegate: Extractor,
     private val config: DolbyVisionConversionConfig,
-    private val isMp4: Boolean,
     private val stripDvRpu: Boolean = false,
     private val stripHdr10PlusSei: Boolean = false,
     private val zeroDoviLevel5: Boolean = false,
@@ -264,7 +262,6 @@ private class DolbyVisionExtractor(
         val wrapped = DolbyVisionExtractorOutput(
             delegate = output,
             config = config,
-            isMp4 = isMp4,
             stripDvRpu = stripDvRpu,
             stripHdr10PlusSei = stripHdr10PlusSei,
             zeroDoviLevel5 = zeroDoviLevel5,
@@ -301,7 +298,6 @@ private class DolbyVisionExtractor(
 private class DolbyVisionExtractorOutput(
     private val delegate: ExtractorOutput,
     private val config: DolbyVisionConversionConfig,
-    private val isMp4: Boolean,
     private val stripDvRpu: Boolean = false,
     private val stripHdr10PlusSei: Boolean = false,
     private val zeroDoviLevel5: Boolean = false,
@@ -319,8 +315,7 @@ private class DolbyVisionExtractorOutput(
             NativeOptimizedVideoTrackOutput(
                 delegate = track,
                 config = config,
-                isMp4 = isMp4,
-                stripDvRpu = stripDvRpu,
+                    stripDvRpu = stripDvRpu,
                 stripHdr10PlusSei = stripHdr10PlusSei,
                 zeroDoviLevel5 = zeroDoviLevel5,
                 inspectDolbyVisionRpu = inspectDolbyVisionRpu,
@@ -346,7 +341,6 @@ private class DolbyVisionExtractorOutput(
 private class NativeOptimizedVideoTrackOutput(
     private val delegate: TrackOutput,
     private val config: DolbyVisionConversionConfig,
-    private val isMp4: Boolean,
     private val stripDvRpu: Boolean = false,
     private val stripHdr10PlusSei: Boolean = false,
     private val zeroDoviLevel5: Boolean = false,
@@ -375,6 +369,8 @@ private class NativeOptimizedVideoTrackOutput(
     private var melSamplesSeen = 0
     private var profile: Int? = null
     private var codecs: String? = null
+    /** The source format, while this track's format or samples are being changed. */
+    private var alteredFormat: Format? = null
 
     fun onSeek() {
         pendingLen = 0
@@ -500,8 +496,8 @@ private class NativeOptimizedVideoTrackOutput(
         shouldZeroL5 = zeroDoviLevel5 && isHevcDv && !shouldStripDovi
 
         // The rewriter reads every NAL header as HEVC: an H.264 slice looks like an enhancement
-        // layer and would be dropped. TS keeps its existing gating.
-        val canRewrite = !isMp4 || isHevcDv ||
+        // layer and would be dropped. MP4 and TS readers both set the MIME type before this point.
+        val canRewrite = isHevcDv ||
             format.sampleMimeType.equals(MimeTypes.VIDEO_H265, ignoreCase = true)
         shouldProcess = canRewrite &&
             (rewriteSamples || shouldStripDovi || stripHdr10PlusSei || shouldZeroL5)
@@ -512,6 +508,7 @@ private class NativeOptimizedVideoTrackOutput(
         observeLen = 0
         observeOverflow = false
         codecs = outFormat.codecs
+        alteredFormat = format.takeIf { shouldProcess || outFormat != format }
         delegate.format(outFormat)
     }
 
@@ -591,6 +588,10 @@ private class NativeOptimizedVideoTrackOutput(
         offset: Int,
         cryptoData: TrackOutput.CryptoData?
     ) {
+        val source = alteredFormat
+        if (source != null && flags and C.BUFFER_FLAG_ENCRYPTED != 0) {
+            passThroughEncryptedTrack(source)
+        }
         if (!shouldProcess) {
             delegate.sampleMetadata(timeUs, flags, size, offset, cryptoData)
             if (shouldInspectRpu) {
@@ -659,6 +660,23 @@ private class NativeOptimizedVideoTrackOutput(
             System.arraycopy(pendingBuf, sampleEnd, pendingBuf, 0, carrySize)
         }
         pendingLen = carrySize
+    }
+
+    /**
+     * Encrypted NAL data cannot be rewritten, and ClearKey keys are attached after extraction, so
+     * only a sample's flags show it. Hands the track back as the file has it. The encryption bytes
+     * of the current sample are already downstream; its held sample bytes follow them here.
+     */
+    private fun passThroughEncryptedTrack(source: Format) {
+        if (pendingLen > 0) {
+            scratch.reset(pendingBuf, pendingLen)
+            delegate.sampleData(scratch, pendingLen)
+            pendingLen = 0
+        }
+        shouldProcess = false
+        shouldInspectRpu = false
+        alteredFormat = null
+        delegate.format(source)
     }
 
     private companion object {
