@@ -14,5 +14,4 @@ interface AniListAuthStorage {
     fun read(profileId: Int): AniListStoredAuth?
     fun write(profileId: Int, auth: AniListStoredAuth)
     fun delete(profileId: Int)
-    fun deleteAll()
 }

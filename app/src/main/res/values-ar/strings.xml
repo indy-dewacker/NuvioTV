@@ -29,7 +29,6 @@
     <string name="web_status_msg_waiting_tv">أكّد التغييرات على التلفاز لتطبيقها.</string>
     <string name="web_status_changes_applied">تم تطبيق التغييرات</string>
     <string name="web_status_msg_addon_updated">تم تحديث إعدادات الإضافات على التلفاز.</string>
-    <string name="web_status_msg_repo_updated">تم تحديث إعدادات مستودعك على التلفاز.</string>
     <string name="web_status_changes_rejected">تم رفض التغييرات</string>
     <string name="web_status_msg_changes_rejected">تم رفض التغييرات على التلفاز. تمت استعادة قائمتك إلى ما كانت عليه.</string>
     <string name="web_status_error">حدث خطأ ما</string>
@@ -38,12 +37,6 @@
     <string name="web_status_timeout">انتهت المهلة</string>
     <string name="web_status_msg_timeout">لا توجد استجابة من التلفاز. حاول مرة أخرى.</string>
     <string name="web_status_msg_connection_lost">تعذّر الوصول إلى خادم التلفاز. ربما طُبّقت التغييرات.</string>
-    <string name="web_manage_repos_title">إدارة المستودعات</string>
-    <string name="web_manage_repos_subtitle">إدارة مستودعاتك</string>
-    <string name="web_add_repo_url">إضافة مستودع عبر الرابط</string>
-    <string name="web_installed">مثبت</string>
-    <string name="web_no_repos">لا توجد مستودعات مثبتة</string>
-    <string name="web_error_repo_exists">هذا المستودع موجود مسبقًا في القائمة</string>
     <string name="web_manage_collections_title">إدارة المجموعات</string>
     <string name="web_manage_collections_subtitle">إنشاء وإدارة مجموعاتك الخاصة</string>
     <string name="web_status_msg_collections_updated">تم تحديث مجموعاتك على التلفاز.</string>
@@ -1310,8 +1303,6 @@
         <item quantity="many">%d حلقة</item>
         <item quantity="other">%d حلقة</item>
     </plurals>
-    <string name="library_filter_type">النوع</string>
-    <string name="library_filter_sort">الترتيب</string>
     <!-- Genre names (from TMDB movie + TV) -->
     <string name="genre_action">أكشن</string>
     <string name="genre_adventure">مغامرة</string>
@@ -1604,12 +1595,6 @@
     <string name="collections_editor_catalog_missing">القائمة غير متاحة</string>
     <string name="collections_editor_add_source">إضافة مصدر</string>
     <string name="collections_editor_save_source">حفظ المصدر</string>
-    <string name="collections_editor_sort_original">الترتيب الأصلي</string>
-    <string name="collections_editor_sort_list_order">ترتيب القائمة</string>
-    <string name="collections_editor_sort_recently_added">المضافة حديثًا</string>
-    <string name="collections_editor_sort_title">العنوان</string>
-    <string name="collections_editor_sort_released">تاريخ الإصدار</string>
-    <string name="collections_editor_sort_votes">عدد الأصوات</string>
     <string name="collections_editor_direction_asc_short">تصاعدي</string>
     <string name="collections_editor_direction_desc_short">تنازلي</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1652,7 +1637,6 @@
     <string name="collections_tab_all">الكل</string>
     <string name="collections_tab_combined">مدمجة</string>
     <string name="collection_editor_remove_cd">إزالة</string>
-    <string name="collection_editor_choice_both">كلاهما</string>
     <string name="collection_editor_folder_count_one">%1$d عنصر</string>
     <string name="collection_editor_folder_count_other">%1$d عنصر</string>
     <string name="collections_editor_delete_folder_title">حذف المجلد؟</string>

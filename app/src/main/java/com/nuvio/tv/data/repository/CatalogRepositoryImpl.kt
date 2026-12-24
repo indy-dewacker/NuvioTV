@@ -51,7 +51,7 @@ class CatalogRepositoryImpl @Inject constructor(
                 val rawItemCount = result.data.metas.size
 
                 val items = result.data.metas
-                    .mapNotNull { it?.toDomainOrNull(type, addonBaseUrl) }
+                    .mapNotNull { it?.toDomainOrNull(type) }
                     .distinctBy { it.id }
                 Log.d(
                     TAG,

@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">אישור השינויים בטלוויזיה יחיל אותם.</string>
     <string name="web_status_changes_applied">השינויים הוחלו</string>
     <string name="web_status_msg_addon_updated">הגדרות התוסף עודכנו בטלוויזיה.</string>
-    <string name="web_status_msg_repo_updated">הגדרות המאגר עודכנו בטלוויזיה.</string>
     <string name="web_status_changes_rejected">השינויים נדחו</string>
     <string name="web_status_msg_changes_rejected">השינויים נדחו בטלוויזיה. הרשימה שלך שוחזרה למצב הקודם.</string>
     <string name="web_status_error">משהו השתבש</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">תם הזמן</string>
     <string name="web_status_msg_timeout">אין תגובה מהטלוויזיה. כדאי לנסות שוב.</string>
     <string name="web_status_msg_connection_lost">אין אפשרות להתחבר לשרת הטלוויזיה. ייתכן שהשינויים בכל זאת הוחלו.</string>
-    <string name="web_manage_repos_title">ניהול מאגרים</string>
-    <string name="web_manage_repos_subtitle">ניהול המאגרים שלך</string>
-    <string name="web_add_repo_url">הוספת מאגר לפי כתובת URL</string>
-    <string name="web_installed">מותקן</string>
-    <string name="web_no_repos">אין מאגרים מותקנים</string>
-    <string name="web_error_repo_exists">מאגר זה כבר ברשימה</string>
     <string name="web_manage_collections_title">ניהול אוספים</string>
     <string name="web_manage_collections_subtitle">יצירת וניהול אוספים</string>
     <string name="web_status_msg_collections_updated">האוספים שלך עודכנו בטלוויזיה.</string>
@@ -1438,8 +1431,6 @@
         <item quantity="two">שני פרקים</item>
         <item quantity="other">%d פרקים</item>
     </plurals>
-    <string name="library_filter_type">סוג</string>
-    <string name="library_filter_sort">מיון</string>
     <string name="library_filter_watched">נצפה</string>
     <string name="library_watched_filter_unwatched">לא נצפה</string>
     <string name="genre_action">אקשן</string>
@@ -1729,12 +1720,6 @@
     <string name="collections_editor_catalog_missing">הקטלוג אינו זמין</string>
     <string name="collections_editor_add_source">הוספת מקור</string>
     <string name="collections_editor_save_source">שמירת מקור</string>
-    <string name="collections_editor_sort_original">מקורי</string>
-    <string name="collections_editor_sort_list_order">סדר רשימה</string>
-    <string name="collections_editor_sort_recently_added">נוספו לאחרונה</string>
-    <string name="collections_editor_sort_title">כותרת</string>
-    <string name="collections_editor_sort_released">יצא לאקרנים</string>
-    <string name="collections_editor_sort_votes">הצבעות</string>
     <string name="collections_editor_direction_asc_short">עולה</string>
     <string name="collections_editor_direction_desc_short">יורד</string>
     <string name="collections_editor_url_short_placeholder">https://…</string>
@@ -1777,7 +1762,6 @@
     <string name="collections_tab_all">הכול</string>
     <string name="collections_tab_combined">משולב</string>
     <string name="collection_editor_remove_cd">הסרה</string>
-    <string name="collection_editor_choice_both">שניהם</string>
     <string name="collection_editor_folder_count_one">פריט אחד</string>
     <string name="collection_editor_folder_count_other">%1$d פריטים</string>
     <string name="collections_editor_delete_folder_title">למחוק תיקייה?</string>

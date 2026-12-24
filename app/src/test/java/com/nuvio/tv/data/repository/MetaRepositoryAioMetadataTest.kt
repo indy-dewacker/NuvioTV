@@ -72,10 +72,10 @@ class MetaRepositoryAioMetadataTest {
     @Test
     fun `aiometadata fetch does not replace the cached preferred addon meta`() = runTest {
         val repo = repository(api(), addon("Crunchyroll", "https://crunchyroll.example"), addon("AIOMetadata", "https://aio.example"))
-        val first = repo.getMetaFromAllAddons("series", id, null).first { it is NetworkResult.Success } as NetworkResult.Success
+        val first = repo.getMetaFromAllAddons("series", id).first { it is NetworkResult.Success } as NetworkResult.Success
         assertEquals("Crunchyroll text", first.data.description)
         repo.getAioMetadataMeta("series", id)
-        val again = repo.getMetaFromAllAddons("series", id, null).first { it is NetworkResult.Success } as NetworkResult.Success
+        val again = repo.getMetaFromAllAddons("series", id).first { it is NetworkResult.Success } as NetworkResult.Success
         assertEquals("Crunchyroll text", again.data.description)
     }
 }

@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">Potvrdite izmene na svom TV-u da biste ih primenili.</string>
     <string name="web_status_changes_applied">Izmene su primenjene</string>
     <string name="web_status_msg_addon_updated">Podešavanje vašeg dodatka je ažurirano na TV-u.</string>
-    <string name="web_status_msg_repo_updated">Podešavanje vašeg repozitorijuma je ažurirano na TV-u.</string>
     <string name="web_status_changes_rejected">Izmene su odbijene</string>
     <string name="web_status_msg_changes_rejected">Izmene su odbijene na TV-u. Vaša lista je vraćena na prethodno stanje.</string>
     <string name="web_status_error">Nešto je pošlo po zlu</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">Vreme za odziv je isteklo</string>
     <string name="web_status_msg_timeout">Nema odgovora sa TV-a. Pokušajte ponovo.</string>
     <string name="web_status_msg_connection_lost">Server na TV-u više nije dostupan. Izmene su možda primenjene.</string>
-    <string name="web_manage_repos_title">Upravljanje repozitorijumima</string>
-    <string name="web_manage_repos_subtitle">Upravljajte svojim repozitorijumima</string>
-    <string name="web_add_repo_url">Dodaj repozitorijum putem URL-a</string>
-    <string name="web_installed">Instalirano</string>
-    <string name="web_no_repos">Nema instaliranih repozitorijuma</string>
-    <string name="web_error_repo_exists">Ovaj repozitorijum se već nalazi na listi</string>
     <string name="web_manage_collections_title">Upravljanje kolekcijama</string>
     <string name="web_manage_collections_subtitle">Kreirajte i upravljajte svojim prilagođenim kolekcijama</string>
     <string name="web_status_msg_collections_updated">Vaše kolekcije su ažurirane na TV-u.</string>
@@ -1439,8 +1432,6 @@
         <item quantity="few">%d epizode</item>
         <item quantity="other">%d epizoda</item>
     </plurals>
-    <string name="library_filter_type">Tip</string>
-    <string name="library_filter_sort">Sortiranje</string>
     <string name="library_filter_watched">Odgledano</string>
     <string name="library_watched_filter_unwatched">Neodgledano</string>
     <string name="genre_action">Akcija</string>
@@ -1730,12 +1721,6 @@
     <string name="collections_editor_catalog_missing">Katalog nije dostupan</string>
     <string name="collections_editor_add_source">Dodaj izvor</string>
     <string name="collections_editor_save_source">Sačuvaj izvor</string>
-    <string name="collections_editor_sort_original">Originalno</string>
-    <string name="collections_editor_sort_list_order">Redosled u listi</string>
-    <string name="collections_editor_sort_recently_added">Nedavno dodato</string>
-    <string name="collections_editor_sort_title">Naslov</string>
-    <string name="collections_editor_sort_released">Datum izlaska</string>
-    <string name="collections_editor_sort_votes">Broj glasova</string>
     <string name="collections_editor_direction_asc_short">Rast</string>
     <string name="collections_editor_direction_desc_short">Opad</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1778,7 +1763,6 @@
     <string name="collections_tab_all">Sve</string>
     <string name="collections_tab_combined">Kombinovano</string>
     <string name="collection_editor_remove_cd">Ukloni</string>
-    <string name="collection_editor_choice_both">Oba</string>
     <string name="collection_editor_folder_count_one">%1$d stavka</string>
     <string name="collection_editor_folder_count_other">%1$d stavki</string>
     <string name="collections_editor_delete_folder_title">Obrisati fasciklu?</string>

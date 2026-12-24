@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">Kérlek, hagyd jóvá a változtatásokat a TV-den az alkalmazáshoz.</string>
     <string name="web_status_changes_applied">Változtatások alkalmazva</string>
     <string name="web_status_msg_addon_updated">A kiegészítő konfigurációja frissítve lett a TV-n.</string>
-    <string name="web_status_msg_repo_updated">A tároló konfigurációja frissítve lett a TV-n.</string>
     <string name="web_status_changes_rejected">Változtatások elutasítva</string>
     <string name="web_status_msg_changes_rejected">A változtatások el lettek utasítva a TV-n. A listád visszaállt.</string>
     <string name="web_status_error">Valami hiba történt</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">Időtúllépés</string>
     <string name="web_status_msg_timeout">Nincs válasz a TV-től. Kérlek, próbáld újra.</string>
     <string name="web_status_msg_connection_lost">A TV szerver már nem elérhető. A változtatások valószínűleg alkalmazva lettek.</string>
-    <string name="web_manage_repos_title">Tárolók kezelése</string>
-    <string name="web_manage_repos_subtitle">Tárolóid kezelése</string>
-    <string name="web_add_repo_url">Tároló hozzáadása URL-ből</string>
-    <string name="web_installed">Telepítve</string>
-    <string name="web_no_repos">Nincsenek telepítve tárolók</string>
-    <string name="web_error_repo_exists">Ez a tároló már szerepel a listában</string>
     <string name="web_manage_collections_title">Gyűjtemények kezelése</string>
     <string name="web_manage_collections_subtitle">Saját gyűjteményeid létrehozása és kezelése</string>
     <string name="web_status_msg_collections_updated">A gyűjteményeid frissítve lettek a TV-n.</string>
@@ -1434,8 +1427,6 @@
         <item quantity="one">%d epizód</item>
         <item quantity="other">%d epizód</item>
     </plurals>
-    <string name="library_filter_type">Típus</string>
-    <string name="library_filter_sort">Rendezés</string>
     <string name="library_filter_watched">Megtekintett</string>
     <string name="library_watched_filter_unwatched">Nem megtekintett</string>
     <string name="genre_action">Akció</string>
@@ -1725,12 +1716,6 @@
     <string name="collections_editor_catalog_missing">A katalógus nem érhető el</string>
     <string name="collections_editor_add_source">Forrás hozzáadása</string>
     <string name="collections_editor_save_source">Forrás mentése</string>
-    <string name="collections_editor_sort_original">Eredeti</string>
-    <string name="collections_editor_sort_list_order">Lista sorrendje</string>
-    <string name="collections_editor_sort_recently_added">Legutóbb hozzáadott</string>
-    <string name="collections_editor_sort_title">Cím</string>
-    <string name="collections_editor_sort_released">Megjelent</string>
-    <string name="collections_editor_sort_votes">Szavazatok száma</string>
     <string name="collections_editor_direction_asc_short">Növ</string>
     <string name="collections_editor_direction_desc_short">Csökk</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1773,7 +1758,6 @@
     <string name="collections_tab_all">Összes</string>
     <string name="collections_tab_combined">Egyesített</string>
     <string name="collection_editor_remove_cd">Eltávolítás</string>
-    <string name="collection_editor_choice_both">Mindkettő</string>
     <string name="collection_editor_folder_count_one">%1$d elem</string>
     <string name="collection_editor_folder_count_other">%1$d elem</string>
     <string name="collections_editor_delete_folder_title">Mappa törlése?</string>

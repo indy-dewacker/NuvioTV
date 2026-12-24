@@ -31,18 +31,6 @@ class CalendarTargetsTest {
     }
 
     @Test
-    fun `valid sibling ids skip the ambiguous marker and ambiguous siblings`() {
-        val siblings = mapOf(
-            "tt-anthology" to setOf("__ambiguous__"),
-            "tmdb:1" to setOf("tt-anthology", "tvdb:1")
-        )
-
-        assertEquals(setOf("tt-anthology"), siblings.validSiblingIds("tt-anthology"))
-        assertEquals(setOf("tmdb:1", "tvdb:1"), siblings.validSiblingIds("tmdb:1"))
-        assertEquals(setOf("tt-other"), siblings.validSiblingIds("tt-other"))
-    }
-
-    @Test
     fun `the series id is read from known video id namespaces`() {
         assertEquals("tt7441658", videoSeriesId("tt7441658:1:2"))
         assertEquals("kitsu:13209", videoSeriesId("kitsu:13209:42"))

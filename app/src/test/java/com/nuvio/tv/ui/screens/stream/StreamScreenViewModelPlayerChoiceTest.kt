@@ -54,7 +54,7 @@ class StreamScreenViewModelPlayerChoiceTest {
     /** Like the repository's search session: it outlives its collectors and replays its latest result. */
     private val search = MutableStateFlow(Search(NetworkResult.Loading, finished = false))
     private val streamRepository = mockk<StreamRepository> {
-        every { getStreamsFromAllAddons(any(), any(), any(), any(), any(), any(), any()) } answers {
+        every { getStreamsFromAllAddons(any(), any(), any(), any(), any()) } answers {
             search.transformWhile { emit(it.result); !it.finished }
         }
     }
@@ -140,7 +140,7 @@ class StreamScreenViewModelPlayerChoiceTest {
     private fun chip(name: String, status: SourceChipStatus) = SourceChipItem(name, status)
 
     private fun verifyLoads(count: Int) = verify(exactly = count) {
-        streamRepository.getStreamsFromAllAddons(any(), any(), any(), any(), any(), any(), any())
+        streamRepository.getStreamsFromAllAddons(any(), any(), any(), any(), any())
     }
 
     @Test fun `dismissing the dialog lets the unfinished addon arrive`() = runTest {

@@ -955,24 +955,18 @@ internal fun HomeViewModel.reconcilePosterStatusObserversPipeline(rows: List<Cat
             ) { fullyWatched, watchedItems ->
                 fullyWatched to watchedItems
             }.collectLatest { (fullyWatched, watchedItems) ->
-                val effectiveFullyWatched = if (
-                    watchProgressRepository.activeProviderOwnsCompletedHistoryProjection()
-                ) {
-                    fullyWatched
-                } else {
-                    val seriesContentIds = allSeriesItemsByKey.values
-                    // AniList, not the local watched items, is the source of the series it owns
-                    // (ADR-0001), and it adds no watched items for them.
-                    val aniListCompleted = watchProgressRepository.aniListCompletedSeries(seriesContentIds)
-                    // The local items still hold the first viewing of a title being rewatched.
-                    val aniListRewatching =
-                        watchProgressRepository.observeAniListRewatchingSeries().firstOrNull().orEmpty()
-                    reconcileFullyWatchedFromLocalItems(
-                        fullyWatched = fullyWatched - aniListRewatching,
-                        watchedItems = watchedItems,
-                        seriesContentIds = seriesContentIds - aniListCompleted - aniListRewatching
-                    )
-                }
+                val seriesContentIds = allSeriesItemsByKey.values
+                // AniList, not the local watched items, is the source of the series it owns
+                // (ADR-0001), and it adds no watched items for them.
+                val aniListCompleted = watchProgressRepository.aniListCompletedSeries(seriesContentIds)
+                // The local items still hold the first viewing of a title being rewatched.
+                val aniListRewatching =
+                    watchProgressRepository.observeAniListRewatchingSeries().firstOrNull().orEmpty()
+                val effectiveFullyWatched = reconcileFullyWatchedFromLocalItems(
+                    fullyWatched = fullyWatched - aniListRewatching,
+                    watchedItems = watchedItems,
+                    seriesContentIds = seriesContentIds - aniListCompleted - aniListRewatching
+                )
                 val seriesStatus = buildMap {
                     allSeriesItemsByKey.forEach { (statusKey, contentId) ->
                         put(statusKey, contentId in effectiveFullyWatched)

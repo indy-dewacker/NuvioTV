@@ -213,24 +213,6 @@ class AndroidTvChannelManager @Inject constructor(
         }.onFailure { Log.w(TAG, "reconcile failed", it) }
     }
 
-    /** Removes all preview programs from our channel (used on sign-out / history clear). */
-    suspend fun clearAll() = withContext(Dispatchers.IO) {
-        if (!isSupported()) return@withContext
-        runCatching {
-            val channelId = prefs.getChannelId() ?: return@runCatching
-            val rows = queryExistingPrograms(channelId)
-            var deletedCount = 0
-            rows.values.flatten().forEach { rowId ->
-                context.contentResolver.delete(
-                    TvContractCompat.buildPreviewProgramUri(rowId), null, null
-                )
-                deletedCount++
-            }
-            syncedProgramFingerprints.clear()
-            Log.d(TAG, "Cleared $deletedCount programs for channel $channelId")
-        }.onFailure { Log.w(TAG, "clearAll failed", it) }
-    }
-
     // ---
 
     private fun queryExistingPrograms(channelId: Long): Map<String, List<Long>> {

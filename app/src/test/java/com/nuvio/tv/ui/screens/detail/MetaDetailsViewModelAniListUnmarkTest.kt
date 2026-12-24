@@ -406,7 +406,7 @@ class MetaDetailsViewModelAniListUnmarkTest {
         val watchProgressSettings = mockk<WatchProgressSettingsDataStore>(relaxed = true)
         every { watchProgressSettings.nextUpFromFurthestEpisode } returns MutableStateFlow(true)
         val metaRepository = mockk<MetaRepository>(relaxed = true)
-        every { metaRepository.getMetaFromAllAddons(any(), any(), any()) } returns emptyFlow()
+        every { metaRepository.getMetaFromAllAddons(any(), any()) } returns emptyFlow()
 
         return MetaDetailsViewModel(
             context = mockk(relaxed = true),

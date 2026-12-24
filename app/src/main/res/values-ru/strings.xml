@@ -25,7 +25,6 @@
     <string name="web_status_msg_waiting_tv">Пожалуйста, подтвердите изменения на вашем ТВ, чтобы применить их.</string>
     <string name="web_status_changes_applied">Изменения применены</string>
     <string name="web_status_msg_addon_updated">Ваша конфигурация аддонов была обновлена на ТВ.</string>
-    <string name="web_status_msg_repo_updated">Ваша конфигурация репозиториев была обновлена на ТВ.</string>
     <string name="web_status_changes_rejected">Изменения отклонены</string>
     <string name="web_status_msg_changes_rejected">Изменения были отклонены на ТВ. Ваш список был возвращен в исходное состояние.</string>
     <string name="web_status_error">Что-то пошло не так</string>
@@ -34,12 +33,6 @@
     <string name="web_status_timeout">Время ожидания истекло</string>
     <string name="web_status_msg_timeout">Нет ответа от ТВ. Пожалуйста, попробуйте еще раз.</string>
     <string name="web_status_msg_connection_lost">Сервер ТВ больше не доступен. Изменения могли быть применены.</string>
-    <string name="web_manage_repos_title">Управление репозиториями</string>
-    <string name="web_manage_repos_subtitle">Управляйте вашими репозиториями</string>
-    <string name="web_add_repo_url">Добавить репозиторий по URL</string>
-    <string name="web_installed">Установлено</string>
-    <string name="web_no_repos">Нет установленных репозиториев</string>
-    <string name="web_error_repo_exists">Этот репозиторий уже есть в списке</string>
     <string name="web_manage_collections_title">Управление коллекциями</string>
     <string name="web_manage_collections_subtitle">Создавайте и управляйте своими пользовательскими коллекциями</string>
     <string name="web_status_msg_collections_updated">Ваши коллекции были обновлены на ТВ.</string>
@@ -860,8 +853,6 @@
     <string name="search_voice_unavailable">Голосовой поиск недоступен на этом устройстве.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_filter_type">Тип</string>
-    <string name="library_filter_sort">Сортировка</string>
     <string name="library_filter_watched">Просмотрено</string>
     <string name="library_watched_filter_unwatched">Непросмотренные</string>
     <!-- Genre names (from TMDB movie + TV) -->    
@@ -1508,12 +1499,6 @@
     <string name="collections_editor_source">Источник</string>
     <string name="collections_editor_add_source">Добавить источник</string>
     <string name="collections_editor_save_source">Сохранить источник</string>
-    <string name="collections_editor_sort_original">Исходный</string>
-    <string name="collections_editor_sort_list_order">Порядок в списке</string>
-    <string name="collections_editor_sort_recently_added">Недавно добавленные</string>
-    <string name="collections_editor_sort_title">Название</string>
-    <string name="collections_editor_sort_released">По дате выхода</string>
-    <string name="collections_editor_sort_votes">По голосам</string>
     <string name="collections_editor_direction_asc_short">По возр.</string>
     <string name="collections_editor_direction_desc_short">По убыв.</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1548,7 +1533,6 @@
     <string name="collections_editor_genre_required">Жанр обязателен</string>
     <string name="collections_editor_genre_optional">Фильтр жанра доступен</string>
     <string name="collection_editor_remove_cd">Удалить</string>
-    <string name="collection_editor_choice_both">Оба</string>
     <string name="collection_editor_folder_count_one">%1$d элемент</string>
     <string name="collection_editor_folder_count_other">%1$d элементов</string>
     <string name="collections_editor_delete_folder_title">Удалить папку?</string>

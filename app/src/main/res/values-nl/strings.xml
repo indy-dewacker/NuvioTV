@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">Bevestig de wijzigingen op je tv om ze toe te passen.</string>
     <string name="web_status_changes_applied">Wijzigingen toegepast</string>
     <string name="web_status_msg_addon_updated">Je add-onconfiguratie is bijgewerkt op de tv.</string>
-    <string name="web_status_msg_repo_updated">Je repositoryconfiguratie is bijgewerkt op de tv.</string>
     <string name="web_status_changes_rejected">Wijzigingen geweigerd</string>
     <string name="web_status_msg_changes_rejected">De wijzigingen zijn op de tv geweigerd. Je lijst is teruggezet.</string>
     <string name="web_status_error">Er is iets misgegaan</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">Time-out</string>
     <string name="web_status_msg_timeout">Geen reactie van de tv. Probeer het opnieuw.</string>
     <string name="web_status_msg_connection_lost">De tv-server is niet meer bereikbaar. De wijzigingen zijn mogelijk toch toegepast.</string>
-    <string name="web_manage_repos_title">Repositories beheren</string>
-    <string name="web_manage_repos_subtitle">Beheer je repositories</string>
-    <string name="web_add_repo_url">Repository toevoegen via URL</string>
-    <string name="web_installed">Geïnstalleerd</string>
-    <string name="web_no_repos">Geen repositories geïnstalleerd</string>
-    <string name="web_error_repo_exists">Deze repository staat al in de lijst</string>
     <string name="web_manage_collections_title">Collecties beheren</string>
     <string name="web_manage_collections_subtitle">Maak en beheer je eigen collecties</string>
     <string name="web_status_msg_collections_updated">Je collecties zijn bijgewerkt op de tv.</string>
@@ -1379,8 +1372,6 @@
     <string name="search_no_results_subtitle">Probeer te zoeken met andere trefwoorden</string>
     <string name="search_error_no_catalogs">Geen doorzoekbare catalogi gevonden in de geïnstalleerde add-ons</string>
 
-    <string name="library_filter_type">Type</string>
-    <string name="library_filter_sort">Sorteren</string>
     <string name="library_filter_watched">Bekeken</string>
     <string name="library_watched_filter_unwatched">Onbekeken</string>
     <string name="genre_action">Actie</string>
@@ -1669,12 +1660,6 @@
     <string name="collections_editor_catalog_missing">Catalogus niet beschikbaar</string>
     <string name="collections_editor_add_source">Bron toevoegen</string>
     <string name="collections_editor_save_source">Bron opslaan</string>
-    <string name="collections_editor_sort_original">Origineel</string>
-    <string name="collections_editor_sort_list_order">Lijstvolgorde</string>
-    <string name="collections_editor_sort_recently_added">Onlangs toegevoegd</string>
-    <string name="collections_editor_sort_title">Titel</string>
-    <string name="collections_editor_sort_released">Uitgebracht</string>
-    <string name="collections_editor_sort_votes">Stemmen</string>
     <string name="collections_editor_direction_asc_short">Oplopend</string>
     <string name="collections_editor_direction_desc_short">Aflopend</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1717,7 +1702,6 @@
     <string name="collections_tab_all">Alle</string>
     <string name="collections_tab_combined">Gecombineerd</string>
     <string name="collection_editor_remove_cd">Verwijderen</string>
-    <string name="collection_editor_choice_both">Beide</string>
     <string name="collection_editor_folder_count_one">%1$d item</string>
     <string name="collection_editor_folder_count_other">%1$d items</string>
     <string name="collections_editor_delete_folder_title">Map verwijderen?</string>

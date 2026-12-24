@@ -30,8 +30,7 @@ data class MetaPreview(
     val links: List<MetaLink> = emptyList(),
     val behaviorHints: MetaBehaviorHints? = null,
     val seasonCount: Int? = null,
-    val voteCount: Int? = null,
-    val sourceAddonBaseUrl: String? = null
+    val voteCount: Int? = null
 ) {
     val apiType: String
         get() = type.toApiString(rawType)

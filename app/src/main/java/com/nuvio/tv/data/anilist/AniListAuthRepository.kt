@@ -116,11 +116,6 @@ class DefaultAniListAuthRepository(
         bump()
     }
 
-    override fun clearAllProfiles() {
-        storage.deleteAll()
-        bump()
-    }
-
     private fun currentState(profileId: Int): AniListAuthState {
         val stored = storage.read(profileId) ?: return AniListAuthState.Disconnected
         val expiresAt = stored.expiresAtEpochMs

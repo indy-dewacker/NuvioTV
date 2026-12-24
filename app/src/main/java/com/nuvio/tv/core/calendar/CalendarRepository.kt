@@ -108,8 +108,7 @@ class CalendarRepository @Inject constructor(
             shows = shows,
             progressContentIds = progressContentIds,
             progressSeriesIds = progressSeriesIds,
-            watchedEpisodes = watchProgressRepository.getWatchedShowEpisodes(),
-            siblings = watchProgressRepository.getShowIdSiblings()
+            watchedEpisodes = watchProgressRepository.getWatchedShowEpisodes()
         )
     }.distinctUntilChanged()
 

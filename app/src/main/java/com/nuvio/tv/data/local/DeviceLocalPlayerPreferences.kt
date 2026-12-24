@@ -94,11 +94,6 @@ class DeviceLocalPlayerPreferences @Inject constructor(
         prefs[playerStatsHudButtonEnabledKey] ?: false
     }
 
-    /**
-     * Alias for [playerStatsHudButtonEnabled] for backward compatibility with settings UI.
-     */
-    val playerStatsHudEnabled: Flow<Boolean> = playerStatsHudButtonEnabled
-
     val playerStatsHudActive: Flow<Boolean> = store.data.map { prefs ->
         prefs[playerStatsHudActiveKey] ?: false
     }
@@ -111,13 +106,6 @@ class DeviceLocalPlayerPreferences @Inject constructor(
                 prefs[playerStatsHudActiveKey] = false
             }
         }
-    }
-
-    /**
-     * Alias for [setPlayerStatsHudButtonEnabled] for backward compatibility with settings UI.
-     */
-    suspend fun setPlayerStatsHudEnabled(enabled: Boolean) {
-        setPlayerStatsHudButtonEnabled(enabled)
     }
 
     suspend fun setPlayerStatsHudActive(active: Boolean) {

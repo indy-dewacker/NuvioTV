@@ -2,9 +2,7 @@ package com.nuvio.tv.data.local
 
 import android.util.Log
 import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.Preferences
 import com.nuvio.tv.core.profile.ProfileManager
 import com.google.gson.Gson
@@ -64,9 +62,6 @@ class WatchProgressPreferences @Inject constructor(
         factory.get(profileId, WATCH_PROGRESS_ARCHIVE_FEATURE)
 
     private val gson = Gson()
-    private val lastSuccessfulPushMsKey = longPreferencesKey("last_successful_push_ms")
-    private val deltaCursorKey = longPreferencesKey("watch_progress_delta_cursor")
-    private val deltaInitializedKey = booleanPreferencesKey("watch_progress_delta_initialized")
     private val storageMutex = Mutex()
     private val initializedProfiles = mutableSetOf<Int>()
     private val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO)
@@ -82,42 +77,6 @@ class WatchProgressPreferences @Inject constructor(
             progressSnapshotsCold(profileId)
                 .stateIn(scope, kotlinx.coroutines.flow.SharingStarted.Eagerly, null)
         }.mapNotNull { it }
-    }
-
-    /** Persisted timestamp of the last successful push to remote. */
-    suspend fun getLastSuccessfulPushMs(profileId: Int = profileManager.activeProfileId.value): Long {
-        val prefs = metadataStore(profileId).data.first()
-        return prefs[lastSuccessfulPushMsKey] ?: 0L
-    }
-
-    /**
-     * Advances the stored push point, never lowering it. The comparison happens inside
-     * the edit, so two pushes finishing out of order cannot leave the older one on disk.
-     * Nothing needs to lower it: deleting a profile removes the whole store.
-     */
-    suspend fun advanceLastSuccessfulPushMs(timestampMs: Long, profileId: Int = profileManager.activeProfileId.value) {
-        metadataStore(profileId).edit { prefs ->
-            val stored = prefs[lastSuccessfulPushMsKey] ?: 0L
-            prefs[lastSuccessfulPushMsKey] = maxOf(stored, timestampMs)
-        }
-    }
-
-    suspend fun getDeltaCursor(profileId: Int = profileManager.activeProfileId.value): Long {
-        val prefs = metadataStore(profileId).data.first()
-        return prefs[deltaCursorKey] ?: 0L
-    }
-
-    suspend fun isDeltaInitialized(profileId: Int = profileManager.activeProfileId.value): Boolean {
-        val prefs = metadataStore(profileId).data.first()
-        return prefs[deltaInitializedKey] ?: false
-    }
-
-    suspend fun setDeltaState(cursor: Long, initialized: Boolean = true, profileId: Int = profileManager.activeProfileId.value) {
-        metadataStore(profileId).edit { prefs ->
-            prefs[deltaCursorKey] = cursor.coerceAtLeast(0L)
-            prefs[deltaInitializedKey] = initialized
-        }
-        Log.d(TAG, "setDeltaState: profile=$profileId cursor=${cursor.coerceAtLeast(0L)} initialized=$initialized")
     }
 
     /**
@@ -442,136 +401,6 @@ class WatchProgressPreferences @Inject constructor(
     }
 
     /**
-     * Merges remote entries into local storage. Newer lastWatched wins per key.
-     *
-     * @param profileId Explicit profile to write to. Prevents race conditions
-     *   when the active profile changes between pull and merge operations.
-     */
-    suspend fun mergeRemoteEntries(
-        remoteEntries: Map<String, WatchProgress>,
-        pendingUpsertKeys: Set<String> = emptySet(),
-        pendingDeleteKeys: Set<String> = emptySet(),
-        lastSuccessfulPushMs: Long? = null,
-        profileId: Int = profileManager.activeProfileId.value,
-        removeMissingRemoteEntries: Boolean = true
-    ): Boolean {
-        var preservedLocalItems = false
-        Log.d("WatchProgressPrefs", "mergeRemoteEntries: ${remoteEntries.size} remote entries, profile=$profileId, removeMissing=$removeMissingRemoteEntries")
-        storageMutex.withLock {
-            ensureStorageLocked(profileId)
-            val current = readBucketsLocked(profileId)
-            val local = mergeWatchProgressBuckets(current.recent, current.archive)
-            Log.d("WatchProgressPrefs", "mergeRemoteEntries: ${local.size} existing local entries")
-
-            if (removeMissingRemoteEntries) {
-                val removedKeys = local.keys - remoteEntries.keys
-                removedKeys.forEach { key ->
-                    val localEntry = local[key]
-                    if (key in pendingUpsertKeys) {
-                        Log.d("WatchProgressPrefs", "  preserved pending key=$key")
-                        preservedLocalItems = true
-                    } else if (localEntry != null && lastSuccessfulPushMs != null && localEntry.lastWatched > lastSuccessfulPushMs) {
-                        preservedLocalItems = true
-                    } else {
-                        local.remove(key)
-                        Log.d("WatchProgressPrefs", "  removed key=$key (not in remote)")
-                    }
-                }
-            }
-
-            for ((key, remote) in remoteEntries) {
-                val existing = local[key]
-                when {
-                    key in pendingDeleteKeys -> local.remove(key)
-                    key in pendingUpsertKeys && existing != null -> preservedLocalItems = true
-                    existing != null &&
-                        lastSuccessfulPushMs != null &&
-                        remote.lastWatched <= existing.lastWatched -> {
-                        if (existing.lastWatched > remote.lastWatched && existing.lastWatched > lastSuccessfulPushMs) {
-                            preservedLocalItems = true
-                        }
-                    }
-                    else -> {
-                        local[key] = mergeDisplayMetadata(remote, existing)
-                        Log.d("WatchProgressPrefs", "  merged key=$key (existing=${existing != null})")
-                    }
-                }
-            }
-
-            val updated = splitWatchProgressEntries(local)
-            Log.d("WatchProgressPrefs", "mergeRemoteEntries: ${local.size} entries after merge, writing to DataStore")
-            writeBucketsLocked(profileId, current, updated)
-        }
-        return preservedLocalItems
-    }
-
-    suspend fun applyRemoteChanges(
-        upserts: Map<String, WatchProgress>,
-        deletes: Collection<String>,
-        pendingUpsertKeys: Set<String> = emptySet(),
-        pendingDeleteKeys: Set<String> = emptySet(),
-        lastSuccessfulPushMs: Long? = null,
-        profileId: Int = profileManager.activeProfileId.value
-    ): Boolean {
-        if (upserts.isEmpty() && deletes.isEmpty()) {
-            Log.d(TAG, "applyRemoteChanges: no changes for profile $profileId")
-            return false
-        }
-        var preservedLocalItems = false
-        var beforeCount = 0
-        var afterCount = 0
-        storageMutex.withLock {
-            ensureStorageLocked(profileId)
-            val current = readBucketsLocked(profileId)
-            val local = mergeWatchProgressBuckets(current.recent, current.archive)
-            beforeCount = local.size
-
-            deletes.forEach { key ->
-                if (key in pendingUpsertKeys) {
-                    preservedLocalItems = true
-                } else {
-                    local.remove(key)
-                }
-            }
-
-            upserts.forEach { (key, remote) ->
-                val existing = local[key]
-                when {
-                    key in pendingDeleteKeys -> local.remove(key)
-                    key in pendingUpsertKeys && existing != null -> preservedLocalItems = true
-                    existing != null &&
-                        lastSuccessfulPushMs != null &&
-                        remote.lastWatched <= existing.lastWatched -> {
-                        if (existing.lastWatched > remote.lastWatched && existing.lastWatched > lastSuccessfulPushMs) {
-                            preservedLocalItems = true
-                        }
-                    }
-                    else -> local[key] = mergeDisplayMetadata(remote, existing)
-                }
-            }
-
-            val updated = splitWatchProgressEntries(local)
-            afterCount = local.size
-            writeBucketsLocked(profileId, current, updated)
-        }
-        Log.d(TAG, "applyRemoteChanges: profile=$profileId before=$beforeCount after=$afterCount upserts=${upserts.size} deletes=${deletes.size} preservedLocal=$preservedLocalItems")
-        return preservedLocalItems
-    }
-
-    suspend fun replaceWithRemoteEntries(
-        remoteEntries: Map<String, WatchProgress>,
-        pendingUpsertKeys: Set<String> = emptySet(),
-        pendingDeleteKeys: Set<String> = emptySet(),
-        profileId: Int = profileManager.activeProfileId.value
-    ): Boolean = mergeRemoteEntries(
-        remoteEntries = remoteEntries,
-        pendingUpsertKeys = pendingUpsertKeys,
-        pendingDeleteKeys = pendingDeleteKeys,
-        profileId = profileId,
-        removeMissingRemoteEntries = true
-    )
-
-    /**
      * Clear all watch progress
      */
     suspend fun clearAll(profileId: Int = profileManager.activeProfileId.value) {
@@ -581,8 +410,6 @@ class WatchProgressPreferences @Inject constructor(
             clearBucketLocked(archiveStore(profileId))
             metadataStore(profileId).edit { preferences ->
                 preferences.remove(watchProgressEntriesKey)
-                preferences.remove(deltaCursorKey)
-                preferences.remove(deltaInitializedKey)
                 preferences[watchProgressStorageVersionKey] = WATCH_PROGRESS_STORAGE_VERSION
             }
         }
@@ -753,18 +580,6 @@ class WatchProgressPreferences @Inject constructor(
                 }
             }
         }
-    }
-
-    private fun mergeDisplayMetadata(remote: WatchProgress, existing: WatchProgress?): WatchProgress {
-        if (existing == null) return remote
-        return remote.copy(
-            name = existing.name.takeIf { it.isNotBlank() } ?: remote.name.takeIf { it.isNotBlank() } ?: existing.name,
-            poster = existing.poster ?: remote.poster,
-            backdrop = existing.backdrop ?: remote.backdrop,
-            logo = existing.logo ?: remote.logo,
-            episodeTitle = existing.episodeTitle ?: remote.episodeTitle,
-            addonBaseUrl = remote.addonBaseUrl ?: existing.addonBaseUrl
-        )
     }
 
     private fun parseProgressMap(json: String): Map<String, WatchProgress> {

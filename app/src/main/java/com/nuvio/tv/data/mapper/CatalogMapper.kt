@@ -5,7 +5,7 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 
-fun MetaPreviewDto.toDomainOrNull(catalogType: String, sourceAddonBaseUrl: String? = null): MetaPreview? {
+fun MetaPreviewDto.toDomainOrNull(catalogType: String): MetaPreview? {
     val resolvedId = id?.takeIf { it.isNotBlank() } ?: return null
     val resolvedName = name?.takeIf { it.isNotBlank() } ?: return null
     val resolvedType = type?.takeIf { it.isNotBlank() } ?: catalogType
@@ -32,7 +32,6 @@ fun MetaPreviewDto.toDomainOrNull(catalogType: String, sourceAddonBaseUrl: Strin
         director = coerceStringList(director),
         writer = coerceStringList(writer).ifEmpty { coerceStringList(writers) },
         links = links?.mapNotNull { it.toDomain() } ?: emptyList(),
-        behaviorHints = mapBehaviorHints(behaviorHints),
-        sourceAddonBaseUrl = sourceAddonBaseUrl
+        behaviorHints = mapBehaviorHints(behaviorHints)
     )
 }

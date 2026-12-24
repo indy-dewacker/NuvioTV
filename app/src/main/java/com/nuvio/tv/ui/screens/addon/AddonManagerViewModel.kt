@@ -20,7 +20,6 @@ import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.server.FolderInfo
 import com.nuvio.tv.core.server.PageState
 import com.nuvio.tv.core.server.PendingAddonChange
-import com.nuvio.tv.core.server.TmdbFiltersInfo
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.util.readAppLogoBytes
 import com.nuvio.tv.data.local.CollectionsDataStore
@@ -32,7 +31,6 @@ import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.ExperienceMode
-import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -768,40 +766,14 @@ class AddonManagerViewModel @Inject constructor(
                                 genre = src.genre
                             )
                         },
-                        sources = folder.sources.map { source ->
-                            when (source) {
-                                is AddonCatalogCollectionSource -> CollectionSourceInfo(
-                                    provider = "addon",
-                                    addonId = source.addonId,
-                                    type = source.type,
-                                    catalogId = source.catalogId,
-                                    genre = source.genre
-                                )
-                                is TmdbCollectionSource -> CollectionSourceInfo(
-                                    provider = "tmdb",
-                                    tmdbSourceType = source.sourceType.name,
-                                    title = source.title,
-                                    tmdbId = source.tmdbId,
-                                    mediaType = source.mediaType.name,
-                                    sortBy = source.sortBy,
-                                    filters = TmdbFiltersInfo(
-                                        withGenres = source.filters.withGenres,
-                                        releaseDateGte = source.filters.releaseDateGte,
-                                        releaseDateLte = source.filters.releaseDateLte,
-                                        voteAverageGte = source.filters.voteAverageGte,
-                                        voteAverageLte = source.filters.voteAverageLte,
-                                        voteCountGte = source.filters.voteCountGte,
-                                        withOriginalLanguage = source.filters.withOriginalLanguage,
-                                        withOriginCountry = source.filters.withOriginCountry,
-                                        withKeywords = source.filters.withKeywords,
-                                        withCompanies = source.filters.withCompanies,
-                                        withNetworks = source.filters.withNetworks,
-                                        year = source.filters.year,
-                                        watchRegion = source.filters.watchRegion,
-                                        withWatchProviders = source.filters.withWatchProviders
-                                    )
-                                )
-                            }
+                        sources = folder.sources.filterIsInstance<AddonCatalogCollectionSource>().map { source ->
+                            CollectionSourceInfo(
+                                provider = "addon",
+                                addonId = source.addonId,
+                                type = source.type,
+                                catalogId = source.catalogId,
+                                genre = source.genre
+                            )
                         }
                     )
                 }

@@ -35,9 +35,7 @@ class AddonConfigServer(
             method == Method.GET && uri == "/" -> serveWebPage()
             method == Method.GET && uri == "/logo.png" -> serveLogo()
             method == Method.GET && uri == "/api/state" -> servePageState()
-            method == Method.GET && uri == "/api/addons" -> serveAddonList()
             method == Method.POST && uri == "/api/addons" -> handleAddonUpdate(session)
-            method == Method.GET && uri == "/api/collections" -> serveCollections()
             method == Method.GET && uri.startsWith("/api/status/") -> serveChangeStatus(uri)
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
         }
@@ -63,18 +61,6 @@ class AddonConfigServer(
         } else {
             newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
         }
-    }
-
-    private fun serveCollections(): Response {
-        val collections = currentPageStateProvider().collections
-        val json = gson.toJson(collections)
-        return newFixedLengthResponse(Response.Status.OK, "application/json; charset=utf-8", json)
-    }
-
-    private fun serveAddonList(): Response {
-        val addons = currentPageStateProvider().addons
-        val json = gson.toJson(addons)
-        return newFixedLengthResponse(Response.Status.OK, "application/json; charset=utf-8", json)
     }
 
     private fun servePageState(): Response {

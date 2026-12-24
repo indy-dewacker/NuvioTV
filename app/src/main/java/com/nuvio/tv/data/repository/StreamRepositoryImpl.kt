@@ -79,9 +79,7 @@ class StreamRepositoryImpl @Inject constructor(
         videoId: String,
         season: Int?,
         episode: Int?,
-        forceRefresh: Boolean,
-        priorityBingeGroup: String?,
-        contentId: String?
+        forceRefresh: Boolean
     ): Flow<NetworkResult<List<AddonStreams>>> = flow {
         val sourceConfiguration = captureSourceConfiguration()
         val requestKey = buildStreamSearchRequestKey(sourceConfiguration, type, videoId, season, episode)

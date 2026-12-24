@@ -162,7 +162,7 @@ class StreamLinkReplaySubtitlesTest {
         }
         val streams = mockk<StreamRepository>(relaxed = true) {
             every {
-                getStreamsFromAllAddons(any(), any(), any(), any(), any(), any(), any())
+                getStreamsFromAllAddons(any(), any(), any(), any(), any())
             } returns emptyFlow()
         }
         val meta = mockk<MetaRepository>(relaxed = true) {

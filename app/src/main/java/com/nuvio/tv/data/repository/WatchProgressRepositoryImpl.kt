@@ -26,7 +26,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
@@ -42,7 +41,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -88,8 +86,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
     }
 
     private data class EpisodeMetadata(
-        val title: String?,
-        val thumbnail: String?,
         val runtimeMs: Long = 0L
     )
 
@@ -115,17 +111,12 @@ class WatchProgressRepositoryImpl @Inject constructor(
     internal var metadataClock: () -> Long = System::currentTimeMillis
     private var lastHydratedProfileId: Int? = null
 
-    private val metadataState = MutableStateFlow<Map<String, ContentMetadata>>(emptyMap())
     private val optimisticContinueWatchingUpdates = MutableSharedFlow<WatchProgress>(
         replay = 1,
         extraBufferCapacity = 16
     )
-    // Optimistic watched-movie toggles, keyed by the profile that made them.
-    private val optimisticWatchedMovieAdditions = MutableStateFlow<Map<Int, Set<String>>>(emptyMap())
-    private val optimisticWatchedMovieRemovals = MutableStateFlow<Map<Int, Set<String>>>(emptyMap())
     private val metadataMutex = Mutex()
     private val inFlightMetadataKeys = mutableSetOf<ProfileContentKey>()
-    private val metadataHydrationLimit = 30
 
     private fun canAttemptMetadata(key: ProfileContentKey, now: Long = metadataClock()): Boolean =
         synchronized(metadataAttempts) {
@@ -139,59 +130,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
             val current = metadataAttempts[key]
             val nextCount = (current?.count ?: 0) + 1
             metadataAttempts[key] = MetadataAttempt(count = nextCount, lastAttemptEpochMs = now)
-        }
-    }
-
-    private fun hydrateMetadata(progressList: List<WatchProgress>, profileId: Int) {
-        val sorted = progressList.sortedByDescending { it.lastWatched }
-        val uniqueByContent = linkedMapOf<String, WatchProgress>()
-        sorted.forEach { progress ->
-            if (uniqueByContent.size < metadataHydrationLimit) {
-                uniqueByContent.putIfAbsent(progress.contentId, progress)
-            }
-        }
-
-        uniqueByContent.values.forEach { progress ->
-            val contentId = progress.contentId
-            if (contentId.isBlank()) return@forEach
-            val key = ProfileContentKey(profileId, contentId)
-            if (metadataState.value.containsKey(contentId)) return@forEach
-            if (!canAttemptMetadata(key)) return@forEach
-
-            syncScope.launch {
-                val shouldFetch = metadataMutex.withLock {
-                    if (profileManager.activeProfileId.value != profileId) return@withLock false
-                    if (metadataState.value.containsKey(contentId)) return@withLock false
-                    if (inFlightMetadataKeys.contains(key)) return@withLock false
-                    if (synchronized(hydratedProgressKeys) { key in hydratedProgressKeys }) return@withLock false
-                    if (!canAttemptMetadata(key)) return@withLock false
-                    inFlightMetadataKeys.add(key)
-                    recordMetadataAttempt(key)
-                    true
-                }
-                if (!shouldFetch) return@launch
-
-                try {
-                    val metadata = fetchContentMetadata(
-                        contentId = contentId,
-                        contentType = progress.contentType
-                    ) ?: return@launch
-                    if (profileManager.activeProfileId.value != profileId) return@launch
-                    synchronized(hydratedProgressKeys) {
-                        hydratedProgressKeys.add(key)
-                    }
-                    synchronized(metadataAttempts) {
-                        metadataAttempts.remove(key)
-                    }
-                    metadataState.update { current ->
-                        current + (contentId to metadata)
-                    }
-                } finally {
-                    metadataMutex.withLock {
-                        inFlightMetadataKeys.remove(key)
-                    }
-                }
-            }
         }
     }
 
@@ -228,8 +166,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
                         val season = video.season ?: return@mapNotNull null
                         val episode = video.episode ?: return@mapNotNull null
                         (season to episode) to EpisodeMetadata(
-                            title = video.title,
-                            thumbnail = video.thumbnail,
                             runtimeMs = (video.runtime ?: 0).toLong() * 60_000L
                         )
                     }
@@ -246,36 +182,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
             }
         }
         return null
-    }
-
-    private fun enrichWithMetadata(
-        progress: WatchProgress,
-        metadataMap: Map<String, ContentMetadata>
-    ): WatchProgress {
-        val metadata = metadataMap[progress.contentId] ?: return progress
-        val episodeMeta = if (progress.season != null && progress.episode != null) {
-            metadata.episodes[progress.season to progress.episode]
-        } else {
-            null
-        }
-        val shouldOverrideName = progress.name.isBlank() || progress.name == progress.contentId
-        val backdrop = progress.backdrop
-            ?: metadata.backdrop
-            ?: episodeMeta?.thumbnail
-
-        val episodeRuntimeMs = episodeMeta?.runtimeMs ?: 0L
-        val runtimeMs = episodeRuntimeMs.takeIf { it > 0 } ?: metadata.runtimeMs
-
-        return progress.copy(
-            name = if (shouldOverrideName) metadata.name ?: progress.name else progress.name,
-            poster = progress.poster ?: metadata.poster,
-            backdrop = backdrop,
-            logo = progress.logo ?: metadata.logo,
-            duration = if (progress.duration > 0) progress.duration
-                       else if (runtimeMs > 0) runtimeMs
-                       else progress.duration,
-            episodeTitle = progress.episodeTitle ?: episodeMeta?.title
-        )
     }
 
     /**
@@ -334,13 +240,10 @@ class WatchProgressRepositoryImpl @Inject constructor(
     private fun aniListOwner(contentId: String): TrackingProgressProvider? =
         aniListState.value?.takeIf { isAniListContent(contentId) }
 
-    override fun observeRemoteProgressLoaded(): Flow<Boolean> = flowOf(true)
-
     override val allProgress: Flow<List<WatchProgress>>
         get() = profileManager.activeProfileId.flatMapLatest { profileId ->
             if (lastHydratedProfileId != profileId) {
                 lastHydratedProfileId = profileId
-                metadataState.value = emptyMap()
                 synchronized(hydratedProgressKeys) {
                     hydratedProgressKeys.removeAll { it.profileId == profileId }
                 }
@@ -427,8 +330,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
     ): Flow<Map<Pair<Int, Int>, WatchProgress>> {
         return localEpisodeProgressMap(contentId, watchProgressPreferences.getAllEpisodeProgress(contentId, profileId))
     }
-
-    override fun getAiredEpisodeOrder(contentId: String): Flow<List<Pair<Int, Int>>> = flowOf(emptyList())
 
     override fun observeNextUpSeeds(): Flow<List<WatchProgress>> {
         // Use watched items (fully synced with pagination) to build seeds
@@ -520,11 +421,9 @@ class WatchProgressRepositoryImpl @Inject constructor(
         return optimisticContinueWatchingUpdates
     }
 
-    override suspend fun prepareNextUpSeed(progress: WatchProgress): WatchProgress = progress
-
     @OptIn(FlowPreview::class)
     override fun observeWatchedMovieIds(): Flow<Set<String>> {
-        val baseFlow = combine(
+        return combine(
             watchProgressPreferences.allProgress,
             watchedItemsPreferences.allItems
         ) { progressList, watchedItems ->
@@ -546,39 +445,7 @@ class WatchProgressRepositoryImpl @Inject constructor(
             (completedIds + watchedItemIds) - replayingIds
         }.debounce(500)
             .let(::withLocalAniListIds)
-        return combine(
-            baseFlow,
-            profileManager.activeProfileId,
-            optimisticWatchedMovieAdditions,
-            optimisticWatchedMovieRemovals
-        ) { base, profileId, additions, removals ->
-            (base + additions[profileId].orEmpty()) - removals[profileId].orEmpty()
-        }.distinctUntilChanged()
-    }
-
-    override fun applyOptimisticWatchedMovie(ids: Set<String>, add: Boolean) {
-        val profileId = profileManager.activeProfileId.value
-        if (add) {
-            optimisticWatchedMovieAdditions.update { it.plusIds(profileId, ids) }
-            optimisticWatchedMovieRemovals.update { it.minusIds(profileId, ids) }
-        } else {
-            optimisticWatchedMovieRemovals.update { it.plusIds(profileId, ids) }
-            optimisticWatchedMovieAdditions.update { it.minusIds(profileId, ids) }
-        }
-    }
-
-    override fun revertOptimisticWatchedMovie(ids: Set<String>, add: Boolean) {
-        // The active profile may have changed since the toggle, so revert it wherever it is.
-        val target = if (add) optimisticWatchedMovieAdditions else optimisticWatchedMovieRemovals
-        target.update { byProfile -> byProfile.keys.fold(byProfile) { acc, profileId -> acc.minusIds(profileId, ids) } }
-    }
-
-    private fun Map<Int, Set<String>>.plusIds(profileId: Int, ids: Set<String>): Map<Int, Set<String>> =
-        this + (profileId to (this[profileId].orEmpty() + ids))
-
-    private fun Map<Int, Set<String>>.minusIds(profileId: Int, ids: Set<String>): Map<Int, Set<String>> {
-        val remaining = this[profileId].orEmpty() - ids
-        return if (remaining.isEmpty()) this - profileId else this + (profileId to remaining)
+            .distinctUntilChanged()
     }
 
     override suspend fun getWatchedShowEpisodes(): Map<String, Set<Pair<Int, Int>>> {
@@ -592,8 +459,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
         if (profileManager.activeProfileId.value != profileId) return emptyMap()
         return local.filterKeys { contentId -> !isAniListContent(contentId) } + owned
     }
-
-    override suspend fun getShowIdSiblings(): Map<String, Set<String>> = emptyMap()
 
     override suspend fun aniListCompletedSeries(contentIds: Collection<String>): Set<String> {
         if (!aniListOwnership.readRoutingActive.value) return emptySet()
@@ -1026,28 +891,8 @@ class WatchProgressRepositoryImpl @Inject constructor(
         watchProgressPreferences.clearAll(profileManager.activeProfileId.value)
     }
 
-    override fun isDroppedShow(contentId: String): Boolean = false
-
-    override fun hasActiveTrackingProgressProvider(): Boolean = false
-
-    override fun activeProviderOwnsCompletedHistoryProjection(): Boolean = false
-
-    override fun activeProviderContinueWatchingCutoffEpochMs(
-        daysCap: Int,
-        nowEpochMs: Long
-    ): Long? = null
-
     override fun shouldUseAsNextUpSeed(progress: WatchProgress, nowEpochMs: Long): Boolean =
         progress.isCompleted()
-
-    override suspend fun normalizeParentContentId(parentContentId: String, videoId: String?): String =
-        parentContentId
-
-    override suspend fun normalizeParentContentId(
-        parentContentId: String,
-        videoId: String?,
-        profileId: Int
-    ): String = parentContentId
 
     private suspend fun hydrateProgressArtwork(items: List<WatchProgress>, profileId: Int) {
         items.take(10).forEach { progress ->

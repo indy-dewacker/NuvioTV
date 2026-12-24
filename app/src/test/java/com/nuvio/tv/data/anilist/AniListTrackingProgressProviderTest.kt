@@ -1,7 +1,6 @@
 package com.nuvio.tv.data.anilist
 
 import com.nuvio.tv.core.tracking.CardListStatus
-import com.nuvio.tv.core.tracking.TrackingProgressProvider
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
 import com.nuvio.tv.core.tracking.TrackingProviderId
 import com.nuvio.tv.core.tracking.TrackingRefreshIntent

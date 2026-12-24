@@ -44,7 +44,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
-import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.ui.components.BrandWordmark
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 

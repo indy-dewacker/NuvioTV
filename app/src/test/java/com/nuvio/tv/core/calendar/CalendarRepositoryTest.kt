@@ -187,7 +187,6 @@ class CalendarRepositoryTest {
         val watchProgressRepository = mockk<WatchProgressRepository> {
             every { allProgress } returns flowOf(emptyList())
             coEvery { getWatchedShowEpisodes() } returns emptyMap()
-            coEvery { getShowIdSiblings() } returns emptyMap()
         }
         val airing = mockk<AniListAiringCalendar>(relaxed = true) {
             every { this@mockk.shows } returns flowOf(shows)

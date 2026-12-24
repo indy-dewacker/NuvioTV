@@ -62,11 +62,6 @@ class AndroidAniListAuthStorage internal constructor(
         cache[profileId] = CachedAuth(null)
     }
 
-    override fun deleteAll() = synchronized(lock) {
-        preferences.edit().clear().apply()
-        cache.clear()
-    }
-
     private fun load(profileId: Int): AniListStoredAuth? = synchronized(lock) {
         val tokenKey = profileKey(TOKEN_KEY, profileId)
         val encrypted = preferences.getString(tokenKey, null) ?: return null

@@ -29,7 +29,6 @@
     <string name="web_status_msg_waiting_tv">Konfirmasi perubahan di TV Anda untuk menerapkannya.</string>
     <string name="web_status_changes_applied">Perubahan Diterapkan</string>
     <string name="web_status_msg_addon_updated">Konfigurasi addon Anda telah diperbarui di TV.</string>
-    <string name="web_status_msg_repo_updated">Konfigurasi repositori Anda telah diperbarui di TV.</string>
     <string name="web_status_changes_rejected">Perubahan Ditolak</string>
     <string name="web_status_msg_changes_rejected">Perubahan ditolak di TV. Daftar Anda telah dikembalikan.</string>
     <string name="web_status_error">Terjadi Kesalahan</string>
@@ -38,12 +37,6 @@
     <string name="web_status_timeout">Waktu Habis</string>
     <string name="web_status_msg_timeout">Tidak ada respons dari TV. Coba lagi.</string>
     <string name="web_status_msg_connection_lost">Server TV sudah tidak dapat dijangkau. Perubahan mungkin sudah diterapkan.</string>
-    <string name="web_manage_repos_title">Kelola Repositori</string>
-    <string name="web_manage_repos_subtitle">Kelola repositori Anda</string>
-    <string name="web_add_repo_url">Tambah repositori lewat URL</string>
-    <string name="web_installed">Terpasang</string>
-    <string name="web_no_repos">Tidak ada repositori terpasang</string>
-    <string name="web_error_repo_exists">Repositori ini sudah ada dalam daftar</string>
     <string name="web_manage_collections_title">Kelola Koleksi</string>
     <string name="web_manage_collections_subtitle">Buat dan kelola koleksi kustom Anda</string>
     <string name="web_status_msg_collections_updated">Koleksi Anda telah diperbarui di TV.</string>
@@ -977,8 +970,6 @@
     <string name="search_voice_unavailable">Pencarian suara tidak tersedia di perangkat ini.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_filter_type">Tipe</string>
-    <string name="library_filter_sort">Urutkan</string>
     <!-- Genre names -->
     <string name="genre_action">Aksi</string>
     <string name="genre_adventure">Petualangan</string>
@@ -1257,12 +1248,6 @@
     <string name="collections_editor_addon_missing">Addon belum terpasang: %1$s</string>
     <string name="collections_editor_add_source">Tambah Sumber</string>
     <string name="collections_editor_save_source">Simpan Sumber</string>
-    <string name="collections_editor_sort_original">Asli</string>
-    <string name="collections_editor_sort_list_order">Urutan Daftar</string>
-    <string name="collections_editor_sort_recently_added">Baru Ditambahkan</string>
-    <string name="collections_editor_sort_title">Judul</string>
-    <string name="collections_editor_sort_released">Dirilis</string>
-    <string name="collections_editor_sort_votes">Vote</string>
     <string name="collections_editor_direction_asc_short">Naik</string>
     <string name="collections_editor_direction_desc_short">Turun</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1305,7 +1290,6 @@
     <string name="collections_tab_all">Semua</string>
     <string name="collections_tab_combined">Gabungan</string>
     <string name="collection_editor_remove_cd">Hapus</string>
-    <string name="collection_editor_choice_both">Keduanya</string>
     <string name="collection_editor_folder_count_one">%1$d item</string>
     <string name="collection_editor_folder_count_other">%1$d item</string>
     <string name="collections_editor_delete_folder_title">Hapus Folder?</string>

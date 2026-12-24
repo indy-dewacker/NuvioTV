@@ -559,8 +559,6 @@
     <string name="search_voice_unavailable">Balsinė paieška šiame įrenginyje neprieinama.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_filter_type">Tipas</string>
-    <string name="library_filter_sort">Rūšiuoti</string>
 
     <!-- AccountSettingsContent -->
 
@@ -667,7 +665,6 @@
     <string name="web_status_msg_waiting_tv">Patvirtinkite pakeitimus televizoriuje, kad jie būtų pritaikyti.</string>
     <string name="web_status_changes_applied">Pakeitimai pritaikyti</string>
     <string name="web_status_msg_addon_updated">Priedų konfigūracija televizoriuje atnaujinta.</string>
-    <string name="web_status_msg_repo_updated">Repozitorijų konfigūracija televizoriuje atnaujinta.</string>
     <string name="web_status_changes_rejected">Pakeitimai atmesti</string>
     <string name="web_status_msg_changes_rejected">Pakeitimai televizoriuje atmesti. Sąrašas atkurtas.</string>
     <string name="web_status_error">Kažkas nutiko ne taip</string>
@@ -676,12 +673,6 @@
     <string name="web_status_timeout">Baigėsi laukimo laikas</string>
     <string name="web_status_msg_timeout">Televizorius neatsako. Bandykite dar kartą.</string>
     <string name="web_status_msg_connection_lost">Televizoriaus serveris nebepasiekiamas. Pakeitimai galėjo būti pritaikyti.</string>
-    <string name="web_manage_repos_title">Tvarkyti repozitorijas</string>
-    <string name="web_manage_repos_subtitle">Tvarkyti repozitorijas</string>
-    <string name="web_add_repo_url">Pridėti repozitoriją pagal URL</string>
-    <string name="web_installed">Įdiegta</string>
-    <string name="web_no_repos">Nėra įdiegtų repozitorijų</string>
-    <string name="web_error_repo_exists">Ši repozitorija jau yra sąraše</string>
     <string name="web_manage_collections_title">Tvarkyti kolekcijas</string>
     <string name="web_manage_collections_subtitle">Kurti ir tvarkyti savo kolekcijas</string>
     <string name="web_status_msg_collections_updated">Kolekcijos televizoriuje atnaujintos.</string>
@@ -1579,12 +1570,6 @@
     <string name="collections_editor_catalog_missing">Katalogas nepasiekiamas</string>
     <string name="collections_editor_add_source">Pridėti šaltinį</string>
     <string name="collections_editor_save_source">Išsaugoti šaltinį</string>
-    <string name="collections_editor_sort_original">Originali</string>
-    <string name="collections_editor_sort_list_order">Sąrašo tvarka</string>
-    <string name="collections_editor_sort_recently_added">Neseniai pridėta</string>
-    <string name="collections_editor_sort_title">Pavadinimas</string>
-    <string name="collections_editor_sort_released">Išleidimo data</string>
-    <string name="collections_editor_sort_votes">Balsai</string>
     <string name="collections_editor_direction_asc_short">Didėjimo</string>
     <string name="collections_editor_direction_desc_short">Mažėjimo</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1627,7 +1612,6 @@
     <string name="collections_tab_all">Visi</string>
     <string name="collections_tab_combined">Sujungta</string>
     <string name="collection_editor_remove_cd">Pašalinti</string>
-    <string name="collection_editor_choice_both">Abu</string>
     <string name="collection_editor_folder_count_one">Elementų: %1$d</string>
     <string name="collection_editor_folder_count_other">Elementų: %1$d</string>
     <string name="collections_editor_delete_folder_title">Ištrinti aplanką?</string>

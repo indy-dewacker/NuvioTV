@@ -110,11 +110,6 @@ class CollectionsDataStore @Inject constructor(
         return parseCollections(prefs[collectionsKey])
     }
 
-    suspend fun exportCurrentProfileJson(): String? {
-        val prefs = store().data.first()
-        return prefs[collectionsKey]
-    }
-
     fun validateCollectionsJson(json: String): ValidationResult {
         if (json.isBlank()) return ValidationResult(false, appContext.getString(com.nuvio.tv.R.string.collections_import_error_empty_input))
         return try {

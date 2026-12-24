@@ -77,7 +77,7 @@ class HomeDetailStatusTest {
         viewModel.focusPrefetchJob?.join()
 
         assertEquals("Not yet aired", viewModel.modernStatus())
-        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any(), any()) }
+        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any()) }
     }
 
     @Test
@@ -87,7 +87,7 @@ class HomeDetailStatusTest {
 
         viewModel.onItemFocus(item())
 
-        verify(timeout = 5_000, exactly = 1) { repository.getMetaFromAllAddons("series", ID, any()) }
+        verify(timeout = 5_000, exactly = 1) { repository.getMetaFromAllAddons("series", ID) }
         viewModel.focusPrefetchJob?.join()
         assertEquals("Currently Airing", viewModel.carouselStatus())
         assertEquals("Currently Airing", viewModel.modernStatus())
@@ -101,12 +101,12 @@ class HomeDetailStatusTest {
         viewModel.onItemFocus(item().copy(id = "mal:2"))
         viewModel.onItemFocus(item())
         delay(HomeViewModel.EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS * 3)
-        verify(exactly = 0) { repository.getMetaFromAllAddons(any(), any(), any()) }
+        verify(exactly = 0) { repository.getMetaFromAllAddons(any(), any()) }
 
         viewModel.awaitDetails()
 
         assertEquals("Not yet aired", viewModel.carouselStatus())
-        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any(), any()) }
+        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any()) }
     }
 
     @Test
@@ -124,7 +124,7 @@ class HomeDetailStatusTest {
         assertEquals("Not yet aired", hero.statusText)
         assertEquals(8.2, hero.malScore!!, 0.0)
         assertEquals(listOf("Drama"), hero.genres.toList())
-        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any(), any()) }
+        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any()) }
     }
 
     @Test
@@ -142,7 +142,7 @@ class HomeDetailStatusTest {
         assertEquals(8.2, hero.malScore!!, 0.0)
         assertEquals(listOf("Drama"), hero.genres.toList())
         assertEquals(24, hero.plannedEpisodes)
-        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any(), any()) }
+        verify(exactly = 1) { repository.getMetaFromAllAddons(any(), any()) }
     }
 
     private fun metaWithExtras() = meta("Not yet aired").copy(malScore = 8.2, genres = listOf("Drama"))
@@ -191,7 +191,7 @@ class HomeDetailStatusTest {
     )
 
     private fun repository(result: Flow<NetworkResult<Meta>>) = mockk<MetaRepository>(relaxed = true) {
-        every { getMetaFromAllAddons(any(), any(), any()) } returns result
+        every { getMetaFromAllAddons(any(), any()) } returns result
     }
 
     private fun item() = MetaPreview(

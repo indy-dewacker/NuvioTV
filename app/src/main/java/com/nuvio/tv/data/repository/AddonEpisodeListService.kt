@@ -7,12 +7,8 @@ import com.nuvio.tv.domain.repository.MetaRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -30,33 +26,6 @@ class AddonEpisodeListService @Inject constructor(
     // In-flight dedup: prevents multiple concurrent coroutines from fetching
     // the same show's addon episodes simultaneously.
     private val episodesInFlight = mutableMapOf<String, CompletableDeferred<List<EpisodeMappingEntry>>>()
-
-    /**
-     * Pre-fetches addon episode data for [contentIds] so that later lookups hit the cache.
-     * Limits concurrency to [concurrency].
-     */
-    internal suspend fun prefetch(
-        contentIds: List<String>,
-        concurrency: Int = 8
-    ) {
-        val unique = contentIds.distinct()
-        if (unique.isEmpty()) return
-        val semaphore = Semaphore(concurrency)
-        supervisorScope {
-            unique.forEach { contentId ->
-                launch {
-                    try {
-                        semaphore.withPermit {
-                            episodes(contentId, "series")
-                        }
-                    } catch (_: Exception) {
-                        // Individual prefetch failures are non-fatal. The mapping phase
-                        // will retry or proceed without cached data for this show.
-                    }
-                }
-            }
-        }
-    }
 
     internal suspend fun episodes(
         contentId: String,
