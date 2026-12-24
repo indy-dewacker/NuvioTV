@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">Potvrďte zmeny na vašom TV pre ich použitie.</string>
     <string name="web_status_changes_applied">Zmeny boli uložené</string>
     <string name="web_status_msg_addon_updated">Konfigurácia doplnkov bola na TV aktualizovaná.</string>
-    <string name="web_status_msg_repo_updated">Konfigurácia repozitárov bola na TV aktualizovaná.</string>
     <string name="web_status_changes_rejected">Zmeny boli zamietnuté</string>
     <string name="web_status_msg_changes_rejected">Zmeny boli odmietnuté na TV. Váš zoznam bol obnovený.</string>
     <string name="web_status_error">Niečo sa pokazilo</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">Časový limit vypršal</string>
     <string name="web_status_msg_timeout">Žiadna odpoveď od TV. Skúste to znova.</string>
     <string name="web_status_msg_connection_lost">Server TV už nie je dostupný. Zmeny mohli byť použité.</string>
-    <string name="web_manage_repos_title">Spravovať repozitáre</string>
-    <string name="web_manage_repos_subtitle">Spravovať vaše repozitáre</string>
-    <string name="web_add_repo_url">Pridať repozitár pomocou URL</string>
-    <string name="web_installed">Nainštalované</string>
-    <string name="web_no_repos">Žiadne repozitáre nie sú nainštalované</string>
-    <string name="web_error_repo_exists">Tento repozitár je už v zozname</string>
     <string name="web_manage_collections_title">Spravovať kolekcie</string>
     <string name="web_manage_collections_subtitle">Vytvoriť a spravovať vlastné kolekcie</string>
     <string name="web_status_msg_collections_updated">Vaše kolekcie boli na TV aktualizované.</string>
@@ -947,8 +940,6 @@
     <string name="search_voice_failed">Rozpoznávanie hlasu zlyhalo. Skúste to znova.</string>
     <string name="search_voice_unavailable">Hlasové vyhľadávanie nie je na tomto zariadení dostupné.</string>
 
-    <string name="library_filter_type">Typ</string>
-    <string name="library_filter_sort">Zoradiť</string>
     
     <string name="genre_action">Akčný</string>
     <string name="genre_adventure">Dobrodružný</string>
@@ -1178,12 +1169,6 @@
     <string name="collections_editor_addon_missing">Doplnok nie je nainštalovaný: %1$s</string>
     <string name="collections_editor_add_source">Pridať zdroj</string>
     <string name="collections_editor_save_source">Uložiť zdroj</string>
-    <string name="collections_editor_sort_original">Pôvodné</string>
-    <string name="collections_editor_sort_list_order">Poradie zoznamu</string>
-    <string name="collections_editor_sort_recently_added">Nedávno pridané</string>
-    <string name="collections_editor_sort_title">Názov</string>
-    <string name="collections_editor_sort_released">Vydané</string>
-    <string name="collections_editor_sort_votes">Hlasy</string>
     <string name="collections_editor_direction_asc_short">Vzost.</string>
     <string name="collections_editor_direction_desc_short">Zost.</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1226,7 +1211,6 @@
     <string name="collections_tab_all">Všetky</string>
     <string name="collections_tab_combined">Kombinované</string>
     <string name="collection_editor_remove_cd">Odstrániť</string>
-    <string name="collection_editor_choice_both">Oboje</string>
     <string name="collection_editor_folder_count_one">%1$d položka</string>
     <string name="collection_editor_folder_count_other">%1$d položiek</string>
     <string name="collections_editor_delete_folder_title">Odstrániť priečinok?</string>

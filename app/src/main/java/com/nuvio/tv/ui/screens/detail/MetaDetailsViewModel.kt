@@ -31,7 +31,6 @@ import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.core.util.withAppLocale
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withTimeoutOrNull
@@ -235,7 +234,6 @@ class MetaDetailsViewModel @Inject constructor(
                         state.copy(episodeProgressMap = progressMap)
                     }
                 }
-                revalidateLocalWatchedEpisodesAgainstActiveProvider(progressMap)
                 // Recalculate next to watch when progress changes
                 reevaluateSeriesWatchedBadge()
                 calculateNextToWatch()
@@ -251,43 +249,6 @@ class MetaDetailsViewModel @Inject constructor(
                 .flatMapLatest { contentId -> watchProgressRepository.getProgress(contentId) }
                 .distinctUntilChanged()
                 .collectLatest { calculateNextToWatch() }
-        }
-    }
-
-    private fun revalidateLocalWatchedEpisodesAgainstActiveProvider(
-        providerProgressMap: Map<Pair<Int, Int>, WatchProgress>
-    ) {
-        if (itemType.equals("other", ignoreCase = true)) return
-        if (itemType.equals("movie", ignoreCase = true)) return
-        if (providerProgressMap.isEmpty()) return
-        val hasCompletedEntries = providerProgressMap.values.any { it.isCompleted() }
-        if (!hasCompletedEntries) return
-        val profileId = profileManager.activeProfileId.value
-
-        viewModelScope.launch(Dispatchers.IO) {
-            if (!watchProgressRepository.activeProviderOwnsCompletedHistoryProjection()) return@launch
-            if (profileManager.activeProfileId.value != profileId) return@launch
-
-            val contentId = _effectiveContentId.value
-            val localWatched = watchedItemsPreferences
-                .getWatchedEpisodesForContent(contentId, profileId)
-                .first()
-            if (profileManager.activeProfileId.value != profileId) return@launch
-            if (localWatched.isEmpty()) return@launch
-
-            val staleEpisodes = localWatched.filter { (season, episode) ->
-                val providerEntry = providerProgressMap[season to episode]
-                providerEntry == null || !providerEntry.isCompleted()
-            }
-
-            if (staleEpisodes.isNotEmpty()) {
-                Log.d(TAG, "revalidateWatchedEpisodes: pruning ${staleEpisodes.size} stale entries for $contentId")
-                watchedItemsPreferences.unmarkAsWatchedBatch(
-                    contentId = contentId,
-                    episodes = staleEpisodes.toList(),
-                    profileId = profileId
-                )
-            }
         }
     }
 
@@ -623,10 +584,7 @@ class MetaDetailsViewModel @Inject constructor(
 
         val contentId = _effectiveContentId.value
 
-        // Wait for remote progress provider to finish initial load.
-        watchProgressRepository.observeRemoteProgressLoaded().first { it }
-
-        // After remote is loaded, getAllEpisodeProgress may start with an onStart{emptyMap()}
+        // getAllEpisodeProgress may start with an onStart{emptyMap()}
         // then emit real data. Take the first non-empty emission, or fallback to empty after timeout.
         val progressDeferred = viewModelScope.async {
             val flow = watchProgressRepository.getAllEpisodeProgress(contentId)

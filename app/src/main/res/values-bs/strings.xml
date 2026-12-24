@@ -25,7 +25,6 @@
     <string name="web_status_msg_waiting_tv">Molimo potvrdite promjene na vašem TV-u da biste ih primijenili.</string>
     <string name="web_status_changes_applied">Promjene Primijenjene</string>
     <string name="web_status_msg_addon_updated">Vaša konfiguracija addona je ažurirana na TV-u.</string>
-    <string name="web_status_msg_repo_updated">Konfiguracija vašeg repozitorija je ažurirana na TV-u.</string>
     <string name="web_status_changes_rejected">Promjene Odbijene</string>
     <string name="web_status_msg_changes_rejected">Promjene su odbijene na TV-u. Vaša lista je vraćena na prethodno stanje.</string>
     <string name="web_status_error">Nešto je pošlo po zlu</string>
@@ -34,12 +33,6 @@
     <string name="web_status_timeout">Isteklo Vrijeme</string>
     <string name="web_status_msg_timeout">Nema odgovora od TV-a. Molimo pokušajte ponovo.</string>
     <string name="web_status_msg_connection_lost">TV server više nije dostupan. Promjene su možda primijenjene.</string>
-    <string name="web_manage_repos_title">Upravljaj Repozitorijima</string>
-    <string name="web_manage_repos_subtitle">Upravljaj svojim repozitorijima</string>
-    <string name="web_add_repo_url">Dodaj repozitorij preko URL-a</string>
-    <string name="web_installed">Instalirano</string>
-    <string name="web_no_repos">Nema instaliranih repozitorija</string>
-    <string name="web_error_repo_exists">Ovaj repozitorij je već na listi</string>
     <string name="web_manage_collections_title">Upravljaj Kolekcijama</string>
     <string name="web_manage_collections_subtitle">Kreiraj i upravljaj svojim prilagođenim kolekcijama</string>
     <string name="web_status_msg_collections_updated">Vaše kolekcije su ažurirane na TV-u.</string>
@@ -735,8 +728,6 @@
     <string name="search_voice_unavailable">Glasovna pretraga nije dostupna na ovom uređaju.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_filter_type">Tip</string>
-    <string name="library_filter_sort">Sortiraj</string>
     <!-- Genre names (from TMDB movie + TV) -->
     <string name="genre_action">Akcija</string>
     <string name="genre_adventure">Avantura</string>

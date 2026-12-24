@@ -190,9 +190,6 @@ class HomeViewModel @Inject constructor(
     /** Snapshot of watchedShowEpisodes keys from the last badge evaluation cycle. */
     @Volatile
     internal var cwLastBadgeEpisodeKeys: Set<String> = emptySet()
-    /** Cached show ID siblings from the last badge evaluation cycle (for anime ID expansion). */
-    @Volatile
-    internal var cwLastShowIdSiblings: Map<String, Set<String>> = emptyMap()
     internal val cwNextUpResolutionCache = Collections.synchronizedMap(mutableMapOf<String, NextUpResolution?>())
     internal val cwNextUpNegativeCacheTimestamps = ConcurrentHashMap<String, Long>()
     internal val discoveredOlderNextUpItems = Collections.synchronizedList(mutableListOf<ContinueWatchingItem.NextUp>())
@@ -325,7 +322,6 @@ class HomeViewModel @Inject constructor(
                     cwDiskSeededNextUpOverlayIds.clear()
                     cwEnrichedInProgressOverlay.clear()
                     cwLastBadgeEpisodeKeys = emptySet()
-                    cwLastShowIdSiblings = emptyMap()
                     _uiState.update {
                         it.copy(layoutPreferencesReady = false, continueWatchingItems = emptyList())
                     }
@@ -378,7 +374,6 @@ class HomeViewModel @Inject constructor(
         cwDiskSeededNextUpOverlayIds.clear()
         cwEnrichedInProgressOverlay.clear()
         cwLastBadgeEpisodeKeys = emptySet()
-        cwLastShowIdSiblings = emptyMap()
         watchedSeriesStateHolder.clearValidationState()
         _uiState.update { it.copy(continueWatchingItems = emptyList(), upcomingItems = emptyList()) }
         // Bump trigger so the pipeline's collectLatest restarts with fresh state.
@@ -518,7 +513,6 @@ class HomeViewModel @Inject constructor(
             // Render cached items immediately — don't wait for allProgress.
             // The pipeline will replace these with live data once it completes.
             val inProgressItems = cachedInProgress
-                .filter { !watchProgressRepository.isDroppedShow(it.contentId) }
                 .map { cached ->
                     ContinueWatchingItem.InProgress(
                         progress = com.nuvio.tv.domain.model.WatchProgress(
@@ -544,7 +538,6 @@ class HomeViewModel @Inject constructor(
                     )
                 }
             val nextUpItems = cachedNextUp
-                .filter { !watchProgressRepository.isDroppedShow(it.contentId) }
                 .filter { nextUpDismissKey(it.contentId, it.seedSeason, it.seedEpisode) !in dismissedNextUp }
                 .map { cached ->
                 ContinueWatchingItem.NextUp(

@@ -27,7 +27,6 @@
     <string name="web_status_msg_waiting_tv">Моля, потвърдете промените на телевизора си, за да бъдат приложени.</string>
     <string name="web_status_changes_applied">Промените са приложени</string>
     <string name="web_status_msg_addon_updated">Конфигурацията на добавката ви е актуализирана на телевизора.</string>
-    <string name="web_status_msg_repo_updated">Конфигурацията на вашето хранилище е актуализирана на телевизора.</string>
     <string name="web_status_changes_rejected">Промените са отхвърлени</string>
     <string name="web_status_msg_changes_rejected">Промените бяха отхвърлени на телевизора. Вашият списък е върнат в предишното състояние.</string>
     <string name="web_status_error">Възникна проблем</string>
@@ -36,12 +35,6 @@
     <string name="web_status_timeout">Времето за изчакване изтече</string>
     <string name="web_status_msg_timeout">Няма отговор от телевизора. Моля, опитайте отново.</string>
     <string name="web_status_msg_connection_lost">Телевизионният сървър вече не е достъпен. Промените може да са приложени.</string>
-    <string name="web_manage_repos_title">Управление на хранилища</string>
-    <string name="web_manage_repos_subtitle">Управление на вашите хранилища</string>
-    <string name="web_add_repo_url">Добавяне на хранилище по URL адрес</string>
-    <string name="web_installed">Инсталирано</string>
-    <string name="web_no_repos">Няма инсталирани хранилища</string>
-    <string name="web_error_repo_exists">Това хранилище вече е в списъка</string>
     <string name="web_manage_collections_title">Управление на колекции</string>
     <string name="web_manage_collections_subtitle">Създавайте и управлявайте персонализираните си колекции</string>
     <string name="web_status_msg_collections_updated">Вашите колекции са актуализирани на телевизора.</string>
@@ -1279,8 +1272,6 @@
     <string name="search_no_results_subtitle">Опитайте да търсите с други ключови думи</string>
     <string name="search_error_no_catalogs">Няма намерени каталози за търсене в инсталираните добавки</string>
     
-    <string name="library_filter_type">Тип</string>
-    <string name="library_filter_sort">Сортиране</string>
     <string name="library_filter_watched">Гледано</string>
     <string name="library_watched_filter_unwatched">Негледано</string>
     <string name="genre_action">Екшън</string>
@@ -1559,12 +1550,6 @@
     <string name="collections_editor_catalog_missing">Каталогът не е наличен</string>
     <string name="collections_editor_add_source">Добавяне на източник</string>
     <string name="collections_editor_save_source">Запазване на изходния код</string>
-    <string name="collections_editor_sort_original">Оригинал</string>
-    <string name="collections_editor_sort_list_order">Подреждане на списъка</string>
-    <string name="collections_editor_sort_recently_added">Наскоро добавени</string>
-    <string name="collections_editor_sort_title">Заглавие</string>
-    <string name="collections_editor_sort_released">Издадена</string>
-    <string name="collections_editor_sort_votes">Гласове</string>
     <string name="collections_editor_direction_asc_short">Възходящо</string>
     <string name="collections_editor_direction_desc_short">Описание</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1607,7 +1592,6 @@
     <string name="collections_tab_all">Всички</string>
     <string name="collections_tab_combined">Комбинирано</string>
     <string name="collection_editor_remove_cd">Премахване</string>
-    <string name="collection_editor_choice_both">И двете</string>
     <string name="collection_editor_folder_count_one">%1$d елемент</string>
     <string name="collection_editor_folder_count_other">%1$d елемента</string>
     <string name="collections_editor_delete_folder_title">Да се изтрие ли папката?</string>

@@ -227,5 +227,4 @@ internal class InMemoryAniListAuthStorage : AniListAuthStorage {
     override fun delete(profileId: Int) {
         records.remove(profileId)
     }
-    override fun deleteAll() = records.clear()
 }

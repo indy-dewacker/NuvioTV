@@ -97,16 +97,14 @@ internal val ContinueWatchingItem.NextUp.calendarKey: String
 
 internal fun calendarWatchedKeys(
     days: List<CalendarDay>,
-    watchedEpisodes: Map<String, Set<Pair<Int, Int>>>,
-    siblings: Map<String, Set<String>>
+    watchedEpisodes: Map<String, Set<Pair<Int, Int>>>
 ): Set<String> {
     if (watchedEpisodes.isEmpty()) return emptySet()
     val keys = HashSet<String>()
     for (day in days) {
         for (item in day.items) {
             val episode = item.info.season to item.info.episode
-            val ids = siblings[item.info.contentId].orEmpty() + item.info.contentId
-            if (ids.any { watchedEpisodes[it]?.contains(episode) == true }) keys += item.calendarKey
+            if (watchedEpisodes[item.info.contentId]?.contains(episode) == true) keys += item.calendarKey
         }
     }
     return keys

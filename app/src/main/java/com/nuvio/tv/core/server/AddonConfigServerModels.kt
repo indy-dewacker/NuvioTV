@@ -81,30 +81,7 @@ data class CollectionSourceInfo(
     val addonId: String? = null,
     val type: String? = null,
     val catalogId: String? = null,
-    val genre: String? = null,
-    val tmdbSourceType: String? = null,
-    val title: String? = null,
-    val tmdbId: Int? = null,
-    val mediaType: String? = null,
-    val sortBy: String? = null,
-    val filters: TmdbFiltersInfo? = null
-)
-
-data class TmdbFiltersInfo(
-    val withGenres: String? = null,
-    val releaseDateGte: String? = null,
-    val releaseDateLte: String? = null,
-    val voteAverageGte: Double? = null,
-    val voteAverageLte: Double? = null,
-    val voteCountGte: Int? = null,
-    val withOriginalLanguage: String? = null,
-    val withOriginCountry: String? = null,
-    val withKeywords: String? = null,
-    val withCompanies: String? = null,
-    val withNetworks: String? = null,
-    val year: Int? = null,
-    val watchRegion: String? = null,
-    val withWatchProviders: String? = null
+    val genre: String? = null
 )
 
 data class PageState(

@@ -187,8 +187,7 @@ class HeroUnmarkConfirmationTvTest {
     private class FakeMetaRepository(private val meta: Meta) : MetaRepository by unused() {
         override fun getMetaFromAllAddons(
             type: String,
-            id: String,
-            sourceAddonBaseUrl: String?
+            id: String
         ): Flow<NetworkResult<Meta>> = flowOf(NetworkResult.Success(meta))
         override suspend fun getAioMetadataMeta(type: String, id: String): Meta? = null
     }
@@ -204,8 +203,6 @@ class HeroUnmarkConfirmationTvTest {
         override val continueWatching: Flow<List<WatchProgress>> = flowOf(emptyList())
         override fun getProgress(contentId: String): Flow<WatchProgress?> = flowOf(null)
         override fun getAllEpisodeProgress(contentId: String) = episodes
-        override fun observeRemoteProgressLoaded(): Flow<Boolean> = flowOf(true)
-        override fun activeProviderOwnsCompletedHistoryProjection() = false
         override fun isWatchedByVideoId(videoId: String, episode: Int): Boolean? = null
         override fun isWatched(contentId: String, videoId: String?, season: Int?, episode: Int?) = movieWatched
         override suspend fun removeFromHistory(contentId: String, videoId: String?, season: Int?, episode: Int?) {

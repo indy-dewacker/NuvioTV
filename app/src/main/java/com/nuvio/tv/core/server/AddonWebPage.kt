@@ -1151,17 +1151,13 @@ var i18n = {
   coverNone: '${context.getString(R.string.collections_editor_cover_none).replace("'", "\\'")}',
   coverEmoji: '${context.getString(R.string.collections_editor_cover_emoji).replace("'", "\\'")}',
   coverImage: '${context.getString(R.string.collections_editor_cover_image_url).replace("'", "\\'")}',
-  focusGif: '${context.getString(R.string.collections_editor_focus_gif).replace("'", "\\'")}',
   playGif: '${context.getString(R.string.collections_editor_play_gif).replace("'", "\\'")}',
   heroBackdrop: '${context.getString(R.string.collections_editor_hero_backdrop).replace("'", "\\'")}',
   heroVideo: '${context.getString(R.string.collections_editor_hero_video).replace("'", "\\'")}',
   titleLogo: '${context.getString(R.string.collections_editor_title_logo).replace("'", "\\'")}',
-  tileShape: '${context.getString(R.string.collections_editor_tile_shape).replace("'", "\\'")}',
   hideTitle: '${context.getString(R.string.collections_editor_hide_title).replace("'", "\\'")}',
   catalogs: '${context.getString(R.string.collections_editor_catalogs).replace("'", "\\'")}',
   addCatalog: '${context.getString(R.string.collections_editor_add_catalog).replace("'", "\\'")}',
-  filterType: '${context.getString(R.string.library_filter_type).replace("'", "\\'")}',
-  filterSort: '${context.getString(R.string.library_filter_sort).replace("'", "\\'")}',
   movie: '${context.getString(R.string.type_movie).replace("'", "\\'")}',
   series: '${context.getString(R.string.type_series).replace("'", "\\'")}',
   addFolder: '${context.getString(R.string.collections_editor_add_folder).replace("'", "\\'")}',
@@ -1176,8 +1172,6 @@ var i18n = {
   tapToPickEmoji: '${context.getString(R.string.collections_editor_cover_emoji).replace("'", "\\'")}',
   added: '${jsString(R.string.web_source_added)}',
   add: '+ ${jsString(R.string.web_btn_add)}',
-  movies: '${jsString(R.string.type_movies)}',
-  seriesPlural: '${jsString(R.string.type_series_plural)}',
   collectionNamePlaceholder: '${jsString(R.string.collections_editor_placeholder_name)}',
   backdropPlaceholder: '${jsString(R.string.collections_editor_placeholder_backdrop)}',
   folderPlaceholder: '${jsString(R.string.collections_editor_placeholder_folder)}',
@@ -1189,13 +1183,6 @@ var i18n = {
   titleLogoPlaceholder: '${jsString(R.string.collections_editor_placeholder_title_logo)}',
   filterActiveSourcesPlaceholder: '${jsString(R.string.collections_editor_filter_active_sources_placeholder)}',
   searchCatalogsPlaceholder: '${jsString(R.string.collections_editor_search_catalogs_placeholder)}',
-  sortOriginal: '${jsString(R.string.collections_editor_sort_original)}',
-  sortListOrder: '${jsString(R.string.collections_editor_sort_list_order)}',
-  sortRecentlyAdded: '${jsString(R.string.collections_editor_sort_recently_added)}',
-  sortTitle: '${jsString(R.string.collections_editor_sort_title)}',
-  sortReleased: '${jsString(R.string.collections_editor_sort_released)}',
-  sortVotes: '${jsString(R.string.collections_editor_sort_votes)}',
-  choiceBoth: '${jsString(R.string.collection_editor_choice_both)}',
   show: '${jsString(R.string.web_title_show)}',
   hide: '${jsString(R.string.web_title_hide)}',
   remove: '${jsString(R.string.web_btn_remove)}',
@@ -1378,11 +1365,6 @@ function selectEmoji(ci, fi, catIdx, emojiIdx) {
   renderCollections();
 }
 
-function clearEmoji(ci, fi) {
-  collections[ci].folders[fi].coverEmoji = null;
-  renderCollections();
-}
-
 function filterEmoji(ci, fi, query) {
   var container = document.getElementById('emoji-cells-' + ci + '-' + fi);
   if (!container) return;
@@ -1538,7 +1520,6 @@ function renderCatalogs() {
     var isLast = (i === catalogs.length - 1);
     var toggleClass = catalog.isDisabled ? 'btn btn-toggle disabled' : 'btn btn-toggle';
     var isCollection = catalog.isCollection || false;
-    var typeDisplay = isCollection ? 'Collection' : formatCatalogTitle(catalog.catalogName, catalog.type);
 
     // In follow addons order mode, disable move buttons for non-collection items
     var moveDisabled = followAddonsOrder && !isCollection;
@@ -2143,10 +2124,6 @@ function updateFolderTitleLogoUrl(ci, fi, val) {
   }
 }
 
-function updateFolderCoverEmoji(ci, fi, val) {
-  collections[ci].folders[fi].coverEmoji = val || null;
-}
-
 function updateFolderTileShape(ci, fi, val) {
   collections[ci].folders[fi].tileShape = val;
 }
@@ -2185,12 +2162,6 @@ function updateCollectionFocusGlow(ci, checked) {
 
 function updateFolderHideTitle(ci, fi, checked) {
   collections[ci].folders[fi].hideTitle = checked;
-}
-
-function addCatalogSource(ci, fi) {
-  var sel = document.getElementById('src-sel-' + ci + '-' + fi);
-  if (!sel || !sel.value) return;
-  addCatalogSourceByIndex(ci, fi, sel.value);
 }
 
 function isSameCatalog(a, b) {

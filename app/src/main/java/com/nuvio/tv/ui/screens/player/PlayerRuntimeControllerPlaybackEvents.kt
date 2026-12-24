@@ -965,15 +965,9 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
 
     scope.launch(kotlinx.coroutines.NonCancellable) {
         try {
-            val effectiveContentId = watchProgressRepository.normalizeParentContentId(
-                parentContentId = progress.contentId,
-                videoId = progress.videoId,
-                profileId = profileId
-            )
             // The bar travels on the row, so the repository's own completion check and a later read
             // of the saved row agree with the decision made here.
             val normalizedProgress = progress.copy(
-                contentId = effectiveContentId,
                 completionThresholdOverride = if (asksSourceBar) {
                     watchProgressRepository.sourceCompletionThreshold(contentEndPercent)
                 } else {

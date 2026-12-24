@@ -78,7 +78,6 @@ class AniListCompletedCatalogReconcileTest {
         val repository = mockk<WatchProgressRepository>(relaxed = true) {
             every { getAllEpisodeProgress(any()) } returns flowOf(emptyMap())
             every { observeWatchedMovieIds() } returns MutableStateFlow(emptySet())
-            every { activeProviderOwnsCompletedHistoryProjection() } returns false
             // AniList adds no watched items for what it owns; the local series has one episode of two.
             every { watchedItems } returns MutableStateFlow(
                 listOf(

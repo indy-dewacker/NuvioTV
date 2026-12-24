@@ -3,7 +3,6 @@ package com.nuvio.tv.data.repository
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.tracking.TrackingHistoryWriterRegistry
 import com.nuvio.tv.core.tracking.TrackingProgressProviderRegistry
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.WatchProgressPreferences
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.domain.model.WatchProgress
@@ -13,10 +12,7 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class WatchProgressRepositoryProfileIsolationTest {
@@ -72,36 +68,6 @@ class WatchProgressRepositoryProfileIsolationTest {
         coVerify(exactly = 0) {
             harness.progressPreferences.removeProgress("item", null, null, 2)
         }
-    }
-
-    @Test
-    fun `optimistic watched toggle only applies to the profile that made it`() = runTest {
-        val harness = harness(activeProfileId = 1)
-        every { harness.progressPreferences.allProgress } returns flowOf(emptyList())
-        every { harness.watchedPreferences.allItems } returns flowOf(emptyList())
-
-        harness.repository.applyOptimisticWatchedMovie(setOf("tt0000001"), add = true)
-        assertEquals(setOf("tt0000001"), harness.repository.observeWatchedMovieIds().first())
-
-        harness.activeProfile.value = 2
-        assertEquals(emptySet<String>(), harness.repository.observeWatchedMovieIds().first())
-
-        harness.activeProfile.value = 1
-        assertEquals(setOf("tt0000001"), harness.repository.observeWatchedMovieIds().first())
-    }
-
-    @Test
-    fun `reverting an optimistic toggle after a profile switch clears it`() = runTest {
-        val harness = harness(activeProfileId = 1)
-        every { harness.progressPreferences.allProgress } returns flowOf(emptyList())
-        every { harness.watchedPreferences.allItems } returns flowOf(emptyList())
-
-        harness.repository.applyOptimisticWatchedMovie(setOf("tt0000001"), add = true)
-        harness.activeProfile.value = 2
-        harness.repository.revertOptimisticWatchedMovie(setOf("tt0000001"), add = true)
-
-        harness.activeProfile.value = 1
-        assertEquals(emptySet<String>(), harness.repository.observeWatchedMovieIds().first())
     }
 
     private fun harness(activeProfileId: Int): Harness {

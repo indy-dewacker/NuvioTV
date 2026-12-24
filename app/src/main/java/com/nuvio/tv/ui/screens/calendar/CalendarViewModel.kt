@@ -104,11 +104,7 @@ class CalendarViewModel @Inject constructor(
             blurUnwatchedEpisodes = artwork.blurUnwatchedEpisodes,
             useEpisodeThumbnails = artwork.useEpisodeThumbnails,
             watchedKeys = if (artwork.blurUnwatchedEpisodes) {
-                calendarWatchedKeys(
-                    allDays,
-                    watchProgressRepository.getWatchedShowEpisodes(),
-                    watchProgressRepository.getShowIdSiblings()
-                )
+                calendarWatchedKeys(allDays, watchProgressRepository.getWatchedShowEpisodes())
             } else {
                 emptySet()
             }

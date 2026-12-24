@@ -17,16 +17,13 @@ internal fun aniListPremiereSeries(
     shows: List<AniListAiringShow>,
     progressContentIds: Set<String>,
     progressSeriesIds: Set<String>,
-    watchedEpisodes: Map<String, Set<Pair<Int, Int>>>,
-    siblings: Map<String, Set<String>>
+    watchedEpisodes: Map<String, Set<Pair<Int, Int>>>
 ): List<CalendarSeries> = shows.mapNotNull { show ->
     val onList = show.status == AniListStatus.CURRENT || show.status == AniListStatus.PLANNING
     if (!onList || show.progress > 0 || show.format == "MOVIE") return@mapNotNull null
     val airingAt = show.firstEpisodeAiringAtEpochSec ?: return@mapNotNull null
     val id = show.contentId
-    val watched = id in progressSeriesIds || siblings.validSiblingIds(id).any { sibling ->
-        sibling in progressContentIds || watchedEpisodes[sibling].orEmpty().isNotEmpty()
-    }
+    val watched = id in progressSeriesIds || id in progressContentIds || watchedEpisodes[id].orEmpty().isNotEmpty()
     if (watched) return@mapNotNull null
     // AniList items address an episode as `<id>:<episode>`; the add-on's own id replaces it once known.
     toCalendarSeries(show, listOf(show.calendarEpisode(1, airingAt).copy(videoId = "$id:1")))

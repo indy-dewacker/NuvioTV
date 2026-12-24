@@ -23,7 +23,7 @@ class CatalogMapperTest {
             )
         )
 
-        val item = requireNotNull(response.metas.first()?.toDomainOrNull("series", "https://addon.example"))
+        val item = requireNotNull(response.metas.first()?.toDomainOrNull("series"))
 
         assertEquals("mal:1", item.id)
         assertEquals("Cowboy Bebop", item.name)

@@ -1,16 +1,11 @@
 package com.nuvio.tv.data.local
 
-import android.util.Log
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.nuvio.tv.core.profile.ProfileManager
 import com.google.gson.Gson
 import com.nuvio.tv.domain.model.WatchedItem
-import com.nuvio.tv.domain.model.WatchedMutationKey
-import com.nuvio.tv.domain.model.mutationKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -30,7 +25,6 @@ class WatchedItemsPreferences @Inject constructor(
 ) {
     companion object {
         private const val FEATURE = "watched_items_preferences"
-        private const val TAG = "WatchedItemsPrefs"
     }
 
     private fun store(profileId: Int = profileManager.activeProfileId.value) =
@@ -38,9 +32,6 @@ class WatchedItemsPreferences @Inject constructor(
 
     private val gson = Gson()
     private val watchedItemsKey = stringSetPreferencesKey("watched_items")
-    private val lastSuccessfulPushMsKey = longPreferencesKey("last_successful_watched_push_ms")
-    private val deltaCursorKey = longPreferencesKey("watched_items_delta_cursor")
-    private val deltaInitializedKey = booleanPreferencesKey("watched_items_delta_initialized")
 
     // Decoded items per profile, keyed by their stored JSON. Every collector of observeAllItems
     // decodes the full set on each change; reusing unchanged entries keeps a single write (such as
@@ -67,41 +58,6 @@ class WatchedItemsPreferences @Inject constructor(
         return items
     }
 
-    suspend fun getLastSuccessfulPushMs(profileId: Int = profileManager.activeProfileId.value): Long {
-        val prefs = store(profileId).data.first()
-        return prefs[lastSuccessfulPushMsKey] ?: 0L
-    }
-
-    /**
-     * Advances the stored push point, never lowering it. The comparison happens inside
-     * the edit, so two pushes finishing out of order cannot leave the older one on disk.
-     * Nothing needs to lower it: deleting a profile removes the whole store.
-     */
-    suspend fun advanceLastSuccessfulPushMs(timestampMs: Long, profileId: Int = profileManager.activeProfileId.value) {
-        store(profileId).edit { prefs ->
-            val stored = prefs[lastSuccessfulPushMsKey] ?: 0L
-            prefs[lastSuccessfulPushMsKey] = maxOf(stored, timestampMs)
-        }
-    }
-
-    suspend fun getDeltaCursor(profileId: Int = profileManager.activeProfileId.value): Long {
-        val prefs = store(profileId).data.first()
-        return prefs[deltaCursorKey] ?: 0L
-    }
-
-    suspend fun isDeltaInitialized(profileId: Int = profileManager.activeProfileId.value): Boolean {
-        val prefs = store(profileId).data.first()
-        return prefs[deltaInitializedKey] ?: false
-    }
-
-    suspend fun setDeltaState(cursor: Long, initialized: Boolean = true, profileId: Int = profileManager.activeProfileId.value) {
-        store(profileId).edit { prefs ->
-            prefs[deltaCursorKey] = cursor.coerceAtLeast(0L)
-            prefs[deltaInitializedKey] = initialized
-        }
-        Log.d(TAG, "setDeltaState: profile=$profileId cursor=${cursor.coerceAtLeast(0L)} initialized=$initialized")
-    }
-
     internal val allItems: Flow<List<WatchedItem>> = profileManager.activeProfileId.flatMapLatest { pid ->
         observeAllItems(pid)
     }
@@ -109,7 +65,7 @@ class WatchedItemsPreferences @Inject constructor(
     fun observeAllItems(profileId: Int): Flow<List<WatchedItem>> {
         return store(profileId).data
             .map { preferences -> preferences[watchedItemsKey] ?: emptySet() }
-            // The store also holds push and delta bookkeeping; skip those writes.
+            // Skip writes that leave the stored items unchanged.
             .distinctUntilChanged()
             .map { raw -> decodeItems(profileId, raw) }
             .flowOn(Dispatchers.Default)
@@ -209,109 +165,9 @@ class WatchedItemsPreferences @Inject constructor(
         return decodeItems(profileId, preferences[watchedItemsKey] ?: emptySet())
     }
 
-    suspend fun mergeRemoteItems(remoteItems: List<WatchedItem>, profileId: Int = profileManager.activeProfileId.value) {
-        store(profileId).edit { preferences ->
-            val current = preferences[watchedItemsKey] ?: emptySet()
-            val localItems = decodeItems(profileId, current)
-            val localKeys = localItems.map { Triple(it.contentId, it.season, it.episode) }.toSet()
-
-            val newItems = remoteItems.filter { remote ->
-                Triple(remote.contentId, remote.season, remote.episode) !in localKeys
-            }
-
-            if (newItems.isNotEmpty()) {
-                preferences[watchedItemsKey] = current + newItems.map { gson.toJson(it) }.toSet()
-            }
-        }
-    }
-
-    suspend fun applyRemoteChanges(
-        upserts: List<WatchedItem>,
-        deletes: List<Triple<String, Int?, Int?>>,
-        pendingUpsertKeys: Set<WatchedMutationKey> = emptySet(),
-        pendingDeleteKeys: Set<WatchedMutationKey> = emptySet(),
-        profileId: Int = profileManager.activeProfileId.value
-    ) {
-        if (upserts.isEmpty() && deletes.isEmpty()) {
-            Log.d(TAG, "applyRemoteChanges: no changes for profile $profileId")
-            return
-        }
-        var beforeCount = 0
-        var afterCount = 0
-        store(profileId).edit { preferences ->
-            val current = preferences[watchedItemsKey] ?: emptySet()
-            beforeCount = current.size
-            val itemsByKey = linkedMapOf<Triple<String, Int?, Int?>, WatchedItem>()
-            decodeItems(profileId, current).forEach { item ->
-                itemsByKey[Triple(item.contentId, item.season, item.episode)] = item
-            }
-            deletes.forEach { (contentId, season, episode) ->
-                val mutationKey = WatchedMutationKey(contentId, season, episode)
-                if (mutationKey !in pendingUpsertKeys) {
-                    itemsByKey.remove(Triple(contentId, season, episode))
-                }
-            }
-            upserts.forEach { item ->
-                val mutationKey = item.mutationKey()
-                when {
-                    mutationKey in pendingDeleteKeys -> itemsByKey.remove(
-                        Triple(item.contentId, item.season, item.episode)
-                    )
-                    mutationKey !in pendingUpsertKeys -> itemsByKey[
-                        Triple(item.contentId, item.season, item.episode)
-                    ] = item
-                }
-            }
-            preferences[watchedItemsKey] = itemsByKey.values
-                .map { gson.toJson(it) }
-                .toSet()
-            afterCount = itemsByKey.size
-        }
-        Log.d(TAG, "applyRemoteChanges: profile=$profileId before=$beforeCount after=$afterCount upserts=${upserts.size} deletes=${deletes.size}")
-    }
-
-    suspend fun replaceWithRemoteItems(
-        remoteItems: List<WatchedItem>,
-        pendingUpsertKeys: Set<WatchedMutationKey> = emptySet(),
-        pendingDeleteKeys: Set<WatchedMutationKey> = emptySet(),
-        lastSuccessfulPushMs: Long? = null,
-        profileId: Int = profileManager.activeProfileId.value
-    ): Boolean {
-        var preservedLocalItems = false
-        store(profileId).edit { preferences ->
-            val current = preferences[watchedItemsKey] ?: emptySet()
-            Log.d(TAG, "replaceWithRemoteItems: profile=$profileId current=${current.size} remote=${remoteItems.size}")
-            val deduped = linkedMapOf<Triple<String, Int?, Int?>, WatchedItem>()
-            remoteItems.filterNot { it.mutationKey() in pendingDeleteKeys }.forEach { item ->
-                deduped[Triple(item.contentId, item.season, item.episode)] = item
-            }
-            val localItems = decodeItems(profileId, current)
-            localItems.forEach { localItem ->
-                val mutationKey = localItem.mutationKey()
-                val itemKey = Triple(localItem.contentId, localItem.season, localItem.episode)
-                val preservePendingUpsert = mutationKey in pendingUpsertKeys
-                val preserveAfterPush = mutationKey !in pendingDeleteKeys &&
-                    itemKey !in deduped &&
-                    lastSuccessfulPushMs != null &&
-                    localItem.watchedAt > lastSuccessfulPushMs
-                if (preservePendingUpsert || preserveAfterPush) {
-                    deduped[itemKey] = localItem
-                    preservedLocalItems = true
-                }
-            }
-            preferences[watchedItemsKey] = deduped.values
-                .map { gson.toJson(it) }
-                .toSet()
-            Log.d(TAG, "replaceWithRemoteItems: profile=$profileId stored=${deduped.size} preservedLocal=$preservedLocalItems")
-        }
-        return preservedLocalItems
-    }
-
     suspend fun clearAll(profileId: Int = profileManager.activeProfileId.value) {
         store(profileId).edit { preferences ->
             preferences.remove(watchedItemsKey)
-            preferences.remove(deltaCursorKey)
-            preferences.remove(deltaInitializedKey)
         }
         decodeCaches.remove(profileId)
     }

@@ -224,9 +224,7 @@ internal fun PlayerRuntimeController.loadSourceStreams(forceRefresh: Boolean) {
             videoId = vid,
             season = seasonArg,
             episode = episodeArg,
-            forceRefresh = forceRefresh,
-            priorityBingeGroup = currentStreamBingeGroup,
-            contentId = contentId
+            forceRefresh = forceRefresh
         ).collect { result ->
             when (result) {
                 is NetworkResult.Success -> {
@@ -1005,9 +1003,7 @@ internal fun PlayerRuntimeController.loadStreamsForEpisode(
             videoId = video.id,
             season = video.season,
             episode = video.episode,
-            forceRefresh = forceRefresh,
-            priorityBingeGroup = currentStreamBingeGroup,
-            contentId = contentId
+            forceRefresh = forceRefresh
         ).collect { result ->
             when (result) {
                 is NetworkResult.Success -> {
@@ -1350,9 +1346,7 @@ internal fun PlayerRuntimeController.preloadNextEpisodeSources() {
             type = type,
             videoId = nextVideo.id,
             season = nextVideo.season,
-            episode = nextVideo.episode,
-            priorityBingeGroup = currentStreamBingeGroup,
-            contentId = contentId
+            episode = nextVideo.episode
         ).collect { /* results cached by StreamSearchSessionCache */ }
     }
 }
@@ -1550,9 +1544,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                     type = type,
                     videoId = nextVideo.id,
                     season = nextVideo.season,
-                    episode = nextVideo.episode,
-                    priorityBingeGroup = currentStreamBingeGroup,
-                    contentId = contentId
+                    episode = nextVideo.episode
                 ).collect { result ->
                     when (result) {
                         is NetworkResult.Success -> {

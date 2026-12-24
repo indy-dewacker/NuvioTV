@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">Confirmez les modifications sur votre TV pour les appliquer.</string>
     <string name="web_status_changes_applied">Modifications appliquées.</string>
     <string name="web_status_msg_addon_updated">La configuration de vos addons a été mise à jour sur la TV.</string>
-    <string name="web_status_msg_repo_updated">La configuration de vos dépôts a été mise à jour sur la TV.</string>
     <string name="web_status_changes_rejected">Modifications refusées.</string>
     <string name="web_status_msg_changes_rejected">Les modifications ont été refusées sur la TV. Votre liste a été rétablie.</string>
     <string name="web_status_error">Un problème est survenu.</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">Délai dépassé.</string>
     <string name="web_status_msg_timeout">Aucune réponse de la TV. Veuillez réessayer.</string>
     <string name="web_status_msg_connection_lost">Le serveur de la TV n’est plus joignable. Les modifications ont peut-être été appliquées.</string>
-    <string name="web_manage_repos_title">Gérer les dépôts</string>
-    <string name="web_manage_repos_subtitle">Gérer vos dépôts.</string>
-    <string name="web_add_repo_url">Ajouter un dépôt par URL</string>
-    <string name="web_installed">Installé</string>
-    <string name="web_no_repos">Aucun dépôt installé.</string>
-    <string name="web_error_repo_exists">Ce dépôt figure déjà dans la liste.</string>
     <string name="web_manage_collections_title">Gérer les collections</string>
     <string name="web_manage_collections_subtitle">Créer et gérer vos collections personnalisées.</string>
     <string name="web_status_msg_collections_updated">Vos collections ont été mises à jour sur la TV.</string>
@@ -1441,8 +1434,6 @@
         <item quantity="one">%d épisode</item>
         <item quantity="other">%d épisodes</item>
     </plurals>
-    <string name="library_filter_type">Type</string>
-    <string name="library_filter_sort">Tri</string>
     <string name="library_filter_watched">Vus</string>
     <string name="library_watched_filter_unwatched">Non vus</string>
     <string name="genre_action">Action</string>
@@ -1732,12 +1723,6 @@
     <string name="collections_editor_catalog_missing">Catalogue indisponible</string>
     <string name="collections_editor_add_source">Ajouter la source</string>
     <string name="collections_editor_save_source">Enregistrer la source</string>
-    <string name="collections_editor_sort_original">Original</string>
-    <string name="collections_editor_sort_list_order">Ordre de la liste</string>
-    <string name="collections_editor_sort_recently_added">Ajoutés récemment</string>
-    <string name="collections_editor_sort_title">Titre</string>
-    <string name="collections_editor_sort_released">Date de sortie</string>
-    <string name="collections_editor_sort_votes">Votes</string>
     <string name="collections_editor_direction_asc_short">Asc.</string>
     <string name="collections_editor_direction_desc_short">Desc.</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1780,7 +1765,6 @@
     <string name="collections_tab_all">Tout</string>
     <string name="collections_tab_combined">Combiné</string>
     <string name="collection_editor_remove_cd">Retirer</string>
-    <string name="collection_editor_choice_both">Les deux</string>
     <string name="collection_editor_folder_count_one">%1$d élément</string>
     <string name="collection_editor_folder_count_other">%1$d éléments</string>
     <string name="collections_editor_delete_folder_title">Supprimer le dossier&#160;?</string>

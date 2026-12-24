@@ -29,7 +29,6 @@
     <string name="web_status_msg_waiting_tv">Değişiklikleri uygulamak için lütfen TV\'nizden onaylayın.</string>
     <string name="web_status_changes_applied">Değişiklikler Uygulandı</string>
     <string name="web_status_msg_addon_updated">Eklenti yapılandırmanız TV\'de güncellendi.</string>
-    <string name="web_status_msg_repo_updated">Uzantı deposu yapılandırmanız TV\'de güncellendi.</string>
     <string name="web_status_changes_rejected">Değişiklikler Reddedildi</string>
     <string name="web_status_msg_changes_rejected">Değişiklikler TV\'de reddedildi. Listeniz eski haline döndürüldü.</string>
     <string name="web_status_error">Bir Şeyler Ters Gitti</string>
@@ -38,12 +37,6 @@
     <string name="web_status_timeout">Zaman Aşımı</string>
     <string name="web_status_msg_timeout">TV\'den yanıt alınamadı. Lütfen tekrar deneyin.</string>
     <string name="web_status_msg_connection_lost">TV sunucusuna artık ulaşılamıyor. Değişiklikler uygulanmış olabilir.</string>
-    <string name="web_manage_repos_title">Uzantı Depolarını Yönet</string>
-    <string name="web_manage_repos_subtitle">Uzantı depolarınızı yönetin</string>
-    <string name="web_add_repo_url">URL ile uzantı deposu ekle</string>
-    <string name="web_installed">Yüklü</string>
-    <string name="web_no_repos">Yüklü uzantı deposu yok</string>
-    <string name="web_error_repo_exists">Bu uzantı deposu zaten listede var</string>
     <string name="web_manage_collections_title">Koleksiyonları Yönet</string>
     <string name="web_manage_collections_subtitle">Özel koleksiyonlarınızı oluşturun ve düzenleyin</string>
     <string name="web_status_msg_collections_updated">Koleksiyonlarınız TV\'de güncellendi.</string>
@@ -1395,8 +1388,6 @@
     <string name="search_voice_unavailable">Bu cihazda sesli arama kullanılamıyor.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_filter_type">Tür</string>
-    <string name="library_filter_sort">Sırala</string>
     <string name="library_filter_watched">İzleme Durumu</string>
     <string name="library_watched_filter_unwatched">İzlenmedi</string>
     <!-- Genre names (from TMDB movie + TV) -->
@@ -1861,12 +1852,6 @@
     <string name="collections_editor_catalog_missing">Katalog kullanılamıyor</string>
     <string name="collections_editor_add_source">Kaynak Ekle</string>
     <string name="collections_editor_save_source">Kaynağı Kaydet</string>
-    <string name="collections_editor_sort_original">Orijinal</string>
-    <string name="collections_editor_sort_list_order">Liste Sırası</string>
-    <string name="collections_editor_sort_recently_added">Son Eklenenler</string>
-    <string name="collections_editor_sort_title">Başlık</string>
-    <string name="collections_editor_sort_released">Yayınlanma</string>
-    <string name="collections_editor_sort_votes">Oy</string>
     <string name="collections_editor_direction_asc_short">Artan</string>
     <string name="collections_editor_direction_desc_short">Azalan</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1909,7 +1894,6 @@
     <string name="collections_tab_all">Tümü</string>
     <string name="collections_tab_combined">Birleşik</string>
     <string name="collection_editor_remove_cd">Kaldır</string>
-    <string name="collection_editor_choice_both">İkisi de</string>
     <string name="collection_editor_folder_count_one">%1$d öğe</string>
     <string name="collection_editor_folder_count_other">%1$d öğe</string>
     <string name="folder_detail_not_found">Klasör bulunamadı</string>

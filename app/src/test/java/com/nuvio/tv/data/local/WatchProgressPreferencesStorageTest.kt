@@ -39,22 +39,6 @@ class WatchProgressPreferencesStorageTest {
     }
 
     @Test
-    fun `a srv1 row is removed like any other row when the remote omits it`() = runTest {
-        val harness = harness(
-            mapOf(
-                "srv1:abc:1" to progress("srv1:abc:1", lastWatched = 1L),
-                "tt1234567" to progress("tt1234567", lastWatched = 1L)
-            )
-        )
-
-        harness.preferences.mergeRemoteEntries(
-            remoteEntries = mapOf("tt1234567" to progress("tt1234567", lastWatched = 2L))
-        )
-
-        assertEquals(setOf("tt1234567"), harness.preferences.getAllRawEntries().keys)
-    }
-
-    @Test
     fun `first save writes only the recent store`() = runTest {
         val harness = harness(emptyMap())
         harness.preferences.getAllRawEntries()
@@ -200,16 +184,13 @@ class WatchProgressPreferencesStorageTest {
     }
 
     @Test
-    fun `remote merge rebalances new entries across both buckets`() = runTest {
+    fun `a new item rebalances across both buckets`() = runTest {
         val harness = harness(legacyEntries())
         harness.preferences.getAllRawEntries()
         harness.resetUpdateCounts()
         val remote = progress("remote", lastWatched = 2_000L)
 
-        harness.preferences.mergeRemoteEntries(
-            remoteEntries = mapOf("remote" to remote),
-            removeMissingRemoteEntries = false
-        )
+        harness.preferences.saveProgressBatch(listOf(remote))
 
         val result = harness.preferences.getAllRawEntries()
         assertEquals(251, result.size)
@@ -219,93 +200,6 @@ class WatchProgressPreferencesStorageTest {
         assertEquals(51, harness.archive.keys().size)
         assertEquals(1, harness.recent.updateCount)
         assertEquals(1, harness.archive.updateCount)
-    }
-
-    @Test
-    fun `remote delta deletes archived entries and promotes new progress`() = runTest {
-        val harness = harness(legacyEntries())
-        harness.preferences.getAllRawEntries()
-        harness.resetUpdateCounts()
-        val remote = progress("remote", lastWatched = 2_000L)
-
-        harness.preferences.applyRemoteChanges(
-            upserts = mapOf("remote" to remote),
-            deletes = listOf("item0")
-        )
-
-        val result = harness.preferences.getAllRawEntries()
-        assertEquals(250, result.size)
-        assertFalse("item0" in result)
-        assertEquals(remote, result["remote"])
-        assertTrue("remote" in harness.recent.keys())
-        assertEquals(WATCH_PROGRESS_RECENT_LIMIT, harness.recent.keys().size)
-    }
-
-    @Test
-    fun `empty remote replacement clears non-pending local progress`() = runTest {
-        val harness = harness(legacyEntries())
-        harness.preferences.getAllRawEntries()
-        harness.resetUpdateCounts()
-
-        harness.preferences.replaceWithRemoteEntries(emptyMap())
-
-        assertTrue(harness.preferences.getAllRawEntries().isEmpty())
-    }
-
-    @Test
-    fun `pending progress upsert survives an empty snapshot`() = runTest {
-        val harness = harness(mapOf("item" to progress("item", 100L)))
-        harness.preferences.getAllRawEntries()
-
-        val preserved = harness.preferences.replaceWithRemoteEntries(
-            remoteEntries = emptyMap(),
-            pendingUpsertKeys = setOf("item")
-        )
-
-        assertTrue(preserved)
-        assertEquals(setOf("item"), harness.preferences.getAllRawEntries().keys)
-    }
-
-    @Test
-    fun `pending progress delete suppresses a snapshot upsert`() = runTest {
-        val harness = harness(emptyMap())
-        val remote = progress("item", 100L)
-
-        harness.preferences.replaceWithRemoteEntries(
-            remoteEntries = mapOf("item" to remote),
-            pendingDeleteKeys = setOf("item")
-        )
-
-        assertTrue(harness.preferences.getAllRawEntries().isEmpty())
-    }
-
-    @Test
-    fun `remote delta delete cannot remove a pending progress upsert`() = runTest {
-        val local = progress("item", 100L)
-        val harness = harness(mapOf("item" to local))
-        harness.preferences.getAllRawEntries()
-
-        val preserved = harness.preferences.applyRemoteChanges(
-            upserts = emptyMap(),
-            deletes = listOf("item"),
-            pendingUpsertKeys = setOf("item")
-        )
-
-        assertTrue(preserved)
-        assertEquals(local, harness.preferences.getAllRawEntries()["item"])
-    }
-
-    @Test
-    fun `remote delta upsert cannot restore a pending progress delete`() = runTest {
-        val harness = harness(emptyMap())
-
-        harness.preferences.applyRemoteChanges(
-            upserts = mapOf("item" to progress("item", 100L)),
-            deletes = emptyList(),
-            pendingDeleteKeys = setOf("item")
-        )
-
-        assertTrue(harness.preferences.getAllRawEntries().isEmpty())
     }
 
     @Test
@@ -360,49 +254,6 @@ class WatchProgressPreferencesStorageTest {
 
         assertEquals(250, result.size)
         assertEquals(5_000L, result.first { it.contentId == "item0" }.position)
-    }
-
-    // A pull deletes local entries the remote does not return, so the sync point decides
-    // what counts as "already pushed". These pin that boundary, because a sync point taken
-    // later than the data it describes silently deletes everything saved in between.
-
-    @Test
-    fun `progress saved after the sync point survives a pull that omits it`() = runTest {
-        val harness = harness(emptyMap())
-        harness.preferences.saveProgress(progress("unsynced", lastWatched = 200L))
-
-        harness.preferences.mergeRemoteEntries(
-            remoteEntries = mapOf("remote" to progress("remote", lastWatched = 50L)),
-            lastSuccessfulPushMs = 100L
-        )
-
-        assertTrue(harness.preferences.getAllRawEntries().containsKey("unsynced"))
-    }
-
-    @Test
-    fun `progress older than the sync point is dropped when the remote omits it`() = runTest {
-        val harness = harness(emptyMap())
-        harness.preferences.saveProgress(progress("synced", lastWatched = 50L))
-
-        harness.preferences.mergeRemoteEntries(
-            remoteEntries = mapOf("remote" to progress("remote", lastWatched = 50L)),
-            lastSuccessfulPushMs = 100L
-        )
-
-        assertFalse(harness.preferences.getAllRawEntries().containsKey("synced"))
-    }
-
-    @Test
-    fun `an entry saved exactly at the sync point counts as pushed`() = runTest {
-        val harness = harness(emptyMap())
-        harness.preferences.saveProgress(progress("boundary", lastWatched = 100L))
-
-        harness.preferences.mergeRemoteEntries(
-            remoteEntries = mapOf("remote" to progress("remote", lastWatched = 50L)),
-            lastSuccessfulPushMs = 100L
-        )
-
-        assertFalse(harness.preferences.getAllRawEntries().containsKey("boundary"))
     }
 
     private fun harness(entries: Map<String, WatchProgress>): Harness {

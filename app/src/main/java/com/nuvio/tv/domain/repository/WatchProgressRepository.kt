@@ -54,28 +54,15 @@ interface WatchProgressRepository {
     ): Flow<Map<Pair<Int, Int>, WatchProgress>> = getAllEpisodeProgress(contentId)
 
     /**
-     * Get the aired episode order for a series when available from the current progress backend.
-     */
-    fun getAiredEpisodeOrder(contentId: String): Flow<List<Pair<Int, Int>>>
-
-    /**
      * Get completed series episode seeds suitable for building a lightweight "Next Up".
      */
     fun observeNextUpSeeds(): Flow<List<WatchProgress>>
-
-    /**
-     * Emits true when the remote progress source has completed its initial load.
-     */
-    fun observeRemoteProgressLoaded(): Flow<Boolean>
 
     /**
      * Emits immediate optimistic updates that should patch Continue Watching
      * without waiting for the regular progress flows to settle.
      */
     fun observeOptimisticContinueWatchingUpdates(): Flow<WatchProgress>
-
-    suspend fun prepareNextUpSeed(progress: WatchProgress): WatchProgress
-
 
     /**
      * Returns whether the item is marked as watched/completed.
@@ -86,29 +73,10 @@ interface WatchProgressRepository {
     fun observeWatchedMovieIds(): Flow<Set<String>>
 
     /**
-     * Apply an optimistic addition or removal to the watched movie IDs set.
-     * Used for immediate badge feedback before the backend confirms the change.
-     * Pass [add] = true to mark as watched, false to unmark.
-     * The [ids] should include all ID variants for the content (e.g. "tmdb:123", "tt1234567").
-     */
-    fun applyOptimisticWatchedMovie(ids: Set<String>, add: Boolean) {}
-
-    /**
-     * Revert a previous optimistic update (e.g. on failure).
-     */
-    fun revertOptimisticWatchedMovie(ids: Set<String>, add: Boolean) {}
-
-    /**
      * Returns per-show watched episodes from the active source.
      * Empty map when no data is available.
      */
     suspend fun getWatchedShowEpisodes(): Map<String, Set<Pair<Int, Int>>>
-
-    /**
-     * Returns sibling ID mapping: each content ID maps to its alternate IDs
-     * from the same show (e.g. IMDB ↔ TMDB). Empty map when no source provides sibling ids.
-     */
-    suspend fun getShowIdSiblings(): Map<String, Set<String>>
 
     /**
      * The series among [contentIds] that AniList reports completed as a whole (a COMPLETED entry)
@@ -183,23 +151,7 @@ interface WatchProgressRepository {
      */
     suspend fun clearAll()
 
-    /**
-     * Returns true if the show is dropped/hidden from progress on the active source.
-     */
-    fun isDroppedShow(contentId: String): Boolean
-
-    fun hasActiveTrackingProgressProvider(): Boolean
-    fun activeProviderOwnsCompletedHistoryProjection(): Boolean
-    fun activeProviderContinueWatchingCutoffEpochMs(daysCap: Int, nowEpochMs: Long): Long?
     fun shouldUseAsNextUpSeed(progress: WatchProgress, nowEpochMs: Long): Boolean
-    suspend fun normalizeParentContentId(parentContentId: String, videoId: String?): String
-
-    suspend fun normalizeParentContentId(
-        parentContentId: String,
-        videoId: String?,
-        profileId: Int
-    ): String = normalizeParentContentId(parentContentId, videoId)
-
     /**
      * The completion threshold a progress row past the app's own bar carries, as the fraction
      * [WatchProgress] reads, when the progress source counts a watch only from a higher point.

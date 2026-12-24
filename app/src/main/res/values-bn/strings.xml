@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">পরিবর্তনগুলো অ্যাপ্লাই করতে অনুগ্রহ করে আপনার টিভিতে কনফার্ম করুন।</string>
     <string name="web_status_changes_applied">পরিবর্তনগুলো অ্যাপ্লাই করা হয়েছে</string>
     <string name="web_status_msg_addon_updated">টিভিতে আপনার অ্যাডন কনফিগারেশন আপডেট করা হয়েছে।</string>
-    <string name="web_status_msg_repo_updated">টিভিতে আপনার রিপোজিটরি কনফিগারেশন আপডেট করা হয়েছে।</string>
     <string name="web_status_changes_rejected">পরিবর্তনগুলো বাতিল করা হয়েছে</string>
     <string name="web_status_msg_changes_rejected">টিভিতে পরিবর্তনগুলো বাতিল করা হয়েছে। আপনার তালিকা আগের অবস্থায় ফিরিয়ে নেওয়া হয়েছে।</string>
     <string name="web_status_error">কিছু একটা ভুল হয়েছে</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">সময় শেষ</string>
     <string name="web_status_msg_timeout">টিভি থেকে কোনো সাড়া পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
     <string name="web_status_msg_connection_lost">টিভি সার্ভারে আর পৌঁছানো যাচ্ছে না। পরিবর্তনগুলো হয়তো অ্যাপ্লাই করা হয়েছে।</string>
-    <string name="web_manage_repos_title">রিপোজিটরি ম্যানেজ করুন</string>
-    <string name="web_manage_repos_subtitle">আপনার রিপোজিটরি ম্যানেজ করুন</string>
-    <string name="web_add_repo_url">URL দিয়ে রিপোজিটরি যোগ করুন</string>
-    <string name="web_installed">ইনস্টল করা হয়েছে</string>
-    <string name="web_no_repos">কোনো রিপোজিটরি ইনস্টল করা নেই</string>
-    <string name="web_error_repo_exists">এই রিপোজিটরি আগে থেকেই তালিকায় আছে</string>
     <string name="web_manage_collections_title">কালেকশন ম্যানেজ করুন</string>
     <string name="web_manage_collections_subtitle">আপনার কাস্টম কালেকশন তৈরি এবং ম্যানেজ করুন</string>
     <string name="web_status_msg_collections_updated">টিভিতে আপনার কালেকশন আপডেট করা হয়েছে।</string>
@@ -1171,8 +1164,6 @@
     <string name="search_no_results_title">কোনো ফলাফল নেই</string>
     <string name="search_no_results_subtitle">ভিন্ন কীওয়ার্ড দিয়ে সার্চ করার চেষ্টা করুন</string>
     <string name="search_error_no_catalogs">ইনস্টল করা অ্যাডনগুলোতে কোনো সার্চযোগ্য ক্যাটালগ পাওয়া যায়নি</string>
-    <string name="library_filter_type">প্রকার</string>
-    <string name="library_filter_sort">সাজান</string>
     <string name="library_filter_watched">দেখেছি</string>
     <string name="library_watched_filter_unwatched">অদেখা</string>
     <string name="genre_action">অ্যাকশন</string>
@@ -1386,12 +1377,6 @@
     <string name="collections_editor_catalog_missing">ক্যাটালগ পাওয়া যাচ্ছে না</string>
     <string name="collections_editor_add_source">সোর্স যোগ করুন</string>
     <string name="collections_editor_save_source">সোর্স সেভ করুন</string>
-    <string name="collections_editor_sort_original">অরিজিনাল</string>
-    <string name="collections_editor_sort_list_order">তালিকা ক্রম</string>
-    <string name="collections_editor_sort_recently_added">সম্প্রতি যোগ করা হয়েছে</string>
-    <string name="collections_editor_sort_title">শিরোনাম</string>
-    <string name="collections_editor_sort_released">মুক্তিপ্রাপ্ত</string>
-    <string name="collections_editor_sort_votes">ভোট</string>
     <string name="collections_editor_direction_asc_short">Asc</string>
     <string name="collections_editor_direction_desc_short">Desc</string>
     <string name="collections_editor_url_short_placeholder">https://…</string>
@@ -1434,7 +1419,6 @@
     <string name="collections_tab_all">সব</string>
     <string name="collections_tab_combined">কম্বাইন্ড</string>
     <string name="collection_editor_remove_cd">সরান</string>
-    <string name="collection_editor_choice_both">উভয়</string>
     <string name="collection_editor_folder_count_one">%1$d আইটেম</string>
     <string name="collection_editor_folder_count_other">%1$dটি আইটেম</string>
     <string name="collections_editor_delete_folder_title">ফোল্ডার ডিলিট করবেন?</string>

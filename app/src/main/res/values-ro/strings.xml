@@ -29,7 +29,6 @@
     <string name="web_status_msg_waiting_tv">Confirmă modificările pe TV pentru a le aplica.</string>
     <string name="web_status_changes_applied">Modificări aplicate</string>
     <string name="web_status_msg_addon_updated">Configurația addon-urilor a fost actualizată pe TV.</string>
-    <string name="web_status_msg_repo_updated">Configurația repository-urilor a fost actualizată pe TV.</string>
     <string name="web_status_changes_rejected">Modificări respinse</string>
     <string name="web_status_msg_changes_rejected">Modificările au fost refuzate pe TV. Lista a fost readusă la starea anterioară.</string>
     <string name="web_status_error">Ceva nu a mers bine</string>
@@ -38,12 +37,6 @@
     <string name="web_status_timeout">Timp expirat</string>
     <string name="web_status_msg_timeout">Niciun răspuns de la TV. Încearcă din nou.</string>
     <string name="web_status_msg_connection_lost">Serverul TV nu mai poate fi accesat. Este posibil ca modificările să fi fost aplicate.</string>
-    <string name="web_manage_repos_title">Gestionează repository-urile</string>
-    <string name="web_manage_repos_subtitle">Gestionează repository-urile tale</string>
-    <string name="web_add_repo_url">Adaugă repository prin URL</string>
-    <string name="web_installed">Instalat</string>
-    <string name="web_no_repos">Niciun repository instalat</string>
-    <string name="web_error_repo_exists">Acest repository este deja în listă</string>
     <string name="web_manage_collections_title">Gestionează colecțiile</string>
     <string name="web_manage_collections_subtitle">Creează și gestionează colecțiile tale personalizate</string>
     <string name="web_status_msg_collections_updated">Colecțiile tale au fost actualizate pe TV.</string>
@@ -1388,8 +1381,6 @@
     <string name="search_no_results_subtitle">Încearcă să cauți cu alte cuvinte cheie</string>
     <string name="search_error_no_catalogs">Nu s-au găsit cataloage în care se poate căuta în addon-urile instalate</string>
 
-    <string name="library_filter_type">Tip</string>
-    <string name="library_filter_sort">Sortare</string>
     <string name="library_filter_watched">Vizionat</string>
     <string name="library_watched_filter_unwatched">Nevizionate</string>
     <string name="genre_action">Acțiune</string>
@@ -1678,12 +1669,6 @@
     <string name="collections_editor_catalog_missing">Catalog indisponibil</string>
     <string name="collections_editor_add_source">Adaugă sursă</string>
     <string name="collections_editor_save_source">Salvează sursa</string>
-    <string name="collections_editor_sort_original">Original</string>
-    <string name="collections_editor_sort_list_order">Ordinea listei</string>
-    <string name="collections_editor_sort_recently_added">Adăugate recent</string>
-    <string name="collections_editor_sort_title">Titlu</string>
-    <string name="collections_editor_sort_released">Data lansării</string>
-    <string name="collections_editor_sort_votes">Voturi</string>
     <string name="collections_editor_direction_asc_short">Cresc.</string>
     <string name="collections_editor_direction_desc_short">Desc.</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1726,7 +1711,6 @@
     <string name="collections_tab_all">Toate</string>
     <string name="collections_tab_combined">Combinate</string>
     <string name="collection_editor_remove_cd">Elimină</string>
-    <string name="collection_editor_choice_both">Ambele</string>
     <string name="collection_editor_folder_count_one">%1$d element</string>
     <string name="collection_editor_folder_count_other">%1$d elemente</string>
     <string name="collections_editor_delete_folder_title">Ștergi folderul?</string>

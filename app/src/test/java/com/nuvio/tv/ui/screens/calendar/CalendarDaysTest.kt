@@ -235,7 +235,7 @@ class CalendarDaysTest {
     }
 
     @Test
-    fun `watched episodes are found through sibling ids`() {
+    fun `watched episodes are matched per series`() {
         val days = buildCalendarDays(
             series = listOf(
                 series("tt1", "Show", episode(1, "2026-11-25T18:00:00Z"), episode(2, "2026-11-26T18:00:00Z")),
@@ -250,12 +250,11 @@ class CalendarDaysTest {
 
         val watched = calendarWatchedKeys(
             days,
-            watchedEpisodes = mapOf("tt1" to setOf(1 to 1), "tt9" to setOf(1 to 3)),
-            siblings = mapOf("kitsu:9" to setOf("tt9"))
+            watchedEpisodes = mapOf("tt1" to setOf(1 to 1), "kitsu:9" to setOf(1 to 3))
         )
 
         assertEquals(setOf("tt1|tt1:1:1", "kitsu:9|tt1:1:3"), watched)
-        assertTrue(calendarWatchedKeys(days, emptyMap(), emptyMap()).isEmpty())
+        assertTrue(calendarWatchedKeys(days, emptyMap()).isEmpty())
     }
 
     private fun episode(number: Int, released: String) =

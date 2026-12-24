@@ -1320,13 +1320,6 @@ class PlayerSettingsDataStore @Inject constructor(
         prefs[useLibassKey] ?: true
     }
 
-    val libassRenderType: Flow<LibassRenderType> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.onStart { migrateProfile(pid) }
-    }.map { prefs ->
-        prefs[libassRenderTypeKey]?.let {
-            try { LibassRenderType.valueOf(it) } catch (e: Exception) { LibassRenderType.OVERLAY_OPEN_GL }
-        } ?: LibassRenderType.OVERLAY_OPEN_GL
-    }
     val lastPlaybackDiagnostics: Flow<LastPlaybackDiagnostics> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, DIAGNOSTICS_FEATURE).data
             .catch { e ->
@@ -1555,12 +1548,6 @@ class PlayerSettingsDataStore @Inject constructor(
         store().edit { prefs ->
             prefs[resolutionMatchingEnabledKey] = enabled
         }
-    }
-
-    suspend fun setFrameRateMatching(enabled: Boolean) {
-        setFrameRateMatchingMode(
-            if (enabled) FrameRateMatchingMode.START_STOP else FrameRateMatchingMode.OFF
-        )
     }
 
     suspend fun setStreamAutoPlayMode(mode: StreamAutoPlayMode) {
@@ -2222,13 +2209,6 @@ class PlayerSettingsDataStore @Inject constructor(
     }
 
     // Nuvio ExoPlayer Performance Mode
-
-    val nuvioPerformanceModeEnabled: Flow<Boolean> = profileManager.activeProfileId.flatMapLatest { pid ->
-        factory.get(pid, FEATURE).data.map { prefs ->
-            (prefs[nuvioPerformanceModeEnabledKey] ?: PlayerSettings.DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED) &&
-                    android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O
-        }
-    }
 
     suspend fun setNuvioPerformanceModeEnabled(enabled: Boolean) {
         val actualEnabled = enabled && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O

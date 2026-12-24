@@ -1018,8 +1018,6 @@
         <item quantity="one">%d avsnitt</item>
         <item quantity="other">%d avsnitt</item>
     </plurals>
-    <string name="library_filter_type">Typ</string>
-    <string name="library_filter_sort">Sortera</string>
     <string name="library_filter_watched">Sett</string>
     <string name="library_watched_filter_unwatched">Osedda</string>
     <!-- Genre names -->
@@ -1574,7 +1572,6 @@
     <string name="web_status_msg_waiting_tv">Bekräfta ändringarna på din TV för att tillämpa dem.</string>
     <string name="web_status_changes_applied">Ändringar tillämpade</string>
     <string name="web_status_msg_addon_updated">Din tilläggskonfiguration har uppdaterats på TV:n.</string>
-    <string name="web_status_msg_repo_updated">Inställningarna för kodförråden har uppdaterats på tv:n.</string>
     <string name="web_status_changes_rejected">Ändringar avvisade</string>
     <string name="web_status_msg_changes_rejected">Ändringarna avvisades på TV:n. Din lista har återställts.</string>
     <string name="web_status_error">Något gick fel</string>
@@ -1583,12 +1580,6 @@
     <string name="web_status_timeout">Tidsgräns nådd</string>
     <string name="web_status_msg_timeout">Inget svar från TV:n. Försök igen.</string>
     <string name="web_status_msg_connection_lost">TV-servern är inte längre tillgänglig. Ändringarna kan ha tillämpats.</string>
-    <string name="web_manage_repos_title">Hantera kodförråd</string>
-    <string name="web_manage_repos_subtitle">Hantera dina kodförråd</string>
-    <string name="web_add_repo_url">Lägg till ett kodförråd via webbadress</string>
-    <string name="web_installed">Installerat</string>
-    <string name="web_no_repos">Inga kodförråd installerade</string>
-    <string name="web_error_repo_exists">Det här kodförrådet finns redan i listan</string>
     <string name="web_manage_collections_title">Hantera samlingar</string>
     <string name="web_manage_collections_subtitle">Skapa och hantera dina anpassade samlingar</string>
     <string name="web_status_msg_collections_updated">Dina samlingar har uppdaterats på TV:n.</string>
@@ -2023,12 +2014,6 @@
     <string name="collections_editor_catalog_missing">Katalogen är inte tillgänglig</string>
     <string name="collections_editor_add_source">Lägg till källa</string>
     <string name="collections_editor_save_source">Spara källa</string>
-    <string name="collections_editor_sort_original">Ursprunglig</string>
-    <string name="collections_editor_sort_list_order">Listordning</string>
-    <string name="collections_editor_sort_recently_added">Senast tillagda</string>
-    <string name="collections_editor_sort_title">Titel</string>
-    <string name="collections_editor_sort_released">Premiärdatum</string>
-    <string name="collections_editor_sort_votes">Röster</string>
     <string name="collections_editor_direction_asc_short">Stig.</string>
     <string name="collections_editor_direction_desc_short">Fall.</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -2071,7 +2056,6 @@
     <string name="collections_tab_all">Alla</string>
     <string name="collections_tab_combined">Kombinerat</string>
     <string name="collection_editor_remove_cd">Ta bort</string>
-    <string name="collection_editor_choice_both">Båda</string>
     <string name="collection_editor_folder_count_one">%1$d objekt</string>
     <string name="collection_editor_folder_count_other">%1$d objekt</string>
     <string name="collections_editor_delete_folder_title">Ta bort mappen?</string>

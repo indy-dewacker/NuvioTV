@@ -13,7 +13,6 @@ interface StreamRepository {
      * @param videoId The video ID (for movies: IMDB ID, for series: IMDB_ID:season:episode)
      * @param season Optional season number for TV shows
      * @param episode Optional episode number for TV shows
-     * @param contentId The title's own id (its meta's), when known
      * @return Flow of AddonStreams grouped by addon
      */
     fun getStreamsFromAllAddons(
@@ -21,9 +20,7 @@ interface StreamRepository {
         videoId: String,
         season: Int? = null,
         episode: Int? = null,
-        forceRefresh: Boolean = false,
-        priorityBingeGroup: String? = null,
-        contentId: String? = null
+        forceRefresh: Boolean = false
     ): Flow<NetworkResult<List<AddonStreams>>>
 
     /**

@@ -102,7 +102,6 @@ class AniListCompletedBadgeWithoutMetaTest {
                 COMPLETED to (1..12).map { 1 to it }.toSet(),
                 WATCHING to setOf(1 to 1)
             )
-            coEvery { getShowIdSiblings() } returns emptyMap()
             coEvery { aniListCompletedSeries(any()) } answers {
                 firstArg<Collection<String>>().filterTo(linkedSetOf()) { it in completedOnAniList }
             }

@@ -29,7 +29,6 @@
     <string name="web_status_msg_waiting_tv">மாற்றங்களை செயல்படுத்த உங்கள் டிவியில் உறுதிப்படுத்தவும்.</string>
     <string name="web_status_changes_applied">மாற்றங்கள் செயல்படுத்தப்பட்டன</string>
     <string name="web_status_msg_addon_updated">உங்கள் ஆடான் அமைப்பு டிவியில் புதுப்பிக்கப்பட்டது.</string>
-    <string name="web_status_msg_repo_updated">உங்கள் சேமிப்பக அமைப்பு டிவியில் புதுப்பிக்கப்பட்டது.</string>
     <string name="web_status_changes_rejected">மாற்றங்கள் நிராகரிக்கப்பட்டன</string>
     <string name="web_status_msg_changes_rejected">டிவியில் மாற்றங்கள் நிராகரிக்கப்பட்டன. உங்கள் பட்டியல் மீட்டமைக்கப்பட்டது.</string>
     <string name="web_status_error">ஏதோ தவறு ஏற்பட்டது</string>
@@ -38,12 +37,6 @@
     <string name="web_status_timeout">நேரம் முடிந்தது</string>
     <string name="web_status_msg_timeout">டிவியிலிருந்து பதில் இல்லை. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="web_status_msg_connection_lost">டிவி சேவையகத்தை இனி அணுக முடியவில்லை. மாற்றங்கள் செயல்படுத்தப்பட்டிருக்கலாம்.</string>
-    <string name="web_manage_repos_title">சேமிப்பகங்களை நிர்வகிக்கவும்</string>
-    <string name="web_manage_repos_subtitle">உங்கள் சேமிப்பகங்களை நிர்வகிக்கவும்</string>
-    <string name="web_add_repo_url">URL மூலம் சேமிப்பகம் சேர்க்கவும்</string>
-    <string name="web_installed">நிறுவப்பட்டது</string>
-    <string name="web_no_repos">சேமிப்பகங்கள் எதுவும் நிறுவப்படவில்லை</string>
-    <string name="web_error_repo_exists">இந்த சேமிப்பகம் ஏற்கனவே பட்டியலில் உள்ளது</string>
     <string name="web_manage_collections_title">தொகுப்புகளை நிர்வகிக்கவும்</string>
     <string name="web_manage_collections_subtitle">உங்கள் தனிப்பயன் தொகுப்புகளை உருவாக்கி நிர்வகிக்கவும்</string>
     <string name="web_status_msg_collections_updated">உங்கள் தொகுப்புகள் டிவியில் புதுப்பிக்கப்பட்டன.</string>
@@ -946,8 +939,6 @@
     <string name="search_voice_unavailable">இந்த சாதனத்தில் குரல் தேடல் கிடைக்காது.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_filter_type">வகை</string>
-    <string name="library_filter_sort">வரிசைப்படுத்து</string>
     <!-- Genre names (from TMDB movie + TV) -->
     <string name="genre_action">அதிரடி</string>
     <string name="genre_adventure">சாகசம்</string>
@@ -1226,12 +1217,6 @@
     <string name="collections_editor_addon_missing">அடான் நிறுவப்படவில்லை: %1$s</string>
     <string name="collections_editor_add_source">மூலம் சேர்</string>
     <string name="collections_editor_save_source">மூலத்தை சேமி</string>
-    <string name="collections_editor_sort_original">அசல்</string>
-    <string name="collections_editor_sort_list_order">பட்டியல் வரிசை</string>
-    <string name="collections_editor_sort_recently_added">சமீபத்தில் சேர்க்கப்பட்டது</string>
-    <string name="collections_editor_sort_title">தலைப்பு</string>
-    <string name="collections_editor_sort_released">வெளியிடப்பட்டது</string>
-    <string name="collections_editor_sort_votes">வாக்குகள்</string>
     <string name="collections_editor_direction_asc_short">ஏறு</string>
     <string name="collections_editor_direction_desc_short">இறு</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1274,7 +1259,6 @@
     <string name="collections_tab_all">அனைத்தும்</string>
     <string name="collections_tab_combined">இணைந்தது</string>
     <string name="collection_editor_remove_cd">அகற்று</string>
-    <string name="collection_editor_choice_both">இரண்டும்</string>
     <string name="collection_editor_folder_count_one">%1$d உருப்படி</string>
     <string name="collection_editor_folder_count_other">%1$d உருப்படிகள்</string>
     <string name="collections_editor_delete_folder_title">கோப்புறையை நீக்கவா?</string>

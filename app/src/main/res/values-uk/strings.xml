@@ -29,7 +29,6 @@
     <string name="web_status_msg_waiting_tv">Будь ласка, підтвердіть зміни на вашому ТВ, щоб застосувати їх.</string>
     <string name="web_status_changes_applied">Зміни застосовано</string>
     <string name="web_status_msg_addon_updated">Вашу конфігурацію адонів оновлено на ТВ.</string>
-    <string name="web_status_msg_repo_updated">Вашу конфігурацію репозиторіїв оновлено на ТВ.</string>
     <string name="web_status_changes_rejected">Зміни відхилено</string>
     <string name="web_status_msg_changes_rejected">Зміни було відхилено на ТВ. Ваш список повернуто до початкового стану.</string>
     <string name="web_status_error">Щось пішло не так</string>
@@ -38,12 +37,6 @@
     <string name="web_status_timeout">Час очікування вичерпано</string>
     <string name="web_status_msg_timeout">Немає відповіді від ТВ. Будь ласка, спробуйте ще раз.</string>
     <string name="web_status_msg_connection_lost">Сервер ТВ більше недоступний. Зміни могли бути застосовані.</string>
-    <string name="web_manage_repos_title">Керування репозиторіями</string>
-    <string name="web_manage_repos_subtitle">Керуйте вашими репозиторіями</string>
-    <string name="web_add_repo_url">Додати репозиторій за URL</string>
-    <string name="web_installed">Встановлено</string>
-    <string name="web_no_repos">Немає встановлених репозиторіїв</string>
-    <string name="web_error_repo_exists">Цей репозиторій вже є у списку</string>
     <string name="web_manage_collections_title">Керування колекціями</string>
     <string name="web_manage_collections_subtitle">Створюйте та керуйте власними колекціями</string>
     <string name="web_status_msg_collections_updated">Ваші колекції оновлено на ТВ.</string>
@@ -1027,8 +1020,6 @@
     <string name="search_no_results_subtitle">Спробуйте пошукати з іншими ключовими словами</string>
     <string name="search_error_no_catalogs">У встановлених адонах немає каталогів для пошуку</string>
 
-    <string name="library_filter_type">Тип</string>
-    <string name="library_filter_sort">Сортування</string>
     <string name="genre_action">Бойовик</string>
     <string name="genre_adventure">Пригоди</string>
     <string name="genre_animation">Мультфільм</string>
@@ -1277,12 +1268,6 @@
     <string name="collections_editor_addon_missing">Адон не встановлено: %1$s</string>
     <string name="collections_editor_add_source">Додати джерело</string>
     <string name="collections_editor_save_source">Зберегти джерело</string>
-    <string name="collections_editor_sort_original">Вихідний</string>
-    <string name="collections_editor_sort_list_order">Порядок у списку</string>
-    <string name="collections_editor_sort_recently_added">Нещодавно додані</string>
-    <string name="collections_editor_sort_title">Назва</string>
-    <string name="collections_editor_sort_released">За датою виходу</string>
-    <string name="collections_editor_sort_votes">За голосами</string>
     <string name="collections_editor_direction_asc_short">За зрост.</string>
     <string name="collections_editor_direction_desc_short">За спад.</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1325,7 +1310,6 @@
     <string name="collections_tab_all">Всі</string>
     <string name="collections_tab_combined">Об\'єднані</string>
     <string name="collection_editor_remove_cd">Видалити</string>
-    <string name="collection_editor_choice_both">Обидва</string>
     <string name="collection_editor_folder_count_one">%1$d елемент</string>
     <string name="collection_editor_folder_count_other">%1$d елементів</string>
     <string name="collections_editor_delete_folder_title">Видалити папку?</string>

@@ -290,7 +290,7 @@ class MetaDetailsViewModelWatchedFailureTest {
             val watchProgressSettings = mockk<WatchProgressSettingsDataStore>(relaxed = true)
             every { watchProgressSettings.nextUpFromFurthestEpisode } returns MutableStateFlow(true)
             val metaRepository = mockk<MetaRepository>(relaxed = true)
-            every { metaRepository.getMetaFromAllAddons(any(), any(), any()) } returns emptyFlow()
+            every { metaRepository.getMetaFromAllAddons(any(), any()) } returns emptyFlow()
             val shuffleStore = mockk<EpisodeShuffleStore>(relaxed = true)
             every { shuffleStore.profiles } returns flowOf(EpisodeShuffleProfile(1))
 

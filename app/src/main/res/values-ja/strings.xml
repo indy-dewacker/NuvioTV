@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">変更を適用するにはTVで確認してください。</string>
     <string name="web_status_changes_applied">変更が適用されました</string>
     <string name="web_status_msg_addon_updated">アドオン設定がTVで更新されました。</string>
-    <string name="web_status_msg_repo_updated">リポジトリ設定がTVで更新されました。</string>
     <string name="web_status_changes_rejected">変更が拒否されました</string>
     <string name="web_status_msg_changes_rejected">TVで変更が拒否されました。リストを元に戻しました。</string>
     <string name="web_status_error">問題が発生しました</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">タイムアウト</string>
     <string name="web_status_msg_timeout">TVからの応答がありません。もう一度お試しください。</string>
     <string name="web_status_msg_connection_lost">TVサーバーにアクセスできません。変更は適用された可能性があります。</string>
-    <string name="web_manage_repos_title">リポジトリ管理</string>
-    <string name="web_manage_repos_subtitle">リポジトリを管理</string>
-    <string name="web_add_repo_url">URLでリポジトリを追加</string>
-    <string name="web_installed">インストール済み</string>
-    <string name="web_no_repos">インストール済みリポジトリがありません</string>
-    <string name="web_error_repo_exists">このリポジトリは既にリストにあります</string>
     <string name="web_manage_collections_title">コレクション管理</string>
     <string name="web_manage_collections_subtitle">カスタムコレクションを作成・管理</string>
     <string name="web_status_msg_collections_updated">コレクションがTVで更新されました。</string>
@@ -1308,8 +1301,6 @@
     <string name="search_no_results_subtitle">別のキーワードで検索してみてください</string>
     <string name="search_error_no_catalogs">インストール済みアドオンに検索可能なカタログがありません</string>
 
-    <string name="library_filter_type">タイプ</string>
-    <string name="library_filter_sort">並び替え</string>
     <string name="library_filter_watched">視聴状態</string>
     <string name="library_watched_filter_unwatched">未視聴</string>
     <string name="genre_action">アクション</string>
@@ -1586,12 +1577,6 @@
     <string name="collections_editor_catalog_missing">カタログが利用できません</string>
     <string name="collections_editor_add_source">ソースを追加</string>
     <string name="collections_editor_save_source">ソースを保存</string>
-    <string name="collections_editor_sort_original">オリジナル</string>
-    <string name="collections_editor_sort_list_order">リスト順</string>
-    <string name="collections_editor_sort_recently_added">最近追加</string>
-    <string name="collections_editor_sort_title">タイトル</string>
-    <string name="collections_editor_sort_released">公開日</string>
-    <string name="collections_editor_sort_votes">投票数</string>
     <string name="collections_editor_direction_asc_short">昇順</string>
     <string name="collections_editor_direction_desc_short">降順</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1634,7 +1619,6 @@
     <string name="collections_tab_all">すべて</string>
     <string name="collections_tab_combined">統合</string>
     <string name="collection_editor_remove_cd">削除</string>
-    <string name="collection_editor_choice_both">両方</string>
     <string name="collection_editor_folder_count_one">%1$d個のアイテム</string>
     <string name="collection_editor_folder_count_other">%1$d個のアイテム</string>
     <string name="collections_editor_delete_folder_title">フォルダーを削除しますか？</string>

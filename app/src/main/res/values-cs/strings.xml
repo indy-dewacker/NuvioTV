@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">Pro potvrzení změn je prosím potvrďte na vaší TV.</string>
     <string name="web_status_changes_applied">Změny aplikovány</string>
     <string name="web_status_msg_addon_updated">Vaše konfigurace doplňků byla na TV aktualizována.</string>
-    <string name="web_status_msg_repo_updated">Vaše konfigurace repozitářů byla na TV aktualizována.</string>
     <string name="web_status_changes_rejected">Změny zamítnuty</string>
     <string name="web_status_msg_changes_rejected">Změny byly na TV odmítnuty. Váš seznam byl vrácen zpět.</string>
     <string name="web_status_error">Něco se pokazilo</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">Časový limit vypršel</string>
     <string name="web_status_msg_timeout">Žádná odpověď od TV. Zkuste to prosím znovu.</string>
     <string name="web_status_msg_connection_lost">TV server již není dostupný. Změny mohly být aplikovány.</string>
-    <string name="web_manage_repos_title">Spravovat repozitáře</string>
-    <string name="web_manage_repos_subtitle">Spravovat vaše repozitáře</string>
-    <string name="web_add_repo_url">Přidat repozitář pomocí URL</string>
-    <string name="web_installed">Nainstalováno</string>
-    <string name="web_no_repos">Žádné nainstalované repozitáře</string>
-    <string name="web_error_repo_exists">Tento repozitář již v seznamu je</string>
     <string name="web_manage_collections_title">Spravovat kolekce</string>
     <string name="web_manage_collections_subtitle">Vytvářet a spravovat vaše vlastní kolekce</string>
     <string name="web_status_msg_collections_updated">Vaše kolekce byly na TV aktualizovány.</string>
@@ -1103,8 +1096,6 @@
     <string name="search_no_results_subtitle">Zkuste hledat s jinými klíčovými slovy</string>
     <string name="search_error_no_catalogs">V nainstalovaných doplňcích nebyly nalezeny žádné prohledávatelné katalogy</string>
 
-    <string name="library_filter_type">Typ</string>
-    <string name="library_filter_sort">Řazení</string>
     <string name="genre_action">Akční</string>
     <string name="genre_adventure">Dobrodružný</string>
     <string name="genre_animation">Animovaný</string>
@@ -1353,12 +1344,6 @@
     <string name="collections_editor_addon_missing">Doplněk není nainstalován: %1$s</string>
     <string name="collections_editor_add_source">Přidat zdroj</string>
     <string name="collections_editor_save_source">Uložit zdroj</string>
-    <string name="collections_editor_sort_original">Původní</string>
-    <string name="collections_editor_sort_list_order">Pořadí seznamu</string>
-    <string name="collections_editor_sort_recently_added">Nedávno přidané</string>
-    <string name="collections_editor_sort_title">Název</string>
-    <string name="collections_editor_sort_released">Vydáno</string>
-    <string name="collections_editor_sort_votes">Hlasy</string>
     <string name="collections_editor_direction_asc_short">Vzest</string>
     <string name="collections_editor_direction_desc_short">Sest</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1401,7 +1386,6 @@
     <string name="collections_tab_all">Vše</string>
     <string name="collections_tab_combined">Kombinovaně</string>
     <string name="collection_editor_remove_cd">Odebrat</string>
-    <string name="collection_editor_choice_both">Obojí</string>
     <string name="collection_editor_folder_count_one">%1$d položka</string>
     <string name="collection_editor_folder_count_other">%1$d položek</string>
     <string name="collections_editor_delete_folder_title">Odstranit složku?</string>

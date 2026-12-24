@@ -40,15 +40,14 @@ class CalendarPremieresTest {
             shows = (1L..4L).map { show(it, AniListStatus.CURRENT) },
             progressContentIds = setOf("mal:1"),
             progressSeriesIds = setOf("mal:2"),
-            watchedEpisodes = mapOf("tt3" to setOf(1 to 1)),
-            siblings = mapOf("mal:3" to setOf("tt3"))
+            watchedEpisodes = mapOf("mal:3" to setOf(1 to 1))
         )
 
         assertEquals(listOf("mal:4"), series.map { it.contentId })
     }
 
     private fun premieres(vararg shows: AniListAiringShow) =
-        aniListPremiereSeries(shows.toList(), emptySet(), emptySet(), emptyMap(), emptyMap())
+        aniListPremiereSeries(shows.toList(), emptySet(), emptySet(), emptyMap())
 
     private fun show(
         id: Long,

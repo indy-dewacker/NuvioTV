@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">請在電視上確認變更以套用。</string>
     <string name="web_status_changes_applied">變更已套用</string>
     <string name="web_status_msg_addon_updated">擴充套件配置已在電視上更新。</string>
-    <string name="web_status_msg_repo_updated">倉庫配置已在電視上更新。</string>
     <string name="web_status_changes_rejected">變更已拒絕</string>
     <string name="web_status_msg_changes_rejected">電視已拒絕此變更。您的清單已還原。</string>
     <string name="web_status_error">發生錯誤</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">已逾時</string>
     <string name="web_status_msg_timeout">電視無回應。請重試。</string>
     <string name="web_status_msg_connection_lost">無法連線到電視伺服器。變更可能已套用。</string>
-    <string name="web_manage_repos_title">管理倉庫</string>
-    <string name="web_manage_repos_subtitle">管理您的倉庫</string>
-    <string name="web_add_repo_url">透過網址新增倉庫</string>
-    <string name="web_installed">已安裝</string>
-    <string name="web_no_repos">未安裝倉庫</string>
-    <string name="web_error_repo_exists">此倉庫已在清單中</string>
     <string name="web_manage_collections_title">管理收藏</string>
     <string name="web_manage_collections_subtitle">建立並管理您的自訂收藏</string>
     <string name="web_status_msg_collections_updated">您的收藏已在電視上更新。</string>
@@ -1209,8 +1202,6 @@
     <string name="search_no_results_subtitle">請嘗試使用不同的關鍵字搜尋</string>
     <string name="search_error_no_catalogs">在已安裝的擴充套件中找不到可搜尋的目錄</string>
 
-    <string name="library_filter_type">類型</string>
-    <string name="library_filter_sort">排序</string>
     <string name="library_filter_watched">已觀看</string>
     <string name="library_watched_filter_unwatched">未觀看</string>
     <string name="genre_action">動作</string>
@@ -1481,12 +1472,6 @@
     <string name="collections_editor_addon_missing">未安裝擴充套件：%1$s</string>
     <string name="collections_editor_add_source">新增來源</string>
     <string name="collections_editor_save_source">儲存來源</string>
-    <string name="collections_editor_sort_original">原始</string>
-    <string name="collections_editor_sort_list_order">清單順序</string>
-    <string name="collections_editor_sort_recently_added">最近新增</string>
-    <string name="collections_editor_sort_title">標題</string>
-    <string name="collections_editor_sort_released">上映日期</string>
-    <string name="collections_editor_sort_votes">投票數</string>
     <string name="collections_editor_direction_asc_short">升序</string>
     <string name="collections_editor_direction_desc_short">降序</string>
     <string name="collections_editor_url_short_placeholder">https://…</string>
@@ -1529,7 +1514,6 @@
     <string name="collections_tab_all">全部</string>
     <string name="collections_tab_combined">合併</string>
     <string name="collection_editor_remove_cd">移除</string>
-    <string name="collection_editor_choice_both">兩者</string>
     <string name="collection_editor_folder_count_one">%1$d 個項目</string>
     <string name="collection_editor_folder_count_other">%1$d 個項目</string>
     <string name="collections_editor_delete_folder_title">刪除資料夾？</string>

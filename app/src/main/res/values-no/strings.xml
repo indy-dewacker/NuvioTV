@@ -617,8 +617,6 @@
     <string name="search_voice_unavailable">Røstsøk er utilgjengelig på denne enheten.</string>
 
     <!-- LibraryScreen -->
-    <string name="library_filter_type">Type</string>
-    <string name="library_filter_sort">Sortering</string>
 
     <!-- AccountSettingsContent -->
 

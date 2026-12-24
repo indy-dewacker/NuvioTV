@@ -78,7 +78,7 @@ class MetaRepositoryImpl @Inject constructor(
     }
 
     /** Internal result type for the deferred meta lookup to distinguish
-     *  "fetched meta", "nothing found", and "source addon already provides this data". */
+     *  "fetched meta" and "nothing found". */
     private sealed class MetaLookupResult {
         data class Found(val meta: Meta) : MetaLookupResult()
         /** Carries what was tried, so every caller can report it. The loop runs in a
@@ -94,9 +94,6 @@ class MetaRepositoryImpl @Inject constructor(
              */
             val allAttemptsMissing: Boolean = false
         ) : MetaLookupResult()
-        /** The first viable candidate is the same addon that served the catalog,
-         *  so the item already has its meta — no request needed. */
-        data object SourceSufficient : MetaLookupResult()
     }
 
     private enum class MetaFailureKind {
@@ -240,8 +237,7 @@ class MetaRepositoryImpl @Inject constructor(
 
     override fun getMetaFromAllAddons(
         type: String,
-        id: String,
-        sourceAddonBaseUrl: String?
+        id: String
     ): Flow<NetworkResult<Meta>> = flow {
         // Checked against the list as it is now, so a cache hit never waits for the addon list.
         val probeKey = metaLookupCacheKey(currentEnabledAddons(), type, id)
@@ -263,25 +259,11 @@ class MetaRepositoryImpl @Inject constructor(
         val attemptedAddonNames = linkedSetOf<String>()
         val prioritizedCandidates = prioritizedMetaCandidates(addons, requestedType, inferredType, id)
 
-        val topCandidateAddon = prioritizedCandidates.firstOrNull()?.first
-        if (sourceAddonBaseUrl != null && topCandidateAddon != null &&
-            normalizedAddonKey(topCandidateAddon.baseUrl) == normalizedAddonKey(sourceAddonBaseUrl)
-        ) {
-            emit(NetworkResult.Error("Source addon sufficient", NetworkResult.SOURCE_SUFFICIENT_CODE))
-            return@flow
-        }
-
         inFlightAddonMeta[cacheKey]?.let { existingDeferred ->
             when (val lookupResult = existingDeferred.await()) {
                 is MetaLookupResult.Found -> {
                     emit(NetworkResult.Success(lookupResult.meta))
                     return@flow
-                }
-                is MetaLookupResult.SourceSufficient -> {
-                    if (sourceAddonBaseUrl != null) {
-                        emit(NetworkResult.Error("Source addon sufficient", NetworkResult.SOURCE_SUFFICIENT_CODE))
-                        return@flow
-                    }
                 }
                 is MetaLookupResult.NotFound -> {
                     // Fall through — the in-flight request failed, try ourselves
@@ -366,26 +348,12 @@ class MetaRepositoryImpl @Inject constructor(
                     var attempted = 0
                     var allMissing = true
 
-                    // Normalize source addon URL for comparison so we can detect
-                    // when the candidate is the same addon that served the catalog.
-                    val normalizedSourceUrl = sourceAddonBaseUrl?.let(::normalizedAddonKey)
                     val isSeries = inferredType.equals("series", ignoreCase = true)
                     var metaWithoutEpisodes: CachedMeta? = null
                     val addonsWithoutEpisodes = mutableSetOf<String>()
 
                     for ((addon, candidateType) in prioritizedCandidates) {
                         if (normalizedAddonKey(addon.baseUrl) in addonsWithoutEpisodes) continue
-                        // If this candidate is the same addon that provided the catalog
-                        // data for this item, the item already carries its meta —
-                        // return immediately without making a request and without
-                        // trying further addons.
-                        if (normalizedSourceUrl != null && metaWithoutEpisodes == null) {
-                            if (normalizedAddonKey(addon.baseUrl) == normalizedSourceUrl) {
-                                Log.d(TAG, "Source addon matched, catalog meta is sufficient addon=${addon.name} type=$candidateType id=$id")
-                                return@async MetaLookupResult.SourceSufficient
-                            }
-                        }
-
                         val url = buildMetaUrl(addon.baseUrl, candidateType, id)
                         Log.d(TAG, "Trying meta addonId=${addon.id} addonName=${addon.name} type=$candidateType id=$id url=$url")
                         loopAddonNames += addon.displayName
@@ -460,9 +428,6 @@ class MetaRepositoryImpl @Inject constructor(
         when (val lookupResult = deferred.await()) {
             is MetaLookupResult.Found -> {
                 emit(NetworkResult.Success(lookupResult.meta))
-            }
-            is MetaLookupResult.SourceSufficient -> {
-                emit(NetworkResult.Error("Source addon sufficient", NetworkResult.SOURCE_SUFFICIENT_CODE))
             }
             is MetaLookupResult.NotFound -> {
                 // The loop reports its own attempts. The enclosing lists are only used

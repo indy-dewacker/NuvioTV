@@ -28,7 +28,6 @@
     <string name="web_status_msg_waiting_tv">Vui lòng xác nhận thay đổi này trên TV để áp dụng.</string>
     <string name="web_status_changes_applied">Đã áp dụng thay đổi</string>
     <string name="web_status_msg_addon_updated">Cấu hình tiện ích của bạn đã được cập nhật trên TV.</string>
-    <string name="web_status_msg_repo_updated">Cấu hình kho lưu trữ của bạn đã được cập nhật trên TV.</string>
     <string name="web_status_changes_rejected">Thay đổi bị từ chối</string>
     <string name="web_status_msg_changes_rejected">Các thay đổi đã bị từ chối trên TV. Danh sách của bạn đã được hoàn nguyên.</string>
     <string name="web_status_error">Đã xảy ra lỗi</string>
@@ -37,12 +36,6 @@
     <string name="web_status_timeout">Đã hết thời gian chờ</string>
     <string name="web_status_msg_timeout">Không nhận được phản hồi từ TV. Vui lòng thử lại.</string>
     <string name="web_status_msg_connection_lost">Không thể kết nối đến máy chủ TV. Các thay đổi có thể đã được áp dụng.</string>
-    <string name="web_manage_repos_title">Quản lý kho lưu trữ</string>
-    <string name="web_manage_repos_subtitle">Quản lý các kho lưu trữ của bạn</string>
-    <string name="web_add_repo_url">Thêm kho lưu trữ từ URL</string>
-    <string name="web_installed">Đã cài đặt</string>
-    <string name="web_no_repos">Không có kho lưu trữ nào đã cài đặt</string>
-    <string name="web_error_repo_exists">Kho lưu trữ này đã có trong danh sách</string>
     <string name="web_manage_collections_title">Quản lý Bộ sưu tập</string>
     <string name="web_manage_collections_subtitle">Tạo và quản lý các bộ sưu tập tùy chỉnh của bạn</string>
     <string name="web_status_msg_collections_updated">Bộ sưu tập của bạn đã được cập nhật trên TV.</string>
@@ -1441,8 +1434,6 @@
         <item quantity="one">%d tập</item>
         <item quantity="other">%d tập</item>
     </plurals>
-    <string name="library_filter_type">Loại</string>
-    <string name="library_filter_sort">Sắp xếp</string>
     <string name="library_filter_watched">Đã xem</string>
     <string name="library_watched_filter_unwatched">Chưa xem</string>
     <string name="genre_action">Hành động</string>
@@ -1732,12 +1723,6 @@
     <string name="collections_editor_catalog_missing">Danh mục không có sẵn</string>
     <string name="collections_editor_add_source">Thêm nguồn</string>
     <string name="collections_editor_save_source">Lưu nguồn</string>
-    <string name="collections_editor_sort_original">Gốc</string>
-    <string name="collections_editor_sort_list_order">Thứ tự danh sách</string>
-    <string name="collections_editor_sort_recently_added">Mới thêm gần đây</string>
-    <string name="collections_editor_sort_title">Tên</string>
-    <string name="collections_editor_sort_released">Ngày phát hành</string>
-    <string name="collections_editor_sort_votes">Lượt bình chọn</string>
     <string name="collections_editor_direction_asc_short">Tăng dần</string>
     <string name="collections_editor_direction_desc_short">Giảm dần</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -1780,7 +1765,6 @@
     <string name="collections_tab_all">Tất cả</string>
     <string name="collections_tab_combined">Kết hợp</string>
     <string name="collection_editor_remove_cd">Xóa</string>
-    <string name="collection_editor_choice_both">Tất cả</string>
     <string name="collection_editor_folder_count_one">%1$d mục</string>
     <string name="collection_editor_folder_count_other">%1$d mục</string>
     <string name="collections_editor_delete_folder_title">Xóa thư mục?</string>

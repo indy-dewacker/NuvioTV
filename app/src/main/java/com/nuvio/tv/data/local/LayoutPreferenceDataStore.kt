@@ -189,10 +189,6 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    val heroCatalogSelection: Flow<String?> = heroCatalogSelections.map { selections ->
-        selections.firstOrNull()
-    }
-
     val homeCatalogOrderKeys: Flow<List<String>> = profileManager.activeProfileId.flatMapLatest { pid ->
         val profile = profileManager.profiles.value.find { it.id == pid }
         val usePrimary = profile != null && !profile.isPrimary && profile.usesPrimaryAddons
@@ -488,10 +484,6 @@ class LayoutPreferenceDataStore @Inject constructor(
                 prefs[heroCatalogKey] = normalizedKeys.first()
             }
         }
-    }
-
-    suspend fun setHeroCatalogKey(catalogKey: String) {
-        setHeroCatalogKeys(listOf(catalogKey))
     }
 
     suspend fun setHomeCatalogOrderKeys(keys: List<String>) {

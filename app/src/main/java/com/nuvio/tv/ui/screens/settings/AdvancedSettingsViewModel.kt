@@ -79,7 +79,7 @@ class AdvancedSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            deviceLocalPlayerPreferences.playerStatsHudEnabled.collectLatest { enabled ->
+            deviceLocalPlayerPreferences.playerStatsHudButtonEnabled.collectLatest { enabled ->
                 _uiState.update { it.copy(playerStatsHudEnabled = enabled) }
             }
         }
@@ -109,7 +109,7 @@ class AdvancedSettingsViewModel @Inject constructor(
             }
             is AdvancedSettingsEvent.SetPlayerStatsHudEnabled -> {
                 viewModelScope.launch {
-                    deviceLocalPlayerPreferences.setPlayerStatsHudEnabled(event.enabled)
+                    deviceLocalPlayerPreferences.setPlayerStatsHudButtonEnabled(event.enabled)
                 }
             }
             is AdvancedSettingsEvent.SetRgb565Enabled -> {

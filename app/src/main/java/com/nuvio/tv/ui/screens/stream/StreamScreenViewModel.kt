@@ -667,9 +667,7 @@ class StreamScreenViewModel @Inject constructor(
                     videoId = videoId,
                     season = season,
                     episode = episode,
-                    forceRefresh = forceRefresh,
-                    priorityBingeGroup = persistedBingeGroup,
-                    contentId = contentId
+                    forceRefresh = forceRefresh
                 ).collect { result ->
                     when (result) {
                         is NetworkResult.Success -> {

@@ -53,17 +53,13 @@ internal fun HomeViewModel.createShuffleHomeState(): StateFlow<HomeUiState> {
 
 private fun HomeViewModel.finishedShuffleSeeds() = combine(
     watchProgressRepository.observeNextUpSeeds(),
-    watchProgressSettingsDataStore.continueWatchingDaysCap,
     watchProgressSettingsDataStore.dismissedNextUpKeys,
     episodeShuffleStore.profiles
-) { seeds, daysCap, dismissed, profile ->
-    val cutoff = watchProgressRepository.activeProviderContinueWatchingCutoffEpochMs(daysCap, System.currentTimeMillis())
+) { seeds, dismissed, profile ->
     seeds.filter { seed ->
         profile.settings(seed.contentId, seed.contentType).enabled &&
             (seed.season ?: 0) > 0 && seed.episode != null &&
-            (cutoff == null || seed.lastWatched >= cutoff) &&
             nextUpDismissKey(seed.contentId, seed.season, seed.episode) !in dismissed &&
-            !watchProgressRepository.isDroppedShow(seed.contentId) &&
             shouldUseAsCompletedSeed(seed)
     }.sortedByDescending { it.lastWatched }.distinctBy { it.contentId }
 }.distinctUntilChanged()

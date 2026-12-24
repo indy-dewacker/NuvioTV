@@ -8,7 +8,6 @@ import com.nuvio.tv.domain.model.AppFont
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -102,11 +101,6 @@ class ThemeDataStore @Inject constructor(
         store().edit { prefs ->
             prefs[settingsUiStyleKey] = style.name
         }
-    }
-
-    suspend fun getThemeForProfile(profileId: Int): AppTheme? {
-        val prefs = factory.get(profileId, FEATURE).data.first()
-        return prefs[themeKey]?.let { name -> AppTheme.entries.firstOrNull { it.name == name } }
     }
 
     fun observeThemeForProfile(profileId: Int): Flow<AppTheme?> =

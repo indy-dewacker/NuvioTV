@@ -26,9 +26,7 @@ internal data class StreamSearchRequestKey(
     val videoId: String,
     val season: Int?,
     val episode: Int?,
-    val sourceConfiguration: String,
-    val searchMode: String = "",
-    val priorityBingeGroup: String = ""
+    val sourceConfiguration: String
 )
 
 /**
@@ -79,28 +77,12 @@ internal class StreamSearchSessionCache(
 
     /**
      * Streams already held for this episode, without starting a search.
-     * The addon, plugin, and debrid setup must match. A different search mode for the
-     * same preferred plugin is still visible. When the caller names a plugin priority,
-     * another plugin's cache is not returned. When the caller does not, a single
-     * cached priority is used; several competing priorities are left unresolved.
+     * The addon setup must match.
      */
     suspend fun peek(key: StreamSearchRequestKey): List<AddonStreams>? = mutex.withLock {
         removeExpiredLocked()
-        val matches = sessions.filterKeys { it.matchesCachedRequest(key) }
-        if (matches.isEmpty()) return@withLock null
-        val samePriority = matches.filterKeys { it.priorityBingeGroup == key.priorityBingeGroup }
-        val candidates = when {
-            samePriority.isNotEmpty() -> samePriority
-            key.priorityBingeGroup.isNotEmpty() -> return@withLock null
-            matches.keys.map { it.priorityBingeGroup }.distinct().size == 1 -> matches
-            else -> return@withLock null
-        }
-        val ordered = candidates.entries.sortedWith(
-            compareByDescending<Map.Entry<StreamSearchRequestKey, Session>> { it.key == key }
-                .thenByDescending { it.key.searchMode.isEmpty() }
-        )
-        ordered.firstNotNullOfOrNull { snapshotData(it.value)?.takeIf { streams -> streams.isNotEmpty() } }
-            ?: ordered.firstNotNullOfOrNull { snapshotData(it.value) }
+        // Iterates instead of indexing so that a peek does not count as a use of the entry.
+        sessions.entries.firstOrNull { it.key == key }?.let { snapshotData(it.value) }
     }
 
     private suspend fun acquireSession(
@@ -204,8 +186,6 @@ internal class StreamSearchSessionCache(
         while (iterator.hasNext()) {
             val (existingKey, session) = iterator.next()
             val belongsToAnotherProfile = existingKey.profileId != requestedKey.profileId
-            // Search mode and the preferred plugin are different sessions for the same
-            // episode, not a new addon setup. Replacing one must not abort the other.
             val sourceConfigurationChanged = existingKey.matchesMediaRequest(requestedKey) &&
                 existingKey.sourceConfiguration != requestedKey.sourceConfiguration
             if (belongsToAnotherProfile || sourceConfigurationChanged) {
@@ -254,9 +234,6 @@ internal class StreamSearchSessionCache(
             videoId == other.videoId &&
             season == other.season &&
             episode == other.episode
-
-    private fun StreamSearchRequestKey.matchesCachedRequest(other: StreamSearchRequestKey): Boolean =
-        matchesMediaRequest(other) && sourceConfiguration == other.sourceConfiguration
 
     private companion object {
         const val DEFAULT_COMPLETED_TTL_MS = 15 * 60 * 1_000L

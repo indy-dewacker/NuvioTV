@@ -8,7 +8,6 @@ import io.mockk.mockk
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -21,8 +20,7 @@ import org.junit.Test
 
 /**
  * Reproduces the watched-threshold write from #3918 against a large local history: several screens
- * observe the watched list while the player marks an episode watched and then records the push
- * timestamp. Checks decode work rather than timing, so the result does not depend on the machine.
+ * observe the watched list while the player marks an episode watched. Checks decode work rather than timing, so the result does not depend on the machine.
  */
 class WatchedItemsDecodeCostTest {
 
@@ -40,21 +38,6 @@ class WatchedItemsDecodeCostTest {
                 "history entries decoded again by $COLLECTORS collectors after one episode was marked",
                 0,
                 redecoded
-            )
-        }
-    }
-
-    @Test
-    fun `push bookkeeping writes do not re-emit the watched list`() = runBlocking {
-        withObservedHistory { preferences, collectors, _ ->
-            preferences.advanceLastSuccessfulPushMs(1_000L, PROFILE_ID)
-            delay(QUIET_WINDOW_MS)
-
-            val extraEmissions = collectors.sumOf { it.emissions.value - 1 }
-            assertEquals(
-                "watched list emissions (each a full decode of $HISTORY_SIZE entries) after a push timestamp write",
-                0,
-                extraEmissions
             )
         }
     }
@@ -122,7 +105,6 @@ class WatchedItemsDecodeCostTest {
         const val EPISODES_PER_SHOW = 20
         // Roughly the number of live watched-list collectors while the player is open.
         const val COLLECTORS = 10
-        const val QUIET_WINDOW_MS = 1_000L
         const val AWAIT_TIMEOUT_MS = 30_000L
     }
 }

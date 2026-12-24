@@ -566,8 +566,6 @@
     <string name="search_voice_unavailable">इस डिवाइस पर वॉइस सर्च उपलब्ध नहीं है।</string>
 
     <!-- LibraryScreen -->
-    <string name="library_filter_type">प्रकार</string>
-    <string name="library_filter_sort">सॉर्ट</string>
 
     <!-- AccountSettingsContent -->
 
