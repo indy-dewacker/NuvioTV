@@ -37,23 +37,6 @@ internal object Labels {
         "Playback unavailable"
     )
 
-    /** Exact texts of the player overlay (the transport bar of the trailer player). */
-    val PLAYER_TEXT_MARKERS = listOf(
-        "Press back to exit trailer"
-    )
-
-    /**
-     * Exact content descriptions of the player overlay.
-     *
-     * These are matched as content descriptions only: the settings screens carry the same words
-     * as plain text, so a text match would report the player on a screen that has no player.
-     */
-    val PLAYER_DESC_MARKERS = listOf(
-        "Pause",
-        "Sources",
-        "Subtitles"
-    )
-
     /** Title of the stream picker, which the player opens when a source has to be picked. */
     const val SOURCES_TITLE = "Sources"
 }
@@ -204,19 +187,6 @@ internal fun UiDevice.awaitAnyExactText(vararg texts: String, timeoutMs: Long = 
     while (System.currentTimeMillis() < deadline) {
         val found = runCatching {
             texts.any { findObject(By.text(it)) != null }
-        }.getOrDefault(false)
-        if (found) return true
-        Thread.sleep(150)
-    }
-    return false
-}
-
-/** Waits for a node whose content description is exactly one of [descs]. */
-internal fun UiDevice.awaitAnyExactDesc(vararg descs: String, timeoutMs: Long = UI_TIMEOUT_MS): Boolean {
-    val deadline = System.currentTimeMillis() + timeoutMs
-    while (System.currentTimeMillis() < deadline) {
-        val found = runCatching {
-            descs.any { findObject(By.desc(it)) != null }
         }.getOrDefault(false)
         if (found) return true
         Thread.sleep(150)

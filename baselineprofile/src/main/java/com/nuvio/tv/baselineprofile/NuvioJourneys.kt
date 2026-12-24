@@ -27,8 +27,6 @@ internal enum class Journey(val key: String) {
 /** Outcome of a journey, used to report how much of the journey was actually reachable. */
 internal data class JourneyResult(
     val journey: Journey,
-    val reachedDetail: Boolean = false,
-    val reachedPlayer: Boolean = false,
     val degraded: Boolean = false,
     val note: String = ""
 )
@@ -136,7 +134,7 @@ private fun UiDevice.navigationJourney(): JourneyResult {
     dpad("up", steps = 2, delayMs = 200L)
 
     goBack(steps = 2)
-    return JourneyResult(Journey.NAVIGATION, reachedDetail = true)
+    return JourneyResult(Journey.NAVIGATION)
 }
 
 /**
@@ -170,7 +168,7 @@ private fun UiDevice.playerJourney(): JourneyResult {
         toggleOverlay()
         // Leave the player again.
         goBack(steps = 1)
-        return JourneyResult(Journey.PLAYER, reachedDetail = true, reachedPlayer = true)
+        return JourneyResult(Journey.PLAYER)
     }
 
     // Degraded path: no playable surface. No D-pad press is sent here on purpose.
@@ -183,7 +181,6 @@ private fun UiDevice.playerJourney(): JourneyResult {
     }
     return JourneyResult(
         journey = Journey.PLAYER,
-        reachedDetail = true,
         degraded = true,
         note = "no playable surface, player journey not measurable"
     )
@@ -273,7 +270,7 @@ private fun UiDevice.openDrawerItem(label: String): Boolean {
         if (isFocusOnSidebar()) break
     }
     repeat(10) {
-        if (focusedTextEquals(label)) {
+        if (isFocusOn(label)) {
             pressDPadCenter()
             waitForIdle()
             Thread.sleep(2_000)
@@ -292,9 +289,6 @@ private fun UiDevice.openDrawerItem(label: String): Boolean {
 /** True when the focus currently sits on one of the drawer entries. */
 private fun UiDevice.isFocusOnSidebar(): Boolean =
     isFocusOn("Home") || isFocusOn("Search") || isFocusOn("Settings")
-
-/** True when the currently focused node carries [label] as its text. */
-private fun UiDevice.focusedTextEquals(label: String): Boolean = isFocusOn(label)
 
 /**
  * Logs the outcome of a journey, so a degraded journey is visible in the test log even when
