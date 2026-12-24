@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.media3.common.util.UnstableApi
 import com.nuvio.tv.data.local.DeviceLocalPlayerPreferences
 import com.nuvio.tv.data.local.LibassRenderScale
-import com.nuvio.tv.data.local.LibassRenderType
 import com.nuvio.tv.data.local.LibassRenderMode
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.DownmixLfeLevel
@@ -21,7 +20,6 @@ import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.data.local.AudioOutputChannels
 import com.nuvio.tv.data.local.AutoSkipSegmentType
 import com.nuvio.tv.data.local.MpvHardwareDecodeMode
-import com.nuvio.tv.data.local.SubtitleOrganizationMode
 import com.nuvio.tv.data.local.VodCacheSizeMode
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
@@ -226,10 +224,6 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setUseLibass(enabled)
     }
 
-    suspend fun setLibassRenderType(renderType: LibassRenderType) {
-        playerSettingsDataStore.setLibassRenderType(renderType)
-    }
-
     suspend fun setLibassRenderScale(scale: LibassRenderScale) {
         playerSettingsDataStore.setLibassRenderScale(scale)
     }
@@ -330,10 +324,6 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setSubtitleHdrDimPlayerControls(enabled)
     }
 
-    suspend fun setSubtitleOrganizationMode(mode: SubtitleOrganizationMode) {
-        playerSettingsDataStore.setSubtitleOrganizationMode(mode)
-    }
-
     // Buffer settings functions
 
     suspend fun setBufferMinBufferMs(ms: Int) {
@@ -377,10 +367,6 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setBufferBackBufferDurationMs(ms: Int) {
         playerSettingsDataStore.setBufferBackBufferDurationMs(ms)
-    }
-
-    suspend fun setBufferRetainBackBufferFromKeyframe(retain: Boolean) {
-        playerSettingsDataStore.setBufferRetainBackBufferFromKeyframe(retain)
     }
 
     @androidx.annotation.OptIn(UnstableApi::class)

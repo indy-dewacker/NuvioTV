@@ -24,7 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -52,7 +51,6 @@ internal fun SettingsCollapsibleSection(
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     focusRequester: FocusRequester? = null,
-    onFocused: () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
@@ -66,8 +64,7 @@ internal fun SettingsCollapsibleSection(
             onClick = onToggle,
             leadingIcon = icon,
             trailingIcon = if (expanded) Icons.Default.ExpandMore else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            modifier = if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier,
-            onFocused = onFocused
+            modifier = if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier
         )
 
         if (expanded) {
@@ -162,14 +159,13 @@ internal fun SettingsTopBarDivider() {
 internal fun SettingsResetButton(
     text: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    onFocused: () -> Unit = {}
+    modifier: Modifier = Modifier
 ) {
     val flat = isFlatSettingsStyle()
     val shape = if (flat) settingsRowShape() else RoundedCornerShape(SettingsPillRadius)
     Button(
         onClick = onClick,
-        modifier = modifier.onFocusChanged { if (it.isFocused) onFocused() },
+        modifier = modifier,
         shape = ButtonDefaults.shape(shape = shape),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.Background,

@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.Log
 import androidx.media3.common.util.UnstableApi
 import com.nuvio.tv.data.local.BufferSettings
-import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.ui.screens.player.NuvioExoPlayerPerformanceHelper
 
 /**
@@ -183,18 +182,6 @@ object MemoryBudget {
     fun maxBufferMb(parallelOverheadMb: Int): Int =
         ((budgetMb - parallelOverheadMb) / BUFFER_STEP_MB * BUFFER_STEP_MB)
             .coerceIn(MIN_BUFFER_MB, MAX_BUFFER_MB)
-
-    /** Slider max for target buffer, optionally raised to 2GB when override is on. */
-    fun maxBufferMbWithOverride(parallelOverheadMb: Int, allowLargeTargetBuffer: Boolean): Int {
-        val safeMax = maxBufferMb(parallelOverheadMb)
-        return if (allowLargeTargetBuffer) {
-            PlayerSettings.LARGE_TARGET_BUFFER_MAX_MB
-                .coerceAtMost(MAX_BUFFER_MB)
-                .coerceAtLeast(safeMax)
-        } else {
-            safeMax
-        }
-    }
 
     /**
      * Enforce budget: reduce chunk first, then buffer as last resort.

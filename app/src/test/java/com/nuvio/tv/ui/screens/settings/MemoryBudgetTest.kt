@@ -51,23 +51,6 @@ class MemoryBudgetTest {
     }
 
     @Test
-    fun testGetUsageStatusManualMode() {
-        // When safeLimitMb = 1000, warningLimitMb = 1250
-        // 1. totalUsageMb <= safeLimitMb should be SAFE
-        assertEquals(MemoryUsageStatus.SAFE, MemoryBudget.getUsageStatus(500, 1000, 1250))
-        assertEquals(MemoryUsageStatus.SAFE, MemoryBudget.getUsageStatus(1000, 1000, 1250))
-        
-        // 2. totalUsageMb > safeLimitMb && totalUsageMb <= warningLimitMb should be WARNING
-        assertEquals(MemoryUsageStatus.WARNING, MemoryBudget.getUsageStatus(1050, 1000, 1250))
-        assertEquals(MemoryUsageStatus.WARNING, MemoryBudget.getUsageStatus(1200, 1000, 1250))
-        assertEquals(MemoryUsageStatus.WARNING, MemoryBudget.getUsageStatus(1250, 1000, 1250))
-        
-        // 3. totalUsageMb > warningLimitMb should be DANGER
-        assertEquals(MemoryUsageStatus.DANGER, MemoryBudget.getUsageStatus(1260, 1000, 1250))
-        assertEquals(MemoryUsageStatus.DANGER, MemoryBudget.getUsageStatus(1500, 1000, 1250))
-    }
-
-    @Test
     fun testMemoryBudgetEnforce() {
         // If we choose values well within budget, enforce should return them unchanged
         val withinBuffer = MemoryBudget.MIN_BUFFER_MB

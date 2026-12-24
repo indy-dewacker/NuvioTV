@@ -50,8 +50,6 @@ fun TrackingSettingsScreen(
     }
 
     SettingsStandaloneScaffold(
-        title = stringResource(R.string.settings_tracking_title),
-        subtitle = stringResource(R.string.settings_tracking_description),
         classicContainer = false
     ) {
         TrackingSettingsContent(initialFocusRequester = initialFocusRequester)

@@ -1718,11 +1718,6 @@ class PlayerSettingsDataStore @Inject constructor(
         }
     }
 
-    suspend fun setSubtitleOrganizationMode(mode: SubtitleOrganizationMode) {
-        store().edit { prefs ->
-            prefs[subtitleOrganizationModeKey] = mode.name
-        }
-    }
     suspend fun setResizeMode(mode: Int) {
         store().edit { prefs ->
             prefs[resizeModeKey] = mode.coerceIn(0, 4)
@@ -1836,15 +1831,6 @@ class PlayerSettingsDataStore @Inject constructor(
     suspend fun setUseLibass(enabled: Boolean) {
         store().edit { prefs ->
             prefs[useLibassKey] = enabled
-        }
-    }
-
-    /**
-     * Set the libass render type
-     */
-    suspend fun setLibassRenderType(renderType: LibassRenderType) {
-        store().edit { prefs ->
-            prefs[libassRenderTypeKey] = renderType.name
         }
     }
 
@@ -2082,7 +2068,6 @@ class PlayerSettingsDataStore @Inject constructor(
             prefs[backBufferDurationMsKey] = ms.coerceIn(0, maxLimit)
         }
     }
-    suspend fun setBufferRetainBackBufferFromKeyframe(retain: Boolean) { store().edit { it[retainBackBufferFromKeyframeKey] = retain } }
 
     suspend fun resetBufferSettingsToDefaults() {
         store().edit { prefs ->
