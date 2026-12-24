@@ -945,8 +945,6 @@
     <string name="profile_confirm">Потвърди</string>
     <string name="profile_delete">Изтриване</string>
     <string name="profile_addons">добавки</string>
-    <string name="profile_editor_tab_avatar">Аватар</string>
-    <string name="profile_editor_tab_background">Фон</string>
     <string name="profile_avatar_none_selected">Няма избран аватар</string>
     <string name="profile_add_new">Добавяне на профил</string>
     <string name="profile_cancel">Отказ</string>
@@ -1378,8 +1376,6 @@
     <string name="nav_discover">Открийте</string>
     <string name="nav_search">Търсене</string>
     <string name="nav_addons">Добавки</string>
-    <string name="nav_movies">Филми</string>
-    <string name="nav_series">Серия</string>
     <string name="nav_settings">Настройки</string>
     <string name="action_select">Избери</string>
     <string name="cd_expand_sidebar">Разгъване на страничната лента</string>

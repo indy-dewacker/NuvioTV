@@ -1417,8 +1417,6 @@
     <string name="qr_login_device_auth_failed">Не удалось аутентифицировать устройство</string>
     <string name="debug_buffer_logs_title">Включить журналы BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Периодически выводить диагностику буфера плеера в logcat (по умолчанию отключено)</string>
-    <string name="profile_editor_tab_avatar">Аватар</string>
-    <string name="profile_editor_tab_background">Фон</string>
     <string name="essential_addon_setup_title">Настройте аддоны</string>
     <string name="essential_addon_setup_subtitle">Установите один аддон для начала стриминга. Позже можно добавить ещё из раздела Аддоны.</string>
     <string name="essential_addon_show_qr">Показать QR</string>
@@ -1473,8 +1471,6 @@
     <string name="still_watching_threshold_title">Порог эпизодов</string>
     <string name="still_watching_threshold_sub">Количество автовоспроизведённых эпизодов перед запросом.</string>
     <string name="audio_dv_sub">Преобразовать Dolby Vision Profile 7 в стандартный HEVC для устройств без аппаратной поддержки DV</string>
-    <string name="nav_movies">Фильмы</string>
-    <string name="nav_series">Сериалы</string>
     <string name="action_select">Выбрать</string>
     <string name="error_unknown">Неизвестная ошибка</string>
     <string name="addon_error_not_found">Аддон не найден</string>

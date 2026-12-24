@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -214,31 +213,6 @@ internal data class SettingsPickerOption<T>(
     val trailing: String? = null,
     val titleFontFamily: FontFamily? = null
 )
-
-@Composable
-internal fun SettingsStandaloneScaffold(
-    classicContainer: Boolean = true,
-    content: @Composable ColumnScope.() -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
-    ) {
-        SettingsWorkspaceSurface(
-            modifier = Modifier
-                .fillMaxSize(),
-            classicContainer = classicContainer
-        ) {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
-            ) {
-                content()
-            }
-        }
-    }
-}
 
 @Composable
 internal fun SettingsWorkspaceSurface(

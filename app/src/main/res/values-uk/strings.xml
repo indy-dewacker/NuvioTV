@@ -1109,8 +1109,6 @@
     <string name="nav_discover">Навігатор</string>
     <string name="nav_search">Пошук</string>
     <string name="nav_addons">Адони</string>
-    <string name="nav_movies">Фільми</string>
-    <string name="nav_series">Серіали</string>
     <string name="nav_settings">Налаштування</string>
     <string name="action_select">Вибрати</string>
     <string name="cd_expand_sidebar">Розгорнути бічну панель</string>

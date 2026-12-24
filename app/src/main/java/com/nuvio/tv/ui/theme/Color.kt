@@ -1,101 +1,8 @@
 package com.nuvio.tv.ui.theme
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
-
-@Immutable
-data class NuvioSurfaceColors(
-    val background: Color,
-    val raised: Color,
-    val card: Color,
-    val default: Color,
-    val variant: Color,
-    val panel: Color,
-    val overlay: Color,
-    val field: Color,
-    val menu: Color,
-    val modal: Color,
-    val playerOverlay: Color,
-    val divider: Color
-)
-
-@Immutable
-data class NuvioTextColors(
-    val primary: Color,
-    val secondary: Color,
-    val tertiary: Color,
-    val disabled: Color,
-    val inverse: Color,
-    val onAccent: Color,
-    val onOverlay: Color,
-    val metadata: Color
-)
-
-@Immutable
-data class NuvioFocusColors(
-    val ring: Color,
-    val background: Color,
-    val content: Color,
-    val accent: Color,
-    val scrim: Color
-)
-
-@Immutable
-data class NuvioSelectionColors(
-    val background: Color,
-    val foreground: Color,
-    val border: Color,
-    val mutedBackground: Color,
-    val mutedForeground: Color
-)
-
-@Immutable
-data class NuvioMediaColors(
-    val heroScrim: Color,
-    val imageScrim: Color,
-    val posterFallback: Color,
-    val videoControlsScrim: Color,
-    val glassPanelTop: Color,
-    val glassPanelMiddle: Color,
-    val glassPanelBottom: Color,
-    val glow: Color
-)
-
-@Immutable
-data class NuvioStatusColors(
-    val rating: Color,
-    val error: Color,
-    val warning: Color,
-    val success: Color,
-    val info: Color,
-    val watched: Color,
-    val unwatched: Color,
-    val cached: Color,
-    val torrent: Color,
-    val premium: Color
-)
-
-@Immutable
-data class NuvioDisabledColors(
-    val container: Color,
-    val content: Color,
-    val border: Color,
-    val overlay: Color
-)
-
-@Immutable
-data class NuvioSourceColors(
-    val tmdb: Color,
-    val imdb: Color
-)
-
-@Immutable
-data class NuvioContrastPair(
-    val foreground: Color,
-    val background: Color
-)
 
 class NuvioColorScheme(
     palette: ThemeColorPalette,
@@ -135,7 +42,6 @@ class NuvioColorScheme(
     val FocusRing = palette.focusRing
     val FocusBackground = palette.focusBackground
     val FocusContent = NuvioPrimitives.white
-    val FocusScrim = NuvioPrimitives.black.copy(alpha = 0.32f)
 
     val Rating = NuvioPrimitives.rating
     val Error = NuvioPrimitives.error
@@ -150,104 +56,6 @@ class NuvioColorScheme(
 
     val Border = NuvioPrimitives.neutral750
     val BorderFocused = FocusRing
-    val BorderMuted = NuvioPrimitives.neutral750.copy(alpha = 0.58f)
-
-    val Scrim = NuvioPrimitives.black.copy(alpha = 0.62f)
-    val ImageScrim = NuvioPrimitives.black.copy(alpha = 0.58f)
-    val VideoControlsScrim = NuvioPrimitives.black.copy(alpha = 0.72f)
-    val PosterFallback = BackgroundCard
-
-    val DisabledContainer = SurfaceVariant.copy(alpha = 0.42f)
-    val DisabledContent = TextDisabled
-    val DisabledBorder = Border.copy(alpha = 0.48f)
-    val DisabledOverlay = NuvioPrimitives.black.copy(alpha = 0.42f)
-
-    val surfaces = NuvioSurfaceColors(
-        background = Background,
-        raised = BackgroundElevated,
-        card = BackgroundCard,
-        default = Surface,
-        variant = SurfaceVariant,
-        panel = Panel,
-        overlay = Overlay,
-        field = Field,
-        menu = Menu,
-        modal = Modal,
-        playerOverlay = PlayerOverlay,
-        divider = Divider
-    )
-
-    val text = NuvioTextColors(
-        primary = TextPrimary,
-        secondary = TextSecondary,
-        tertiary = TextTertiary,
-        disabled = TextDisabled,
-        inverse = TextInverse,
-        onAccent = OnSecondary,
-        onOverlay = NuvioPrimitives.white,
-        metadata = TextSecondary
-    )
-
-    val focus = NuvioFocusColors(
-        ring = FocusRing,
-        background = FocusBackground,
-        content = FocusContent,
-        accent = Secondary,
-        scrim = FocusScrim
-    )
-
-    val selection = NuvioSelectionColors(
-        background = Secondary,
-        foreground = OnSecondary,
-        border = SecondaryVariant,
-        mutedBackground = FocusBackground,
-        mutedForeground = TextPrimary
-    )
-
-    val media = NuvioMediaColors(
-        heroScrim = Scrim,
-        imageScrim = ImageScrim,
-        posterFallback = PosterFallback,
-        videoControlsScrim = VideoControlsScrim,
-        glassPanelTop = Color(0xD64A4F59),
-        glassPanelMiddle = Color(0xCC3F454F),
-        glassPanelBottom = Color(0xC640474F),
-        glow = FocusRing.copy(alpha = 0.32f)
-    )
-
-    val status = NuvioStatusColors(
-        rating = Rating,
-        error = Error,
-        warning = Warning,
-        success = Success,
-        info = Info,
-        watched = Watched,
-        unwatched = Unwatched,
-        cached = Cached,
-        torrent = Torrent,
-        premium = Premium
-    )
-
-    val disabled = NuvioDisabledColors(
-        container = DisabledContainer,
-        content = DisabledContent,
-        border = DisabledBorder,
-        overlay = DisabledOverlay
-    )
-
-    val source = NuvioSourceColors(
-        tmdb = NuvioPrimitives.tmdb,
-        imdb = NuvioPrimitives.imdb
-    )
-
-    val contrastPairs = listOf(
-        NuvioContrastPair(TextPrimary, Background),
-        NuvioContrastPair(TextPrimary, BackgroundCard),
-        NuvioContrastPair(TextSecondary, Background),
-        NuvioContrastPair(OnSecondary, Secondary),
-        NuvioContrastPair(FocusContent, FocusBackground),
-        NuvioContrastPair(NuvioPrimitives.white, PlayerOverlay)
-    )
 }
 
 object NuvioColors {

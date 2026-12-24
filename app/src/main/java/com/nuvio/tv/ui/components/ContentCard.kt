@@ -42,7 +42,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -102,8 +101,6 @@ fun ContentCard(
     isWatched: Boolean = false,
     onFocus: (MetaPreview) -> Unit = {},
     onBackdropExpandedChanged: ((Boolean) -> Unit)? = null,
-    expandedDownFocusRequester: FocusRequester? = null,
-    expandedUpFocusRequester: FocusRequester? = null,
     onLongPress: (() -> Unit)? = null,
     onClick: () -> Unit = {}
 ) {
@@ -357,14 +354,6 @@ fun ContentCard(
                     }
                     false
                 }
-                .then(
-                    if (isBackdropExpanded && (expandedDownFocusRequester != null || expandedUpFocusRequester != null)) {
-                        Modifier.focusProperties {
-                            if (expandedDownFocusRequester != null) down = expandedDownFocusRequester
-                            if (expandedUpFocusRequester != null) up = expandedUpFocusRequester
-                        }
-                    } else Modifier
-                )
                 .then(
                     if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier
                 ),

@@ -743,8 +743,6 @@
     <string name="profile_confirm">Bekräfta</string>
     <string name="profile_delete">Radera</string>
     <string name="profile_addons">tillägg</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Bakgrund</string>
     <string name="profile_avatar_none_selected">Ingen avatar vald</string>
     <string name="profile_add_new">Lägg till profil</string>
     <string name="profile_cancel">Avbryt</string>
@@ -1143,8 +1141,6 @@
     <string name="nav_search">Sök</string>
     <string name="nav_calendar">Kalender</string>
     <string name="nav_addons">Tillägg</string>
-    <string name="nav_movies">Filmer</string>
-    <string name="nav_series">Serier</string>
     <string name="nav_settings">Inställningar</string>
     <string name="action_select">Välj</string>
     <string name="cd_expand_sidebar">Expandera sidofält</string>

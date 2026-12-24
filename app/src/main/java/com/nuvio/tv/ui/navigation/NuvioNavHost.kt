@@ -47,13 +47,8 @@ import com.nuvio.tv.ui.screens.player.PlayerScreen
 import com.nuvio.tv.ui.screens.player.playerBackOpensCurrentEpisodeStreams
 import com.nuvio.tv.ui.screens.search.DiscoverScreen
 import com.nuvio.tv.ui.screens.search.SearchScreen
-import com.nuvio.tv.ui.screens.settings.AboutScreen
-import com.nuvio.tv.ui.screens.settings.LayoutSettingsScreen
 import com.nuvio.tv.ui.screens.settings.LicensesAttributionsScreen
-import com.nuvio.tv.ui.screens.settings.PlaybackSettingsScreen
 import com.nuvio.tv.ui.screens.settings.SettingsScreen
-import com.nuvio.tv.ui.screens.settings.ThemeSettingsScreen
-import com.nuvio.tv.ui.screens.settings.TrackingSettingsScreen
 import com.nuvio.tv.ui.screens.stream.StreamScreen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
@@ -1237,33 +1232,6 @@ private fun PlaybackNavHost(
             )
         }
 
-        composable(Screen.Tracking.route) {
-            TrackingSettingsScreen(
-                onBackPress = { navController.popBackStack() }
-            )
-        }
-
-        composable(Screen.ThemeSettings.route) {
-            ThemeSettingsScreen(
-                onBackPress = { navController.popBackStack() }
-            )
-        }
-
-        composable(Screen.PlaybackSettings.route) {
-            PlaybackSettingsScreen(
-                onBackPress = { navController.popBackStack() }
-            )
-        }
-
-        composable(Screen.About.route) {
-            AboutScreen(
-                onBackPress = { navController.popBackStack() },
-                onNavigateToLicensesAttributions = {
-                    navController.navigate(Screen.LicensesAttributions.route)
-                }
-            )
-        }
-
         composable(Screen.LicensesAttributions.route) {
             LicensesAttributionsScreen(
                 onBackPress = { navController.popBackStack() }
@@ -1322,12 +1290,6 @@ private fun PlaybackNavHost(
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl, heroBackdropUrl = heroBackdrop))
                 },
                 onBack = { navController.popBackStack() }
-            )
-        }
-
-        composable(Screen.LayoutSettings.route) {
-            LayoutSettingsScreen(
-                onBackPress = { navController.popBackStack() }
             )
         }
 

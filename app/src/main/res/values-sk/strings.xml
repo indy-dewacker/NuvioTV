@@ -1021,8 +1021,6 @@
     <string name="nav_discover">Objavovať</string>
     <string name="nav_search">Hľadať</string>
     <string name="nav_addons">Doplnky</string>
-    <string name="nav_movies">Filmy</string>
-    <string name="nav_series">Seriály</string>
     <string name="nav_settings">Nastavenia</string>
     <string name="action_select">Vybrať</string>
     <string name="cd_expand_sidebar">Rozbaliť bočný panel</string>
@@ -1647,8 +1645,6 @@
     <string name="layout_cw_card_style_card">Karta</string>
     <string name="layout_cw_card_style_wide">Široká</string>
     <string name="layout_cw_card_style_poster">Plagát</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Pozadie</string>
     <string name="addon_delete_confirm_title">Odstrániť doplnok?</string>
     <string name="addon_delete_confirm_message">Naozaj ho chcete odstrániť?</string>
     <string name="addon_delete_no">Nie</string>

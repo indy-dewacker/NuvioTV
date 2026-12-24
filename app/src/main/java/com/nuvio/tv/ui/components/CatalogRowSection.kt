@@ -100,7 +100,6 @@ fun CatalogRowSection(
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
     enableRowFocusRestorer: Boolean = true,
-    initialScrollIndex: Int = 0,
     /** Used only for initial focus restore (e.g. returning from detail screen). */
     focusedItemIndex: Int = -1,
     /** Persisted focus index from parent — used only by focusRestorer to
@@ -115,7 +114,7 @@ fun CatalogRowSection(
      *  Wide elements above (CW, collections) can point their D-pad down here. */
     entryFocusRequester: FocusRequester? = null,
     upFocusRequester: FocusRequester? = null,
-    listState: LazyListState = rememberLazyListState(initialFirstVisibleItemIndex = initialScrollIndex)
+    listState: LazyListState = rememberLazyListState()
 ) {
     val catalogRowKey = remember(catalogRow) { catalogRow.stableKey() }
     val rowItemIdentities = remember(catalogRow.items) { catalogRow.stableItemKeys() }
@@ -213,7 +212,6 @@ fun CatalogRowSection(
     }
 
     val latestOnItemClick by rememberUpdatedState(onItemClick)
-    val latestOnSeeAll by rememberUpdatedState(onSeeAll)
     val latestOnItemFocus by rememberUpdatedState(onItemFocus)
     val latestIsItemWatched by rememberUpdatedState(isItemWatched)
     val latestOnItemLongPress by rememberUpdatedState(onItemLongPress)

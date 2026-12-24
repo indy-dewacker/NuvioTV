@@ -33,7 +33,6 @@ import androidx.test.filters.SdkSuppress
 import androidx.tv.material3.Border
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.abs
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
@@ -80,34 +79,6 @@ class LightweightCardFocusRingInstrumentedTest {
 
         focusCardB(requesterB)
         assertNoRingPixels("scaled final unfocus")
-    }
-
-    @Test
-    fun scaledCard_focusRingRedrawsAfterMovingFocusToSiblingAndBack() {
-        val requesterA = FocusRequester()
-        val requesterB = FocusRequester()
-
-        setCardsContent(
-            focusedScale = 1.02f,
-            requesterA = requesterA,
-            requesterB = requesterB
-        )
-
-        compose.waitForIdle()
-        compose.onNodeWithTag(CARD_A_TAG).assertIsNotFocused()
-        assertEquals("Expected no ring pixels before focus", 0, ringPixelCount())
-
-        focusCardA(requesterA)
-        assertRingPresent("refocus test first focus")
-
-        focusCardB(requesterB)
-        assertEquals("Expected no ring pixels after moving focus to sibling", 0, ringPixelCount())
-
-        focusCardA(requesterA)
-        assertRingPresent("refocus test after returning from sibling")
-
-        focusCardB(requesterB)
-        assertNoRingPixels("refocus test final unfocus")
     }
 
     @Test

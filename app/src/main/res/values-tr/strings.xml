@@ -1042,8 +1042,6 @@
     <string name="profile_confirm">Onayla</string>
     <string name="profile_delete">Sil</string>
     <string name="profile_addons">eklentiler</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Arka Plan</string>
     <string name="profile_avatar_none_selected">Görsel seçilmedi</string>
     <string name="profile_add_new">Yeni Profil Oluştur</string>
     <string name="profile_cancel">Vazgeç</string>
@@ -1514,8 +1512,6 @@
     <string name="nav_discover">Keşfet</string>
     <string name="nav_search">Ara</string>
     <string name="nav_addons">Eklentiler</string>
-    <string name="nav_movies">Filmler</string>
-    <string name="nav_series">Diziler</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="action_select">Seç</string>
     <string name="cd_expand_sidebar">Panel Sekmesini Büyüt</string>

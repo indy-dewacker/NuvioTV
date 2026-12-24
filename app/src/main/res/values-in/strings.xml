@@ -1076,8 +1076,6 @@
     <string name="nav_discover">Penemuan</string>
     <string name="nav_search">Pencarian</string>
     <string name="nav_addons">Addon</string>
-    <string name="nav_movies">Film</string>
-    <string name="nav_series">Serial</string>
     <string name="nav_settings">Pengaturan</string>
     <string name="action_select">Pilih</string>
     <string name="cd_expand_sidebar">Luaskan bilah sisi</string>
@@ -1745,8 +1743,6 @@
     <string name="debug_progress_indicator_large">Besar</string>
     <string name="debug_buffer_logs_title">Aktifkan Log BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Keluarkan diagnostik buffer pemutar secara berkala ke logcat (nonaktif secara default)</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Latar Belakang</string>
     <string name="profile_copy_settings_label">Salin Pengaturan</string>
     <string name="profile_copy_settings_setup_title">Pengaturan Profil</string>
     <string name="profile_copy_settings_setup_subtitle">Mulai dari awal atau salin pengaturan TV dari profil lain satu kali.</string>

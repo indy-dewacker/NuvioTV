@@ -902,8 +902,6 @@
   <string name="profile_confirm">Επιβεβαίωση</string>
   <string name="profile_delete">Διαγραφή</string>
   <string name="profile_addons">πρόσθετα</string>
-  <string name="profile_editor_tab_avatar">Avatar</string>
-  <string name="profile_editor_tab_background">Φόντο</string>
   <string name="profile_avatar_none_selected">Δεν επιλέχθηκε avatar</string>
   <string name="profile_add_new">Προσθήκη προφίλ</string>
   <string name="profile_cancel">Ακύρωση</string>
@@ -1351,8 +1349,6 @@
   <string name="nav_search">Αναζήτηση</string>
   <string name="nav_calendar">Ημερολόγιο</string>
   <string name="nav_addons">Πρόσθετα</string>
-  <string name="nav_movies">Ταινίες</string>
-  <string name="nav_series">Σειρές</string>
   <string name="nav_settings">Ρυθμίσεις</string>
   <string name="action_select">Επιλογή</string>
   <string name="cd_expand_sidebar">Επέκταση πλευρικής μπάρας</string>

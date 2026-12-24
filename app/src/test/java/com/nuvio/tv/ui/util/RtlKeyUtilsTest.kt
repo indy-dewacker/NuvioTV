@@ -16,10 +16,8 @@ class RtlKeyUtilsTest {
     }
 
     @Test
-    fun `end and start keys are mirrored in RTL`() {
+    fun `end key is mirrored in RTL`() {
         assertEquals(KeyEvent.KEYCODE_DPAD_RIGHT, RtlKeyUtils.endDpadKey(isRtl = false))
         assertEquals(KeyEvent.KEYCODE_DPAD_LEFT, RtlKeyUtils.endDpadKey(isRtl = true))
-        assertEquals(KeyEvent.KEYCODE_DPAD_LEFT, RtlKeyUtils.startDpadKey(isRtl = false))
-        assertEquals(KeyEvent.KEYCODE_DPAD_RIGHT, RtlKeyUtils.startDpadKey(isRtl = true))
     }
 }

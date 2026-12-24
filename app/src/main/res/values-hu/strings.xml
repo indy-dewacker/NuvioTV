@@ -1059,8 +1059,6 @@
     <string name="profile_confirm">Megerősítés</string>
     <string name="profile_delete">Törlés</string>
     <string name="profile_addons">kiegészítők</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Háttér</string>
     <string name="profile_avatar_none_selected">Nincs avatar kiválasztva</string>
     <string name="profile_add_new">Profil hozzáadása</string>
     <string name="profile_cancel">Mégse</string>
@@ -1534,8 +1532,6 @@
     <string name="nav_search">Keresés</string>
     <string name="nav_calendar">Naptár</string>
     <string name="nav_addons">Kiegészítők</string>
-    <string name="nav_movies">Filmek</string>
-    <string name="nav_series">Sorozatok</string>
     <string name="nav_settings">Beállítások</string>
     <string name="action_select">Kiválasztás</string>
     <string name="cd_expand_sidebar">Oldalsáv kibontása</string>

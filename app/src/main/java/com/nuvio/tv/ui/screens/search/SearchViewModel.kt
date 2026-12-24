@@ -553,7 +553,6 @@ class SearchViewModel @Inject constructor(
                     catalogRows = emptyList()
                 )
             }
-            ensureDiscoverLoaded()
             return
         }
 

@@ -35,7 +35,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -77,7 +76,6 @@ import coil3.request.ImageRequest
 import coil3.request.transformations
 import coil3.request.crossfade
 import kotlin.math.roundToInt
-import java.util.concurrent.TimeUnit
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
@@ -144,8 +142,6 @@ fun ContinueWatchingSection(
     onItemFocused: (itemIndex: Int) -> Unit = {},
     blurUnwatchedEpisodes: Boolean = false,
     useEpisodeThumbnails: Boolean = true,
-    downFocusRequester: FocusRequester? = null,
-    entryFocusRequester: FocusRequester? = null,
     focusRequesters: MutableMap<Int, FocusRequester> = remember { mutableMapOf() },
     rowFocusRequester: FocusRequester = remember { FocusRequester() },
     listState: LazyListState = rememberLazyListState(),
@@ -182,9 +178,7 @@ fun ContinueWatchingSection(
         }
     }
 
-    Column(modifier = modifier.then(
-        if (entryFocusRequester != null) Modifier.focusRequester(entryFocusRequester) else Modifier
-    )) {
+    Column(modifier = modifier) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -282,11 +276,6 @@ fun ContinueWatchingSection(
                                 onItemFocused(index)
                             }
                         }
-                        .then(
-                            if (downFocusRequester != null) {
-                                Modifier.focusProperties { down = downFocusRequester }
-                            } else Modifier
-                        )
                         .then(focusModifier)
                 )
             }
@@ -1236,21 +1225,4 @@ private fun isSelectKey(keyCode: Int): Boolean {
 
 private fun firstNonBlank(vararg candidates: String?): String? {
     return candidates.firstOrNull { !it.isNullOrBlank() }?.trim()
-}
-
-internal fun formatRemainingTime(
-    remainingMs: Long,
-    strHoursMinLeft: String,
-    strMinLeft: String,
-    strAlmostDone: String
-): String {
-    val totalMinutes = TimeUnit.MILLISECONDS.toMinutes(remainingMs)
-    val hours = totalMinutes / 60
-    val minutes = totalMinutes % 60
-
-    return when {
-        hours > 0 -> strHoursMinLeft.format(hours, minutes)
-        minutes > 0 -> strMinLeft.format(minutes)
-        else -> strAlmostDone
-    }
 }
