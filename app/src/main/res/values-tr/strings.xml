@@ -1237,10 +1237,6 @@
             <item quantity="other">%1$d saniye geçmesine rağmen hala yükleniyor</item>
         </plurals>
     <string name="player_speed_title">Oynatma Hızı</string>
-    <string name="player_more_actions_title">Daha Fazla</string>
-    <string name="player_more_speed">Oynatma Hızı</string>
-    <string name="player_more_aspect_ratio">Görüntü Oranı</string>
-    <string name="player_more_open_external">Harici Oynatıcıda Aç</string>
 
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">KAYNAK</string>
@@ -1316,7 +1312,7 @@
     <string name="audio_downmix_lfe_level_half">%50</string>
     <string name="audio_downmix_lfe_level_full">%100</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Altyazılar</string>
     <string name="subtitle_no_builtin">Dosyaya gömülü altyazı yok</string>
     <string name="subtitle_loading_addon">Altyazılar eklentilerden yükleniyor\u2026</string>
@@ -1341,8 +1337,6 @@
     <string name="subtitle_off">Kapalı</string>
     <string name="subtitle_style_title">Altyazı Stili</string>
     <string name="subtitle_style_customize">Özelleştir</string>
-    <string name="subtitle_style_color">Renk</string>
-    <string name="subtitle_style_reset">Sıfırla</string>
     <string name="subtitle_style_font_size">Yazı Boyutu</string>
     <string name="subtitle_style_bold">Kalın</string>
     <string name="subtitle_style_text_color">Metin Rengi</string>
@@ -1352,7 +1346,6 @@
     <string name="subtitle_style_brightness_hdr">Parlaklık (HDR)</string>
     <string name="subtitle_style_outline">Dış Çizgi</string>
     <string name="subtitle_style_bottom_offset">Alt Konum</string>
-    <string name="subtitle_style_defaults">Varsayılanlar</string>
     <string name="subtitle_style_on">Açık</string>
     <string name="subtitle_style_off">Kapalı</string>
     <string name="panel_failed_load_streams">Kaynaklar yüklenemedi</string>
@@ -1664,7 +1657,6 @@
     <string name="diag_value_off">Kapalı</string>
     <string name="diag_value_conversions_fmt">%2$d üzerinden %1$d başarılı</string>
     <string name="diag_value_never_rendered">Hiç görüntülenmedi</string>
-    <string name="player_error_play_stream_failed">Seçilen yayın oynatılamadı</string>
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
     <string name="unit_size_mb">%1$s MB</string>
@@ -1714,7 +1706,6 @@
     <string name="player_stream_error_missing_content_type">İçerik türü belirtilmemiş</string>
 
     <!-- Playback subtitle settings -->
-    <string name="subtitle_style_weight">Kalınlık</string>
 
     <!-- Plugin screen -->
 

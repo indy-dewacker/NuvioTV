@@ -1434,7 +1434,7 @@ fun PlayerRuntimeController.scheduleHideControls() {
     hideControlsJob = scope.launch {
         delay(3000)
         if (_uiState.value.isPlaying && !_uiState.value.showAudioOverlay &&
-            !_uiState.value.showSubtitleOverlay && !_uiState.value.showSubtitleStylePanel &&
+            !_uiState.value.showSubtitleOverlay &&
             !_uiState.value.showSpeedDialog && !_uiState.value.showMoreDialog &&
             !_uiState.value.showDiscTitlesDialog &&
             !_uiState.value.showSubtitleDelayOverlay &&
@@ -1455,7 +1455,6 @@ internal fun PlayerRuntimeController.showSubtitleDelayOverlay() {
             showSubtitleDelayOverlay = true,
             showAudioOverlay = false,
             showSubtitleOverlay = false,
-            showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
             showSpeedDialog = false
         )
@@ -1547,7 +1546,7 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
     pauseOverlayJob = scope.launch {
         delay(pauseOverlayDelayMs)
         val s = _uiState.value
-        val anyPanelOpen = s.showSubtitleOverlay || s.showSubtitleStylePanel ||
+        val anyPanelOpen = s.showSubtitleOverlay ||
             s.showSpeedDialog || s.showMoreDialog || s.showDiscTitlesDialog || s.showEpisodesPanel ||
             s.showSourcesPanel || s.showChaptersPanel || s.showAudioOverlay || s.showStreamInfoOverlay ||
             s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay
@@ -1633,14 +1632,6 @@ fun PlayerRuntimeController.onEvent(
                 }
             }
             if (showPlaybackControls) showControlsTemporarily()
-        }
-        PlayerEvent.OnSeekForward -> {
-            if (_playbackTimeline.value.isLive) return
-            onEvent(PlayerEvent.OnSeekBy(deltaMs = PlayerScrubRates.STEP_SHORT_MS))
-        }
-        PlayerEvent.OnSeekBackward -> {
-            if (_playbackTimeline.value.isLive) return
-            onEvent(PlayerEvent.OnSeekBy(deltaMs = -PlayerScrubRates.STEP_SHORT_MS))
         }
         is PlayerEvent.OnSeekBy -> {
             if (_playbackTimeline.value.isLive) return
@@ -1728,10 +1719,6 @@ fun PlayerRuntimeController.onEvent(
             seekToChapter(chapter.startMs)
         }
         is PlayerEvent.OnSelectAudioTrack -> {
-            logSwitchTrace(
-                stage = "event-select-audio",
-                message = "index=${event.index}"
-            )
             rememberAudioSelection(event.index)
             selectAudioTrack(event.index)
             _uiState.update {
@@ -1782,15 +1769,10 @@ fun PlayerRuntimeController.onEvent(
             }
         }
         is PlayerEvent.OnSelectSubtitleTrack -> {
-            logSwitchTrace(
-                stage = "event-select-subtitle-internal",
-                message = "index=${event.index}"
-            )
             selectInternalSubtitleByUser(event.index)
             _uiState.update {
                 it.copy(
                     showSubtitleOverlay = true,
-                    showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
                     showControls = true,
@@ -1799,15 +1781,10 @@ fun PlayerRuntimeController.onEvent(
             }
         }
         PlayerEvent.OnDisableSubtitles -> {
-            logSwitchTrace(
-                stage = "event-disable-subtitles",
-                message = "selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex}"
-            )
             disableSubtitlesByUser()
             _uiState.update {
                 it.copy(
                     showSubtitleOverlay = true,
-                    showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
                     showControls = true,
@@ -1817,15 +1794,10 @@ fun PlayerRuntimeController.onEvent(
             }
         }
         is PlayerEvent.OnSelectAddonSubtitle -> {
-            logSwitchTrace(
-                stage = "event-select-subtitle-addon",
-                message = "addonId=${event.subtitle.id} addonLang=${event.subtitle.lang} addonName=${event.subtitle.addonName}"
-            )
             selectAddonSubtitleByUser(event.subtitle)
             _uiState.update {
                 it.copy(
                     showSubtitleOverlay = true,
-                    showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
                     showControls = true
@@ -1879,7 +1851,6 @@ fun PlayerRuntimeController.onEvent(
                 it.copy(
                     showAudioOverlay = true,
                     showSubtitleOverlay = false,
-                    showSubtitleStylePanel = false,
                     showMoreDialog = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
@@ -1897,29 +1868,12 @@ fun PlayerRuntimeController.onEvent(
                     subtitleSyncPanel = null,
                     showSubtitleOverlay = true,
                     showAudioOverlay = false,
-                    showSubtitleStylePanel = false,
                     showMoreDialog = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
                     showControls = true
                 )
             }
-        }
-        PlayerEvent.OnOpenSubtitleStylePanel -> {
-            _uiState.update {
-                it.copy(
-                    showSubtitleOverlay = false,
-                    showSubtitleStylePanel = true,
-                    showMoreDialog = false,
-                    showSubtitleTimingDialog = false,
-                    showSubtitleDelayOverlay = false,
-                    showControls = true
-                )
-            }
-        }
-        PlayerEvent.OnDismissSubtitleStylePanel -> {
-            _uiState.update { it.copy(showSubtitleStylePanel = false) }
-            scheduleHideControls()
         }
         PlayerEvent.OnShowSubtitleTimingDialog -> {
             showSubtitleTimingDialog()
@@ -1932,9 +1886,6 @@ fun PlayerRuntimeController.onEvent(
         }
         is PlayerEvent.OnApplySubtitleAutoSyncCue -> {
             applySubtitleAutoSyncCue(event.cueStartTimeMs)
-        }
-        PlayerEvent.OnReloadSubtitleAutoSyncCues -> {
-            reloadSubtitleAutoSyncCues()
         }
         PlayerEvent.OnShowSubtitleDelayOverlay -> {
             showSubtitleDelayOverlay()
@@ -1969,7 +1920,6 @@ fun PlayerRuntimeController.onEvent(
                     showSpeedDialog = true,
                     showAudioOverlay = false,
                     showSubtitleOverlay = false,
-                    showSubtitleStylePanel = false,
                     showMoreDialog = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
@@ -1983,7 +1933,6 @@ fun PlayerRuntimeController.onEvent(
                     showMoreDialog = true,
                     showAudioOverlay = false,
                     showSubtitleOverlay = false,
-                    showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
                     showSpeedDialog = false,
@@ -2049,7 +1998,6 @@ fun PlayerRuntimeController.onEvent(
                     showAudioOverlay = false,
                     showSubtitleOverlay = false,
                     subtitleSyncPanel = null,
-                    showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
                     showSpeedDialog = false,
                     showDiscTitlesDialog = false,
@@ -2070,46 +2018,11 @@ fun PlayerRuntimeController.onEvent(
             loadDiscTitleLanguages()
         }
         is PlayerEvent.OnSelectDiscTitle -> selectDiscTitle(event.name)
-        PlayerEvent.OnRetry -> {
-            hasRenderedFirstFrame = false
-            endDetectionArmed = false
-            mpvEofSeenClear = false
-            exoEndOverrunHandled = false
-            resetRecoveryRetryLimits()
-            playbackIssueReportRequestVersion.incrementAndGet()
-            resetErrorRetryState()
-            lastPlaybackIssueError = null
-            clearPendingEngineSwitchTrackPreference()
-            resetPostPlayOverlayState(clearEpisode = false)
-            _uiState.update { state ->
-                state.copy(
-                    error = null,
-                    playbackIssueReportStatus = PlaybackIssueReportStatus.Idle,
-                    playbackIssueReportId = null,
-                    playbackIssueReportError = null,
-                    loadingIssueReportVisible = false,
-                    loadingIssueElapsedMs = 0L,
-                    showLoadingOverlay = state.loadingOverlayEnabled,
-                    showSubtitleTimingDialog = false,
-                    showSubtitleDelayOverlay = false
-                )
-            }
-            releasePlayer()
-            reinitializeCurrentStream()
-        }
         PlayerEvent.OnReportPlaybackIssue -> {
             submitPlaybackIssueReport()
         }
         PlayerEvent.OnParentalGuideHide -> {
             _uiState.update { it.copy(showParentalGuide = false) }
-        }
-        is PlayerEvent.OnShowDisplayModeInfo -> {
-            _uiState.update {
-                it.copy(
-                    displayModeInfo = event.info,
-                    showDisplayModeInfo = true
-                )
-            }
         }
         PlayerEvent.OnHideDisplayModeInfo -> {
             _uiState.update { it.copy(showDisplayModeInfo = false) }
@@ -2263,17 +2176,9 @@ fun PlayerRuntimeController.onEvent(
             }
         }
         PlayerEvent.OnSwitchInternalPlayerEngine -> {
-            logSwitchTrace(
-                stage = "event-switch-engine",
-                message = "requestedByUser=true"
-            )
             switchInternalPlayerEngineManually()
         }
         PlayerEvent.OnSwitchToMpvPlayer -> {
-            logSwitchTrace(
-                stage = "event-switch-to-mpv",
-                message = "requestedByUser=true"
-            )
             switchToInternalPlayerEngine(InternalPlayerEngine.MVP_PLAYER, reason = "user-error-dialog-switch-to-mpv")
         }
         PlayerEvent.OnPlayWithoutAudio -> {

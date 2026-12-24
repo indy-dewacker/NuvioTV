@@ -117,17 +117,6 @@ class PlayerRecoveryRetryLimitTest {
     }
 
     @Test
-    fun `a retry by the user starts with fresh retry limits`() = runTest {
-        val controller = controller()
-        useUpLimits()
-
-        controller.onEvent(PlayerEvent.OnRetry)
-
-        runCurrent()
-        assertFreshLimits()
-    }
-
-    @Test
     fun `an engine picked by the user starts with fresh retry limits`() = runTest {
         val controller = controller()
         useUpLimits()

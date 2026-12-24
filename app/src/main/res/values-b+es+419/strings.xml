@@ -1241,10 +1241,6 @@
     <item quantity="other">Sigue cargando después de %1$d segundos</item>
 </plurals>
     <string name="player_speed_title">Velocidad de Reproducción</string>
-    <string name="player_more_actions_title">Más Acciones</string>
-    <string name="player_more_speed">Velocidad de Reproducción</string>
-    <string name="player_more_aspect_ratio">Relación de Aspecto</string>
-    <string name="player_more_open_external">Abrir en reproductor externo</string>
     <string name="player_error_no_stream_url">No se proporcionó una URL de stream</string>
 
     <string name="stream_info_section_source">ORIGEN</string>
@@ -1342,8 +1338,6 @@
     <string name="subtitle_style_title">Estilo de Subtítulos</string>
     <string name="subtitle_style_customize">Personalizar</string>
     <string name="subtitle_style_customize_ass">Personalizar estilos ASS/SSA</string>
-    <string name="subtitle_style_color">Color</string>
-    <string name="subtitle_style_reset">Restablecer</string>
     <string name="subtitle_style_font_size">Tamaño de Fuente</string>
     <string name="subtitle_style_bold">Negrita</string>
     <string name="subtitle_style_text_color">Color del Texto</string>
@@ -1353,10 +1347,8 @@
     <string name="subtitle_style_brightness_hdr">Brillo (HDR)</string>
     <string name="subtitle_style_outline">Contorno</string>
     <string name="subtitle_style_bottom_offset">Desplazamiento Inferior</string>
-    <string name="subtitle_style_defaults">Predeterminados</string>
     <string name="subtitle_style_on">Activado</string>
     <string name="subtitle_style_off">Desactivado</string>
-    <string name="subtitle_style_weight">Grosor</string>
     <string name="panel_failed_load_streams">Error al cargar fuentes</string>
     <string name="panel_failed_load_episodes">Error al cargar episodios</string>
 
@@ -2018,7 +2010,6 @@
     <string name="diag_value_never_rendered">Nunca se renderizó</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">No se pudo reproducir la transmisión seleccionada</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

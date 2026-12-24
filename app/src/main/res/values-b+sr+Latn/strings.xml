@@ -1260,10 +1260,6 @@
         <item quantity="other">I dalje se učitava nakon %1$d sekundi</item>
     </plurals>
     <string name="player_speed_title">Brzina reprodukcije</string>
-    <string name="player_more_actions_title">Više akcija</string>
-    <string name="player_more_speed">Brzina reprodukcije</string>
-    <string name="player_more_aspect_ratio">Odnos stranica (Aspect Ratio)</string>
-    <string name="player_more_open_external">Otvori u spoljnom plejeru</string>
     <string name="player_error_no_stream_url">Nije naveden URL strima</string>
 
     <string name="stream_info_section_source">IZVOR</string>
@@ -1364,8 +1360,6 @@
     <string name="subtitle_style_title">Stil titla</string>
     <string name="subtitle_style_customize">Prilagodi</string>
     <string name="subtitle_style_customize_ass">Prilagodi ASS/SSA stil</string>
-    <string name="subtitle_style_color">Boja</string>
-    <string name="subtitle_style_reset">Resetuj</string>
     <string name="subtitle_style_font_size">Veličina fonta</string>
     <string name="subtitle_style_bold">Podebljano</string>
     <string name="subtitle_style_text_color">Boja teksta</string>
@@ -1375,10 +1369,8 @@
     <string name="subtitle_style_brightness_hdr">Osvetljenost (HDR)</string>
     <string name="subtitle_style_outline">Ivica</string>
     <string name="subtitle_style_bottom_offset">Pomeraj od dna</string>
-    <string name="subtitle_style_defaults">Podrazumevano</string>
     <string name="subtitle_style_on">Uključeno</string>
     <string name="subtitle_style_off">Isključeno</string>
-    <string name="subtitle_style_weight">Debljina fonta</string>
     <string name="panel_failed_load_streams">Nije uspelo učitavanje strimova</string>
     <string name="panel_failed_load_episodes">Nije uspelo učitavanje epizoda</string>
 
@@ -2063,7 +2055,6 @@
     <string name="diag_value_never_rendered">Nikada nije prikazano</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Reprodukcija izabranog strima nije uspela</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

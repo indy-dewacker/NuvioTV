@@ -519,10 +519,6 @@
     <string name="player_error_title">Avspillingsfeil</string>
     <string name="player_go_back">Gå tilbake</string>
     <string name="player_speed_title">Avspillingshastighet</string>
-    <string name="player_more_actions_title">Flere handlinger</string>
-    <string name="player_more_speed">Avspillingshastighet</string>
-    <string name="player_more_aspect_ratio">Aspektforhold</string>
-    <string name="player_more_open_external">Åpne i ekstern spiller</string>
 
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Kilder</string>
@@ -558,7 +554,7 @@
     <string name="audio_mix_range_saved">Område: %1$d dB til %2$d dB (lagret)</string>
     <string name="audio_mix_unavailable">Forsterkning er ikke tilgjengelig på denne enheten</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Undertekster</string>
     <string name="subtitle_no_builtin">Ingen innebygde undertekster tilgjengelig</string>
     <string name="subtitle_loading_addon">Laster undertekster fra tillegg\u2026</string>
@@ -582,14 +578,11 @@
     <string name="subtitle_off">Av</string>
     <string name="subtitle_style_title">Undertekststil</string>
     <string name="subtitle_style_customize">Tilpass</string>
-    <string name="subtitle_style_color">Farge</string>
-    <string name="subtitle_style_reset">Tilbakestill</string>
     <string name="subtitle_style_font_size">Skriftstørrelse</string>
     <string name="subtitle_style_bold">Fet</string>
     <string name="subtitle_style_text_color">Tekstfarge</string>
     <string name="subtitle_style_outline">Oversikt</string>
     <string name="subtitle_style_bottom_offset">Nedre offset</string>
-    <string name="subtitle_style_defaults">Standardverdier</string>
     <string name="subtitle_style_on">På</string>
     <string name="subtitle_style_off">Av</string>
     <string name="panel_failed_load_streams">Kunne ikke laste strømmer</string>

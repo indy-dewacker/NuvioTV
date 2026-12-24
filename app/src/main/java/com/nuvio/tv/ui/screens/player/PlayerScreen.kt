@@ -28,9 +28,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -214,7 +212,6 @@ fun PlayerScreen(
     val episodesFocusRequester = remember { FocusRequester() }
     val chaptersFocusRequester = remember { FocusRequester() }
     val subtitleSyncFocusRequester = remember { FocusRequester() }
-    val streamsFocusRequester = remember { FocusRequester() }
     val sourceStreamsFocusRequester = remember { FocusRequester() }
     val skipIntroFocusRequester = remember { FocusRequester() }
     val streamInfoFocusRequester = remember { FocusRequester() }
@@ -348,8 +345,6 @@ fun PlayerScreen(
             viewModel.onEvent(PlayerEvent.OnDismissSubtitleTimingDialog)
         } else if (uiState.showSubtitleDelayOverlay) {
             viewModel.onEvent(PlayerEvent.OnHideSubtitleDelayOverlay)
-        } else if (uiState.showSubtitleStylePanel) {
-            viewModel.onEvent(PlayerEvent.OnDismissSubtitleStylePanel)
         } else if (uiState.showSourcesPanel) {
             if (uiState.currentStreamUrl.isNullOrBlank()) {
                 exitPlayer()
@@ -518,7 +513,6 @@ fun PlayerScreen(
                 if (currentFrameRateMatchingMode == com.nuvio.tv.data.local.FrameRateMatchingMode.START_STOP) {
                     com.nuvio.tv.core.player.FrameRateUtils.restoreOriginalDisplayMode(activity)
                 } else {
-                    com.nuvio.tv.core.player.FrameRateUtils.cleanupDisplayListener()
                     com.nuvio.tv.core.player.FrameRateUtils.clearOriginalDisplayMode()
                 }
             }
@@ -531,7 +525,6 @@ fun PlayerScreen(
         uiState.showEpisodesPanel,
         uiState.showSourcesPanel,
         uiState.showChaptersPanel,
-        uiState.showSubtitleStylePanel,
         uiState.showSubtitleDelayOverlay,
         uiState.showSubtitleTimingDialog,
         uiState.showAudioOverlay,
@@ -543,7 +536,7 @@ fun PlayerScreen(
         if (uiState.error != null) return@LaunchedEffect
         if (uiState.showControls && !uiState.showEpisodesPanel && !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
             !uiState.showAudioOverlay && !uiState.showSubtitleOverlay &&
-            !uiState.showSubtitleStylePanel && !uiState.showSubtitleDelayOverlay &&
+            !uiState.showSubtitleDelayOverlay &&
             !uiState.showSubtitleTimingDialog &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog)
         ) {
@@ -667,7 +660,6 @@ fun PlayerScreen(
                         !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
                         !uiState.showAudioOverlay &&
                         !uiState.showSubtitleOverlay &&
-                        !uiState.showSubtitleStylePanel &&
                         !uiState.showSubtitleTimingDialog &&
                         !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog)
                     ) {
@@ -683,7 +675,6 @@ fun PlayerScreen(
                     !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
                     !uiState.showAudioOverlay &&
                     !uiState.showSubtitleOverlay &&
-                    !uiState.showSubtitleStylePanel &&
                     !uiState.showSubtitleTimingDialog &&
                     !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog)
                 ) {
@@ -806,7 +797,7 @@ fun PlayerScreen(
                 val panelOrDialogOpen = uiState.showEpisodesPanel || uiState.showSourcesPanel ||
                         uiState.showChaptersPanel ||
                         uiState.showAudioOverlay || uiState.showSubtitleOverlay ||
-                        uiState.showSubtitleStylePanel || (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) ||
+                        (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) ||
                         uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog ||
                         uiState.showMoreDialog ||
                         shouldConfirmNextEpisodeOnEnd ||
@@ -1000,7 +991,6 @@ fun PlayerScreen(
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
                 !uiState.showAudioOverlay &&
                 !uiState.showSubtitleOverlay &&
-                !uiState.showSubtitleStylePanel &&
                 !uiState.showSubtitleDelayOverlay &&
                 !uiState.showSubtitleTimingDialog &&
                 !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) &&
@@ -1014,7 +1004,6 @@ fun PlayerScreen(
         val playerControlsVisible = uiState.showControls && uiState.error == null &&
             !uiState.showLoadingOverlay && !uiState.showPauseOverlay &&
             !uiState.showStreamInfoOverlay &&
-            !uiState.showSubtitleStylePanel &&
             !uiState.showSubtitleDelayOverlay &&
             !uiState.showEpisodesPanel &&
             !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
@@ -1042,7 +1031,7 @@ fun PlayerScreen(
 
         if (!exitDispatched) {
             Box(modifier = playerSurfaceModifier) {
-                val previewConfiguredSubtitlePosition = uiState.showSubtitleOverlay || uiState.showSubtitleStylePanel
+                val previewConfiguredSubtitlePosition = uiState.showSubtitleOverlay
                 val subtitleCueState by viewModel.controller.subtitleCueTracker.state.collectAsState()
                 val prescannedSubtitleTexts by viewModel.controller.subtitleCueTracker.prescannedTexts.collectAsState()
                 val renderedSubtitleStyle = uiState.effectiveSubtitleStyle
@@ -1344,7 +1333,6 @@ fun PlayerScreen(
                 }
                 viewModel.onEvent(PlayerEvent.OnSkipIntro)
             },
-            onDismiss = { viewModel.onEvent(PlayerEvent.OnDismissSkipIntro) },
             onVisibilityChanged = { skipButtonActuallyVisible = it },
             onFocused = { viewModel.scheduleHideControls() },
             focusRequester = skipIntroFocusRequester,
@@ -1421,7 +1409,6 @@ fun PlayerScreen(
             !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
             !uiState.showAudioOverlay &&
             !uiState.showSubtitleOverlay &&
-            !uiState.showSubtitleStylePanel &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) &&
             !uiState.showMoreDialog &&
             !uiState.showDisplayModeInfo
@@ -1475,9 +1462,6 @@ fun PlayerScreen(
                 },
                 onPlayPause = { viewModel.onEvent(PlayerEvent.OnPlayPause) },
                 onPlayNextEpisode = { viewModel.onEvent(PlayerEvent.OnPlayNextEpisode) },
-                onSeekForward = { viewModel.onEvent(PlayerEvent.OnSeekForward) },
-                onSeekBackward = { viewModel.onEvent(PlayerEvent.OnSeekBackward) },
-                onSeekTo = { viewModel.onEvent(PlayerEvent.OnSeekTo(it)) },
                 onShowChaptersPanel = { viewModel.onEvent(PlayerEvent.OnShowChaptersPanel) },
                 onShowEpisodesPanel = { viewModel.onEvent(PlayerEvent.OnShowEpisodesPanel) },
                 onShowSourcesPanel = { viewModel.onEvent(PlayerEvent.OnShowSourcesPanel) },
@@ -1530,9 +1514,7 @@ fun PlayerScreen(
                     viewModel.scheduleHideControls()
                     viewModel.onUserInteraction()
                 },
-                onHideControls = { viewModel.hideControls() },
-                onBack = { exitPlayer() },
-                skipButtonVisible = skipButtonActuallyVisible
+                onHideControls = { viewModel.hideControls() }
             )
         }
 
@@ -1583,7 +1565,6 @@ fun PlayerScreen(
                 uiState.error == null &&
                 !uiState.showLoadingOverlay &&
                 !uiState.showPauseOverlay &&
-                !uiState.showSubtitleStylePanel &&
                 !uiState.showEpisodesPanel &&
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
                 !uiState.showAudioOverlay &&
@@ -1701,7 +1682,6 @@ fun PlayerScreen(
                 EpisodesSidePanel(
                     uiState = uiState,
                     episodesFocusRequester = episodesFocusRequester,
-                    streamsFocusRequester = streamsFocusRequester,
                     onClose = { viewModel.onEvent(PlayerEvent.OnDismissEpisodesPanel) },
                     onBackToEpisodes = { viewModel.onEvent(PlayerEvent.OnBackFromEpisodeStreams) },
                     onReloadEpisodeStreams = { viewModel.onEvent(PlayerEvent.OnReloadEpisodeStreams) },
@@ -1760,57 +1740,6 @@ fun PlayerScreen(
                     onStreamSelected = { viewModel.onEvent(PlayerEvent.OnSourceStreamSelected(it)) },
                     onExpandStreams = { viewModel.controller.expandSourceFilteredStreamsIfNeeded() },
                     modifier = Modifier.align(Alignment.CenterEnd)
-                )
-            }
-        }
-
-        // Subtitle style panel scrim
-        AnimatedVisibility(
-            visible = uiState.showSubtitleStylePanel && uiState.error == null,
-            enter = fadeIn(animationSpec = tween(120)),
-            exit = fadeOut(animationSpec = tween(120))
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.35f))
-            )
-        }
-
-        // Subtitle style panel
-        AnimatedVisibility(
-            visible = uiState.showSubtitleStylePanel && uiState.error == null,
-            enter = slideInVertically(
-                animationSpec = tween(220),
-                initialOffsetY = { -it }
-            ),
-            exit = slideOutVertically(
-                animationSpec = tween(220),
-                targetOffsetY = { -it }
-            ),
-            modifier = playerControlsDim
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize()
-            ) {
-                val isUsingMpv = uiState.internalPlayerEngine == InternalPlayerEngine.MVP_PLAYER
-                val supportsAssStyleCustomization = uiState.isAssSubtitleSelected && isUsingMpv
-                val isAssStyleRestricted = uiState.isAssSubtitleStyleActive &&
-                    !(supportsAssStyleCustomization && uiState.editableSubtitleStyle.customizeAss)
-
-                SubtitleStyleSidePanel(
-                    subtitleStyle = uiState.editableSubtitleStyle,
-                    isEditingHdrStyle = uiState.isEditingHdrSubtitleStyle,
-                    onEvent = { event ->
-                        val allowed = !isAssStyleRestricted ||
-                            event is PlayerEvent.OnSetSubtitleSize ||
-                            (supportsAssStyleCustomization && event is PlayerEvent.OnSetSubtitleCustomizeAss)
-                        if (allowed) viewModel.onEvent(event)
-                    },
-                    isStyleDisabledByLibass = isAssStyleRestricted,
-                    supportsAssStyleCustomization = supportsAssStyleCustomization,
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
                 )
             }
         }
@@ -1907,7 +1836,6 @@ fun PlayerScreen(
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
                 !uiState.showAudioOverlay &&
                 !uiState.showSubtitleOverlay &&
-                !uiState.showSubtitleStylePanel &&
                 !uiState.showSubtitleDelayOverlay &&
                 !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) &&
                 !uiState.showMoreDialog,
@@ -2524,22 +2452,6 @@ private fun android.widget.FrameLayout.removeAssOverlayChildren() {
     }
 }
 
-/**
- * Remove ASS overlay views when hiding so the libass render thread stops.
- * [syncLibassOverlay] re-creates them on the next Compose update cycle.
- */
-private fun PlayerView.setAssOverlayVisibility(visibility: Int) {
-    if (visibility == android.view.View.GONE) {
-        for (containerId in intArrayOf(R.id.libass_overlay_container_gl)) {
-            val container = findViewById<android.widget.FrameLayout>(containerId) ?: continue
-            container.removeAssOverlayChildren()
-        }
-        setTag(R.id.libass_overlay_bound_player, null)
-        val player = player as? ExoPlayer ?: return
-        player.getAssHandlerCompat()?.videoFrameCallback = null
-    }
-}
-
 @Composable
 private fun PlayerControlsOverlay(
     uiState: PlayerUiState,
@@ -2551,9 +2463,6 @@ private fun PlayerControlsOverlay(
     progressBarUpFocusRequester: FocusRequester? = null,
     onPlayPause: () -> Unit,
     onPlayNextEpisode: () -> Unit,
-    onSeekForward: () -> Unit,
-    onSeekBackward: () -> Unit,
-    onSeekTo: (Long) -> Unit,
     onShowChaptersPanel: () -> Unit,
     onShowEpisodesPanel: () -> Unit,
     onShowSourcesPanel: () -> Unit,
@@ -2570,9 +2479,7 @@ private fun PlayerControlsOverlay(
     onShowStreamInfo: () -> Unit,
     onResetHideTimer: () -> Unit,
     onHideControls: () -> Unit,
-    onBack: () -> Unit,
     reportCodeVisible: Boolean,
-    skipButtonVisible: Boolean = false,
     subtitleReportingActive: Boolean = true,
     onSubtitleClearanceChanged: (Float) -> Unit = {},
     onSubtitleTitleBoundsChanged: (Float, Float) -> Unit = { _, _ -> }
@@ -3099,8 +3006,7 @@ private fun ControlButton(
     upFocusRequester: FocusRequester? = null,
     enabled: Boolean = true,
     onDownKey: (() -> Unit)? = null,
-    onFocused: (() -> Unit)? = null,
-    contentColor: Color = Color.White
+    onFocused: (() -> Unit)? = null
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
@@ -3149,7 +3055,7 @@ private fun ControlButton(
         colors = IconButtonDefaults.colors(
             containerColor = Color.Transparent,
             focusedContainerColor = Color.White,
-            contentColor = contentColor,
+            contentColor = Color.White,
             focusedContentColor = Color.Black
         ),
         shape = IconButtonDefaults.shape(shape = CircleShape)
@@ -4272,75 +4178,6 @@ private fun DiscTitleItem(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun MoreActionsDialog(
-    onPlaybackSpeed: () -> Unit,
-    onToggleAspectRatio: () -> Unit,
-    onOpenInExternalPlayer: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    Dialog(onDismissRequest = onDismiss) {
-        Box(
-            modifier = Modifier
-                .width(360.dp)
-                .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                .background(NuvioTheme.colors.BackgroundElevated)
-        ) {
-            Column(
-                modifier = Modifier.padding(NuvioTheme.spacing.xl),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.player_more_actions_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
-                )
-
-                MoreActionItem(
-                    text = stringResource(R.string.player_more_speed),
-                    onClick = onPlaybackSpeed
-                )
-                MoreActionItem(
-                    text = stringResource(R.string.player_more_aspect_ratio),
-                    onClick = onToggleAspectRatio
-                )
-                MoreActionItem(
-                    text = stringResource(R.string.player_more_open_external),
-                    onClick = onOpenInExternalPlayer
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun MoreActionItem(
-    text: String,
-    onClick: () -> Unit
-) {
-    var isFocused by remember { mutableStateOf(false) }
-
-    Card(
-        onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(10.dp))
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyLarge,
-            color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)
-        )
     }
 }
 

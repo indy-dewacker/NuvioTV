@@ -109,7 +109,6 @@ internal fun PlayerRuntimeController.showEpisodesPanel() {
             showControls = true,
             showAudioOverlay = false,
             showSubtitleOverlay = false,
-            showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
             showSpeedDialog = false,
             showMoreDialog = false
@@ -131,7 +130,6 @@ internal fun PlayerRuntimeController.showSourcesPanel() {
             showControls = true,
             showAudioOverlay = false,
             showSubtitleOverlay = false,
-            showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
             showSpeedDialog = false,
             showMoreDialog = false,
@@ -762,8 +760,6 @@ internal fun PlayerRuntimeController.switchToSourceStream(
     subtitleAddonRestoredByPersistedPreference = false
     pendingRestoredAddonSubtitle = null
     lastSavedPosition = 0L
-    _exoPlayer?.stop()
-    resetLoadingOverlayForNewStream()
 
     _uiState.update {
         it.clearFrameRateDetection().copy(
@@ -793,40 +789,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
     showStreamSourceIndicator(stream)
     resetPostPlayOverlayState(clearEpisode = false)
 
-    _exoPlayer?.let { player ->
-        scope.launch {
-            try {
-                val playerSettings = playerSettingsDataStore.playerSettings.first()
-                runAfrPreflightIfEnabled(
-                    url = playbackUrl,
-                    headers = playbackHeaders,
-                    frameRateMatchingMode = playerSettings.frameRateMatchingMode,
-                    resolutionMatchingEnabled = playerSettings.resolutionMatchingEnabled,
-                    mimeType = currentStreamMimeType
-                )
-                player.setMediaSource(
-                    mediaSourceFactory.createMediaSource(
-                        context = context,
-                        url = playbackUrl,
-                        headers = playbackHeaders,
-                        filename = currentFilename,
-                        responseHeaders = currentStreamResponseHeaders,
-                        mimeTypeOverride = currentStreamMimeType,
-                        audioDelayUsProvider = audioDelayUs::get,
-                        cacheKey = currentStreamCacheKey,
-                        bluray = currentStreamBluray,
-                        clearKeys = currentClearKeys
-                    )
-                )
-                player.playWhenReady = true
-                player.prepare()
-            } catch (e: Exception) {
-                _uiState.update { it.copy(error = e.message ?: context.getString(com.nuvio.tv.R.string.player_error_play_stream_failed)) }
-            }
-        }
-    } ?: run {
-        initializePlayer(playbackUrl, playbackHeaders)
-    }
+    initializePlayer(playbackUrl, playbackHeaders)
 
     loadSavedProgressFor(currentSeason, currentEpisode)
 }
@@ -1296,7 +1259,6 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
             postPlayMode = null,
             postPlayDismissedForCurrentEpisode = true,
             playbackEnded = false,
-            isNextEpisodeMetadataResolved = false,
         )
     }
     if (!isAutoPlay) showStreamSourceIndicator(stream)
@@ -1343,7 +1305,6 @@ internal fun PlayerRuntimeController.showEpisodeStreamPicker(video: Video, force
             showControls = true,
             showAudioOverlay = false,
             showSubtitleOverlay = false,
-            showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
             showSpeedDialog = false,
             showMoreDialog = false,
@@ -1663,13 +1624,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                 innerJob.cancel()
             }
 
-            val resolveRun = selectedStream?.let { selected ->
-                resolveNextEpisodeStream(
-                    selected = selected,
-                    nextVideo = nextVideo,
-                    streams = lastSuccessData.orEmpty().flatMap { addon -> addon.streams }
-                )
-            }
+            val resolveRun = selectedStream?.let { selected -> resolveNextEpisodeStream(selected) }
             val streamToPlay = resolveRun?.resolved
             if (streamToPlay != null) {
                 val sourceName = (streamToPlay.name?.takeIf { it.isNotBlank() } ?: streamToPlay.addonName).trim()
@@ -1731,52 +1686,17 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
 }
 
 /**
- * Resolves the stream auto-play picked for the next episode.
- *
- * When its stream cannot be played and falling back to the next matching source is on, the
- * next stream the selection would pick from [streams] is resolved instead, up to the configured
- * number of further sources, the way the stream screen falls back. Only when none resolves does the
- * episode's source list open. The run says which sources were tried, so the fallback in the player
- * goes on from them if the stream that resolved fails to start.
+ * Resolves the stream auto-play picked for the next episode. An addon stream is a URL already, so
+ * it is the one played; the run says it was tried, so the fallback in the player goes on from it if
+ * it fails to start.
  */
-private suspend fun PlayerRuntimeController.resolveNextEpisodeStream(
-    selected: Stream,
-    nextVideo: Video,
-    streams: List<Stream>
-): AutoPlayFallbackRun<Stream, Unit> {
-    val settings = playerSettingsDataStore.playerSettings.first()
-    if (!settings.streamAutoPlayFallbackActive) {
-        return AutoPlayFallbackRun(
-            resolved = selected,
-            failure = null,
-            triedKeys = setOf(selected.sourceFallbackKey()),
-            attempts = 0
-        )
-    }
-    val installedAddonNames = enabledInstalledAddons().map { addon -> addon.displayName }.toSet()
-    return resolveWithSourceFallback<Stream, Unit>(
-        first = selected,
-        maxSources = settings.streamAutoPlayFallbackMaxSources,
-        resolve = { candidate ->
-            // An addon stream is a URL already, so there is nothing to resolve.
-            AutoPlayResolveAttempt.Resolved(candidate)
-        },
-        nextCandidate = { failed, triedKeys ->
-            nextSourceFallbackCandidate(
-                streams = streams,
-                settings = settings,
-                installedAddonNames = installedAddonNames,
-                triedKeys = triedKeys
-            )?.also { next ->
-                Log.i(
-                    PlayerRuntimeController.TAG,
-                    "Next episode source from ${failed.addonName} could not be resolved, " +
-                        "falling back to ${next.name ?: next.addonName} from ${next.addonName}"
-                )
-            }
-        }
+private fun resolveNextEpisodeStream(selected: Stream): AutoPlayFallbackRun<Stream, Unit> =
+    AutoPlayFallbackRun(
+        resolved = selected,
+        failure = null,
+        triedKeys = setOf(selected.sourceFallbackKey()),
+        attempts = 0
     )
-}
 
 internal suspend fun PlayerRuntimeController.enabledInstalledAddons(): List<com.nuvio.tv.domain.model.Addon> =
     addonRepository.getInstalledAddons().first().enabledAddons()

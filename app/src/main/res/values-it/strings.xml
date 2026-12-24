@@ -1055,10 +1055,6 @@
         <item quantity="other">Ancora in caricamento da %1$d secondi</item>
     </plurals>
 <string name="player_speed_title">Velocità di riproduzione</string>
-<string name="player_more_actions_title">Altre azioni</string>
-<string name="player_more_speed">Velocità di riproduzione</string>
-<string name="player_more_aspect_ratio">Proporzioni</string>
-<string name="player_more_open_external">Apri in un player esterno</string>
 <string name="player_error_no_stream_url">Nessun URL dello stream fornito</string>
 
 <string name="stream_info_section_source">SORGENTE</string>
@@ -1150,18 +1146,14 @@
 <string name="subtitle_off">Disattivo</string>
 <string name="subtitle_style_title">Stile sottotitoli</string>
 <string name="subtitle_style_customize">Personalizza</string>
-<string name="subtitle_style_color">Colore</string>
-<string name="subtitle_style_reset">Ripristina</string>
 <string name="subtitle_style_font_size">Dimensione Font</string>
 <string name="subtitle_style_bold">Grassetto</string>
 <string name="subtitle_style_text_color">Colore Testo</string>
 <string name="subtitle_style_text_opacity">Opacità testo</string>
 <string name="subtitle_style_outline">Bordo</string>
 <string name="subtitle_style_bottom_offset">Offset Inferiore</string>
-<string name="subtitle_style_defaults">Default</string>
 <string name="subtitle_style_on">Attivo</string>
 <string name="subtitle_style_off">Spento</string>
-<string name="subtitle_style_weight">Peso</string>
 <string name="panel_failed_load_streams">Errore nel caricamento degli stream</string>
 <string name="panel_failed_load_episodes">Errore nel caricamento degli episodi</string>
 
@@ -1814,7 +1806,6 @@
 <string name="diag_value_never_rendered">Mai renderizzato</string>
 
     <!-- Player errors -->
-<string name="player_error_play_stream_failed">Impossibile riprodurre il flusso selezionato</string>
 
     <!-- Size and speed units -->
 <string name="unit_size_b">%1$d B</string>

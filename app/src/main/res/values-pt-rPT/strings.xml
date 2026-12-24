@@ -1219,10 +1219,6 @@
         <item quantity="other">Ainda a carregar após %1$d segundos</item>
     </plurals>
     <string name="player_speed_title">Velocidade de reprodução</string>
-    <string name="player_more_actions_title">Mais ações</string>
-    <string name="player_more_speed">Velocidade de reprodução</string>
-    <string name="player_more_aspect_ratio">Formato de imagem</string>
-    <string name="player_more_open_external">Abrir num leitor externo</string>
     <string name="player_error_no_stream_url">Nenhum URL de transmissão fornecido</string>
 
     <string name="stream_info_section_source">FONTE</string>
@@ -1320,8 +1316,6 @@
     <string name="subtitle_off">Desativado</string>
     <string name="subtitle_style_title">Estilo das legendas</string>
     <string name="subtitle_style_customize">Personalizar</string>
-    <string name="subtitle_style_color">Cor</string>
-    <string name="subtitle_style_reset">Repor</string>
     <string name="subtitle_style_font_size">Tamanho da letra</string>
     <string name="subtitle_style_bold">Negrito</string>
     <string name="subtitle_style_text_color">Cor do texto</string>
@@ -1331,10 +1325,8 @@
     <string name="subtitle_style_brightness_hdr">Brilho (HDR)</string>
     <string name="subtitle_style_outline">Contorno</string>
     <string name="subtitle_style_bottom_offset">Deslocamento inferior</string>
-    <string name="subtitle_style_defaults">Predefinições</string>
     <string name="subtitle_style_on">Ativado</string>
     <string name="subtitle_style_off">Desativado</string>
-    <string name="subtitle_style_weight">Espessura</string>
     <string name="panel_failed_load_streams">Falha ao carregar as fontes</string>
     <string name="panel_failed_load_episodes">Falha ao carregar os episódios</string>
 
@@ -1997,7 +1989,6 @@
     <string name="diag_value_never_rendered">Nunca renderizado</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Falha ao reproduzir a fonte selecionada</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

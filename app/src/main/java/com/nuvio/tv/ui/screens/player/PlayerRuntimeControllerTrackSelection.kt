@@ -40,11 +40,6 @@ internal fun PlayerRuntimeController.showSeekOverlayTemporarily() {
 }
 
 internal fun PlayerRuntimeController.selectAudioTrack(trackIndex: Int) {
-    logSwitchTrace(
-        stage = "select-audio-track",
-        message = "trackIndex=$trackIndex usingMpv=${isUsingMpvEngine()} " +
-            "track=${_uiState.value.audioTracks.getOrNull(trackIndex)?.let { "${it.language}/${it.name}/${it.trackId}" } ?: "none"}"
-    )
     if (isUsingMpvEngine()) {
         val wasPlaying = isPlaybackCurrentlyPlaying()
         val track = _uiState.value.audioTracks.getOrNull(trackIndex)
@@ -84,10 +79,6 @@ internal fun PlayerRuntimeController.selectAudioTrack(trackIndex: Int) {
 
 internal fun PlayerRuntimeController.rememberAudioSelection(trackIndex: Int) {
     val selectedTrack = _uiState.value.audioTracks.getOrNull(trackIndex) ?: return
-    logSwitchTrace(
-        stage = "user-remember-audio",
-        message = "trackIndex=$trackIndex lang=${selectedTrack.language} name=${selectedTrack.name} id=${selectedTrack.trackId}"
-    )
     val basePreference = currentTrackPreferenceForPersistence()
     clearPendingEngineSwitchTrackPreference()
     persistedTrackPreference = null
@@ -164,11 +155,6 @@ internal fun PlayerRuntimeController.applyAddonSubtitleOverrideByLanguage(
 }
 
 internal fun PlayerRuntimeController.selectSubtitleTrack(trackIndex: Int) {
-    logSwitchTrace(
-        stage = "select-subtitle-track",
-        message = "trackIndex=$trackIndex usingMpv=${isUsingMpvEngine()} " +
-            "track=${_uiState.value.subtitleTracks.getOrNull(trackIndex)?.let { "${it.language}/${it.name}/${it.trackId}/forced=${it.isForced}" } ?: "none"}"
-    )
     if (isUsingMpvEngine()) {
         cancelPendingMpvAddonSubtitle()
         Log.d(PlayerRuntimeController.TAG, "Selecting INTERNAL subtitle trackIndex=$trackIndex (mpv)")
@@ -221,11 +207,6 @@ internal fun PlayerRuntimeController.selectSubtitleTrack(trackIndex: Int) {
 
 internal fun PlayerRuntimeController.rememberInternalSubtitleSelection(trackIndex: Int) {
     val selectedTrack = _uiState.value.subtitleTracks.getOrNull(trackIndex) ?: return
-    logSwitchTrace(
-        stage = "user-remember-subtitle-internal",
-        message = "trackIndex=$trackIndex lang=${selectedTrack.language} name=${selectedTrack.name} " +
-            "id=${selectedTrack.trackId} forced=${selectedTrack.isForced}"
-    )
     val rememberedSelection = PlayerRuntimeController.RememberedSubtitleSelection.Internal(
         track = buildRememberedInternalSubtitleSelectionForEngineSwitch(
             state = _uiState.value,
@@ -261,10 +242,6 @@ internal fun PlayerRuntimeController.rememberInternalSubtitleSelection(trackInde
 
 internal fun PlayerRuntimeController.disableSubtitles() {
     resetSubtitleAutoSyncState()
-    logSwitchTrace(
-        stage = "disable-subtitles",
-        message = "usingMpv=${isUsingMpvEngine()} selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex}"
-    )
     if (isUsingMpvEngine()) {
         cancelPendingMpvAddonSubtitle()
         if (mpvView?.disableSubtitles() == true) {
@@ -359,10 +336,6 @@ internal fun PlayerRuntimeController.refreshActiveSubtitleTrackAfterTimingChange
 }
 
 internal fun PlayerRuntimeController.rememberSubtitleDisabled() {
-    logSwitchTrace(
-        stage = "user-remember-subtitle-disabled",
-        message = "selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex} addonSelected=${_uiState.value.selectedAddonSubtitle != null}"
-    )
     val basePreference = currentTrackPreferenceForPersistence()
     isUserExplicitSubtitleSelection = true
     clearPendingEngineSwitchTrackPreference()
@@ -445,10 +418,6 @@ internal fun PlayerRuntimeController.cancelPendingMpvAddonSubtitle() {
 }
 
 internal fun PlayerRuntimeController.selectAddonSubtitle(subtitle: Subtitle, forceReload: Boolean = false) {
-    logSwitchTrace(
-        stage = "select-addon-subtitle",
-        message = "usingMpv=${isUsingMpvEngine()} addonId=${subtitle.id} addonLang=${subtitle.lang} addonName=${subtitle.addonName}"
-    )
     if (isUsingMpvEngine()) {
         val requestedKey = addonSubtitleKey(subtitle)
         // Restoring a selection after an engine switch repeats this request on each track refresh.
@@ -665,10 +634,6 @@ internal fun PlayerRuntimeController.attachAddonSubtitleViaMediaReload(subtitle:
 
 
 internal fun PlayerRuntimeController.rememberAddonSubtitleSelection(subtitle: Subtitle) {
-    logSwitchTrace(
-        stage = "user-remember-subtitle-addon",
-        message = "addonId=${subtitle.id} addonLang=${subtitle.lang} addonName=${subtitle.addonName}"
-    )
     val rememberedSelection = PlayerRuntimeController.RememberedSubtitleSelection.Addon(
         id = subtitle.id,
         url = subtitle.url,

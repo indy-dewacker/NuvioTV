@@ -1130,10 +1130,6 @@
             <item quantity="other">Все още се зарежда след %1$d секунди</item>
         </plurals>
     <string name="player_speed_title">Скорост на възпроизвеждане</string>
-    <string name="player_more_actions_title">Още действия</string>
-    <string name="player_more_speed">Скорост на възпроизвеждане</string>
-    <string name="player_more_aspect_ratio">Съотношение на страните</string>
-    <string name="player_more_open_external">Отваряне във външен плейър</string>
     <string name="player_error_no_stream_url">Не е предоставен URL адрес на източника</string>
     
     <string name="stream_info_section_source">ИЗТОЧНИК</string>
@@ -1225,8 +1221,6 @@
     <string name="subtitle_off">Изключено</string>
     <string name="subtitle_style_title">Стил на субтитрите</string>
     <string name="subtitle_style_customize">Персонализиране</string>
-    <string name="subtitle_style_color">Цвят</string>
-    <string name="subtitle_style_reset">Нулиране</string>
     <string name="subtitle_style_font_size">Размер на шрифта</string>
     <string name="subtitle_style_bold">Удебелен шрифт</string>
     <string name="subtitle_style_text_color">Цвят на текста</string>
@@ -1236,10 +1230,8 @@
     <string name="subtitle_style_brightness_hdr">Яркост (HDR)</string>
     <string name="subtitle_style_outline">Структура</string>
     <string name="subtitle_style_bottom_offset">Долно отместване</string>
-    <string name="subtitle_style_defaults">Настройки по подразбиране</string>
     <string name="subtitle_style_on">Включено</string>
     <string name="subtitle_style_off">Изключено</string>
-    <string name="subtitle_style_weight">Тегло</string>
     <string name="panel_failed_load_streams">Зареждането на потоци не бе успешно</string>
     <string name="panel_failed_load_episodes">Зареждането на епизодите не бе успешно</string>
     
@@ -1892,7 +1884,6 @@
     <string name="diag_value_never_rendered">Никога не се рендира</string>
 
 <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Възпроизвеждането на избрания източник не бе успешно</string>
 
 <!-- Size and speed units -->
     <string name="unit_size_b">%1$d Б</string>

@@ -1222,10 +1222,6 @@
         <item quantity="other">Nog steeds aan het laden na %1$d seconden</item>
     </plurals>
     <string name="player_speed_title">Afspeelsnelheid</string>
-    <string name="player_more_actions_title">Meer acties</string>
-    <string name="player_more_speed">Afspeelsnelheid</string>
-    <string name="player_more_aspect_ratio">Beeldverhouding</string>
-    <string name="player_more_open_external">Openen in externe speler</string>
     <string name="player_error_no_stream_url">Geen stream-URL opgegeven</string>
 
     <string name="stream_info_section_source">BRON</string>
@@ -1325,8 +1321,6 @@
     <string name="subtitle_style_title">Ondertitelstijl</string>
     <string name="subtitle_style_customize">Aanpassen</string>
     <string name="subtitle_style_customize_ass">ASS/SSA-opmaak aanpassen</string>
-    <string name="subtitle_style_color">Kleur</string>
-    <string name="subtitle_style_reset">Herstellen</string>
     <string name="subtitle_style_font_size">Lettergrootte</string>
     <string name="subtitle_style_bold">Vet</string>
     <string name="subtitle_style_text_color">Tekstkleur</string>
@@ -1336,10 +1330,8 @@
     <string name="subtitle_style_brightness_hdr">Helderheid (HDR)</string>
     <string name="subtitle_style_outline">Rand</string>
     <string name="subtitle_style_bottom_offset">Offset onderaan</string>
-    <string name="subtitle_style_defaults">Standaardwaarden</string>
     <string name="subtitle_style_on">Aan</string>
     <string name="subtitle_style_off">Uit</string>
-    <string name="subtitle_style_weight">Dikte</string>
     <string name="panel_failed_load_streams">Streams laden mislukt</string>
     <string name="panel_failed_load_episodes">Afleveringen laden mislukt</string>
 
@@ -2002,7 +1994,6 @@
     <string name="diag_value_never_rendered">Nooit weergegeven</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Kon de geselecteerde stream niet afspelen</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

@@ -952,10 +952,6 @@
         <item quantity="other">Ende duke u ngarkuar pas %1$d sekondash</item>
     </plurals>
     <string name="player_speed_title">Shpejtësia e riprodhimit</string>
-    <string name="player_more_actions_title">Më shumë veprime</string>
-    <string name="player_more_speed">Shpejtësia e riprodhimit</string>
-    <string name="player_more_aspect_ratio">Raporti i pamjes</string>
-    <string name="player_more_open_external">Hap në luajtës të jashtëm</string>
     <string name="player_error_no_stream_url">Nuk u dha URL transmetimi</string>
     <string name="stream_info_section_source">BURIMI</string>
     <string name="stream_info_section_file">SKEDARI</string>
@@ -1040,18 +1036,14 @@
     <string name="subtitle_off">Joaktiv</string>
     <string name="subtitle_style_title">Stili i titrave</string>
     <string name="subtitle_style_customize">Personalizo</string>
-    <string name="subtitle_style_color">Ngjyra</string>
-    <string name="subtitle_style_reset">Rivendos</string>
     <string name="subtitle_style_font_size">Madhësia e fontit</string>
     <string name="subtitle_style_bold">Trashë</string>
     <string name="subtitle_style_text_color">Ngjyra e tekstit</string>
     <string name="subtitle_style_text_opacity">Patejdukshmëria e tekstit</string>
     <string name="subtitle_style_outline">Konturi</string>
     <string name="subtitle_style_bottom_offset">Zhvendosja nga fundi</string>
-    <string name="subtitle_style_defaults">Parazgjedhjet</string>
     <string name="subtitle_style_on">Aktiv</string>
     <string name="subtitle_style_off">Joaktiv</string>
-    <string name="subtitle_style_weight">Trashësia</string>
     <string name="panel_failed_load_streams">Ngarkimi i transmetimeve dështoi</string>
     <string name="panel_failed_load_episodes">Ngarkimi i episodeve dështoi</string>
     <string name="pause_you_are_watching">Po shikon</string>
@@ -1600,7 +1592,6 @@
     <string name="diag_value_conversions_fmt">%1$d nga %2$d të suksesshme</string>
     <string name="diag_value_never_rendered">Nuk u renderua kurrë</string>
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Luajtja e transmetimit të zgjedhur dështoi</string>
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>

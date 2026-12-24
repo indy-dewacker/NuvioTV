@@ -1063,10 +1063,6 @@
         <item quantity="other">已加载 %1$d 秒</item>
     </plurals>
     <string name="player_speed_title">播放速度</string>
-    <string name="player_more_actions_title">更多操作</string>
-    <string name="player_more_speed">播放速度</string>
-    <string name="player_more_aspect_ratio">画面比例</string>
-    <string name="player_more_open_external">在外部播放器中打开</string>
     <string name="player_error_no_stream_url">未提供流网址</string>
 
     <string name="stream_info_section_source">来源</string>
@@ -1158,18 +1154,14 @@
     <string name="subtitle_off">关闭</string>
     <string name="subtitle_style_title">字幕样式</string>
     <string name="subtitle_style_customize">自定义</string>
-    <string name="subtitle_style_color">颜色</string>
-    <string name="subtitle_style_reset">重置</string>
     <string name="subtitle_style_font_size">字体大小</string>
     <string name="subtitle_style_bold">粗体</string>
     <string name="subtitle_style_text_color">文字颜色</string>
     <string name="subtitle_style_text_opacity">文字透明度</string>
     <string name="subtitle_style_outline">外框</string>
     <string name="subtitle_style_bottom_offset">底部偏移</string>
-    <string name="subtitle_style_defaults">默认值</string>
     <string name="subtitle_style_on">开启</string>
     <string name="subtitle_style_off">关闭</string>
-    <string name="subtitle_style_weight">字重</string>
     <string name="panel_failed_load_streams">加载流失败</string>
     <string name="panel_failed_load_episodes">加载剧集失败</string>
 
@@ -1814,7 +1806,6 @@
     <string name="diag_value_never_rendered">从未渲染</string>
 
     <!-- 播放器错误 -->
-    <string name="player_error_play_stream_failed">播放所选流失败</string>
 
     <!-- 大小和速度单位 -->
     <string name="unit_size_b">%1$d B</string>

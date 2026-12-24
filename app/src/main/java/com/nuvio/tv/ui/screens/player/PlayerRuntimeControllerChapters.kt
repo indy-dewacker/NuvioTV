@@ -82,7 +82,6 @@ internal fun PlayerRuntimeController.showChaptersPanel() {
             showControls = true,
             showAudioOverlay = false,
             showSubtitleOverlay = false,
-            showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
             showSpeedDialog = false,
             showMoreDialog = false

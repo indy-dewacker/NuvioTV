@@ -961,10 +961,6 @@
         <item quantity="other">Stále se načítá po %1$d sekundách</item>
     </plurals>
     <string name="player_speed_title">Rychlost přehrávání</string>
-    <string name="player_more_actions_title">Další akce</string>
-    <string name="player_more_speed">Rychlost přehrávání</string>
-    <string name="player_more_aspect_ratio">Poměr stran</string>
-    <string name="player_more_open_external">Otevřít v externím přehrávači</string>
     <string name="player_error_no_stream_url">Nebyla poskytnuta URL streamu</string>
 
     <string name="stream_info_section_source">ZDROJ</string>
@@ -1053,18 +1049,14 @@
     <string name="subtitle_off">Vypnuto</string>
     <string name="subtitle_style_title">Styl titulků</string>
     <string name="subtitle_style_customize">Přizpůsobit</string>
-    <string name="subtitle_style_color">Barva</string>
-    <string name="subtitle_style_reset">Reset</string>
     <string name="subtitle_style_font_size">Velikost písma</string>
     <string name="subtitle_style_bold">Tučné</string>
     <string name="subtitle_style_text_color">Barva textu</string>
     <string name="subtitle_style_text_opacity">Neprůhlednost textu</string>
     <string name="subtitle_style_outline">Obrys</string>
     <string name="subtitle_style_bottom_offset">Spodní posun</string>
-    <string name="subtitle_style_defaults">Výchozí</string>
     <string name="subtitle_style_on">Zapnuto</string>
     <string name="subtitle_style_off">Vypnuto</string>
-    <string name="subtitle_style_weight">Tloušťka</string>
     <string name="panel_failed_load_streams">Nepodařilo se načíst streamy</string>
     <string name="panel_failed_load_episodes">Nepodařilo se načíst epizody</string>
 
@@ -1676,7 +1668,6 @@
     <string name="diag_value_never_rendered">Nikdy nevykresleno</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Přehrání vybraného streamu selhalo</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

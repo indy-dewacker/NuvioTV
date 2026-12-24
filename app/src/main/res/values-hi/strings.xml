@@ -478,10 +478,6 @@
     <string name="player_error_title">प्लेबैक त्रुटि</string>
     <string name="player_go_back">वापस जाएँ</string>
     <string name="player_speed_title">प्लेबैक गति</string>
-    <string name="player_more_actions_title">अधिक विकल्प</string>
-    <string name="player_more_speed">प्लेबैक गति</string>
-    <string name="player_more_aspect_ratio">आस्पेक्ट रेशियो</string>
-    <string name="player_more_open_external">एक्सटर्नल प्लेयर में खोलें</string>
 
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">सोर्स</string>
@@ -508,7 +504,7 @@
     <!-- AudioDialog -->
     <string name="audio_dialog_title">ऑडियो</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">सबटाइटल</string>
     <string name="subtitle_no_builtin">कोई बिल्ट-इन सबटाइटल उपलब्ध नहीं</string>
     <string name="subtitle_loading_addon">ऐडऑन से सबटाइटल लोड हो रहे हैं\u2026</string>
@@ -531,14 +527,11 @@
     <string name="subtitle_on">चालू</string>
     <string name="subtitle_off">बंद</string>
     <string name="subtitle_style_title">सबटाइटल स्टाइल</string>
-    <string name="subtitle_style_color">रंग</string>
-    <string name="subtitle_style_reset">रीसेट</string>
     <string name="subtitle_style_font_size">फ़ॉन्ट आकार</string>
     <string name="subtitle_style_bold">बोल्ड</string>
     <string name="subtitle_style_text_color">टेक्स्ट रंग</string>
     <string name="subtitle_style_outline">आउटलाइन</string>
     <string name="subtitle_style_bottom_offset">बॉटम ऑफसेट</string>
-    <string name="subtitle_style_defaults">डिफ़ॉल्ट</string>
     <string name="subtitle_style_on">चालू</string>
     <string name="subtitle_style_off">बंद</string>
     <string name="panel_failed_load_streams">स्ट्रीम लोड करने में विफल</string>

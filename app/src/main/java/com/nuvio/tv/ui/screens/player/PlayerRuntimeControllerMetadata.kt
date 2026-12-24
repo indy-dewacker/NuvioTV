@@ -45,8 +45,7 @@ internal fun PlayerRuntimeController.applyMetaDetails(meta: Meta) {
     recomputeNextEpisode(resetVisibility = false)
     _uiState.update { state ->
         state.copy(
-            description = description ?: state.description,
-            isNextEpisodeMetadataResolved = true
+            description = description ?: state.description
         )
     }
 }

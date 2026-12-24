@@ -154,7 +154,6 @@ internal fun PlayerRuntimeController.toggleSubtitlesFromControls() {
                 subtitleSyncPanel = null,
                 showSubtitleOverlay = true,
                 showAudioOverlay = false,
-                showSubtitleStylePanel = false,
                 showMoreDialog = false,
                 showSubtitleTimingDialog = false,
                 showSubtitleDelayOverlay = false,

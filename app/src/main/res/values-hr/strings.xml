@@ -1245,10 +1245,6 @@
         <item quantity="other">Još se učitava nakon %1$d sekundi</item>
     </plurals>
     <string name="player_speed_title">Brzina reprodukcije</string>
-    <string name="player_more_actions_title">Više radnji</string>
-    <string name="player_more_speed">Brzina reprodukcije</string>
-    <string name="player_more_aspect_ratio">Omjer slike</string>
-    <string name="player_more_open_external">Otvori u vanjskom playeru</string>
     <string name="player_error_no_stream_url">Nije naveden URL streama</string>
 
     <string name="stream_info_section_source">IZVOR</string>
@@ -1348,8 +1344,6 @@
     <string name="subtitle_style_title">Stil titlova</string>
     <string name="subtitle_style_customize">Prilagodi</string>
     <string name="subtitle_style_customize_ass">Prilagodi stil ASS/SSA titlova</string>
-    <string name="subtitle_style_color">Boja</string>
-    <string name="subtitle_style_reset">Poništi</string>
     <string name="subtitle_style_font_size">Veličina fonta</string>
     <string name="subtitle_style_bold">Podebljano</string>
     <string name="subtitle_style_text_color">Boja teksta</string>
@@ -1359,10 +1353,8 @@
     <string name="subtitle_style_brightness_hdr">Svjetlina (HDR)</string>
     <string name="subtitle_style_outline">Obrub</string>
     <string name="subtitle_style_bottom_offset">Donji pomak</string>
-    <string name="subtitle_style_defaults">Zadano</string>
     <string name="subtitle_style_on">Uključeno</string>
     <string name="subtitle_style_off">Isključeno</string>
-    <string name="subtitle_style_weight">Debljina</string>
     <string name="panel_failed_load_streams">Učitavanje streamova nije uspjelo</string>
     <string name="panel_failed_load_episodes">Učitavanje epizoda nije uspjelo</string>
 
@@ -2037,7 +2029,6 @@
     <string name="diag_value_never_rendered">Nikad iscrtano</string>
 
     <!-- Pogreške playera -->
-    <string name="player_error_play_stream_failed">Reprodukcija odabranog streama nije uspjela</string>
 
     <!-- Jedinice veličine i brzine -->
     <string name="unit_size_b">%1$d B</string>

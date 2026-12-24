@@ -611,10 +611,6 @@
     <string name="player_error_title">Greška Reprodukcije</string>
     <string name="player_go_back">Nazad</string>
     <string name="player_speed_title">Brzina Reprodukcije</string>
-    <string name="player_more_actions_title">Više Opcija</string>
-    <string name="player_more_speed">Brzina Reprodukcije</string>
-    <string name="player_more_aspect_ratio">Omjer Slike (Aspect Ratio)</string>
-    <string name="player_more_open_external">Otvori u Vanjskom Playeru</string>
 
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">IZVOR</string>
@@ -673,7 +669,7 @@
     <string name="audio_mix_range_saved">Raspon: %1$d dB do %2$d dB (sačuvano)</string>
     <string name="audio_mix_unavailable">Pojačanje nije dostupno na ovom uređaju</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Titlovi</string>
     <string name="subtitle_no_builtin">Nema ugrađenih titlova</string>
     <string name="subtitle_loading_addon">Učitavanje titlova sa addona…</string>
@@ -698,14 +694,11 @@
     <string name="subtitle_off">Isklj</string>
     <string name="subtitle_style_title">Stil Titlova</string>
     <string name="subtitle_style_customize">Prilagodi</string>
-    <string name="subtitle_style_color">Boja</string>
-    <string name="subtitle_style_reset">Resetuj</string>
     <string name="subtitle_style_font_size">Veličina Fonta</string>
     <string name="subtitle_style_bold">Bold</string>
     <string name="subtitle_style_text_color">Boja Teksta</string>
     <string name="subtitle_style_outline">Outline</string>
     <string name="subtitle_style_bottom_offset">Donji Pomak</string>
-    <string name="subtitle_style_defaults">Zadano</string>
     <string name="subtitle_style_on">Uklj</string>
     <string name="subtitle_style_off">Isklj</string>
     <string name="panel_failed_load_streams">Učitavanje streamova nije uspjelo</string>
@@ -885,7 +878,6 @@
     <string name="player_error_no_stream_url">Nije proslijeđen stream URL</string>
 
     <!-- Playback subtitle settings -->
-    <string name="subtitle_style_weight">Debljina</string>
 
     <!-- Plugin screen -->
 

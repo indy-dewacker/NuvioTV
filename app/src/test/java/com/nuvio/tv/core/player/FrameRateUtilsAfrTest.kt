@@ -608,12 +608,6 @@ class FrameRateUtilsAfrTest {
         assertFalse(FrameRateUtils.restoreOriginalDisplayMode(activity))
     }
 
-    @Test
-    fun `cleanupDisplayListener is a safe no-op for API compatibility`() {
-        FrameRateUtils.cleanupDisplayListener()
-        FrameRateUtils.cleanupDisplayListener()
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // Cache capacity (LRU)
     // ─────────────────────────────────────────────────────────────────────────
@@ -843,7 +837,7 @@ class FrameRateUtilsAfrTest {
 
             // Pass 2: Tail Range Probe
             val contentLength = headResult.totalContentLength ?: 30805864407L
-            val tailStart = FrameRateUtils.findNextBoxOffsetAfterMdat(tempFile, contentLength) ?: (contentLength - 16_777_216L)
+            val tailStart = mdatEndOffset(tempFile, contentLength) ?: (contentLength - 16_777_216L)
             val tailSizeBytes = contentLength - tailStart
             val tailRange = "bytes=$tailStart-${contentLength - 1}"
             val tailMaxBytes = tailSizeBytes + 65_536L
@@ -881,7 +875,7 @@ class FrameRateUtilsAfrTest {
                 assertTrue("Content length must be > 2MB", contentLength > 2_097_152L)
 
                 // Pass 2: Tail Range Probe
-                val tailStart = FrameRateUtils.findNextBoxOffsetAfterMdat(tempFile, contentLength) ?: (contentLength - 4_194_304L)
+                val tailStart = mdatEndOffset(tempFile, contentLength) ?: (contentLength - 4_194_304L)
                 val tailRange = "bytes=$tailStart-${contentLength - 1}"
                 val tailResult = FrameRateUtils.fetchHttpRangeToFile(
                     url = streamUrl,
@@ -957,7 +951,6 @@ class FrameRateUtilsAfrTest {
     }
 
 
-
     @Test
     fun `proves end-to-end AFR probe detection produces 23_976 fps and 4K resolution mapping`() {
         val rawFps = 23.976025f
@@ -988,7 +981,7 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `findNextBoxOffsetAfterMdat resolves offset for 32-bit mdat size`() {
+    fun `walkMp4BoxesForMdatEnd resolves offset for 32-bit mdat size`() {
         val temp = java.io.File.createTempFile("test_mdat32_", ".tmp")
         try {
             val bos = java.io.ByteArrayOutputStream()
@@ -1004,7 +997,7 @@ class FrameRateUtilsAfrTest {
             
             temp.writeBytes(bos.toByteArray())
             
-            val offset = FrameRateUtils.findNextBoxOffsetAfterMdat(temp, 2000L)
+            val offset = mdatEndOffset(temp, 2000L)
             assertEquals(1032L, offset)
         } finally {
             temp.delete()
@@ -1012,7 +1005,7 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `findNextBoxOffsetAfterMdat resolves offset for 64-bit mdat size`() {
+    fun `walkMp4BoxesForMdatEnd resolves offset for 64-bit mdat size`() {
         val temp = java.io.File.createTempFile("test_mdat64_", ".tmp")
         try {
             val bos = java.io.ByteArrayOutputStream()
@@ -1029,7 +1022,7 @@ class FrameRateUtilsAfrTest {
             
             temp.writeBytes(bos.toByteArray())
             
-            val offset = FrameRateUtils.findNextBoxOffsetAfterMdat(temp, 6_000_000_000L)
+            val offset = mdatEndOffset(temp, 6_000_000_000L)
             assertEquals(5_000_000_032L, offset)
         } finally {
             temp.delete()
@@ -1037,7 +1030,7 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `findNextBoxOffsetAfterMdat returns null when mdat is absent`() {
+    fun `walkMp4BoxesForMdatEnd returns null when mdat is absent`() {
         val temp = java.io.File.createTempFile("test_mdat_absent_", ".tmp")
         try {
             val bos = java.io.ByteArrayOutputStream()
@@ -1052,7 +1045,7 @@ class FrameRateUtilsAfrTest {
             dos.writeInt(0)
             
             temp.writeBytes(bos.toByteArray())
-            val offset = FrameRateUtils.findNextBoxOffsetAfterMdat(temp, 1000L)
+            val offset = mdatEndOffset(temp, 1000L)
             assertNull(offset)
         } finally {
             temp.delete()
@@ -1139,11 +1132,13 @@ class FrameRateUtilsAfrTest {
     }
 
 
-
     private fun assertNear(expected: Float, actual: Float, epsilon: Float = 0.001f) {
         assertTrue(
             "Expected ~$expected but was $actual",
             abs(expected - actual) <= epsilon
         )
     }
+
+    private fun mdatEndOffset(file: java.io.File, contentLength: Long): Long? =
+        (FrameRateUtils.walkMp4BoxesForMdatEnd(file, contentLength) as? FrameRateUtils.Mp4MdatWalkResult.Found)?.mdatEnd
 }

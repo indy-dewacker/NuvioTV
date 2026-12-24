@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBehaviorHints
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
@@ -131,9 +130,5 @@ class PlayerStreamRouteStateTest {
         assertFalse(values.containsKey("infoHash"))
         assertFalse(values.containsKey("fileIdx"))
         assertEquals("https://debrid.example/ep6.mkv", args.streamUrl)
-        assertEquals(
-            listOf("tracker:udp://tracker.example:1337/announce", "dht:0123"),
-            Json.parseToJsonElement(args.sourcesJson!!).jsonArray.map { it.jsonPrimitive.content }
-        )
     }
 }

@@ -470,10 +470,6 @@
     <string name="player_error_title">Atkūrimo klaida</string>
     <string name="player_go_back">Grįžti atgal</string>
     <string name="player_speed_title">Atkūrimo greitis</string>
-    <string name="player_more_actions_title">Daugiau veiksmų</string>
-    <string name="player_more_speed">Atkūrimo greitis</string>
-    <string name="player_more_aspect_ratio">Vaizdo santykis</string>
-    <string name="player_more_open_external">Atidaryti išoriniame grotuve</string>
 
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Šaltiniai</string>
@@ -500,7 +496,7 @@
     <!-- AudioDialog -->
     <string name="audio_dialog_title">Garsas</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Subtitrai</string>
     <string name="subtitle_no_builtin">Integruotų subtitrų nėra</string>
     <string name="subtitle_loading_addon">Įkeliami subtitrai iš priedų…</string>
@@ -524,14 +520,11 @@
     <string name="subtitle_off">Išjungta</string>
     <string name="subtitle_style_title">Subtitrų stilius</string>
     <string name="subtitle_style_customize">Tinkinti</string>
-    <string name="subtitle_style_color">Spalva</string>
-    <string name="subtitle_style_reset">Atkurti</string>
     <string name="subtitle_style_font_size">Šrifto dydis</string>
     <string name="subtitle_style_bold">Paryškintas</string>
     <string name="subtitle_style_text_color">Teksto spalva</string>
     <string name="subtitle_style_outline">Kontūras</string>
     <string name="subtitle_style_bottom_offset">Apatinis poslinkis</string>
-    <string name="subtitle_style_defaults">Numatytieji</string>
     <string name="subtitle_style_on">Įjungta</string>
     <string name="subtitle_style_off">Išjungta</string>
     <string name="panel_failed_load_streams">Nepavyko įkelti srautų</string>
@@ -1376,7 +1369,6 @@
     <string name="subtitle_style_text_color_hdr">Teksto spalva (HDR)</string>
     <string name="subtitle_style_text_opacity_hdr">Teksto nepermatomumas (HDR)</string>
     <string name="subtitle_style_brightness_hdr">Ryškumas (HDR)</string>
-    <string name="subtitle_style_weight">Storis</string>
     <plurals name="player_report_loading_issue_prompt">
         <item quantity="one">Vis dar įkeliama po %1$d sekundės</item>
         <item quantity="few">Vis dar įkeliama po %1$d sekundžių</item>
@@ -1848,7 +1840,6 @@
     <string name="diag_value_conversions_fmt">Sėkmingų: %1$d iš %2$d</string>
     <string name="diag_value_never_rendered">Niekada neparodytas</string>
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Nepavyko paleisti pasirinkto srauto</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

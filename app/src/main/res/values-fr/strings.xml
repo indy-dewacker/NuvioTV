@@ -1263,10 +1263,6 @@
         <item quantity="other">Toujours en cours de chargement après %1$d secondes.</item>
     </plurals>
     <string name="player_speed_title">Vitesse de lecture</string>
-    <string name="player_more_actions_title">Plus d’actions</string>
-    <string name="player_more_speed">Vitesse de lecture</string>
-    <string name="player_more_aspect_ratio">Format d’image</string>
-    <string name="player_more_open_external">Ouvrir dans un lecteur externe</string>
     <string name="player_error_no_stream_url">Aucune URL de flux fournie.</string>
 
     <string name="stream_info_section_source">SOURCE</string>
@@ -1367,8 +1363,6 @@
     <string name="subtitle_style_title">Style des sous-titres</string>
     <string name="subtitle_style_customize">Personnaliser</string>
     <string name="subtitle_style_customize_ass">Personnaliser le style ASS/SSA</string>
-    <string name="subtitle_style_color">Couleur</string>
-    <string name="subtitle_style_reset">Réinitialiser</string>
     <string name="subtitle_style_font_size">Taille de la police</string>
     <string name="subtitle_style_bold">Gras</string>
     <string name="subtitle_style_text_color">Couleur du texte</string>
@@ -1378,10 +1372,8 @@
     <string name="subtitle_style_brightness_hdr">Luminosité (HDR)</string>
     <string name="subtitle_style_outline">Contour</string>
     <string name="subtitle_style_bottom_offset">Décalage inférieur</string>
-    <string name="subtitle_style_defaults">Valeurs par défaut</string>
     <string name="subtitle_style_on">Activé</string>
     <string name="subtitle_style_off">Désactivé</string>
-    <string name="subtitle_style_weight">Épaisseur</string>
     <string name="panel_failed_load_streams">Échec du chargement des flux.</string>
     <string name="panel_failed_load_episodes">Échec du chargement des épisodes.</string>
 
@@ -2065,7 +2057,6 @@
     <string name="diag_value_never_rendered">Jamais affichée</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Impossible de lire le flux sélectionné.</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d o</string>

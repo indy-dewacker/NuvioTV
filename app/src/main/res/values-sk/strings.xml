@@ -810,10 +810,6 @@
     <string name="player_error_title">Chyba prehrávania</string>
     <string name="player_go_back">Späť</string>
     <string name="player_speed_title">Rýchlosť prehrávania</string>
-    <string name="player_more_actions_title">Ďalšie akcie</string>
-    <string name="player_more_speed">Rýchlosť prehrávania</string>
-    <string name="player_more_aspect_ratio">Pomer strán</string>
-    <string name="player_more_open_external">Otvoriť v externom prehrávači</string>
 
     <string name="stream_info_section_source">ZDROJ</string>
     <string name="stream_info_section_file">SÚBOR</string>
@@ -901,15 +897,12 @@
     <string name="subtitle_off">Vypnuté</string>
     <string name="subtitle_style_title">Štýl titulkov</string>
     <string name="subtitle_style_customize">Prispôsobiť</string>
-    <string name="subtitle_style_color">Farba</string>
-    <string name="subtitle_style_reset">Resetovať</string>
     <string name="subtitle_style_font_size">Veľkosť písma</string>
     <string name="subtitle_style_bold">Tučné</string>
     <string name="subtitle_style_text_color">Farba textu</string>
     <string name="subtitle_style_text_opacity">Nepriehľadnosť textu</string>
     <string name="subtitle_style_outline">Obrys</string>
     <string name="subtitle_style_bottom_offset">Spodný posun</string>
-    <string name="subtitle_style_defaults">Predvolené</string>
     <string name="subtitle_style_on">Zapnuté</string>
     <string name="subtitle_style_off">Vypnuté</string>
     <string name="panel_failed_load_streams">Nepodarilo sa načítať streamy</string>
@@ -1063,7 +1056,6 @@
 
     <string name="player_error_no_stream_url">Nebola poskytnutá URL streamu</string>
 
-    <string name="subtitle_style_weight">Hrúbka</string>
 
     <string name="stream_episode_label">S%1$d E%2$d</string>
 
@@ -1599,7 +1591,6 @@
 <string name="diag_value_off">Vypnuté</string>
 <string name="diag_value_conversions_fmt">%1$d z %2$d úspešných</string>
 <string name="diag_value_never_rendered">Nikdy nevykreslené</string>
-<string name="player_error_play_stream_failed">Nepodarilo sa prehrať vybraný stream</string>
 <string name="unit_size_b">%1$d B</string>
 <string name="unit_size_kb">%1$s KB</string>
 <string name="unit_size_mb">%1$s MB</string>

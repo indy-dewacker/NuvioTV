@@ -732,10 +732,6 @@
         <item quantity="other">Всё ещё загружается спустя %1$d секунд</item>
     </plurals>
     <string name="player_speed_title">Скорость воспроизведения</string>
-    <string name="player_more_actions_title">Дополнительные действия</string>
-    <string name="player_more_speed">Скорость воспроизведения</string>
-    <string name="player_more_aspect_ratio">Соотношение сторон</string>
-    <string name="player_more_open_external">Открыть во внешнем плеере</string>
 
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">ИСТОЧНИК</string>
@@ -796,7 +792,7 @@
     <string name="audio_mix_range_saved">Диапазон: от %1$d дБ до %2$d дБ (сохранено)</string>
     <string name="audio_mix_unavailable">Усиление недоступно на этом устройстве</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Субтитры</string>
     <string name="subtitle_no_builtin">Встроенные субтитры недоступны</string>
     <string name="subtitle_loading_addon">Загрузка субтитров из аддонов\u2026</string>
@@ -822,14 +818,11 @@
     <string name="subtitle_off">Выкл</string>
     <string name="subtitle_style_title">Стиль субтитров</string>
     <string name="subtitle_style_customize">Настроить</string>
-    <string name="subtitle_style_color">Цвет</string>
-    <string name="subtitle_style_reset">Сбросить</string>
     <string name="subtitle_style_font_size">Размер шрифта</string>
     <string name="subtitle_style_bold">Жирный</string>
     <string name="subtitle_style_text_color">Цвет текста</string>
     <string name="subtitle_style_outline">Обводка</string>
     <string name="subtitle_style_bottom_offset">Смещение снизу</string>
-    <string name="subtitle_style_defaults">По умолчанию</string>
     <string name="subtitle_style_on">Вкл</string>
     <string name="subtitle_style_off">Выкл</string>
     <string name="panel_failed_load_streams">Не удалось загрузить потоки</string>
@@ -1027,7 +1020,6 @@
     <string name="player_error_no_stream_url">URL потока не предоставлен</string>
 
     <!-- Playback subtitle settings -->
-    <string name="subtitle_style_weight">Вес</string>
 
     <!-- Plugin screen -->
 
@@ -1775,7 +1767,6 @@
     <string name="diag_value_off">Выкл</string>
     <string name="diag_value_conversions_fmt">Успешно %1$d из %2$d</string>
     <string name="diag_value_never_rendered">Никогда не отрисовывалось</string>
-    <string name="player_error_play_stream_failed">Не удалось воспроизвести выбранный поток</string>
     <string name="unit_size_b">%1$d Б</string>
     <string name="unit_size_kb">%1$s КБ</string>
     <string name="unit_size_mb">%1$s МБ</string>

@@ -50,8 +50,6 @@ internal class NightModeAudioProcessor : BaseAudioProcessor() {
         this.mode = mode
     }
 
-    fun currentMode(): NightMode = mode
-
     fun isNightModeEnabled(): Boolean = mode != NightMode.OFF
 
     override fun isActive(): Boolean {

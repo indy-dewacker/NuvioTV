@@ -831,10 +831,6 @@
     <string name="player_error_title">Error Pemutaran</string>
     <string name="player_go_back">Kembali</string>
     <string name="player_speed_title">Kecepatan Pemutaran</string>
-    <string name="player_more_actions_title">Aksi Lainnya</string>
-    <string name="player_more_speed">Kecepatan Pemutaran</string>
-    <string name="player_more_aspect_ratio">Rasio Aspek</string>
-    <string name="player_more_open_external">Buka di Pemutar Eksternal</string>
 
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">SUMBER</string>
@@ -902,7 +898,7 @@
     <string name="audio_maintain_original_audio_on_downmix_title">Pertahankan audio asli saat downmix</string>
     <string name="audio_maintain_original_audio_on_downmix_subtitle">Jika dinonaktifkan, normalisasi downmix dapat menurunkan volume keseluruhan.</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Subtitle</string>
     <string name="subtitle_no_builtin">Tidak ada subtitle bawaan tersedia</string>
     <string name="subtitle_loading_addon">Memuat subtitle dari addon\u2026</string>
@@ -927,15 +923,12 @@
     <string name="subtitle_off">Nonaktif</string>
     <string name="subtitle_style_title">Gaya Subtitle</string>
     <string name="subtitle_style_customize">Kustomisasi</string>
-    <string name="subtitle_style_color">Warna</string>
-    <string name="subtitle_style_reset">Setel Ulang</string>
     <string name="subtitle_style_font_size">Ukuran Font</string>
     <string name="subtitle_style_bold">Tebal</string>
     <string name="subtitle_style_text_color">Warna Teks</string>
     <string name="subtitle_style_text_opacity">Transparansi Teks</string>
     <string name="subtitle_style_outline">Garis Tepi</string>
     <string name="subtitle_style_bottom_offset">Batas Bawah</string>
-    <string name="subtitle_style_defaults">Setelan Bawaan</string>
     <string name="subtitle_style_on">Aktif</string>
     <string name="subtitle_style_off">Nonaktif</string>
     <string name="panel_failed_load_streams">Gagal memuat stream</string>
@@ -1134,7 +1127,6 @@
     <string name="player_error_no_stream_url">Tidak ada URL stream yang diberikan</string>
 
     <!-- Playback subtitle settings -->
-    <string name="subtitle_style_weight">Bobot</string>
 
     <!-- Plugin screen -->
 
@@ -1970,7 +1962,6 @@
     <string name="diag_value_off">Mati</string>
     <string name="diag_value_conversions_fmt">%1$d dari %2$d berhasil</string>
     <string name="diag_value_never_rendered">Tidak pernah dirender</string>
-    <string name="player_error_play_stream_failed">Gagal memutar stream yang dipilih</string>
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
     <string name="unit_size_mb">%1$s MB</string>

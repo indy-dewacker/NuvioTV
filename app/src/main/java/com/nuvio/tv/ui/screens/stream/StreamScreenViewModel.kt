@@ -1712,7 +1712,6 @@ data class StreamPlaybackInfo(
     val addonName: String? = null,
     val addonLogo: String? = null,
     val streamDescription: String? = null,
-    val sources: List<String>? = null,
     val contentLanguage: String? = null,
     val audioDelayMs: Int? = null,
     val audioDelayLanguage: String? = null,

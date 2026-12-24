@@ -80,7 +80,6 @@ import com.nuvio.tv.R
 internal fun StreamItem(
     stream: Stream,
     focusRequester: FocusRequester? = null,
-    requestInitialFocus: Boolean = true,
     isCurrentStream: Boolean = false,
     showFileSizeBadges: Boolean = true,
     showAddonLogo: Boolean = true,
@@ -115,7 +114,7 @@ internal fun StreamItem(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (focusRequester != null && requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 onFocusChanged?.invoke(it.isFocused)
             }
@@ -279,8 +278,7 @@ internal fun AddonFilterChips(
     externalOrderedNames: List<String>? = null,
     onUpKey: (() -> Unit)? = null,
     onFocusIndexChanged: (Int) -> Unit = {},
-    chipListState: LazyListState = rememberLazyListState(),
-    debugTag: String = "AddonFilterChips"
+    chipListState: LazyListState = rememberLazyListState()
 ) {
     val isRtl = isRtlLayout()
     val chipMap = sourceChips.associateBy { it.name }

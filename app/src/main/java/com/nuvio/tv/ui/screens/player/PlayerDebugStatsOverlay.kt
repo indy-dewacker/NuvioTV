@@ -135,9 +135,8 @@ internal fun PlayerDebugStatsOverlay(
                     positionMs = it.currentPosition
                 )
             }
-            val streamUrl = viewModel.getCurrentStreamUrl()
             val type = DebugStat("type", viewModel.getStreamTypeLabel())
-            stats = listOf(type) + withContext(Dispatchers.IO) { sampler.sample(snapshot, streamUrl) }
+            stats = listOf(type) + withContext(Dispatchers.IO) { sampler.sample(snapshot) }
             delay(1000L)
         }
     }
@@ -238,7 +237,7 @@ private class DebugStatsSampler(context: Context) {
     private var stalledSinceMs = 0L
     private var seeking = false
 
-    fun sample(snapshot: PlayerSnapshot?, streamUrl: String? = null): List<DebugStat> = buildList {
+    fun sample(snapshot: PlayerSnapshot?): List<DebugStat> = buildList {
         val proc = readProcTimes()
         val now = System.currentTimeMillis()
         val elapsedSeconds = if (lastProcAtMs > 0L) (now - lastProcAtMs) / 1000.0 else 0.0
@@ -467,7 +466,6 @@ private class DebugStatsSampler(context: Context) {
     private companion object {
         const val MB = 1024L * 1024L
         const val MAX_HEADROOM_MISSES = 3
-        const val SLOW_TTFB_MS = 300.0
         const val SEEK_SLACK_MS = 2_000L
         const val SEEK_STALL_SECONDS = 15.0
 

@@ -1153,10 +1153,6 @@
         <item quantity="other">%1$d秒経過してもまだ読み込み中です</item>
     </plurals>
     <string name="player_speed_title">再生速度</string>
-    <string name="player_more_actions_title">その他の操作</string>
-    <string name="player_more_speed">再生速度</string>
-    <string name="player_more_aspect_ratio">アスペクト比</string>
-    <string name="player_more_open_external">外部プレーヤーで開く</string>
     <string name="player_error_no_stream_url">ストリームURLが指定されていません</string>
 
     <string name="stream_info_section_source">SOURCE</string>
@@ -1254,8 +1250,6 @@
     <string name="subtitle_off">オフ</string>
     <string name="subtitle_style_title">字幕スタイル</string>
     <string name="subtitle_style_customize">カスタマイズ</string>
-    <string name="subtitle_style_color">色</string>
-    <string name="subtitle_style_reset">リセット</string>
     <string name="subtitle_style_font_size">フォントサイズ</string>
     <string name="subtitle_style_bold">太字</string>
     <string name="subtitle_style_text_color">文字色</string>
@@ -1265,10 +1259,8 @@
     <string name="subtitle_style_brightness_hdr">明るさ(HDR)</string>
     <string name="subtitle_style_outline">アウトライン</string>
     <string name="subtitle_style_bottom_offset">下部オフセット</string>
-    <string name="subtitle_style_defaults">デフォルト</string>
     <string name="subtitle_style_on">オン</string>
     <string name="subtitle_style_off">オフ</string>
-    <string name="subtitle_style_weight">太さ</string>
     <string name="panel_failed_load_streams">ストリームの読み込みに失敗しました</string>
     <string name="panel_failed_load_episodes">エピソードの読み込みに失敗しました</string>
 
@@ -1919,7 +1911,6 @@
     <string name="diag_value_never_rendered">レンダリングなし</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">選択したストリームの再生に失敗しました</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

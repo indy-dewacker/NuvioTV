@@ -48,13 +48,10 @@ object NuvioExoPlayerPerformanceHelper {
     )
 
     // ─── Constants ────────────────────────────────────────────────────────────
+    // Must match ARENA_CHUNK_SIZE in the forked DefaultAllocatorNative, or native pooling is lost.
     const val DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE = 64 * 1024        // 64 KB
 
-    // Mirrors ARENA_CHUNK_SIZE in the forked DefaultAllocatorNative, whose pool covers 512 of them.
-    const val NATIVE_ARENA_CHUNK_SIZE = 64 * 1024
-    const val NATIVE_ARENA_POOL_BYTES = 512 * NATIVE_ARENA_CHUNK_SIZE
     const val DEFAULT_NUVIO_TARGET_BUFFER_MB = 175
-    const val DEFAULT_NUVIO_TARGET_BUFFER_BYTES = DEFAULT_NUVIO_TARGET_BUFFER_MB * 1024 * 1024
     const val DEFAULT_NUVIO_MIN_BUFFER_MS = 15_000
     const val DEFAULT_NUVIO_MAX_BUFFER_MS = 45_000
     // Native holds its buffers in the arena rather than the java heap, so it can afford a back
@@ -202,14 +199,6 @@ object NuvioExoPlayerPerformanceHelper {
     }
 
     /**
-     * Gets the total physical memory of the device in GB.
-     */
-    fun getDevicePhysicalRamGb(context: Context): Double {
-        val totalBytes = getDevicePhysicalRamBytes(context)
-        return totalBytes.toDouble() / (1024.0 * 1024.0 * 1024.0)
-    }
-
-    /**
      * Gets a friendly, marketed description of the device physical memory.
      * Uses mid-point boundaries adjusted for up to 20% hardware reservations.
      */
@@ -277,15 +266,6 @@ object NuvioExoPlayerPerformanceHelper {
             val targetBufferBytes = (effectiveTargetBufferMb.toLong() * 1024L * 1024L)
                 .coerceAtMost(Int.MAX_VALUE.toLong())
                 .toInt()
-            // A segment size other than the arena chunk size drops every allocation to a JNI path
-            // with no other symptom, so say so rather than failing playback over it.
-            if (DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE != NATIVE_ARENA_CHUNK_SIZE) {
-                android.util.Log.w(
-                    "NuvioExoPerf",
-                    "Allocator segment $DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE does not match the " +
-                        "native arena chunk $NATIVE_ARENA_CHUNK_SIZE; native pooling is disabled"
-                )
-            }
             val allocator = DefaultAllocator(true, DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE, 0, enabled)
             liveAllocator = allocator
             val resolvedBackBufferMs = backBufferMs.coerceAtLeast(0)
@@ -399,17 +379,6 @@ object NuvioExoPlayerPerformanceHelper {
     fun applyNetworkOptimizations(builder: okhttp3.OkHttpClient.Builder): okhttp3.OkHttpClient.Builder =
         builder.connectionPool(sharedConnectionPool)
             .protocols(listOf(okhttp3.Protocol.HTTP_1_1))
-
-    // ─── Audio Renderer ───────────────────────────────────────────────────────
-
-    /**
-     * Returns `true` when the audio renderer should bypass the codec for a
-     * non-PCM format that the sink supports directly. Only active when
-     * performance mode is enabled.
-     */
-    fun shouldBypassForNonPcmFormat(): Boolean {
-        return enabled
-    }
 
     // ─── Memory Logging ───────────────────────────────────────────────────────
 

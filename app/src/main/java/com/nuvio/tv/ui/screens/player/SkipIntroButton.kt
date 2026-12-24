@@ -68,7 +68,6 @@ fun SkipIntroButton(
     suppressFocus: Boolean = false,
     canFocus: Boolean = true,
     onSkip: () -> Unit,
-    onDismiss: () -> Unit,
     onHideControls: (() -> Unit)? = null,
     onVisibilityChanged: (Boolean) -> Unit = {},
     onFocused: (() -> Unit)? = null,
