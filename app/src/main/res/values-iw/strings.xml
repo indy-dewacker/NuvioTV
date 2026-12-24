@@ -1260,10 +1260,6 @@
         <item quantity="other">עדיין בטעינה אחרי %1$d שניות</item>
     </plurals>
     <string name="player_speed_title">מהירות הפעלה</string>
-    <string name="player_more_actions_title">פעולות נוספות</string>
-    <string name="player_more_speed">מהירות הפעלה</string>
-    <string name="player_more_aspect_ratio">יחס גובה-רוחב</string>
-    <string name="player_more_open_external">פתיחה בנגן חיצוני</string>
     <string name="player_error_no_stream_url">לא סופקה כתובת URL למקור</string>
 
     <string name="stream_info_section_source">מקור</string>
@@ -1363,8 +1359,6 @@
     <string name="subtitle_style_title">סגנון כתוביות</string>
     <string name="subtitle_style_customize">התאמה אישית</string>
     <string name="subtitle_style_customize_ass">התאמה אישית של עיצוב ASS/SSA</string>
-    <string name="subtitle_style_color">צבע</string>
-    <string name="subtitle_style_reset">איפוס</string>
     <string name="subtitle_style_font_size">גודל גופן</string>
     <string name="subtitle_style_bold">מודגש:</string>
     <string name="subtitle_style_text_color">צבע הטקסט:</string>
@@ -1374,10 +1368,8 @@
     <string name="subtitle_style_brightness_hdr">בהירות (HDR)</string>
     <string name="subtitle_style_outline">קו מתאר:</string>
     <string name="subtitle_style_bottom_offset">מרווח תחתון:</string>
-    <string name="subtitle_style_defaults">ברירות מחדל</string>
     <string name="subtitle_style_on">פועל</string>
     <string name="subtitle_style_off">כבוי</string>
-    <string name="subtitle_style_weight">עובי גופן</string>
     <string name="panel_failed_load_streams">טעינת מקורות נכשלה</string>
     <string name="panel_failed_load_episodes">טעינת פרקים נכשלה</string>
 
@@ -2062,7 +2054,6 @@
     <string name="diag_value_never_rendered">מעולם לא הוצג</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">הפעלת הסטרים שנבחר נכשלה</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

@@ -1079,10 +1079,6 @@
   <string name="player_go_back">Επιστροφή</string>
   <string name="player_switch_to_mpv">Εναλλαγή σε MPV</string>
   <string name="player_speed_title">Ταχύτητα αναπαραγωγής</string>
-  <string name="player_more_actions_title">Περισσότερες ενέργειες</string>
-  <string name="player_more_speed">Ταχύτητα αναπαραγωγής</string>
-  <string name="player_more_aspect_ratio">Αναλογία εικόνας</string>
-  <string name="player_more_open_external">Άνοιγμα σε εξωτερικό πρόγραμμα</string>
   <!-- StreamInfoOverlay -->
   <string name="stream_info_section_source">ΠΗΓΗ</string>
   <string name="stream_info_section_file">ΑΡΧΕΙΟ</string>
@@ -1153,7 +1149,7 @@
   <string name="audio_downmix_lfe_level_off">Απενεργοποιημένο</string>
   <string name="audio_downmix_lfe_level_half">50%</string>
   <string name="audio_downmix_lfe_level_full">100%</string>
-  <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+  <!-- SubtitleDialog -->
   <string name="subtitle_dialog_title">Υπότιτλοι</string>
   <string name="subtitle_no_builtin">Δεν υπάρχουν ενσωματωμένοι υπότιτλοι</string>
   <string name="subtitle_loading_addon">Φόρτωση υποτίτλων από πρόσθετα…</string>
@@ -1180,8 +1176,6 @@
   <string name="subtitle_style_title">Στυλ υποτίτλων</string>
   <string name="subtitle_style_customize">Προσαρμογή</string>
   <string name="subtitle_style_customize_ass">Προσαρμογή στυλ ASS/SSA</string>
-  <string name="subtitle_style_color">Χρώμα</string>
-  <string name="subtitle_style_reset">Επαναφορά</string>
   <string name="subtitle_delay_reset">Επαναφορά</string>
   <string name="subtitle_style_font_size">Μέγεθος γραμματοσειράς</string>
   <string name="subtitle_style_bold">Έντονα</string>
@@ -1192,7 +1186,6 @@
   <string name="subtitle_style_brightness_hdr">Φωτεινότητα (HDR)</string>
   <string name="subtitle_style_outline">Περίγραμμα</string>
   <string name="subtitle_style_bottom_offset">Μετατόπιση κάτω</string>
-  <string name="subtitle_style_defaults">Προεπιλογές</string>
   <string name="subtitle_style_on">Ενεργό</string>
   <string name="subtitle_style_off">Απενεργοποιημένο</string>
   <string name="panel_failed_load_streams">Αποτυχία φόρτωσης ροών</string>
@@ -1396,7 +1389,6 @@
   <!-- Player errors -->
   <string name="player_error_no_stream_url">Δεν δόθηκε URL ροής</string>
   <!-- Playback subtitle settings -->
-  <string name="subtitle_style_weight">Πάχος</string>
   <!-- Plugin screen -->
   <!-- Stream screen -->
   <string name="stream_episode_label">S%1$d E%2$d</string>
@@ -1867,7 +1859,6 @@
   <string name="diag_value_on">Ενεργό</string>
   <string name="player_report_issue_sent">Η αναφορά στάλθηκε: %1$s</string>
   <string name="hero_synopsis_dismiss_hint">Πατήστε πίσω για κλείσιμο</string>
-  <string name="player_error_play_stream_failed">Αποτυχία αναπαραγωγής της επιλεγμένης ροής</string>
   <string name="stream_test_section_header">Διαγνωστικά ταχύτητας ροής</string>
   <string name="stream_test_error_connection">Η σύνδεση απέτυχε. Ο σύνδεσμος της τελευταίας αναπαραγωγής μπορεί να έχει λήξει ή να μην είναι προσβάσιμος. Αναπαράγετε ξανά το βίντεο και δοκιμάστε πάλι.</string>
   <string name="unit_size_kb">%1$s KB</string>

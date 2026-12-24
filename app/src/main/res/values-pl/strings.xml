@@ -622,10 +622,6 @@
     <string name="player_error_title">Błąd odtwarzania</string>
     <string name="player_go_back">Wróć</string>
     <string name="player_speed_title">Prędkość odtwarzania</string>
-    <string name="player_more_actions_title">Więcej opcji</string>
-    <string name="player_more_speed">Prędkość odtwarzania</string>
-    <string name="player_more_aspect_ratio">Proporcje obrazu</string>
-    <string name="player_more_open_external">Otwórz w zewnętrznym odtwarzaczu</string>
 
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">ŹRÓDŁO</string>
@@ -674,7 +670,7 @@
     <!-- AudioDialog -->
     <string name="audio_dialog_title">Dźwięk</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Napisy</string>
     <string name="subtitle_no_builtin">Brak wbudowanych napisów</string>
     <string name="subtitle_loading_addon">Ładowanie napisów z dodatków\u2026</string>
@@ -700,15 +696,12 @@
     <string name="subtitle_on">Wł.</string>
     <string name="subtitle_off">Wył.</string>
     <string name="subtitle_style_title">Styl napisów</string>
-    <string name="subtitle_style_color">Kolor</string>
-    <string name="subtitle_style_reset">Resetuj</string>
     <string name="subtitle_style_font_size">Rozmiar czcionki</string>
     <string name="subtitle_style_bold">Pogrubienie</string>
     <string name="subtitle_style_text_color">Kolor tekstu</string>
     <string name="subtitle_style_text_opacity">Krycie tekstu</string>
     <string name="subtitle_style_outline">Obramowanie</string>
     <string name="subtitle_style_bottom_offset">Przesunięcie od dołu</string>
-    <string name="subtitle_style_defaults">Domyślne</string>
     <string name="subtitle_style_on">Wł.</string>
     <string name="subtitle_style_off">Wył.</string>
     <string name="subtitle_style_customize_ass">Dostosuj styl ASS/SSA</string>
@@ -1069,7 +1062,6 @@
 
     <string name="stream_episode_label">S%1$d E%2$d</string>
 
-    <string name="subtitle_style_weight">Grubość</string>
 
     <string name="web_manage_addons_title">Zarządzaj dodatkami</string>
     <string name="web_manage_addons_subtitle">Zarządzaj dodatkami i katalogami strony głównej</string>
@@ -1841,7 +1833,6 @@
     <string name="diag_value_disk_cache_unavailable">Niedostępny</string>
     <string name="diag_value_disk_cache_not_used">Wyłączony - nieużywany dla tego strumienia</string>
     <string name="diag_value_disk_cache_usage">%1$s odczytane, %2$s usunięte</string>
-    <string name="player_error_play_stream_failed">Nie udało się odtworzyć wybranego strumienia</string>
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
     <string name="unit_size_mb">%1$s MB</string>

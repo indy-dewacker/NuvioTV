@@ -1063,10 +1063,6 @@
         <item quantity="other">已載入 %1$d 秒</item>
     </plurals>
     <string name="player_speed_title">播放速度</string>
-    <string name="player_more_actions_title">更多操作</string>
-    <string name="player_more_speed">播放速度</string>
-    <string name="player_more_aspect_ratio">畫面比例</string>
-    <string name="player_more_open_external">在外部播放器中開啟</string>
     <string name="player_error_no_stream_url">未提供串流網址</string>
 
     <string name="stream_info_section_source">來源</string>
@@ -1158,18 +1154,14 @@
     <string name="subtitle_off">關閉</string>
     <string name="subtitle_style_title">字幕樣式</string>
     <string name="subtitle_style_customize">自訂</string>
-    <string name="subtitle_style_color">顏色</string>
-    <string name="subtitle_style_reset">重設</string>
     <string name="subtitle_style_font_size">字體大小</string>
     <string name="subtitle_style_bold">粗體</string>
     <string name="subtitle_style_text_color">文字顏色</string>
     <string name="subtitle_style_text_opacity">文字透明度</string>
     <string name="subtitle_style_outline">外框</string>
     <string name="subtitle_style_bottom_offset">底部偏移</string>
-    <string name="subtitle_style_defaults">預設值</string>
     <string name="subtitle_style_on">開啟</string>
     <string name="subtitle_style_off">關閉</string>
-    <string name="subtitle_style_weight">字重</string>
     <string name="panel_failed_load_streams">載入串流失敗</string>
     <string name="panel_failed_load_episodes">載入集數失敗</string>
 
@@ -1814,7 +1806,6 @@
     <string name="diag_value_never_rendered">從未渲染</string>
 
     <!-- 播放器錯誤 -->
-    <string name="player_error_play_stream_failed">播放所選串流失敗</string>
 
     <!-- 大小和速度單位 -->
     <string name="unit_size_b">%1$d B</string>

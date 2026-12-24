@@ -119,7 +119,6 @@ internal fun PlayerRuntimeController.fetchAddonSubtitles() {
         _uiState.update {
             it.copy(
                 isLoadingAddonSubtitles = true,
-                addonSubtitlesError = null,
                 addonSubtitles = if (streamSubtitles.isNotEmpty()) {
                     filterToVisibleAddonSubtitles(streamSubtitles)
                 } else {
@@ -164,7 +163,6 @@ internal fun PlayerRuntimeController.fetchAddonSubtitles() {
             _uiState.update {
                 it.copy(
                     isLoadingAddonSubtitles = false,
-                    addonSubtitlesError = e.message,
                     addonSubtitles = if (streamSubtitles.isNotEmpty()) {
                         filterToVisibleAddonSubtitles(streamSubtitles)
                     } else {
@@ -181,8 +179,7 @@ private fun PlayerRuntimeController.publishStreamSidecarSubtitlesWithoutAddonFet
     _uiState.update {
         it.copy(
             addonSubtitles = filterToVisibleAddonSubtitles(streamSubtitles),
-            isLoadingAddonSubtitles = false,
-            addonSubtitlesError = null
+            isLoadingAddonSubtitles = false
         )
     }
     tryAutoSelectPreferredSubtitleFromAvailableTracks()
@@ -211,8 +208,7 @@ internal fun PlayerRuntimeController.refreshSubtitlesForCurrentEpisode() {
             addonSubtitles = emptyList(),
             selectedAddonSubtitle = null,
             selectedSubtitleTrackIndex = if (keepDisabled) -1 else -1,
-            isLoadingAddonSubtitles = true,
-            addonSubtitlesError = null
+            isLoadingAddonSubtitles = true
         )
     }
     fetchAddonSubtitles()

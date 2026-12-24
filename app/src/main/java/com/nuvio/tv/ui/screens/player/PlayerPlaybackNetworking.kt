@@ -14,8 +14,6 @@ import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.Collections
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -317,28 +315,5 @@ internal object PlayerPlaybackNetworking {
         defaultHeaders: Map<String, String> = emptyMap()
     ): DataSource.Factory {
         return DefaultDataSource.Factory(context, createHttpDataSourceFactory(defaultHeaders))
-    }
-
-    fun openConnection(
-        url: String,
-        headers: Map<String, String>,
-        method: String,
-        connectTimeoutMs: Int,
-        readTimeoutMs: Int,
-        range: String? = null
-    ): HttpURLConnection {
-        return (URL(url).openConnection() as HttpURLConnection).apply {
-            instanceFollowRedirects = true
-            connectTimeout = connectTimeoutMs
-            readTimeout = readTimeoutMs
-            requestMethod = method
-            setRequestProperty("User-Agent", headers["User-Agent"] ?: PlayerMediaSourceFactory.DEFAULT_USER_AGENT)
-            headers.forEach { (key, value) ->
-                if (key.equals("Range", ignoreCase = true)) return@forEach
-                if (key.equals("User-Agent", ignoreCase = true)) return@forEach
-                setRequestProperty(key, value)
-            }
-            range?.let { setRequestProperty("Range", it) }
-        }
     }
 }

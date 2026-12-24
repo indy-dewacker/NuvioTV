@@ -1263,10 +1263,6 @@
         <item quantity="other">Vẫn đang tải sau %1$d giây</item>
     </plurals>
     <string name="player_speed_title">Tốc độ phát lại</string>
-    <string name="player_more_actions_title">Thêm thao tác</string>
-    <string name="player_more_speed">Tốc độ phát lại</string>
-    <string name="player_more_aspect_ratio">Tỉ lệ khung hình</string>
-    <string name="player_more_open_external">Mở bằng trình phát bên ngoài</string>
     <string name="player_error_no_stream_url">Chưa cung cấp URL luồng phát</string>
 
     <string name="stream_info_section_source">NGUỒN</string>
@@ -1367,8 +1363,6 @@
     <string name="subtitle_style_title">Kiểu phụ đề</string>
     <string name="subtitle_style_customize">Tùy chỉnh</string>
     <string name="subtitle_style_customize_ass">Tùy chỉnh kiểu ASS/SSA</string>
-    <string name="subtitle_style_color">Màu sắc</string>
-    <string name="subtitle_style_reset">Đặt lại</string>
     <string name="subtitle_style_font_size">Cỡ chữ</string>
     <string name="subtitle_style_bold">In đậm</string>
     <string name="subtitle_style_text_color">Màu chữ</string>
@@ -1378,10 +1372,8 @@
     <string name="subtitle_style_brightness_hdr">Độ sáng (HDR)</string>
     <string name="subtitle_style_outline">Viền chữ</string>
     <string name="subtitle_style_bottom_offset">Khoảng cách lề dưới</string>
-    <string name="subtitle_style_defaults">Mặc định</string>
     <string name="subtitle_style_on">Bật</string>
     <string name="subtitle_style_off">Tắt</string>
-    <string name="subtitle_style_weight">Độ đậm</string>
     <string name="panel_failed_load_streams">Không thể tải các luồng phát</string>
     <string name="panel_failed_load_episodes">Không thể tải các tập phim</string>
 
@@ -2065,7 +2057,6 @@
     <string name="diag_value_never_rendered">Chưa từng kết xuất</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Không thể phát luồng đã chọn</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

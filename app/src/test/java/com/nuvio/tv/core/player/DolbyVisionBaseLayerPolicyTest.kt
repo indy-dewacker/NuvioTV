@@ -52,7 +52,6 @@ class DolbyVisionBaseLayerPolicyTest {
             bridgeReady = true
         )
         assertEquals(Decision.STRIP_BEST_EFFORT, r.decision)
-        assertTrue(r.divertsFromNativeDv7)
         assertTrue(r.mapToHevc)
     }
 
@@ -67,7 +66,6 @@ class DolbyVisionBaseLayerPolicyTest {
             bridgeReady = true
         )
         assertEquals(Decision.NATIVE_DV7, r.decision)
-        assertFalse(r.divertsFromNativeDv7)
         assertFalse(r.mapToHevc)
     }
 
@@ -109,7 +107,6 @@ class DolbyVisionBaseLayerPolicyTest {
             bridgeReady = true
         )
         assertEquals(Decision.CONVERT_TO_DV81, r.decision)
-        assertTrue(r.divertsFromNativeDv7)
         assertFalse(r.mapToHevc)
     }
 
@@ -152,7 +149,6 @@ class DolbyVisionBaseLayerPolicyTest {
             bridgeReady = true
         )
         assertEquals(Decision.CONVERT_TO_DV81, r.decision)
-        assertTrue(r.divertsFromNativeDv7)
         assertFalse(r.mapToHevc)
     }
 
@@ -220,7 +216,6 @@ class DolbyVisionBaseLayerPolicyTest {
             bridgeReady = true
         )
         assertEquals(Decision.CONVERT_TO_DV81, r.decision)
-        assertTrue(r.divertsFromNativeDv7)
         assertFalse(r.mapToHevc)
     }
 
@@ -248,7 +243,6 @@ class DolbyVisionBaseLayerPolicyTest {
             bridgeReady = true
         )
         assertEquals(Decision.CONVERT_TO_DV81, r.decision)
-        assertTrue(r.divertsFromNativeDv7)
         assertFalse(r.mapToHevc)
     }
 

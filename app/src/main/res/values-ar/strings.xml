@@ -1122,10 +1122,6 @@
     <string name="player_play_without_audio">تشغيل الفيديو بلا صوت</string>
     <string name="player_audio_unavailable_hint">تعذّر فك تشفير المسار الصوتي لهذا البث لأن مفتاح DRM مفقود. ما زال بإمكانك مشاهدة الفيديو بلا صوت.</string>
     <string name="player_speed_title">سرعة التشغيل</string>
-    <string name="player_more_actions_title">إجراءات إضافية</string>
-    <string name="player_more_speed">سرعة التشغيل</string>
-    <string name="player_more_aspect_ratio">نسبة العرض إلى الارتفاع</string>
-    <string name="player_more_open_external">فتح في مشغل خارجي</string>
     <string name="player_error_no_stream_url">لا يوجد رابط للمصدر</string>
 
     <!-- StreamInfoOverlay -->
@@ -1203,7 +1199,7 @@
     <string name="audio_downmix_lfe_level_half">50%</string>
     <string name="audio_downmix_lfe_level_full">100%</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">الترجمات</string>
     <string name="subtitle_no_builtin">لا توجد ترجمات مدمجة متاحة</string>
     <string name="subtitle_loading_addon">جارٍ تحميل الترجمات من الإضافات\u2026</string>
@@ -1230,8 +1226,6 @@
     <string name="subtitle_style_title">نمط الترجمة</string>
     <string name="subtitle_style_customize">تخصيص</string>
     <string name="subtitle_style_customize_ass">تخصيص تنسيق ASS/SSA</string>
-    <string name="subtitle_style_color">اللون</string>
-    <string name="subtitle_style_reset">إعادة ضبط</string>
     <string name="subtitle_style_font_size">حجم الخط</string>
     <string name="subtitle_style_bold">عريض</string>
     <string name="subtitle_style_text_color">لون النص</string>
@@ -1241,10 +1235,8 @@
     <string name="subtitle_style_brightness_hdr">السطوع (HDR)</string>
     <string name="subtitle_style_outline">إطار خارجي</string>
     <string name="subtitle_style_bottom_offset">الإزاحة السفلية</string>
-    <string name="subtitle_style_defaults">الافتراضيات</string>
     <string name="subtitle_style_on">مفعّل</string>
     <string name="subtitle_style_off">معطّل</string>
-    <string name="subtitle_style_weight">سمك الخط</string>
     <string name="panel_failed_load_streams">فشل تحميل المصادر</string>
     <string name="panel_failed_load_episodes">فشل تحميل الحلقات</string>
 
@@ -2002,7 +1994,6 @@
     <string name="playback_reset_to_default">إعادة الضبط إلى الافتراضي</string>
     <string name="playback_section_buffer_network">المخزن المؤقت والشبكة</string>
     <string name="playback_section_buffer_network_desc">مقدار المحتوى الذي يُحتفظ به في الذاكرة وطريقة جلب المصادر.</string>
-    <string name="player_error_play_stream_failed">فشل تشغيل البث المحدد</string>
     <string name="player_report_issue">الإبلاغ عن مشكلة</string>
     <string name="player_report_issue_failed">تعذر إرسال التقرير</string>
     <string name="player_report_issue_sending">جارٍ إرسال تقرير التشغيل...</string>

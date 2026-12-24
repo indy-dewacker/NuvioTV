@@ -2187,16 +2187,6 @@ internal object EmbeddedSubtitleTimelineLoader {
         val commentary: Boolean,
     )
 
-    private data class CueTrackPosition(
-        val trackNumber: Int,
-        val durationTicks: Long?,
-    )
-
-    private data class PendingIndexedCue(
-        val startTimeMs: Long,
-        val explicitDurationMs: Long?,
-    )
-
     private data class IndexedSubtitleTimeline(
         val cues: List<SubtitleSyncCue>,
         val estimatedEndStartsMs: Set<Long>,

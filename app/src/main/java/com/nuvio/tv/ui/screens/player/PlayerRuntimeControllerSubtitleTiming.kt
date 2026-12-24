@@ -58,7 +58,6 @@ internal fun PlayerRuntimeController.showSubtitleTimingDialog() {
         it.copy(
             showSubtitleTimingDialog = true,
             showSubtitleOverlay = false,
-            showSubtitleStylePanel = false,
             showSubtitleDelayOverlay = false,
             showMoreDialog = false,
             showSpeedDialog = false,
@@ -68,7 +67,7 @@ internal fun PlayerRuntimeController.showSubtitleTimingDialog() {
             subtitleAutoSyncStatus = null
         )
     }
-    maybeLoadSubtitleAutoSyncCues(force = false)
+    maybeLoadSubtitleAutoSyncCues()
 }
 
 internal fun PlayerRuntimeController.dismissSubtitleTimingDialog() {
@@ -119,10 +118,6 @@ internal fun PlayerRuntimeController.applySubtitleAutoSyncCue(cueStartTimeMs: Lo
     scheduleHideSubtitleDelayOverlay()
 }
 
-internal fun PlayerRuntimeController.reloadSubtitleAutoSyncCues() {
-    maybeLoadSubtitleAutoSyncCues(force = true)
-}
-
 internal fun PlayerRuntimeController.resetSubtitleAutoSyncState(clearLoadedTrack: Boolean = true) {
     subtitleAutoSyncLoadJob?.cancel()
     subtitleAutoSyncLoadJob = null
@@ -138,7 +133,7 @@ internal fun PlayerRuntimeController.resetSubtitleAutoSyncState(clearLoadedTrack
     }
 }
 
-private fun PlayerRuntimeController.maybeLoadSubtitleAutoSyncCues(force: Boolean) {
+private fun PlayerRuntimeController.maybeLoadSubtitleAutoSyncCues() {
     val selectedSubtitle = _uiState.value.selectedAddonSubtitle
     if (selectedSubtitle == null) {
         _uiState.update {
@@ -155,8 +150,7 @@ private fun PlayerRuntimeController.maybeLoadSubtitleAutoSyncCues(force: Boolean
 
     val selectedTrackKey = selectedSubtitle.autoSyncTrackKey()
     val state = _uiState.value
-    if (!force &&
-        state.subtitleAutoSyncLoadedTrackKey == selectedTrackKey &&
+    if (state.subtitleAutoSyncLoadedTrackKey == selectedTrackKey &&
         state.subtitleAutoSyncCues.isNotEmpty()
     ) {
         return
@@ -169,8 +163,6 @@ private fun PlayerRuntimeController.maybeLoadSubtitleAutoSyncCues(force: Boolean
                 subtitleAutoSyncLoading = true,
                 subtitleAutoSyncError = null,
                 subtitleAutoSyncStatus = null,
-                subtitleAutoSyncCues = if (force) emptyList() else it.subtitleAutoSyncCues,
-                subtitleAutoSyncCapturedVideoMs = if (force) null else it.subtitleAutoSyncCapturedVideoMs,
                 subtitleAutoSyncLoadedTrackKey = selectedTrackKey
             )
         }

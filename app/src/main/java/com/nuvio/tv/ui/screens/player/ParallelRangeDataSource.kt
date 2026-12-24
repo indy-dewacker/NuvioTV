@@ -29,7 +29,6 @@ import androidx.media3.exoplayer.upstream.Allocation
 import androidx.media3.exoplayer.upstream.DefaultAllocatorNative
 
 import java.nio.ByteBuffer
-import java.util.LinkedHashMap
 
 @UnstableApi
 internal class ParallelRangeDataSource(
@@ -157,7 +156,7 @@ internal class ParallelRangeDataSource(
         private class ChunkSession(
             val requestUri: Uri,
 
-            @Volatile var requestHeaders: Map<String, String>,
+            val requestHeaders: Map<String, String>,
             val chunkSize: Long,
             val chunkCap: Int,
 
@@ -267,8 +266,6 @@ internal class ParallelRangeDataSource(
         private val sessionLock = Any()
         private var currentChunkSession: ChunkSession? = null
 
-        private var pendingChunkSession: ChunkSession? = null
-
         private fun releaseSessionBuffer(buffer: PooledBuffer, chunkSz: Long, poolCap: Int) {
             buffer.release { recycleBuffer(it, chunkSz, poolCap) }
         }
@@ -345,47 +342,6 @@ internal class ParallelRangeDataSource(
                     currentChunkSession = null
                 }
 
-                val pending = pendingChunkSession
-                if (pending != null) {
-                    val pendingFresh = SystemClock.uptimeMillis() - pending.lastUsedAtMs <= RETAINED_SESSION_TTL_MS
-
-                    val pendingMatches = pendingFresh && !pending.abandoned.get() && !pending.linkRejected.get() &&
-                        pending.requestUri == requestUri && pending.chunkSize == chunkSz
-                    pendingChunkSession = null
-                    if (pendingMatches) {
-                        Log.i(
-                            TAG,
-                            "PRESTART: adopted pre-started session, chunk(s) held=${pending.futures.size} " +
-                                "headerRekey=${pending.requestHeaders.keys.sorted()}->${requestHeaders.keys.sorted()}"
-                        )
-
-                        pending.requestHeaders = requestHeaders
-                        pending.lastUsedAtMs = SystemClock.uptimeMillis()
-                        currentChunkSession = pending
-                        return pending
-                    }
-                    Log.i(
-                        TAG,
-                        "PRESTART: pre-started session discarded (no match at open) " +
-                            "uriMatch=${pending.requestUri == requestUri} " +
-                            "chunkMatch=${pending.chunkSize == chunkSz} " +
-                            "headerMatch=${pending.requestHeaders == requestHeaders} " +
-                            "fresh=$pendingFresh abandoned=${pending.abandoned.get()} " +
-                            "pendingChunk=${pending.chunkSize} openChunk=$chunkSz " +
-                            "pendingHeaderKeys=${pending.requestHeaders.keys.sorted()} " +
-                            "openHeaderKeys=${requestHeaders.keys.sorted()} " +
-                            "pendingHost=${pending.requestUri.host} openHost=${requestUri.host} " +
-                            "pendingScheme=${pending.requestUri.scheme} openScheme=${requestUri.scheme} " +
-                            "pendingPathLen=${pending.requestUri.path?.length ?: -1} " +
-                            "openPathLen=${requestUri.path?.length ?: -1} " +
-                            "pendingQueryLen=${pending.requestUri.query?.length ?: -1} " +
-                            "openQueryLen=${requestUri.query?.length ?: -1} " +
-                            "pendingUriLen=${pending.requestUri.toString().length} " +
-                            "openUriLen=${requestUri.toString().length}"
-                    )
-                    teardownSessionLocked(pending, poolCap)
-                }
-
                 hudClampLatched = false
                 hudClampTrips = 0
                 hudClampLastHitAtMs = 0L
@@ -404,39 +360,6 @@ internal class ParallelRangeDataSource(
             synchronized(sessionLock) {
                 currentChunkSession?.let { teardownSessionLocked(it, poolCap = 0) }
                 currentChunkSession = null
-
-                pendingChunkSession?.let { teardownSessionLocked(it, poolCap = 0) }
-                pendingChunkSession = null
-            }
-        }
-
-        private fun obtainPendingSession(
-            requestUri: Uri,
-            requestHeaders: Map<String, String>,
-            chunkSz: Long,
-            chunkCap: Int,
-            poolCap: Int,
-            prefetchWindow: Int
-        ): ChunkSession? {
-            synchronized(sessionLock) {
-                val live = currentChunkSession
-                if (live != null && !live.abandoned.get() && !live.linkRejected.get() && live.requestUri == requestUri &&
-                    live.chunkSize == chunkSz && live.requestHeaders == requestHeaders
-                ) {
-                    return null
-                }
-                val existingPending = pendingChunkSession
-                if (existingPending != null) {
-                    if (!existingPending.abandoned.get() && existingPending.requestUri == requestUri &&
-                        existingPending.chunkSize == chunkSz && existingPending.requestHeaders == requestHeaders
-                    ) {
-                        return null
-                    }
-                    teardownSessionLocked(existingPending, poolCap)
-                }
-                val created = ChunkSession(requestUri, requestHeaders, chunkSz, chunkCap, prefetchWindow)
-                pendingChunkSession = created
-                return created
             }
         }
 
@@ -655,19 +578,8 @@ internal class ParallelRangeDataSource(
             bytesRemaining = lengthForOpen(dataSpec, totalFileLength)
             bootstrapPrefetchDeferred = true
 
-            val cachedTail = PrefetchWindowStore.peekTail(dataSpec.uri, position)
-            if (cachedTail != null) {
-                bootstrapChunk = DownloadedChunk(
-                    PooledBuffer(null, ByteBuffer.wrap(cachedTail.bootstrapData)),
-                    cachedTail.bootstrapSize
-                )
-                bootstrapStartPosition = cachedTail.startPosition
-                pendingContinuationOpen = false
-            } else {
-
-                pendingContinuationOpen = allowContinuationReopen &&
-                    attachedSession.futures[position / chunkSize] == null
-            }
+            pendingContinuationOpen = allowContinuationReopen &&
+                attachedSession.futures[position / chunkSize] == null
             Log.d(
                 TAG,
                 "Attached to warm session for reopen at $position, " +
@@ -677,7 +589,6 @@ internal class ParallelRangeDataSource(
         }
 
         val bootstrapEntry = consumeBootstrapCache(dataSpec)?.takeUnless { it.linkRejected.get() }
-            ?: PrefetchWindowStore.consumeHead(dataSpec)
         bootstrapEntry?.let { cached ->
             resolvedUri = cached.resolvedUri
             onResolvedUri(resolvedUri)
@@ -1251,7 +1162,6 @@ internal class ParallelRangeDataSource(
                 if (e.responseCode in REJECTED_LINK_STATUSES) {
                     // Only the next open asks the add-on URL again: a fresh link may be another file.
                     activeSession.linkRejected.set(true)
-                    PrefetchWindowStore.drop(activeSession.requestUri)
                 }
                 throw e
             }
@@ -1736,25 +1646,6 @@ internal class ParallelRangeDataSource(
         return readSize
     }
 
-    internal fun prestartChunk0(uri: Uri) {
-        val pending = obtainPendingSession(
-            uri, emptyMap(), chunkSize, sessionChunkCap, maxPoolSize, effectivePrefetchDepth
-        ) ?: return
-        session = pending
-        try {
-            ensureChunkScheduled(0L)
-            Log.i(
-                TAG,
-                "PRESTART: scheduled chunk 0 ahead of player build " +
-                    "chunkSize=${chunkSize / 1024L}KB host=${uri.host} " +
-                    "pathLen=${uri.path?.length ?: -1} queryLen=${uri.query?.length ?: -1} " +
-                    "uriLen=${uri.toString().length}"
-            )
-        } finally {
-            session = null
-        }
-    }
-
     class Factory(
         private val upstreamFactory: OkHttpDataSource.Factory,
         private val parallelConnections: Int = PlayerSettings.DEFAULT_PARALLEL_CONNECTION_COUNT,
@@ -1767,10 +1658,6 @@ internal class ParallelRangeDataSource(
     ) : DataSource.Factory {
         @Volatile
         private var startupBootstrapCache: BootstrapCacheEntry? = null
-
-        fun prestartChunk0(uri: Uri) {
-            (createDataSource() as ParallelRangeDataSource).prestartChunk0(uri)
-        }
 
         override fun createDataSource(): DataSource {
             return ParallelRangeDataSource(
@@ -1798,104 +1685,6 @@ internal class ParallelRangeDataSource(
                     startupBootstrapCache = entry
                 }
             )
-        }
-    }
-}
-
-internal object PrefetchWindowStore {
-    private const val TAG = "ParallelRangeDS"
-    private const val TTL_MS = 300_000L
-    const val TAIL_WINDOW_BYTES = 4_194_304L
-
-    private const val STORE_CAP = 8
-
-    private val headEntries = object : LinkedHashMap<Uri, ParallelRangeDataSource.BootstrapCacheEntry>(STORE_CAP, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Uri, ParallelRangeDataSource.BootstrapCacheEntry>?): Boolean {
-            return size > STORE_CAP
-        }
-    }
-
-    private val tailEntries = object : LinkedHashMap<Uri, ParallelRangeDataSource.BootstrapCacheEntry>(STORE_CAP, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Uri, ParallelRangeDataSource.BootstrapCacheEntry>?): Boolean {
-            return size > STORE_CAP
-        }
-    }
-
-    fun putHead(entry: ParallelRangeDataSource.BootstrapCacheEntry) {
-        synchronized(headEntries) {
-            headEntries[entry.requestUri] = entry
-        }
-        Log.i(
-            TAG,
-            "PREFETCH_WINDOW put head bytes=${entry.bootstrapSize} " +
-                "total=${entry.totalFileLength} host=${entry.resolvedUri?.host}"
-        )
-    }
-
-    fun putTail(entry: ParallelRangeDataSource.BootstrapCacheEntry) {
-        synchronized(tailEntries) {
-            tailEntries[entry.requestUri] = entry
-        }
-        Log.i(TAG, "PREFETCH_WINDOW put tail start=${entry.startPosition} bytes=${entry.bootstrapSize}")
-    }
-
-    fun drop(uri: Uri) {
-        synchronized(headEntries) { headEntries.remove(uri) }
-        synchronized(tailEntries) { tailEntries.remove(uri) }
-    }
-
-    fun consumeHead(dataSpec: DataSpec): ParallelRangeDataSource.BootstrapCacheEntry? {
-        if (dataSpec.position != 0L) return null
-        if (dataSpec.length != C.LENGTH_UNSET.toLong()) return null
-        val cached = synchronized(headEntries) {
-            val entry = headEntries[dataSpec.uri] ?: return null
-            if (SystemClock.uptimeMillis() - entry.createdAtUptimeMs > TTL_MS) {
-                headEntries.remove(dataSpec.uri)
-                return null
-            }
-            if (entry.startPosition != 0L) return null
-
-            headEntries.remove(dataSpec.uri)
-            entry
-        }
-        Log.i(TAG, "PREFETCH_WINDOW head hit bytes=${cached.bootstrapSize} total=${cached.totalFileLength}")
-        return cached
-    }
-
-    fun peekTail(uri: Uri, position: Long): ParallelRangeDataSource.BootstrapCacheEntry? {
-        val cached = synchronized(tailEntries) {
-            val entry = tailEntries[uri] ?: return null
-            if (SystemClock.uptimeMillis() - entry.createdAtUptimeMs > TTL_MS) {
-                tailEntries.remove(uri)
-                return null
-            }
-            if (position < entry.startPosition || position >= entry.startPosition + entry.bootstrapSize) return null
-
-            entry
-        }
-        Log.i(TAG, "PREFETCH_WINDOW tail hit pos=$position start=${cached.startPosition}")
-        return cached
-    }
-
-    fun hasFreshTail(uri: Uri): Boolean {
-        return synchronized(tailEntries) {
-            val entry = tailEntries[uri] ?: return false
-            if (SystemClock.uptimeMillis() - entry.createdAtUptimeMs > TTL_MS) {
-                tailEntries.remove(uri)
-                return false
-            }
-            true
-        }
-    }
-
-    fun peekHead(uri: Uri): ByteArray? {
-        return synchronized(headEntries) {
-            val entry = headEntries[uri] ?: return null
-            if (SystemClock.uptimeMillis() - entry.createdAtUptimeMs > TTL_MS) {
-                headEntries.remove(uri)
-                return null
-            }
-            entry.bootstrapData
         }
     }
 }

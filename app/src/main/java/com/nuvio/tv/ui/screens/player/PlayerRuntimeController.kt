@@ -7,7 +7,6 @@ import android.app.Activity
 import android.content.Context
 import android.media.AudioDeviceCallback
 import android.media.audiofx.LoudnessEnhancer
-import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.media3.common.C
 import androidx.media3.exoplayer.ExoPlayer
@@ -95,8 +94,6 @@ class PlayerRuntimeController(
     companion object {
         private val CONVERTIBLE_DV_PROFILES = setOf("5", "7")
         internal const val TAG = "PlayerViewModel"
-        internal const val SWITCH_TRACE_TAG = "SwitchTrace"
-        internal const val SWITCH_TRACE_ENABLED = false
         internal const val TRACK_FRAME_RATE_GRACE_MS = 1500L
         internal const val FIRST_FRAME_TIMEOUT_MS = 12_000L
         // Stall watchdog: re-seeks past the buffered edge if bufferedPosition stops
@@ -562,8 +559,6 @@ class PlayerRuntimeController(
     internal var pendingEngineSwitchTrackPreference: PendingEngineSwitchTrackPreference? = null
     internal var explicitSubtitleSelectionForEngineSwitch: ExplicitSubtitleSelectionForEngineSwitch? = null
     internal var effectiveSubtitleSelectionForEngineSwitch: ExplicitSubtitleSelectionForEngineSwitch? = null
-    internal var switchTraceSessionId: Long = 0L
-    internal var switchTraceSequence: Long = 0L
     internal var subtitleDisabledByPersistedPreference: Boolean = false
     internal var subtitleAddonRestoredByPersistedPreference: Boolean = false
     internal var pendingRestoredAddonSubtitle: com.nuvio.tv.domain.model.Subtitle? = null
@@ -684,8 +679,6 @@ class PlayerRuntimeController(
     internal var cachedDecoderPriority: Int = 1
     internal var hasTriedAudioPcmFallback: Boolean = false
     internal var pendingAudioPcmFallbackRebuild: Boolean = false
-    internal var hasTriedDv7HevcFallback: Boolean = false
-    internal var forceDv7ToHevc: Boolean = false
     internal var startupRetryCount: Int = 0
     internal var parsingErrorProbeAttempted: Boolean = false
     /** A Blu-ray found behind the current stream after it failed to parse. */
@@ -853,33 +846,4 @@ class PlayerRuntimeController(
         episodeStreamsScope = null
     }
 
-}
-
-internal fun PlayerRuntimeController.beginSwitchTraceSession(
-    reason: String,
-    targetEngine: InternalPlayerEngine?
-) {
-    switchTraceSessionId = System.currentTimeMillis()
-    switchTraceSequence = 0L
-    logSwitchTrace(
-        stage = "session-begin",
-        message = "reason=$reason sourceEngine=$currentInternalPlayerEngine targetEngine=$targetEngine"
-    )
-}
-
-internal fun PlayerRuntimeController.logSwitchTrace(
-    stage: String,
-    message: String
-) {
-    if (!PlayerRuntimeController.SWITCH_TRACE_ENABLED) return
-    if (switchTraceSessionId == 0L) {
-        switchTraceSessionId = System.currentTimeMillis()
-        switchTraceSequence = 0L
-    }
-    val sequence = ++switchTraceSequence
-    val streamToken = currentStreamUrl.hashCode().toUInt().toString(16)
-    Log.w(
-        PlayerRuntimeController.SWITCH_TRACE_TAG,
-        "sid=$switchTraceSessionId seq=$sequence stage=$stage engine=$currentInternalPlayerEngine streamToken=$streamToken $message"
-    )
 }

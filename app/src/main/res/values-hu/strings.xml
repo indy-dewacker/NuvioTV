@@ -1256,10 +1256,6 @@
         <item quantity="other">A betöltés %1$d másodperc után is tart</item>
     </plurals>
     <string name="player_speed_title">Lejátszási sebesség</string>
-    <string name="player_more_actions_title">További műveletek</string>
-    <string name="player_more_speed">Lejátszási sebesség</string>
-    <string name="player_more_aspect_ratio">Képarány</string>
-    <string name="player_more_open_external">Megnyitás külső lejátszóban</string>
     <string name="player_error_no_stream_url">Nincs megadva stream URL</string>
 
     <string name="stream_info_section_source">FORRÁS</string>
@@ -1360,8 +1356,6 @@
     <string name="subtitle_style_title">Felirat stílusa</string>
     <string name="subtitle_style_customize">Testreszabás</string>
     <string name="subtitle_style_customize_ass">ASS/SSA-stílus testreszabása</string>
-    <string name="subtitle_style_color">Szín</string>
-    <string name="subtitle_style_reset">Visszaállítás</string>
     <string name="subtitle_style_font_size">Betűméret</string>
     <string name="subtitle_style_bold">Félkövér</string>
     <string name="subtitle_style_text_color">Szöveg színe</string>
@@ -1371,10 +1365,8 @@
     <string name="subtitle_style_brightness_hdr">Fényerő (HDR)</string>
     <string name="subtitle_style_outline">Körvonal</string>
     <string name="subtitle_style_bottom_offset">Alsó eltolás</string>
-    <string name="subtitle_style_defaults">Alapértelmezett</string>
     <string name="subtitle_style_on">Be</string>
     <string name="subtitle_style_off">Ki</string>
-    <string name="subtitle_style_weight">Vastagság</string>
     <string name="panel_failed_load_streams">Nem sikerült betölteni a streameket</string>
     <string name="panel_failed_load_episodes">Nem sikerült betölteni az epizódokat</string>
 
@@ -2046,7 +2038,6 @@
     <string name="diag_value_off">Ki</string>
     <string name="diag_value_conversions_fmt">%1$d / %2$d sikeres</string>
     <string name="diag_value_never_rendered">Soha nem jelent meg</string>
-    <string name="player_error_play_stream_failed">A kiválasztott stream lejátszása nem sikerült</string>
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
     <string name="unit_size_mb">%1$s MB</string>

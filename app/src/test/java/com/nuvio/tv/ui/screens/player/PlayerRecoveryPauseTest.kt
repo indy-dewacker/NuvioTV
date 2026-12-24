@@ -186,17 +186,6 @@ class PlayerRecoveryPauseTest {
     }
 
     @Test
-    fun `retry starts playing when the video was paused`() = runTest {
-        val controller = controller()
-        userPaused = true
-
-        controller.onEvent(PlayerEvent.OnRetry)
-        runCurrent()
-
-        assertEquals(listOf(false), rebuilds.map { it.paused })
-    }
-
-    @Test
     fun `another source or episode starts playing when the video was paused`() = runTest {
         val controller = controller()
 

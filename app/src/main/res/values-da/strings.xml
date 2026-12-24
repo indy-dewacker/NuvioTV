@@ -889,10 +889,6 @@
     <string name="player_error_title">Afspilningsfejl</string>
     <string name="player_go_back">Gå tilbage</string>
     <string name="player_speed_title">Afspilningshastighed</string>
-    <string name="player_more_actions_title">Flere handlinger</string>
-    <string name="player_more_speed">Afspilningshastighed</string>
-    <string name="player_more_aspect_ratio">Billedformat</string>
-    <string name="player_more_open_external">Åbn i ekstern afspiller</string>
     <string name="player_error_no_stream_url">Ingen stream-URL angivet</string>
 
     <string name="stream_info_section_source">KILDE</string>
@@ -981,18 +977,14 @@
     <string name="subtitle_off">Fra</string>
     <string name="subtitle_style_title">Undertekststil</string>
     <string name="subtitle_style_customize">Tilpas</string>
-    <string name="subtitle_style_color">Farve</string>
-    <string name="subtitle_style_reset">Nulstil</string>
     <string name="subtitle_style_font_size">Skriftstørrelse</string>
     <string name="subtitle_style_bold">Fed</string>
     <string name="subtitle_style_text_color">Tekstfarve</string>
     <string name="subtitle_style_text_opacity">Tekstgennemsigtighed</string>
     <string name="subtitle_style_outline">Omrids</string>
     <string name="subtitle_style_bottom_offset">Bundforskydning</string>
-    <string name="subtitle_style_defaults">Standarder</string>
     <string name="subtitle_style_on">Til</string>
     <string name="subtitle_style_off">Fra</string>
-    <string name="subtitle_style_weight">Vægt</string>
     <string name="panel_failed_load_streams">Kunne ikke indlæse streams</string>
     <string name="panel_failed_load_episodes">Kunne ikke indlæse episoder</string>
 
@@ -1599,7 +1591,6 @@
     <string name="diag_value_never_rendered">Aldrig vist</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Afspilning af valgt stream mislykkedes</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

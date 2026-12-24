@@ -783,10 +783,6 @@
     <string name="player_error_title">Napaka pri predvajanju</string>
     <string name="player_go_back">Nazaj</string>
     <string name="player_speed_title">Hitrost predvajanja</string>
-    <string name="player_more_actions_title">Več dejanj</string>
-    <string name="player_more_speed">Hitrost predvajanja</string>
-    <string name="player_more_aspect_ratio">Razmerje stranic</string>
-    <string name="player_more_open_external">Odpri v zunanjem predvajalniku</string>										   
 	<!-- StreamInfoOverlay -->						  
 	<string name="stream_info_section_source">VIR</string>
     <string name="stream_info_section_file">DATOTEKA</string>
@@ -843,7 +839,7 @@
     <string name="audio_mix_range">Razpon: od %1$d dB do %2$d dB</string>
     <string name="audio_mix_range_saved">Razpon: od %1$d dB do %2$d dB (shranjeno)</string>
     <string name="audio_mix_unavailable">Ojačitev na tej napravi ni na voljo</string>
-	<!-- SubtitleDialog / SubtitleStyleSidePanel -->
+	<!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Podnapisi</string>
     <string name="subtitle_no_builtin">Vgrajeni podnapisi niso na voljo</string>
     <string name="subtitle_loading_addon">Nalaganje podnapisov iz dodatkov\u2026</string>
@@ -868,15 +864,12 @@
     <string name="subtitle_off">Izklopljeno</string>
     <string name="subtitle_style_title">Slog podnapisov</string>
 	<string name="subtitle_style_customize">Prilagodi</string>														  
-    <string name="subtitle_style_color">Barva</string>
-    <string name="subtitle_style_reset">Ponastavi</string>
     <string name="subtitle_style_font_size">Velikost pisave</string>
     <string name="subtitle_style_bold">Krepko</string>
     <string name="subtitle_style_text_color">Barva besedila</string>
 	<string name="subtitle_style_text_opacity">Prosojnost besedila</string>		
     <string name="subtitle_style_outline">Obroba</string>
     <string name="subtitle_style_bottom_offset">Odmik od spodaj</string>
-    <string name="subtitle_style_defaults">Privzeto</string>
     <string name="subtitle_style_on">Vklopljeno</string>
     <string name="subtitle_style_off">Izklopljeno</string>
     <string name="panel_failed_load_streams">Nalaganje virov ni uspelo</string>
@@ -1039,7 +1032,6 @@
     <!-- Player errors -->					  
 	<string name="player_error_no_stream_url">Ni podanega URL-ja vira</string>																		 
 	<!-- Playback subtitle settings -->								   
-    <string name="subtitle_style_weight">Debelina</string>																										   
 	<!-- Plugin screen -->					  
 	<!-- Stream screen -->					  
 	<string name="stream_episode_label">S%1$d E%2$d</string>														

@@ -79,7 +79,6 @@ import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.LibassRenderMode
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.repository.PlaybackIssueErrorInput
-import com.nuvio.tv.domain.model.Subtitle
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -97,12 +96,6 @@ private const val PLAYER_RELEASE_TIMEOUT_MS = 3000L
 private const val PLAYER_REBUILD_SETTLE_DELAY_MS = 120L
 private const val ADAPTIVE_QUALITY_INCREASE_MIN_DURATION_MS = 2_000
 private const val ADAPTIVE_INITIAL_BITRATE_ESTIMATE_BPS = 25_000_000L
-
-internal data class StartupSubtitlePreparation(
-    val fetchedSubtitles: List<Subtitle>,
-    val attachedSubtitles: List<Subtitle>,
-    val fetchCompleted: Boolean
-)
 
 private suspend fun PlayerRuntimeController.resolveCurrentStreamMimeType(
     url: String,
@@ -227,12 +220,9 @@ internal fun PlayerRuntimeController.initializePlayer(
                 userPausedManually = true
             }
             val applyPcmFallbackOnStartup = pendingAudioPcmFallbackRebuild
-            val applyDv7FallbackOnStartup = forceDv7ToHevc
             if (!applyPcmFallbackOnStartup) {
                 hasTriedAudioPcmFallback = false
             }
-            hasTriedDv7HevcFallback = false
-            forceDv7ToHevc = false
             mpvDelayStartAfterAfrSwitch = false
             playerInitializationStartedAtMs = System.currentTimeMillis()
             // Reset per playback; only the ExoPlayer custom-buffer path sets a real value.
@@ -673,7 +663,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             isAudioDisabledForCurrentPlayback = audioDisabledForStream
             isVc1TrackSelectionBypassActiveForCurrentPlayback = vc1TrackSelectionBypassActive
 
-            val startupSubtitlePreparation = prepareStreamStartSubtitles(playerSettings)
+            prepareStreamStartSubtitles(playerSettings)
             val awaitedAfr = withTimeoutOrNull(AFR_PREFLIGHT_TOTAL_TIMEOUT_MS) {
                 afrJob.await()
             }
@@ -1169,8 +1159,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                 val preferred = playerSettings.subtitleStyle.preferredLanguage
                 val secondary = playerSettings.subtitleStyle.secondaryPreferredLanguage
                 applySubtitlePreferences(preferred, secondary)
-                applyStartupSubtitlePreparation(startupSubtitlePreparation)
-                val startupSubtitleConfigurations = buildStartupSubtitleConfigurations(startupSubtitlePreparation)
                 val initialResumePosition = resolvePendingInitialResumePosition()
                 playbackAnalyticsDiagnostics.setStartupStartPosition(initialResumePosition)
                 playbackAnalyticsDiagnostics.recordRawEventLine(
@@ -1184,8 +1172,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                     context = context,
                     url = url,
                     headers = headers,
-                    subtitleConfigurations = startupSubtitleConfigurations,
-                    subtitleRoutes = subtitleRoutes(startupSubtitlePreparation.attachedSubtitles),
                     filename = currentFilename,
                     responseHeaders = currentStreamResponseHeaders,
                     mimeTypeOverride = currentStreamMimeType,
@@ -2007,9 +1993,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                     }
                 })
             }
-            if (!startupSubtitlePreparation.fetchCompleted) {
-                fetchAddonSubtitles()
-            }
+            fetchAddonSubtitles()
         } catch (e: Exception) {
             if (e !is kotlinx.coroutines.CancellationException &&
                 returnToFeatureAfterExtraFailure(e.message ?: e.javaClass.simpleName)
@@ -2144,14 +2128,6 @@ internal fun resolveDeviceAudioLanguages(): List<String> {
     }
 }
 
-internal suspend fun PlayerRuntimeController.prepareStartupSubtitles(): StartupSubtitlePreparation {
-    return StartupSubtitlePreparation(
-        fetchedSubtitles = emptyList(),
-        attachedSubtitles = emptyList(),
-        fetchCompleted = false
-    )
-}
-
 internal fun PlayerRuntimeController.resetAddonSubtitleStateForNewStream() {
     autoSubtitleSelected = subtitleDisabledByPersistedPreference || subtitleAddonRestoredByPersistedPreference
     isUserExplicitSubtitleSelection = false
@@ -2168,15 +2144,14 @@ internal fun PlayerRuntimeController.resetAddonSubtitleStateForNewStream() {
             addonSubtitles = emptyList(),
             selectedAddonSubtitle = null,
             selectedSubtitleTrackIndex = -1,
-            isLoadingAddonSubtitles = false,
-            addonSubtitlesError = null
+            isLoadingAddonSubtitles = false
         )
     }
 }
 
 internal suspend fun PlayerRuntimeController.prepareStreamStartSubtitles(
     playerSettings: PlayerSettings
-): StartupSubtitlePreparation {
+) {
     requestedUseLibassByUser = playerSettings.useLibass
     if (libassPipelineDecisionStreamUrl != currentStreamUrl) {
         libassPipelineDecisionStreamUrl = currentStreamUrl
@@ -2185,17 +2160,6 @@ internal suspend fun PlayerRuntimeController.prepareStreamStartSubtitles(
         hasDetectedAssSsaTrackForCurrentStream = false
     }
     resetAddonSubtitleStateForNewStream()
-    return prepareStartupSubtitles()
-}
-
-internal fun PlayerRuntimeController.applyStartupSubtitlePreparation(startupSubtitlePreparation: StartupSubtitlePreparation) {
-    attachedAddonSubtitleKeys = startupSubtitlePreparation.attachedSubtitles.distinctBy { addonSubtitleKey(it) }.map(::addonSubtitleKey).toSet()
-    if (!startupSubtitlePreparation.fetchCompleted) return
-    _uiState.update { it.copy(addonSubtitles = startupSubtitlePreparation.fetchedSubtitles, isLoadingAddonSubtitles = false, addonSubtitlesError = null) }
-}
-
-internal fun PlayerRuntimeController.buildStartupSubtitleConfigurations(startupSubtitlePreparation: StartupSubtitlePreparation): List<androidx.media3.common.MediaItem.SubtitleConfiguration> {
-    return startupSubtitlePreparation.attachedSubtitles.distinctBy { "${it.id}|${it.url}" }.map(::toSubtitleConfiguration)
 }
 
 internal fun PlayerRuntimeController.resetLoadingOverlayForNewStream() {

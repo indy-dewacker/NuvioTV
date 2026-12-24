@@ -36,7 +36,6 @@ internal fun PlayerOverlayScaffold(
     captureKeys: Boolean = true,
     dismissOnCenter: Boolean = false,
     dismissOnBackgroundClick: Boolean = false,
-    overlayTint: Color = Color.Black.copy(alpha = 0.34f),
     contentPadding: PaddingValues = PaddingValues(),
     topEndContent: (@Composable () -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
@@ -127,9 +126,7 @@ internal fun PlayerOverlayScaffold(
                         )
                         onDrawBehind {
                             drawRect(brush = horizontalGradient)
-                            if (overlayTint.alpha > 0f) {
-                                drawRect(color = overlayTint)
-                            }
+                            drawRect(color = Color.Black.copy(alpha = 0.34f))
                             drawRect(brush = verticalGradient)
                         }
                     }

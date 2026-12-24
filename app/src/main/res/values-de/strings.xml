@@ -821,10 +821,6 @@
     <string name="player_error_title">Wiedergabefehler</string>
     <string name="player_go_back">Zurück</string>
     <string name="player_speed_title">Wiedergabegeschwindigkeit</string>
-    <string name="player_more_actions_title">Weitere Aktionen</string>
-    <string name="player_more_speed">Wiedergabegeschwindigkeit</string>
-    <string name="player_more_aspect_ratio">Seitenverhältnis</string>
-    <string name="player_more_open_external">In externem Player öffnen</string>
 
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">QUELLE</string>
@@ -886,7 +882,7 @@
     <string name="audio_mix_range_saved">Bereich: %1$d dB bis %2$d dB (gespeichert)</string>
     <string name="audio_mix_unavailable">Verstärkung ist auf diesem Gerät nicht verfügbar</string>
 
-    <!-- SubtitleDialog / SubtitleStyleSidePanel -->
+    <!-- SubtitleDialog -->
     <string name="subtitle_dialog_title">Untertitel</string>
     <string name="subtitle_no_builtin">Keine integrierten Untertitel verfügbar</string>
     <string name="subtitle_loading_addon">Untertitel werden aus Add-ons geladen ...</string>
@@ -911,15 +907,12 @@
     <string name="subtitle_off">Aus</string>
     <string name="subtitle_style_title">Untertitelstil</string>
     <string name="subtitle_style_customize">Anpassen</string>
-    <string name="subtitle_style_color">Farbe</string>
-    <string name="subtitle_style_reset">Zurücksetzen</string>
     <string name="subtitle_style_font_size">Schriftgröße</string>
     <string name="subtitle_style_bold">Fett</string>
     <string name="subtitle_style_text_color">Textfarbe</string>
     <string name="subtitle_style_text_opacity">Text-Deckkraft</string>
     <string name="subtitle_style_outline">Umriss</string>
     <string name="subtitle_style_bottom_offset">Unterer Versatz</string>
-    <string name="subtitle_style_defaults">Standardeinstellungen</string>
     <string name="subtitle_style_on">Ein</string>
     <string name="subtitle_style_off">Aus</string>
     <string name="panel_failed_load_streams">Streams konnten nicht geladen werden</string>
@@ -1117,7 +1110,6 @@
     <string name="player_error_no_stream_url">No stream URL provided</string>
 
     <!-- Playback subtitle settings -->
-    <string name="subtitle_style_weight">Weight</string>
 
     <!-- Plugin screen -->
 

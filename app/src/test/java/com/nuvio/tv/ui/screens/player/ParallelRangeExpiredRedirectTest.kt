@@ -220,35 +220,6 @@ class ParallelRangeExpiredRedirectTest {
     }
 
     @Test
-    fun `prefetched windows of a rejected link are dropped`() {
-        fun window(start: Int) = ParallelRangeDataSource.BootstrapCacheEntry(
-            requestUri = play,
-            startPosition = start.toLong(),
-            resolvedUri = uriOf(server.url("/signed-a").toString()),
-            totalFileLength = 2_097_152L,
-            bootstrapData = fileA.copyOfRange(start, start + 1000),
-            bootstrapSize = 1000,
-            createdAtUptimeMs = 0L,
-        )
-        val factory = factory()
-        val first = factory.createDataSource()
-        first.open(spec(0))
-        PrefetchWindowStore.putHead(window(0))
-        PrefetchWindowStore.putTail(window(1_000_000))
-        first.readUntilFailure { expireA() }
-        first.close()
-
-        assertRestartReadsB(factory)
-
-        val tail = factory.createDataSource()
-        tail.open(spec(1_000_000))
-        val out = ByteArrayOutputStream()
-        tail.readInto(out)
-        tail.close()
-        assertArrayEquals(fileB.copyOfRange(1_000_000, 1_048_576), out.toByteArray())
-    }
-
-    @Test
     fun `a reopen of the same source without a close also resolves again`() {
         val source = factory().createDataSource()
         source.open(spec(0))

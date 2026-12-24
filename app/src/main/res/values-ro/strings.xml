@@ -1232,10 +1232,6 @@
         <item quantity="other">Încă se încarcă după %1$d de secunde</item>
     </plurals>
     <string name="player_speed_title">Viteză de redare</string>
-    <string name="player_more_actions_title">Mai multe acțiuni</string>
-    <string name="player_more_speed">Viteză de redare</string>
-    <string name="player_more_aspect_ratio">Raport de aspect</string>
-    <string name="player_more_open_external">Deschide în player extern</string>
     <string name="player_error_no_stream_url">Nu a fost furnizat niciun URL de stream</string>
 
     <string name="stream_info_section_source">SURSĂ</string>
@@ -1334,8 +1330,6 @@
     <string name="subtitle_style_title">Stil subtitrări</string>
     <string name="subtitle_style_customize">Personalizează</string>
     <string name="subtitle_style_customize_ass">Personalizează stilul ASS/SSA</string>
-    <string name="subtitle_style_color">Culoare</string>
-    <string name="subtitle_style_reset">Resetează</string>
     <string name="subtitle_style_font_size">Dimensiune font</string>
     <string name="subtitle_style_bold">Aldin</string>
     <string name="subtitle_style_text_color">Culoare text</string>
@@ -1345,10 +1339,8 @@
     <string name="subtitle_style_brightness_hdr">Luminozitate (HDR)</string>
     <string name="subtitle_style_outline">Contur</string>
     <string name="subtitle_style_bottom_offset">Distanță de jos</string>
-    <string name="subtitle_style_defaults">Implicite</string>
     <string name="subtitle_style_on">Pornit</string>
     <string name="subtitle_style_off">Oprit</string>
-    <string name="subtitle_style_weight">Grosime</string>
     <string name="panel_failed_load_streams">Nu s-au putut încărca stream-urile</string>
     <string name="panel_failed_load_episodes">Nu s-au putut încărca episoadele</string>
 
@@ -2011,7 +2003,6 @@
     <string name="diag_value_never_rendered">Niciodată randat</string>
 
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Nu s-a putut reda stream-ul selectat</string>
 
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>

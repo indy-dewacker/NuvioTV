@@ -44,16 +44,14 @@ internal fun PlayerRuntimeController.resetLoadingDiagnostics(
 internal fun PlayerRuntimeController.setLoadingStatus(
     phase: String,
     message: String?,
-    progress: Float? = null,
-    showOverlay: Boolean? = null,
-    detail: String? = null
+    showOverlay: Boolean? = null
 ) {
-    recordLoadingDiagnosticEvent(phase = phase, message = message, progress = progress, detail = detail)
+    recordLoadingDiagnosticEvent(phase = phase, message = message)
     _uiState.update { state ->
         state.copy(
             showLoadingOverlay = showOverlay ?: state.showLoadingOverlay,
             loadingMessage = message,
-            loadingProgress = progress
+            loadingProgress = null
         )
     }
 }

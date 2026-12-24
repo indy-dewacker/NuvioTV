@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.domain.model.Stream
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import java.net.URLEncoder
@@ -42,9 +41,6 @@ internal fun playerStreamRouteValues(
         "addonName" to encoded(stream.addonName),
         "addonLogo" to encoded(stream.addonLogo),
         "streamDescription" to encoded(stream.description),
-        "sources" to encoded(
-            stream.sources?.let { sources -> JsonArray(sources.map(::JsonPrimitive)).toString() }
-        ),
         "audioDelayMs" to hints?.audioDelayMs?.toString().orEmpty(),
         "audioDelayLanguage" to encoded(hints?.audioDelayLanguage),
         "clearKeys" to encoded(hints?.clearKeys),

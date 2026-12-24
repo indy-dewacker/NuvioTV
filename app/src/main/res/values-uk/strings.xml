@@ -885,10 +885,6 @@
     <string name="player_error_title">Помилка відтворення</string>
     <string name="player_go_back">Назад</string>
     <string name="player_speed_title">Швидкість відтворення</string>
-    <string name="player_more_actions_title">Додаткові дії</string>
-    <string name="player_more_speed">Швидкість відтворення</string>
-    <string name="player_more_aspect_ratio">Співвідношення сторін</string>
-    <string name="player_more_open_external">Відкрити у зовнішньому плеєрі</string>
     <string name="player_error_no_stream_url">URL потоку не надано</string>
 
     <string name="stream_info_section_source">ДЖЕРЕЛО</string>
@@ -977,18 +973,14 @@
     <string name="subtitle_off">Вимк</string>
     <string name="subtitle_style_title">Стиль субтитрів</string>
     <string name="subtitle_style_customize">Налаштувати</string>
-    <string name="subtitle_style_color">Колір</string>
-    <string name="subtitle_style_reset">Скинути</string>
     <string name="subtitle_style_font_size">Розмір шрифту</string>
     <string name="subtitle_style_bold">Жирний</string>
     <string name="subtitle_style_text_color">Колір тексту</string>
     <string name="subtitle_style_text_opacity">Прозорість тексту</string>
     <string name="subtitle_style_outline">Обведення</string>
     <string name="subtitle_style_bottom_offset">Зміщення знизу</string>
-    <string name="subtitle_style_defaults">За замовчуванням</string>
     <string name="subtitle_style_on">Увімк</string>
     <string name="subtitle_style_off">Вимк</string>
-    <string name="subtitle_style_weight">Вага</string>
     <string name="panel_failed_load_streams">Не вдалося завантажити потоки</string>
     <string name="panel_failed_load_episodes">Не вдалося завантажити епізоди</string>
 
@@ -1629,7 +1621,6 @@
     <string name="diag_value_off">Вимкнено</string>
     <string name="diag_value_conversions_fmt">%1$d з %2$d успішно</string>
     <string name="diag_value_never_rendered">Ніколи не рендерилося</string>
-    <string name="player_error_play_stream_failed">Не вдалося відтворити вибраний потік</string>
     <string name="unit_size_b">%1$d Б</string>
     <string name="unit_size_kb">%1$s КБ</string>
     <string name="unit_size_mb">%1$s МБ</string>

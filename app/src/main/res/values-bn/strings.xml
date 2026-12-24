@@ -1035,10 +1035,6 @@
     <string name="player_report_issue_failed">রিপোর্ট পাঠানো যায়নি</string>
     <string name="player_report_loading_issue">লোডিংয়ের সমস্যা রিপোর্ট করুন</string>
     <string name="player_speed_title">প্লেব্যাক স্পিড</string>
-    <string name="player_more_actions_title">আরও অপশন</string>
-    <string name="player_more_speed">প্লেব্যাক স্পিড</string>
-    <string name="player_more_aspect_ratio">অ্যাসপেক্ট রেশিও</string>
-    <string name="player_more_open_external">এক্সটার্নাল প্লেয়ারে খুলুন</string>
     <string name="player_error_no_stream_url">কোনো স্ট্রিম ইউআরএল দেওয়া হয়নি</string>
     <string name="stream_info_section_source">সোর্স</string>
     <string name="stream_info_section_file">ফাইল</string>
@@ -1125,18 +1121,14 @@
     <string name="subtitle_off">বন্ধ</string>
     <string name="subtitle_style_title">সাবটাইটেল স্টাইল</string>
     <string name="subtitle_style_customize">কাস্টমাইজ করুন</string>
-    <string name="subtitle_style_color">রঙ</string>
-    <string name="subtitle_style_reset">রিসেট</string>
     <string name="subtitle_style_font_size">ফন্ট সাইজ</string>
     <string name="subtitle_style_bold">বোল্ড</string>
     <string name="subtitle_style_text_color">টেক্সট কালার</string>
     <string name="subtitle_style_text_opacity">টেক্সট অপাসিটি</string>
     <string name="subtitle_style_outline">আউটলাইন</string>
     <string name="subtitle_style_bottom_offset">বটম অফসেট</string>
-    <string name="subtitle_style_defaults">ডিফল্ট</string>
     <string name="subtitle_style_on">চালু</string>
     <string name="subtitle_style_off">বন্ধ</string>
-    <string name="subtitle_style_weight">ওয়েট</string>
     <string name="panel_failed_load_streams">স্ট্রিম লোড করতে ব্যর্থ হয়েছে</string>
     <string name="panel_failed_load_episodes">এপিসোড লোড করতে ব্যর্থ হয়েছে</string>
     <string name="pause_you_are_watching">আপনি দেখছেন</string>
@@ -1651,7 +1643,6 @@
     <string name="diag_value_off">বন্ধ</string>
     <string name="diag_value_conversions_fmt">%2$d-এর মধ্যে %1$d সাকসেসফুল</string>
     <string name="diag_value_never_rendered">কখনো রেন্ডার হয়নি</string>
-    <string name="player_error_play_stream_failed">সিলেক্টেড স্ট্রীম প্লে করতে ব্যর্থ</string>
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
     <string name="unit_size_mb">%1$s MB</string>
