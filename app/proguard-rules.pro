@@ -62,12 +62,6 @@
 -keep class androidx.media3.** { *; }
 -keep interface androidx.media3.** { *; }
 -keep class androidx.media.** { *; }
--keep class androidx.media3.decoder.** { *; }
--keep class androidx.media3.exoplayer.** { *; }
--keep class androidx.media3.ui.** { *; }
--keep class com.google.android.exoplayer2.** { *; }
--keep interface com.google.android.exoplayer2.** { *; }
--keep class com.google.android.exoplayer2.ext.** { *; }
 
 # Keep native interfaces and handles for Nuvio Engine JNI
 -keep class androidx.media3.exoplayer.upstream.DefaultAllocatorNative {
@@ -97,10 +91,6 @@
 # so keep the whole package to avoid JNI lookup crashes after R8.
 -keep class is.xyz.mpv.** { *; }
 
-# ── Missing class stubs (referenced by newpipe) ────────
--dontwarn org.mozilla.javascript.**
--dontwarn com.google.re2j.**
--dontwarn javax.script.**
 -dontwarn okhttp3.internal.sse.**
 
 # ── DexClassLoader runtime deps (CloudStream extensions) ─────────────────────
@@ -120,6 +110,3 @@
 -keep interface androidx.fragment.app.** { *; }
 -keep class androidx.appcompat.app.** { *; }
 -keep interface androidx.appcompat.app.** { *; }
-
--dontwarn java.beans.ConstructorProperties
--dontwarn java.beans.Transient
