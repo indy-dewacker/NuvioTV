@@ -1183,7 +1183,6 @@
     <string name="stream_no_streams_hint">Thử cài đặt thêm tiện ích để tìm luồng phát</string>
     <string name="stream_finding_source">Đang tìm nguồn phát</string>
     <string name="youtube_resolving_stream">Đang tải video YouTube</string>
-    <string name="youtube_resolution_failed">Không thể tải video YouTube này.</string>
     <string name="stream_type_external">Bên ngoài</string>
     <string name="stream_player_picker_title">Dùng trình phát nào?</string>
     <string name="stream_player_internal">Bên trong</string>

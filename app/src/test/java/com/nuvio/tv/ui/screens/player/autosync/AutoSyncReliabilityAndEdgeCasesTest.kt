@@ -684,50 +684,50 @@ class AutoSyncReliabilityAndEdgeCasesTest {
         trackPositionsBeforeCueTime: Boolean = false,
         sortCuePoints: Boolean = true,
     ): ByteArray {
-        val ebml = ebmlElement(0x1A45DFA3L, ebmlElement(0x4282L, "matroska".toByteArray()))
-        val info = ebmlElement(0x1549A966L, ebmlUintElement(0x2AD7B1L, 1_000_000L))
+        val ebml = ebmlElem(0x1A45DFA3L, ebmlElem(0x4282L, "matroska".toByteArray()))
+        val info = ebmlElem(0x1549A966L, ebmlUint(0x2AD7B1L, 1_000_000L))
         val tracksPayload = ByteArrayOutputStream().apply {
             for (spec in tracks) {
                 val entry = ByteArrayOutputStream().apply {
-                    write(ebmlUintElement(0xD7L, spec.trackNumber))
-                    write(ebmlUintElement(0x83L, 17L))
-                    write(ebmlElement(0x86L, spec.codecId.toByteArray()))
-                    write(ebmlElement(0x22B59CL, spec.language.toByteArray()))
-                    write(ebmlElement(0x536EL, spec.name.toByteArray()))
-                    if (spec.forced) write(ebmlUintElement(0x55AAL, 1L))
+                    write(ebmlUint(0xD7L, spec.trackNumber))
+                    write(ebmlUint(0x83L, 17L))
+                    write(ebmlElem(0x86L, spec.codecId.toByteArray()))
+                    write(ebmlElem(0x22B59CL, spec.language.toByteArray()))
+                    write(ebmlElem(0x536EL, spec.name.toByteArray()))
+                    if (spec.forced) write(ebmlUint(0x55AAL, 1L))
                 }.toByteArray()
-                write(ebmlElement(0xAEL, entry))
+                write(ebmlElem(0xAEL, entry))
             }
         }.toByteArray()
-        val tracksEl = ebmlElement(0x1654AE6BL, tracksPayload)
-        val filler = if (dummyClusterBytes > 0) ebmlElement(0x1F43B675L, ByteArray(dummyClusterBytes)) else ebmlElement(0xECL, ByteArray(1_024))
+        val tracksEl = ebmlElem(0x1654AE6BL, tracksPayload)
+        val filler = if (dummyClusterBytes > 0) ebmlElem(0x1F43B675L, ByteArray(dummyClusterBytes)) else ebmlElem(0xECL, ByteArray(1_024))
 
         val points = tracks.flatMap { s -> s.events.map { Triple(it.first, s.trackNumber, it.second) } }
             .let { if (sortCuePoints) it.sortedBy { p -> p.first } else it }
         val cuesPayload = ByteArrayOutputStream().apply {
             for ((timeMs, trackNum, durMs) in points) {
                 val pos = ByteArrayOutputStream().apply {
-                    write(ebmlUintElement(0xF7L, trackNum))
-                    write(ebmlUintElement(0xF1L, 0L))
-                    if (durMs > 0L) write(ebmlUintElement(0xB2L, durMs))
+                    write(ebmlUint(0xF7L, trackNum))
+                    write(ebmlUint(0xF1L, 0L))
+                    if (durMs > 0L) write(ebmlUint(0xB2L, durMs))
                 }.toByteArray()
                 val pt = ByteArrayOutputStream().apply {
                     if (trackPositionsBeforeCueTime) {
-                        write(ebmlElement(0xB7L, pos)); write(ebmlUintElement(0xB3L, timeMs))
+                        write(ebmlElem(0xB7L, pos)); write(ebmlUint(0xB3L, timeMs))
                     } else {
-                        write(ebmlUintElement(0xB3L, timeMs)); write(ebmlElement(0xB7L, pos))
+                        write(ebmlUint(0xB3L, timeMs)); write(ebmlElem(0xB7L, pos))
                     }
                 }.toByteArray()
-                write(ebmlElement(0xBBL, pt))
+                write(ebmlElem(0xBBL, pt))
             }
         }.toByteArray()
-        val cuesEl = ebmlElement(0x1C53BB6BL, cuesPayload)
+        val cuesEl = ebmlElem(0x1C53BB6BL, cuesPayload)
 
         val segBody = ByteArrayOutputStream().apply {
             if (includeSeekHead) {
                 fun makeSeekHead(infoPos: Long, tracksPos: Long, cuesPos: Long): ByteArray {
-                    fun seek(id: Long, p: Long) = ebmlElement(0x4DBBL, ebmlElement(0x53ABL, encodeId(id)) + ebmlUintElement(0x53ACL, p))
-                    return ebmlElement(0x114D9B74L, seek(0x1549A966L, infoPos) + seek(0x1654AE6BL, tracksPos) + seek(0x1C53BB6BL, cuesPos))
+                    fun seek(id: Long, p: Long) = ebmlElem(0x4DBBL, ebmlElem(0x53ABL, ebmlId(id)) + ebmlUint(0x53ACL, p))
+                    return ebmlElem(0x114D9B74L, seek(0x1549A966L, infoPos) + seek(0x1654AE6BL, tracksPos) + seek(0x1C53BB6BL, cuesPos))
                 }
                 var seekHead = makeSeekHead(0L, 0L, 0L)
                 repeat(4) {
@@ -739,7 +739,7 @@ class AutoSyncReliabilityAndEdgeCasesTest {
             }
             write(info); write(tracksEl); write(filler); write(cuesEl)
         }.toByteArray()
-        return ebml + ebmlElement(0x18538067L, segBody)
+        return ebml + ebmlElem(0x18538067L, segBody)
     }
 
     private suspend fun serveMkvAndSrt(
@@ -778,32 +778,5 @@ class AutoSyncReliabilityAndEdgeCasesTest {
             server.start()
             block(server)
         }
-    }
-
-    private fun ebmlElement(id: Long, payload: ByteArray): ByteArray =
-        encodeId(id) + encodeVintSize(payload.size.toLong()) + payload
-
-    private fun ebmlUintElement(id: Long, value: Long): ByteArray {
-        var len = 1
-        while (len < 8 && value >= (1L shl (len * 8))) len++
-        return ebmlElement(id, ByteArray(len) { i -> ((value ushr ((len - 1 - i) * 8)) and 0xFFL).toByte() })
-    }
-
-    private fun encodeId(id: Long): ByteArray {
-        var len = 1
-        while (len < 8 && id >= (1L shl (len * 8))) len++
-        return ByteArray(len) { i -> ((id ushr ((len - 1 - i) * 8)) and 0xFFL).toByte() }
-    }
-
-    private fun encodeVintSize(size: Long): ByteArray {
-        val len = when {
-            size < (1L shl 7) - 1 -> 1
-            size < (1L shl 14) - 1 -> 2
-            size < (1L shl 21) - 1 -> 3
-            else -> 4
-        }
-        val out = ByteArray(len) { i -> ((size ushr ((len - 1 - i) * 8)) and 0xFFL).toByte() }
-        out[0] = (out[0].toInt() or (1 shl (8 - len))).toByte()
-        return out
     }
 }

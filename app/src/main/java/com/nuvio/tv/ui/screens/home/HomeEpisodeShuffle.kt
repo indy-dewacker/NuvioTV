@@ -59,7 +59,7 @@ private fun HomeViewModel.finishedShuffleSeeds() = combine(
     seeds.filter { seed ->
         profile.settings(seed.contentId, seed.contentType).enabled &&
             (seed.season ?: 0) > 0 && seed.episode != null &&
-            nextUpDismissKey(seed.contentId, seed.season, seed.episode) !in dismissed &&
+            nextUpDismissKey(seed.contentId) !in dismissed &&
             shouldUseAsCompletedSeed(seed)
     }.sortedByDescending { it.lastWatched }.distinctBy { it.contentId }
 }.distinctUntilChanged()

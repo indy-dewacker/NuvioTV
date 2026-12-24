@@ -1073,7 +1073,6 @@
     <string name="stream_no_streams_hint">Tente instalar mais addons para encontrar links</string>
     <string name="stream_finding_source">Buscando fontes…</string>
     <string name="youtube_resolving_stream">Carregando vídeo do YouTube</string>
-    <string name="youtube_resolution_failed">Não foi possível carregar este vídeo do YouTube.</string>
     <string name="stream_type_external">Link Externo</string>
     <string name="stream_player_picker_title">Qual player deseja usar?</string>
     <string name="stream_player_internal">Reprodutor interno</string>

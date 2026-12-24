@@ -7,7 +7,6 @@ import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.upstream.Allocation
 import io.mockk.every
-import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
 import okhttp3.OkHttpClient
@@ -86,13 +85,6 @@ class ParallelRangeChunkLeaseTest {
         ParallelRangeDataSource.freeChunk = freeBefore
         server.shutdown()
         unmockkStatic(Uri::class, SystemClock::class)
-    }
-
-    private fun uriOf(url: String): Uri = mockk(relaxed = true) {
-        every { this@mockk.toString() } returns url
-        every { host } returns "127.0.0.1"
-        every { path } returns "/file"
-        every { getQueryParameter(any()) } returns null
     }
 
     private fun serve() {

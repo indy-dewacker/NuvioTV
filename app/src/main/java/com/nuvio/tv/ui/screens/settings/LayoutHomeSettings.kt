@@ -249,8 +249,43 @@ private fun LayoutCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    SelectablePreviewCard(
+        label = when (layout) {
+            HomeLayout.CLASSIC -> stringResource(R.string.layout_classic)
+            HomeLayout.GRID -> stringResource(R.string.layout_grid)
+            HomeLayout.MODERN -> stringResource(R.string.layout_modern)
+        },
+        isSelected = isSelected,
+        onClick = onClick,
+        modifier = modifier
+    ) { focused ->
+        val animatePreview = isSelected || focused
+        when (layout) {
+            HomeLayout.CLASSIC -> ClassicLayoutPreview(
+                modifier = Modifier.fillMaxWidth(),
+                animated = animatePreview
+            )
+            HomeLayout.GRID -> GridLayoutPreview(
+                modifier = Modifier.fillMaxWidth(),
+                animated = animatePreview
+            )
+            HomeLayout.MODERN -> ModernLayoutPreview(
+                modifier = Modifier.fillMaxWidth(),
+                animated = animatePreview
+            )
+        }
+    }
+}
+
+@Composable
+internal fun SelectablePreviewCard(
+    label: String,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    preview: @Composable (focused: Boolean) -> Unit
+) {
     var isFocused by remember { mutableStateOf(false) }
-    val animatePreview = isSelected || isFocused
 
     Card(
         onClick = onClick,
@@ -293,20 +328,7 @@ private fun LayoutCard(
                     .fillMaxWidth()
                     .height(112.dp)
             ) {
-                when (layout) {
-                    HomeLayout.CLASSIC -> ClassicLayoutPreview(
-                        modifier = Modifier.fillMaxWidth(),
-                        animated = animatePreview
-                    )
-                    HomeLayout.GRID -> GridLayoutPreview(
-                        modifier = Modifier.fillMaxWidth(),
-                        animated = animatePreview
-                    )
-                    HomeLayout.MODERN -> ModernLayoutPreview(
-                        modifier = Modifier.fillMaxWidth(),
-                        animated = animatePreview
-                    )
-                }
+                preview(isFocused)
             }
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -326,11 +348,7 @@ private fun LayoutCard(
                     )
                 }
                 Text(
-                    text = when (layout) {
-                        HomeLayout.CLASSIC -> stringResource(R.string.layout_classic)
-                        HomeLayout.GRID -> stringResource(R.string.layout_grid)
-                        HomeLayout.MODERN -> stringResource(R.string.layout_modern)
-                    },
+                    text = label,
                     style = MaterialTheme.typography.labelLarge,
                     color = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
                 )

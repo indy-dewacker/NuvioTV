@@ -1,5 +1,21 @@
 package com.nuvio.tv.ui.screens.collection
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Reorder
+import androidx.tv.material3.Switch
+import androidx.tv.material3.SwitchDefaults
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
+import androidx.tv.material3.Card
+import androidx.tv.material3.CardDefaults
+import androidx.tv.material3.Icon
 import androidx.activity.compose.BackHandler
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -290,5 +306,257 @@ fun collectionSourceKey(source: CollectionSource): String {
     return when (source) {
         is AddonCatalogCollectionSource -> "addon_${source.addonId}_${source.type}_${source.catalogId}_${source.genre.orEmpty()}"
         is com.nuvio.tv.domain.model.TmdbCollectionSource -> "tmdb_${source.sourceType}_${source.tmdbId}_${source.mediaType}_${source.sortBy}_${source.title}_${source.filters.hashCode()}"
+    }
+}
+
+/** A card that toggles a setting. Without a [description] it is the compact title-only form. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+internal fun SwitchCard(
+    title: String,
+    description: String?,
+    checked: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(modifier)
+            .semantics {
+                role = Role.Switch
+                toggleableState = if (checked) ToggleableState.On else ToggleableState.Off
+            },
+        colors = CardDefaults.colors(
+            containerColor = NuvioTheme.colors.BackgroundCard,
+            focusedContainerColor = NuvioTheme.colors.FocusBackground
+        ),
+        border = CardDefaults.border(
+            focusedBorder = Border(
+                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                shape = RoundedCornerShape(NuvioTheme.radii.md)
+            )
+        ),
+        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
+        scale = CardDefaults.scale(focusedScale = if (description != null) 1.02f else 1f)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(
+                    if (description != null) {
+                        Modifier.padding(20.dp)
+                    } else {
+                        Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)
+                    }
+                ),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (description != null) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content),
+                        color = NuvioTheme.colors.TextPrimary,
+                    )
+                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
+                    Text(
+                        text = description,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = NuvioTheme.colors.TextSecondary
+                    )
+                }
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+            } else {
+                Text(title, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary)
+            }
+            Switch(
+                checked = checked,
+                onCheckedChange = null,
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = NuvioTheme.colors.Secondary,
+                    checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f),
+                    uncheckedThumbColor = NuvioTheme.colors.TextSecondary,
+                    uncheckedTrackColor = NuvioTheme.colors.BackgroundCard
+                )
+            )
+        }
+    }
+}
+
+/** One choice of a segmented row. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+internal fun OptionButton(
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    label: String
+) {
+    val isSelected = selected
+    Button(
+        onClick = onClick,
+        modifier = modifier.semantics {
+            role = Role.RadioButton
+            this.selected = isSelected
+        },
+        colors = ButtonDefaults.colors(
+            containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
+            contentColor = if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
+            focusedContainerColor = NuvioTheme.colors.FocusBackground,
+            focusedContentColor = NuvioTheme.colors.Primary
+        ),
+        border = ButtonDefaults.border(
+            border = if (isSelected) Border(
+                border = BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary),
+                shape = RoundedCornerShape(NuvioTheme.radii.md)
+            ) else Border.None,
+            focusedBorder = Border(
+                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                shape = RoundedCornerShape(NuvioTheme.radii.md)
+            )
+        ),
+        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+    ) {
+        Text(label)
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun RowActionButton(
+    onClick: () -> Unit,
+    enabled: Boolean,
+    modifier: Modifier = Modifier,
+    containerColor: Color = NuvioTheme.colors.BackgroundCard,
+    contentColor: Color = NuvioTheme.colors.TextSecondary,
+    focusedContainerColor: Color = NuvioTheme.colors.FocusBackground,
+    focusedContentColor: Color = NuvioTheme.colors.Primary,
+    content: @Composable RowScope.() -> Unit
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier,
+        colors = ButtonDefaults.colors(
+            containerColor = containerColor,
+            contentColor = contentColor,
+            focusedContainerColor = focusedContainerColor,
+            focusedContentColor = focusedContentColor
+        ),
+        border = ButtonDefaults.border(
+            focusedBorder = Border(
+                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                shape = RoundedCornerShape(NuvioTheme.radii.md)
+            ),
+            focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
+        ),
+        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
+        content = content
+    )
+}
+
+/** Starts a move, or confirms it while [isMoving]. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+internal fun ReorderButton(
+    isMoving: Boolean,
+    enabled: Boolean,
+    onStartMove: () -> Unit,
+    onConfirmMove: () -> Unit
+) {
+    RowActionButton(
+        onClick = if (isMoving) onConfirmMove else onStartMove,
+        enabled = enabled,
+        containerColor = if (isMoving) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
+        contentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
+        focusedContainerColor = if (isMoving) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
+        focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.Primary
+    ) {
+        Icon(
+            imageVector = Icons.Default.Reorder,
+            contentDescription = stringResource(R.string.cd_reorder)
+        )
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+internal fun ReorderEditDeleteButtons(
+    isMoving: Boolean,
+    canMove: Boolean,
+    actionsEnabled: Boolean,
+    editFocusRequester: FocusRequester?,
+    deleteFocusRequester: FocusRequester?,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+    onStartMove: () -> Unit,
+    onConfirmMove: () -> Unit
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
+        modifier = Modifier.trapHorizontalFocus()
+    ) {
+        ReorderButton(
+            isMoving = isMoving,
+            enabled = isMoving || (canMove && actionsEnabled),
+            onStartMove = onStartMove,
+            onConfirmMove = onConfirmMove
+        )
+        RowActionButton(
+            onClick = onEdit,
+            enabled = actionsEnabled && !isMoving,
+            modifier = if (editFocusRequester != null) Modifier.focusRequester(editFocusRequester) else Modifier
+        ) {
+            Icon(Icons.Default.Edit, stringResource(R.string.cd_edit))
+        }
+        RowActionButton(
+            onClick = onDelete,
+            enabled = actionsEnabled && !isMoving,
+            modifier = if (deleteFocusRequester != null) Modifier.focusRequester(deleteFocusRequester) else Modifier,
+            focusedContentColor = NuvioTheme.colors.Error
+        ) {
+            Icon(Icons.Default.Delete, stringResource(R.string.cd_delete))
+        }
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+internal fun DeleteConfirmDialog(
+    title: String,
+    subtitle: String,
+    confirmLabel: String,
+    cancelFocusRequester: FocusRequester,
+    onDismiss: () -> Unit,
+    onDelete: () -> Unit
+) {
+    NuvioDialog(
+        onDismiss = onDismiss,
+        title = title,
+        subtitle = subtitle,
+        suppressFirstKeyUp = false
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
+        ) {
+            Button(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .focusRequester(cancelFocusRequester)
+                    .semantics { role = Role.Button }
+            ) {
+                Text(stringResource(R.string.collections_cancel))
+            }
+            Button(
+                onClick = onDelete,
+                modifier = Modifier.semantics { role = Role.Button }
+            ) {
+                Text(confirmLabel)
+            }
+        }
     }
 }

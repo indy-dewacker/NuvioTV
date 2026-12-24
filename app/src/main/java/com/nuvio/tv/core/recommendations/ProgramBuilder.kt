@@ -36,7 +36,7 @@ class ProgramBuilder @Inject constructor(
             .setTitle(progress.name)
             .setLastEngagementTimeUtcMillis(progress.lastWatched)
             .setInternalProviderId(watchNextId(progress))
-            .setIntentUri(buildPlayUri(progress))
+            .setIntentUri(buildPlayUri(context, progress))
 
         builder.setPosterArtAspectRatio(TvContractCompat.PreviewPrograms.ASPECT_RATIO_16_9)
 
@@ -187,26 +187,27 @@ class ProgramBuilder @Inject constructor(
             null
         }
     }
-
-    private fun buildPlayUri(progress: WatchProgress): Uri =
-        Uri.parse(
-            Intent(context, MainActivity::class.java).apply {
-                action = Intent.ACTION_VIEW
-                putExtra("contentId", progress.contentId)
-                putExtra("contentType", progress.contentType)
-                putExtra("videoId", progress.videoId)
-                putExtra("name", progress.name)
-                putExtra("poster", progress.poster)
-                putExtra("backdrop", progress.backdrop)
-                putExtra("logo", progress.logo)
-                progress.season?.let { putExtra("season", it) }
-                progress.episode?.let { putExtra("episode", it) }
-                progress.episodeTitle?.let { putExtra("episodeTitle", it) }
-                putExtra("launchMode", "stream")
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            }.toUri(Intent.URI_INTENT_SCHEME)
-        )
 }
+
+/** The launcher tile intent that resumes [progress]. */
+internal fun buildPlayUri(context: Context, progress: WatchProgress): Uri =
+    Uri.parse(
+        Intent(context, MainActivity::class.java).apply {
+            action = Intent.ACTION_VIEW
+            putExtra("contentId", progress.contentId)
+            putExtra("contentType", progress.contentType)
+            putExtra("videoId", progress.videoId)
+            putExtra("name", progress.name)
+            putExtra("poster", progress.poster)
+            putExtra("backdrop", progress.backdrop)
+            putExtra("logo", progress.logo)
+            progress.season?.let { putExtra("season", it) }
+            progress.episode?.let { putExtra("episode", it) }
+            progress.episodeTitle?.let { putExtra("episodeTitle", it) }
+            putExtra("launchMode", "stream")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }.toUri(Intent.URI_INTENT_SCHEME)
+    )
 
 internal fun watchNextIdMatchesContentId(providerId: String?, contentId: String): Boolean {
     val baseId = "wn_$contentId"

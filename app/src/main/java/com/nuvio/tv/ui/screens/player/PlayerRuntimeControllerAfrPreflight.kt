@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import android.app.Activity
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
@@ -82,53 +83,7 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
         val cached = FrameRateUtils.getCachedFrameRate(url, headers, filename)
         if (cached != null) {
             Log.d(PlayerRuntimeController.TAG, "AFR preflight: cache hit! Using cached FPS=${cached.snapped}")
-            _uiState.update {
-                it.copy(
-                    detectedFrameRateRaw = cached.raw,
-                    detectedFrameRate = cached.snapped,
-                    detectedFrameRateSource = FrameRateSource.PROBE
-                )
-            }
-            val prefer23976ProbeBias = cached.raw in 23.95f..23.999f
-            val targetFrameRate = FrameRateUtils.refineFrameRateForDisplay(
-                activity = activity,
-                detectedFps = cached.snapped,
-                prefer23976Near24 = prefer23976ProbeBias
-            )
-            val initialDisplayModeId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                withContext(Dispatchers.Main) {
-                    activity.window?.decorView?.display?.mode?.modeId
-                }
-            } else {
-                null
-            }
-
-            if (isStale()) return
-            val result = FrameRateUtils.matchFrameRateAndWait(
-                activity = activity,
-                frameRate = targetFrameRate,
-                videoWidth = cached.videoWidth,
-                videoHeight = cached.videoHeight,
-                resolutionMatchingEnabled = resolutionMatchingEnabled
-            )
-            if (isStale()) return
-
-            if (result != null) {
-                val switchedDisplayMode = initialDisplayModeId != null &&
-                    initialDisplayModeId != result.appliedMode.modeId
-                mpvDelayStartAfterAfrSwitch = switchedDisplayMode
-
-                _uiState.update {
-                    it.copy(
-                        displayModeInfo = DisplayModeInfo(
-                            width = result.appliedMode.physicalWidth,
-                            height = result.appliedMode.physicalHeight,
-                            refreshRate = result.appliedMode.refreshRate
-                        ),
-                        showDisplayModeInfo = true
-                    )
-                }
-            }
+            applyFrameRateDetection(cached, activity, resolutionMatchingEnabled, ::isStale)
             return
         }
 
@@ -237,60 +192,70 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
         FrameRateUtils.cacheFrameRate(url, headers, detection, currentFilename)
         if (isStale()) return
 
-        _uiState.update {
-            it.copy(
-                detectedFrameRateRaw = detection.raw,
-                detectedFrameRate = detection.snapped,
-                detectedFrameRateSource = FrameRateSource.PROBE
-            )
-        }
-
-        val prefer23976ProbeBias = detection.raw in 23.95f..23.999f
-        val targetFrameRate = FrameRateUtils.refineFrameRateForDisplay(
-            activity = activity,
-            detectedFps = detection.snapped,
-            prefer23976Near24 = prefer23976ProbeBias
-        )
-        val initialDisplayModeId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            withContext(Dispatchers.Main) {
-                activity.window?.decorView?.display?.mode?.modeId
-            }
-        } else {
-            null
-        }
-
-        if (isStale()) return
-        val result = FrameRateUtils.matchFrameRateAndWait(
-            activity = activity,
-            frameRate = targetFrameRate,
-            videoWidth = detection.videoWidth,
-            videoHeight = detection.videoHeight,
-            resolutionMatchingEnabled = resolutionMatchingEnabled
-        )
-        if (isStale()) return
-
-        if (result != null) {
-            val switchedDisplayMode = initialDisplayModeId != null &&
-                initialDisplayModeId != result.appliedMode.modeId
-            mpvDelayStartAfterAfrSwitch = switchedDisplayMode
-
-            _uiState.update {
-                it.copy(
-                    displayModeInfo = DisplayModeInfo(
-                        width = result.appliedMode.physicalWidth,
-                        height = result.appliedMode.physicalHeight,
-                        refreshRate = result.appliedMode.refreshRate
-                    ),
-                    showDisplayModeInfo = true
-                )
-            }
-        }
+        applyFrameRateDetection(detection, activity, resolutionMatchingEnabled, ::isStale)
     } finally {
         // A switch or release already cleared the flag and a newer preflight may own it now.
         if (!isStale()) {
             withContext(NonCancellable) {
                 _uiState.update { it.copy(afrProbeRunning = false) }
             }
+        }
+    }
+}
+
+/** Publishes [detection] and switches the display to match it. */
+private suspend fun PlayerRuntimeController.applyFrameRateDetection(
+    detection: FrameRateUtils.FrameRateDetection,
+    activity: Activity,
+    resolutionMatchingEnabled: Boolean,
+    isStale: () -> Boolean
+) {
+    _uiState.update {
+        it.copy(
+            detectedFrameRateRaw = detection.raw,
+            detectedFrameRate = detection.snapped,
+            detectedFrameRateSource = FrameRateSource.PROBE
+        )
+    }
+
+    val prefer23976ProbeBias = detection.raw in 23.95f..23.999f
+    val targetFrameRate = FrameRateUtils.refineFrameRateForDisplay(
+        activity = activity,
+        detectedFps = detection.snapped,
+        prefer23976Near24 = prefer23976ProbeBias
+    )
+    val initialDisplayModeId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        withContext(Dispatchers.Main) {
+            activity.window?.decorView?.display?.mode?.modeId
+        }
+    } else {
+        null
+    }
+
+    if (isStale()) return
+    val result = FrameRateUtils.matchFrameRateAndWait(
+        activity = activity,
+        frameRate = targetFrameRate,
+        videoWidth = detection.videoWidth,
+        videoHeight = detection.videoHeight,
+        resolutionMatchingEnabled = resolutionMatchingEnabled
+    )
+    if (isStale()) return
+
+    if (result != null) {
+        val switchedDisplayMode = initialDisplayModeId != null &&
+            initialDisplayModeId != result.appliedMode.modeId
+        mpvDelayStartAfterAfrSwitch = switchedDisplayMode
+
+        _uiState.update {
+            it.copy(
+                displayModeInfo = DisplayModeInfo(
+                    width = result.appliedMode.physicalWidth,
+                    height = result.appliedMode.physicalHeight,
+                    refreshRate = result.appliedMode.refreshRate
+                ),
+                showDisplayModeInfo = true
+            )
         }
     }
 }

@@ -217,27 +217,7 @@ internal fun PlayerRuntimeController.rememberInternalSubtitleSelection(trackInde
             selectedUiTrackOverride = selectedTrack
         )
     )
-    val basePreference = currentTrackPreferenceForPersistence()
-    isUserExplicitSubtitleSelection = true
-    clearPendingEngineSwitchTrackPreference()
-    persistedTrackPreference = null
-    subtitleDisabledByPersistedPreference = false
-    subtitleAddonRestoredByPersistedPreference = false
-    pendingRestoredAddonSubtitle = null
-    explicitSubtitleSelectionForEngineSwitch =
-        PlayerRuntimeController.ExplicitSubtitleSelectionForEngineSwitch(
-            streamUrl = currentStreamUrl,
-            selection = rememberedSelection
-        )
-    effectiveSubtitleSelectionForEngineSwitch =
-        PlayerRuntimeController.ExplicitSubtitleSelectionForEngineSwitch(
-            streamUrl = currentStreamUrl,
-            selection = rememberedSelection
-        )
-    rememberedTrackPreference =
-        basePreference
-            .copy(subtitle = rememberedSelection)
-    persistTrackPreference()
+    rememberSubtitleSelection(rememberedSelection)
 }
 
 internal fun PlayerRuntimeController.disableSubtitles() {
@@ -336,27 +316,7 @@ internal fun PlayerRuntimeController.refreshActiveSubtitleTrackAfterTimingChange
 }
 
 internal fun PlayerRuntimeController.rememberSubtitleDisabled() {
-    val basePreference = currentTrackPreferenceForPersistence()
-    isUserExplicitSubtitleSelection = true
-    clearPendingEngineSwitchTrackPreference()
-    persistedTrackPreference = null
-    subtitleDisabledByPersistedPreference = false
-    subtitleAddonRestoredByPersistedPreference = false
-    pendingRestoredAddonSubtitle = null
-    explicitSubtitleSelectionForEngineSwitch =
-        PlayerRuntimeController.ExplicitSubtitleSelectionForEngineSwitch(
-            streamUrl = currentStreamUrl,
-            selection = PlayerRuntimeController.RememberedSubtitleSelection.Disabled
-        )
-    effectiveSubtitleSelectionForEngineSwitch =
-        PlayerRuntimeController.ExplicitSubtitleSelectionForEngineSwitch(
-            streamUrl = currentStreamUrl,
-            selection = PlayerRuntimeController.RememberedSubtitleSelection.Disabled
-        )
-    rememberedTrackPreference =
-        basePreference
-            .copy(subtitle = PlayerRuntimeController.RememberedSubtitleSelection.Disabled)
-    persistTrackPreference()
+    rememberSubtitleSelection(PlayerRuntimeController.RememberedSubtitleSelection.Disabled)
 }
 
 internal fun PlayerRuntimeController.buildAddonSubtitleTrackId(subtitle: Subtitle): String {
@@ -640,6 +600,13 @@ internal fun PlayerRuntimeController.rememberAddonSubtitleSelection(subtitle: Su
         language = PlayerSubtitleUtils.normalizeLanguageCode(subtitle.lang),
         addonName = subtitle.addonName
     )
+    rememberSubtitleSelection(rememberedSelection)
+}
+
+/** Records the user's own subtitle choice for this stream and the ones after it. */
+private fun PlayerRuntimeController.rememberSubtitleSelection(
+    selection: PlayerRuntimeController.RememberedSubtitleSelection
+) {
     val basePreference = currentTrackPreferenceForPersistence()
     isUserExplicitSubtitleSelection = true
     clearPendingEngineSwitchTrackPreference()
@@ -650,16 +617,16 @@ internal fun PlayerRuntimeController.rememberAddonSubtitleSelection(subtitle: Su
     explicitSubtitleSelectionForEngineSwitch =
         PlayerRuntimeController.ExplicitSubtitleSelectionForEngineSwitch(
             streamUrl = currentStreamUrl,
-            selection = rememberedSelection
+            selection = selection
         )
     effectiveSubtitleSelectionForEngineSwitch =
         PlayerRuntimeController.ExplicitSubtitleSelectionForEngineSwitch(
             streamUrl = currentStreamUrl,
-            selection = rememberedSelection
+            selection = selection
         )
     rememberedTrackPreference =
         basePreference
-            .copy(subtitle = rememberedSelection)
+            .copy(subtitle = selection)
     persistTrackPreference()
 }
 

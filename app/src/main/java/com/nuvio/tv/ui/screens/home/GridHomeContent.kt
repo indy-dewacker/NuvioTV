@@ -1027,7 +1027,7 @@ private fun GridCollectionFolderCard(
     val cardShape = RoundedCornerShape(posterCardStyle.cornerRadius)
     val cardDepthStyle = LocalCardDepthStyle.current
     var isFocused by remember { mutableStateOf(false) }
-    val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
+    val activeImageUrl = collectionFolderCardImageUrl(folder)
     val coverRequest = rememberCollectionFolderCover(activeImageUrl)
     val loadedCover = remember(activeImageUrl) { mutableStateOf<Image?>(null) }
     val cardGlow = rememberArtworkBackedCardGlow(

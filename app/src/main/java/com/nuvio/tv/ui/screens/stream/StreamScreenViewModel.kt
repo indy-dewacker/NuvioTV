@@ -327,13 +327,6 @@ class StreamScreenViewModel @Inject constructor(
         updateUiStateIfChanged { it.copy(isLoading = false) }
     }
 
-    private fun shouldUseDirectAutoPlayFlow(
-        playerPreference: PlayerPreference,
-        streamAutoPlayMode: StreamAutoPlayMode
-    ): Boolean {
-        return streamAutoPlayMode != StreamAutoPlayMode.MANUAL
-    }
-
     private fun loadStreams(forceRefresh: Boolean = false) {
         streamLoadScope?.cancel()
         streamLoadScope = null
@@ -353,10 +346,7 @@ class StreamScreenViewModel @Inject constructor(
                 directAutoPlayFlowEnabledForSession = false
                 autoPlayHandledForSession = true
             } else if (!directAutoPlayModeInitializedForSession) {
-                directAutoPlayFlowEnabledForSession = shouldUseDirectAutoPlayFlow(
-                    playerPreference = playerSettings.playerPreference,
-                    streamAutoPlayMode = playerSettings.streamAutoPlayMode
-                )
+                directAutoPlayFlowEnabledForSession = playerSettings.streamAutoPlayMode != StreamAutoPlayMode.MANUAL
                 // In MANUAL mode, still enable direct auto-play if a persisted
                 // binge group exists - same behavior as playNextEpisode in the player.
                 if (!directAutoPlayFlowEnabledForSession &&
@@ -1153,10 +1143,6 @@ class StreamScreenViewModel @Inject constructor(
         }
 
         val resolved = youTubeStreamResolver.resolve(stream)
-        if (resolved == null) {
-            showPlaybackError(context.getString(R.string.youtube_resolution_failed))
-            return null
-        }
         if (!_uiState.value.isDirectAutoPlayFlow) {
             updateUiStateIfChanged {
                 it.copy(

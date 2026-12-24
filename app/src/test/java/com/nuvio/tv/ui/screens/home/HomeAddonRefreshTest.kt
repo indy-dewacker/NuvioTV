@@ -2,22 +2,17 @@ package com.nuvio.tv.ui.screens.home
 
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.addon.AddonRefreshSignal
-import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.EpisodeShuffle
 import com.nuvio.tv.domain.repository.CatalogRepository
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
@@ -110,38 +105,10 @@ class HomeAddonRefreshTest {
                 emptyFlow()
             }
         }
-        val profileManager = mockk<ProfileManager>(relaxed = true) {
-            every { activeProfileReady } returns MutableStateFlow(false)
-            every { activeProfileId } returns MutableStateFlow(1)
-        }
-        val cwEnrichmentCache = mockk<ContinueWatchingEnrichmentCache>(relaxed = true) {
-            every { cacheCleared } returns MutableStateFlow(0)
-        }
-        val viewModel = HomeViewModel(
-            episodeShuffleStore = mockk(relaxed = true),
-            episodeShuffle = EpisodeShuffle(),
-            appContext = mockk(relaxed = true),
-            addonRepository = mockk(relaxed = true),
+        val viewModel = testHomeViewModel(
             addonRefreshSignal = signal,
-            catalogRepository = catalogRepository,
-            watchProgressRepository = mockk(relaxed = true),
-            aniListBookmark = mockk(relaxed = true),
-            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
-            metaRepository = mockk(relaxed = true),
-            collectionsDataStore = mockk(relaxed = true),
-            layoutPreferenceDataStore = mockk(relaxed = true),
-            playerSettingsDataStore = mockk(relaxed = true),
-            watchProgressSettingsDataStore = mockk(relaxed = true),
-            watchedSeriesStateHolder = mockk(relaxed = true),
-            cwEnrichmentCache = cwEnrichmentCache,
-            profileManager = profileManager,
-            tvRecommendationManager = mockk(relaxed = true),
-            calendarRepository = mockk(relaxed = true) {
-                every { premieres } returns flowOf(emptyList())
-                every { premiereAccounts } returns flowOf()
-            }
+            catalogRepository = catalogRepository
         )
-        viewModel.startupGracePeriodActive = false
         created += viewModel
         return viewModel
     }

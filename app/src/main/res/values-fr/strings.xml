@@ -1183,7 +1183,6 @@
     <string name="stream_no_streams_hint">Essayez d’installer d’autres addons pour trouver des flux.</string>
     <string name="stream_finding_source">Recherche de la source du flux</string>
     <string name="youtube_resolving_stream">Chargement de la vidéo YouTube</string>
-    <string name="youtube_resolution_failed">Impossible de charger cette vidéo YouTube.</string>
     <string name="stream_type_external">Externe</string>
     <string name="stream_player_picker_title">Quel lecteur utiliser&#160;?</string>
     <string name="stream_player_internal">Interne</string>

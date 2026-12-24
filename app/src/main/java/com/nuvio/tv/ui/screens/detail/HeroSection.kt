@@ -1,7 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.core.util.displayStatus
-import com.nuvio.tv.core.util.formatRuntimeMinutes
+import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.theme.NuvioMotion
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -92,6 +92,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.painter.Painter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.nuvio.tv.ui.util.isSelectKey
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.data.anilist.BookmarkState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -662,15 +663,15 @@ private fun MetaInfoRow(
             .take(MAX_VISIBLE_HERO_GENRES)
             .joinToString(" • ") { localizedGenreLabel(context, it) }
     }
-    val runtimeText = remember(meta.runtime) { meta.runtime?.let { formatRuntime(it) } }
+    val runtimeText = remember(meta.runtime) { formatHeroRuntime(meta.runtime) }
     val yearText = remember(meta.releaseInfo, meta.released, meta.type, showFullReleaseDate) {
         if (showFullReleaseDate && meta.type == ContentType.MOVIE) {
             meta.released
                 ?.let { runCatching { java.time.OffsetDateTime.parse(it).toLocalDate() }.getOrNull() }
                 ?.let { val locale = java.util.Locale.getDefault(); java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy"), locale).format(java.util.Date(it.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli())) }
-                ?: formatYearRange(meta.releaseInfo)
+                ?: meta.releaseInfo?.trim()?.ifEmpty { null }
         } else {
-            formatYearRange(meta.releaseInfo)
+            meta.releaseInfo?.trim()?.ifEmpty { null }
         }
     }
     val ageRatingBadge = remember(meta.ageRating) {
@@ -835,12 +836,6 @@ private fun normalizeCountryLabel(raw: String): String {
         }
 }
 
-private fun isSelectKey(keyCode: Int): Boolean {
-    return keyCode == AndroidKeyEvent.KEYCODE_DPAD_CENTER ||
-        keyCode == AndroidKeyEvent.KEYCODE_ENTER ||
-        keyCode == AndroidKeyEvent.KEYCODE_NUMPAD_ENTER
-}
-
 private fun isSelectOrMenuKey(keyCode: Int): Boolean {
     return isSelectKey(keyCode) || keyCode == AndroidKeyEvent.KEYCODE_MENU
 }
@@ -849,11 +844,6 @@ private fun isSelectOrMenuKey(keyCode: Int): Boolean {
 internal fun formatMalScoreBadge(label: String, score: Double): String =
     "$label ${String.format(Locale.US, "%.1f", score)}"
 
-private fun formatYearRange(releaseInfo: String?): String? {
-    if (releaseInfo.isNullOrBlank()) return null
-    return releaseInfo.trim()
-}
-
 /**
  * Null when the runtime is zero or unparseable-as-positive.
  *
@@ -861,26 +851,6 @@ private fun formatYearRange(releaseInfo: String?): String? {
  * every branch below could reach the end with a total of zero and render a literal "0m" in the
  * metadata row. The caller already drops a null.
  */
-private fun formatRuntime(runtime: String): String? {
-    val trimmed = runtime.trim()
-    // Already in "Xh Ym" or "Xh" format
-    if (trimmed.contains('h') || trimmed.contains('m')) {
-        val hours = Regex("(\\d+)\\s*h").find(trimmed)?.groupValues?.get(1)?.toIntOrNull() ?: 0
-        val mins = Regex("(\\d+)\\s*m").find(trimmed)?.groupValues?.get(1)?.toIntOrNull() ?: 0
-        formatRuntimeMinutes(hours * 60 + mins)?.let { return it }
-    }
-    // "H:MM" or "HH:MM" format
-    if (trimmed.contains(':')) {
-        val parts = trimmed.split(':')
-        val hours = parts.getOrNull(0)?.toIntOrNull() ?: 0
-        val mins = parts.getOrNull(1)?.toIntOrNull() ?: 0
-        formatRuntimeMinutes(hours * 60 + mins)?.let { return it }
-    }
-    // Plain number (minutes)
-    val minutes = trimmed.filter { it.isDigit() }.toIntOrNull() ?: return runtime
-    return formatRuntimeMinutes(minutes)
-}
-
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun MetaInfoDivider() {

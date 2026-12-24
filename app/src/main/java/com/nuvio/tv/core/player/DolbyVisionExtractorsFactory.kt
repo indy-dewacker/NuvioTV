@@ -366,9 +366,8 @@ private class NativeOptimizedVideoTrackOutput(
     private var formatSeen = false
     private var shouldInspectRpu = false
     private var rpuInspectionFinalized = false
-    private var detectedRpuMetadata: DolbyVisionRpuMetadata? = null
+    private val rpuAccumulator = DolbyVisionRpuAccumulator()
     private var rpuInspectSamplesChecked = 0
-    private var melSamplesSeen = 0
     private var profile: Int? = null
     private var codecs: String? = null
     /** The source format, while this track's format or samples are being changed. */
@@ -421,25 +420,7 @@ private class NativeOptimizedVideoTrackOutput(
         val metadata = inspectSampleRpu(sampleBuf, sampleEnd, NAL_FORMAT_ANNEX_B, 4)
         rpuInspectSamplesChecked++
         if (metadata != null) {
-            val previous = detectedRpuMetadata
-            val upgraded = previous == null ||
-                (previous.enhancementLayer != DolbyVisionEnhancementLayer.FEL &&
-                    metadata.enhancementLayer == DolbyVisionEnhancementLayer.FEL) ||
-                (previous.cmVersion == null && metadata.cmVersion != null)
-            if (upgraded) {
-                detectedRpuMetadata = metadata
-                onRpuMetadataDetected(metadata)
-            }
-
-            val isMelCandidate = metadata.profile == 7 &&
-                metadata.enhancementLayer == DolbyVisionEnhancementLayer.MEL
-            if (isMelCandidate) {
-                melSamplesSeen++
-                if (melSamplesSeen >= MEL_CONFIRM_SAMPLE_LIMIT) {
-                    rpuInspectionFinalized = true
-                    shouldInspectRpu = false
-                }
-            } else {
+            if (rpuAccumulator.add(metadata, onRpuMetadataDetected)) {
                 rpuInspectionFinalized = true
                 shouldInspectRpu = false
             }
@@ -700,7 +681,6 @@ private class NativeOptimizedVideoTrackOutput(
         // already, so every sample seen here is Annex-B. The rewriter ignores the length field size.
         const val NAL_FORMAT_ANNEX_B = 0
         const val RPU_INSPECT_SAMPLE_LIMIT = 5
-        const val MEL_CONFIRM_SAMPLE_LIMIT = 3
         const val MAX_OBSERVE_SAMPLE_BYTES = 4 * 1024 * 1024
         fun parseDvProfile(codecs: String?): Int? {
             if (codecs.isNullOrBlank()) return null

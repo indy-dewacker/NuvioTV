@@ -18,11 +18,7 @@ internal fun reconcileConclusiveNextUpItems(
         .distinctBy { item -> item.info.contentId }
         .filter { item ->
             item.info.contentId in conclusivelyProcessedContentIds &&
-                nextUpDismissKey(
-                    item.info.contentId,
-                    item.info.seedSeason,
-                    item.info.seedEpisode
-                ) !in dismissedNextUpKeys
+                nextUpDismissKey(item.info.contentId) !in dismissedNextUpKeys
         }
     val retainedItems = currentItems.filter { item ->
         when (item) {
@@ -64,7 +60,7 @@ internal fun continueWatchingCardsAwaitingNextUp(
     contentId !in placedContentIds &&
         contentId in seededContentIds &&
         (item !is ContinueWatchingItem.NextUp ||
-            nextUpDismissKey(contentId, item.info.seedSeason, item.info.seedEpisode) !in dismissedNextUpKeys)
+            nextUpDismissKey(contentId) !in dismissedNextUpKeys)
 }
 
 internal fun mergeConcurrentContinueWatchingEnrichment(
@@ -96,11 +92,7 @@ internal suspend fun HomeViewModel.applyConclusiveOlderNextUpResults(
         .distinctBy { item -> item.info.contentId }
         .filter { item ->
             item.info.contentId in conclusivelyProcessedContentIds &&
-                nextUpDismissKey(
-                    item.info.contentId,
-                    item.info.seedSeason,
-                    item.info.seedEpisode
-                ) !in dismissedNextUpKeys
+                nextUpDismissKey(item.info.contentId) !in dismissedNextUpKeys
         }
     val reconciledContentIds = conclusivelyProcessedContentIds
 

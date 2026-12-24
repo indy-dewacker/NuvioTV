@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player.autosync
 
+import com.nuvio.tv.ui.screens.player.PlayerSubtitleUtils
 import android.os.SystemClock
 import androidx.media3.common.C
 import com.nuvio.tv.core.player.SubtitleEpisode
@@ -335,7 +336,7 @@ internal object AutomaticSubtitleSync {
                     .filter { it.url.isNotBlank() && it.url != selectedSubtitleUrl }
                     .filter { candidate ->
                         language.isNullOrBlank() ||
-                            SubtitleLanguageMatching.matchesLanguageCode(
+                            PlayerSubtitleUtils.matchesLanguageCode(
                                 candidate.language,
                                 language,
                             )
@@ -442,7 +443,7 @@ internal object AutomaticSubtitleSync {
                     .filter { it.url.isNotBlank() && it.url != selectedSubtitleUrl }
                     .filter { candidate ->
                         language.isNullOrBlank() ||
-                            SubtitleLanguageMatching.matchesLanguageCode(
+                            PlayerSubtitleUtils.matchesLanguageCode(
                                 candidate.language,
                                 language,
                             )

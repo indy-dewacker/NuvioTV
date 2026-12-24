@@ -407,16 +407,6 @@ class WatchProgressRepositoryImpl @Inject constructor(
             }) { pairs -> pairs.filter { it.second }.mapTo(linkedSetOf()) { it.first } }
         }
 
-    private fun isMalformedNextUpSeedContentId(contentId: String?): Boolean {
-        val trimmed = contentId?.trim().orEmpty()
-        if (trimmed.isEmpty()) return true
-        val lowered = trimmed.lowercase()
-        return lowered == "tmdb" ||
-            lowered == "imdb" ||
-            lowered == "tmdb:" ||
-            lowered == "imdb:"
-    }
-
     override fun observeOptimisticContinueWatchingUpdates(): Flow<WatchProgress> {
         return optimisticContinueWatchingUpdates
     }

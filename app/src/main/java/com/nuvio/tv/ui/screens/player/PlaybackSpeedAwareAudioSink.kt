@@ -130,12 +130,7 @@ internal class PlaybackSpeedAwareAudioSink(
         if (format == null || !isEncodedPassthroughCandidate(format)) {
             return false
         }
-        if (bluetoothForcePcm) {
-            val wasForcingPcm = forcePcmForCurrentSession
-            forcePcmForCurrentSession = true
-            return !wasForcingPcm
-        }
-        if (speed == 1f) {
+        if (!bluetoothForcePcm && speed == 1f) {
             return false
         }
         val wasForcingPcm = forcePcmForCurrentSession

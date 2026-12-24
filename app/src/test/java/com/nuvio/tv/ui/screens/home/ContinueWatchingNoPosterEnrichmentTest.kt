@@ -2,15 +2,10 @@ package com.nuvio.tv.ui.screens.home
 
 import android.text.format.DateFormat
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.core.addon.AddonRefreshSignal
-import com.nuvio.tv.core.calendar.CalendarRepository
-import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.local.EpisodeShuffleProfile
 import com.nuvio.tv.data.local.EpisodeShuffleStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.WatchProgressSettingsDataStore
-import com.nuvio.tv.domain.model.EpisodeShuffle
 import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.mockk.every
 import io.mockk.mockk
@@ -21,7 +16,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -120,13 +114,6 @@ class ContinueWatchingNoPosterEnrichmentTest {
     }
 
     private fun newViewModel(): HomeViewModel {
-        val profileManager = mockk<ProfileManager>(relaxed = true) {
-            every { activeProfileReady } returns MutableStateFlow(false)
-            every { activeProfileId } returns MutableStateFlow(1)
-        }
-        val cwEnrichmentCache = mockk<ContinueWatchingEnrichmentCache>(relaxed = true) {
-            every { cacheCleared } returns MutableStateFlow(0)
-        }
         val episodeShuffleStore = mockk<EpisodeShuffleStore>(relaxed = true) {
             every { profiles } returns MutableStateFlow(EpisodeShuffleProfile(profileId = 1))
         }
@@ -143,32 +130,12 @@ class ContinueWatchingNoPosterEnrichmentTest {
         val layoutPreferenceDataStore = mockk<LayoutPreferenceDataStore>(relaxed = true) {
             every { this@mockk.showPremieresInCw } returns MutableStateFlow(false)
         }
-        val calendarRepository = mockk<CalendarRepository>(relaxed = true) {
-            every { premieres } returns flowOf(emptyList())
-            every { premiereAccounts } returns flowOf()
-        }
-        val viewModel = HomeViewModel(
+        val viewModel = testHomeViewModel(
             episodeShuffleStore = episodeShuffleStore,
-            episodeShuffle = EpisodeShuffle(),
-            appContext = mockk(relaxed = true),
-            addonRepository = mockk(relaxed = true),
-            addonRefreshSignal = AddonRefreshSignal(),
-            catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
-            aniListBookmark = mockk(relaxed = true),
-            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
-            metaRepository = mockk(relaxed = true),
-            collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,
-            playerSettingsDataStore = mockk(relaxed = true),
-            watchProgressSettingsDataStore = watchProgressSettingsDataStore,
-            watchedSeriesStateHolder = mockk(relaxed = true),
-            cwEnrichmentCache = cwEnrichmentCache,
-            profileManager = profileManager,
-            tvRecommendationManager = mockk(relaxed = true),
-            calendarRepository = calendarRepository,
+            watchProgressSettingsDataStore = watchProgressSettingsDataStore
         )
-        viewModel.startupGracePeriodActive = false
         created += viewModel
         return viewModel
     }

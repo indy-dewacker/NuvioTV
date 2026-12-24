@@ -1,11 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
-import com.nuvio.tv.core.addon.AddonRefreshSignal
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.calendar.AniListListAccount
 import com.nuvio.tv.core.calendar.CalendarRepository
-import com.nuvio.tv.core.profile.ProfileManager
-import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.local.EpisodeShuffleProfile
 import com.nuvio.tv.data.local.EpisodeShuffleStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -14,7 +11,6 @@ import com.nuvio.tv.domain.model.CalendarEpisode
 import com.nuvio.tv.domain.model.CalendarSeries
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.EpisodeShuffle
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.PosterShape
@@ -221,13 +217,6 @@ class HomeLibraryPremieresStartupTest {
         showPremieresInCw: Flow<Boolean> = MutableStateFlow(true),
         calendar: CalendarRepository? = null
     ): HomeViewModel {
-        val profileManager = mockk<ProfileManager>(relaxed = true) {
-            every { activeProfileReady } returns MutableStateFlow(false)
-            every { activeProfileId } returns MutableStateFlow(1)
-        }
-        val cwEnrichmentCache = mockk<ContinueWatchingEnrichmentCache>(relaxed = true) {
-            every { cacheCleared } returns MutableStateFlow(0)
-        }
         val episodeShuffleStore = mockk<EpisodeShuffleStore>(relaxed = true) {
             every { profiles } returns MutableStateFlow(EpisodeShuffleProfile(profileId = 1))
         }
@@ -249,28 +238,14 @@ class HomeLibraryPremieresStartupTest {
             every { premiereAccounts } returns flowOf()
         }
 
-        val viewModel = HomeViewModel(
+        val viewModel = testHomeViewModel(
             episodeShuffleStore = episodeShuffleStore,
-            episodeShuffle = EpisodeShuffle(),
-            appContext = mockk(relaxed = true),
-            addonRepository = mockk(relaxed = true),
-            addonRefreshSignal = AddonRefreshSignal(),
-            catalogRepository = mockk(relaxed = true),
             watchProgressRepository = watchProgressRepository,
-            aniListBookmark = mockk(relaxed = true),
-            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
             metaRepository = metaRepository,
-            collectionsDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferenceDataStore,
-            playerSettingsDataStore = mockk(relaxed = true),
             watchProgressSettingsDataStore = watchProgressSettingsDataStore,
-            watchedSeriesStateHolder = mockk(relaxed = true),
-            cwEnrichmentCache = cwEnrichmentCache,
-            profileManager = profileManager,
-            tvRecommendationManager = mockk(relaxed = true),
-            calendarRepository = calendarRepository,
+            calendarRepository = calendarRepository
         )
-        viewModel.startupGracePeriodActive = false
         created += viewModel
         return viewModel
     }

@@ -1783,7 +1783,6 @@
     <string name="layout_always_show_landscape_clearlogo">Vždy pozadie s logom pre plagáty na šírku</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignorovať plagát na šírku z doplnku a namiesto neho použiť pozadie s prekrytím priesvitného loga.</string>
     <string name="youtube_resolving_stream">Načítava sa video z YouTube</string>
-    <string name="youtube_resolution_failed">Toto video z YouTube sa nepodarilo načítať.</string>
     <string name="collections_editor_catalog_missing">Katalóg nie je k dispozícii</string>
     <string name="random_episode_title">Náhodný výber</string>
     <string name="layout_random_episode_sub">Náhodne prehrávať epizódy z akéhokoľvek seriálu. Vypnutím tejto možnosti pozastavíte náhodný výber.</string>

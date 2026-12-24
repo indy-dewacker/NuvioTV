@@ -363,11 +363,6 @@ private const val RETURN_FOCUS_SEASON_ADVANCE_WAIT_MS = 400L
 
 
 
-private fun formatDetailYearRange(releaseInfo: String?): String? {
-    if (releaseInfo.isNullOrBlank()) return null
-    return releaseInfo.trim()
-}
-
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun MetaDetailsScreen(
@@ -573,7 +568,7 @@ fun MetaDetailsScreen(
                         ?.joinToString(" • ") { localizedGenreLabel(context, it) }
                 }
                 val yearString = remember(meta.releaseInfo) {
-                    formatDetailYearRange(meta.releaseInfo)
+                    meta.releaseInfo?.trim()?.ifEmpty { null }
                 }
                 val playEpisode: (Video) -> Unit = playEpisode@{ video ->
                     if (!playbackAvailability.canStream(meta.apiType, video.id, meta.id, video)) {

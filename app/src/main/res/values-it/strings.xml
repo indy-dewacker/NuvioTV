@@ -1881,7 +1881,6 @@
     <string name="layout_always_show_landscape_clearlogo">Mostra sempre lo sfondo con il logo per le locandine orizzontali</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Ignora la locandina orizzontale dell\'addon e usa invece lo sfondo con il logo trasparente sovrapposto.</string>
     <string name="youtube_resolving_stream">Caricamento del video YouTube</string>
-    <string name="youtube_resolution_failed">Impossibile caricare questo video di YouTube.</string>
     <string name="player_switch_to_mpv">Passa al lettore MPV</string>
     <string name="player_play_without_audio">Riproduci comunque senza audio</string>
     <string name="player_audio_unavailable_hint">La traccia audio di questo stream non può essere decifrata perché manca la chiave DRM. Puoi comunque guardare il video senza audio.</string>

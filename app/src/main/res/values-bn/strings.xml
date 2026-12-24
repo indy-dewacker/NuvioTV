@@ -967,7 +967,6 @@
     <string name="stream_no_streams_hint">স্ট্রিম খুঁজতে আরও অ্যাডন ইনস্টল করার চেষ্টা করুন</string>
     <string name="stream_finding_source">স্ট্রিম সোর্স খোঁজা হচ্ছে</string>
     <string name="youtube_resolving_stream">YouTube ভিডিও লোড করা হচ্ছে</string>
-    <string name="youtube_resolution_failed">এই YouTube ভিডিওটি লোড করা যায়নি।</string>
     <string name="stream_type_external">এক্সটার্নাল</string>
     <string name="stream_player_picker_title">কোন প্লেয়ার ব্যবহার করা উচিত?</string>
     <string name="stream_player_internal">ইন্টারনাল</string>

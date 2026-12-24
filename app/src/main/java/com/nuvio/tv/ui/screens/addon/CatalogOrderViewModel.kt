@@ -641,7 +641,7 @@ class CatalogOrderViewModel @Inject constructor(
             addon.catalogs
                 .filterNot { it.isSearchOnlyCatalog() }
                 .forEach { catalog ->
-                    val key = catalogKey(
+                    val key = catalogRowLegacyKey(
                         addonId = addon.id,
                         type = catalog.apiType,
                         catalogId = catalog.id
@@ -674,9 +674,6 @@ class CatalogOrderViewModel @Inject constructor(
         return entries
     }
 
-    private fun catalogKey(addonId: String, type: String, catalogId: String): String {
-        return catalogRowLegacyKey(addonId, type, catalogId)
-    }
 }
 
 data class CatalogOrderUiState(

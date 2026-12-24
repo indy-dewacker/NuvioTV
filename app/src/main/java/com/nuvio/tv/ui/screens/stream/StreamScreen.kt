@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.stream
 
+import com.nuvio.tv.core.util.formatRuntimeMinutes
 import com.nuvio.tv.ui.util.towardEnd
 import com.nuvio.tv.ui.util.isRtlLayout
 import android.content.Intent
@@ -679,15 +680,9 @@ private fun LeftContentSection(
                         textAlign = TextAlign.Center
                     )
                 }
-                if (runtime != null) {
+                val runtimeText = runtime?.let { formatRuntimeMinutes(it) }
+                if (runtimeText != null) {
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                    val runtimeText = if (runtime >= 60) {
-                        val hours = runtime / 60
-                        val mins = runtime % 60
-                        if (mins > 0) "${hours}h ${mins}m" else "${hours}h"
-                    } else {
-                        "${runtime}m"
-                    }
                     Text(
                         text = runtimeText,
                         style = MaterialTheme.typography.bodyMedium,

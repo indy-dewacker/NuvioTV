@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.home
 
 import android.util.Log
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.domain.model.placeholderItems
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.domain.model.Addon
@@ -31,7 +32,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withPermit
 import com.nuvio.tv.core.util.filterReleasedItems
@@ -732,21 +732,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
                                 displayTitle = placeholder.displayTitle
                             ))
                         } else {
-                            val fakeItems = (0 until 8).map { i ->
-                                MetaPreview(
-                                    id = "__placeholder_${placeholder.catalogKey}_$i",
-                                    type = com.nuvio.tv.domain.model.ContentType.fromString(placeholder.apiType),
-                                    rawType = placeholder.apiType,
-                                    name = " ",
-                                    poster = PLACEHOLDER_IMAGE_URL,
-                                    posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER,
-                                    background = null,
-                                    logo = null,
-                                    description = null,
-                                    releaseInfo = " ",
-                                    genres = emptyList()
-                                )
-                            }
+                            val fakeItems = placeholderItems(placeholder.catalogKey, placeholder.apiType)
                             add(HomeRow.Catalog(CatalogRow(
                                 addonId = placeholder.addonId,
                                 addonName = placeholder.addonName,

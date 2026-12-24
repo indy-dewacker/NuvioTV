@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
 import com.nuvio.tv.TestPreferencesStore
-import com.nuvio.tv.core.addon.AddonRefreshSignal
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
@@ -99,35 +98,10 @@ class AniListCompletedCatalogReconcileTest {
             every { activeProfileReady } returns MutableStateFlow(false)
             every { activeProfileId } returns MutableStateFlow(1)
         }
-        val cwEnrichmentCache =
-            mockk<com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache>(relaxed = true) {
-                every { cacheCleared } returns MutableStateFlow(0)
-            }
-        val viewModel = HomeViewModel(
-            episodeShuffleStore = mockk(relaxed = true),
-            episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
-            appContext = mockk(relaxed = true),
-            addonRepository = mockk(relaxed = true),
-            addonRefreshSignal = AddonRefreshSignal(),
-            catalogRepository = mockk(relaxed = true),
+        val viewModel = testHomeViewModel(
             watchProgressRepository = repository,
-            aniListBookmark = mockk(relaxed = true),
-            aniListOwnership = com.nuvio.tv.data.anilist.FakeAniListOwnership(),
-            metaRepository = mockk(relaxed = true),
-            collectionsDataStore = mockk(relaxed = true),
-            layoutPreferenceDataStore = mockk(relaxed = true),
-            playerSettingsDataStore = mockk(relaxed = true),
-            watchProgressSettingsDataStore = mockk(relaxed = true),
-            watchedSeriesStateHolder = holder,
-            cwEnrichmentCache = cwEnrichmentCache,
-            profileManager = profileManager,
-            tvRecommendationManager = mockk(relaxed = true),
-            calendarRepository = mockk(relaxed = true) {
-                every { premieres } returns flowOf(emptyList())
-                every { premiereAccounts } returns flowOf()
-            }
+            watchedSeriesStateHolder = holder
         )
-        viewModel.startupGracePeriodActive = false
         created += viewModel
         return viewModel
     }

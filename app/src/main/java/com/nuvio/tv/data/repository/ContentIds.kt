@@ -5,6 +5,13 @@ internal data class ParsedContentIds(
     val tmdb: Int? = null
 )
 
+/** A content id that is only a source prefix names no title, so it cannot seed Next Up. */
+internal fun isMalformedNextUpSeedContentId(contentId: String?): Boolean =
+    when (contentId?.trim().orEmpty().lowercase()) {
+        "", "tmdb", "imdb", "tmdb:", "imdb:" -> true
+        else -> false
+    }
+
 internal fun parseContentIds(contentId: String?): ParsedContentIds {
     if (contentId.isNullOrBlank()) return ParsedContentIds()
     val raw = contentId.trim()

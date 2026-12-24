@@ -1166,7 +1166,6 @@
     <string name="stream_no_streams_hint">Pokušaj instalirati više dodataka za pronalazak streamova</string>
     <string name="stream_finding_source">Traženje izvora streama</string>
     <string name="youtube_resolving_stream">Učitavanje YouTube videa</string>
-    <string name="youtube_resolution_failed">Nije moguće učitati ovaj YouTube video.</string>
     <string name="stream_type_external">Vanjski</string>
     <string name="stream_player_picker_title">Koji player koristiti?</string>
     <string name="stream_player_internal">Interni</string>

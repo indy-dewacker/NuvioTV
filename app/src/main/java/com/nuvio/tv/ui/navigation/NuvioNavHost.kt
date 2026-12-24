@@ -49,6 +49,7 @@ import com.nuvio.tv.ui.screens.search.DiscoverScreen
 import com.nuvio.tv.ui.screens.search.SearchScreen
 import com.nuvio.tv.ui.screens.settings.LicensesAttributionsScreen
 import com.nuvio.tv.ui.screens.settings.SettingsScreen
+import com.nuvio.tv.ui.screens.stream.StreamPlaybackInfo
 import com.nuvio.tv.ui.screens.stream.StreamScreen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
@@ -377,71 +378,20 @@ private fun PlaybackNavHost(
                     }
                 },
                 onPlayClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
-                    navController.navigate(
-                        Screen.Stream.createRoute(
-                            videoId = videoId,
-                            contentType = contentType,
-                            title = title,
-                            poster = poster,
-                            backdrop = backdrop,
-                            logo = logo,
-                            season = season,
-                            episode = episode,
-                            episodeName = episodeName,
-                            genres = genres,
-                            year = year,
-                            contentId = contentId,
-                            contentName = title,
-                            runtime = runtime,
-                            returnToDetailOnBack = contentType.equals("series", ignoreCase = true),
-                            contentLanguage = contentLanguage
-                        )
+                    navController.navigateToDetailStream(
+                        videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage
                     )
                 },
                 onPlayManuallyClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
-                    navController.navigate(
-                        Screen.Stream.createRoute(
-                            videoId = videoId,
-                            contentType = contentType,
-                            title = title,
-                            poster = poster,
-                            backdrop = backdrop,
-                            logo = logo,
-                            season = season,
-                            episode = episode,
-                            episodeName = episodeName,
-                            genres = genres,
-                            year = year,
-                            contentId = contentId,
-                            contentName = title,
-                            runtime = runtime,
-                            manualSelection = true,
-                            returnToDetailOnBack = contentType.equals("series", ignoreCase = true),
-                            contentLanguage = contentLanguage
-                        )
+                    navController.navigateToDetailStream(
+                        videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage,
+                        manualSelection = true
                     )
                 },
                 onPlayStartFromBeginningClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
-                    navController.navigate(
-                        Screen.Stream.createRoute(
-                            videoId = videoId,
-                            contentType = contentType,
-                            title = title,
-                            poster = poster,
-                            backdrop = backdrop,
-                            logo = logo,
-                            season = season,
-                            episode = episode,
-                            episodeName = episodeName,
-                            genres = genres,
-                            year = year,
-                            contentId = contentId,
-                            contentName = title,
-                            runtime = runtime,
-                            startFromBeginning = true,
-                            returnToDetailOnBack = contentType.equals("series", ignoreCase = true),
-                            contentLanguage = contentLanguage
-                        )
+                    navController.navigateToDetailStream(
+                        videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage,
+                        startFromBeginning = true
                     )
                 }
             )
@@ -558,6 +508,50 @@ private fun PlaybackNavHost(
             val startFromBeginning = streamArgs
                 ?.getString("startFromBeginning")
                 ?.toBooleanStrictOrNull() == true
+            fun openPlayer(playbackInfo: StreamPlaybackInfo, autoPlay: Boolean) {
+                playbackInfo.url?.let { url ->
+                    navController.navigate(
+                        Screen.Player.createRoute(
+                            streamUrl = url,
+                            title = playbackInfo.title,
+                            streamName = playbackInfo.streamName,
+                            year = playbackInfo.year,
+                            headers = playbackInfo.headers,
+                            contentId = playbackInfo.contentId,
+                            contentType = playbackInfo.contentType,
+                            contentName = playbackInfo.contentName,
+                            poster = playbackInfo.poster,
+                            backdrop = playbackInfo.backdrop,
+                            logo = playbackInfo.logo,
+                            videoId = playbackInfo.videoId,
+                            season = playbackInfo.season,
+                            episode = playbackInfo.episode,
+                            episodeTitle = playbackInfo.episodeTitle,
+                            bingeGroup = playbackInfo.bingeGroup,
+                            autoPlayNav = autoPlay,
+                            returnToDetailOnBack = returnToDetailOnBack,
+                            returnToHomeOnBack = returnToHomeOnBack,
+                            filename = playbackInfo.filename,
+                            videoHash = playbackInfo.videoHash,
+                            videoSize = playbackInfo.videoSize,
+                            startFromBeginning = startFromBeginning,
+                            addonName = playbackInfo.addonName,
+                            addonLogo = playbackInfo.addonLogo,
+                            streamDescription = playbackInfo.streamDescription,
+                            contentLanguage = playbackInfo.contentLanguage,
+                            profileId = playbackInfo.profileId,
+                            audioDelayMs = playbackInfo.audioDelayMs,
+                            audioDelayLanguage = playbackInfo.audioDelayLanguage,
+                            clearKeys = playbackInfo.clearKeys,
+                            fromLinkCache = autoPlay && playbackInfo.fromLinkCache,
+                            streamType = playbackInfo.streamType
+                        )
+                    ) {
+                        if (autoPlay) popUpTo(Screen.Stream.route) { inclusive = true }
+                    }
+                }
+            }
+
             StreamScreen(
                 startFromBeginning = startFromBeginning,
                 restoreSourceSelection = restoreSourceSelection,
@@ -597,89 +591,8 @@ private fun PlaybackNavHost(
                         navController.popBackStack()
                     }
                 },
-                onStreamSelected = { playbackInfo ->
-                    playbackInfo.url?.let { url ->
-                        navController.navigate(
-                            Screen.Player.createRoute(
-                                streamUrl = url,
-                                title = playbackInfo.title,
-                                streamName = playbackInfo.streamName,
-                                year = playbackInfo.year,
-                                headers = playbackInfo.headers,
-                                contentId = playbackInfo.contentId,
-                                contentType = playbackInfo.contentType,
-                                contentName = playbackInfo.contentName,
-                                poster = playbackInfo.poster,
-                                backdrop = playbackInfo.backdrop,
-                                logo = playbackInfo.logo,
-                                videoId = playbackInfo.videoId,
-                                season = playbackInfo.season,
-                                episode = playbackInfo.episode,
-                                episodeTitle = playbackInfo.episodeTitle,
-                                bingeGroup = playbackInfo.bingeGroup,
-                                autoPlayNav = false,
-                                returnToDetailOnBack = returnToDetailOnBack,
-                                returnToHomeOnBack = returnToHomeOnBack,
-                                filename = playbackInfo.filename,
-                                videoHash = playbackInfo.videoHash,
-                                videoSize = playbackInfo.videoSize,
-                                startFromBeginning = startFromBeginning,
-                                addonName = playbackInfo.addonName,
-                                addonLogo = playbackInfo.addonLogo,
-                                streamDescription = playbackInfo.streamDescription,
-                                contentLanguage = playbackInfo.contentLanguage,
-                                profileId = playbackInfo.profileId,
-                                audioDelayMs = playbackInfo.audioDelayMs,
-                                audioDelayLanguage = playbackInfo.audioDelayLanguage,
-                                clearKeys = playbackInfo.clearKeys,
-                                streamType = playbackInfo.streamType
-                            )
-                        )
-                    }
-                },
-                onAutoPlayResolved = { playbackInfo ->
-                    playbackInfo.url?.let { url ->
-                        navController.navigate(
-                            Screen.Player.createRoute(
-                                streamUrl = url,
-                                title = playbackInfo.title,
-                                streamName = playbackInfo.streamName,
-                                year = playbackInfo.year,
-                                headers = playbackInfo.headers,
-                                contentId = playbackInfo.contentId,
-                                contentType = playbackInfo.contentType,
-                                contentName = playbackInfo.contentName,
-                                poster = playbackInfo.poster,
-                                backdrop = playbackInfo.backdrop,
-                                logo = playbackInfo.logo,
-                                videoId = playbackInfo.videoId,
-                                season = playbackInfo.season,
-                                episode = playbackInfo.episode,
-                                episodeTitle = playbackInfo.episodeTitle,
-                                bingeGroup = playbackInfo.bingeGroup,
-                                autoPlayNav = true,
-                                returnToDetailOnBack = returnToDetailOnBack,
-                                returnToHomeOnBack = returnToHomeOnBack,
-                                filename = playbackInfo.filename,
-                                videoHash = playbackInfo.videoHash,
-                                videoSize = playbackInfo.videoSize,
-                                startFromBeginning = startFromBeginning,
-                                addonName = playbackInfo.addonName,
-                                addonLogo = playbackInfo.addonLogo,
-                                streamDescription = playbackInfo.streamDescription,
-                                contentLanguage = playbackInfo.contentLanguage,
-                                profileId = playbackInfo.profileId,
-                                audioDelayMs = playbackInfo.audioDelayMs,
-                                audioDelayLanguage = playbackInfo.audioDelayLanguage,
-                                clearKeys = playbackInfo.clearKeys,
-                                fromLinkCache = playbackInfo.fromLinkCache,
-                                streamType = playbackInfo.streamType
-                            )
-                        ) {
-                            popUpTo(Screen.Stream.route) { inclusive = true }
-                        }
-                    }
-                }
+                onStreamSelected = { openPlayer(it, false) },
+                onAutoPlayResolved = { openPlayer(it, true) }
             )
         }
 

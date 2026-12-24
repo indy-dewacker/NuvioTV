@@ -23,42 +23,42 @@ class SkipIntroVisibilityRulesTest {
 
     @Test
     fun `interval is inactive before start`() {
-        assertNull(nextActiveSkipInterval(intervals, positionMs = 9_999L))
+        assertNull(findActiveSkipInterval(intervals, positionMs = 9_999L))
     }
 
     @Test
     fun `interval is active at start boundary`() {
-        assertEquals(intro, nextActiveSkipInterval(intervals, positionMs = 10_000L))
+        assertEquals(intro, findActiveSkipInterval(intervals, positionMs = 10_000L))
     }
 
     @Test
     fun `interval stays active through mid segment`() {
-        assertEquals(intro, nextActiveSkipInterval(intervals, positionMs = 40_000L))
+        assertEquals(intro, findActiveSkipInterval(intervals, positionMs = 40_000L))
     }
 
     @Test
     fun `interval stays active in the final half-second of the segment`() {
-        assertNotNull(nextActiveSkipInterval(intervals, positionMs = 69_600L))
-        assertEquals(intro, nextActiveSkipInterval(intervals, positionMs = 69_999L))
+        assertNotNull(findActiveSkipInterval(intervals, positionMs = 69_600L))
+        assertEquals(intro, findActiveSkipInterval(intervals, positionMs = 69_999L))
     }
 
     @Test
     fun `interval clears exactly at endTime`() {
-        assertNull(nextActiveSkipInterval(intervals, positionMs = 70_000L))
-        assertNull(nextActiveSkipInterval(intervals, positionMs = 120_000L))
+        assertNull(findActiveSkipInterval(intervals, positionMs = 70_000L))
+        assertNull(findActiveSkipInterval(intervals, positionMs = 120_000L))
     }
 
     @Test
     fun `empty intervals always resolve to null`() {
-        assertNull(nextActiveSkipInterval(emptyList(), positionMs = 30_000L))
+        assertNull(findActiveSkipInterval(emptyList(), positionMs = 30_000L))
     }
 
     @Test
     fun `state transition clears previous active when playhead exits`() {
-        val whileInside = nextActiveSkipInterval(intervals, positionMs = 30_000L)
+        val whileInside = findActiveSkipInterval(intervals, positionMs = 30_000L)
         assertEquals(intro, whileInside)
 
-        val afterExit = nextActiveSkipInterval(intervals, positionMs = 70_000L)
+        val afterExit = findActiveSkipInterval(intervals, positionMs = 70_000L)
         assertNull(
             "activeSkipInterval must become null once playhead leaves the segment",
             afterExit,

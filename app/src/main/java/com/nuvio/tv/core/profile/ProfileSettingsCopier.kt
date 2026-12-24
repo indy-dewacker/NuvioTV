@@ -3,14 +3,9 @@ package com.nuvio.tv.core.profile
 import android.util.Log
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.floatPreferencesKey
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.google.gson.Gson
 import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.data.local.ExperienceModeDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
@@ -23,25 +18,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.doubleOrNull
-import kotlinx.serialization.json.floatOrNull
-import kotlinx.serialization.json.intOrNull
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.longOrNull
-import kotlinx.serialization.json.put
 import javax.inject.Inject
 import javax.inject.Singleton
 
 private const val TAG = "ProfileSettingsCopier"
+private const val LAYOUT_SETTINGS_FEATURE = "layout_settings"
 private const val PLAYER_SETTINGS_FEATURE = "player_settings"
 
 private val catalogKeysExcludedFromProfileSettingsBlob = setOf(
@@ -167,45 +148,6 @@ internal val profileSettingsSyncedFeatures = listOf(
     AmbientModeDataStore.FEATURE
 )
 
-internal fun encodePreferenceValue(rawValue: Any?): JsonObject? {
-    return when (rawValue) {
-        is String -> buildJsonObject {
-            put("type", "string")
-            put("value", rawValue)
-        }
-        is Boolean -> buildJsonObject {
-            put("type", "boolean")
-            put("value", rawValue)
-        }
-        is Int -> buildJsonObject {
-            put("type", "int")
-            put("value", rawValue)
-        }
-        is Long -> buildJsonObject {
-            put("type", "long")
-            put("value", rawValue)
-        }
-        is Float -> buildJsonObject {
-            put("type", "float")
-            put("value", rawValue)
-        }
-        is Double -> buildJsonObject {
-            put("type", "double")
-            put("value", rawValue)
-        }
-        is Set<*> -> {
-            val allStrings = rawValue.all { it is String }
-            if (!allStrings) return null
-            buildJsonObject {
-                put("type", "string_set")
-                val values = rawValue.map { it as String }.sorted()
-                put("value", JsonArray(values.map { JsonPrimitive(it) }))
-            }
-        }
-        else -> null
-    }
-}
-
 /**
  * Copies one profile's settings onto another profile on this device. Device-specific player and
  * trailer settings, catalog layout keys and provider credentials stay with the target profile;
@@ -229,8 +171,7 @@ class ProfileSettingsCopier @Inject constructor(
                 require(profileManager.profiles.value.any { it.id == sourceProfileId })
                 require(profileManager.profiles.value.any { it.id == targetProfileId })
 
-                val sourceFeatures = exportSettingsBlob(sourceProfileId).getValue("features").jsonObject
-                importSettingsBlob(targetProfileId, sourceFeatures)
+                copySettings(sourceProfileId, targetProfileId)
                 if (copyProviderCredentials) {
                     copyProviderCredentialsLocally(sourceProfileId, targetProfileId)
                 }
@@ -261,199 +202,55 @@ class ProfileSettingsCopier @Inject constructor(
         }
     }
 
-    internal suspend fun exportSettingsBlob(profileId: Int): JsonObject {
-        val features = buildJsonObject {
-            profileSettingsSyncedFeatures.forEach { feature ->
-                val prefs = profileDataStoreFactory.get(profileId, feature).data.first()
-                val serialized = buildJsonObject {
-                    prefs.asMap().forEach { (key, rawValue) ->
-                        if (shouldExcludePreferenceFromProfileSettingsSync(feature, key.name)) return@forEach
-                        val encoded = encodePreferenceValue(rawValue) ?: return@forEach
-                        put(key.name, encoded)
-                    }
-                }
-                put(feature, serialized)
-            }
+    private suspend fun copySettings(sourceProfileId: Int, targetProfileId: Int) {
+        val sources = profileSettingsSyncedFeatures.associateWith { feature ->
+            profileDataStoreFactory.get(sourceProfileId, feature).data.first().asMap()
         }
-
-        return buildJsonObject {
-            put("version", 1)
-            put("features", features)
-        }
-    }
-
-    internal suspend fun importSettingsBlob(profileId: Int, featuresJson: JsonObject) {
-        profileSettingsSyncedFeatures.forEach { feature ->
-            val featureJson = featuresJson[feature]?.jsonObject ?: return@forEach
-            profileDataStoreFactory.get(profileId, feature).edit { mutablePrefs ->
-                val preservedEntries = captureLocalOnlyPreferenceEntries(feature, mutablePrefs)
-                val priorDiscoverLocation = if (feature == "layout_settings") {
-                    mutablePrefs[stringPreferencesKey("discover_location")]
-                } else null
-                val priorLastNonOff = if (feature == "layout_settings") {
-                    mutablePrefs[stringPreferencesKey("last_non_off_discover_location")]?.let {
-                        runCatching { DiscoverLocation.valueOf(it) }.getOrNull()
-                    }?.takeIf { it != DiscoverLocation.OFF }
-                } else null
-
-                mutablePrefs.clear()
-                val hasWellFormedNewDiscoverKey = feature == "layout_settings" &&
-                    extractDiscoverLocationString(featureJson) != null
-                featureJson.forEach { (keyName, encodedValue) ->
-                    if (shouldExcludePreferenceFromProfileSettingsSync(feature, keyName)) {
-                        if (feature != "layout_settings" || keyName != "search_discover_enabled") return@forEach
-                        if (!hasWellFormedNewDiscoverKey) {
-                            val legacy = (encodedValue as? JsonObject)
-                                ?.get("value")?.jsonPrimitive?.contentOrNull
-                                ?.toBooleanStrictOrNull()
-                            if (legacy != null) {
-                                val translated = DiscoverLocation.fromLegacySearchDiscoverEnabled(legacy)
-                                val priorLocation = priorDiscoverLocation?.let {
-                                    runCatching { DiscoverLocation.valueOf(it) }.getOrNull()
-                                }
-                                val priorIsValidNonOff = priorLocation != null && priorLocation != DiscoverLocation.OFF
-                                when {
-                                    translated == DiscoverLocation.OFF ->
-                                        mutablePrefs[stringPreferencesKey("discover_location")] = translated.name
-                                    priorIsValidNonOff -> {}
-                                    priorLastNonOff != null ->
-                                        mutablePrefs[stringPreferencesKey("discover_location")] = priorLastNonOff.name
-                                    else ->
-                                        mutablePrefs[stringPreferencesKey("discover_location")] = translated.name
-                                }
-                            }
-                        }
-                        return@forEach
-                    }
-                    if (feature == "layout_settings" && keyName == "discover_location" && !hasWellFormedNewDiscoverKey) return@forEach
-                    applyEncodedPreference(mutablePrefs, keyName, encodedValue)
-                }
-
-                restorePreferenceEntries(mutablePrefs, preservedEntries)
-                if (feature == "layout_settings" && priorDiscoverLocation != null) {
-                    val discoverKey = stringPreferencesKey("discover_location")
-                    if (mutablePrefs[discoverKey] == null) {
-                        mutablePrefs[discoverKey] = priorDiscoverLocation
-                    }
-                }
-                if (feature == "layout_settings") {
-                    val finalDiscover = mutablePrefs[stringPreferencesKey("discover_location")]?.let {
-                        runCatching { DiscoverLocation.valueOf(it) }.getOrNull()
-                    }
-                    if (finalDiscover != null && finalDiscover != DiscoverLocation.OFF) {
-                        mutablePrefs[stringPreferencesKey("last_non_off_discover_location")] =
-                            finalDiscover.name
-                    }
-                }
+        sources.forEach { (feature, source) ->
+            profileDataStoreFactory.get(targetProfileId, feature).edit { target ->
+                replacePreferences(feature, source, target)
             }
         }
     }
 
-    private fun captureLocalOnlyPreferenceEntries(
+    /** Makes [target] equal to [source], except for the keys that stay with the target profile. */
+    @Suppress("UNCHECKED_CAST")
+    private fun replacePreferences(
         feature: String,
-        mutablePrefs: MutablePreferences
-    ): Map<Preferences.Key<*>, Any> {
-        val keyNames = when (feature) {
-            "layout_settings" -> catalogKeysExcludedFromProfileSettingsBlob + localOnlyLayoutProfileSettingsKeys
+        source: Map<Preferences.Key<*>, Any>,
+        target: MutablePreferences
+    ) {
+        val localOnlyKeys = when (feature) {
+            LAYOUT_SETTINGS_FEATURE -> catalogKeysExcludedFromProfileSettingsBlob + localOnlyLayoutProfileSettingsKeys
             PLAYER_SETTINGS_FEATURE -> localOnlyPlayerProfileSettingsKeys
             else -> credentialProfileSettingsKeys[feature].orEmpty()
         }
-        if (keyNames.isEmpty()) return emptyMap()
-        val entries = mutableMapOf<Preferences.Key<*>, Any>()
-        keyNames.forEach { keyName ->
-            val stringKey = stringPreferencesKey(keyName)
-            runCatching { mutablePrefs[stringKey] }.getOrNull()?.let { entries[stringKey] = it }
-            val booleanKey = booleanPreferencesKey(keyName)
-            runCatching { mutablePrefs[booleanKey] }.getOrNull()?.let { entries[booleanKey] = it }
-            val intKey = intPreferencesKey(keyName)
-            runCatching { mutablePrefs[intKey] }.getOrNull()?.let { entries[intKey] = it }
-            val longKey = longPreferencesKey(keyName)
-            runCatching { mutablePrefs[longKey] }.getOrNull()?.let { entries[longKey] = it }
-            val floatKey = floatPreferencesKey(keyName)
-            runCatching { mutablePrefs[floatKey] }.getOrNull()?.let { entries[floatKey] = it }
-            val doubleKey = doublePreferencesKey(keyName)
-            runCatching { mutablePrefs[doubleKey] }.getOrNull()?.let { entries[doubleKey] = it }
-            val stringSetKey = stringSetPreferencesKey(keyName)
-            runCatching { mutablePrefs[stringSetKey] }.getOrNull()?.let { entries[stringSetKey] = it }
-        }
-        return entries
-    }
+        val preserved = target.asMap().filterKeys { it.name in localOnlyKeys }
+        val discoverKey = stringPreferencesKey("discover_location")
+        val priorDiscoverLocation = if (feature == LAYOUT_SETTINGS_FEATURE) target[discoverKey] else null
 
-    @Suppress("UNCHECKED_CAST")
-    private fun restorePreferenceEntries(
-        mutablePrefs: MutablePreferences,
-        entries: Map<Preferences.Key<*>, Any>
-    ) {
-        val gson = com.google.gson.Gson()
-        entries.forEach { (key, value) ->
-            when (value) {
-                is String -> mutablePrefs[key as Preferences.Key<String>] = value
-                is Boolean -> mutablePrefs[key as Preferences.Key<Boolean>] = value
-                is Int -> mutablePrefs[key as Preferences.Key<Int>] = value
-                is Long -> mutablePrefs[key as Preferences.Key<Long>] = value
-                is Float -> mutablePrefs[key as Preferences.Key<Float>] = value
-                is Double -> mutablePrefs[key as Preferences.Key<Double>] = value
-                is Set<*> -> {
-                    if (value.all { it is String }) {
-                        // Catalog keys should be stored as JSON strings, not Sets.
-                        // Convert to prevent ClassCastException on read.
-                        if (key.name in catalogKeysExcludedFromProfileSettingsBlob) {
-                            val jsonValue = gson.toJson((value as Set<String>).toList())
-                            mutablePrefs[stringPreferencesKey(key.name)] = jsonValue
-                        } else {
-                            mutablePrefs[key as Preferences.Key<Set<String>>] = value as Set<String>
-                        }
-                    }
-                }
+        target.clear()
+        source.forEach { (key, value) ->
+            if (shouldExcludePreferenceFromProfileSettingsSync(feature, key.name)) return@forEach
+            if (feature == LAYOUT_SETTINGS_FEATURE && key.name == discoverKey.name && value !is String) return@forEach
+            target[key as Preferences.Key<Any>] = value
+        }
+        preserved.forEach { (key, value) ->
+            if (value is Set<*> && key.name in catalogKeysExcludedFromProfileSettingsBlob) {
+                // Catalog keys are read as JSON strings: an old set-typed value would throw on read.
+                target[stringPreferencesKey(key.name)] = Gson().toJson(value.toList())
+            } else {
+                target[key as Preferences.Key<Any>] = value
             }
         }
-    }
 
-    private fun applyEncodedPreference(
-        mutablePrefs: MutablePreferences,
-        keyName: String,
-        encodedValue: JsonElement
-    ) {
-        val obj = encodedValue as? JsonObject ?: return
-        val type = obj["type"]?.jsonPrimitive?.contentOrNull ?: return
-        val value = obj["value"] ?: JsonNull
-
-        when (type) {
-            "string" -> {
-                val parsed = value.jsonPrimitive.contentOrNull ?: return
-                mutablePrefs[stringPreferencesKey(keyName)] = parsed
-            }
-            "boolean" -> {
-                val parsed = value.jsonPrimitive.contentOrNull?.toBooleanStrictOrNull() ?: return
-                mutablePrefs[booleanPreferencesKey(keyName)] = parsed
-            }
-            "int" -> {
-                val parsed = value.jsonPrimitive.intOrNull ?: return
-                mutablePrefs[intPreferencesKey(keyName)] = parsed
-            }
-            "long" -> {
-                val parsed = value.jsonPrimitive.longOrNull ?: return
-                mutablePrefs[longPreferencesKey(keyName)] = parsed
-            }
-            "float" -> {
-                val parsed = value.jsonPrimitive.floatOrNull ?: return
-                mutablePrefs[floatPreferencesKey(keyName)] = parsed
-            }
-            "double" -> {
-                val parsed = value.jsonPrimitive.doubleOrNull ?: return
-                mutablePrefs[doublePreferencesKey(keyName)] = parsed
-            }
-            "string_set" -> {
-                val parsed = value.jsonArray.mapNotNull { it.jsonPrimitive.contentOrNull }.toSet()
-                mutablePrefs[stringSetPreferencesKey(keyName)] = parsed
-            }
+        if (feature != LAYOUT_SETTINGS_FEATURE) return
+        if (priorDiscoverLocation != null && target[discoverKey] == null) {
+            target[discoverKey] = priorDiscoverLocation
+        }
+        val finalDiscover = target[discoverKey]?.let { runCatching { DiscoverLocation.valueOf(it) }.getOrNull() }
+        if (finalDiscover != null && finalDiscover != DiscoverLocation.OFF) {
+            target[stringPreferencesKey("last_non_off_discover_location")] = finalDiscover.name
         }
     }
-}
-
-internal fun extractDiscoverLocationString(featureJson: JsonObject): String? {
-    val encoded = featureJson["discover_location"] as? JsonObject ?: return null
-    val type = encoded["type"]?.jsonPrimitive?.contentOrNull
-    if (type != "string") return null
-    return encoded["value"]?.jsonPrimitive?.contentOrNull
 }

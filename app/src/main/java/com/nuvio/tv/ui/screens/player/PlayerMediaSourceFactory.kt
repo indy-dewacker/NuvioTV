@@ -1012,19 +1012,6 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
             }
         }
 
-        suspend fun probeMimeType(
-            url: String,
-            headers: Map<String, String>,
-            filename: String? = null,
-            responseHeaders: Map<String, String>? = null
-        ): String? {
-            return inferMimeType(
-                url = url,
-                filename = filename,
-                responseHeaders = responseHeaders
-            )
-        }
-
         /** The feature playlist of a Blu-ray clip served over HTTP, when it names more clips than this one. */
         suspend fun probeBlurayDisc(
             url: String,

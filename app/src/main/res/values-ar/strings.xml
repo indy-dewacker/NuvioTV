@@ -1055,7 +1055,6 @@
     <string name="stream_no_streams_hint">حاول تثبيت المزيد من الإضافات للعثور على مصادر</string>
     <string name="stream_finding_source">جارٍ البحث عن مصدر</string>
     <string name="youtube_resolving_stream">جارٍ تحميل فيديو YouTube</string>
-    <string name="youtube_resolution_failed">تعذّر تحميل فيديو YouTube هذا.</string>
     <string name="stream_type_external">خارجي</string>
     <string name="stream_player_picker_title">أي مشغل تريد استخدامه؟</string>
     <string name="stream_player_internal">داخلي</string>
