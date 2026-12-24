@@ -926,12 +926,8 @@
     <string name="collections_import_header">Uvezi Kolekcije</string>
     <string name="collections_import_description">Uvezi kolekcije iz JSON fajla. Katalozi iz addona koje niste instalirali prikazivat će upozorenje.</string>
     <string name="collections_cancel">Otkaži</string>
-    <string name="collections_mode_paste">Zalijepi JSON</string>
     <string name="collections_mode_file">Iz fajla</string>
     <string name="collections_mode_url">Preko URL-a</string>
-    <string name="collections_paste_clipboard">Zalijepi iz Clipboarda</string>
-    <string name="collections_validate">Validiraj</string>
-    <string name="collections_paste_hint">Ovdje zalijepi kolekcije iz JSON-a…</string>
     <string name="collections_file_description">Čita nuvio-collections.json iz foldera Preuzimanja (Downloads).</string>
     <string name="collections_load_file">Učitaj Fajl</string>
     <string name="collections_file_loaded">Fajl učitan (%1$d karaktera)</string>

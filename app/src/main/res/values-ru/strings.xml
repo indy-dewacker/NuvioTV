@@ -1069,12 +1069,8 @@
     <string name="collections_import_header">Импорт коллекций</string>
     <string name="collections_import_description">Импортируйте коллекции из JSON. Каталоги из аддонов, которые у вас не установлены, будут показаны с предупреждением.</string>
     <string name="collections_cancel">Отмена</string>
-    <string name="collections_mode_paste">Вставить JSON</string>
     <string name="collections_mode_file">Из файла</string>
     <string name="collections_mode_url">По URL</string>
-    <string name="collections_paste_clipboard">Вставить из буфера обмена</string>
-    <string name="collections_validate">Проверить</string>
-    <string name="collections_paste_hint">Вставьте JSON коллекций сюда…</string>
     <string name="collections_file_description">Читает nuvio-collections.json из папки Загрузки.</string>
     <string name="collections_load_file">Загрузить файл</string>
     <string name="collections_file_loaded">Файл загружен (%1$d символов)</string>
@@ -1488,7 +1484,6 @@
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="collections_import_failed_fetch_http">Не удалось загрузить: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Не удалось загрузить URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Вставьте JSON коллекций для импорта</string>
     <string name="collections_import_no_data">Нет данных для импорта</string>
     <string name="collections_import_invalid_or_empty">Неверный формат или пустые коллекции</string>
     <string name="collections_import_file_not_found_downloads">Файл не найден в Загрузках.\nСначала экспортируйте коллекции.</string>

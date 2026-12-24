@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,7 +31,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -49,12 +47,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
@@ -94,7 +87,6 @@ import com.nuvio.tv.ui.screens.home.ClassicFocusGradientBackdrop
 import com.nuvio.tv.ui.screens.home.ClassicHomeContent
 import com.nuvio.tv.ui.screens.home.toClassicFocusArtwork
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
-import com.nuvio.tv.ui.screens.home.GridHomeContent
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import com.nuvio.tv.ui.screens.home.HomeScreenFocusState
 import com.nuvio.tv.ui.screens.home.key
@@ -135,8 +127,6 @@ fun FolderDetailScreen(
         { item -> uiState.movieWatchedStatus[com.nuvio.tv.ui.screens.home.homeItemStatusKey(item.id, item.apiType)] == true }
     }
 
-    val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
-
     if (uiState.viewMode == FolderViewMode.FOLLOW_LAYOUT) {
         FollowLayoutContent(
             uiState = uiState,
@@ -156,8 +146,7 @@ fun FolderDetailScreen(
                     verticalScrollOffset = verticalOffset,
                     focusedItemKey = focusedItemKey
                 )
-            },
-            scrollToTopTrigger = scrollToTopTrigger
+            }
         )
     } else {
         Column(
@@ -256,8 +245,7 @@ private fun TabbedGridContent(
     onNavigateToDetail: (String, String, String) -> Unit,
     onSaveFocusState: (Int, Int, String?) -> Unit,
     onLoadMore: () -> Unit = {},
-    isItemWatched: (MetaPreview) -> Boolean = { false },
-    onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> }
+    isItemWatched: (MetaPreview) -> Boolean = { false }
 ) {
     val tabFocusRequesters = remember(uiState.tabs.size) { uiState.tabs.indices.map { FocusRequester() } }
     var gridHasFocus by remember { mutableStateOf(false) }
@@ -513,7 +501,6 @@ private fun TabbedGridContent(
                         },
                         onLongPress = {
                             lastFocusedItemKey = itemKey
-                            onItemLongPress(item, currentTab.catalogRow.addonBaseUrl)
                         }
                     )
                 }
@@ -587,7 +574,6 @@ private fun RowsContent(
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     isItemWatched: (MetaPreview) -> Boolean = { false },
     onItemFocus: (MetaPreview) -> Unit = {},
-    onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     focusedPosterBackdropExpandEnabled: Boolean = false,
     focusedPosterBackdropExpandDelaySeconds: Int = 3
@@ -831,7 +817,6 @@ private fun RowsContent(
                         CatalogRowSection(
                             catalogRow = catalogRow,
                             onItemClick = onNavigateToDetail,
-                            onItemLongPress = onItemLongPress,
                             posterCardStyle = posterCardStyle,
                             focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,
                             focusedPosterBackdropExpandDelaySeconds = focusedPosterBackdropExpandDelaySeconds,
@@ -883,11 +868,7 @@ private fun FollowLayoutContent(
     onSelectTab: (Int) -> Unit = {},
     onLoadMoreForSelectedTab: () -> Unit = {},
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
-    onSaveTabFocusState: (Int, Int, String?) -> Unit = { _, _, _ -> },
-    onItemFocus: (MetaPreview) -> Unit = {},
-    onPreloadAdjacentItem: (MetaPreview) -> Unit = {},
-    onCatalogItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
-    scrollToTopTrigger: Int = 0
+    onSaveTabFocusState: (Int, Int, String?) -> Unit = { _, _, _ -> }
 ) {
     val homeState = uiState.followLayoutHomeState
 
@@ -937,7 +918,6 @@ private fun FollowLayoutContent(
                     if (classicFocusGradientEnabled) {
                         focusedArtwork = item.toClassicFocusArtwork(focusedPosterBackdropExpandEnabled)
                     }
-                    onItemFocus(item)
                 }
             }
 
@@ -955,7 +935,6 @@ private fun FollowLayoutContent(
                     onSaveFocusState = onSaveFocusState,
                     isItemWatched = isItemWatched,
                     onItemFocus = handleItemFocus,
-                    onItemLongPress = onCatalogItemLongPress,
                     posterCardStyle = classicPosterCardStyle,
                     focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,
                     focusedPosterBackdropExpandDelaySeconds = homeState.focusedPosterBackdropExpandDelaySeconds
@@ -972,8 +951,7 @@ private fun FollowLayoutContent(
                     onNavigateToDetail = onNavigateToDetail,
                     isItemWatched = isItemWatched,
                     onLoadMore = onLoadMoreForSelectedTab,
-                    onSaveFocusState = onSaveTabFocusState,
-                    onItemLongPress = onCatalogItemLongPress
+                    onSaveFocusState = onSaveTabFocusState
                 )
             }
         }
@@ -986,13 +964,9 @@ private fun FollowLayoutContent(
             onLoadMoreCatalog = onLoadMoreCatalog,
             onRemoveContinueWatching = noOpRemoveCw,
             isCatalogItemWatched = isItemWatched,
-            onCatalogItemLongPress = onCatalogItemLongPress,
             onNavigateToFolderDetail = noOpFolderDetail,
-            onItemFocus = onItemFocus,
             detailStatusFor = { null },
-            onPreloadAdjacentItem = onPreloadAdjacentItem,
             onSaveFocusState = onSaveFocusState,
-            scrollToTopTrigger = scrollToTopTrigger,
             blockLeftOnFirstExpandedItem = true
         )
     }

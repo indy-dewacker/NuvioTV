@@ -1081,18 +1081,13 @@
     <string name="collections_import_failed_fetch_http">Pridobivanje ni uspelo: HTTP %1$d</string>
     <string name="collections_import_failed_fetch_url">Pridobivanje URL-ja ni uspelo: %1$s</string>
 
-    <string name="collections_import_paste_json_required">Prilepite JSON zbirk za uvoz</string>
     <string name="collections_import_no_data">Ni podatkov za uvoz</string>
     <string name="collections_import_invalid_or_empty">Neveljaven format ali prazne zbirke</string>
     <string name="collections_import_file_not_found_downloads">Datoteka ni najdena v prenosih.\nNajprej izvozite zbirke, da jo ustvarite.</string>
     <string name="collections_import_failed_read_file">Branje datoteke ni uspelo: %1$s</string>
     <string name="collections_cancel">Prekliči</string>
-    <string name="collections_mode_paste">Prilepi JSON</string>
     <string name="collections_mode_file">Iz datoteke</string>
     <string name="collections_mode_url">Iz URL-ja</string>
-    <string name="collections_paste_clipboard">Prilepi iz odložišča</string>
-    <string name="collections_validate">Preveri veljavnost</string>
-    <string name="collections_paste_hint">Sem prilepite JSON zbirk…</string>
     <string name="collections_file_description">Prebere nuvio-collections.json iz mape Prenosi (Downloads).</string>
     <string name="collections_load_file">Naloži datoteko</string>
     <string name="collections_file_loaded">Datoteka naložena (%1$d znakov)</string>

@@ -1151,12 +1151,8 @@
     <string name="collections_import_header">Importuj kolekcje</string>
     <string name="collections_import_description">Importuj kolekcje z JSON. Katalogi z niezainstalowanych dodatków pokażą ostrzeżenie.</string>
     <string name="collections_cancel">Anuluj</string>
-    <string name="collections_mode_paste">Wklej JSON</string>
     <string name="collections_mode_file">Z pliku</string>
     <string name="collections_mode_url">Z adresu URL</string>
-    <string name="collections_paste_clipboard">Wklej ze schowka</string>
-    <string name="collections_validate">Sprawdź</string>
-    <string name="collections_paste_hint">Wklej JSON kolekcji tutaj…</string>
     <string name="collections_file_description">Odczytuje nuvio-collections.json z folderu Pobrane.</string>
     <string name="collections_load_file">Wczytaj plik</string>
     <string name="collections_file_loaded">Plik wczytany (%1$d znaków)</string>
@@ -1385,7 +1381,6 @@
     <string name="collections_import_file_not_found_downloads">Nie znaleziono pliku w Pobrane.\nNajpierw wyeksportuj kolekcje, aby go utworzyć.</string>
     <string name="collections_import_invalid_or_empty">Nieprawidłowy format lub puste kolekcje</string>
     <string name="collections_import_no_data">Brak danych do importu</string>
-    <string name="collections_import_paste_json_required">Wklej JSON kolekcji, aby zaimportować</string>
     <string name="collections_import_url_placeholder">https://example.com/collections.json</string>
     <string name="error_unknown">Nieznany błąd</string>
     <string name="experience_mode_confirm_advanced_subtitle">Pokaże pełny panel ustawień, w tym zaawansowaną konfigurację, katalogi, kolekcje i opcje dostrajania.</string>

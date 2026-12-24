@@ -11,7 +11,6 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,15 +22,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Reorder
@@ -43,27 +37,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -81,7 +65,6 @@ import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.TextStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -193,9 +176,6 @@ fun CollectionManagementScreen(
         ImportContent(
             importText = uiState.importText,
             importError = uiState.importError,
-            onTextChange = { viewModel.updateImportText(it) },
-            onImport = { viewModel.importCollections() },
-            onPaste = {},
             onBack = { viewModel.hideImportDialog() },
             importMode = uiState.importMode,
             onModeChange = { viewModel.setImportMode(it) },
@@ -204,7 +184,6 @@ fun CollectionManagementScreen(
             onFetchUrl = { viewModel.fetchUrl() },
             validationResult = uiState.validationResult,
             isLoadingImport = uiState.isLoadingImport,
-            onValidate = { viewModel.validateCurrentText() },
             onPickFile = {
                 scope.launch {
                     viewModel.loadFromFile(context)
@@ -438,9 +417,6 @@ fun CollectionManagementScreen(
 internal fun ImportContent(
     importText: String,
     importError: String?,
-    onTextChange: (String) -> Unit,
-    onImport: () -> Unit,
-    onPaste: () -> Unit,
     onBack: () -> Unit,
     importMode: ImportMode,
     onModeChange: (ImportMode) -> Unit,
@@ -449,7 +425,6 @@ internal fun ImportContent(
     onFetchUrl: () -> Unit,
     validationResult: ValidationResult?,
     isLoadingImport: Boolean,
-    onValidate: () -> Unit,
     onPickFile: () -> Unit,
     onConfirmImport: () -> Unit
 ) {
@@ -507,9 +482,8 @@ internal fun ImportContent(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 modifier = Modifier.focusEntryTarget(modeFocusRequesters[importMode] ?: fileTabFocusRequester)
             ) {
-                ImportMode.entries.filter { it != ImportMode.PASTE }.forEach { mode ->
+                ImportMode.entries.forEach { mode ->
                     val label = when (mode) {
-                        ImportMode.PASTE -> stringResource(R.string.collections_mode_paste)
                         ImportMode.FILE -> stringResource(R.string.collections_mode_file)
                         ImportMode.URL -> stringResource(R.string.collections_mode_url)
                     }
@@ -554,56 +528,6 @@ internal fun ImportContent(
 
             item {
                 when (importMode) {
-                    ImportMode.PASTE -> {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-                            modifier = Modifier.trapHorizontalFocus()
-                        ) {
-                            NuvioButton(onClick = onPaste) { Text(stringResource(R.string.collections_paste_clipboard)) }
-                            if (importText.isNotBlank()) {
-                                NuvioButton(onClick = onValidate) { Text(stringResource(R.string.collections_validate)) }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-
-                        Surface(
-                            shape = RoundedCornerShape(NuvioTheme.radii.md),
-                            colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundElevated),
-                            border = Border(
-                                border = BorderStroke(NuvioTheme.spacing.hairline, if (importError != null) NuvioTheme.colors.Error else NuvioTheme.colors.Border),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(200.dp)
-                        ) {
-                            Box(modifier = Modifier.padding(NuvioTheme.spacing.md)) {
-                                BasicTextField(
-                                    value = importText,
-                                    onValueChange = onTextChange,
-                                    modifier = Modifier.fillMaxSize(),
-                                    textStyle = MaterialTheme.typography.bodySmall.copy(
-                                        color = NuvioTheme.colors.TextPrimary,
-                                            textDirection = TextDirection.Content
-                                    ),
-                                    cursorBrush = SolidColor(NuvioTheme.colors.Primary),
-                                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                                    decorationBox = { innerTextField ->
-                                        if (importText.isEmpty()) {
-                                            Text(
-                                                text = stringResource(R.string.collections_paste_hint),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = NuvioTheme.colors.TextTertiary
-                                            )
-                                        }
-                                        innerTextField()
-                                    }
-                                )
-                            }
-                        }
-                    }
-
                     ImportMode.FILE -> {
                         Text(
                             text = stringResource(R.string.collections_file_description),
