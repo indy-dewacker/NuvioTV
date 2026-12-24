@@ -20,8 +20,6 @@ class RemovedLibraryStringsTest {
 
         assertEquals(
             listOf(
-                "library_filter_type" to 38,
-                "library_filter_sort" to 38,
                 "library_filter_watched" to 29,
                 "library_watched_filter_unwatched" to 29
             ),
@@ -54,8 +52,6 @@ class RemovedLibraryStringsTest {
     private companion object {
         val STRING = Regex("""<string\s+name="([^"]+)"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
         val SHARED_LABELS = listOf(
-            "library_filter_type",
-            "library_filter_sort",
             "library_filter_watched",
             "library_watched_filter_unwatched"
         )
