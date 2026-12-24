@@ -68,12 +68,10 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingRatingState
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
-import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.isSeriesWithWatchableEpisodes
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
@@ -119,7 +117,6 @@ typealias BookmarkPicker = @Composable (
 @Composable
 fun HeroContentSection(
     meta: Meta,
-    nextEpisode: Video?,
     nextToWatch: NextToWatch?,
     onPlayClick: () -> Unit,
     isPlayEnabled: Boolean = true,
@@ -540,54 +537,11 @@ internal fun PlayButton(
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
-private fun ActionIconButtonPainter(
-    painter: Painter,
-    contentDescription: String,
-    onClick: () -> Unit,
-    onFocused: () -> Unit = {},
-    enabled: Boolean = true
-) {
-    IconButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier
-            .size(NuvioTheme.spacing.xxxl)
-            .onFocusChanged { state ->
-                if (state.isFocused) onFocused()
-            }
-            .focusProperties { up = FocusRequester.Cancel },
-        colors = IconButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary,
-            contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
-        ),
-        border = IconButtonDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = CircleShape
-            )
-        ),
-        shape = IconButtonDefaults.shape(
-            shape = CircleShape
-        )
-    ) {
-        Icon(
-            painter = painter,
-            contentDescription = contentDescription,
-            modifier = Modifier.size(22.dp)
-        )
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
-@Composable
 private fun ActionIconButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     painter: Painter? = null,
     contentDescription: String,
     onClick: () -> Unit,
-    onLongPress: (() -> Unit)? = null,
     enabled: Boolean = true,
     selected: Boolean = false,
     // When true this icon button is a state toggle (watched/unwatched) and announces itself as
@@ -598,55 +552,14 @@ private fun ActionIconButton(
     onFocused: () -> Unit = {},
     focusRequester: FocusRequester? = null
 ) {
-    var longPressTriggered by remember { mutableStateOf(false) }
-    val longPressKeyTracker = rememberLongPressKeyTracker()
-
     IconButton(
-        onClick = {
-            if (longPressTriggered) {
-                longPressTriggered = false
-            } else {
-                onClick()
-            }
-        },
+        onClick = onClick,
         enabled = enabled,
         modifier = Modifier
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .size(NuvioTheme.spacing.xxxl)
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
-            }
-            .onPreviewKeyEvent { event ->
-                val native = event.nativeKeyEvent
-                if (native.action == AndroidKeyEvent.ACTION_DOWN && native.repeatCount == 0 && isSelectKey(native.keyCode)) {
-                    longPressTriggered = false
-                }
-                if (onLongPress != null && native.action == AndroidKeyEvent.ACTION_DOWN) {
-                    if (native.keyCode == AndroidKeyEvent.KEYCODE_MENU) {
-                        longPressTriggered = true
-                        if (native.repeatCount == 0) onLongPress()
-                        return@onPreviewKeyEvent true
-                    }
-                }
-                if (onLongPress != null &&
-                    longPressKeyTracker.handle(native, ::isSelectKey) {
-                        longPressTriggered = true
-                        onLongPress()
-                    }
-                ) {
-                    if (native.action == AndroidKeyEvent.ACTION_UP) {
-                        longPressTriggered = false
-                    }
-                    return@onPreviewKeyEvent true
-                }
-
-                if (native.action == AndroidKeyEvent.ACTION_UP && longPressTriggered) {
-                    if (isSelectOrMenuKey(native.keyCode)) {
-                        longPressTriggered = false
-                        return@onPreviewKeyEvent true
-                    }
-                }
-                false
             }
             .focusProperties { up = FocusRequester.Cancel }
             .semantics {
@@ -766,7 +679,6 @@ private fun MetaInfoRow(
     val isSeries = meta.type == ContentType.SERIES || meta.type == ContentType.TV
     val status = remember(meta.status, meta.released, meta.releaseInfo) { meta.displayStatus() }
     val statusBadge = rememberHeroStatusBadgeText(status, isSeries)
-    Log.d("HeroBadge", "name=${meta.name} ageRating=${meta.ageRating} status=${meta.status} ageRatingBadge=$ageRatingBadge statusBadge=$statusBadge")
     val secondaryItems = remember(runtimeText, meta.country, meta.language) {
         buildList<String> {
             runtimeText?.takeIf { it.isNotBlank() }?.let { add(it) }

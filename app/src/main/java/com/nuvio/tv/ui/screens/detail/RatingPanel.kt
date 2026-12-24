@@ -57,8 +57,7 @@ internal fun RatingDialog(
     media: TrackingMediaReference,
     title: String,
     state: TrackingRatingState,
-    onDismiss: () -> Unit,
-    subtitle: String? = null
+    onDismiss: () -> Unit
 ) {
     NuvioDialog(
         onDismiss = onDismiss,
@@ -85,15 +84,6 @@ internal fun RatingDialog(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            subtitle?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
             Spacer(modifier = Modifier.height(20.dp))
             RatingPanel(
                 media = media,

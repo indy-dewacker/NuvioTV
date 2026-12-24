@@ -251,13 +251,6 @@ internal object StreamBadgeMatcher {
         return null
     }
 
-    fun matchedNames(stream: Stream, rules: StreamBadgeRules): List<String> =
-        matchedNames(stream, compile(rules))
-
-    fun matchedNames(stream: Stream, filters: List<CompiledStreamBadgeFilter>): List<String> {
-        return matchedBadges(stream, filters).map { it.name }
-    }
-
     fun matchedBadges(stream: Stream, filters: List<CompiledStreamBadgeFilter>): List<StreamBadge> {
         if (filters.isEmpty()) return emptyList()
         return matchedBadges(badgeMatchCandidates(stream), filters)

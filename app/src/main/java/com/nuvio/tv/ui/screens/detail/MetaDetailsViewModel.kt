@@ -178,12 +178,9 @@ class MetaDetailsViewModel @Inject constructor(
     fun onEvent(event: MetaDetailsEvent) {
         when (event) {
             is MetaDetailsEvent.OnSeasonSelected -> selectSeason(event.season)
-            is MetaDetailsEvent.OnEpisodeClick -> { /* Navigate to stream */ }
-            MetaDetailsEvent.OnPlayClick -> { /* Start playback */ }
             is MetaDetailsEvent.OnBookmarkStatusPicked -> pickBookmarkStatus(event.status)
             MetaDetailsEvent.OnBookmarkRemoved -> aniListBookmark.remove(_effectiveContentId.value)
             MetaDetailsEvent.OnRetry -> loadMeta()
-            MetaDetailsEvent.OnBackPress -> { /* Handle in screen */ }
             MetaDetailsEvent.OnToggleMovieWatched -> toggleMovieWatched()
             is MetaDetailsEvent.OnToggleEpisodeWatched -> toggleEpisodeWatched(event.video)
             MetaDetailsEvent.OnAniListUnmarkConfirmed -> confirmAniListUnmark()
@@ -704,32 +701,6 @@ class MetaDetailsViewModel @Inject constructor(
             val nextToWatch = computeNextToWatch(meta, progressMap, watchedEpisodes)
             updateNextToWatch(nextToWatch)
         }
-    }
-
-    /**
-     * The last completed canonical mark, by time, or null when there is none.
-     *
-     * A mark inside the run and a mark past it both carry the time of the viewing, so the newest mark
-     * is what tells the run where the user is now. The local watched items cover batch marks that
-     * have not reached the progress map yet, and the progress map covers playback marks.
-     */
-    private suspend fun latestCompletedCanonicalMark(
-        progressMap: Map<Pair<Int, Int>, WatchProgress>,
-    ): Triple<Int, Int, Long>? {
-        val marks = buildMap<Pair<Int, Int>, Long> {
-            watchedItemsPreferences.getWatchedEpisodesWithTimestamps(_effectiveContentId.value)
-                .first()
-                .forEach { (position, watchedAt) -> put(position, watchedAt) }
-            progressMap.values.forEach { progress ->
-                val season = progress.season ?: return@forEach
-                val episode = progress.episode ?: return@forEach
-                if (!progress.isCompleted()) return@forEach
-                val position = season to episode
-                put(position, maxOf(get(position) ?: 0L, progress.lastWatched))
-            }
-        }
-        val latest = marks.maxByOrNull { (_, watchedAt) -> watchedAt } ?: return null
-        return Triple(latest.key.first, latest.key.second, latest.value)
     }
 
     private suspend fun computeNextToWatch(
@@ -1516,11 +1487,6 @@ class MetaDetailsViewModel @Inject constructor(
                 state.copy(userMessage = null, userMessageIsError = false)
             }
         }
-    }
-
-    fun getNextEpisodeInfo(): String? {
-        val nextToWatch = _uiState.value.nextToWatch
-        return nextToWatch?.displayText
     }
 
     override fun onCleared() {
