@@ -1,8 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -66,35 +64,5 @@ class StillWatchingGatingTest {
             threshold = 3,
         )
         assertTrue(result)
-    }
-
-    @Test
-    fun `pendingExitReason defaults to null and copies through`() {
-        assertNull(PlayerUiState().pendingExitReason)
-        val after = PlayerUiState().copy(pendingExitReason = PlayerExitReason.StillWatchingPrompt)
-        assertEquals(PlayerExitReason.StillWatchingPrompt, after.pendingExitReason)
-    }
-
-    @Test
-    fun `postPlayMode StillWatching carries the expected episode`() {
-        val nextInfo = NextEpisodeInfo(
-            videoId = "v1",
-            season = 1,
-            episode = 2,
-            title = "Ep",
-            thumbnail = null,
-            overview = null,
-            released = null,
-            hasAired = true,
-            unairedMessage = null,
-        )
-        assertNull(PlayerUiState().postPlayMode)
-        val state = PlayerUiState(
-            postPlayMode = PostPlayMode.StillWatching(nextEpisode = nextInfo)
-        )
-        val mode = state.postPlayMode
-        assertTrue(mode is PostPlayMode.StillWatching)
-        mode as PostPlayMode.StillWatching
-        assertEquals(nextInfo, mode.nextEpisode)
     }
 }

@@ -259,8 +259,6 @@ class SubtitleCharsetDetectorTest {
 
     @Test
     fun decodesVietnameseWindows1258WithLanguageHint() {
-        val viText = "Xin chào bạn! Tôi là người Việt Nam."
-        val win1258Charset = Charset.forName("windows-1258")
         val rawBytes = byteArrayOf(
             0x58, 0x69, 0x6e, 0x20, 0x63, 0x68, 0xe0.toByte(), 0x6f, 0x21, 0x20,
             0x54, 0xf4.toByte(), 0x69, 0x20, 0x79, 0xea.toByte(), 0x75, 0x20,
