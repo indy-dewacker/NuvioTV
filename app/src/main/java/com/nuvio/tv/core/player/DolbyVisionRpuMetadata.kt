@@ -90,6 +90,8 @@ internal class DolbyVisionRpuAccumulator {
     }
 
     private companion object {
+        // Sample up to 3 leading frames when Profile 7 initially looks like MEL so
+        // FEL titles with a minimal/black leading frame still upgrade to FEL.
         const val MEL_CONFIRM_SAMPLE_LIMIT = 3
     }
 }

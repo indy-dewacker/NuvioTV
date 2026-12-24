@@ -546,7 +546,5 @@ internal class DolbyVisionMatroskaTransformer(
         const val NAL_TYPE_UNSPEC63 = 63
         const val DV5_DETECTION_SAMPLE_LIMIT = 15
         const val RPU_INSPECT_SAMPLE_LIMIT = 5
-        // Sample up to 3 leading frames when Profile 7 initially looks like MEL so
-        // FEL titles with a minimal/black leading frame still upgrade to FEL.
     }
 }
