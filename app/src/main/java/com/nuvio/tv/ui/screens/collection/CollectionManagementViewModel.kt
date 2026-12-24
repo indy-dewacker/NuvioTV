@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-enum class ImportMode { PASTE, FILE, URL }
+enum class ImportMode { FILE, URL }
 
 data class CollectionManagementUiState(
     val collections: List<Collection> = emptyList(),
@@ -30,7 +30,6 @@ data class CollectionManagementUiState(
     val showImportDialog: Boolean = false,
     val importText: String = "",
     val importError: String? = null,
-    val exportedJson: String? = null,
     val importMode: ImportMode = ImportMode.FILE,
     val importUrl: String = "",
     val validationResult: ValidationResult? = null,
@@ -188,16 +187,6 @@ class CollectionManagementViewModel @Inject constructor(
         return ordered
     }
 
-    fun exportCollections(): String {
-        val json = collectionsDataStore.exportToJson(_uiState.value.collections)
-        _uiState.update { it.copy(exportedJson = json) }
-        return json
-    }
-
-    fun clearExported() {
-        _uiState.update { it.copy(exportedJson = null) }
-    }
-
     fun showImportDialog() {
         _uiState.update {
             it.copy(
@@ -215,37 +204,6 @@ class CollectionManagementViewModel @Inject constructor(
                 importMode = ImportMode.FILE, importUrl = "",
                 validationResult = null, validatedJson = null, isLoadingImport = false
             )
-        }
-    }
-
-    fun updateImportText(text: String) {
-        _uiState.update { it.copy(importText = text, importError = null) }
-    }
-
-    fun importCollections() {
-        val json = _uiState.value.importText.trim()
-        if (json.isBlank()) {
-            _uiState.update { it.copy(importError = context.getString(R.string.collections_import_paste_json_required)) }
-            return
-        }
-        val imported = collectionsDataStore.importFromJson(json)
-        if (imported.isEmpty()) {
-            _uiState.update { it.copy(importError = context.getString(R.string.collections_import_invalid_or_empty)) }
-            return
-        }
-        viewModelScope.launch {
-            val current = _uiState.value.collections.toMutableList()
-            val existingIds = current.map { it.id }.toSet()
-            for (collection in imported) {
-                if (collection.id in existingIds) {
-                    val index = current.indexOfFirst { it.id == collection.id }
-                    if (index >= 0) current[index] = collection
-                } else {
-                    current.add(collection)
-                }
-            }
-            collectionsDataStore.setCollections(current)
-            _uiState.update { it.copy(showImportDialog = false, importText = "", importError = null) }
         }
     }
 
@@ -270,15 +228,6 @@ class CollectionManagementViewModel @Inject constructor(
                 it.copy(validationResult = null, validatedJson = null, importError = result.error)
             }
         }
-    }
-
-    fun validateCurrentText() {
-        validateJson(_uiState.value.importText.trim())
-    }
-
-    fun handleFileContent(content: String) {
-        _uiState.update { it.copy(importText = content) }
-        validateJson(content)
     }
 
     fun fetchUrl() {

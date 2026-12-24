@@ -487,26 +487,6 @@ class CollectionEditorViewModel @Inject constructor(
         _uiState.update { it.copy(showAllTab = show) }
     }
 
-    fun addCatalogSource(catalog: AvailableCatalog) {
-        _uiState.update { state ->
-            val folder = state.editingFolder ?: return@update state
-            val defaultGenre = resolveGenreSelection(catalog, requestedGenre = null)
-            val source = AddonCatalogCollectionSource(
-                addonId = catalog.addonId,
-                type = catalog.type,
-                catalogId = catalog.catalogId,
-                genre = defaultGenre
-            )
-            if (folder.sources.any { it is AddonCatalogCollectionSource && it.addonId == source.addonId && catalogTypesMatch(it.type, source.type) && it.catalogId == source.catalogId }) {
-                return@update state
-            }
-            state.copy(
-                editingFolder = folder.copy(sources = folder.sources + source),
-                genrePickerSourceIndex = null
-            )
-        }
-    }
-
     fun removeCatalogSource(index: Int) {
         _uiState.update { state ->
             val folder = state.editingFolder ?: return@update state

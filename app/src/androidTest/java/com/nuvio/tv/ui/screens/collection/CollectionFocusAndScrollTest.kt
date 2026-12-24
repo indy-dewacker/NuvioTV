@@ -245,46 +245,6 @@ class CollectionFocusAndScrollTest {
     }
 
     @Test
-    fun genrePicker_focusesSelectedGenreDeepInList() {
-        val genres = (0 until 30).map { "Genre $it" }
-
-        composeRule.setContent {
-            NuvioTheme {
-                GenrePickerContent(
-                    title = "Movies",
-                    selectedGenre = "Genre 22",
-                    genreOptions = genres,
-                    allowAll = true,
-                    onSelect = {},
-                    onBack = {}
-                )
-            }
-        }
-
-        composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription("Genre 22").assertIsFocused()
-    }
-
-    @Test
-    fun emojiPicker_focusesSelectedEmojiInDeepCategory() {
-        val targetEmoji = "🇹🇷"
-        val description = context.getString(R.string.cd_emoji_option, targetEmoji)
-
-        composeRule.setContent {
-            NuvioTheme {
-                EmojiPickerContent(
-                    selectedEmoji = targetEmoji,
-                    onSelect = {},
-                    onBack = {}
-                )
-            }
-        }
-
-        composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription(description).assertIsFocused()
-    }
-
-    @Test
     fun unsavedChangesDialog_focusesSaveWithoutYankingFocusBackAfterUserNavigates() {
         composeRule.setContent {
             NuvioTheme {
@@ -321,9 +281,6 @@ class CollectionFocusAndScrollTest {
                 ImportContent(
                     importText = "",
                     importError = null,
-                    onTextChange = {},
-                    onImport = {},
-                    onPaste = {},
                     onBack = {},
                     importMode = mode,
                     onModeChange = { mode = it },
@@ -332,7 +289,6 @@ class CollectionFocusAndScrollTest {
                     onFetchUrl = {},
                     validationResult = null,
                     isLoadingImport = false,
-                    onValidate = {},
                     onPickFile = {},
                     onConfirmImport = {}
                 )

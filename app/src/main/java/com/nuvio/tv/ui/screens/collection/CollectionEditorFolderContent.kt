@@ -20,14 +20,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,28 +39,19 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -78,18 +64,14 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.catalogTypesMatch
 import com.nuvio.tv.domain.model.collectionCatalogKey
-import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.CollectionSource
-import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.TextStyle
 
 @OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
@@ -107,7 +89,6 @@ fun FolderEditorContent(
     val imageCoverFocusRequester = remember(folder.id) { FocusRequester() }
     val addCatalogFocusRequester = remember(folder.id) { FocusRequester() }
     val sourceGenreFocusRequesters = remember(folder.id) { mutableMapOf<String, FocusRequester>() }
-    val sourceEditFocusRequesters = remember(folder.id) { mutableMapOf<String, FocusRequester>() }
     val sourceRemoveFocusRequesters = remember(folder.id) { mutableMapOf<String, FocusRequester>() }
     var pendingFocusTarget by remember(folder.id) {
         mutableStateOf<FolderFocusTarget?>(FolderFocusTarget.Title)
@@ -118,7 +99,6 @@ fun FolderEditorContent(
     LaunchedEffect(sourceKeys) {
         val validKeys = sourceKeys.toSet()
         sourceGenreFocusRequesters.keys.retainAll(validKeys)
-        sourceEditFocusRequesters.keys.retainAll(validKeys)
         sourceRemoveFocusRequesters.keys.retainAll(validKeys)
     }
 
@@ -139,7 +119,6 @@ fun FolderEditorContent(
 
     val ensureComposedSourceKey = when (val target = pendingFocusTarget) {
         is FolderFocusTarget.SourceGenre -> sourceKeys.getOrNull(target.sourceIndex)
-        is FolderFocusTarget.SourceEdit -> sourceKeys.getOrNull(target.sourceIndex)
         is FolderFocusTarget.SourceRemove -> sourceKeys.takeIf { it.isNotEmpty() }
             ?.let { it[target.sourceIndex.coerceIn(0, it.lastIndex)] }
         else -> null
@@ -155,11 +134,6 @@ fun FolderEditorContent(
             is FolderFocusTarget.SourceGenre -> {
                 sourceKeys.getOrNull(target.sourceIndex)
                     ?.let { sourceGenreFocusRequesters.getOrPut(it) { FocusRequester() } }
-                    ?: addCatalogFocusRequester
-            }
-            is FolderFocusTarget.SourceEdit -> {
-                sourceKeys.getOrNull(target.sourceIndex)
-                    ?.let { sourceEditFocusRequesters.getOrPut(it) { FocusRequester() } }
                     ?: addCatalogFocusRequester
             }
             is FolderFocusTarget.SourceRemove -> {
@@ -1000,7 +974,6 @@ private sealed interface FolderFocusTarget {
     data object EmojiCover : FolderFocusTarget
     data object AddCatalog : FolderFocusTarget
     data class SourceGenre(val sourceIndex: Int) : FolderFocusTarget
-    data class SourceEdit(val sourceIndex: Int) : FolderFocusTarget
     data class SourceRemove(val sourceIndex: Int) : FolderFocusTarget
 }
 

@@ -36,9 +36,6 @@ import com.nuvio.tv.ui.screens.home.homeItemStatusKey
 import com.nuvio.tv.domain.repository.CatalogRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -115,11 +112,7 @@ class FolderDetailViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(FolderDetailUiState())
     val uiState: StateFlow<FolderDetailUiState> = _uiState.asStateFlow()
 
-    private var movieWatchedJob: Job? = null
     private val modernCarouselRowBuildCache = ModernCarouselRowBuildCache()
-
-    private val _scrollToTopTrigger = MutableStateFlow(0)
-    val scrollToTopTrigger: StateFlow<Int> = _scrollToTopTrigger.asStateFlow()
 
     private val _rowsFocusState = MutableStateFlow(com.nuvio.tv.ui.screens.home.HomeScreenFocusState())
     val rowsFocusState: StateFlow<com.nuvio.tv.ui.screens.home.HomeScreenFocusState> = _rowsFocusState.asStateFlow()
@@ -136,7 +129,7 @@ class FolderDetailViewModel @Inject constructor(
     }
 
     private fun observeWatchedStatusCombined() {
-        movieWatchedJob = viewModelScope.launch {
+        viewModelScope.launch {
             combine(
                 watchProgressRepository.observeWatchedMovieIds(),
                 watchedSeriesStateHolder.fullyWatchedSeriesIds,
@@ -801,22 +794,6 @@ class FolderDetailViewModel @Inject constructor(
         }
     }
 
-    fun saveFollowLayoutGridFocusState(
-        verticalScrollIndex: Int,
-        verticalScrollOffset: Int,
-        focusedItemKey: String?
-    ) {
-        val nextState = com.nuvio.tv.ui.screens.home.HomeScreenFocusState(
-            verticalScrollIndex = verticalScrollIndex,
-            verticalScrollOffset = verticalScrollOffset,
-            focusedItemKey = focusedItemKey,
-            hasSavedFocus = true
-        )
-        if (_followLayoutFocusState.value != nextState) {
-            _followLayoutFocusState.value = nextState
-        }
-    }
-
     private fun buildAddonTabLabels(source: AddonCatalogCollectionSource, catalogName: String?): Pair<String, String> {
         val typeLabel = when (source.type.lowercase()) {
             "movie" -> appContext.getString(R.string.type_movies)
@@ -836,10 +813,6 @@ class FolderDetailViewModel @Inject constructor(
     private fun buildCatalogExtraArgs(source: AddonCatalogCollectionSource): Map<String, String> {
         val genre = source.genre?.takeIf { it.isNotBlank() && !it.equals("None", ignoreCase = true) } ?: return emptyMap()
         return mapOf("genre" to genre)
-    }
-
-    fun scrollToTop() {
-        _scrollToTopTrigger.value++
     }
 }
 
