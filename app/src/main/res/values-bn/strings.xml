@@ -866,8 +866,6 @@
     <string name="profile_confirm">নিশ্চিত করুন</string>
     <string name="profile_delete">মুছুন</string>
     <string name="profile_addons">অ্যাডন</string>
-    <string name="profile_editor_tab_avatar">অ্যাভাটার</string>
-    <string name="profile_editor_tab_background">ব্যাকগ্রাউন্ড</string>
     <string name="profile_avatar_none_selected">কোনো অ্যাভাটার নির্বাচন করা হয়নি</string>
     <string name="profile_add_new">প্রোফাইল যোগ করুন</string>
     <string name="profile_cancel">বাতিল</string>
@@ -1247,8 +1245,6 @@
     <string name="nav_discover">ডিসকভার</string>
     <string name="nav_search">সার্চ</string>
     <string name="nav_addons">অ্যাডনসমূহ</string>
-    <string name="nav_movies">সিনেমা</string>
-    <string name="nav_series">সিরিজ</string>
     <string name="nav_settings">সেটিংস</string>
     <string name="action_select">নির্বাচন করুন</string>
     <string name="cd_expand_sidebar">সাইডবার সম্প্রসারিত করুন</string>

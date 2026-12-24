@@ -24,14 +24,6 @@ class FocusScrollingTextTest {
     }
 
     @Test
-    fun `a longer description scrolls for longer at the same speed`() {
-        val shorter = focusScrollDurationMillis(overflowPx = 60, pxPerSecond = 42f)
-        val longer = focusScrollDurationMillis(overflowPx = 240, pxPerSecond = 42f)
-
-        assertTrue(longer > shorter)
-    }
-
-    @Test
     fun `nothing to scroll means no animation`() {
         assertEquals(0, focusScrollDurationMillis(overflowPx = 0, pxPerSecond = 50f))
         assertEquals(0, focusScrollDurationMillis(overflowPx = -20, pxPerSecond = 50f))

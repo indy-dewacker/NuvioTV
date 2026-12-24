@@ -1395,8 +1395,6 @@
     <string name="experience_mode_switch_to_essential">Przełącz na Podstawowy</string>
     <string name="experience_mode_switch_to_essential_subtitle">Ukryj zaawansowane opcje bez zmiany zapisanych wartości.</string>
     <string name="folder_detail_not_found">Nie znaleziono folderu</string>
-    <string name="nav_movies">Filmy</string>
-    <string name="nav_series">Seriale</string>
     <string name="playback_auto_skip_segments">Automatyczne pomijanie</string>
     <string name="playback_auto_skip_segments_sub">Wybierz, które segmenty mają być pomijane automatycznie.</string>
     <string name="player_switch_to_mpv">Przełącz na odtwarzacz MPV</string>
@@ -1998,8 +1996,6 @@
     <string name="addon_delete_yes">Tak</string>
 
 
-    <string name="profile_editor_tab_avatar">Awatar</string>
-    <string name="profile_editor_tab_background">Tło</string>
 
     <!-- Post-play recommendations -->
     <string name="autoplay_post_play_recommendations">Rekomendacje po odtwarzaniu</string>

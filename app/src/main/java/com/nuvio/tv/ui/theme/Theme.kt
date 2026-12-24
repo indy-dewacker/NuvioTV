@@ -38,8 +38,6 @@ val LocalNuvioExtendedColors = staticCompositionLocalOf {
     )
 }
 
-val LocalNuvioTextStyles = staticCompositionLocalOf { NuvioTextStyles }
-
 val LocalAppTheme = staticCompositionLocalOf { AppTheme.WHITE }
 
 val LocalThemePalette = staticCompositionLocalOf { ThemeColors.White }
@@ -70,7 +68,6 @@ fun NuvioTheme(
         amoledSurfacesMode = amoledSurfacesMode
     )
     val typography = buildNuvioTypography(getFontFamily(appFont))
-    val textStyles = buildNuvioTextStyles(typography)
 
     val materialColorScheme = darkColorScheme(
         primary = colorScheme.Primary,
@@ -99,7 +96,6 @@ fun NuvioTheme(
     CompositionLocalProvider(
         LocalNuvioColors provides colorScheme,
         LocalNuvioExtendedColors provides extendedColors,
-        LocalNuvioTextStyles provides textStyles,
         LocalAppTheme provides appTheme,
         LocalThemePalette provides palette,
         LocalSettingsUiStyle provides settingsUiStyle,
@@ -130,11 +126,6 @@ object NuvioTheme {
         @ReadOnlyComposable
         get() = LocalNuvioExtendedColors.current
 
-    val textStyles: NuvioTextStyleTokens
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalNuvioTextStyles.current
-
     val spacing: NuvioSpacingTokens
         get() = NuvioSpacing.tokens
 
@@ -146,12 +137,6 @@ object NuvioTheme {
 
     val sizes: NuvioSizeTokens
         get() = NuvioSizes.tokens
-
-    val strokes: NuvioStrokeTokens
-        get() = NuvioStrokes.tokens
-
-    val elevations: NuvioElevationTokens
-        get() = NuvioElevations.tokens
 
     val effects: NuvioEffectTokens
         get() = NuvioEffects.tokens
@@ -169,9 +154,6 @@ object NuvioTheme {
 
     val layout: NuvioLayoutTokens
         get() = NuvioLayout.tokens
-
-    val media: NuvioMediaTokens
-        get() = NuvioMedia.tokens
 
     val components: NuvioComponentTokens
         get() = NuvioComponents.tokens

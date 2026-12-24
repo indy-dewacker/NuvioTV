@@ -1066,8 +1066,6 @@
     <string name="profile_confirm">Xác nhận</string>
     <string name="profile_delete">Xóa</string>
     <string name="profile_addons">tiện ích</string>
-    <string name="profile_editor_tab_avatar">Ảnh đại diện</string>
-    <string name="profile_editor_tab_background">Hình nền</string>
     <string name="profile_avatar_none_selected">Chưa chọn ảnh đại diện</string>
     <string name="profile_add_new">Thêm hồ sơ</string>
     <string name="profile_cancel">Hủy</string>
@@ -1541,8 +1539,6 @@
     <string name="nav_search">Tìm kiếm</string>
     <string name="nav_calendar">Lịch</string>
     <string name="nav_addons">Tiện ích</string>
-    <string name="nav_movies">Phim</string>
-    <string name="nav_series">Loạt phim</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="action_select">Chọn</string>
     <string name="cd_expand_sidebar">Mở rộng thanh bên</string>

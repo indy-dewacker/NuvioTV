@@ -411,21 +411,6 @@ fun SkeletonBar(
 }
 
 @Composable
-fun SkeletonPill(
-    width: Dp,
-    height: Dp,
-    brush: Brush
-) {
-    Box(
-        modifier = Modifier
-            .width(width)
-            .height(height)
-            .clip(RoundedCornerShape(NuvioTheme.spacing.xxl))
-            .background(brush)
-    )
-}
-
-@Composable
 private fun skeletonShimmerColors(backdropAware: Boolean): List<Color> =
     if (backdropAware) {
         listOf(

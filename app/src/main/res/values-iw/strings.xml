@@ -1064,8 +1064,6 @@
     <string name="profile_confirm">אישור</string>
     <string name="profile_delete">מחיקה</string>
     <string name="profile_addons">תוספים</string>
-    <string name="profile_editor_tab_avatar">אווטאר</string>
-    <string name="profile_editor_tab_background">רקע</string>
     <string name="profile_avatar_none_selected">לא נבחר אווטאר</string>
     <string name="profile_add_new">הוספת פרופיל</string>
     <string name="profile_cancel">ביטול</string>
@@ -1538,8 +1536,6 @@
     <string name="nav_search">חיפוש</string>
     <string name="nav_calendar">לוח שנה</string>
     <string name="nav_addons">תוספים</string>
-    <string name="nav_movies">סרטים</string>
-    <string name="nav_series">סדרות</string>
     <string name="nav_settings">הגדרות</string>
     <string name="action_select">בחירה</string>
     <string name="cd_expand_sidebar">הרחבת סרגל צד</string>

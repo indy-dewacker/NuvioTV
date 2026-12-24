@@ -52,6 +52,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
+import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
@@ -76,8 +77,6 @@ internal fun ModernSidebarBlurPanel(
     drawerItems: List<DrawerItem>,
     selectedDrawerRoute: String?,
     keepSidebarFocusDuringCollapse: Boolean,
-    sidebarLabelAlpha: Float,
-    sidebarIconScale: Float,
     sidebarExpandProgress: Float,
     blurEnabled: Boolean,
     sidebarHazeState: HazeState,
@@ -159,7 +158,6 @@ internal fun ModernSidebarBlurPanel(
                     profileColorHex = activeProfileColorHex,
                     profileAvatarImageUrl = activeProfileAvatarImageUrl,
                     focusEnabled = keepSidebarFocusDuringCollapse,
-                    labelAlpha = sidebarLabelAlpha,
                     onFocusChanged = { focused ->
                         if (focused) onDrawerItemFocused(drawerItems.size)
                     },
@@ -178,8 +176,7 @@ internal fun ModernSidebarBlurPanel(
                     contentDescription = stringResource(R.string.app_name),
                     modifier = Modifier
                         .fillMaxWidth(0.72f)
-                        .height(36.dp),
-                    alpha = sidebarLabelAlpha
+                        .height(36.dp)
                 )
             }
         }
@@ -205,8 +202,6 @@ internal fun ModernSidebarBlurPanel(
                             icon = item.icon,
                             selected = selectedDrawerRoute == item.route,
                             focusEnabled = keepSidebarFocusDuringCollapse,
-                            labelAlpha = sidebarLabelAlpha,
-                            iconScale = sidebarIconScale,
                             onFocusChanged = {
                                 if (it) {
                                     onDrawerItemFocused(index)
@@ -231,8 +226,6 @@ private fun SidebarNavigationItem(
     icon: ImageVector?,
     selected: Boolean,
     focusEnabled: Boolean,
-    labelAlpha: Float,
-    iconScale: Float,
     onFocusChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
@@ -258,7 +251,7 @@ private fun SidebarNavigationItem(
     val contentColorTarget = when {
         selected -> accentColor
         isFocused -> colors.TextPrimary
-        else -> colors.text.onOverlay
+        else -> NuvioPrimitives.white
     }
     val animatedContentColor by animateColorAsState(
         targetValue = contentColorTarget,
@@ -271,7 +264,7 @@ private fun SidebarNavigationItem(
     val iconTintTarget = when {
         selected -> Color.White
         isFocused -> colors.TextPrimary
-        else -> colors.text.onOverlay
+        else -> NuvioPrimitives.white
     }
     val animatedIconTint by animateColorAsState(
         targetValue = iconTintTarget,
@@ -324,12 +317,7 @@ private fun SidebarNavigationItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
         Box(
-            modifier = Modifier
-                .size(SidebarLeadingVisualSize)
-                .graphicsLayer {
-                    scaleX = iconScale
-                    scaleY = iconScale
-                },
+            modifier = Modifier.size(SidebarLeadingVisualSize),
             contentAlignment = Alignment.Center
         ) {
             val iconModifier = if (iconBrush != null) {
@@ -365,9 +353,7 @@ private fun SidebarNavigationItem(
         AutoResizeText(
             text = label,
             color = contentColor,
-            modifier = Modifier
-                .weight(1f)
-                .graphicsLayer { alpha = labelAlpha }
+            modifier = Modifier.weight(1f)
         )
         }
     }
@@ -379,7 +365,6 @@ private fun SidebarProfileItem(
     profileColorHex: String,
     profileAvatarImageUrl: String?,
     focusEnabled: Boolean,
-    labelAlpha: Float,
     onFocusChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
@@ -435,10 +420,8 @@ private fun SidebarProfileItem(
         Spacer(modifier = Modifier.width(SidebarProfileContentGap))
         AutoResizeText(
             text = profileName,
-            color = colors.text.onOverlay,
-            modifier = Modifier
-                .weight(1f)
-                .graphicsLayer { alpha = labelAlpha },
+            color = NuvioPrimitives.white,
+            modifier = Modifier.weight(1f),
             style = androidx.tv.material3.MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.SemiBold,
                 textDirection = profileName.contentTextDirection()

@@ -968,8 +968,6 @@
     <string name="profile_confirm">確認</string>
     <string name="profile_delete">削除</string>
     <string name="profile_addons">アドオン</string>
-    <string name="profile_editor_tab_avatar">アバター</string>
-    <string name="profile_editor_tab_background">背景</string>
     <string name="profile_avatar_none_selected">アバターが選択されていません</string>
     <string name="profile_add_new">プロフィールを追加</string>
     <string name="profile_cancel">キャンセル</string>
@@ -1407,8 +1405,6 @@
     <string name="nav_discover">ディスカバー</string>
     <string name="nav_search">検索</string>
     <string name="nav_addons">アドオン</string>
-    <string name="nav_movies">映画</string>
-    <string name="nav_series">シリーズ</string>
     <string name="nav_settings">設定</string>
     <string name="action_select">選択</string>
     <string name="cd_expand_sidebar">サイドバーを展開</string>

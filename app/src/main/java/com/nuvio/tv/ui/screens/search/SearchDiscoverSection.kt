@@ -92,9 +92,7 @@ internal fun DiscoverSection(
     posterCardStyle: PosterCardStyle,
     watchedMovieIds: Set<String> = emptySet(),
     watchedSeriesIds: Set<String> = emptySet(),
-    focusResults: Boolean,
     showBuiltInHeader: Boolean = true,
-    firstItemFocusRequester: FocusRequester,
     focusedItemIndex: Int,
     shouldRestoreFocusedItem: Boolean,
     blockFilterFocus: Boolean = false,
@@ -105,7 +103,6 @@ internal fun DiscoverSection(
     onSelectCatalog: (String) -> Unit,
     onSelectGenre: (String?) -> Unit,
     onLoadMore: () -> Unit,
-    onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val selectedCatalog = uiState.discoverCatalogs.firstOrNull { it.key == uiState.selectedDiscoverCatalogKey }
@@ -240,8 +237,6 @@ internal fun DiscoverSection(
                     posterCardStyle = posterCardStyle,
                     watchedMovieIds = watchedMovieIds,
                     watchedSeriesIds = watchedSeriesIds,
-                    focusResults = focusResults,
-                    firstItemFocusRequester = firstItemFocusRequester,
                     focusedItemIndex = focusedItemIndex,
                     shouldRestoreFocusedItem = shouldRestoreFocusedItem,
                     onRestoreFocusedItemHandled = onRestoreFocusedItemHandled,
@@ -257,9 +252,6 @@ internal fun DiscoverSection(
                             item.apiType,
                             selectedCatalog?.addonBaseUrl ?: ""
                         )
-                    },
-                    onItemLongPress = { item ->
-                        onItemLongPress(item, selectedCatalog?.addonBaseUrl ?: "")
                     },
                     filterKey = "${uiState.selectedDiscoverType}|${uiState.selectedDiscoverCatalogKey}|${uiState.selectedDiscoverGenre}"
                 )
@@ -484,8 +476,6 @@ internal fun DiscoverGrid(
     posterCardStyle: PosterCardStyle,
     watchedMovieIds: Set<String> = emptySet(),
     watchedSeriesIds: Set<String> = emptySet(),
-    focusResults: Boolean,
-    firstItemFocusRequester: FocusRequester,
     focusedItemIndex: Int,
     shouldRestoreFocusedItem: Boolean,
     onRestoreFocusedItemHandled: () -> Unit,
@@ -495,7 +485,6 @@ internal fun DiscoverGrid(
     isLoadingMore: Boolean,
     onLoadMore: () -> Unit,
     onItemClick: (Int, MetaPreview) -> Unit,
-    onItemLongPress: (MetaPreview) -> Unit = {},
     filterKey: String = ""
 ) {
     val restoreFocusRequester = remember { FocusRequester() }
@@ -662,13 +651,13 @@ internal fun DiscoverGrid(
             val itemFocusReq = remember(index) { itemFocusRequesters.getOrPut(index) { FocusRequester() } }
             val focusReq = when {
                 effectiveShouldRestoreFocusedItem && index == effectiveFocusedItemIndex -> restoreFocusRequester
-                focusResults && index == 0 -> firstItemFocusRequester
                 else -> itemFocusReq
             }
             GridContentCard(
                 item = item,
                 onClick = { onItemClick(index, item) },
-                onLongPress = { onItemLongPress(item) },
+                // Empty, not null: a long press is swallowed instead of opening the item.
+                onLongPress = {},
                 posterCardStyle = adaptiveStyle,
                 isWatched = run {
                     val isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
@@ -692,7 +681,6 @@ internal fun DiscoverGrid(
                 val actionIndex = items.size
                 val focusReq = when {
                     effectiveShouldRestoreFocusedItem && actionIndex == effectiveFocusedItemIndex -> restoreFocusRequester
-                    focusResults && items.isEmpty() -> firstItemFocusRequester
                     else -> null
                 }
                 DiscoverActionCard(

@@ -1421,8 +1421,6 @@
     <string name="nav_search">البحث</string>
     <string name="nav_calendar">التقويم</string>
     <string name="nav_addons">الإضافات</string>
-    <string name="nav_movies">أفلام</string>
-    <string name="nav_series">مسلسلات</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="action_select">اختيار</string>
     <string name="cd_expand_sidebar">توسيع الشريط الجانبي</string>
@@ -1988,8 +1986,6 @@
         <item quantity="other">ما زال التحميل جاريًا بعد %1$d ثانية</item>
     </plurals>
     <string name="profile_default_name">الملف الشخصي %1$d</string>
-    <string name="profile_editor_tab_avatar">الصورة الرمزية</string>
-    <string name="profile_editor_tab_background">الخلفية</string>
     <string name="settings_card_depth_apply_to">يطبَّق على</string>
     <string name="settings_card_depth_coverage_full">المحيط كاملًا</string>
     <string name="settings_card_depth_coverage_half">نصف</string>

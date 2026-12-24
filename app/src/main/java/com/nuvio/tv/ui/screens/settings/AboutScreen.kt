@@ -6,7 +6,6 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
@@ -46,20 +45,6 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.BrandWordmark
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
-
-@Composable
-fun AboutScreen(
-    onNavigateToLicensesAttributions: () -> Unit = {},
-    onBackPress: () -> Unit = {}
-) {
-    BackHandler { onBackPress() }
-
-    SettingsStandaloneScaffold {
-        AboutSettingsContent(
-            onNavigateToLicensesAttributions = onNavigateToLicensesAttributions
-        )
-    }
-}
 
 @Composable
 fun AboutSettingsContent(

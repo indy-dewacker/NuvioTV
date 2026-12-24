@@ -1036,8 +1036,6 @@
     <string name="profile_confirm">Confirmă</string>
     <string name="profile_delete">Șterge</string>
     <string name="profile_addons">addon-uri</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Fundal</string>
     <string name="profile_avatar_none_selected">Niciun avatar selectat</string>
     <string name="profile_add_new">Adaugă profil</string>
     <string name="profile_cancel">Anulează</string>
@@ -1487,8 +1485,6 @@
     <string name="nav_discover">Descoperă</string>
     <string name="nav_search">Căutare</string>
     <string name="nav_addons">Addon-uri</string>
-    <string name="nav_movies">Filme</string>
-    <string name="nav_series">Seriale</string>
     <string name="nav_settings">Setări</string>
     <string name="action_select">Selectează</string>
     <string name="cd_expand_sidebar">Extinde bara laterală</string>

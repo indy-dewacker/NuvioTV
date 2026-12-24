@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -28,12 +27,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -68,15 +64,10 @@ fun GridContentCard(
     modifier: Modifier = Modifier,
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     showLabel: Boolean = true,
-    showLogo: Boolean = false,
-    imageCrossfade: Boolean = true,
     isWatched: Boolean = false,
     // shortcut: unused, only LibraryScreen still passes it; delete together with that screen.
     isInLibrary: Boolean? = null,
     focusRequester: FocusRequester? = null,
-    upFocusRequester: FocusRequester? = null,
-    downFocusRequester: FocusRequester? = null,
-    depthSurface: CardDepthSurface = CardDepthSurface.POSTERS,
     showReleaseInfo: Boolean = false,
     onLongPress: (() -> Unit)? = null,
     onFocused: () -> Unit = {}
@@ -134,20 +125,6 @@ fun GridContentCard(
                     if (focusRequester != null) Modifier.focusRequester(focusRequester)
                     else Modifier
                 )
-                .then(
-                    if (upFocusRequester != null || downFocusRequester != null) {
-                        Modifier.focusProperties {
-                            if (upFocusRequester != null) {
-                                up = upFocusRequester
-                            }
-                            if (downFocusRequester != null) {
-                                down = downFocusRequester
-                            }
-                        }
-                    } else {
-                        Modifier
-                    }
-                )
                 .onFocusChanged { state ->
                     isFocused = state.isFocused
                     if (state.isFocused) onFocused()
@@ -195,7 +172,7 @@ fun GridContentCard(
                     .clip(cardShape)
                     .nuvioCardDepth(
                         shape = cardShape,
-                        surface = depthSurface,
+                        surface = CardDepthSurface.POSTERS,
                         style = cardDepthStyle
                     )
             ) {
@@ -213,7 +190,7 @@ fun GridContentCard(
                 val imageModel = remember(effectiveImageUrl, requestWidthPx, requestHeightPx, revalidationKey) {
                     val builder = ImageRequest.Builder(context)
                         .data(effectiveImageUrl)
-                        .crossfade(imageCrossfade)
+                        .crossfade(true)
                         .size(width = requestWidthPx, height = requestHeightPx)
                         .memoryCacheKey("${effectiveImageUrl}_${requestWidthPx}x${requestHeightPx}_v$revalidationKey")
                     if (revalidationKey > 0) {
@@ -302,38 +279,6 @@ fun GridContentCard(
                             .fillMaxWidth(0.62f)
                             .padding(start = 10.dp, end = 10.dp, bottom = NuvioTheme.spacing.md)
                     )
-                } else if (showLogo && !item.logo.isNullOrBlank()) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .height(cardHeight * 0.45f)
-                            .graphicsLayer {
-                                compositingStrategy = CompositingStrategy.Offscreen
-                            }
-                            .drawWithCache {
-                                val gradient = Brush.verticalGradient(
-                                    listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))
-                                )
-                                onDrawBehind { drawRect(gradient) }
-                            }
-                    )
-                    val logoRequest = remember(item.logo) {
-                        ImageRequest.Builder(context)
-                            .data(item.logo)
-                            .crossfade(true)
-                            .build()
-                    }
-                    AsyncImage(
-                        model = logoRequest,
-                        contentDescription = item.name,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .heightIn(max = cardHeight * 0.35f)
-                            .padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)
-                    )
                 }
 
                 val listStatus = rememberListStatus(item.id)
@@ -356,7 +301,7 @@ fun GridContentCard(
             }
         }
 
-        if (showLabel && (!showLogo || item.logo.isNullOrBlank())) {
+        if (showLabel) {
             FocusMarqueeText(
                 text = item.name,
                 focused = isFocused,

@@ -56,7 +56,7 @@ private enum class FastScrollMode { None, Vertical }
  * - DPAD_UP / DPAD_DOWN repeats take over [scrollableState] with a
  *   frame-driven coroutine that drags the list at constant velocity while
  *   focus stays frozen on the originating card. On release (ACTION_UP), or
- *   when the list hits its edge, or after [endTimeoutMs] of silence, the
+ *   when the list hits its edge, or after [DEFAULT_END_TIMEOUT_MS] of silence, the
  *   drag ends and [resolveVerticalLanding] is asked for the target ID
  *   to hand focus to.
  * - DPAD_LEFT / DPAD_RIGHT repeats tear down any in-flight vertical drag
@@ -85,9 +85,6 @@ private enum class FastScrollMode { None, Vertical }
  * @param shouldHaltForward         optional downward halt guard, see above
  * @param horizontalGateMs          min interval between horizontal repeats
  *                                  (passed through to [dpadRepeatThrottle])
- * @param verticalVelocityDpPerSec  drag speed in dp per second
- * @param endTimeoutMs              idle gap before the drag self-terminates
- * @param maxFrameDtSec             per-frame delta clamp (jitter guard)
  * @param throttleHorizontalRepeats when false, left/right repeats are left to
  *                                  the focused row. Home keeps the default gate.
  */
@@ -97,9 +94,6 @@ fun Modifier.dpadVerticalFastScroll(
     onFastScrollingChanged: (Boolean) -> Unit = {},
     shouldHaltForward: () -> Boolean = { false },
     horizontalGateMs: Long = 80L,
-    verticalVelocityDpPerSec: Float = DEFAULT_VERTICAL_VELOCITY_DP_PER_SEC,
-    endTimeoutMs: Long = DEFAULT_END_TIMEOUT_MS,
-    maxFrameDtSec: Float = DEFAULT_MAX_FRAME_DT_SEC,
     throttleHorizontalRepeats: Boolean = true,
 ): Modifier = composed {
     val density = LocalDensity.current
@@ -202,7 +196,7 @@ fun Modifier.dpadVerticalFastScroll(
             directionRef.set(sign)
             setActive(true)
 
-            val velocityPxPerSec = with(density) { verticalVelocityDpPerSec.dp.toPx() }
+            val velocityPxPerSec = with(density) { DEFAULT_VERTICAL_VELOCITY_DP_PER_SEC.dp.toPx() }
 
             jobRef.set(
                 scope.launch {
@@ -212,7 +206,7 @@ fun Modifier.dpadVerticalFastScroll(
                             while (true) {
                                 val now = withFrameNanos { it }
                                 val dtSec = ((now - lastFrame) / 1_000_000_000f)
-                                    .coerceAtMost(maxFrameDtSec)
+                                    .coerceAtMost(DEFAULT_MAX_FRAME_DT_SEC)
                                 lastFrame = now
 
                                 if (sign > 0 && shouldHaltForward()) break
@@ -240,7 +234,7 @@ fun Modifier.dpadVerticalFastScroll(
         endTimerRef.getAndSet(null)?.cancel()
         endTimerRef.set(
             scope.launch {
-                delay(endTimeoutMs)
+                delay(DEFAULT_END_TIMEOUT_MS)
                 endFastScroll()
             }
         )

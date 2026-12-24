@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,26 +34,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
-
-@Composable
-fun TrackingSettingsScreen(
-    onBackPress: () -> Unit
-) {
-    val initialFocusRequester = remember { FocusRequester() }
-
-    BackHandler { onBackPress() }
-
-    LaunchedEffect(Unit) {
-        delay(160L)
-        runCatching { initialFocusRequester.requestFocus() }
-    }
-
-    SettingsStandaloneScaffold(
-        classicContainer = false
-    ) {
-        TrackingSettingsContent(initialFocusRequester = initialFocusRequester)
-    }
-}
 
 @Composable
 fun TrackingSettingsContent(

@@ -8,7 +8,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.os.Process
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
@@ -79,18 +78,6 @@ import com.nuvio.tv.ui.theme.accentBrush
 import com.nuvio.tv.ui.theme.getFontFamily
 import kotlinx.coroutines.delay
 import java.util.Locale
-
-@Composable
-fun ThemeSettingsScreen(
-    viewModel: ThemeSettingsViewModel = hiltViewModel(),
-    onBackPress: () -> Unit
-) {
-    BackHandler { onBackPress() }
-
-    SettingsStandaloneScaffold {
-        ThemeSettingsContent(viewModel = viewModel)
-    }
-}
 
 @Composable
 fun ThemeSettingsContent(

@@ -800,8 +800,6 @@
     <string name="profile_confirm">Konfirmo</string>
     <string name="profile_delete">Fshi</string>
     <string name="profile_addons">shtesa</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Sfondi</string>
     <string name="profile_avatar_none_selected">Nuk është zgjedhur avatar</string>
     <string name="profile_add_new">Shto profil</string>
     <string name="profile_cancel">Anulo</string>
@@ -1156,8 +1154,6 @@
     <string name="nav_discover">Zbulo</string>
     <string name="nav_search">Kërko</string>
     <string name="nav_addons">Shtesa</string>
-    <string name="nav_movies">Filma</string>
-    <string name="nav_series">Seriale</string>
     <string name="nav_settings">Cilësimet</string>
     <string name="action_select">Zgjidh</string>
     <string name="cd_expand_sidebar">Zgjero shiritin anësor</string>

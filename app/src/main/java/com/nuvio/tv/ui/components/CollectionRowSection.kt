@@ -27,7 +27,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -84,13 +83,10 @@ fun CollectionRowSection(
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     focusedItemIndex: Int = -1,
     onItemFocused: (itemIndex: Int) -> Unit = {},
-    onFolderFocused: (collection: Collection, folder: CollectionFolder) -> Unit = { _, _ -> },
-    entryFocusRequester: FocusRequester? = null,
     rowFocusRequester: FocusRequester = remember { FocusRequester() }
 ) {
     val currentOnFolderClick by rememberUpdatedState(onFolderClick)
     val currentOnItemFocused by rememberUpdatedState(onItemFocused)
-    val currentOnFolderFocused by rememberUpdatedState(onFolderFocused)
     val itemFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     var lastRequestedFocusKey by remember { mutableStateOf<String?>(null) }
     var lastFocusedItemIndex by remember { mutableIntStateOf(-1) }
@@ -204,17 +200,6 @@ fun CollectionRowSection(
                     key = { index, folder -> folderFocusKey(index, folder) },
                     contentType = { _, _ -> "collection_folder" }
                 ) { index, folder ->
-                    val isEntryTarget by remember(entryFocusRequester, index) {
-                        derivedStateOf {
-                            val targetIndex = if (lastFocusedItemIndex >= 0) {
-                                lastFocusedItemIndex
-                            } else {
-                                0
-                            }
-                            entryFocusRequester != null && index == targetIndex
-                        }
-                    }
-
                     FolderCard(
                         folder = folder,
                         collection = collection,
@@ -226,10 +211,8 @@ fun CollectionRowSection(
                                     lastFocusedItemIndex = index
                                     currentOnItemFocused(index)
                                 }
-                                currentOnFolderFocused(collection, folder)
                             }
                         },
-                        modifier = if (isEntryTarget) Modifier.focusRequester(entryFocusRequester!!) else Modifier,
                         focusRequester = itemFocusRequesters.getOrPut(
                             folderFocusKey(index, folder)
                         ) { FocusRequester() }

@@ -1049,8 +1049,6 @@
     <string name="profile_confirm">Potvrdi</string>
     <string name="profile_delete">Izbriši</string>
     <string name="profile_addons">dodaci</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Pozadina</string>
     <string name="profile_avatar_none_selected">Nije odabran avatar</string>
     <string name="profile_add_new">Dodaj profil</string>
     <string name="profile_cancel">Odustani</string>
@@ -1519,8 +1517,6 @@
     <string name="nav_search">Pretraži</string>
     <string name="nav_calendar">Kalendar</string>
     <string name="nav_addons">Dodaci</string>
-    <string name="nav_movies">Filmovi</string>
-    <string name="nav_series">Serije</string>
     <string name="nav_settings">Postavke</string>
     <string name="action_select">Odaberi</string>
     <string name="cd_expand_sidebar">Proširi bočnu traku</string>

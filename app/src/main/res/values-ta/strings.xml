@@ -1045,8 +1045,6 @@
     <string name="nav_discover">கண்டறிதல்</string>
     <string name="nav_search">தேடல்</string>
     <string name="nav_addons">அடான்கள்</string>
-    <string name="nav_movies">திரைப்படங்கள்</string>
-    <string name="nav_series">தொடர்கள்</string>
     <string name="nav_settings">அமைப்புகள்</string>
     <string name="action_select">தேர்ந்தெடு</string>
     <string name="cd_expand_sidebar">பக்கப்பட்டியை விரிவாக்கு</string>

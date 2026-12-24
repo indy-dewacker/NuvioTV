@@ -1202,8 +1202,6 @@
     <string name="debug_buffer_logs_title">Įjungti BUFFER žurnalus</string>
     <string name="debug_buffer_logs_subtitle">Periodiškai įrašyti grotuvo buferio diagnostiką į logcat (pagal nutylėjimą išjungta)</string>
     <string name="profile_edit_header">Redaguoti profilį</string>
-    <string name="profile_editor_tab_avatar">Avataras</string>
-    <string name="profile_editor_tab_background">Fonas</string>
     <string name="profile_copy_settings_label">Kopijuoti nustatymus</string>
     <string name="profile_copy_settings_setup_title">Profilio nustatymai</string>
     <string name="profile_copy_settings_setup_subtitle">Pradėkite iš naujo arba vieną kartą nukopijuokite TV nustatymus iš kito profilio.</string>
@@ -1433,8 +1431,6 @@
     <!-- Account, sync, plugins, discovery and collections -->
     <string name="audio_dv_title">DV7 – HEVC pakaitalas</string>
     <string name="audio_dv_sub">Įrenginiuose, kurių aparatinė įranga nepalaiko DV, pakeisti „Dolby Vision Profile 7“ į standartinį HEVC</string>
-    <string name="nav_movies">Filmai</string>
-    <string name="nav_series">Serialai</string>
     <string name="action_select">Pasirinkti</string>
     <string name="discover_disabled_title">Skiltis „Atrasti“ išjungta</string>
     <string name="discover_disabled_subtitle">Įjunkite skiltį „Atrasti“ išdėstymo nustatymuose</string>

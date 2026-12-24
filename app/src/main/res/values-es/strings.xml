@@ -961,8 +961,6 @@
     <string name="profile_confirm">Confirmar</string>
     <string name="profile_delete">Eliminar</string>
     <string name="profile_addons">complementos</string>
-    <string name="profile_editor_tab_avatar">Avatar</string>
-    <string name="profile_editor_tab_background">Fondo</string>
     <string name="profile_avatar_none_selected">Ningún avatar seleccionado</string>
     <string name="profile_add_new">Añadir perfil</string>
     <string name="profile_cancel">Cancelar</string>
@@ -1394,8 +1392,6 @@
     <string name="nav_discover">Descubrir</string>
     <string name="nav_search">Buscar</string>
     <string name="nav_addons">Complementos</string>
-    <string name="nav_movies">Películas</string>
-    <string name="nav_series">Series</string>
     <string name="nav_settings">Ajustes</string>
     <string name="action_select">Seleccionar</string>
     <string name="cd_expand_sidebar">Expandir barra lateral</string>
